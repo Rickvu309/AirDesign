@@ -1,7 +1,7 @@
 {
   "block": "document-excerpt",
   "definition": "sha256:59e130342c3ef05c22248bbd1b3707404953625e1128fa5c7e637b87d96a2f4b",
-  "checklist": "sha256:9ab1030f6de05f256225cc2cff9c2b4646f23fcd774b92b086566f54c9d64f2f",
+  "checklist": "sha256:703c12413437763e984467f21e597d99bbd2ab273fdea41bd29a4492ca09628a",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -29,34 +29,6 @@
         "answer": "yes",
         "evidence": "The slide's bold summary and citation sit above two shaded boxes whose document text is in quotation marks."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A large Article I headline identifies the document exhibit."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The exhibit presents written constitutional evidence without a statistical chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline has seven words and the visual is a document excerpt."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title starts with Article I and its establishment of Congress."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The secondary line is a document citation and there is no statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The two callouts link a scanned page to quotations, with no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The page and quotations address Congress and eligibility, with no financial exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark type contrasts with white and pale gray, including the headline, citation, and enlarged quotations."
@@ -82,34 +54,6 @@
       "document-excerpt-05": {
         "answer": "yes",
         "evidence": "The author headline is above the citation while the quoted words are in their own gray boxes with quotation marks."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The document display has a prominent title above the source line."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The materials shown are a source page and quotations, with no statistical chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The title above the citation runs to seven words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Article I and its establishment of Congress are the first information in the title."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The text under the title names a constitution and a page, and the exhibit has no statistical measure."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The visible leaders connect printed words to enlarged quotes, and there is no system diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The title and exhibits address congressional structure and eligibility with no financial reporting."
       },
       "header-contrast": {
         "answer": "yes",
@@ -137,34 +81,6 @@
         "answer": "yes",
         "evidence": "The author summary is a bold heading and the source language displays in separate tan boxes enclosed by quotation marks."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The heavy, two-line Article I title stands above the evidence and source line."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The exhibit consists of document passages and leaders and contains no statistical chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The editorial title contains seven words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title begins with Article I and the establishment of Congress."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The brown secondary text cites the source document and page and there is no statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit enlarges lines of a printed document, with no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The legal text is the exhibit and there is no financial reporting title."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title and quote text sit on light cream and beige, and the dark brown citation stands out on cream."
@@ -190,34 +106,6 @@
       "document-excerpt-05": {
         "answer": "yes",
         "evidence": "The author's white headline stands above the citation and the quoted wording is in two separate navy panels with quotation marks."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The white Article I heading is clearly identifiable above the callouts."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The primary evidence is a constitution page and two quotations, with no statistical chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The heading is seven words, split across two lines."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Article I and the creation of Congress lead the headline."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The muted blue text is a source citation, and the slide has no statistical chart subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "A white source page and two enlarged passages make up the visual, with no C4 model."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The title concerns Article I and the display includes no financial exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -245,34 +133,6 @@
         "answer": "yes",
         "evidence": "The summary and citation are above the callouts, while each enlarged excerpt appears in quotation marks on pale gray."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The large black Article I summary is the exhibit's identifiable title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline summarizes a source document and the exhibit has no statistical chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The title is seven words long."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title leads with Article I establishing Congress."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The secondary line identifies the source and page, and there is no statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The connectors link regions of a printed page to quotations and there is no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The source passages address legislative power and eligibility and there is no financial exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Black headline and quotation text and dark gray citation text contrast with their light backgrounds."
@@ -299,38 +159,251 @@
         "answer": "yes",
         "evidence": "The bold title and source citation stay above the two tinted panels, whose enlarged words are in quotation marks."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The bold Article I title is clearly visible above the source citation."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The exhibit consists of a source page and enlarged text without a statistical chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline above the document citation contains seven words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The opening words identify Article I and what it establishes."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The secondary line is a document and page citation, and the exhibit has no statistical chart subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Two excerpts branch from a scanned page, with no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The title and excerpts concern legislative structure and an age requirement, with no financial exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Navy headline and quotation lettering sit on light blue-gray, and the citation is a dark slate blue."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:3ca887e057037bd9794595e8f8e29efd5d110ab233f0529a3d600ee85b3c3d74",
+    "consulting": "sha256:994b230747c5d42ef7fcd80507ee979c0de323fc56f72735383befebc71aeda7",
+    "editorial": "sha256:1552a089de2429773b17995a00ffc68fa2562823519411340cbd36fa568732fd",
+    "midnight": "sha256:747c07837fd12601d3eadc24402c40b57a1448d8985ca96cc00a049187d51a45",
+    "neutral": "sha256:6f153a8bc7cce5ada0558fcdf7b844f70848fcf7bd58a0a71f2344a15679e7c6",
+    "technical": "sha256:9406c5fb95d5d69de4f2602ddebfaf92b490a889ea5501a29dba9455453b7883"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:3ca887e057037bd9794595e8f8e29efd5d110ab233f0529a3d600ee85b3c3d74",
+      "freshHash": "sha256:3ca887e057037bd9794595e8f8e29efd5d110ab233f0529a3d600ee85b3c3d74",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:994b230747c5d42ef7fcd80507ee979c0de323fc56f72735383befebc71aeda7",
+      "freshHash": "sha256:994b230747c5d42ef7fcd80507ee979c0de323fc56f72735383befebc71aeda7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:1552a089de2429773b17995a00ffc68fa2562823519411340cbd36fa568732fd",
+      "freshHash": "sha256:1552a089de2429773b17995a00ffc68fa2562823519411340cbd36fa568732fd",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:747c07837fd12601d3eadc24402c40b57a1448d8985ca96cc00a049187d51a45",
+      "freshHash": "sha256:747c07837fd12601d3eadc24402c40b57a1448d8985ca96cc00a049187d51a45",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:6f153a8bc7cce5ada0558fcdf7b844f70848fcf7bd58a0a71f2344a15679e7c6",
+      "freshHash": "sha256:6f153a8bc7cce5ada0558fcdf7b844f70848fcf7bd58a0a71f2344a15679e7c6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:9406c5fb95d5d69de4f2602ddebfaf92b490a889ea5501a29dba9455453b7883",
+      "freshHash": "sha256:9406c5fb95d5d69de4f2602ddebfaf92b490a889ea5501a29dba9455453b7883",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:59e130342c3ef05c22248bbd1b3707404953625e1128fa5c7e637b87d96a2f4b",
+      "checklist": "sha256:9ab1030f6de05f256225cc2cff9c2b4646f23fcd774b92b086566f54c9d64f2f",
+      "date": "2026-12-01",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A large Article I headline identifies the document exhibit."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The exhibit presents written constitutional evidence without a statistical chart."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline has seven words and the visual is a document excerpt."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The title starts with Article I and its establishment of Congress."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The secondary line is a document citation and there is no statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The two callouts link a scanned page to quotations, with no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The page and quotations address Congress and eligibility, with no financial exhibit."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The document display has a prominent title above the source line."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The materials shown are a source page and quotations, with no statistical chart."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The title above the citation runs to seven words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Article I and its establishment of Congress are the first information in the title."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The text under the title names a constitution and a page, and the exhibit has no statistical measure."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The visible leaders connect printed words to enlarged quotes, and there is no system diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The title and exhibits address congressional structure and eligibility with no financial reporting."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The heavy, two-line Article I title stands above the evidence and source line."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The exhibit consists of document passages and leaders and contains no statistical chart."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The editorial title contains seven words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The title begins with Article I and the establishment of Congress."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The brown secondary text cites the source document and page and there is no statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The exhibit enlarges lines of a printed document, with no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The legal text is the exhibit and there is no financial reporting title."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The white Article I heading is clearly identifiable above the callouts."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The primary evidence is a constitution page and two quotations, with no statistical chart."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The heading is seven words, split across two lines."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Article I and the creation of Congress lead the headline."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The muted blue text is a source citation, and the slide has no statistical chart subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "A white source page and two enlarged passages make up the visual, with no C4 model."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The title concerns Article I and the display includes no financial exhibit."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The large black Article I summary is the exhibit's identifiable title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline summarizes a source document and the exhibit has no statistical chart."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The title is seven words long."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The title leads with Article I establishing Congress."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The secondary line identifies the source and page, and there is no statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The connectors link regions of a printed page to quotations and there is no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The source passages address legislative power and eligibility and there is no financial exhibit."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The bold Article I title is clearly visible above the source citation."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The exhibit consists of a source page and enlarged text without a statistical chart."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline above the document citation contains seven words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The opening words identify Article I and what it establishes."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The secondary line is a document and page citation, and the exhibit has no statistical chart subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Two excerpts branch from a scanned page, with no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The title and excerpts concern legislative structure and an age requirement, with no financial exhibit."
+          }
+        }
+      }
+    }
+  ]
 }

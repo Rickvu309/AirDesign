@@ -43,6 +43,7 @@
     {
       "id": "column-ranked",
       "rule": "When the columns are not periods, are they ranked by value unless they have a natural order?",
+      "when": "columns that are not time periods",
       "source": {
         "id": "AF-C",
         "section": "Bar charts / Ranking"
@@ -65,6 +66,7 @@
       "id": "column-grouped-time",
       "variants": ["grouped"],
       "rule": "On a general-audience time series with more than one series, are the series drawn as lines or small multiples rather than grouped columns? An IBCS primary-versus-reference scenario pair is the exception.",
+      "when": "several series over time",
       "source": {
         "id": "AF-C",
         "section": "Bar charts / Time series"
@@ -83,6 +85,7 @@
     {
       "id": "column-missing",
       "rule": "Is a missing period kept as an empty slot with a note, not dropped or drawn as zero?",
+      "when": "a missing period",
       "source": {
         "id": "ONS-COLUMN",
         "section": "Irregular and missing data"
@@ -92,6 +95,7 @@
     {
       "id": "column-focus",
       "rule": "If one column has its own colour, is it the column the title talks about?",
+      "when": "one column in its own colour",
       "source": {
         "id": "AF-K",
         "section": "Simple bar charts and Focus charts colour palette"
@@ -101,6 +105,7 @@
     {
       "id": "column-context",
       "rule": "Where a target or average matters to the message, is it drawn as a reference line?",
+      "when": "a target or average that matters to the message",
       "source": {
         "id": "AF-C",
         "section": "Formatting bar charts / Context"

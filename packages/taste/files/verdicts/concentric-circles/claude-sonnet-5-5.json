@@ -1,7 +1,7 @@
 {
   "block": "concentric-circles",
   "definition": "sha256:d6f0ee7405785e1c3072df32b5a8facbacb207fbffb37a7982411c6b84489ae4",
-  "checklist": "sha256:20c057215a68219fa69c21fb2be541bd88209485c478750b5bdc8b3d95c5a381",
+  "checklist": "sha256:4b6294afec9b97f6003f90f69b6c0d8e327eaa319a640a92865da9f133fe376c",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -45,25 +45,9 @@
         "answer": "yes",
         "evidence": "Labels use plain terms (UK van market, Fleet leasing, Small fleets, Our focus) and there is no separate exhibit text to disagree with."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All label text and the caption run horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The longest name, UK van market, is short and fits on one line, so nothing needed shortening."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars in this block, so the rule does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All labels are set in a humanist sans serif (Source Sans style)."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only the standard UK and bn appear; no new abbreviation was invented to fit a label."
       },
       "label-contrast": {
         "answer": "yes",
@@ -107,25 +91,9 @@
         "answer": "yes",
         "evidence": "Plain terms only (UK van market, Fleet leasing, Small fleets, Our focus); no separate exhibit text to conflict."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names; each label is two or three words on one line."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars shown, so the rule does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are in a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only the common UK and bn appear; nothing invented to fit."
       },
       "label-contrast": {
         "answer": "yes",
@@ -169,25 +137,9 @@
         "answer": "yes",
         "evidence": "Plain wording throughout (UK van market, Fleet leasing, Small fleets, Our focus); no other exhibit text to disagree."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All label and caption text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "All names are short, none needed shortening."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are no bars in this block, so it does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are in a sans serif grotesque."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only the standard UK and bn; no made-up abbreviation."
       },
       "label-contrast": {
         "answer": "yes",
@@ -231,25 +183,9 @@
         "answer": "yes",
         "evidence": "Plain terms only (UK van market, Fleet leasing, Small fleets, Our focus) and no other exhibit text."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text, including the caption, is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names; every label is a short phrase on one line."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars, so the rule does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are set in a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only the common UK and bn appear; no invented abbreviation."
       },
       "label-contrast": {
         "answer": "yes",
@@ -293,25 +229,9 @@
         "answer": "yes",
         "evidence": "Plain wording (UK van market, Fleet leasing, Small fleets, Our focus), no separate exhibit text to disagree."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels and the caption run horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "All category names are short, none truncated or needing it."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars in this block, so it does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are in a clean sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only the standard UK and bn appear; nothing invented."
       },
       "label-contrast": {
         "answer": "yes",
@@ -355,30 +275,183 @@
         "answer": "yes",
         "evidence": "Plain terms only (UK van market, Fleet leasing, Small fleets, Our focus) with no other exhibit text to differ from."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All label and caption text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names; each label is a short phrase that fits its band."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars shown, so the rule does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are set in a geometric sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only the standard UK and bn; no abbreviation was invented to fit."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy-black text on the pale to mid steel blue fills and slate caption on near-white read well above 4.5:1 by eye."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:4e586afe1898f47d525c6a64530fdd2ff28dc7ae9e2b8a6326a1f137a78d0663",
+    "consulting": "sha256:e50172b5a73f4d2cfe15a4c11c9574473e73fb4f00a061a4d9dc5c7d2ac63d28",
+    "editorial": "sha256:f908db899f7793c31ec0e7b722ee6644f827935dd9f36d4895a19a6a698bf4a0",
+    "midnight": "sha256:4db112e8784f6809fea3ab5e2bb27c388f131ed2cda0cd4f2e1ef0fcedc434b4",
+    "neutral": "sha256:acebc975542462790dce2b57926c8700b4d6ac3ffbe251ae5399db1c78356172",
+    "technical": "sha256:056cc0ec18f7596ff7dcbf930203ca715f63997d44b07b960cd4e6bd75e43cfa"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:4e586afe1898f47d525c6a64530fdd2ff28dc7ae9e2b8a6326a1f137a78d0663",
+      "freshHash": "sha256:4e586afe1898f47d525c6a64530fdd2ff28dc7ae9e2b8a6326a1f137a78d0663",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:e50172b5a73f4d2cfe15a4c11c9574473e73fb4f00a061a4d9dc5c7d2ac63d28",
+      "freshHash": "sha256:e50172b5a73f4d2cfe15a4c11c9574473e73fb4f00a061a4d9dc5c7d2ac63d28",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:f908db899f7793c31ec0e7b722ee6644f827935dd9f36d4895a19a6a698bf4a0",
+      "freshHash": "sha256:f908db899f7793c31ec0e7b722ee6644f827935dd9f36d4895a19a6a698bf4a0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:4db112e8784f6809fea3ab5e2bb27c388f131ed2cda0cd4f2e1ef0fcedc434b4",
+      "freshHash": "sha256:4db112e8784f6809fea3ab5e2bb27c388f131ed2cda0cd4f2e1ef0fcedc434b4",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:acebc975542462790dce2b57926c8700b4d6ac3ffbe251ae5399db1c78356172",
+      "freshHash": "sha256:acebc975542462790dce2b57926c8700b4d6ac3ffbe251ae5399db1c78356172",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:056cc0ec18f7596ff7dcbf930203ca715f63997d44b07b960cd4e6bd75e43cfa",
+      "freshHash": "sha256:056cc0ec18f7596ff7dcbf930203ca715f63997d44b07b960cd4e6bd75e43cfa",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:d6f0ee7405785e1c3072df32b5a8facbacb207fbffb37a7982411c6b84489ae4",
+      "checklist": "sha256:20c057215a68219fa69c21fb2be541bd88209485c478750b5bdc8b3d95c5a381",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All label text and the caption run horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The longest name, UK van market, is short and fits on one line, so nothing needed shortening."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "All labels are set in a humanist sans serif (Source Sans style)."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only the standard UK and bn appear; no new abbreviation was invented to fit a label."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names; each label is two or three words on one line."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Labels are in a sans serif face."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only the common UK and bn appear; nothing invented to fit."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All label and caption text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "All names are short, none needed shortening."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Labels are in a sans serif grotesque."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only the standard UK and bn; no made-up abbreviation."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text, including the caption, is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long names; every label is a short phrase on one line."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Labels are set in a sans serif face."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only the common UK and bn appear; no invented abbreviation."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels and the caption run horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "All category names are short, none truncated or needing it."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Labels are in a clean sans serif face."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only the standard UK and bn appear; nothing invented."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All label and caption text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long names; each label is a short phrase that fits its band."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Labels are set in a geometric sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only the standard UK and bn; no abbreviation was invented to fit."
+          }
+        }
+      }
+    }
+  ]
 }

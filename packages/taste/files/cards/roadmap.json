@@ -63,6 +63,7 @@
     {
       "id": "roadmap-period-grouping",
       "rule": "If the header shows broader periods above smaller periods, do their boundaries line up with the smaller periods they contain?",
+      "when": "broader periods above smaller periods",
       "source": {
         "id": "REF-BAIN-IMPLEMENTATION-ROADMAP",
         "section": "Unnumbered slide, each year covers four aligned quarters. Observed in the dated reference with nested periods."
@@ -72,6 +73,7 @@
     {
       "id": "roadmap-strategic-ux-scope",
       "rule": "On a strategic UX roadmap, do the work themes name outcomes or problems the audience can understand at a glance?",
+      "when": "a UX roadmap",
       "source": {
         "id": "NNRM",
         "section": "Roadmaps vs. Similar Concepts / Roadmaps vs. Release Plans"

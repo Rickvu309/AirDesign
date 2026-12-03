@@ -1,7 +1,7 @@
 {
   "block": "conversation",
   "definition": "sha256:d2b120b29fdbc3e366eca1ea9d85f97db35be050171c57c828812a15ae7cf924",
-  "checklist": "sha256:ec96de9a57fb1c4ab19d32e61d8b8ab54255fb32d5f3171351c397078855e280",
+  "checklist": "sha256:81d1ee9de9e0b9ce5df8b692010b9b5ead909c6212ed2763e79e763f95a6c38d",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -29,57 +29,13 @@
         "answer": "yes",
         "evidence": "Source line reads 'AirDesign · fictional dispatch call', labelling it an illustration."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Statistical-chart rule; this is a conversation block."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Not a finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No statistical chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark slate headline 'Bay changes come by phone' on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style data chart or table; a source line is shown anyway."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "'AirDesign · fictional dispatch call' names the origin and the kind of material."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS standalone chart."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -93,25 +49,9 @@
         "answer": "yes",
         "evidence": "Speaker labels use the same plain words throughout; 'bay' matches the header and text."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "No chart labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
@@ -139,57 +79,13 @@
         "answer": "yes",
         "evidence": "Source line says 'fictional dispatch call'."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Statistical-chart rule; conversation block."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Not a finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No statistical chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy headline on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style data exhibit."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names AirDesign and a fictional dispatch call."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS standalone chart."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -203,25 +99,9 @@
         "answer": "yes",
         "evidence": "Same plain terms in labels, header and speech."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "No chart labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
@@ -249,57 +129,13 @@
         "answer": "yes",
         "evidence": "Source line labels it a 'fictional dispatch call'."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Statistical-chart rule; conversation block."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Not a finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No statistical chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black headline on cream."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style data exhibit."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "'AirDesign · fictional dispatch call' names origin and kind."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS standalone chart."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -313,25 +149,9 @@
         "answer": "yes",
         "evidence": "Consistent plain speaker names and 'bay' wording."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "No chart labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
@@ -359,57 +179,13 @@
         "answer": "yes",
         "evidence": "Source line says 'fictional dispatch call'."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Statistical-chart rule; conversation block."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Not a finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No statistical chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White headline on near-black navy."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style data exhibit."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names AirDesign and a fictional dispatch call."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS standalone chart."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -423,25 +199,9 @@
         "answer": "yes",
         "evidence": "Plain speaker words consistent with speech and header."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "No chart labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
@@ -469,57 +229,13 @@
         "answer": "yes",
         "evidence": "Source line reads 'fictional dispatch call'."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Statistical-chart rule; conversation block."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Not a finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No statistical chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black headline on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style data exhibit."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "'AirDesign · fictional dispatch call' identifies the material."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS standalone chart."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -533,25 +249,9 @@
         "answer": "yes",
         "evidence": "Same plain terms across labels and speech."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "No chart labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
@@ -579,57 +279,13 @@
         "answer": "yes",
         "evidence": "Source line labels it a 'fictional dispatch call'."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Statistical-chart rule; conversation block."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Not a finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No statistical chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy headline on near-white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style data exhibit."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names AirDesign and a fictional dispatch call."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS standalone chart."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -643,30 +299,447 @@
         "answer": "yes",
         "evidence": "Plain, consistent speaker words and 'bay' wording."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "No chart labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark bold labels on #eef2f8 bubbles; muted mark about 6.71:1."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:c838ef38d0cfd40fbb29acedf372663be591149c6f861d80283b310df5cf177f",
+    "consulting": "sha256:ef7a86d5653b65eeb2d376ffd78906091e891ebba4de5c93d29040ca9492d487",
+    "editorial": "sha256:7929fa97ea06ed95b95aa8d222a27d1a1dd6c0f1bb1327d87eb6f9f88665db67",
+    "midnight": "sha256:f10f9b9dc4ceb2884a865ab3582a16a9f02ae40200d5d8fabcee9a49a52351b1",
+    "neutral": "sha256:64923a4892e5fedf17d727605cfb55129a5332694fbb1f79a6690352a63f8219",
+    "technical": "sha256:fa801b33d9ad9776de0bda12eaaa318754b0ba37f86c86e35243b14318ba2828"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:c838ef38d0cfd40fbb29acedf372663be591149c6f861d80283b310df5cf177f",
+      "freshHash": "sha256:c838ef38d0cfd40fbb29acedf372663be591149c6f861d80283b310df5cf177f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:ef7a86d5653b65eeb2d376ffd78906091e891ebba4de5c93d29040ca9492d487",
+      "freshHash": "sha256:ef7a86d5653b65eeb2d376ffd78906091e891ebba4de5c93d29040ca9492d487",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:7929fa97ea06ed95b95aa8d222a27d1a1dd6c0f1bb1327d87eb6f9f88665db67",
+      "freshHash": "sha256:7929fa97ea06ed95b95aa8d222a27d1a1dd6c0f1bb1327d87eb6f9f88665db67",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:f10f9b9dc4ceb2884a865ab3582a16a9f02ae40200d5d8fabcee9a49a52351b1",
+      "freshHash": "sha256:f10f9b9dc4ceb2884a865ab3582a16a9f02ae40200d5d8fabcee9a49a52351b1",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:64923a4892e5fedf17d727605cfb55129a5332694fbb1f79a6690352a63f8219",
+      "freshHash": "sha256:64923a4892e5fedf17d727605cfb55129a5332694fbb1f79a6690352a63f8219",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:fa801b33d9ad9776de0bda12eaaa318754b0ba37f86c86e35243b14318ba2828",
+      "freshHash": "sha256:fa801b33d9ad9776de0bda12eaaa318754b0ba37f86c86e35243b14318ba2828",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:d2b120b29fdbc3e366eca1ea9d85f97db35be050171c57c828812a15ae7cf924",
+      "checklist": "sha256:ec96de9a57fb1c4ab19d32e61d8b8ab54255fb32d5f3171351c397078855e280",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "Statistical-chart rule; this is a conversation block."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Not a finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No statistical chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style data chart or table; a source line is shown anyway."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS standalone chart."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "No chart labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "Statistical-chart rule; conversation block."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Not a finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No statistical chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style data exhibit."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS standalone chart."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "No chart labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "Statistical-chart rule; conversation block."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Not a finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No statistical chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style data exhibit."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS standalone chart."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "No chart labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "Statistical-chart rule; conversation block."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Not a finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No statistical chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style data exhibit."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS standalone chart."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "No chart labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "Statistical-chart rule; conversation block."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Not a finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No statistical chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style data exhibit."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS standalone chart."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "No chart labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "Statistical-chart rule; conversation block."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Not a finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No statistical chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style data exhibit."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS standalone chart."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "No chart labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          }
+        }
+      }
+    }
+  ]
 }

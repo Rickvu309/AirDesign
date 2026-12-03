@@ -1,7 +1,7 @@
 {
   "block": "owners-table",
   "definition": "sha256:2a64e96cb3636b4e34285164f0a589837b5907a903f680937fdc8aa82ae9545c",
-  "checklist": "sha256:3fec03c59e489a1de7048a9d6268d3fd543c34c5aacae01c959d40623df58fd0",
+  "checklist": "sha256:1b018d906e582c2a21649660d06b30496cd363133335ec80322995698c15690f",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"
@@ -41,22 +41,6 @@
         "answer": "yes",
         "evidence": "Cells distribute RACI participation across four functions; there is no date or single-owner plan column."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "This RACI grid has no numeric cells, so there are no numeric edges to align."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Task names and column heads are set flush left in their cells."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "No numbers appear, so comparable figures cannot differ in precision."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimal values smaller than one appear anywhere in the table."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Thin grey rules divide the rows; no empty spacer row or column is inserted."
@@ -73,25 +57,9 @@
         "answer": "yes",
         "evidence": "Heads like People and Technology use the same plain wording as the key's role names."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every header, key entry and cell letter is set horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No chart is present and no long category name needs shortening."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are no horizontal bars or beside-bar labels on this slide."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "No chart categories exist, and the type shown is a clean sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The key defines R, A, C and I; R/A only pairs two letters already defined."
       },
       "label-contrast": {
         "answer": "yes",
@@ -131,22 +99,6 @@
         "answer": "yes",
         "evidence": "The point is shared responsibility across functions; no dates or one-owner-per-action columns appear."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "The table contains letters only, so no numeric right edges need checking."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Task text and the taupe column heads sit left-aligned in their cells."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "There are no figures in the cells, so precision is not at issue."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimal smaller than one occurs in this table."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Faint horizontal rules separate rows without any blank spacer row or column."
@@ -163,25 +115,9 @@
         "answer": "yes",
         "evidence": "The heads use everyday function names that match the plain wording of the key."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text in the key, headers and rows runs horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No chart or long category label is present."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars appear, so there are no bar-side label boxes to align."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "There is no chart category text, and the visible text is sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "R, A, C and I are all defined above; the R/A cells combine only those defined letters."
       },
       "label-contrast": {
         "answer": "yes",
@@ -221,22 +157,6 @@
         "answer": "yes",
         "evidence": "The grid is about how functions share each task, with no dates or per-action owner column."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "There are no numeric entries in this RACI table."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Task labels and headers are aligned left in their columns."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "No numbers are shown, so precision cannot vary."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "The table holds no decimals at all."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Hairline rules divide the rows and no empty spacer row or column is present."
@@ -253,25 +173,9 @@
         "answer": "yes",
         "evidence": "The heads and key use ordinary words such as Finance and People without jargon."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text, including the key, is set horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Nothing here is a chart category, so there is no long name to shorten."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are no horizontal bars or adjacent category labels."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "No chart labels exist; the table typeface is sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "All four letters are spelled out in the key, so no abbreviation is invented to save space."
       },
       "label-contrast": {
         "answer": "yes",
@@ -311,22 +215,6 @@
         "answer": "yes",
         "evidence": "Cells show shared RACI participation and there are no dates or single-owner plan fields."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "No numeric cells exist in this dark-styled RACI table."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Task names and headers are left-aligned in their columns."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "No figures appear, so there is no precision to compare."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "There are no decimal numbers smaller than one."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Subtle horizontal rules separate the rows without blank spacer rows or columns."
@@ -343,25 +231,9 @@
         "answer": "yes",
         "evidence": "Heads and key entries use plain terms like People and Technology."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels and key text run horizontally across the slide."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No chart categories are present, so no name needs shortening."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are no bars and therefore no bar-category labels to align."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "There is no chart category text; the type is a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The key defines R, A, C and I, and R/A is only a pairing of two of them."
       },
       "label-contrast": {
         "answer": "yes",
@@ -401,22 +273,6 @@
         "answer": "yes",
         "evidence": "The content is RACI sharing across functions, not a dated plan with one owner per action."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "There are no numbers in the cells, so alignment of numerics is not applicable."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Task text and gray headers are flush left."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "No numeric values are present to compare for precision."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals below one appear in the table."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Light rules mark row boundaries with no added empty rows or columns."
@@ -433,25 +289,9 @@
         "answer": "yes",
         "evidence": "Plain-language heads such as Operations and Finance match the plain key wording."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every piece of text in the key and table is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "There is no chart category name that could be too long."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars are drawn, so no beside-bar labels are present."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "No chart labels exist, and the visible type is sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "R, A, C and I are defined in the key; nothing new is coined for the cells."
       },
       "label-contrast": {
         "answer": "yes",
@@ -491,22 +331,6 @@
         "answer": "yes",
         "evidence": "The table allocates roles to shared tasks and contains no dates or single-owner columns."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "This table has no numeric cells, so there is nothing to align."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Task names and headers are left-aligned in their columns."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "No numbers are present, so precision is not in question."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimal values occur in any cell."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Thin rules divide the rows, with no empty spacer rows or columns inserted."
@@ -523,30 +347,279 @@
         "answer": "yes",
         "evidence": "The heads and key use plain words such as People and Technology with no invented jargon."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All header, key and cell text is set horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No chart categories exist, so there is no long category label."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars or label boxes appear on the slide."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "There are no chart labels, and the table text is a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The key establishes R, A, C and I; R/A uses only those established letters."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Key, heads and cell letters are dark on the light background at ratios above 7:1."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:326b8abddd47a412f3a41149306565a57589d91e038e99a61816900863d34a49",
+    "consulting": "sha256:ed13425502a4a846128986f139892396f63c6bdda91f746b2545d680993ed97c",
+    "editorial": "sha256:1f8c8ca0f52ceea17bcac6c6a73357037e895b666b4004343a4cc2d55671626a",
+    "midnight": "sha256:d0cce5f69559efbef6bf8872fb81af2c74c99f913fcdcde8319c18303eaa542d",
+    "neutral": "sha256:96c4d8a9fdf774b746576a119856a7870efa0ed1b1980e38f2a8d5ec49324d14",
+    "technical": "sha256:32775645184ed9c1af8aa178e56495e49dc79459a9a7f39ab6ead3ae2a8f02bd"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:326b8abddd47a412f3a41149306565a57589d91e038e99a61816900863d34a49",
+      "freshHash": "sha256:326b8abddd47a412f3a41149306565a57589d91e038e99a61816900863d34a49",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:ed13425502a4a846128986f139892396f63c6bdda91f746b2545d680993ed97c",
+      "freshHash": "sha256:ed13425502a4a846128986f139892396f63c6bdda91f746b2545d680993ed97c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:1f8c8ca0f52ceea17bcac6c6a73357037e895b666b4004343a4cc2d55671626a",
+      "freshHash": "sha256:1f8c8ca0f52ceea17bcac6c6a73357037e895b666b4004343a4cc2d55671626a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:d0cce5f69559efbef6bf8872fb81af2c74c99f913fcdcde8319c18303eaa542d",
+      "freshHash": "sha256:d0cce5f69559efbef6bf8872fb81af2c74c99f913fcdcde8319c18303eaa542d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:96c4d8a9fdf774b746576a119856a7870efa0ed1b1980e38f2a8d5ec49324d14",
+      "freshHash": "sha256:96c4d8a9fdf774b746576a119856a7870efa0ed1b1980e38f2a8d5ec49324d14",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:32775645184ed9c1af8aa178e56495e49dc79459a9a7f39ab6ead3ae2a8f02bd",
+      "freshHash": "sha256:32775645184ed9c1af8aa178e56495e49dc79459a9a7f39ab6ead3ae2a8f02bd",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:2a64e96cb3636b4e34285164f0a589837b5907a903f680937fdc8aa82ae9545c",
+      "checklist": "sha256:3fec03c59e489a1de7048a9d6268d3fd543c34c5aacae01c959d40623df58fd0",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "This RACI grid has no numeric cells, so there are no numeric edges to align."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Task names and column heads are set flush left in their cells."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "No numbers appear, so comparable figures cannot differ in precision."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "No decimal values smaller than one appear anywhere in the table."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every header, key entry and cell letter is set horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No chart is present and no long category name needs shortening."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "No chart categories exist, and the type shown is a clean sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The key defines R, A, C and I; R/A only pairs two letters already defined."
+          }
+        },
+        "consulting": {
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "The table contains letters only, so no numeric right edges need checking."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Task text and the taupe column heads sit left-aligned in their cells."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "There are no figures in the cells, so precision is not at issue."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "No decimal smaller than one occurs in this table."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text in the key, headers and rows runs horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No chart or long category label is present."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "There is no chart category text, and the visible text is sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "R, A, C and I are all defined above; the R/A cells combine only those defined letters."
+          }
+        },
+        "editorial": {
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "There are no numeric entries in this RACI table."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Task labels and headers are aligned left in their columns."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "No numbers are shown, so precision cannot vary."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "The table holds no decimals at all."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text, including the key, is set horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Nothing here is a chart category, so there is no long name to shorten."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "No chart labels exist; the table typeface is sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "All four letters are spelled out in the key, so no abbreviation is invented to save space."
+          }
+        },
+        "midnight": {
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "No numeric cells exist in this dark-styled RACI table."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Task names and headers are left-aligned in their columns."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "No figures appear, so there is no precision to compare."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "There are no decimal numbers smaller than one."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels and key text run horizontally across the slide."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No chart categories are present, so no name needs shortening."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "There is no chart category text; the type is a sans serif face."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The key defines R, A, C and I, and R/A is only a pairing of two of them."
+          }
+        },
+        "neutral": {
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "There are no numbers in the cells, so alignment of numerics is not applicable."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Task text and gray headers are flush left."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "No numeric values are present to compare for precision."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "No decimals below one appear in the table."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every piece of text in the key and table is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "There is no chart category name that could be too long."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "No chart labels exist, and the visible type is sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "R, A, C and I are defined in the key; nothing new is coined for the cells."
+          }
+        },
+        "technical": {
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "This table has no numeric cells, so there is nothing to align."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Task names and headers are left-aligned in their columns."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "No numbers are present, so precision is not in question."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "No decimal values occur in any cell."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All header, key and cell text is set horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No chart categories exist, so there is no long category label."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "There are no chart labels, and the table text is a sans serif face."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The key establishes R, A, C and I; R/A uses only those established letters."
+          }
+        }
+      }
+    }
+  ]
 }

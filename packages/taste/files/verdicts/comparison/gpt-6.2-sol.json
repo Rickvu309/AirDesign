@@ -1,7 +1,7 @@
 {
   "block": "comparison",
   "definition": "sha256:c5fae97ab65021f70f210800f5f6609953b5da17cd4da0ca103534e1f1e3e07e",
-  "checklist": "sha256:e6dfe6fa9b2efbe8d2a8d64118e18e4b57d2cb95556eaa493061c0284f276689",
+  "checklist": "sha256:f4f0af4c89b36c5f5310b0a4f4addf2ac53a62d5ea898474e8df6c3044a614f8",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -57,10 +57,6 @@
         "answer": "yes",
         "evidence": "Build and Buy identify the subject of each list."
       },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "These lists belong to a corporate build-or-buy decision exhibit."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "Every bullet stops at its final word with no conjunction, comma or semicolon."
@@ -72,34 +68,6 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-black bullet text sits on white."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "This is a side-by-side decision list without a statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The evidence is in two option lists rather than a chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The headline is a business decision message."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The exhibit compares build and buy options without ONS chart styling."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The title is followed by options, with no chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The display compares sourcing choices."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a narrative choice comparison without IBCS reporting notation."
       },
       "header-contrast": {
         "answer": "yes",
@@ -155,10 +123,6 @@
         "answer": "yes",
         "evidence": "The serif subject heading introduces the three points below it."
       },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "These bullets are part of a corporate options comparison."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "List lines end in months, years, house or vendor without extra punctuation."
@@ -170,34 +134,6 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Navy text and dots are dark on white."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The content is a two-column list comparison without a chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Comparative facts appear as option bullets."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The heading introduces a business sourcing decision."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The exhibit has options and bullets without an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "There is no general-audience statistical subtitle below the savings headline."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Build and Buy compare decision options, without a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The savings sentence heads a narrative options comparison."
       },
       "header-contrast": {
         "answer": "yes",
@@ -253,10 +189,6 @@
         "answer": "yes",
         "evidence": "Build and Buy serve as lead-ins to the corresponding lists."
       },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The lists are for a business sourcing decision."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "Every bullet ends after its last content word."
@@ -268,34 +200,6 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Almost-black bullets and copy sit on cream."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "This block compares two textual option lists."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The finding introduces an options comparison without plotted marks."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The heading introduces a business decision exhibit."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "This is a two-column option comparison and has no ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The headline is followed by column rules and headings, with no statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exhibit compares costs and ownership choices."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The narrative build-or-buy list uses no IBCS reporting notation."
       },
       "header-contrast": {
         "answer": "yes",
@@ -351,10 +255,6 @@
         "answer": "yes",
         "evidence": "Each set of bullets follows the name of the option it describes."
       },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "These are business option bullets in a decision slide."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "Both columns omit trailing punctuation and conjunctions from every line."
@@ -366,34 +266,6 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-white bullet text sits on deep navy."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The two sets of text bullets are an options exhibit rather than statistical marks."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The title states a sourcing comparison over two written option lists."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "This is a corporate decision slide without an ONS chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The comparison uses narrative option lists."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "There is no statistical plot or subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The subject is a choice between building and buying."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The financial comparison uses narrative decision bullets without IBCS reporting notation."
       },
       "header-contrast": {
         "answer": "yes",
@@ -449,10 +321,6 @@
         "answer": "yes",
         "evidence": "One bold subject name introduces each list."
       },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The lists describe private business decisions."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "Every list line stops at a content word without trailing punctuation."
@@ -464,34 +332,6 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "The attribute text and bullet marks are almost black on white."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Only a two-column list is shown."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The finding is supported by a business options list instead of a statistical plot."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The title introduces a sourcing decision exhibit."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "There is no ONS chart in the exhibit."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "There is no separate statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The block compares sourcing options in text."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The comparison is presented as option bullets without an IBCS reporting format."
       },
       "header-contrast": {
         "answer": "yes",
@@ -547,10 +387,6 @@
         "answer": "yes",
         "evidence": "The subject names introduce the points below them."
       },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The lists compare business decision options."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "The lines end in words without semicolons, commas or conjunctions."
@@ -563,38 +399,275 @@
         "answer": "yes",
         "evidence": "Dark navy bullets and phrases appear on very pale blue-gray."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a two-column narrative comparison."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The content is a pair of business option lists."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The title is for a business sourcing decision without an ONS chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a two-column list without plotted ONS statistics."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The savings heading has no statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Build and Buy are decision alternatives in a list comparison."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "This is a narrative sourcing decision with no IBCS reporting notation."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The bold deep navy heading sits on the pale background."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:3be570b80c743da3bc4d378565cd1a063beb0e0b6ea27e664343a53a100a3a03",
+    "consulting": "sha256:c9c7bdee8144e5145fb16c0924ad1796cf173903251bdd64134e1c4f0d78f6aa",
+    "editorial": "sha256:71b0f39d346fde7a60cd018354ad426eccfa2b60281649896e0ab5bca3d74c14",
+    "midnight": "sha256:af62019f26ada08251cad2caf60cefcfeda347a4ec784149188b346fa4c380cb",
+    "neutral": "sha256:76c93fa24ef2088ed4056089422131b37a093cbf2843432736f2428a25ce5b27",
+    "technical": "sha256:fda10b5633ad95e31bafd6b90d3549b5d0165d533f84fc957586178970b4a990"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:22c69843c67117b310d3a590c8bb6f02be7cdf06ed5854ca1d2a5716f961125c",
+      "freshHash": "sha256:3be570b80c743da3bc4d378565cd1a063beb0e0b6ea27e664343a53a100a3a03",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 14
+    },
+    "consulting": {
+      "judgedHash": "sha256:1c9f2ae14b53359fd388708deca295ca8de07cf5a55246ab68d82244bc7494d0",
+      "freshHash": "sha256:c9c7bdee8144e5145fb16c0924ad1796cf173903251bdd64134e1c4f0d78f6aa",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 16
+    },
+    "editorial": {
+      "judgedHash": "sha256:e359b1ed76d0a022c11a520c36b91b40d4259197cfa8d61234e0dcd50aaed27b",
+      "freshHash": "sha256:71b0f39d346fde7a60cd018354ad426eccfa2b60281649896e0ab5bca3d74c14",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 21
+    },
+    "midnight": {
+      "judgedHash": "sha256:036e88c56437a4d99fd979b1622652e8a5756b9ac4614c5539a982ee01a0a106",
+      "freshHash": "sha256:af62019f26ada08251cad2caf60cefcfeda347a4ec784149188b346fa4c380cb",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00014467592592592592,
+      "maxChannelDelta": 26
+    },
+    "neutral": {
+      "judgedHash": "sha256:bb9798bb0e4c48b404611d1334634350e1d1c67bfb09fa93fbeacf88475de6cf",
+      "freshHash": "sha256:76c93fa24ef2088ed4056089422131b37a093cbf2843432736f2428a25ce5b27",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 22
+    },
+    "technical": {
+      "judgedHash": "sha256:fda10b5633ad95e31bafd6b90d3549b5d0165d533f84fc957586178970b4a990",
+      "freshHash": "sha256:fda10b5633ad95e31bafd6b90d3549b5d0165d533f84fc957586178970b4a990",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:c5fae97ab65021f70f210800f5f6609953b5da17cd4da0ca103534e1f1e3e07e",
+      "checklist": "sha256:e6dfe6fa9b2efbe8d2a8d64118e18e4b57d2cb95556eaa493061c0284f276689",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "These lists belong to a corporate build-or-buy decision exhibit."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "This is a side-by-side decision list without a statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The evidence is in two option lists rather than a chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The headline is a business decision message."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The exhibit compares build and buy options without ONS chart styling."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The title is followed by options, with no chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The display compares sourcing choices."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a narrative choice comparison without IBCS reporting notation."
+          }
+        },
+        "consulting": {
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "These bullets are part of a corporate options comparison."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The content is a two-column list comparison without a chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Comparative facts appear as option bullets."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The heading introduces a business sourcing decision."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The exhibit has options and bullets without an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "There is no general-audience statistical subtitle below the savings headline."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Build and Buy compare decision options, without a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The savings sentence heads a narrative options comparison."
+          }
+        },
+        "editorial": {
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The lists are for a business sourcing decision."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "This block compares two textual option lists."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The finding introduces an options comparison without plotted marks."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The heading introduces a business decision exhibit."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "This is a two-column option comparison and has no ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The headline is followed by column rules and headings, with no statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The exhibit compares costs and ownership choices."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The narrative build-or-buy list uses no IBCS reporting notation."
+          }
+        },
+        "midnight": {
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "These are business option bullets in a decision slide."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The two sets of text bullets are an options exhibit rather than statistical marks."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The title states a sourcing comparison over two written option lists."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "This is a corporate decision slide without an ONS chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The comparison uses narrative option lists."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "There is no statistical plot or subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The subject is a choice between building and buying."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The financial comparison uses narrative decision bullets without IBCS reporting notation."
+          }
+        },
+        "neutral": {
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The lists describe private business decisions."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "Only a two-column list is shown."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The finding is supported by a business options list instead of a statistical plot."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The title introduces a sourcing decision exhibit."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "There is no ONS chart in the exhibit."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "There is no separate statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The block compares sourcing options in text."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The comparison is presented as option bullets without an IBCS reporting format."
+          }
+        },
+        "technical": {
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The lists compare business decision options."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a two-column narrative comparison."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The content is a pair of business option lists."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The title is for a business sourcing decision without an ONS chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a two-column list without plotted ONS statistics."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The savings heading has no statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Build and Buy are decision alternatives in a list comparison."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "This is a narrative sourcing decision with no IBCS reporting notation."
+          }
+        }
+      }
+    }
+  ]
 }

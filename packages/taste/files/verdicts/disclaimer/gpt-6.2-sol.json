@@ -1,7 +1,7 @@
 {
   "block": "disclaimer",
   "definition": "sha256:da6521eaff59c018d30b969bb4968ea83623d3f75cef767816dbe3323145ee4a",
-  "checklist": "sha256:0394c62dee7710c714bf298f1d1a8eae643ec2b4cd54be292c98fc2f5824ae5b",
+  "checklist": "sha256:8b7225de1d73454a908864c75832e869fa74f8a330a270d30bd3c7ab53943e50",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -45,25 +45,9 @@
         "answer": "yes",
         "evidence": "The body repeats forward-looking statements and operating-cost estimates from the headings."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The block is two notices without a chart."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "There are no chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no horizontal bars to label."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No UK government chart appears in the notice."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "There is no technical figure in the disclaimer block."
       },
       "label-contrast": {
         "answer": "yes",
@@ -107,25 +91,9 @@
         "answer": "yes",
         "evidence": "Both notice paragraphs repeat their heading terminology."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "There is no chart text in the block."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The exhibit contains no chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No data bars appear."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The notices contain no UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "No technical figure accompanies the paragraphs within the block."
       },
       "label-contrast": {
         "answer": "yes",
@@ -169,25 +137,9 @@
         "answer": "yes",
         "evidence": "The headings use the same phrases forward-looking statements and operating-cost estimates as the notice body."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The notices include no chart labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "There are no plotted categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The rust-colored dividers are rules and there are no horizontal data bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The block features two notices without a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "There is no technical figure to label."
       },
       "label-contrast": {
         "answer": "yes",
@@ -231,25 +183,9 @@
         "answer": "yes",
         "evidence": "The paragraphs use the same names for the projections and operating-cost estimates as their headings."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The block has no chart labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart categories are shown."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no labeled horizontal data bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The dark exhibit has no UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The notices do not contain a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
@@ -293,25 +229,9 @@
         "answer": "yes",
         "evidence": "Both body paragraphs reuse the language of their respective headings."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The two paragraphs have no chart labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No plotted category names occur."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The only lines are separators and there are no data bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No UK government chart is part of the notice block."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "No technical figure is visible."
       },
       "label-contrast": {
         "answer": "yes",
@@ -355,30 +275,183 @@
         "answer": "yes",
         "evidence": "Forward-looking statements and operating-cost estimates are the terms used in both headings and paragraphs."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The block contains no chart text."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "There are no chart category labels."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no labeled horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The notice block does not contain a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The notices are prose without a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The bold navy headings contrast strongly with the blue-white canvas."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:14ca9d845ff99ca2cf3f8a92eca6c98a77714bbd1c38c9afa76ad61cd86cd1df",
+    "consulting": "sha256:7114ec90020a7e1540b2fe4df79ed92d9d4c47e6edc391cb724583fb55d75842",
+    "editorial": "sha256:a6878f5c9c77e6a3110ec5481b582093ed0b4295eea9d15bea704db419dcd93c",
+    "midnight": "sha256:b1a97a2ebecc4c39b3825077c0f62bc9b9b6e65835fd03b395dbdf3a0c244019",
+    "neutral": "sha256:1c30e6cb101d986baa5701f02234c8e8a347c822514779b0e77f95b451fc8908",
+    "technical": "sha256:60fe297bb415b2b34d82feb94dd1a0f3d131f7c76a04d2332ab24bb38af4cc5d"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:14ca9d845ff99ca2cf3f8a92eca6c98a77714bbd1c38c9afa76ad61cd86cd1df",
+      "freshHash": "sha256:14ca9d845ff99ca2cf3f8a92eca6c98a77714bbd1c38c9afa76ad61cd86cd1df",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:7114ec90020a7e1540b2fe4df79ed92d9d4c47e6edc391cb724583fb55d75842",
+      "freshHash": "sha256:7114ec90020a7e1540b2fe4df79ed92d9d4c47e6edc391cb724583fb55d75842",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:7f9c1ad7c1d0fefd19067e63ab4d5339705fbb370a708d66d7f721caf430edb4",
+      "freshHash": "sha256:a6878f5c9c77e6a3110ec5481b582093ed0b4295eea9d15bea704db419dcd93c",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 21
+    },
+    "midnight": {
+      "judgedHash": "sha256:f17aacb826175d1195bae426b0d142050825928becc5b257f6fa4b7c0b133b4e",
+      "freshHash": "sha256:b1a97a2ebecc4c39b3825077c0f62bc9b9b6e65835fd03b395dbdf3a0c244019",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 18
+    },
+    "neutral": {
+      "judgedHash": "sha256:7d579dd4c75297f2bebbc13039348269930ee112b5e5e177cc696b1fca0b8bd6",
+      "freshHash": "sha256:1c30e6cb101d986baa5701f02234c8e8a347c822514779b0e77f95b451fc8908",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 19
+    },
+    "technical": {
+      "judgedHash": "sha256:a47d578c52efd35b577878530404317598c47ad467e839656a1e3c8f082ac76b",
+      "freshHash": "sha256:60fe297bb415b2b34d82feb94dd1a0f3d131f7c76a04d2332ab24bb38af4cc5d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:da6521eaff59c018d30b969bb4968ea83623d3f75cef767816dbe3323145ee4a",
+      "checklist": "sha256:0394c62dee7710c714bf298f1d1a8eae643ec2b4cd54be292c98fc2f5824ae5b",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The block is two notices without a chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There are no chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No UK government chart appears in the notice."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "There is no technical figure in the disclaimer block."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "There is no chart text in the block."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The exhibit contains no chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The notices contain no UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "No technical figure accompanies the paragraphs within the block."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The notices include no chart labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There are no plotted categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The block features two notices without a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "There is no technical figure to label."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The block has no chart labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart categories are shown."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The dark exhibit has no UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The notices do not contain a technical figure."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The two paragraphs have no chart labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No plotted category names occur."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No UK government chart is part of the notice block."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "No technical figure is visible."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The block contains no chart text."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There are no chart category labels."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The notice block does not contain a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The notices are prose without a technical figure."
+          }
+        }
+      }
+    }
+  ]
 }

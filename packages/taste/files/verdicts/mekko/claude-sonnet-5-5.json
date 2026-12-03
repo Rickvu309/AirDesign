@@ -1,7 +1,7 @@
 {
   "block": "mekko",
   "definition": "sha256:d946dd6bb86e841ac23b5401f783df801070ba2a73ebc390568f00a908a73e55",
-  "checklist": "sha256:f52a60ba742480b839b8606976686f6bcb3a7ca8a7c45bb0b1678fba090e20fb",
+  "checklist": "sha256:30e04b1704611a3d70a31495b26f111c94c63e87b2db0e8e692e636449e8a22b",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -53,14 +53,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars; class names are centred under columns"
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure; no abbreviations"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White on dark navy, dark on pale blue, near-black class names and slate axis labels on white"
@@ -101,21 +93,9 @@
         "answer": "yes",
         "evidence": "Title states first class is most likely to survive, and 62% beats 41% and 25%"
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart (title is 9 words)"
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle names the population (Titanic passengers by ticket class and survival outcome) and the unit people; the event fixes the period and the source gives 1912"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
         "answer": "n/a",
@@ -125,25 +105,9 @@
         "answer": "yes",
         "evidence": "Near-black title and slate subtitle on white"
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit"
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -195,14 +159,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars"
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure; no abbreviations"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White on deep blue, dark on pale periwinkle, grey axis labels on white about 5.7:1"
@@ -243,21 +199,9 @@
         "answer": "yes",
         "evidence": "First class survival of 62% is the highest, as the title says"
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle names population, breakdown and unit people; the event and source fix the period"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
         "answer": "n/a",
@@ -267,25 +211,9 @@
         "answer": "yes",
         "evidence": "Dark title, grey subtitle about 5.7:1 on white"
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit"
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -337,14 +265,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars"
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure; no abbreviations"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White on dark brown, dark on tan about 9:1, warm grey axis labels on cream"
@@ -385,21 +305,9 @@
         "answer": "yes",
         "evidence": "First class survival of 62% is the highest, as the title says"
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle names population, breakdown and unit people; the event and source fix the period"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
         "answer": "n/a",
@@ -409,25 +317,9 @@
         "answer": "yes",
         "evidence": "Near-black title, warm grey subtitle on cream"
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit"
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -479,14 +371,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars"
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure; no abbreviations"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark on light periwinkle, white on dark slate, white and light grey on dark navy"
@@ -527,21 +411,9 @@
         "answer": "yes",
         "evidence": "First class survival of 62% is the highest, as the title says"
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle names population, breakdown and unit people; the event and source fix the period"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
         "answer": "n/a",
@@ -551,25 +423,9 @@
         "answer": "yes",
         "evidence": "White title and light blue-grey subtitle on dark navy"
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit"
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -621,14 +477,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars"
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure; no abbreviations"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White on dark blue, dark on pale blue, grey axis labels on white about 5.7:1"
@@ -669,21 +517,9 @@
         "answer": "yes",
         "evidence": "First class survival of 62% is the highest, as the title says"
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle names population, breakdown and unit people; the event and source fix the period"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
         "answer": "n/a",
@@ -693,25 +529,9 @@
         "answer": "yes",
         "evidence": "Near-black title, grey subtitle about 5.7:1 on white"
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit"
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -763,14 +583,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars"
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure in the rule's sense; no abbreviations"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White on navy, dark on pale blue-grey, slate axis labels on near-white"
@@ -811,21 +623,9 @@
         "answer": "yes",
         "evidence": "First class survival of 62% is the highest, as the title says"
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle names population, breakdown and unit people; the event and source fix the period"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
         "answer": "n/a",
@@ -835,30 +635,303 @@
         "answer": "yes",
         "evidence": "Dark title and slate subtitle on near-white"
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit"
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
       },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate on near-white above 7:1"
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:590c7b499a9b2531c2a279b8a1aef128a15a70c6a2f151f1e59a159349eb6252",
+    "consulting": "sha256:db926d4c332e581618cdba7d68f9132eb6d66619d657b7443e14e0453f8f51eb",
+    "editorial": "sha256:0e912e4ec7d5a746028f6097e84a6662d46a7ac865088dd2f02636e6a9805c38",
+    "midnight": "sha256:02ac901050e22a92cb70a24c25a0a78241dde4d4d24d46eb103095b70ef980a2",
+    "neutral": "sha256:7ffefe8397baf984b67ca3515390dba36b6f57dcfbb5c42439f4f0304324df96",
+    "technical": "sha256:f38c0d50c775ae8748bfc1006f9b8a6e79eca90ce237e7439fefde0b9e5a1462"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:590c7b499a9b2531c2a279b8a1aef128a15a70c6a2f151f1e59a159349eb6252",
+      "freshHash": "sha256:590c7b499a9b2531c2a279b8a1aef128a15a70c6a2f151f1e59a159349eb6252",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:db926d4c332e581618cdba7d68f9132eb6d66619d657b7443e14e0453f8f51eb",
+      "freshHash": "sha256:db926d4c332e581618cdba7d68f9132eb6d66619d657b7443e14e0453f8f51eb",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:90bb74cc7b5bcde89d1639591c73298d32000e8471be3ce9b084a7945842f2d1",
+      "freshHash": "sha256:0e912e4ec7d5a746028f6097e84a6662d46a7ac865088dd2f02636e6a9805c38",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "midnight": {
+      "judgedHash": "sha256:0bec86feda3965829996aafd8c712c8938f189c35ce0a03f4c6e10ef9cf08f02",
+      "freshHash": "sha256:02ac901050e22a92cb70a24c25a0a78241dde4d4d24d46eb103095b70ef980a2",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    },
+    "neutral": {
+      "judgedHash": "sha256:42ab44205857431deffcabd70c07f3767f081035152f19ca243cbf434d3868d4",
+      "freshHash": "sha256:7ffefe8397baf984b67ca3515390dba36b6f57dcfbb5c42439f4f0304324df96",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    },
+    "technical": {
+      "judgedHash": "sha256:1dece0cb18c56aec54ab6e9df1e6386034058f58d995ea1a6ce2fe7c3b8ac923",
+      "freshHash": "sha256:f38c0d50c775ae8748bfc1006f9b8a6e79eca90ce237e7439fefde0b9e5a1462",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00024112654320987653,
+      "maxChannelDelta": 19
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:d946dd6bb86e841ac23b5401f783df801070ba2a73ebc390568f00a908a73e55",
+      "checklist": "sha256:f52a60ba742480b839b8606976686f6bcb3a7ca8a7c45bb0b1678fba090e20fb",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure; no abbreviations"
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart (title is 9 words)"
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram"
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit"
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          }
+        },
+        "consulting": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure; no abbreviations"
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram"
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit"
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          }
+        },
+        "editorial": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure; no abbreviations"
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram"
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit"
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          }
+        },
+        "midnight": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure; no abbreviations"
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram"
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit"
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          }
+        },
+        "neutral": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure; no abbreviations"
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram"
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit"
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          }
+        },
+        "technical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure in the rule's sense; no abbreviations"
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram"
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit"
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          }
+        }
+      }
+    }
+  ]
 }

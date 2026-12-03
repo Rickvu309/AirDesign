@@ -1,7 +1,7 @@
 {
   "block": "progress-bars",
   "definition": "sha256:9a1f79dad720dbe853188d3e9bb7a6db245dde28724a0dea47c5a9e0fca3d12b",
-  "checklist": "sha256:b5b2934fa4b833a6556de4404dc30281aeb28a063aff00e36e5fe3a01ad75237",
+  "checklist": "sha256:10e82a71ac74b9f479130bb5813d823822676c85f1ae0d5dcd567b6e0b0deccb",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -45,25 +45,9 @@
         "answer": "yes",
         "evidence": "Headline matches bars: own operations at 72 of 90 versus materials at 14 of 60."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline is 10 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with the subject, renewable power, and its status."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure (progress against targets), coverage (group-wide) and period (end of FY26)."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -89,41 +73,9 @@
         "answer": "yes",
         "evidence": "All labels end at the same right edge, about x=1009."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only FY26 appears, in the subtitle, not invented for a label."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Values sit to the right of the bar ends, outside the track."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No vertical columns."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negative values."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Values are two or three digits, such as 14% and 100%."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -167,25 +119,9 @@
         "answer": "yes",
         "evidence": "States the finding that renewables are near target and materials far behind, which the bars show."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Headline has 10 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key subject comes first."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle names the measure, group-wide coverage and end of FY26."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -211,41 +147,9 @@
         "answer": "yes",
         "evidence": "Labels share a right edge at about x=1009."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif labels."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only FY26 in the subtitle."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black labels on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Values are to the right of the bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "At most three digits."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -289,25 +193,9 @@
         "answer": "yes",
         "evidence": "Title states the finding visible in the bars."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "10 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Starts with the key subject."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle covers measure, group-wide coverage and end of FY26."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -333,41 +221,9 @@
         "answer": "yes",
         "evidence": "Right edges align at x of about 1009."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif labels."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only FY26 in the subtitle."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels on cream."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Values sit right of the bar ends."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance mark."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Values up to three digits."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -411,25 +267,9 @@
         "answer": "yes",
         "evidence": "Title states the finding the bars show."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "10 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key subject first."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle names the measure, group-wide coverage and end of FY26."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -455,41 +295,9 @@
         "answer": "yes",
         "evidence": "Right edges align near x=1009."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only FY26 in the subtitle."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White labels on dark navy."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Values are right of the bar ends."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Up to three digits."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -533,25 +341,9 @@
         "answer": "yes",
         "evidence": "Title states the visible finding."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "10 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key subject first."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, group-wide coverage and end of FY26."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -577,41 +369,9 @@
         "answer": "yes",
         "evidence": "Labels share a right edge near x=1009."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only FY26 in the subtitle."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Values are right of the bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Values at most three digits."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -655,25 +415,9 @@
         "answer": "yes",
         "evidence": "Title states the finding the bars show."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "10 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key subject first."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle covers measure, group-wide coverage and end of FY26."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -699,46 +443,375 @@
         "answer": "yes",
         "evidence": "Right edges align near x=1009."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only FY26 in the subtitle."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels on near-white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Values lie right of the bar ends."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "At most three digits."
       },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Dark values and slate targets on near-white pass."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:9ef029c45bebdbe289a53bbe6dc1e03fa72ea938ab7d483920ae4697bd3c682d",
+    "consulting": "sha256:bc8a5d9d70deb841f6ec67cfe79542f30a1985292fa96ff8545321894c3b7c0c",
+    "editorial": "sha256:7ab265f5d650b5f4f7cb0808bc72e4212f51e356a0012dffdd463879ad0fe9a7",
+    "midnight": "sha256:e3753951a8b90a58aca8536ac2680501a529befbf73a25f9e7901a76c66ec5a2",
+    "neutral": "sha256:4d85ebf017191fe0ebe203906cd3f22334d5d28974d1a559a0db933f1d96ced8",
+    "technical": "sha256:fec4336a1a94138342dfb5fbf90627a19f8a86d4432f27a8c83dd7172c9db97f"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:9ef029c45bebdbe289a53bbe6dc1e03fa72ea938ab7d483920ae4697bd3c682d",
+      "freshHash": "sha256:9ef029c45bebdbe289a53bbe6dc1e03fa72ea938ab7d483920ae4697bd3c682d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:bc8a5d9d70deb841f6ec67cfe79542f30a1985292fa96ff8545321894c3b7c0c",
+      "freshHash": "sha256:bc8a5d9d70deb841f6ec67cfe79542f30a1985292fa96ff8545321894c3b7c0c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:efcfeb5e7d47f4a6dec5dc4c27b38a2f4dfa96725d533654a1811c66235b1812",
+      "freshHash": "sha256:7ab265f5d650b5f4f7cb0808bc72e4212f51e356a0012dffdd463879ad0fe9a7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "midnight": {
+      "judgedHash": "sha256:4a3969901c8af079eab0dddb076ff891813c8650e840c5cb875393cc6837f37b",
+      "freshHash": "sha256:e3753951a8b90a58aca8536ac2680501a529befbf73a25f9e7901a76c66ec5a2",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00014467592592592592,
+      "maxChannelDelta": 19
+    },
+    "neutral": {
+      "judgedHash": "sha256:193081e3d2a24c848c0e6f5f35019e6af26fd355053d91dcedc046defd2a3fb5",
+      "freshHash": "sha256:4d85ebf017191fe0ebe203906cd3f22334d5d28974d1a559a0db933f1d96ced8",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    },
+    "technical": {
+      "judgedHash": "sha256:14cf1fb722fcc39f26cc54ee8f810986229728fa9d07a83a2e57f8418ae4343b",
+      "freshHash": "sha256:fec4336a1a94138342dfb5fbf90627a19f8a86d4432f27a8c83dd7172c9db97f",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00019290123456790122,
+      "maxChannelDelta": 26
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:9a1f79dad720dbe853188d3e9bb7a6db245dde28724a0dea47c5a9e0fca3d12b",
+      "checklist": "sha256:b5b2934fa4b833a6556de4404dc30281aeb28a063aff00e36e5fe3a01ad75237",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline is 10 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with the subject, renewable power, and its status."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS financial exhibit."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Labels are sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only FY26 appears, in the subtitle, not invented for a label."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Values sit to the right of the bar ends, outside the track."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "No vertical columns."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "No negative values."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Values are two or three digits, such as 14% and 100%."
+          }
+        },
+        "consulting": {
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Headline has 10 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Key subject comes first."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif labels."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only FY26 in the subtitle."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Values are to the right of the bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "No columns."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "No negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "At most three digits."
+          }
+        },
+        "editorial": {
+          "header-length": {
+            "answer": "yes",
+            "evidence": "10 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Starts with the key subject."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif labels."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only FY26 in the subtitle."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Values sit right of the bar ends."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "No columns."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "No variance mark."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "No negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Values up to three digits."
+          }
+        },
+        "midnight": {
+          "header-length": {
+            "answer": "yes",
+            "evidence": "10 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Key subject first."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only FY26 in the subtitle."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Values are right of the bar ends."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "No columns."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "No negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Up to three digits."
+          }
+        },
+        "neutral": {
+          "header-length": {
+            "answer": "yes",
+            "evidence": "10 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Key subject first."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only FY26 in the subtitle."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Values are right of the bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "No columns."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "No negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Values at most three digits."
+          }
+        },
+        "technical": {
+          "header-length": {
+            "answer": "yes",
+            "evidence": "10 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Key subject first."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only FY26 in the subtitle."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Values lie right of the bar ends."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "No columns."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "No negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "At most three digits."
+          }
+        }
+      }
+    }
+  ]
 }

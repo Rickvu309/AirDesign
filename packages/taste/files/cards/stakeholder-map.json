@@ -72,6 +72,7 @@
     {
       "id": "stake-marks-keyed",
       "rule": "If fill, border or line style carries a meaning (interviewed, stance, strength of tie), does a key on the slide say what each means?",
+      "when": "fill, border or line styles that carry meaning",
       "source": {
         "id": "C4C",
         "section": "Elements and General / meaning of shapes and colours; Deloitte keys interviewed against not interviewed"

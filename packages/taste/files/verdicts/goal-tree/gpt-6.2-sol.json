@@ -1,7 +1,7 @@
 {
   "block": "goal-tree",
   "definition": "sha256:75610edfa1bca51020d2cbd4617604539f0c900efc4c7fb496b59fe9be61749f",
-  "checklist": "sha256:b17f17e73720bbdf2e2bb61834be75b15a85613a389fafa80e4126952ced6c99",
+  "checklist": "sha256:52c23b5c0e535232df5ce550fda5f141870fe88fc988d49e74ecded9dea541d0",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -37,97 +37,9 @@
         "answer": "yes",
         "evidence": "The cards use the words target and now to show both figures, including 35 GWh/yr versus 40 GWh/yr for store power."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "The boxes name operating-cost goals in a goal tree rather than entities in an architecture diagram."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The cards are goals and sub-goals, so there are no C4 node types to identify."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The cards explain business targets and do not represent C4 elements with responsibilities."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "The nodes cover cost and usage measures, with no C4 container or component."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The blue outline distinguishes the root of a goal hierarchy, outside the C4 key requirement."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "The plus and multiplication joins combine sub-goals. The exhibit has no BPMN gateways."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Pale card fills and a blue root outline appear in a goal tree with no C4 node categories."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "The root and sub-goal headings and body text use near-black lettering on very pale gray cards."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each bold goal and its measure share a card, and the operation signs sit on the joins they describe."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The card headed Reduce cost of empty return trips uses Empty return trips for its measure, and the parent and root similarly name logistics costs and operating costs."
-      },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The words label goal-tree cards rather than chart marks or axes."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Long phrases such as Reduce cost of empty return trips are goal names in a diagram, with no chart categories."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The wide card rectangles contain goal text and do not encode values as horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The operating-cost goal tree is neither a chart nor marked as a UK government exhibit."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "This is a business goal tree; GWh/yr and €/kWh appear as measurement units, with no technical figure labels to check against prose."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Goal labels and join symbols use dark ink over pale gray or white, and the balancing label is dark slate on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The euro amounts are printed inside goal cards and there are no IBCS bars or bar-end labels."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The three columns organize goal levels and contain no IBCS columns encoding values by height."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The target and now values are written in the cards, without IBCS variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The thin lines are hierarchy connectors and carry no IBCS line-series points."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The goal tree gives positive costs, prices and other measures and is outside the IBCS scope."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The figures such as €48M and 40 GWh/yr belong to goal cards, with no IBCS chart."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "The euro amounts, energy figures and trip metrics are dark on pale gray, and the 97% floor is dark slate on white."
       }
     },
     "consulting": {
@@ -159,97 +71,9 @@
         "answer": "yes",
         "evidence": "The tree spells out target and now on every card, including target €25M and now €28M for overhead."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "The named cards form an operating-cost breakdown, outside the architecture-diagram scope."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The root and descendants describe operating costs, with no C4 entities to type."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Content such as Reduce store power use describes a measured goal outside a C4 system model."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "The power and trip leaves represent business measures, with no C4 containers or components."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The rectangular cards and framed root show a goal hierarchy outside the C4 diagram-key rule."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "The branches are additive and multiplicative joins of metrics, with no BPMN gateways."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "The gray fills and blue root frame style a goal tree with no C4 colour categories."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Headings and measure lines use deep navy on light gray across the root and all seven descendants."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Loaded trips and empty return trips have separate named cards beside their own plus signs, with their figures inside."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The loaded-trip heading and its measure line both call the item loaded trips, as the energy and overhead cards repeat their cost terms."
-      },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "Text appears in diagram cards and on joins, with no chart labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Reduce cost of loaded trips is a goal heading, and the slide has no chart category names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The light gray boxes wrap titles and measures and are not horizontal data bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The euro-denominated cost tree is a business diagram with no UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The business goal tree expresses power and cost in standard measurement units, outside the technical-figure abbreviation rule."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The navy goal names are strongly contrasted with the light gray cards, and the darker gray balancing label sits on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The displayed amounts belong to goal nodes, with no horizontal IBCS bar ends."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The vertical positions group siblings and there are no IBCS columns with outside labels."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "Differences can be read from the pairs of written values, and the diagram contains no IBCS variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The orthogonal lines join goal levels, with no IBCS line chart or labeled data points."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The goal tree shows current and target magnitudes and no negative labels in an IBCS exhibit."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Values such as €0.20/kWh and 2.1M empty miles appear as card text outside an IBCS chart."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "The numeric text is dark navy on the light gray cards and the shelf availability percentage is dark gray on white."
       }
     },
     "editorial": {
@@ -281,97 +105,9 @@
         "answer": "yes",
         "evidence": "Every goal writes out target and now, including the energy-cost comparison of €7M with €12M."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "The cream cards depict goals in a cost tree, outside the architecture-diagram naming rule."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The boxes are business objectives and there are no C4 nodes to classify."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The branches explain how costs break down, with no C4 node responsibilities."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Store power and unit price are measures in the energy branch, without any C4 component or container."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The outlined cost root and its flat children are part of a goal tree, outside the C4 shape-key requirement."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "The branching strokes around the plus and multiplication signs connect goals and contain no BPMN decision gateways."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "The muted beige cards and rust frame are used in a business goal diagram with no C4 colour semantics."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black headings and figures sit against light beige throughout the eight cards."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The card for empty return trips contains its own cost and mileage figures, and the card immediately above contains the loaded-trip figures."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The logistics card uses logistics cost again in its accompanying measure line, and both trip cards repeat their respective trip names."
-      },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The visible labels name goal-tree nodes and operations, with no chart labels present."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The longer text such as Reduce cost of empty return trips is a node heading, with no chart categories to shorten."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The beige rectangles group text and the tree has no horizontal bars with category labels."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The slide presents an operating-cost hierarchy and has no UK government chart categories."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Aside from standard unit notation such as GWh/yr, the slide uses business goal headings and is outside the technical-figure requirement."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The node headings and join signs are near-black on light beige or cream, and the balancing label is dark brown on cream."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "None of the horizontal connections is an IBCS data bar and no values sit at a bar end."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The left, middle and right positions represent levels of goals, with no IBCS columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "Values such as €11M and €13M are paired as text and there is no IBCS variance mark."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Right-angled lines show the ancestry of goals, with no IBCS data series or point values."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The values show positive target and current magnitudes in a non-IBCS goal tree."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The cost and energy figures are annotations on a goal hierarchy outside the IBCS chart rule."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "The card amounts and units are in near-black on beige, and 97% in the footer is dark brown on cream."
       }
     },
     "midnight": {
@@ -403,97 +139,9 @@
         "answer": "yes",
         "evidence": "White text spells out both target and now on each card, including the €5M and €7M empty-return costs."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "The navy cards are labeled cost goals in a goal tree rather than architecture nodes."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The hierarchy contains objectives and measures and has no entities typed by C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The cards state numeric business goals and no card represents an element of a C4 model."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "The branches list energy, logistics and overhead measures, with no C4 components or containers."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The outline highlights the top business goal, with no C4 shapes or border meanings requiring a key."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "The visible forks decompose operating costs and contain no BPMN gateways."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Dark blue fills and the brighter root outline distinguish parts of a goal hierarchy outside C4."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-white goal titles and numeric lines stand against deep navy inside every card."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each light heading is immediately above its figures inside the same dark card, and each plus or multiplication sign sits on its corresponding branch."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The label Reduce overhead costs and the line Annual overhead cost share the same overhead-cost term, as do the other cost headings and their descriptions."
-      },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The layout consists of goal labels on cards and operators on connections, without a chart."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The diagram has no chart categories. Even the long empty-return heading names a goal card."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The navy boxes contain goals rather than serving as horizontal data bars with external labels."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "It is a goal hierarchy without any UK government chart category labels."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The operating-cost hierarchy uses ordinary business terms and unit notation, with no technical figure to check against prose."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White headings and operators contrast against dark navy, and the light slate Balancing measure label sits on the darker slide background."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The values are lines of text on goal cards and do not belong to IBCS bar ends."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The columns position generations of goal nodes and contain no vertical IBCS bars."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The target and current values appear in sentences rather than beside any IBCS variance mark."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The slate connectors join parents and children, with no IBCS line-chart points."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The cost-goal cards show positive quantities and the diagram is outside IBCS scope."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The units, euros and percentages are measures in a goal diagram, with no IBCS chart."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "The numeric values in the cards are near-white on dark navy and the 97% footer value is light slate on a deeper navy."
       }
     },
     "neutral": {
@@ -525,97 +173,9 @@
         "answer": "yes",
         "evidence": "Target and now precede the numeric values throughout, including €0.20/kWh target and €0.30/kWh now."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "The cards name financial and usage goals, and the diagram is a goal hierarchy rather than architecture."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The business goals have no C4 node types."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The text describes targets for costs and usage, outside the C4 node-responsibility rule."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "The rectangles represent measured goals and none is a C4 container or component."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The outlined root and plain rectangular descendants are goal-hierarchy cards outside the C4 key requirement."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "The only forks are cost-decomposition joins identified by arithmetic signs. There are no BPMN gateways."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "The pale gray cards and blue root border are visual treatments of a non-C4 tree."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "The text in all eight cards is near-black against very light gray."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The overhead title sits with its annual cost figures in the bottom middle card, and other labels are attached to their subjects in the same way."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The root repeats operating costs and the energy card repeats energy cost in the measure lines, using the same terms as their headings."
-      },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "All visible wording belongs to goal nodes or the balancing note, with no chart labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The text about empty return trips identifies a goal, and there are no chart category names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The gray card widths serve the layout and the diagram has no horizontal data bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The slide shows an operating-cost goal tree and no UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "GWh/yr and €/kWh qualify quantities in this business goal tree, which has no technical figure labels."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black headings and arithmetic signs are on pale gray or white, and the balancing label is dark gray on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The numeric amounts are inside node boxes and there are no IBCS bar-end labels."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The three visual columns are positions in the hierarchy and do not contain IBCS data columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The slide gives comparisons such as €5M target and €7M now in text, with no IBCS variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The lines connect levels of goals and there is no IBCS line series with labeled observations."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The slide is outside IBCS scope and gives positive cost and usage figures."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The euro amounts and percentages are annotations on a goal tree, with no IBCS chart."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Values such as €48M and 35 GWh/yr use near-black on light gray, and the 97% availability value is dark gray on white."
       }
     },
     "technical": {
@@ -647,98 +207,611 @@
         "answer": "yes",
         "evidence": "The cards use explicit target and now wording, such as target 35 GWh/yr and now 40 GWh/yr for store use."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "The named cards show a hierarchy of cost goals, with no architecture diagram."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The rectangles contain business goals and no C4 node types are in scope."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The cards explain targets for the cost breakdown, outside the C4 responsibility rule."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "The nodes are quantities to change and none represents a C4 container or component."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The bordered root and shaded sub-goals indicate a goal hierarchy outside C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "The branch joins show arithmetic operations and do not represent BPMN gateways."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Pale blue card fills and a blue frame style the goal tree, which has no C4 node colours."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "The goal titles and target and current lines use very dark navy against pale blue inside the cards."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The target and current prices sit within Lower the energy unit price and the power-use values sit within the separate card above it."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The text beneath the two trip headings uses loaded trips and empty return trips, matching their headings."
-      },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The slide contains goal-card headings and join symbols, with no chart labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The long empty-return wording names a goal rather than a category in a chart."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The blue-tinted boxes hold text and the slide has no horizontal chart bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The operating-cost hierarchy includes no UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a business goal tree. The shortened strings in the energy leaves are unit notation within the values."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The headings and join symbols use dark navy on pale surfaces, and the Balancing measure label is dark slate on the very light slide background."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The currency values appear in goal cards, with no outside labels on horizontal IBCS bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The aligned cards form hierarchical levels and the slide contains no IBCS value columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The price and cost changes are conveyed by written pairs, with no IBCS variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The connecting lines show dependencies within the goal tree and contain no IBCS line-chart points."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The goal cards use positive magnitudes in a diagram outside the IBCS exhibit requirement."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The amounts, rates and mileage are targets and current values on goal cards, without an IBCS chart."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "The numeric details on pale blue cards are dark navy, and the 97% figure is dark slate against the even lighter slide."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:6f33b393bb233ce1f3d46ab0984fb022e6f1ce40068e5966ee11b3d1ceb5d972",
+    "consulting": "sha256:6104a15f05fd7a792073aae15a1b9e24d8ed5ea15a1b69f71181b87d83fed5a5",
+    "editorial": "sha256:8ca5f1367d1b472d6bad5a187812f5f80900d761214d2237468f735f5e715131",
+    "midnight": "sha256:26af6f626ea5a35b9a422f8caec8a85a6beb4bb89b255e53e34a5065e8e3f2e8",
+    "neutral": "sha256:33b2d53ca6a9cac014db21c6d599cf516d114fd2db79114677b473e9ee2e6afc",
+    "technical": "sha256:6eff5bb47f709cd06ff433468b7ea5a942fd7994160a7671a3dd166a6fc74b5b"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:6f33b393bb233ce1f3d46ab0984fb022e6f1ce40068e5966ee11b3d1ceb5d972",
+      "freshHash": "sha256:6f33b393bb233ce1f3d46ab0984fb022e6f1ce40068e5966ee11b3d1ceb5d972",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:6104a15f05fd7a792073aae15a1b9e24d8ed5ea15a1b69f71181b87d83fed5a5",
+      "freshHash": "sha256:6104a15f05fd7a792073aae15a1b9e24d8ed5ea15a1b69f71181b87d83fed5a5",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:8ca5f1367d1b472d6bad5a187812f5f80900d761214d2237468f735f5e715131",
+      "freshHash": "sha256:8ca5f1367d1b472d6bad5a187812f5f80900d761214d2237468f735f5e715131",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:26af6f626ea5a35b9a422f8caec8a85a6beb4bb89b255e53e34a5065e8e3f2e8",
+      "freshHash": "sha256:26af6f626ea5a35b9a422f8caec8a85a6beb4bb89b255e53e34a5065e8e3f2e8",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:33b2d53ca6a9cac014db21c6d599cf516d114fd2db79114677b473e9ee2e6afc",
+      "freshHash": "sha256:33b2d53ca6a9cac014db21c6d599cf516d114fd2db79114677b473e9ee2e6afc",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:6eff5bb47f709cd06ff433468b7ea5a942fd7994160a7671a3dd166a6fc74b5b",
+      "freshHash": "sha256:6eff5bb47f709cd06ff433468b7ea5a942fd7994160a7671a3dd166a6fc74b5b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:75610edfa1bca51020d2cbd4617604539f0c900efc4c7fb496b59fe9be61749f",
+      "checklist": "sha256:b17f17e73720bbdf2e2bb61834be75b15a85613a389fafa80e4126952ced6c99",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "The boxes name operating-cost goals in a goal tree rather than entities in an architecture diagram."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The cards are goals and sub-goals, so there are no C4 node types to identify."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The cards explain business targets and do not represent C4 elements with responsibilities."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "The nodes cover cost and usage measures, with no C4 container or component."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The blue outline distinguishes the root of a goal hierarchy, outside the C4 key requirement."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "The plus and multiplication joins combine sub-goals. The exhibit has no BPMN gateways."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Pale card fills and a blue root outline appear in a goal tree with no C4 node categories."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each bold goal and its measure share a card, and the operation signs sit on the joins they describe."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The card headed Reduce cost of empty return trips uses Empty return trips for its measure, and the parent and root similarly name logistics costs and operating costs."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The words label goal-tree cards rather than chart marks or axes."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Long phrases such as Reduce cost of empty return trips are goal names in a diagram, with no chart categories."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The wide card rectangles contain goal text and do not encode values as horizontal bars."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The operating-cost goal tree is neither a chart nor marked as a UK government exhibit."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "This is a business goal tree; GWh/yr and €/kWh appear as measurement units, with no technical figure labels to check against prose."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Goal labels and join symbols use dark ink over pale gray or white, and the balancing label is dark slate on white."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The euro amounts are printed inside goal cards and there are no IBCS bars or bar-end labels."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The three columns organize goal levels and contain no IBCS columns encoding values by height."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The target and now values are written in the cards, without IBCS variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The thin lines are hierarchy connectors and carry no IBCS line-series points."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The goal tree gives positive costs, prices and other measures and is outside the IBCS scope."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The figures such as €48M and 40 GWh/yr belong to goal cards, with no IBCS chart."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The euro amounts, energy figures and trip metrics are dark on pale gray, and the 97% floor is dark slate on white."
+          }
+        },
+        "consulting": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "The named cards form an operating-cost breakdown, outside the architecture-diagram scope."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The root and descendants describe operating costs, with no C4 entities to type."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Content such as Reduce store power use describes a measured goal outside a C4 system model."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "The power and trip leaves represent business measures, with no C4 containers or components."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The rectangular cards and framed root show a goal hierarchy outside the C4 diagram-key rule."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "The branches are additive and multiplicative joins of metrics, with no BPMN gateways."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "The gray fills and blue root frame style a goal tree with no C4 colour categories."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Loaded trips and empty return trips have separate named cards beside their own plus signs, with their figures inside."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The loaded-trip heading and its measure line both call the item loaded trips, as the energy and overhead cards repeat their cost terms."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "Text appears in diagram cards and on joins, with no chart labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Reduce cost of loaded trips is a goal heading, and the slide has no chart category names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The light gray boxes wrap titles and measures and are not horizontal data bars."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The euro-denominated cost tree is a business diagram with no UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The business goal tree expresses power and cost in standard measurement units, outside the technical-figure abbreviation rule."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The navy goal names are strongly contrasted with the light gray cards, and the darker gray balancing label sits on white."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The displayed amounts belong to goal nodes, with no horizontal IBCS bar ends."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The vertical positions group siblings and there are no IBCS columns with outside labels."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "Differences can be read from the pairs of written values, and the diagram contains no IBCS variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The orthogonal lines join goal levels, with no IBCS line chart or labeled data points."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The goal tree shows current and target magnitudes and no negative labels in an IBCS exhibit."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Values such as €0.20/kWh and 2.1M empty miles appear as card text outside an IBCS chart."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The numeric text is dark navy on the light gray cards and the shelf availability percentage is dark gray on white."
+          }
+        },
+        "editorial": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "The cream cards depict goals in a cost tree, outside the architecture-diagram naming rule."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The boxes are business objectives and there are no C4 nodes to classify."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The branches explain how costs break down, with no C4 node responsibilities."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Store power and unit price are measures in the energy branch, without any C4 component or container."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The outlined cost root and its flat children are part of a goal tree, outside the C4 shape-key requirement."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "The branching strokes around the plus and multiplication signs connect goals and contain no BPMN decision gateways."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "The muted beige cards and rust frame are used in a business goal diagram with no C4 colour semantics."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The card for empty return trips contains its own cost and mileage figures, and the card immediately above contains the loaded-trip figures."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The logistics card uses logistics cost again in its accompanying measure line, and both trip cards repeat their respective trip names."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The visible labels name goal-tree nodes and operations, with no chart labels present."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The longer text such as Reduce cost of empty return trips is a node heading, with no chart categories to shorten."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The beige rectangles group text and the tree has no horizontal bars with category labels."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The slide presents an operating-cost hierarchy and has no UK government chart categories."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Aside from standard unit notation such as GWh/yr, the slide uses business goal headings and is outside the technical-figure requirement."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The node headings and join signs are near-black on light beige or cream, and the balancing label is dark brown on cream."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "None of the horizontal connections is an IBCS data bar and no values sit at a bar end."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The left, middle and right positions represent levels of goals, with no IBCS columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "Values such as €11M and €13M are paired as text and there is no IBCS variance mark."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Right-angled lines show the ancestry of goals, with no IBCS data series or point values."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The values show positive target and current magnitudes in a non-IBCS goal tree."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The cost and energy figures are annotations on a goal hierarchy outside the IBCS chart rule."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The card amounts and units are in near-black on beige, and 97% in the footer is dark brown on cream."
+          }
+        },
+        "midnight": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "The navy cards are labeled cost goals in a goal tree rather than architecture nodes."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The hierarchy contains objectives and measures and has no entities typed by C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The cards state numeric business goals and no card represents an element of a C4 model."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "The branches list energy, logistics and overhead measures, with no C4 components or containers."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The outline highlights the top business goal, with no C4 shapes or border meanings requiring a key."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "The visible forks decompose operating costs and contain no BPMN gateways."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Dark blue fills and the brighter root outline distinguish parts of a goal hierarchy outside C4."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each light heading is immediately above its figures inside the same dark card, and each plus or multiplication sign sits on its corresponding branch."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The label Reduce overhead costs and the line Annual overhead cost share the same overhead-cost term, as do the other cost headings and their descriptions."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The layout consists of goal labels on cards and operators on connections, without a chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The diagram has no chart categories. Even the long empty-return heading names a goal card."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The navy boxes contain goals rather than serving as horizontal data bars with external labels."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "It is a goal hierarchy without any UK government chart category labels."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The operating-cost hierarchy uses ordinary business terms and unit notation, with no technical figure to check against prose."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White headings and operators contrast against dark navy, and the light slate Balancing measure label sits on the darker slide background."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The values are lines of text on goal cards and do not belong to IBCS bar ends."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The columns position generations of goal nodes and contain no vertical IBCS bars."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The target and current values appear in sentences rather than beside any IBCS variance mark."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The slate connectors join parents and children, with no IBCS line-chart points."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The cost-goal cards show positive quantities and the diagram is outside IBCS scope."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The units, euros and percentages are measures in a goal diagram, with no IBCS chart."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The numeric values in the cards are near-white on dark navy and the 97% footer value is light slate on a deeper navy."
+          }
+        },
+        "neutral": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "The cards name financial and usage goals, and the diagram is a goal hierarchy rather than architecture."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The business goals have no C4 node types."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The text describes targets for costs and usage, outside the C4 node-responsibility rule."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "The rectangles represent measured goals and none is a C4 container or component."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The outlined root and plain rectangular descendants are goal-hierarchy cards outside the C4 key requirement."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "The only forks are cost-decomposition joins identified by arithmetic signs. There are no BPMN gateways."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "The pale gray cards and blue root border are visual treatments of a non-C4 tree."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The overhead title sits with its annual cost figures in the bottom middle card, and other labels are attached to their subjects in the same way."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The root repeats operating costs and the energy card repeats energy cost in the measure lines, using the same terms as their headings."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "All visible wording belongs to goal nodes or the balancing note, with no chart labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The text about empty return trips identifies a goal, and there are no chart category names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The gray card widths serve the layout and the diagram has no horizontal data bars."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The slide shows an operating-cost goal tree and no UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "GWh/yr and €/kWh qualify quantities in this business goal tree, which has no technical figure labels."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black headings and arithmetic signs are on pale gray or white, and the balancing label is dark gray on white."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The numeric amounts are inside node boxes and there are no IBCS bar-end labels."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The three visual columns are positions in the hierarchy and do not contain IBCS data columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The slide gives comparisons such as €5M target and €7M now in text, with no IBCS variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The lines connect levels of goals and there is no IBCS line series with labeled observations."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The slide is outside IBCS scope and gives positive cost and usage figures."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The euro amounts and percentages are annotations on a goal tree, with no IBCS chart."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Values such as €48M and 35 GWh/yr use near-black on light gray, and the 97% availability value is dark gray on white."
+          }
+        },
+        "technical": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "The named cards show a hierarchy of cost goals, with no architecture diagram."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The rectangles contain business goals and no C4 node types are in scope."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The cards explain targets for the cost breakdown, outside the C4 responsibility rule."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "The nodes are quantities to change and none represents a C4 container or component."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The bordered root and shaded sub-goals indicate a goal hierarchy outside C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "The branch joins show arithmetic operations and do not represent BPMN gateways."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Pale blue card fills and a blue frame style the goal tree, which has no C4 node colours."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The target and current prices sit within Lower the energy unit price and the power-use values sit within the separate card above it."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The text beneath the two trip headings uses loaded trips and empty return trips, matching their headings."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The slide contains goal-card headings and join symbols, with no chart labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The long empty-return wording names a goal rather than a category in a chart."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The blue-tinted boxes hold text and the slide has no horizontal chart bars."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The operating-cost hierarchy includes no UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a business goal tree. The shortened strings in the energy leaves are unit notation within the values."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The headings and join symbols use dark navy on pale surfaces, and the Balancing measure label is dark slate on the very light slide background."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The currency values appear in goal cards, with no outside labels on horizontal IBCS bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The aligned cards form hierarchical levels and the slide contains no IBCS value columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The price and cost changes are conveyed by written pairs, with no IBCS variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The connecting lines show dependencies within the goal tree and contain no IBCS line-chart points."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The goal cards use positive magnitudes in a diagram outside the IBCS exhibit requirement."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The amounts, rates and mileage are targets and current values on goal cards, without an IBCS chart."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The numeric details on pale blue cards are dark navy, and the 97% figure is dark slate against the even lighter slide."
+          }
+        }
+      }
+    }
+  ]
 }

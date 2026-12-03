@@ -1,7 +1,7 @@
 {
   "block": "diverging-bar",
   "definition": "sha256:2185f574ae00308581c6807f0003f198f44ffd3af7329129877f3fee10f73718",
-  "checklist": "sha256:5721b3d4cf4bbbedce4bce9b42137a3703d1a1c84aae5e31c65651025e5ae2c1",
+  "checklist": "sha256:96ff23a71611a5480b5774045a0b03e3692095c758d2857f8fb5264766e50a1e",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -57,41 +57,9 @@
         "answer": "yes",
         "evidence": "Every age label and All adults end on the same edge to the left of the chart."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The age-group and All adults labels use a sans serif face in the ONS survey exhibit."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The figure presents a public survey in ordinary language."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The response headings and row names are dark navy on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The ONS survey places percentages inside response segments and has no IBCS bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The survey uses horizontal bars and has no IBCS columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The bars display response shares, with no IBCS variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The exhibit has no IBCS line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The ONS exhibit shows response shares outside IBCS."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The survey percentages are outside IBCS."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -117,29 +85,13 @@
         "answer": "yes",
         "evidence": "The subtitle identifies the agreement measure, Great Britain and 7 January through 1 February 2026."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The heading covers public attitudes rather than C4 scope."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title covers an opinion survey outside IBCS reporting."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The near-black title and dark slate subtitle contrast with white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The slide follows ONS survey attribution and has no Urban Institute style identification."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source identifies the Opinions and Lifestyle Survey, January 2026 bulletin, Figure 4."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "Office for National Statistics precedes the Opinions and Lifestyle Survey and its bulletin in the attribution."
       },
       "source-line-below": {
         "answer": "yes",
@@ -203,41 +155,9 @@
         "answer": "yes",
         "evidence": "The five left-side row labels share their right edge."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The ONS survey age labels and total label are sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The image is a public-facing opinion survey using familiar response terms."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The row names and response headings appear near-black against white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The percentages sit inside ONS survey bars outside IBCS."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "There are no vertical IBCS columns in the exhibit."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The labels are response shares and there is no IBCS variance mark."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The chart has horizontal bars and no IBCS line series."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a survey graphic outside IBCS."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The rounded shares are for an ONS chart outside IBCS."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -263,29 +183,13 @@
         "answer": "yes",
         "evidence": "The subtitle names the question, Great Britain and 7 January to 1 February 2026."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The header reports an attitude comparison outside C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The subject is public opinion outside IBCS."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The title is near-black and the subtitle dark gray on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Attribution is for an ONS survey exhibit outside identified Urban Institute style."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source specifies the Opinions and Lifestyle Survey, January 2026 bulletin, Figure 4."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "The source gives the Office for National Statistics and its named survey and bulletin."
       },
       "source-line-below": {
         "answer": "yes",
@@ -349,41 +253,9 @@
         "answer": "yes",
         "evidence": "All five row labels end on the same right alignment next to the plot."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The ONS survey's category names have sans serif letterforms."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a public survey for general readers and uses familiar terms."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The near-black response and age headings contrast with cream."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The labels appear inside survey response bars outside IBCS."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The survey uses horizontal bars without IBCS column marks."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The text gives response shares outside IBCS variances."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No IBCS line series is present."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The exhibit reports ONS opinion shares outside IBCS."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The survey percentages are outside IBCS."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -409,29 +281,13 @@
         "answer": "yes",
         "evidence": "The subtitle gives the agreement measure for Great Britain from 7 January to 1 February 2026."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The header describes a survey result outside C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The survey finding is outside financial reporting and IBCS."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark headline and brown-gray subtitle appear on cream."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The exhibit's identified style is based on an ONS survey, outside Urban Institute framing."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The attribution specifies the Opinions and Lifestyle Survey, January 2026 bulletin, Figure 4."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "The Office for National Statistics is named along with the survey and bulletin."
       },
       "source-line-below": {
         "answer": "yes",
@@ -495,41 +351,9 @@
         "answer": "yes",
         "evidence": "The total and age labels end at a common right edge left of the plot."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The ONS survey's row labels use a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The image is a general-audience survey with plainly written labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The white row and response labels appear on deep navy."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The ONS bars use internal percentage labels outside IBCS."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "There are no IBCS columns in the horizontal survey."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The numbers give response shares without an IBCS variance mark."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The plot has no IBCS line series."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The survey exhibits nonnegative shares outside IBCS."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The exhibit gives rounded survey percentages outside IBCS."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -555,29 +379,13 @@
         "answer": "yes",
         "evidence": "The subtitle defines the survey agreement measure, geography and 7 January to 1 February 2026 field dates."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The title reports public opinion outside C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The heading reports an opinion result outside IBCS."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White headline and light slate subtitle text stand out from deep navy."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The image shows an ONS survey exhibit outside identified Urban Institute style."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The citation names the Opinions and Lifestyle Survey, January 2026 bulletin, Figure 4."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "The Office for National Statistics is named as the provider alongside the survey and bulletin."
       },
       "source-line-below": {
         "answer": "yes",
@@ -641,41 +449,9 @@
         "answer": "yes",
         "evidence": "All categories terminate at one right edge to the left of the bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The ONS survey categories use sans serif text."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The chart is a public-facing opinion exhibit with plain response labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The row names and response headings are near-black on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "All percentages appear inside ONS survey bars outside IBCS."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The exhibit contains no vertical IBCS columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The chart labels survey shares outside IBCS variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The chart uses bars, with no IBCS line series."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The positive response shares are shown outside IBCS."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The rounded percentages are ONS survey values outside IBCS."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -701,29 +477,13 @@
         "answer": "yes",
         "evidence": "The subtitle identifies the agreement question, Great Britain and 7 January–1 February 2026."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The title describes a survey result outside C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title describes pessimism about the future outside IBCS."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The title and subtitle are near-black and dark gray on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The chart follows an ONS survey exhibit and has no Urban Institute framing."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The citation identifies the survey, January 2026 bulletin and Figure 4."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "The attribution gives the Office for National Statistics, Opinions and Lifestyle Survey and bulletin."
       },
       "source-line-below": {
         "answer": "yes",
@@ -787,41 +547,9 @@
         "answer": "yes",
         "evidence": "All adults and the age labels end at the same right edge."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The age bands in this ONS survey appear in sans serif type."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The chart is a plain-language public survey exhibit."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The response and age labels are dark navy on pale blue-gray."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The percentages appear inside ONS survey bars outside IBCS."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The slide contains no vertical IBCS columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The labels show survey shares without IBCS variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The survey chart has no IBCS line series."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The displayed answer shares are outside IBCS reporting."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The rounded opinion shares belong to an ONS exhibit outside IBCS."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -847,29 +575,13 @@
         "answer": "yes",
         "evidence": "The subtitle states the agreement proposition, Great Britain and 7 January to 1 February 2026."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The heading gives an opinion finding outside C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The heading concerns a public survey outside IBCS reporting."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy and slate header text contrast with the pale blue-gray background."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The visible citation belongs to an ONS survey graphic outside identified Urban Institute style."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source identifies the Opinions and Lifestyle Survey, January 2026 bulletin, Figure 4."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "Office for National Statistics appears alongside the named survey and bulletin."
       },
       "source-line-below": {
         "answer": "yes",
@@ -884,5 +596,366 @@
         "evidence": "The footer citation uses dark slate on a pale blue-gray field."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:49b466c8c5ed364d830f1822eb6fdc9f2e3dc680e16dba9df85dbe5e3de44158",
+    "consulting": "sha256:550e90538fde60d67c7ac0b5d85b410ba96187fb964bf51c1c0011ea6f3a520f",
+    "editorial": "sha256:ea2027d6566683d4fc7b0b6b114e2372e7e18f0062b1cce2734e8e4d2bd9a75b",
+    "midnight": "sha256:bf20a20eac744a4c79b132b02254b435310f30595cd27cff9ac0379e5c900852",
+    "neutral": "sha256:09e05afb6877a94c9f60af096e3a83af3d95e4ff8dce6087441a467f5f5d62c5",
+    "technical": "sha256:b76a45fa8257e444dd79f5dc90ace4c1d0056a44fed9f4aea49a2d7a0027fe88"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:49b466c8c5ed364d830f1822eb6fdc9f2e3dc680e16dba9df85dbe5e3de44158",
+      "freshHash": "sha256:49b466c8c5ed364d830f1822eb6fdc9f2e3dc680e16dba9df85dbe5e3de44158",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:550e90538fde60d67c7ac0b5d85b410ba96187fb964bf51c1c0011ea6f3a520f",
+      "freshHash": "sha256:550e90538fde60d67c7ac0b5d85b410ba96187fb964bf51c1c0011ea6f3a520f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:48d25aa5310f616f076e240bfc9d2faf049b3746f4b18f87231a82db44796fc0",
+      "freshHash": "sha256:ea2027d6566683d4fc7b0b6b114e2372e7e18f0062b1cce2734e8e4d2bd9a75b",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 27
+    },
+    "midnight": {
+      "judgedHash": "sha256:63048ee79502417eb265f0b32c89d1048a81b938e9dc4fcd3d34afef32e1c2d3",
+      "freshHash": "sha256:bf20a20eac744a4c79b132b02254b435310f30595cd27cff9ac0379e5c900852",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 39
+    },
+    "neutral": {
+      "judgedHash": "sha256:7db15c3f743aff07f539fd853f28f03686b880538bb665486f2e89f925fb077f",
+      "freshHash": "sha256:09e05afb6877a94c9f60af096e3a83af3d95e4ff8dce6087441a467f5f5d62c5",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 29
+    },
+    "technical": {
+      "judgedHash": "sha256:d8257359117e7b1fde53c17341f2561c4792a095d2da4d9b8a6a25ce663bfdcf",
+      "freshHash": "sha256:b76a45fa8257e444dd79f5dc90ace4c1d0056a44fed9f4aea49a2d7a0027fe88",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 13
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:2185f574ae00308581c6807f0003f198f44ffd3af7329129877f3fee10f73718",
+      "checklist": "sha256:5721b3d4cf4bbbedce4bce9b42137a3703d1a1c84aae5e31c65651025e5ae2c1",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The age-group and All adults labels use a sans serif face in the ONS survey exhibit."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The figure presents a public survey in ordinary language."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The ONS survey places percentages inside response segments and has no IBCS bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The survey uses horizontal bars and has no IBCS columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The bars display response shares, with no IBCS variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no IBCS line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The ONS exhibit shows response shares outside IBCS."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The survey percentages are outside IBCS."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The heading covers public attitudes rather than C4 scope."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title covers an opinion survey outside IBCS reporting."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The slide follows ONS survey attribution and has no Urban Institute style identification."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "Office for National Statistics precedes the Opinions and Lifestyle Survey and its bulletin in the attribution."
+          }
+        },
+        "consulting": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The ONS survey age labels and total label are sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The image is a public-facing opinion survey using familiar response terms."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The percentages sit inside ONS survey bars outside IBCS."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "There are no vertical IBCS columns in the exhibit."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The labels are response shares and there is no IBCS variance mark."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The chart has horizontal bars and no IBCS line series."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a survey graphic outside IBCS."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The rounded shares are for an ONS chart outside IBCS."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The header reports an attitude comparison outside C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The subject is public opinion outside IBCS."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Attribution is for an ONS survey exhibit outside identified Urban Institute style."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "The source gives the Office for National Statistics and its named survey and bulletin."
+          }
+        },
+        "editorial": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The ONS survey's category names have sans serif letterforms."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a public survey for general readers and uses familiar terms."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The labels appear inside survey response bars outside IBCS."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The survey uses horizontal bars without IBCS column marks."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The text gives response shares outside IBCS variances."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No IBCS line series is present."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The exhibit reports ONS opinion shares outside IBCS."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The survey percentages are outside IBCS."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The header describes a survey result outside C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The survey finding is outside financial reporting and IBCS."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The exhibit's identified style is based on an ONS survey, outside Urban Institute framing."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "The Office for National Statistics is named along with the survey and bulletin."
+          }
+        },
+        "midnight": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The ONS survey's row labels use a sans serif face."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The image is a general-audience survey with plainly written labels."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The ONS bars use internal percentage labels outside IBCS."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "There are no IBCS columns in the horizontal survey."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The numbers give response shares without an IBCS variance mark."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The plot has no IBCS line series."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The survey exhibits nonnegative shares outside IBCS."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The exhibit gives rounded survey percentages outside IBCS."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The title reports public opinion outside C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The heading reports an opinion result outside IBCS."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The image shows an ONS survey exhibit outside identified Urban Institute style."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "The Office for National Statistics is named as the provider alongside the survey and bulletin."
+          }
+        },
+        "neutral": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The ONS survey categories use sans serif text."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The chart is a public-facing opinion exhibit with plain response labels."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "All percentages appear inside ONS survey bars outside IBCS."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The exhibit contains no vertical IBCS columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The chart labels survey shares outside IBCS variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The chart uses bars, with no IBCS line series."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The positive response shares are shown outside IBCS."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The rounded percentages are ONS survey values outside IBCS."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The title describes a survey result outside C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title describes pessimism about the future outside IBCS."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The chart follows an ONS survey exhibit and has no Urban Institute framing."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "The attribution gives the Office for National Statistics, Opinions and Lifestyle Survey and bulletin."
+          }
+        },
+        "technical": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The age bands in this ONS survey appear in sans serif type."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The chart is a plain-language public survey exhibit."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The percentages appear inside ONS survey bars outside IBCS."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The slide contains no vertical IBCS columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The labels show survey shares without IBCS variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The survey chart has no IBCS line series."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The displayed answer shares are outside IBCS reporting."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The rounded opinion shares belong to an ONS exhibit outside IBCS."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The heading gives an opinion finding outside C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The heading concerns a public survey outside IBCS reporting."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The visible citation belongs to an ONS survey graphic outside identified Urban Institute style."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "Office for National Statistics appears alongside the named survey and bulletin."
+          }
+        }
+      }
+    }
+  ]
 }

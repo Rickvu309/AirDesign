@@ -1,7 +1,7 @@
 {
   "block": "history-timeline",
   "definition": "sha256:8e932bef6abd6df01fbfa1faae848fe944576c075e495b827468d2473d2c6517",
-  "checklist": "sha256:3dd1749e72cf608c692ad72db4f298901658f41cfbad351de43f26b99decc0ed",
+  "checklist": "sha256:3e6d8d920aec679ad94994e7566522936394ce88d2135838c16dfaa4b048feaf",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -45,57 +45,13 @@
         "answer": "yes",
         "evidence": "Plain wording in titles and results."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Labels are short; the longest is 'Home delivery starts in 20 cities'."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans-serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only '$4M' is shortened, a standard form."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark bold titles and slate-grey results on white pass 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A dated event timeline with dots on a line, not a statistical chart with a plotted measure, so the chart-title rule does not apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led statistical chart; events are listed in time order, so the rule does not apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No headline over 15 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not applicable."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS title."
       },
       "header-contrast": {
         "answer": "yes",
@@ -139,57 +95,13 @@
         "answer": "yes",
         "evidence": "Plain wording."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Labels are short."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans-serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "'$4M' is a standard unit shortening, not invented."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Navy titles and mid-grey results on white pass."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "An event timeline, not a statistical chart (no axis scale or data series), so the title rule cannot apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led statistical chart, so a finding headline is not expected."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No headline over 15 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not applicable."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS title."
       },
       "header-contrast": {
         "answer": "yes",
@@ -233,57 +145,13 @@
         "answer": "yes",
         "evidence": "Plain wording."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Labels are short."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans-serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "'$4M' is a standard shortening."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black titles and brown-grey results on cream pass."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Dots on a line with dated captions form a timeline, not a statistical chart, so the rule does not apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No chart of data to carry a finding; it is a history timeline, so the rule does not apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No headline over 15 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not applicable."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS title."
       },
       "header-contrast": {
         "answer": "yes",
@@ -327,57 +195,13 @@
         "answer": "yes",
         "evidence": "Plain wording."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Labels are short."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans-serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "'$4M' is standard."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White titles and light blue-grey results on near-black pass."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A dated event line on a dark slide, not a statistical chart, so the chart-title rule does not apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a general-audience finding-led chart, only an event timeline, so the rule does not apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No headline over 15 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not applicable."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS title."
       },
       "header-contrast": {
         "answer": "yes",
@@ -421,57 +245,13 @@
         "answer": "yes",
         "evidence": "Plain wording."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Labels are short."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans-serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "'$4M' is standard."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black titles and grey results on white pass."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The image is a history timeline with no plotted measure, not a statistical chart, so a chart title is not required."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No data series or finding is plotted, so the finding-headline rule does not apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No headline over 15 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not applicable."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS title."
       },
       "header-contrast": {
         "answer": "yes",
@@ -515,62 +295,355 @@
         "answer": "yes",
         "evidence": "Plain wording."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Labels are short."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans-serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "'$4M' is standard."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy titles and slate results on near-white pass."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A timeline of dated events, not a statistical chart, so the chart-title rule cannot apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led statistical chart; it lists events by year, so the rule does not apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No headline over 15 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not applicable."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS title."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark text on near-white."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:698e35c524b70d43c450eff79abf6eca3f83eaa4e66e932d3c3680fb5abc8a54",
+    "consulting": "sha256:9a7227ae0cb23a404851be34bfbf939ecad92079921ebd10f8acbe553414b015",
+    "editorial": "sha256:3e583703cc86b81b3234c0d6c9a8c3eae3534feb61b65cd99585ef442ea579a6",
+    "midnight": "sha256:d5fdf1c41c60a69c1b0a4c9da9b09651565c0675a6d266e565af0bc019579d43",
+    "neutral": "sha256:3f66fa98fe88e7c9fbdea389c0f030c651061813515555a3674515a31f11738f",
+    "technical": "sha256:d0ff19c1a07c163b656199982aab55c361fd163f549fcea7e9cf705484627f18"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:698e35c524b70d43c450eff79abf6eca3f83eaa4e66e932d3c3680fb5abc8a54",
+      "freshHash": "sha256:698e35c524b70d43c450eff79abf6eca3f83eaa4e66e932d3c3680fb5abc8a54",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:30e3d514330860d0015146f6c46d1e9c629b0e3ea0ca9d06f1e65fa10fc5c6af",
+      "freshHash": "sha256:9a7227ae0cb23a404851be34bfbf939ecad92079921ebd10f8acbe553414b015",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    },
+    "editorial": {
+      "judgedHash": "sha256:0f819849187cb0b7bc1da54b630018456069982f70eb45b10805a6018ea2fc88",
+      "freshHash": "sha256:3e583703cc86b81b3234c0d6c9a8c3eae3534feb61b65cd99585ef442ea579a6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "midnight": {
+      "judgedHash": "sha256:35f7c17008cd8eaf24f082f650f3e4f645987dd190c303db4b0c0bf9aa55d563",
+      "freshHash": "sha256:d5fdf1c41c60a69c1b0a4c9da9b09651565c0675a6d266e565af0bc019579d43",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00019290123456790122,
+      "maxChannelDelta": 13
+    },
+    "neutral": {
+      "judgedHash": "sha256:1b8bd76f671a2639beab0865d86335e828526bbbfd1a5f87195f691654cb248d",
+      "freshHash": "sha256:3f66fa98fe88e7c9fbdea389c0f030c651061813515555a3674515a31f11738f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    },
+    "technical": {
+      "judgedHash": "sha256:d7de6d1b26cdcd8ef2b7aa1787e62cc376f5f4c266141ddc388ccf6a52e69de1",
+      "freshHash": "sha256:d0ff19c1a07c163b656199982aab55c361fd163f549fcea7e9cf705484627f18",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:8e932bef6abd6df01fbfa1faae848fe944576c075e495b827468d2473d2c6517",
+      "checklist": "sha256:3dd1749e72cf608c692ad72db4f298901658f41cfbad351de43f26b99decc0ed",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Labels are short; the longest is 'Home delivery starts in 20 cities'."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans-serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only '$4M' is shortened, a standard form."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A dated event timeline with dots on a line, not a statistical chart with a plotted measure, so the chart-title rule does not apply."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a finding-led statistical chart; events are listed in time order, so the rule does not apply."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "No headline over 15 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not applicable."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS title."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Labels are short."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans-serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "'$4M' is a standard unit shortening, not invented."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "An event timeline, not a statistical chart (no axis scale or data series), so the title rule cannot apply."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a finding-led statistical chart, so a finding headline is not expected."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "No headline over 15 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not applicable."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS title."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Labels are short."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans-serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "'$4M' is a standard shortening."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Dots on a line with dated captions form a timeline, not a statistical chart, so the rule does not apply."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No chart of data to carry a finding; it is a history timeline, so the rule does not apply."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "No headline over 15 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not applicable."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS title."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Labels are short."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans-serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "'$4M' is standard."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A dated event line on a dark slide, not a statistical chart, so the chart-title rule does not apply."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a general-audience finding-led chart, only an event timeline, so the rule does not apply."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "No headline over 15 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not applicable."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS title."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Labels are short."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans-serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "'$4M' is standard."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The image is a history timeline with no plotted measure, not a statistical chart, so a chart title is not required."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No data series or finding is plotted, so the finding-headline rule does not apply."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "No headline over 15 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not applicable."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS title."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Labels are short."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans-serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "'$4M' is standard."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A timeline of dated events, not a statistical chart, so the chart-title rule cannot apply."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a finding-led statistical chart; it lists events by year, so the rule does not apply."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "No headline over 15 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not applicable."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS title."
+          }
+        }
+      }
+    }
+  ]
 }

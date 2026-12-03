@@ -72,6 +72,7 @@
     {
       "id": "plan-status-defined",
       "rule": "If a status column is shown, does every status come from one small set whose meaning or threshold is stated on the slide or in the deck's key?",
+      "when": "a status column",
       "source": {
         "id": "SW-24",
         "section": "Scorecard row: target, actual, status; rating thresholds defined numerically"

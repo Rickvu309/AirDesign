@@ -1,7 +1,7 @@
 {
   "block": "kanban",
   "definition": "sha256:1ffb87f7bf4b67f5ce94758040b605ac25a2035ed3e81c6bd3f8ff7e14e5c8ea",
-  "checklist": "sha256:1207006debddbd4676b2214087d13dfcb58a1800333ce11800b68684e871cd35",
+  "checklist": "sha256:5502652566875470e36a52d4953a65c273c4742264d04a07bc1f08ea16ba9e6b",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -45,25 +45,9 @@
         "answer": "yes",
         "evidence": "Headers use everyday words (To do, In review, Done) and there is no other exhibit text using different terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every header and card line is set horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The longest label 'In progress: 2 of 3' fits on one line in its header, so nothing needed shortening."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are no horizontal bars in this board, so the rule does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Headers and cards use a humanist sans serif (Source Sans style)."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations appear anywhere; every label is spelled out."
       },
       "label-contrast": {
         "answer": "yes",
@@ -81,17 +65,9 @@
         "answer": "yes",
         "evidence": "'Blocked' is a descriptive status word."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "'Blocked' has a capital B and lower-case rest."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The tag text says 'Blocked', so the status is readable without the blue fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "The tag is centred on the same line as the owner name 'Jonas' beside it."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -139,25 +115,9 @@
         "answer": "yes",
         "evidence": "Plain workflow words are used and no second exhibit text competes with them."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All header and card text runs horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No label is long; 'In progress: 2 of 3' fits in one line."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars are present, so it is not applicable."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Bold sans serif headers and sans serif card text throughout."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Nothing is abbreviated in any header or card."
       },
       "label-contrast": {
         "answer": "yes",
@@ -175,17 +135,9 @@
         "answer": "yes",
         "evidence": "'Blocked' is an adjective-style status."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Written 'Blocked', with only the first letter capital."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The word itself carries the meaning, not just the bright blue fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "The blue tag shares a vertical centre with 'Jonas' on the same row."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -233,25 +185,9 @@
         "answer": "yes",
         "evidence": "Simple everyday terms, with no competing exhibit wording."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text on the cream slide is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The longest header fits on one line with room to spare."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are no horizontal bars here."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Headers and card names are in a clean grotesque sans, not a serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Every label is a full word or phrase."
       },
       "label-contrast": {
         "answer": "yes",
@@ -269,17 +205,9 @@
         "answer": "yes",
         "evidence": "'Blocked' describes a status."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Only the initial B is capital."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Reader gets 'Blocked' from the text, not the rust colour alone."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "The rust tag lines up with 'Jonas' on the same row."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -327,25 +255,9 @@
         "answer": "yes",
         "evidence": "Common words (To do, In review, Done) and no differing exhibit text."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels are set horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Nothing is long enough to need shortening."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars are drawn."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "A geometric sans serif is used for headers and cards."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations at all."
       },
       "label-contrast": {
         "answer": "yes",
@@ -363,17 +275,9 @@
         "answer": "yes",
         "evidence": "'Blocked' is a status word."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Capital B then lower case."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The pill says 'Blocked' outright, so meaning does not rely on its blue colour."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "The pill sits level with 'Jonas' beside it."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -421,25 +325,9 @@
         "answer": "yes",
         "evidence": "Plain terms only, with no other wording to conflict."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names exist; headers are brief."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are no bars on this slide."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The type is a neutral sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Labels are fully written out."
       },
       "label-contrast": {
         "answer": "yes",
@@ -457,17 +345,9 @@
         "answer": "yes",
         "evidence": "'Blocked' is a descriptive status."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "'Blocked' is in sentence case."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The word 'Blocked' conveys the status without needing the blue."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "The blue pill is centred on the same line as 'Jonas'."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -515,25 +395,9 @@
         "answer": "yes",
         "evidence": "Ordinary workflow terms, with nothing else in the exhibit to contradict them."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels are laid out horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No label is long; all fit on one line."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars are drawn."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "A tidy grotesque sans serif is used throughout."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "There are no abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -551,17 +415,9 @@
         "answer": "yes",
         "evidence": "'Blocked' is a status descriptor."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Initial capital only."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The tag's own word 'Blocked' states the status."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "The tag shares a centre line with 'Jonas' next to it."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -572,5 +428,222 @@
         "evidence": "Bold white text on a deep blue fill is high contrast."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:3c7de1de4349c29dd6db703e0e67ea62135d9234e2dd018971cdfec746e5e138",
+    "consulting": "sha256:8a9b65f86b6f772e08b03e45a579aa0399e1dfd4f19744bf17181973a2eee77c",
+    "editorial": "sha256:319bdd89b14fb68e567b32bc4cdc6b62f7ca85bd86d8a46280c2d179932c6d96",
+    "midnight": "sha256:b0417a7a9f4414b52578ea4c22685736963b4fa50d32edac393d240e3b11c814",
+    "neutral": "sha256:5abe6ded3bde22482bb0448f4cc37ef586b2f693cf9a2f207898104c54b211f7",
+    "technical": "sha256:7e0aa5da65c91b04e967f4c07ef02e9c29733fabca4c290cb65f25e4227832c9"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:3c7de1de4349c29dd6db703e0e67ea62135d9234e2dd018971cdfec746e5e138",
+      "freshHash": "sha256:3c7de1de4349c29dd6db703e0e67ea62135d9234e2dd018971cdfec746e5e138",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:8a9b65f86b6f772e08b03e45a579aa0399e1dfd4f19744bf17181973a2eee77c",
+      "freshHash": "sha256:8a9b65f86b6f772e08b03e45a579aa0399e1dfd4f19744bf17181973a2eee77c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:319bdd89b14fb68e567b32bc4cdc6b62f7ca85bd86d8a46280c2d179932c6d96",
+      "freshHash": "sha256:319bdd89b14fb68e567b32bc4cdc6b62f7ca85bd86d8a46280c2d179932c6d96",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:b0417a7a9f4414b52578ea4c22685736963b4fa50d32edac393d240e3b11c814",
+      "freshHash": "sha256:b0417a7a9f4414b52578ea4c22685736963b4fa50d32edac393d240e3b11c814",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:5abe6ded3bde22482bb0448f4cc37ef586b2f693cf9a2f207898104c54b211f7",
+      "freshHash": "sha256:5abe6ded3bde22482bb0448f4cc37ef586b2f693cf9a2f207898104c54b211f7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:7e0aa5da65c91b04e967f4c07ef02e9c29733fabca4c290cb65f25e4227832c9",
+      "freshHash": "sha256:7e0aa5da65c91b04e967f4c07ef02e9c29733fabca4c290cb65f25e4227832c9",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:1ffb87f7bf4b67f5ce94758040b605ac25a2035ed3e81c6bd3f8ff7e14e5c8ea",
+      "checklist": "sha256:1207006debddbd4676b2214087d13dfcb58a1800333ce11800b68684e871cd35",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every header and card line is set horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The longest label 'In progress: 2 of 3' fits on one line in its header, so nothing needed shortening."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Headers and cards use a humanist sans serif (Source Sans style)."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations appear anywhere; every label is spelled out."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "'Blocked' has a capital B and lower-case rest."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "The tag is centred on the same line as the owner name 'Jonas' beside it."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All header and card text runs horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No label is long; 'In progress: 2 of 3' fits in one line."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Bold sans serif headers and sans serif card text throughout."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Nothing is abbreviated in any header or card."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Written 'Blocked', with only the first letter capital."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "The blue tag shares a vertical centre with 'Jonas' on the same row."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text on the cream slide is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The longest header fits on one line with room to spare."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Headers and card names are in a clean grotesque sans, not a serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Every label is a full word or phrase."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Only the initial B is capital."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "The rust tag lines up with 'Jonas' on the same row."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels are set horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Nothing is long enough to need shortening."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "A geometric sans serif is used for headers and cards."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations at all."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Capital B then lower case."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "The pill sits level with 'Jonas' beside it."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names exist; headers are brief."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The type is a neutral sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Labels are fully written out."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "'Blocked' is in sentence case."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "The blue pill is centred on the same line as 'Jonas'."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels are laid out horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No label is long; all fit on one line."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "A tidy grotesque sans serif is used throughout."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "There are no abbreviations."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Initial capital only."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "The tag shares a centre line with 'Jonas' next to it."
+          }
+        }
+      }
+    }
+  ]
 }

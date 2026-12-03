@@ -1,7 +1,7 @@
 {
   "block": "location-map",
   "definition": "sha256:b897fad5d65794077df80fb711655d6957f0178ba32b383e18da56b3dfc78ba0",
-  "checklist": "sha256:98e6b563143527238046b2598475cf7ed758315f282cad8f68a528db2994fe56",
+  "checklist": "sha256:563ce514bd52933d046f2ce38e801abf2ab7fb43a1785fc0ebb740e43ff9a94c",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -37,10 +37,6 @@
         "answer": "n/a",
         "evidence": "The numbered key identifies individual sites and does not name data series."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "This is an illustrative depot map without an IBCS data series."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "The four point markers have no stacked segments."
@@ -48,10 +44,6 @@
       "legend-unboxed": {
         "answer": "n/a",
         "evidence": "The unboxed list to the right keys map locations, with no chart key."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "The labels form a site index for an illustrative map without an ONS-style chart key."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -61,57 +53,13 @@
         "answer": "yes",
         "evidence": "Dark key text sits on white, and each pin number has a white backing."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The marks show illustrative point locations without a statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The headline introduces a location map of four illustrative depots."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The heading belongs to a locator map outside the ONS chart scope."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The exhibit marks sites rather than plotting an ONS statistical chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The subtitle identifies illustrative sites and the exhibit is a locator map."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exhibit uses a geographic basemap and no C4 structure."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The map shows no financial measure or IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark navy heading and slate subtitle appear against white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The display is a locator map without an Urban Institute-style data chart or table."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source names Office for National Statistics and UK ITL1 boundaries, Jan 2025."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The sites are marked illustrative and the ONS appears as the boundary-data provider only."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The credit accompanies a locator map with illustrative sites rather than an ONS-style statistical chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The credit belongs to a site map without an ONS-style standalone chart."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -147,10 +95,6 @@
         "answer": "n/a",
         "evidence": "The right-hand list maps site numbers to individual depot names, with no series to name."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "The illustrative point map has no IBCS data series."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stacks occur in a display of four separate pins."
@@ -158,10 +102,6 @@
       "legend-unboxed": {
         "answer": "n/a",
         "evidence": "The four bare lines are a locator map index and there is no chart key."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "These are locator map entries, with no ONS-style chart key."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -171,57 +111,13 @@
         "answer": "yes",
         "evidence": "The list uses dark navy on white and the pin numbers have white chips."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The plot area contains geographic pins for illustrative sites and no statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The title describes the spread of sample locations on a locator map."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The six-word title is on an illustrative site map outside the ONS chart scope."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The exhibit shows the location of depot examples without an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The date and region describe an illustrative location map rather than statistical measures."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The slide shows the geography of southern Britain without a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Nothing maps a financial reporting measure or scenario."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The large navy heading and dark gray subheading have a white background."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "No Urban Institute-style chart or table accompanies the four sites."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The two-line source cites the January 2025 UK ITL1 boundaries and ONS."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The exhibit marks the depot sites illustrative, with ONS cited only for the boundary data."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The data credit is on a point-location map without an ONS-style chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The source line serves an illustrative map outside the standalone ONS chart scope."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -257,10 +153,6 @@
         "answer": "n/a",
         "evidence": "The numbered list is a lookup for four locations, with no data series to label."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "A site locator map is shown without any IBCS chart."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "The key names individual points rather than stack segments."
@@ -268,10 +160,6 @@
       "legend-unboxed": {
         "answer": "n/a",
         "evidence": "The four names sit on the cream canvas as a map index rather than a chart key."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "The entries belong to a map index, with no ONS-style chart key."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -281,57 +169,13 @@
         "answer": "yes",
         "evidence": "Near-black lettering is used on cream, and the pin numbers sit on clean light chips."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "This is an illustrative geography map without a statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The headline accompanies a display of point locations and no statistical chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The cream exhibit has no ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The heading presents illustrative depot geography rather than an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The subtitle dates the sample sites in a locator map, with no statistical measure."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The display has pins and geographic boundaries with no system diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title concerns illustrative depots and there is no financial exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The black title and brown-gray subtitle sit on warm off-white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The map has no Urban Institute-style data chart or table."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source specifies UK ITL1 boundaries, Jan 2025, from the Office for National Statistics."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The header marks the depot sites illustrative and the public source is for map boundaries."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The source credits boundaries for a locator map without an ONS-style chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "No ONS-style standalone chart is present."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -367,10 +211,6 @@
         "answer": "n/a",
         "evidence": "The list resolves sites by numeral and does not identify series."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "No IBCS chart is shown with the four depots."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "The map has four point symbols rather than ordered stack segments."
@@ -378,10 +218,6 @@
       "legend-unboxed": {
         "answer": "n/a",
         "evidence": "The white numbered list on navy is a map key without an accompanying chart."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "The list belongs to an illustrative point map outside the ONS-style chart scope."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -391,57 +227,13 @@
         "answer": "yes",
         "evidence": "The key is white on navy and on-map numbers are white on very dark chips."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Illustrative point locations are presented without an underlying statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The title describes the distribution of four illustrative locations on a map."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a depot locator map without an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "There is no ONS chart under the white heading."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The subtitle describes illustrative geography and time, with no statistical chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The dark region drawing is geographic and contains no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The heading and pins contain no IBCS financial subject."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White headline text and pale slate subtitle text are strongly differentiated from the navy fill."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The exhibit is not an Urban Institute-style chart or table."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The credit identifies ONS and its January 2025 UK ITL1 boundary dataset."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The map labels the depots illustrative and identifies ONS as a basemap source."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The attribution sits with a site locator map outside the ONS chart scope."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "There is no standalone ONS-style chart on the slide."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -477,10 +269,6 @@
         "answer": "n/a",
         "evidence": "The key links numbers to named sites and there are no chart series."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "The map contains no IBCS series or chart."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "There are no stacked marks on the map."
@@ -488,10 +276,6 @@
       "legend-unboxed": {
         "answer": "n/a",
         "evidence": "The freestanding depot index accompanies a map and there is no chart key."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "The list is a key to illustrative map points without an ONS-style chart."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -501,57 +285,13 @@
         "answer": "yes",
         "evidence": "Dark site names sit on white, as do the dark numerals in their marker chips."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The exhibit displays sample depot locations and no statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The heading summarizes point locations without a general-audience finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The title is for a depot locator map outside the ONS chart scope."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS-style chart accompanies the title."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The region and month belong to the illustrative location map rather than a statistical chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "There is no C4 diagram among the geographic boundaries and pins."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The subject is depot geography without financial reporting."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The large black heading and dark-gray subtitle sit on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "No Urban Institute-style chart or data table is present."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source identifies the Office for National Statistics and the January 2025 UK ITL1 boundaries."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The illustrative depot overlay cites published boundaries, but the exhibit is not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The displayed attribution belongs to a locator map rather than an ONS-style chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "A point map is shown without a standalone ONS chart."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -587,10 +327,6 @@
         "answer": "n/a",
         "evidence": "The key gives individual locations on the map rather than series names."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "The blue point markers are not part of an IBCS chart."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No chart stacks or segments appear in the locator exhibit."
@@ -598,10 +334,6 @@
       "legend-unboxed": {
         "answer": "n/a",
         "evidence": "The numbered list keys geographic pins, and no chart key is shown."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "The entries are for illustrative map points, outside ONS-style chart scope."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -611,62 +343,403 @@
         "answer": "yes",
         "evidence": "Near-black key text and chip numbers sit on very light backgrounds."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The display uses four qualitative location pins without a statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The header describes illustrative site placement on a locator map."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The heading belongs to a locator map rather than an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The title is above an illustrative point map outside ONS chart scope."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The subtitle gives a date for illustrative locations, and no general-audience statistical chart is present."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The map depicts southern Britain and no C4 architecture scope."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "There are no financial measures, reporting units or IBCS elements."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy heading text and slate subtitle text are set on a very pale blue-gray canvas."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "There is no Urban Institute-style data chart or table with the locator map."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The attribution names Office for National Statistics, UK ITL1 boundaries, and Jan 2025."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "ONS is credited for the boundaries in a map whose site data is labelled illustrative."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The data credit accompanies a point map outside the scope of ONS-style charts."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The exhibit has no standalone ONS-style chart."
       },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Dark slate citation text sits over the light blue-gray slide fill."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:6fb9e3452584b3a9809baac4072cbee7423ccd18e42fde6d8f8a8d6adcd4a07a",
+    "consulting": "sha256:e97291086717e4cf8210e408242dbefd2cf2e8005ac6d0b883f2cc39c2c47427",
+    "editorial": "sha256:7f7918d8951f10e325b18a2dfce8e3e34de35ec7325bf8c234adefb4bae87534",
+    "midnight": "sha256:660352be5c14e0650697c24b36d1045001d751ae3a619de560aff32a08462cb6",
+    "neutral": "sha256:0afda0558acbc43ccb64d223056d3db103a13c4f0817edb53f3040b1ccac6a3b",
+    "technical": "sha256:078a357a8f3f469c2756855d116e22925b63367736b9dc9102d3ac93f3916466"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:6fb9e3452584b3a9809baac4072cbee7423ccd18e42fde6d8f8a8d6adcd4a07a",
+      "freshHash": "sha256:6fb9e3452584b3a9809baac4072cbee7423ccd18e42fde6d8f8a8d6adcd4a07a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:e97291086717e4cf8210e408242dbefd2cf2e8005ac6d0b883f2cc39c2c47427",
+      "freshHash": "sha256:e97291086717e4cf8210e408242dbefd2cf2e8005ac6d0b883f2cc39c2c47427",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:7f7918d8951f10e325b18a2dfce8e3e34de35ec7325bf8c234adefb4bae87534",
+      "freshHash": "sha256:7f7918d8951f10e325b18a2dfce8e3e34de35ec7325bf8c234adefb4bae87534",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:660352be5c14e0650697c24b36d1045001d751ae3a619de560aff32a08462cb6",
+      "freshHash": "sha256:660352be5c14e0650697c24b36d1045001d751ae3a619de560aff32a08462cb6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:0afda0558acbc43ccb64d223056d3db103a13c4f0817edb53f3040b1ccac6a3b",
+      "freshHash": "sha256:0afda0558acbc43ccb64d223056d3db103a13c4f0817edb53f3040b1ccac6a3b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:078a357a8f3f469c2756855d116e22925b63367736b9dc9102d3ac93f3916466",
+      "freshHash": "sha256:078a357a8f3f469c2756855d116e22925b63367736b9dc9102d3ac93f3916466",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:b897fad5d65794077df80fb711655d6957f0178ba32b383e18da56b3dfc78ba0",
+      "checklist": "sha256:98e6b563143527238046b2598475cf7ed758315f282cad8f68a528db2994fe56",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "This is an illustrative depot map without an IBCS data series."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "The labels form a site index for an illustrative map without an ONS-style chart key."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The marks show illustrative point locations without a statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The headline introduces a location map of four illustrative depots."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The heading belongs to a locator map outside the ONS chart scope."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The exhibit marks sites rather than plotting an ONS statistical chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The subtitle identifies illustrative sites and the exhibit is a locator map."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The exhibit uses a geographic basemap and no C4 structure."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The map shows no financial measure or IBCS exhibit."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The display is a locator map without an Urban Institute-style data chart or table."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The sites are marked illustrative and the ONS appears as the boundary-data provider only."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The credit accompanies a locator map with illustrative sites rather than an ONS-style statistical chart."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The credit belongs to a site map without an ONS-style standalone chart."
+          }
+        },
+        "consulting": {
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "The illustrative point map has no IBCS data series."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "These are locator map entries, with no ONS-style chart key."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The plot area contains geographic pins for illustrative sites and no statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The title describes the spread of sample locations on a locator map."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The six-word title is on an illustrative site map outside the ONS chart scope."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The exhibit shows the location of depot examples without an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The date and region describe an illustrative location map rather than statistical measures."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The slide shows the geography of southern Britain without a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Nothing maps a financial reporting measure or scenario."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "No Urban Institute-style chart or table accompanies the four sites."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The exhibit marks the depot sites illustrative, with ONS cited only for the boundary data."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The data credit is on a point-location map without an ONS-style chart."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The source line serves an illustrative map outside the standalone ONS chart scope."
+          }
+        },
+        "editorial": {
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "A site locator map is shown without any IBCS chart."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "The entries belong to a map index, with no ONS-style chart key."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "This is an illustrative geography map without a statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The headline accompanies a display of point locations and no statistical chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The cream exhibit has no ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The heading presents illustrative depot geography rather than an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The subtitle dates the sample sites in a locator map, with no statistical measure."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The display has pins and geographic boundaries with no system diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title concerns illustrative depots and there is no financial exhibit."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The map has no Urban Institute-style data chart or table."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The header marks the depot sites illustrative and the public source is for map boundaries."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The source credits boundaries for a locator map without an ONS-style chart."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "No ONS-style standalone chart is present."
+          }
+        },
+        "midnight": {
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "No IBCS chart is shown with the four depots."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "The list belongs to an illustrative point map outside the ONS-style chart scope."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "Illustrative point locations are presented without an underlying statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The title describes the distribution of four illustrative locations on a map."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a depot locator map without an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "There is no ONS chart under the white heading."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The subtitle describes illustrative geography and time, with no statistical chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The dark region drawing is geographic and contains no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The heading and pins contain no IBCS financial subject."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The exhibit is not an Urban Institute-style chart or table."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The map labels the depots illustrative and identifies ONS as a basemap source."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The attribution sits with a site locator map outside the ONS chart scope."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "There is no standalone ONS-style chart on the slide."
+          }
+        },
+        "neutral": {
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "The map contains no IBCS series or chart."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "The list is a key to illustrative map points without an ONS-style chart."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The exhibit displays sample depot locations and no statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The heading summarizes point locations without a general-audience finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The title is for a depot locator map outside the ONS chart scope."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS-style chart accompanies the title."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The region and month belong to the illustrative location map rather than a statistical chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "There is no C4 diagram among the geographic boundaries and pins."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The subject is depot geography without financial reporting."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "No Urban Institute-style chart or data table is present."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The illustrative depot overlay cites published boundaries, but the exhibit is not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The displayed attribution belongs to a locator map rather than an ONS-style chart."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "A point map is shown without a standalone ONS chart."
+          }
+        },
+        "technical": {
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "The blue point markers are not part of an IBCS chart."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "The entries are for illustrative map points, outside ONS-style chart scope."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The display uses four qualitative location pins without a statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The header describes illustrative site placement on a locator map."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The heading belongs to a locator map rather than an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The title is above an illustrative point map outside ONS chart scope."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The subtitle gives a date for illustrative locations, and no general-audience statistical chart is present."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The map depicts southern Britain and no C4 architecture scope."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "There are no financial measures, reporting units or IBCS elements."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "There is no Urban Institute-style data chart or table with the locator map."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "ONS is credited for the boundaries in a map whose site data is labelled illustrative."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The data credit accompanies a point map outside the scope of ONS-style charts."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no standalone ONS-style chart."
+          }
+        }
+      }
+    }
+  ]
 }

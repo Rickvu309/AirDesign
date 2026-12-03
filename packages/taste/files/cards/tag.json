@@ -26,6 +26,7 @@
     {
       "id": "tag-short",
       "rule": "Where the wording can be edited, does the tag use a few words or fewer than 20 characters?",
+      "when": "tags",
       "source": {
         "id": "CTAG",
         "section": "Content / Main elements / Title"
@@ -35,6 +36,7 @@
     {
       "id": "tag-one-line",
       "rule": "Does the tag render on one line?",
+      "when": "tags",
       "source": {
         "id": "CTAG",
         "section": "Content / Overflow content"
@@ -44,6 +46,7 @@
     {
       "id": "tag-status-phrase",
       "rule": "Does a status tag use an adjective or other descriptive status wording?",
+      "when": "status tags",
       "source": {
         "id": "GOVTAG",
         "section": "How it works"
@@ -63,6 +66,7 @@
     {
       "id": "tag-visible-meaning",
       "rule": "Can the tag’s status or category be read from the text independently of its fill colour?",
+      "when": "tags",
       "source": {
         "id": "WCAG-COLOR",
         "section": "Success Criterion 1.4.1 and Intent"
@@ -82,6 +86,7 @@
     {
       "id": "tag-consistent-colour",
       "rule": "If the same status tag appears more than once, does it keep the same fill colour?",
+      "when": "a repeated status tag",
       "source": {
         "id": "GOVTAG",
         "section": "Using colour with tags"
@@ -91,6 +96,7 @@
     {
       "id": "tag-contrast",
       "rule": "Does essential text meet WCAG AA against its immediate background, with at least 4.5:1 for normal text and 3:1 for large text?",
+      "when": "tags",
       "source": {
         "id": "WCAG-TEXT",
         "section": "Success Criterion 1.4.3 and Key Terms / large scale"

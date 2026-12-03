@@ -1,7 +1,7 @@
 {
   "block": "kanban",
   "definition": "sha256:1ffb87f7bf4b67f5ce94758040b605ac25a2035ed3e81c6bd3f8ff7e14e5c8ea",
-  "checklist": "sha256:1207006debddbd4676b2214087d13dfcb58a1800333ce11800b68684e871cd35",
+  "checklist": "sha256:5502652566875470e36a52d4953a65c273c4742264d04a07bc1f08ea16ba9e6b",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"
@@ -45,25 +45,9 @@
         "answer": "yes",
         "evidence": "Headers use the plain board terms To do, In progress, In review and Done."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "No chart labels are present; all text on the slide reads horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "There is no chart or long category name to shorten."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "This board has no horizontal bars or bar-side labels to align."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "This is not a UK government chart, and the headings are set in a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations appear anywhere on the slide."
       },
       "label-contrast": {
         "answer": "yes",
@@ -81,17 +65,9 @@
         "answer": "yes",
         "evidence": "Blocked is a descriptive status adjective."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "The tag is written 'Blocked' with only the first letter capitalised."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The word Blocked states the status without needing the blue fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "The lone Blocked tag sits on the same line as the owner Jonas; there is no tag group."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -139,25 +115,9 @@
         "answer": "yes",
         "evidence": "The labels use the same everyday words as the board: To do, In progress, In review, Done."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "No chart labels exist; all visible text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "There are no chart categories, long or otherwise."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars or bar labels are shown."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; headings are sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations are introduced in any label."
       },
       "label-contrast": {
         "answer": "yes",
@@ -175,17 +135,9 @@
         "answer": "yes",
         "evidence": "Blocked describes a status with an adjective."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "The tag is 'Blocked', not all caps or title case."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The status is readable from the word Blocked itself."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "The single Blocked tag is vertically aligned with the Jonas owner line."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -233,25 +185,9 @@
         "answer": "yes",
         "evidence": "Headers use plain terms To do, In progress, In review and Done."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "There are no chart labels; the text reads horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No chart or long category labels are present."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars or bar-side labels appear in this board."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "This is not a UK government chart, though the type is sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations are used in the labels."
       },
       "label-contrast": {
         "answer": "yes",
@@ -269,17 +205,9 @@
         "answer": "yes",
         "evidence": "Blocked is a descriptive status word."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "The tag appears as 'Blocked' with sentence-case capitalisation."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The word Blocked communicates the status without the rust fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "The Blocked tag lines up vertically with the owner Jonas beside it."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -327,25 +255,9 @@
         "answer": "yes",
         "evidence": "Column labels are the plain terms To do, In progress, In review and Done."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "No chart label text exists; everything is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No chart categories need shortening."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are no horizontal bars or bar labels here."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the dark-mode type is sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations appear on the slide."
       },
       "label-contrast": {
         "answer": "yes",
@@ -363,17 +275,9 @@
         "answer": "yes",
         "evidence": "Blocked is an adjective describing the card's status."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "The tag is written 'Blocked' with a capital initial only."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The word Blocked conveys status even without its light fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "The single pill is aligned with the Jonas owner text beside it."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -421,25 +325,9 @@
         "answer": "yes",
         "evidence": "Headers use the plain-language states To do, In progress, In review, Done."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "No chart labels are present and the text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "There is no long chart category in this image."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars or aligned bar labels appear."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; labels are sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations were invented or used."
       },
       "label-contrast": {
         "answer": "yes",
@@ -457,17 +345,9 @@
         "answer": "yes",
         "evidence": "Blocked is a descriptive status adjective."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "It reads 'Blocked' in sentence case, not capitals throughout."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The status comes from the word Blocked, not its blue fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "The Blocked pill lines up with the Jonas text next to it."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -515,25 +395,9 @@
         "answer": "yes",
         "evidence": "The labels remain plain To do, In progress, In review and Done."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "No chart labels appear; the compact text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No chart category needs trimming."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are no bars or bar labels in this technical-styled board."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart, and the small text is sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Despite the technical style, no abbreviations appear."
       },
       "label-contrast": {
         "answer": "yes",
@@ -551,17 +415,9 @@
         "answer": "yes",
         "evidence": "Blocked is a status adjective."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "The tag is 'Blocked' with only the first letter uppercase."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The word Blocked alone gives the status."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "The one tag is aligned with the owner Jonas beside it."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -572,5 +428,222 @@
         "evidence": "White text on the solid blue Blocked tag is legible."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:3c7de1de4349c29dd6db703e0e67ea62135d9234e2dd018971cdfec746e5e138",
+    "consulting": "sha256:8a9b65f86b6f772e08b03e45a579aa0399e1dfd4f19744bf17181973a2eee77c",
+    "editorial": "sha256:319bdd89b14fb68e567b32bc4cdc6b62f7ca85bd86d8a46280c2d179932c6d96",
+    "midnight": "sha256:b0417a7a9f4414b52578ea4c22685736963b4fa50d32edac393d240e3b11c814",
+    "neutral": "sha256:5abe6ded3bde22482bb0448f4cc37ef586b2f693cf9a2f207898104c54b211f7",
+    "technical": "sha256:7e0aa5da65c91b04e967f4c07ef02e9c29733fabca4c290cb65f25e4227832c9"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:3c7de1de4349c29dd6db703e0e67ea62135d9234e2dd018971cdfec746e5e138",
+      "freshHash": "sha256:3c7de1de4349c29dd6db703e0e67ea62135d9234e2dd018971cdfec746e5e138",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:8a9b65f86b6f772e08b03e45a579aa0399e1dfd4f19744bf17181973a2eee77c",
+      "freshHash": "sha256:8a9b65f86b6f772e08b03e45a579aa0399e1dfd4f19744bf17181973a2eee77c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:319bdd89b14fb68e567b32bc4cdc6b62f7ca85bd86d8a46280c2d179932c6d96",
+      "freshHash": "sha256:319bdd89b14fb68e567b32bc4cdc6b62f7ca85bd86d8a46280c2d179932c6d96",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:b0417a7a9f4414b52578ea4c22685736963b4fa50d32edac393d240e3b11c814",
+      "freshHash": "sha256:b0417a7a9f4414b52578ea4c22685736963b4fa50d32edac393d240e3b11c814",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:5abe6ded3bde22482bb0448f4cc37ef586b2f693cf9a2f207898104c54b211f7",
+      "freshHash": "sha256:5abe6ded3bde22482bb0448f4cc37ef586b2f693cf9a2f207898104c54b211f7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:7e0aa5da65c91b04e967f4c07ef02e9c29733fabca4c290cb65f25e4227832c9",
+      "freshHash": "sha256:7e0aa5da65c91b04e967f4c07ef02e9c29733fabca4c290cb65f25e4227832c9",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:1ffb87f7bf4b67f5ce94758040b605ac25a2035ed3e81c6bd3f8ff7e14e5c8ea",
+      "checklist": "sha256:1207006debddbd4676b2214087d13dfcb58a1800333ce11800b68684e871cd35",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "No chart labels are present; all text on the slide reads horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "There is no chart or long category name to shorten."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "This is not a UK government chart, and the headings are set in a sans serif face."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations appear anywhere on the slide."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "The tag is written 'Blocked' with only the first letter capitalised."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "The lone Blocked tag sits on the same line as the owner Jonas; there is no tag group."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "No chart labels exist; all visible text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "There are no chart categories, long or otherwise."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; headings are sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations are introduced in any label."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "The tag is 'Blocked', not all caps or title case."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "The single Blocked tag is vertically aligned with the Jonas owner line."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "There are no chart labels; the text reads horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No chart or long category labels are present."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "This is not a UK government chart, though the type is sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations are used in the labels."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "The tag appears as 'Blocked' with sentence-case capitalisation."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "The Blocked tag lines up vertically with the owner Jonas beside it."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "No chart label text exists; everything is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No chart categories need shortening."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; the dark-mode type is sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations appear on the slide."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "The tag is written 'Blocked' with a capital initial only."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "The single pill is aligned with the Jonas owner text beside it."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "No chart labels are present and the text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "There is no long chart category in this image."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; labels are sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations were invented or used."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "It reads 'Blocked' in sentence case, not capitals throughout."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "The Blocked pill lines up with the Jonas text next to it."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "No chart labels appear; the compact text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No chart category needs trimming."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart, and the small text is sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Despite the technical style, no abbreviations appear."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "The tag is 'Blocked' with only the first letter uppercase."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "The one tag is aligned with the owner Jonas beside it."
+          }
+        }
+      }
+    }
+  ]
 }

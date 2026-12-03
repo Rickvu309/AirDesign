@@ -2,7 +2,7 @@
   "block": "column",
   "variant": "single",
   "definition": "sha256:8d6557d87deb9ce54b9f6c8710809d7f42e19332f0565e111916e0d109e654d8",
-  "checklist": "sha256:a77faecc7e47cce82d7ec961e0ef11d1f3229fe559d908aaf8a82ba935622d3b",
+  "checklist": "sha256:51a6bbfde2b9209090a3d68d771cffbb20fe77fc6a54b07eebd2733d3ff80145",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -90,14 +90,6 @@
         "answer": "n/a",
         "evidence": "Month labels sit below vertical columns."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Attribution names Box, Jenkins and Reinsel and R datasets."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The chart is general-audience and uses standard calendar abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The blue-grey month labels sit on white."
@@ -122,10 +114,6 @@
         "answer": "yes",
         "evidence": "The subtitle identifies international airline passengers in thousands and the January to August 1960 window."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a monthly passenger chart."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "The title reports historical passenger counts outside financial reporting."
@@ -134,17 +122,9 @@
         "answer": "yes",
         "evidence": "Dark navy headline and blue-grey subtitle sit on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The heading, statistical subtitle and credit follow an ONS-style structure."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source names Box, Jenkins and Reinsel and the AirPassengers series in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The listed provenance is the AirPassengers series from named authors, without a UK government attribution."
       },
       "source-line-below": {
         "answer": "yes",
@@ -240,14 +220,6 @@
         "answer": "n/a",
         "evidence": "Month labels sit below vertical columns."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Attribution names Box, Jenkins and Reinsel and R datasets."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The chart is general-audience and uses standard calendar abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Month abbreviations are dark grey on white."
@@ -272,10 +244,6 @@
         "answer": "yes",
         "evidence": "The subtitle identifies international airline passengers in thousands and the January to August 1960 window."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a monthly passenger chart."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "The title reports historical passenger counts outside financial reporting."
@@ -284,17 +252,9 @@
         "answer": "yes",
         "evidence": "The dark headline and grey subtitle contrast against white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The heading, statistical subtitle and credit follow an ONS-style structure."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source names Box, Jenkins and Reinsel and the AirPassengers series in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The listed provenance is the AirPassengers series from named authors, without a UK government attribution."
       },
       "source-line-below": {
         "answer": "yes",
@@ -390,14 +350,6 @@
         "answer": "n/a",
         "evidence": "Month labels sit below vertical columns."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Attribution names Box, Jenkins and Reinsel and R datasets."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The chart is general-audience and uses standard calendar abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The brown-grey months sit on light cream below the axis."
@@ -422,10 +374,6 @@
         "answer": "yes",
         "evidence": "The subtitle identifies international airline passengers in thousands and the January to August 1960 window."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a monthly passenger chart."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "The title reports historical passenger counts outside financial reporting."
@@ -434,17 +382,9 @@
         "answer": "yes",
         "evidence": "The headline is black and the subtitle brown-grey on pale cream."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The heading, statistical subtitle and credit follow an ONS-style structure."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source names Box, Jenkins and Reinsel and the AirPassengers series in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The listed provenance is the AirPassengers series from named authors, without a UK government attribution."
       },
       "source-line-below": {
         "answer": "yes",
@@ -540,14 +480,6 @@
         "answer": "n/a",
         "evidence": "Month labels sit below vertical columns."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Attribution names Box, Jenkins and Reinsel and R datasets."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The chart is general-audience and uses standard calendar abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Pale blue-grey month labels sit on midnight navy."
@@ -572,10 +504,6 @@
         "answer": "yes",
         "evidence": "The subtitle identifies international airline passengers in thousands and the January to August 1960 window."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a monthly passenger chart."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "The title reports historical passenger counts outside financial reporting."
@@ -584,17 +512,9 @@
         "answer": "yes",
         "evidence": "The title is white and the subtitle is pale blue-grey on midnight navy."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The heading, statistical subtitle and credit follow an ONS-style structure."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source names Box, Jenkins and Reinsel and the AirPassengers series in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The listed provenance is the AirPassengers series from named authors, without a UK government attribution."
       },
       "source-line-below": {
         "answer": "yes",
@@ -690,14 +610,6 @@
         "answer": "n/a",
         "evidence": "Month labels sit below vertical columns."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Attribution names Box, Jenkins and Reinsel and R datasets."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The chart is general-audience and uses standard calendar abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The slate month labels use white as their background."
@@ -722,10 +634,6 @@
         "answer": "yes",
         "evidence": "The subtitle identifies international airline passengers in thousands and the January to August 1960 window."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a monthly passenger chart."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "The title reports historical passenger counts outside financial reporting."
@@ -734,17 +642,9 @@
         "answer": "yes",
         "evidence": "The black title and dark slate subtitle are printed on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The heading, statistical subtitle and credit follow an ONS-style structure."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source names Box, Jenkins and Reinsel and the AirPassengers series in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The listed provenance is the AirPassengers series from named authors, without a UK government attribution."
       },
       "source-line-below": {
         "answer": "yes",
@@ -840,14 +740,6 @@
         "answer": "n/a",
         "evidence": "Month labels sit below vertical columns."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Attribution names Box, Jenkins and Reinsel and R datasets."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The chart is general-audience and uses standard calendar abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate-blue month labels appear on the pale blue-grey canvas."
@@ -872,10 +764,6 @@
         "answer": "yes",
         "evidence": "The subtitle identifies international airline passengers in thousands and the January to August 1960 window."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a monthly passenger chart."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "The title reports historical passenger counts outside financial reporting."
@@ -884,17 +772,9 @@
         "answer": "yes",
         "evidence": "The near-black title and slate subtitle are on a pale blue-grey ground."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The heading, statistical subtitle and credit follow an ONS-style structure."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source names Box, Jenkins and Reinsel and the AirPassengers series in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The listed provenance is the AirPassengers series from named authors, without a UK government attribution."
       },
       "source-line-below": {
         "answer": "yes",
@@ -909,5 +789,198 @@
         "evidence": "The slate-blue series credit is on pale blue-grey."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:8cb59846fe7c23e7fddc52f5041ea19d22c7bd63f1c046fb0ecbccd680d8a3dd",
+    "consulting": "sha256:a6f4f3e1780f47f2ec78b9249133caa35be47e8bb3af5db786f3308d6eb5938f",
+    "editorial": "sha256:18f20f7b67ee50480f76f3f0e017f36c78954b79cb948eeb031a34ec846f6f31",
+    "midnight": "sha256:77649b9f16b2caf8034034ec731edb5b837b51c5c87797d740d28ecfecc36e48",
+    "neutral": "sha256:d33f3b239a0b38d26d9f12013ce44c6d30abc425e1da57bf53b0598b196286d0",
+    "technical": "sha256:703329e6388ce6138a3c4e558d002ef9343217047f323446ed962b620d1e2357"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:8cb59846fe7c23e7fddc52f5041ea19d22c7bd63f1c046fb0ecbccd680d8a3dd",
+      "freshHash": "sha256:8cb59846fe7c23e7fddc52f5041ea19d22c7bd63f1c046fb0ecbccd680d8a3dd",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:a6f4f3e1780f47f2ec78b9249133caa35be47e8bb3af5db786f3308d6eb5938f",
+      "freshHash": "sha256:a6f4f3e1780f47f2ec78b9249133caa35be47e8bb3af5db786f3308d6eb5938f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:60c9f57466a58e891caa961e4d65f56edd0ae8a7a65989cd61349cd7942dd95f",
+      "freshHash": "sha256:18f20f7b67ee50480f76f3f0e017f36c78954b79cb948eeb031a34ec846f6f31",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 27
+    },
+    "midnight": {
+      "judgedHash": "sha256:91af5716c631bc6858962cb46271d58653abbe38577a244edc1f494591ff8aba",
+      "freshHash": "sha256:77649b9f16b2caf8034034ec731edb5b837b51c5c87797d740d28ecfecc36e48",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 39
+    },
+    "neutral": {
+      "judgedHash": "sha256:21511e6451e30ed3b2c55a1b3c94f03308bdf1364efb4b9b85b764c4140f9674",
+      "freshHash": "sha256:d33f3b239a0b38d26d9f12013ce44c6d30abc425e1da57bf53b0598b196286d0",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 29
+    },
+    "technical": {
+      "judgedHash": "sha256:703329e6388ce6138a3c4e558d002ef9343217047f323446ed962b620d1e2357",
+      "freshHash": "sha256:703329e6388ce6138a3c4e558d002ef9343217047f323446ed962b620d1e2357",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:8d6557d87deb9ce54b9f6c8710809d7f42e19332f0565e111916e0d109e654d8",
+      "checklist": "sha256:a77faecc7e47cce82d7ec961e0ef11d1f3229fe559d908aaf8a82ba935622d3b",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Attribution names Box, Jenkins and Reinsel and R datasets."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The chart is general-audience and uses standard calendar abbreviations."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a monthly passenger chart."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The heading, statistical subtitle and credit follow an ONS-style structure."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The listed provenance is the AirPassengers series from named authors, without a UK government attribution."
+          }
+        },
+        "consulting": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Attribution names Box, Jenkins and Reinsel and R datasets."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The chart is general-audience and uses standard calendar abbreviations."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a monthly passenger chart."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The heading, statistical subtitle and credit follow an ONS-style structure."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The listed provenance is the AirPassengers series from named authors, without a UK government attribution."
+          }
+        },
+        "editorial": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Attribution names Box, Jenkins and Reinsel and R datasets."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The chart is general-audience and uses standard calendar abbreviations."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a monthly passenger chart."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The heading, statistical subtitle and credit follow an ONS-style structure."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The listed provenance is the AirPassengers series from named authors, without a UK government attribution."
+          }
+        },
+        "midnight": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Attribution names Box, Jenkins and Reinsel and R datasets."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The chart is general-audience and uses standard calendar abbreviations."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a monthly passenger chart."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The heading, statistical subtitle and credit follow an ONS-style structure."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The listed provenance is the AirPassengers series from named authors, without a UK government attribution."
+          }
+        },
+        "neutral": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Attribution names Box, Jenkins and Reinsel and R datasets."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The chart is general-audience and uses standard calendar abbreviations."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a monthly passenger chart."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The heading, statistical subtitle and credit follow an ONS-style structure."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The listed provenance is the AirPassengers series from named authors, without a UK government attribution."
+          }
+        },
+        "technical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Attribution names Box, Jenkins and Reinsel and R datasets."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The chart is general-audience and uses standard calendar abbreviations."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a monthly passenger chart."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The heading, statistical subtitle and credit follow an ONS-style structure."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The listed provenance is the AirPassengers series from named authors, without a UK government attribution."
+          }
+        }
+      }
+    }
+  ]
 }

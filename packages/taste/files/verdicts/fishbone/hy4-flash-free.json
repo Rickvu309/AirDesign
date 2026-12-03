@@ -1,7 +1,7 @@
 {
   "block": "fishbone",
   "definition": "sha256:24ed150562337f19e00d8535c61e50e3c131f39bcc6b08291aa58c0f79531c22",
-  "checklist": "sha256:7825ca9f474d4d8a27eb7b027438516b82c64894dd694c14672e7b667174de20",
+  "checklist": "sha256:fbcf132fcdab11eb2ba8e75b36d5b87235ab511d5fe1b0eb671455e6d5dfc601",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"
@@ -37,34 +37,6 @@
         "answer": "yes",
         "evidence": "The spine runs straight to a right-pointing arrow; upper bones slope down-right and lower bones slope up-right toward the head."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "This is not an architecture diagram, but all four category boxes are visibly named."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "No C4 diagram is present, so node types do not apply."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "There are no C4 nodes here whose responsibilities need explaining."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "No C4 container or component nodes appear in this fishbone."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "No C4 diagram or shape key is present, so nothing must be recovered from a key."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "No BPMN gateways appear; the figure is a fishbone diagram."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "The pale boxes are a single uniform tint with no C4 colour meaning to keep consistent."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark navy text on white and pale-blue boxes is far above 4.5:1, and the grey caption is legible on white."
@@ -84,10 +56,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Each bullet group is introduced by a category heading: People, Systems, Process or Carriers."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Every bullet is a single short phrase, never longer than one sentence."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -109,25 +77,9 @@
         "answer": "yes",
         "evidence": "Labels use plain words such as 'People', 'Carriers' and 'orders ship late', with no jargon."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every line of text, including the head and bullet lists, is set horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Category labels are short single words or two-word phrases, so no shortening is needed."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are no horizontal bars in this diagram, so bar-label alignment does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All labels are set in a sans-serif typeface."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The only abbreviation is Q3 for a quarter; no abbreviation is invented for a label."
       },
       "label-contrast": {
         "answer": "yes",
@@ -163,34 +115,6 @@
         "answer": "yes",
         "evidence": "The spine points right into the head and each bone angles toward the head on its own side."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Although not an architecture diagram, each of the four category boxes carries a visible name."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "No C4 diagram is shown, so node type identification does not arise."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "This fishbone has no C4 nodes requiring responsibility statements."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "There are no C4 containers or components to identify technology for."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "No C4 shape or border semantics are in use, and no key is needed."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "Nothing in this fishbone is a BPMN gateway."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "All category boxes share the same light grey fill, with no colour-coded C4 meaning."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark text on the white page, grey boxes and grey head box is well above AA, and the grey caption reads clearly."
@@ -210,10 +134,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The category headings People, Systems, Process and Carriers introduce the respective lists."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is a compact phrase and never runs to a second sentence."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -235,25 +155,9 @@
         "answer": "yes",
         "evidence": "Labels are everyday terms like 'Systems' and 'online orders', matching the diagram's wording."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is drawn horizontally with no rotated labels."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The four category names are short, so none needs abbreviating."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bar chart is present, so there are no bar-side labels to align."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The labels are rendered in a clean sans-serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only the familiar Q3 appears; no abbreviation was coined to fit a label."
       },
       "label-contrast": {
         "answer": "yes",
@@ -289,34 +193,6 @@
         "answer": "yes",
         "evidence": "The spine is horizontal with a right arrow; top bones slope down and bottom bones slope up toward the head."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Not an architecture diagram, but every category box displays its name."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "No C4 diagram is present, so node types are not applicable."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "There are no C4 nodes to carry responsibility descriptions."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "No C4 container or component is drawn, so no technology label is needed."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "No C4 shape meaning or key exists in this fishbone."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "There are no BPMN gateways; the connectors are fishbone branches."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "All category boxes use the same beige tint; colour is decorative, not C4 semantics."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on the warm off-white page and beige boxes is strongly contrasted, and the grey caption remains legible."
@@ -336,10 +212,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Each list is headed by its category name — People, Systems, Process, Carriers."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Every bullet is one brief phrase, well within a single sentence."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -361,25 +233,9 @@
         "answer": "yes",
         "evidence": "Everyday terms are used throughout, with no technical jargon in the labels."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Head, categories and bullets are all set on horizontal baselines."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "All category names are short single words, so nothing is truncated."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The figure has no bars, making this rule inapplicable."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The editorial styling still uses a sans-serif face for all labels."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only Q3 appears and it is a standard quarter marker, not a coined abbreviation."
       },
       "label-contrast": {
         "answer": "yes",
@@ -415,34 +271,6 @@
         "answer": "yes",
         "evidence": "The spine ends in a rightward arrow and every bone leans toward the head on its side."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "This is not an architecture diagram, and the four category boxes are all named."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "No C4 diagram appears, so node type does not apply."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "There are no C4 nodes here with responsibilities to state."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "No C4 container or component nodes are shown."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "No C4 shape meaning or key is involved in this diagram."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "No BPMN gateways are drawn; all connectors are simple fishbone lines."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "The category boxes share one dark tint and colour carries no C4 meaning."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "White and light grey text on the dark navy background and boxes is high contrast, including the muted caption."
@@ -462,10 +290,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Category headings People, Systems, Process and Carriers lead into the bullets."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is a single short phrase rather than multiple sentences."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -487,25 +311,9 @@
         "answer": "yes",
         "evidence": "Labels use plain language such as 'People' and 'online orders ship late'."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All white text, including the head and categories, is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Category names are short, so no long name needs shortening."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars exist, so bar label alignment is not relevant."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The midnight style also renders all text in a sans-serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Q3 is the only abbreviation and it is already familiar; none is invented to fit."
       },
       "label-contrast": {
         "answer": "yes",
@@ -541,34 +349,6 @@
         "answer": "yes",
         "evidence": "The spine runs straight into a right arrow; bones above slope down and bones below slope up toward it."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Not an architecture diagram, but the four category boxes have visible names."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "No C4 diagram is present, so node type identification is irrelevant."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "No C4 nodes exist whose responsibilities could be described."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "There are no C4 containers or components showing technology."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "No C4 shape semantics or key are used here."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "No BPMN gateway appears in this fishbone."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "The category boxes use one consistent pale grey fill with no C4 colour code."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on white and pale grey boxes is high contrast, and the grey caption is readable."
@@ -588,10 +368,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The category boxes People, Systems, Process and Carriers serve as lead-ins."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Every bullet is a single concise phrase."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -613,25 +389,9 @@
         "answer": "yes",
         "evidence": "The wording stays in plain terms such as 'People', 'Process' and 'ship late'."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text in the figure is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Categories are short single words, so no shortening is required."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars are present, so this rule cannot apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The neutral style sets every label in a sans-serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only Q3 occurs and it is a standard quarter term, not a new abbreviation."
       },
       "label-contrast": {
         "answer": "yes",
@@ -667,34 +427,6 @@
         "answer": "yes",
         "evidence": "The spine goes straight to a right arrow and all bones slant toward the head on their side."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Not an architecture diagram, but each category box is clearly named."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "There is no C4 diagram, so node types do not apply."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "No C4 nodes appear that need responsibility text."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "No C4 container or component nodes are present."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "No C4 shape key or shape semantics are used."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "No BPMN gateway is shown in this fishbone."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "All category boxes share one pale blue tint and colour has no C4 meaning."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark navy text on white and pale-blue boxes is well above AA, and the grey caption on white is legible."
@@ -714,10 +446,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Each bullet group is preceded by its category heading."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Every bullet is one short phrase, never more than a sentence."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -739,30 +467,375 @@
         "answer": "yes",
         "evidence": "The labels use plain wording that matches the diagram text, such as 'Carriers' and 'ship late'."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is set horizontally with no rotated labels."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "All category labels are short, so nothing is obscured by shortening."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are no horizontal bars, so bar-label alignment does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All labels are rendered in a sans-serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Q3 is the only abbreviation and is a standard quarter term, not invented for a label."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels on white and pale boxes meet AA contrast throughout."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:643313ea6325f5ec031bd7b94e9986e1d9f8bf5485b3b9cc35918d670e07cf5b",
+    "consulting": "sha256:7bb48e8264a9805cc47dc734de671f663a801083c0eea28378bcc59aaa2db46b",
+    "editorial": "sha256:4ba12b4a345a47b141425844d2f72c1e3ebb0f2bd99b88f3d06a7332229c49b7",
+    "midnight": "sha256:75f6f610448e9fda4a27a5a12acf2df094e2a05e246dc474a4bb24cdd252bce7",
+    "neutral": "sha256:c123795716c29315772490343adc5facc659535ddbafa62141afbb6eb335b8bc",
+    "technical": "sha256:900698beb44b24f3eb6c687014a08ceae9a4a125c57c2aad6261918264a51487"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:643313ea6325f5ec031bd7b94e9986e1d9f8bf5485b3b9cc35918d670e07cf5b",
+      "freshHash": "sha256:643313ea6325f5ec031bd7b94e9986e1d9f8bf5485b3b9cc35918d670e07cf5b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:7bb48e8264a9805cc47dc734de671f663a801083c0eea28378bcc59aaa2db46b",
+      "freshHash": "sha256:7bb48e8264a9805cc47dc734de671f663a801083c0eea28378bcc59aaa2db46b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:ab17d5cb2cfcd11df27f544192958edcc571ee90cb3f0fd03668136a727f6755",
+      "freshHash": "sha256:4ba12b4a345a47b141425844d2f72c1e3ebb0f2bd99b88f3d06a7332229c49b7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    },
+    "midnight": {
+      "judgedHash": "sha256:b1b0997da2ab230e5e41e937072ac7b4be94ce34e4dafe740f7508df0e85d68a",
+      "freshHash": "sha256:75f6f610448e9fda4a27a5a12acf2df094e2a05e246dc474a4bb24cdd252bce7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    },
+    "neutral": {
+      "judgedHash": "sha256:c123795716c29315772490343adc5facc659535ddbafa62141afbb6eb335b8bc",
+      "freshHash": "sha256:c123795716c29315772490343adc5facc659535ddbafa62141afbb6eb335b8bc",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:900698beb44b24f3eb6c687014a08ceae9a4a125c57c2aad6261918264a51487",
+      "freshHash": "sha256:900698beb44b24f3eb6c687014a08ceae9a4a125c57c2aad6261918264a51487",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:24ed150562337f19e00d8535c61e50e3c131f39bcc6b08291aa58c0f79531c22",
+      "checklist": "sha256:7825ca9f474d4d8a27eb7b027438516b82c64894dd694c14672e7b667174de20",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "This is not an architecture diagram, but all four category boxes are visibly named."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "No C4 diagram is present, so node types do not apply."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "There are no C4 nodes here whose responsibilities need explaining."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "No C4 container or component nodes appear in this fishbone."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "No C4 diagram or shape key is present, so nothing must be recovered from a key."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "No BPMN gateways appear; the figure is a fishbone diagram."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "The pale boxes are a single uniform tint with no C4 colour meaning to keep consistent."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Every bullet is a single short phrase, never longer than one sentence."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every line of text, including the head and bullet lists, is set horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Category labels are short single words or two-word phrases, so no shortening is needed."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "All labels are set in a sans-serif typeface."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The only abbreviation is Q3 for a quarter; no abbreviation is invented for a label."
+          }
+        },
+        "consulting": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Although not an architecture diagram, each of the four category boxes carries a visible name."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "No C4 diagram is shown, so node type identification does not arise."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "This fishbone has no C4 nodes requiring responsibility statements."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "There are no C4 containers or components to identify technology for."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "No C4 shape or border semantics are in use, and no key is needed."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "Nothing in this fishbone is a BPMN gateway."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "All category boxes share the same light grey fill, with no colour-coded C4 meaning."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each bullet is a compact phrase and never runs to a second sentence."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is drawn horizontally with no rotated labels."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The four category names are short, so none needs abbreviating."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The labels are rendered in a clean sans-serif face."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only the familiar Q3 appears; no abbreviation was coined to fit a label."
+          }
+        },
+        "editorial": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Not an architecture diagram, but every category box displays its name."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "No C4 diagram is present, so node types are not applicable."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "There are no C4 nodes to carry responsibility descriptions."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "No C4 container or component is drawn, so no technology label is needed."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "No C4 shape meaning or key exists in this fishbone."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "There are no BPMN gateways; the connectors are fishbone branches."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "All category boxes use the same beige tint; colour is decorative, not C4 semantics."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Every bullet is one brief phrase, well within a single sentence."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Head, categories and bullets are all set on horizontal baselines."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "All category names are short single words, so nothing is truncated."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The editorial styling still uses a sans-serif face for all labels."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only Q3 appears and it is a standard quarter marker, not a coined abbreviation."
+          }
+        },
+        "midnight": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "This is not an architecture diagram, and the four category boxes are all named."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "No C4 diagram appears, so node type does not apply."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "There are no C4 nodes here with responsibilities to state."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "No C4 container or component nodes are shown."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "No C4 shape meaning or key is involved in this diagram."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "No BPMN gateways are drawn; all connectors are simple fishbone lines."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "The category boxes share one dark tint and colour carries no C4 meaning."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each bullet is a single short phrase rather than multiple sentences."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All white text, including the head and categories, is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Category names are short, so no long name needs shortening."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The midnight style also renders all text in a sans-serif face."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Q3 is the only abbreviation and it is already familiar; none is invented to fit."
+          }
+        },
+        "neutral": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Not an architecture diagram, but the four category boxes have visible names."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "No C4 diagram is present, so node type identification is irrelevant."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "No C4 nodes exist whose responsibilities could be described."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "There are no C4 containers or components showing technology."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "No C4 shape semantics or key are used here."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "No BPMN gateway appears in this fishbone."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "The category boxes use one consistent pale grey fill with no C4 colour code."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Every bullet is a single concise phrase."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text in the figure is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Categories are short single words, so no shortening is required."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The neutral style sets every label in a sans-serif face."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only Q3 occurs and it is a standard quarter term, not a new abbreviation."
+          }
+        },
+        "technical": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Not an architecture diagram, but each category box is clearly named."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "There is no C4 diagram, so node types do not apply."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "No C4 nodes appear that need responsibility text."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "No C4 container or component nodes are present."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "No C4 shape key or shape semantics are used."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "No BPMN gateway is shown in this fishbone."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "All category boxes share one pale blue tint and colour has no C4 meaning."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Every bullet is one short phrase, never more than a sentence."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is set horizontally with no rotated labels."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "All category labels are short, so nothing is obscured by shortening."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "All labels are rendered in a sans-serif face."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Q3 is the only abbreviation and is a standard quarter term, not invented for a label."
+          }
+        }
+      }
+    }
+  ]
 }

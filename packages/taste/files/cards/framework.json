@@ -72,6 +72,7 @@
     {
       "id": "framework-cross-cutting-apart",
       "rule": "If one element spans all the others (an enabler or foundation), is it drawn as one band across them rather than as a peer box?",
+      "when": "an element spanning the others",
       "source": {
         "id": "REF-MCK-LEBANON-2018",
         "section": "Enablers as a full-width band under the three pillars (Lebanon); \"Enabler\" as a row of equal weight (Munich Re). Observed in 1 of 3 references"

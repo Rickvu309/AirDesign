@@ -1,7 +1,7 @@
 {
   "block": "myth-and-fact",
   "definition": "sha256:5ef256a2aa0341cbd4eae0d55303cdeff9ebf5730af820421e25e2286868f814",
-  "checklist": "sha256:27419ad82b26d04db095b353531a5f69d8b43fcce644ab76ceca8bbef2fa22a8",
+  "checklist": "sha256:1a8eeda165d5e52e44624ff6169ffe7352c1294e0e8f15182d93a33fe5f10eab",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -49,53 +49,17 @@
         "answer": "yes",
         "evidence": "Plain words; the header terms match the sides' content."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Headers are horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Headers are one word each; no long category name."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars in this block."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Headers and body are sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Header ink (33,43,50) on white measures about 14.4:1."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "No numeric columns; the only number is '65' inside a sentence."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Text cells in both columns are left-aligned (x=120 and x=984)."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "No comparable numbers in a column."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Rows use hairlines and padding; no blank spacer row or column."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "Every myth has a fact; no empty cell."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -143,53 +107,17 @@
         "answer": "yes",
         "evidence": "Terms are plain and consistent."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy (5,28,44) on white measures about 17:1."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "No numeric columns in this table."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Both text columns are left-aligned."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "No comparable numbers."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Hairline row dividers only; no blank rows or columns."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "All cells filled."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -237,53 +165,17 @@
         "answer": "yes",
         "evidence": "Plain words used."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Headers are horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long labels."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif type."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None used."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Ink (35,31,28) on cream (251,248,243) about 15.4:1."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "No numeric columns."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Both columns left-aligned."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "Not applicable; no number column."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "No empty spacer rows or columns, only thin dividers."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "All cells filled."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -331,53 +223,17 @@
         "answer": "yes",
         "evidence": "Plain terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal text."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long labels."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-white (244,246,250) on navy (14,22,38), about 16.7:1."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "No numeric columns."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Text cells left-aligned in both columns."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "No numeric columns to compare."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Hairlines only; no blank rows or columns."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "No empty cells."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -425,53 +281,17 @@
         "answer": "yes",
         "evidence": "Plain words."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal headers."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black-ish on white, about 17.6:1."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "No numeric columns."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Left-aligned text in both columns."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "No number columns."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "No spacer rows or columns, only row rules."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "All cells have content."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -519,58 +339,311 @@
         "answer": "yes",
         "evidence": "Plain terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy on near-white, about 15.9:1."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "No numeric columns."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Left-aligned text cells."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "No numeric column."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "No blank spacer rows or columns."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "All cells filled."
       },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "About 15.9:1."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:cc5e3274beda267f483d3ff2d0edb1a79daeca6df36c3015ed518ec638baf9d0",
+    "consulting": "sha256:ad1c4cb7379d88ace6d3cc632b47625a67185acc13349b5174d26ec73201690f",
+    "editorial": "sha256:e68c2a7b1c38ba9a8a3c2cf2c6bb49a345f811991d5832ede45d988398d0f818",
+    "midnight": "sha256:66e90c2c96548783e83281a19aa2eddfc235037f02532ce5eac74a0a494c5344",
+    "neutral": "sha256:0c681253e959cce313703f7d74de07c85673412832989cd877f0b2d9b5498859",
+    "technical": "sha256:812c2b99bd54294f240803ef9a0132fcf28e6fd8d367a788f5ec1244e53f104a"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:df87013c2b0d59bb6f4d2cb2ff888df31daf61d57d20f371684f27086efb5c8b",
+      "freshHash": "sha256:cc5e3274beda267f483d3ff2d0edb1a79daeca6df36c3015ed518ec638baf9d0",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 14
+    },
+    "consulting": {
+      "judgedHash": "sha256:890ea84b0fa2b3ec122da605a49be6eecef611897706f535bfa9cef71c4da7da",
+      "freshHash": "sha256:ad1c4cb7379d88ace6d3cc632b47625a67185acc13349b5174d26ec73201690f",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 16
+    },
+    "editorial": {
+      "judgedHash": "sha256:edb34cafa595375875dbf4c0a2a6227b7360e951c06ae69c6f7cdd92c1cf1084",
+      "freshHash": "sha256:e68c2a7b1c38ba9a8a3c2cf2c6bb49a345f811991d5832ede45d988398d0f818",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 21
+    },
+    "midnight": {
+      "judgedHash": "sha256:26afe611ffba4c1be7b9d6437a367f459a152b25050748832c6d2552ba503326",
+      "freshHash": "sha256:66e90c2c96548783e83281a19aa2eddfc235037f02532ce5eac74a0a494c5344",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00014467592592592592,
+      "maxChannelDelta": 26
+    },
+    "neutral": {
+      "judgedHash": "sha256:89550be7abf926b83a356d53226d7120aad6968db6fc8ab0d7a184f4e476df63",
+      "freshHash": "sha256:0c681253e959cce313703f7d74de07c85673412832989cd877f0b2d9b5498859",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 22
+    },
+    "technical": {
+      "judgedHash": "sha256:812c2b99bd54294f240803ef9a0132fcf28e6fd8d367a788f5ec1244e53f104a",
+      "freshHash": "sha256:812c2b99bd54294f240803ef9a0132fcf28e6fd8d367a788f5ec1244e53f104a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:5ef256a2aa0341cbd4eae0d55303cdeff9ebf5730af820421e25e2286868f814",
+      "checklist": "sha256:27419ad82b26d04db095b353531a5f69d8b43fcce644ab76ceca8bbef2fa22a8",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Headers are horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Headers are one word each; no long category name."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Headers and body are sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "No numeric columns; the only number is '65' inside a sentence."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Text cells in both columns are left-aligned (x=120 and x=984)."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "No comparable numbers in a column."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "No decimals."
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "Every myth has a fact; no empty cell."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif throughout."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "No numeric columns in this table."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Both text columns are left-aligned."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "No comparable numbers."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "No decimals."
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "All cells filled."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Headers are horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long labels."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif type."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "None used."
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "No numeric columns."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Both columns left-aligned."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "Not applicable; no number column."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "No decimals."
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "All cells filled."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal text."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long labels."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "No numeric columns."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Text cells left-aligned in both columns."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "No numeric columns to compare."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "No decimals."
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "No empty cells."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal headers."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif face."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "No numeric columns."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Left-aligned text in both columns."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "No number columns."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "No decimals."
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "All cells have content."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "No numeric columns."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Left-aligned text cells."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "No numeric column."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "No decimals."
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "All cells filled."
+          }
+        }
+      }
+    }
+  ]
 }

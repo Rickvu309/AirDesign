@@ -1,7 +1,7 @@
 {
   "block": "gantt",
   "definition": "sha256:0d2458c575f4e611e9112d8a170e52696f294ee155e6ef98a8d67426e26cc8e8",
-  "checklist": "sha256:41d05b7f76bc89063ac4ee752694f8679365ced07cab3d3d7604a4fc220b9258",
+  "checklist": "sha256:52593acabbcdfdec703babe4f3d6e9d5ab616c4552d87fc3b0a195a40d5d5e14",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"
@@ -49,25 +49,9 @@
         "answer": "yes",
         "evidence": "The slide shows only the task, group, month and date labels, so there is no accompanying exhibit wording for a label to contradict."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text, including 2027, the month names and Today, 14 Apr, sits on a level horizontal baseline."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The longest category, Launch two-day delivery, appears in full with no ellipsis or meaning lost."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "All task names end at the same right edge just before the bars, above and below the separating rule."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "This is not a UK government chart, and in any case the dark labels on white are set in a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Nothing is abbreviated to fit; Go/no-go is ordinary wording and all other labels are spelled out."
       },
       "label-contrast": {
         "answer": "yes",
@@ -115,25 +99,9 @@
         "answer": "yes",
         "evidence": "All wording on the slide is the plain task and group vocabulary itself, with no separate exhibit text using different terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every label, including the year, months and Today, 14 Apr, runs horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Launch two-day delivery is written out completely, with no clipped or shortened category name."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The right ends of all the task labels form a single vertical line before the bar area in both groups."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the dark navy labels on white are also visibly sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No new short form appears; every label is full plain wording."
       },
       "label-contrast": {
         "answer": "yes",
@@ -181,25 +149,9 @@
         "answer": "yes",
         "evidence": "There is no exhibit text alongside the chart using other terms, so the task labels are the only wording to match."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All category, month and date text is set horizontally on the cream slide."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The long label Launch two-day delivery is fully visible and not trimmed to an unclear fragment."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The label blocks in both groups finish at the same right edge before the bars begin."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "This editorial treatment is not a UK government chart, so the typeface condition does not apply."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviation is introduced in the labels; Go/no-go is a normal phrase."
       },
       "label-contrast": {
         "answer": "yes",
@@ -247,25 +199,9 @@
         "answer": "yes",
         "evidence": "Only the chart's own labels appear, with no separate exhibit copy using different plain-language terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All white text including the year, months and Today, 14 Apr is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The longest name, Launch two-day delivery, is written in full with no truncation."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "All labels end at a common right edge before the bars, in both the upper and lower group."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "A dark midnight theme, not a UK government chart, and the white labels are in a sans face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No shortened form is invented for the dark background; the labels use ordinary full words."
       },
       "label-contrast": {
         "answer": "yes",
@@ -313,25 +249,9 @@
         "answer": "yes",
         "evidence": "The slide carries no other exhibit wording, so labels cannot clash with a different term for the same thing."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every label, month and the Today line caption is set horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Launch two-day delivery is displayed in full, with no obscured long category name."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The task labels share a common right edge just before the bar area in each group."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the dark labels on white are also plainly sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "There are no invented abbreviations in any label, only fully written task names."
       },
       "label-contrast": {
         "answer": "yes",
@@ -379,30 +299,183 @@
         "answer": "yes",
         "evidence": "No accompanying exhibit text is shown that could use a different term for the same item."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All category labels, months and the Today caption lie on a horizontal baseline."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Launch two-day delivery is shown in full, so the long category keeps its meaning."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Every label block terminates at the same right edge before the bars on both sides of the group rule."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "This is a technical slide rather than a UK government chart, and the labels are sans serif in any case."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviation is newly coined to make a label fit; Go/no-go is standard wording."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on the very light background and the deep blue Today label are both strongly contrasted."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:05122cee40159a0d798ce1c0252a74a3dac401e0b861bff079cdb5402fb48030",
+    "consulting": "sha256:259e36d0089d36f0110b759f9dd2195ad8ee52ef92dfa8fa25a83ee830ddc696",
+    "editorial": "sha256:f9923bf7517cad255ba7744c3345187ae1a506e227f56407f29876ff316b3ffd",
+    "midnight": "sha256:ff53bc68cd3e9662339fc9f3c7ae0896610a601efcc3720602eaa381c08c415b",
+    "neutral": "sha256:68504c3b25297703029f8696fe17b6de04e6c8827177bb3e908a3dd0e9ba4049",
+    "technical": "sha256:f7d235d849ea0528d33d5f7bec2a9d03463e4766e9af1cb468146113a36db815"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:05122cee40159a0d798ce1c0252a74a3dac401e0b861bff079cdb5402fb48030",
+      "freshHash": "sha256:05122cee40159a0d798ce1c0252a74a3dac401e0b861bff079cdb5402fb48030",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:259e36d0089d36f0110b759f9dd2195ad8ee52ef92dfa8fa25a83ee830ddc696",
+      "freshHash": "sha256:259e36d0089d36f0110b759f9dd2195ad8ee52ef92dfa8fa25a83ee830ddc696",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:f9923bf7517cad255ba7744c3345187ae1a506e227f56407f29876ff316b3ffd",
+      "freshHash": "sha256:f9923bf7517cad255ba7744c3345187ae1a506e227f56407f29876ff316b3ffd",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:ff53bc68cd3e9662339fc9f3c7ae0896610a601efcc3720602eaa381c08c415b",
+      "freshHash": "sha256:ff53bc68cd3e9662339fc9f3c7ae0896610a601efcc3720602eaa381c08c415b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:68504c3b25297703029f8696fe17b6de04e6c8827177bb3e908a3dd0e9ba4049",
+      "freshHash": "sha256:68504c3b25297703029f8696fe17b6de04e6c8827177bb3e908a3dd0e9ba4049",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:f7d235d849ea0528d33d5f7bec2a9d03463e4766e9af1cb468146113a36db815",
+      "freshHash": "sha256:f7d235d849ea0528d33d5f7bec2a9d03463e4766e9af1cb468146113a36db815",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:0d2458c575f4e611e9112d8a170e52696f294ee155e6ef98a8d67426e26cc8e8",
+      "checklist": "sha256:41d05b7f76bc89063ac4ee752694f8679365ced07cab3d3d7604a4fc220b9258",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text, including 2027, the month names and Today, 14 Apr, sits on a level horizontal baseline."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The longest category, Launch two-day delivery, appears in full with no ellipsis or meaning lost."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "This is not a UK government chart, and in any case the dark labels on white are set in a sans serif face."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Nothing is abbreviated to fit; Go/no-go is ordinary wording and all other labels are spelled out."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every label, including the year, months and Today, 14 Apr, runs horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Launch two-day delivery is written out completely, with no clipped or shortened category name."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; the dark navy labels on white are also visibly sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No new short form appears; every label is full plain wording."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All category, month and date text is set horizontally on the cream slide."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The long label Launch two-day delivery is fully visible and not trimmed to an unclear fragment."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "This editorial treatment is not a UK government chart, so the typeface condition does not apply."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviation is introduced in the labels; Go/no-go is a normal phrase."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All white text including the year, months and Today, 14 Apr is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The longest name, Launch two-day delivery, is written in full with no truncation."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "A dark midnight theme, not a UK government chart, and the white labels are in a sans face."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No shortened form is invented for the dark background; the labels use ordinary full words."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every label, month and the Today line caption is set horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Launch two-day delivery is displayed in full, with no obscured long category name."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; the dark labels on white are also plainly sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "There are no invented abbreviations in any label, only fully written task names."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All category labels, months and the Today caption lie on a horizontal baseline."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Launch two-day delivery is shown in full, so the long category keeps its meaning."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "This is a technical slide rather than a UK government chart, and the labels are sans serif in any case."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviation is newly coined to make a label fit; Go/no-go is standard wording."
+          }
+        }
+      }
+    }
+  ]
 }

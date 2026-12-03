@@ -84,6 +84,7 @@
     {
       "id": "next-steps-groups",
       "rule": "When steps belong to different parties, meaning organisations such as the client and the project team rather than the people who own each step, is each party's group labelled with that party?",
+      "when": "steps owned by different organisations",
       "source": {
         "id": "REF-MCKINSEY-WMATA-NEXT-STEPS",
         "section": "Slide 81, \"For this effort\" and \"Next steps for WMATA\". Observed in the 2 references that split steps by party (also BCG Iceland's Team column)."

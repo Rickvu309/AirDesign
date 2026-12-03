@@ -1,7 +1,7 @@
 {
   "block": "line",
   "definition": "sha256:ba07df0a51e0a1787afdfc69cf6774725988f01d81d1d69d9e1bf6f5ce167fb3",
-  "checklist": "sha256:909dfc91fe643a621fb825ba695a75a0fd2627be07d6cad3f4ff5d2bd58d770c",
+  "checklist": "sha256:1760833484860d04357133c6bd95a583011c3556fd9dd903a509692c9ab7e032",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -57,14 +57,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels set in a sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "W1-W8 map to 'weeks 1-8' in the subtitle and 'pts' to 'percentage points' in the headline; nothing else abbreviated."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels and slate-grey axis text on white pass 4.5:1."
@@ -105,21 +97,9 @@
         "answer": "yes",
         "evidence": "4.5 minus 3.3 is 1.2 at week 8, exactly as headlined."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Headline is 12 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with subject and result 'Pilot stores ended week 8 ahead of control'."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure (weekly conversion rate), groups, weeks 1-8 and unit (%); no geography applies."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
@@ -129,25 +109,9 @@
         "answer": "yes",
         "evidence": "Near-black title and slate subtitle on white pass."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line under the chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "'store conversion pilot dataset' names the dataset."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "'AirDesign' named as provider."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Directly below the week axis."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Starts at x=120 like the title."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -203,14 +167,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "W1-W8 and 'pts' tie to subtitle and headline wording."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels and grey axis text on white pass."
@@ -251,21 +207,9 @@
         "answer": "yes",
         "evidence": "4.5 vs 3.3 gap of 1.2 visible at week 8."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "12 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with 'Pilot stores ended week 8 ahead'."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, groups, weeks 1-8, %."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
@@ -275,25 +219,9 @@
         "answer": "yes",
         "evidence": "Dark title, grey subtitle on white pass."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line under chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names store conversion pilot dataset."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "AirDesign named."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Directly below axis."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Left edge x=120."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -349,14 +277,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "W1-W8 and 'pts' tie to subtitle and headline."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels, warm grey axis text on cream pass about 5:1."
@@ -397,21 +317,9 @@
         "answer": "yes",
         "evidence": "Gap of 1.2 at week 8 visible."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "12 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with 'Pilot stores ended week 8 ahead'."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, groups, weeks 1-8, %."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
@@ -421,25 +329,9 @@
         "answer": "yes",
         "evidence": "Near-black title, warm grey subtitle on cream pass."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line under chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names store conversion pilot dataset."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "AirDesign named."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Directly below axis."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Left edge x=120."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -495,14 +387,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "W1-W8 and 'pts' tie to subtitle and headline."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light labels and grey-blue axis text on navy pass."
@@ -543,21 +427,9 @@
         "answer": "yes",
         "evidence": "Gap of 1.2 at week 8 visible."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "12 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with 'Pilot stores ended week 8 ahead'."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, groups, weeks 1-8, %."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
@@ -567,25 +439,9 @@
         "answer": "yes",
         "evidence": "White title, light grey-blue subtitle on navy pass."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line under chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names store conversion pilot dataset."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "AirDesign named."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Directly below axis."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Left edge x=120."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -641,14 +497,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "W1-W8 and 'pts' tie to subtitle and headline."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels and grey axis text on white pass."
@@ -689,21 +537,9 @@
         "answer": "yes",
         "evidence": "Gap of 1.2 at week 8 visible."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "12 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with 'Pilot stores ended week 8 ahead'."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, groups, weeks 1-8, %."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
@@ -713,25 +549,9 @@
         "answer": "yes",
         "evidence": "Black title, grey subtitle on white pass."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line under chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names store conversion pilot dataset."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "AirDesign named."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Directly below axis."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Left edge x=120."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -787,14 +607,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "W1-W8 and 'pts' tie to subtitle and headline."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels and slate axis text on near-white pass."
@@ -835,21 +647,9 @@
         "answer": "yes",
         "evidence": "Gap of 1.2 at week 8 visible."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "12 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with 'Pilot stores ended week 8 ahead'."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, groups, weeks 1-8, %."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
@@ -859,30 +659,303 @@
         "answer": "yes",
         "evidence": "Dark title, slate subtitle on near-white pass."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line under chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names store conversion pilot dataset."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "AirDesign named."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Directly below axis."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Left edge x=120."
       },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate text on near-white passes."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:9f39bbb2ed062c0773cf5d277ef407dfe40114cf7f2ec52ecc50464959e956f0",
+    "consulting": "sha256:30a4565a72717ae681efdd15c3af95896008092b76a7a1499e6e910f41a2e4de",
+    "editorial": "sha256:ccaea888c9bba451439f0ffc3db3a79d333452efff77b5306de9b6eb475045ab",
+    "midnight": "sha256:40a6b3a5d72eac1b150d55489c2147b87877a5f47eb5eb4c5925708416317123",
+    "neutral": "sha256:2a72294e1305f07e7fa37b9f1a63e61e855da8dff6870f20ea6af08d1be1c631",
+    "technical": "sha256:c01e4a6e2ad44f2e87d5b5e03c980c6315abeece7bc33e3615f75ffc4357eae5"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:f3092c3af8f2abdec8dab0482519dec12d75e68277a83306b334fb6a2498444e",
+      "freshHash": "sha256:9f39bbb2ed062c0773cf5d277ef407dfe40114cf7f2ec52ecc50464959e956f0",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 27
+    },
+    "consulting": {
+      "judgedHash": "sha256:0abdb395f050cc960f346df5dd41da11f6eb247b043f55c3284d198836efbe93",
+      "freshHash": "sha256:30a4565a72717ae681efdd15c3af95896008092b76a7a1499e6e910f41a2e4de",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 29
+    },
+    "editorial": {
+      "judgedHash": "sha256:cbe30d16af7966d1374ea36627bf355970da72efafcdf09dd5ef7fd06ae860ae",
+      "freshHash": "sha256:ccaea888c9bba451439f0ffc3db3a79d333452efff77b5306de9b6eb475045ab",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 11
+    },
+    "midnight": {
+      "judgedHash": "sha256:eb4724339cf7029b587f35b2fe1b483854ed9c184d87e43b2e4fa95600c55898",
+      "freshHash": "sha256:40a6b3a5d72eac1b150d55489c2147b87877a5f47eb5eb4c5925708416317123",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 9
+    },
+    "neutral": {
+      "judgedHash": "sha256:6499974902997d39de6f600facc3b75488043c53580993bcaf891f4da23b2b03",
+      "freshHash": "sha256:2a72294e1305f07e7fa37b9f1a63e61e855da8dff6870f20ea6af08d1be1c631",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 10
+    },
+    "technical": {
+      "judgedHash": "sha256:c01e4a6e2ad44f2e87d5b5e03c980c6315abeece7bc33e3615f75ffc4357eae5",
+      "freshHash": "sha256:c01e4a6e2ad44f2e87d5b5e03c980c6315abeece7bc33e3615f75ffc4357eae5",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:ba07df0a51e0a1787afdfc69cf6774725988f01d81d1d69d9e1bf6f5ce167fb3",
+      "checklist": "sha256:909dfc91fe643a621fb825ba695a75a0fd2627be07d6cad3f4ff5d2bd58d770c",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Labels set in a sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "W1-W8 map to 'weeks 1-8' in the subtitle and 'pts' to 'percentage points' in the headline; nothing else abbreviated."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Headline is 12 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with subject and result 'Pilot stores ended week 8 ahead of control'."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line under the chart."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "'AirDesign' named as provider."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Directly below the week axis."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Starts at x=120 like the title."
+          }
+        },
+        "consulting": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "W1-W8 and 'pts' tie to subtitle and headline wording."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "12 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with 'Pilot stores ended week 8 ahead'."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line under chart."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "AirDesign named."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Directly below axis."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Left edge x=120."
+          }
+        },
+        "editorial": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "W1-W8 and 'pts' tie to subtitle and headline."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "12 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with 'Pilot stores ended week 8 ahead'."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line under chart."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "AirDesign named."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Directly below axis."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Left edge x=120."
+          }
+        },
+        "midnight": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "W1-W8 and 'pts' tie to subtitle and headline."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "12 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with 'Pilot stores ended week 8 ahead'."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line under chart."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "AirDesign named."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Directly below axis."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Left edge x=120."
+          }
+        },
+        "neutral": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "W1-W8 and 'pts' tie to subtitle and headline."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "12 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with 'Pilot stores ended week 8 ahead'."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line under chart."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "AirDesign named."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Directly below axis."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Left edge x=120."
+          }
+        },
+        "technical": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "W1-W8 and 'pts' tie to subtitle and headline."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "12 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with 'Pilot stores ended week 8 ahead'."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line under chart."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "AirDesign named."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Directly below axis."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Left edge x=120."
+          }
+        }
+      }
+    }
+  ]
 }

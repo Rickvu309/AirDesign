@@ -1,7 +1,7 @@
 {
   "block": "picture-and-text",
   "definition": "sha256:3e081302617ee4779c9ec52aed5a8723f4bd5783fd012c81d093d709b6a74849",
-  "checklist": "sha256:681da9662327967aa80c812b41e7495884e877fd7b50422011f796011713370d",
+  "checklist": "sha256:c6537fefca2bd2e38c667e9203086bb4d7f9eeb38075552ba7222bb4f714876e",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -29,34 +29,6 @@
         "answer": "yes",
         "evidence": "The photo is drawn at about 792 by 594 and the containers, tug and wave texture look crisp with no upscaling blur."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold headline, Koper had no queue, sits clearly above the bullets as the slide title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline states the finding the picture supports: one ship arrives and nothing queues behind it."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline is four words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The place, Koper, and the claim come first in a four-word title."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle is used, so there is no statistical context line to check."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "This is a photo-and-points slide, not a C4 diagram, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS financial exhibit is shown, so the rule does not apply."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black headline (about #212B32) on white measures roughly 14.4:1."
@@ -76,10 +48,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The headline Koper had no queue introduces the bullets."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is exactly one short sentence."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -115,34 +83,6 @@
         "answer": "yes",
         "evidence": "The photo is crisp at its drawn 792 by 594 size; fine container detail and water ripples are clean."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The serif headline Koper had no queue clearly titles the slide."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline states the observation shown: a lone ship with no queue behind it."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Four words, well under 15."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Koper and the key point lead the very short headline."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "There is no subtitle on the slide."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The slide is a photo with bullets, not a C4 diagram, so the rule is not triggered."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No financial IBCS exhibit appears, so the rule does not apply."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy headline (about #051C2C) on white is roughly 17.4:1."
@@ -162,10 +102,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The headline sits directly above the bullets as their lead-in."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each point is one sentence of about six to eight words."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -201,34 +137,6 @@
         "answer": "yes",
         "evidence": "The photograph looks sharp at its drawn 792 by 594 size with no visible stretching or softness from upscaling."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The slide carries a clear serif headline, Koper had no queue."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline states the finding the photo shows, that no other ship is waiting."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline has four words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The key facts, Koper and no queue, are all within a four-word title."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle is present."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "This is not a C4 diagram, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS financial exhibit is shown, so the rule does not apply."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Warm near-black headline (about #231F1C) on cream #FBF8F3 is roughly 15.4:1."
@@ -248,10 +156,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The headline introduces the list."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is one sentence."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -287,34 +191,6 @@
         "answer": "yes",
         "evidence": "The photo renders crisply at about 792 by 594 against the dark slide with no visible pixelation."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold white headline, Koper had no queue, titles the slide."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline states the finding visible in the photo: a lone ship and no queue."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Four words only."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title opens with Koper and states the key point in four words."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "There is no subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The slide is not a C4 diagram, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No financial IBCS exhibit is on the slide, so the rule does not apply."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-white headline (about #F4F6FA) on navy #0E1626 is roughly 16.7:1."
@@ -334,10 +210,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The headline sits above the list and introduces it."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Every bullet is one sentence."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -373,34 +245,6 @@
         "answer": "yes",
         "evidence": "At its drawn 792 by 594 size the photo is clean and sharp, with no blur from enlargement."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold headline, Koper had no queue, is clearly set as the slide title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline gives the finding the image shows, namely that no ship is queuing."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The title is four words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Koper and the key point come first in a very short title."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle is used."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The slide is a photo with bullets, not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "There is no IBCS financial exhibit here, so the rule does not apply."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black headline (about #16191D) on white is roughly 17.6:1."
@@ -420,10 +264,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The headline works as the lead-in to the bullets."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is one sentence."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -459,34 +299,6 @@
         "answer": "yes",
         "evidence": "The photo is sharp at its drawn 792 by 594 size; water texture and container detail are clean."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The bold headline Koper had no queue is clearly the slide title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline states the picture's finding that nothing waits behind the single ship."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "It is four words long."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The place and the point lead a four-word title."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle appears."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "This is not a C4 diagram, so the rule is not triggered."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS financial exhibit is present."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy headline (about #151E32) on #F8FAFF is roughly 15.9:1."
@@ -507,10 +319,6 @@
         "answer": "yes",
         "evidence": "The headline above the bullets introduces them."
       },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is a single sentence."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "Only a closing full stop ends each bullet; no semicolon, comma or conjunction."
@@ -524,5 +332,270 @@
         "evidence": "Bullet text (about #151E32) on the pale slide is roughly 15.9:1."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:2eff568f66802b38d813e891c1ef3e977f2b95921ceb1b6c8c34e7c8f5eff619",
+    "consulting": "sha256:a030cf9e72ae92e892b8b656cf00c45146b02de1a717a1164fe54722def0ac5d",
+    "editorial": "sha256:2ef220bb812881e4f37a6b976d8dc8e7af25719282e26303b65980295b876612",
+    "midnight": "sha256:98c5f3022e78ed3da15d72415f5dc894bef1406941686a3d084bc5927f2140e5",
+    "neutral": "sha256:9be600e65fd2b6900dd2b1f62403e2fd5e138438681a9353386a36da8c996271",
+    "technical": "sha256:5bd279c423f606f6251a505244467f0f448bd76e8bf3365038445ae33f1cb274"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:2eff568f66802b38d813e891c1ef3e977f2b95921ceb1b6c8c34e7c8f5eff619",
+      "freshHash": "sha256:2eff568f66802b38d813e891c1ef3e977f2b95921ceb1b6c8c34e7c8f5eff619",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:a030cf9e72ae92e892b8b656cf00c45146b02de1a717a1164fe54722def0ac5d",
+      "freshHash": "sha256:a030cf9e72ae92e892b8b656cf00c45146b02de1a717a1164fe54722def0ac5d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:2ef220bb812881e4f37a6b976d8dc8e7af25719282e26303b65980295b876612",
+      "freshHash": "sha256:2ef220bb812881e4f37a6b976d8dc8e7af25719282e26303b65980295b876612",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:98c5f3022e78ed3da15d72415f5dc894bef1406941686a3d084bc5927f2140e5",
+      "freshHash": "sha256:98c5f3022e78ed3da15d72415f5dc894bef1406941686a3d084bc5927f2140e5",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:9be600e65fd2b6900dd2b1f62403e2fd5e138438681a9353386a36da8c996271",
+      "freshHash": "sha256:9be600e65fd2b6900dd2b1f62403e2fd5e138438681a9353386a36da8c996271",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:5bd279c423f606f6251a505244467f0f448bd76e8bf3365038445ae33f1cb274",
+      "freshHash": "sha256:5bd279c423f606f6251a505244467f0f448bd76e8bf3365038445ae33f1cb274",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:3e081302617ee4779c9ec52aed5a8723f4bd5783fd012c81d093d709b6a74849",
+      "checklist": "sha256:681da9662327967aa80c812b41e7495884e877fd7b50422011f796011713370d",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold headline, Koper had no queue, sits clearly above the bullets as the slide title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline states the finding the picture supports: one ship arrives and nothing queues behind it."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline is four words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The place, Koper, and the claim come first in a four-word title."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle is used, so there is no statistical context line to check."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "This is a photo-and-points slide, not a C4 diagram, so the rule does not apply."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS financial exhibit is shown, so the rule does not apply."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each bullet is exactly one short sentence."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The serif headline Koper had no queue clearly titles the slide."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline states the observation shown: a lone ship with no queue behind it."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Four words, well under 15."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Koper and the key point lead the very short headline."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "There is no subtitle on the slide."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The slide is a photo with bullets, not a C4 diagram, so the rule is not triggered."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No financial IBCS exhibit appears, so the rule does not apply."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each point is one sentence of about six to eight words."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The slide carries a clear serif headline, Koper had no queue."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline states the finding the photo shows, that no other ship is waiting."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline has four words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The key facts, Koper and no queue, are all within a four-word title."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle is present."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "This is not a C4 diagram, so the rule does not apply."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS financial exhibit is shown, so the rule does not apply."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each bullet is one sentence."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold white headline, Koper had no queue, titles the slide."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline states the finding visible in the photo: a lone ship and no queue."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Four words only."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The title opens with Koper and states the key point in four words."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "There is no subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The slide is not a C4 diagram, so the rule does not apply."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No financial IBCS exhibit is on the slide, so the rule does not apply."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Every bullet is one sentence."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold headline, Koper had no queue, is clearly set as the slide title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline gives the finding the image shows, namely that no ship is queuing."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The title is four words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Koper and the key point come first in a very short title."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle is used."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The slide is a photo with bullets, not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "There is no IBCS financial exhibit here, so the rule does not apply."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each bullet is one sentence."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The bold headline Koper had no queue is clearly the slide title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline states the picture's finding that nothing waits behind the single ship."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "It is four words long."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The place and the point lead a four-word title."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle appears."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "This is not a C4 diagram, so the rule is not triggered."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS financial exhibit is present."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each bullet is a single sentence."
+          }
+        }
+      }
+    }
+  ]
 }

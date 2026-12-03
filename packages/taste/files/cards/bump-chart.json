@@ -82,6 +82,7 @@
     {
       "id": "bump-entries-exits",
       "rule": "When an item enters or leaves the ranked list between periods, is it shown on a row below the list with its outside rank written, rather than its line starting or ending without explanation?",
+      "when": "an item entering or leaving the ranking",
       "source": {
         "id": "REF-IHME-GBD-2013",
         "section": "PDF p. 10, Figure 4: causes entering or leaving the top 25 sit below the list with ranks 29, 33, 32 and 56. Observed in 1 of 3 references; the other two are tables for one date."

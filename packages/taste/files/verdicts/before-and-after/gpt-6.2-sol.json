@@ -1,7 +1,7 @@
 {
   "block": "before-and-after",
   "definition": "sha256:730d2b08765bbd3eb9ee419dc1f72a26a70bf7c1362ab1bf76f192b8c59a2f9b",
-  "checklist": "sha256:f5dfff34a485b43e7aa8004b19bb39b362430892ae9ffb6ea4fcfbdaa72b6fe9",
+  "checklist": "sha256:64e2e9e7e6d69c51ca481627cec4eb79ed964450a574c6178eb7e96be033ad3b",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -45,53 +45,17 @@
         "answer": "yes",
         "evidence": "The label Jobs a day uses the same words as the two descriptions of jobs a day."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every heading and row label reads left to right on a horizontal baseline."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The categories are short row headings in a field-service comparison."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The shaded rectangles contain text and are all the same width, with arrows between states."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Dispatch and the other comparison labels are visibly sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The field-service labels are spelled out, and pts and dollar k appear only as conventional units in the values."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark blue-black row labels and column headings sit on white."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "The Change entries share a right edge, and the two states express numbers within sentences."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "The sentences in each state column begin at the same left inset."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "Matched measures use whole percentages, whole thousands of dollars or tenths of a job on both sides."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "The job decimals shown are 4.1, 5.6 and +1.5."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Narrow gaps separate four populated rows, and the middle gutter carries arrows."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "Each of the four comparisons has a value in both states and a change entry."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -135,53 +99,17 @@
         "answer": "yes",
         "evidence": "First visits names the measure described as jobs closing on the first visit in both cells."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The field-service headings and four category labels are all set horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The longest row labels, First visits and Jobs a day, each fit on a single short line."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The gray panels hold prose states and do not encode bar lengths."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The field-service headings and bold row names have sans-serif letterforms."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The row names use full words, and the visible numeric shorthand is the conventional pts and dollar k."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The column headings and bold row names appear near-black on the white canvas."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "Same day and the three numerical changes align at their right edge, while both state columns contain prose."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "The gray panels align the start of each description at a common left inset in its column."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "61% and 85% use whole percentages, and 4.1 and 5.6 use one decimal place."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "The decimals in the Jobs a day row all have integer parts above zero."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "White gaps separate the four filled comparisons, with arrows occupying the space between states."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "Each row shows both descriptions and an entry under Change."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -225,53 +153,17 @@
         "answer": "yes",
         "evidence": "Jobs a day is repeated in the sentences that give each van's daily job count."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All category and column names read across the page."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The four categories are concise labels on a comparison table."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Equal-width beige cells contain statements rather than scaled bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The headings and category labels are set in a sans-serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The category and state names are full words, and the cells use familiar unit shorthand."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The headings and bold row labels are near-black on the cream page."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "The signed changes line up on the right, and the metrics in the state columns are part of sentences."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Each description starts just inside the left edge of its beige cell."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "The matching Van stock values use whole thousands and matching daily job counts both use tenths."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "4.1, 5.6 and +1.5 are the only displayed decimals."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Cream gaps separate the beige rows without adding any empty row between comparisons."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "Dispatch and the three numeric comparisons are filled on both sides and in the Change column."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -315,53 +207,17 @@
         "answer": "yes",
         "evidence": "The First visits label corresponds directly to first visit in both cell sentences."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All the white column headings and row names are horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The comparison rows have short categories that each occupy one line."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The dark panels are equal-width prose cells with centered arrows between them."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The white labels use sans-serif type on the field-service comparison."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Field service and the four category names are written out, with conventional shorthand only in numeric entries."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White headers and bold row labels stand out against the near-black navy canvas."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "All Change results end at a shared right edge, with other numbers embedded in text."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "All ordinary sentences in the slate state cells begin at a common left inset per column."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "Within each matched measure the precision agrees, including 61% and 85% for First visits."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No shown job decimal is below one, with values of 4.1, 5.6 and +1.5."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "The four shaded comparisons are separated by narrow dark gaps."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "The current, target and change fields are filled for every named row."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -405,53 +261,17 @@
         "answer": "yes",
         "evidence": "The phrase Jobs a day appears both as the last row label and in its two descriptions."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every name in the row and column headings is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Each category is a one-line table label of one to three words."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The gray rectangles are matching fields for text and do not show different magnitudes."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The exhibit's row and column labels visibly use sans-serif letters."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The labels use plain words, and numeric cells show only standard shorthand such as $11k and pts."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The almost-black headers and row labels sit on an almost-white background."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "The Change column's result strings are right-aligned, while the state values appear in prose."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Each gray current and target cell has left-aligned sentence text."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "The pairs use matching precision for percentage, stock and daily throughput within each measure."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "Every visible decimal in the bottom comparison is at least one."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Four data rows are separated by white gutters and paired via a strip of arrows."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "No labeled row has an empty state or change field."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -495,58 +315,311 @@
         "answer": "yes",
         "evidence": "The field-service row labels use familiar terms such as First visits, echoed as first visit in its data."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The text in both headers and the bold category labels runs horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Dispatch, First visits, Van stock and Jobs a day are all concise one-line labels."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The equal-width background strips frame sentences without plotting values as bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The bold category names and regular state headings both appear in sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No category or state label uses a coined abbreviation, and pts and dollar k are standard unit shorthand."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The dark navy heading and row text sits against a near-white blue background."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "The Change entries are right-aligned, and the numbers in the state columns appear inside sentences."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Each pale-blue state cell aligns its sentence to the left."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "First visits uses whole percentages on both sides and Jobs a day uses one decimal on both sides."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "The three decimal values shown on the daily-jobs line are 4.1, 5.6 and +1.5."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Narrow vertical gaps separate the four populated rows, and arrows use the space between state columns."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "Every row includes a before, an after and a change value."
       },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Dark body text stands out on the pale blue cells and the near-white area at right."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:0012ba17c836ac39ca8f5f1dbf7d86bcd4b908153ac113b17fb94b1e66a93f56",
+    "consulting": "sha256:5d7db89e495a15c301ee0b086edc2af9dca78068f1346365a7819e6dc6cf1295",
+    "editorial": "sha256:2b07a186c0ddba831afad2156f7f5e10dd9bc0b52e2748c2876716ad835a1a71",
+    "midnight": "sha256:bdd178ced3b0e20446b858ddce0d2e42e56fa6e5f1f2f077f6190f12bf01b070",
+    "neutral": "sha256:57d178a213cd8516d8145d8973fd852ad1b89768b7aa3d5099150794e321e8e2",
+    "technical": "sha256:9d7e4cd9b59b384401559995098ada6a79f35586f96f58a22ba889220b31d1b6"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:0012ba17c836ac39ca8f5f1dbf7d86bcd4b908153ac113b17fb94b1e66a93f56",
+      "freshHash": "sha256:0012ba17c836ac39ca8f5f1dbf7d86bcd4b908153ac113b17fb94b1e66a93f56",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:5d7db89e495a15c301ee0b086edc2af9dca78068f1346365a7819e6dc6cf1295",
+      "freshHash": "sha256:5d7db89e495a15c301ee0b086edc2af9dca78068f1346365a7819e6dc6cf1295",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:2b07a186c0ddba831afad2156f7f5e10dd9bc0b52e2748c2876716ad835a1a71",
+      "freshHash": "sha256:2b07a186c0ddba831afad2156f7f5e10dd9bc0b52e2748c2876716ad835a1a71",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:bdd178ced3b0e20446b858ddce0d2e42e56fa6e5f1f2f077f6190f12bf01b070",
+      "freshHash": "sha256:bdd178ced3b0e20446b858ddce0d2e42e56fa6e5f1f2f077f6190f12bf01b070",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:57d178a213cd8516d8145d8973fd852ad1b89768b7aa3d5099150794e321e8e2",
+      "freshHash": "sha256:57d178a213cd8516d8145d8973fd852ad1b89768b7aa3d5099150794e321e8e2",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:9d7e4cd9b59b384401559995098ada6a79f35586f96f58a22ba889220b31d1b6",
+      "freshHash": "sha256:9d7e4cd9b59b384401559995098ada6a79f35586f96f58a22ba889220b31d1b6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:730d2b08765bbd3eb9ee419dc1f72a26a70bf7c1362ab1bf76f192b8c59a2f9b",
+      "checklist": "sha256:f5dfff34a485b43e7aa8004b19bb39b362430892ae9ffb6ea4fcfbdaa72b6fe9",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every heading and row label reads left to right on a horizontal baseline."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The categories are short row headings in a field-service comparison."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Dispatch and the other comparison labels are visibly sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The field-service labels are spelled out, and pts and dollar k appear only as conventional units in the values."
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "The Change entries share a right edge, and the two states express numbers within sentences."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "The sentences in each state column begin at the same left inset."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "Matched measures use whole percentages, whole thousands of dollars or tenths of a job on both sides."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "The job decimals shown are 4.1, 5.6 and +1.5."
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "Each of the four comparisons has a value in both states and a change entry."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The field-service headings and four category labels are all set horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The longest row labels, First visits and Jobs a day, each fit on a single short line."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The field-service headings and bold row names have sans-serif letterforms."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The row names use full words, and the visible numeric shorthand is the conventional pts and dollar k."
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "Same day and the three numerical changes align at their right edge, while both state columns contain prose."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "The gray panels align the start of each description at a common left inset in its column."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "61% and 85% use whole percentages, and 4.1 and 5.6 use one decimal place."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "The decimals in the Jobs a day row all have integer parts above zero."
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "Each row shows both descriptions and an entry under Change."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All category and column names read across the page."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The four categories are concise labels on a comparison table."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The headings and category labels are set in a sans-serif face."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The category and state names are full words, and the cells use familiar unit shorthand."
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "The signed changes line up on the right, and the metrics in the state columns are part of sentences."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Each description starts just inside the left edge of its beige cell."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "The matching Van stock values use whole thousands and matching daily job counts both use tenths."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "4.1, 5.6 and +1.5 are the only displayed decimals."
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "Dispatch and the three numeric comparisons are filled on both sides and in the Change column."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All the white column headings and row names are horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The comparison rows have short categories that each occupy one line."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The white labels use sans-serif type on the field-service comparison."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Field service and the four category names are written out, with conventional shorthand only in numeric entries."
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "All Change results end at a shared right edge, with other numbers embedded in text."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "All ordinary sentences in the slate state cells begin at a common left inset per column."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "Within each matched measure the precision agrees, including 61% and 85% for First visits."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "No shown job decimal is below one, with values of 4.1, 5.6 and +1.5."
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "The current, target and change fields are filled for every named row."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every name in the row and column headings is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Each category is a one-line table label of one to three words."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The exhibit's row and column labels visibly use sans-serif letters."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The labels use plain words, and numeric cells show only standard shorthand such as $11k and pts."
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "The Change column's result strings are right-aligned, while the state values appear in prose."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Each gray current and target cell has left-aligned sentence text."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "The pairs use matching precision for percentage, stock and daily throughput within each measure."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "Every visible decimal in the bottom comparison is at least one."
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "No labeled row has an empty state or change field."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The text in both headers and the bold category labels runs horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Dispatch, First visits, Van stock and Jobs a day are all concise one-line labels."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The bold category names and regular state headings both appear in sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No category or state label uses a coined abbreviation, and pts and dollar k are standard unit shorthand."
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "The Change entries are right-aligned, and the numbers in the state columns appear inside sentences."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Each pale-blue state cell aligns its sentence to the left."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "First visits uses whole percentages on both sides and Jobs a day uses one decimal on both sides."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "The three decimal values shown on the daily-jobs line are 4.1, 5.6 and +1.5."
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "Every row includes a before, an after and a change value."
+          }
+        }
+      }
+    }
+  ]
 }

@@ -58,6 +58,7 @@
       "id": "kpi-consistent",
       "variants": ["row"],
       "rule": "Do all figures in the block share one number style and one label style?",
+      "when": "more than one figure",
       "source": {
         "id": "IBM-BA",
         "section": "Design guidelines checklist / Visual design"

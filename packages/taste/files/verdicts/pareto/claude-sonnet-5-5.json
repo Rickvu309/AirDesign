@@ -1,7 +1,7 @@
 {
   "block": "pareto",
   "definition": "sha256:713b60f084626da6ea7beb742592d9c224ce7773f0470a83f28ed549278bffd8",
-  "checklist": "sha256:17411c9cb097bad2a8e54fd88db2b037610bad920ceb636f3a51239ea03d9e44",
+  "checklist": "sha256:82542a1a1b7ab3b288ac0b6792d3660c0fda076f30da04bb820377b0aabc2d79",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -49,41 +49,9 @@
         "answer": "n/a",
         "evidence": "Vertical columns, not horizontal bars"
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure; no abbreviations"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark slate labels on white above 4.5:1"
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No IBCS horizontal bars"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit and columns carry no value labels"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No IBCS variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS line chart; only one point labelled anyway"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no negative values"
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart"
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -97,49 +65,17 @@
         "answer": "yes",
         "evidence": "States 74% from three causes, matching the marked point on the line"
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; 9 words anyway"
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style"
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle: primary cause of each late dispatch, Leeds distribution centre, July 2026"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit"
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark title and slate subtitle on white"
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not Urban Institute-style; source shown anyway"
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "'Leeds dispatch delay classification, July 2026' names the dataset"
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style"
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style"
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -187,41 +123,9 @@
         "answer": "n/a",
         "evidence": "Vertical columns"
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy labels on white"
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No IBCS horizontal bars"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no column value labels"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No IBCS variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no negatives"
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart"
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -235,49 +139,17 @@
         "answer": "yes",
         "evidence": "74% from three causes matches the marked point"
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; 9 words anyway"
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style"
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, Leeds distribution centre, July 2026"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit"
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Navy title and grey subtitle on white"
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not Urban Institute-style; source shown anyway"
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names Leeds dispatch delay classification, July 2026"
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style"
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style"
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -325,41 +197,9 @@
         "answer": "n/a",
         "evidence": "Vertical columns"
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels on cream"
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No IBCS horizontal bars"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no column value labels"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No IBCS variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no negatives"
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart"
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -373,49 +213,17 @@
         "answer": "yes",
         "evidence": "74% from three causes matches the marked point"
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; 9 words anyway"
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style"
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, Leeds distribution centre, July 2026"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit"
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark title on cream; warm grey subtitle about 5:1"
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not Urban Institute-style; source shown anyway"
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names Leeds dispatch delay classification, July 2026"
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style"
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style"
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -463,41 +271,9 @@
         "answer": "n/a",
         "evidence": "Vertical columns"
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White labels on navy"
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No IBCS horizontal bars"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no column value labels"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No IBCS variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no negatives"
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart"
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -511,49 +287,17 @@
         "answer": "yes",
         "evidence": "74% from three causes matches the marked point"
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; 9 words anyway"
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style"
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, Leeds distribution centre, July 2026"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit"
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White title and light grey subtitle on navy"
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not Urban Institute-style; source shown anyway"
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names Leeds dispatch delay classification, July 2026"
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style"
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style"
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -601,41 +345,9 @@
         "answer": "n/a",
         "evidence": "Vertical columns"
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels on white"
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No IBCS horizontal bars"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no column value labels"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No IBCS variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no negatives"
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart"
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -649,49 +361,17 @@
         "answer": "yes",
         "evidence": "74% from three causes matches the marked point"
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; 9 words anyway"
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style"
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, Leeds distribution centre, July 2026"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit"
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Black title and grey subtitle on white"
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not Urban Institute-style; source shown anyway"
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names Leeds dispatch delay classification, July 2026"
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style"
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style"
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -739,41 +419,9 @@
         "answer": "n/a",
         "evidence": "Vertical columns"
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels on near-white"
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No IBCS horizontal bars"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no column value labels"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No IBCS variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no negatives"
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart"
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -787,54 +435,479 @@
         "answer": "yes",
         "evidence": "74% from three causes matches the marked point"
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; 9 words anyway"
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style"
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, Leeds distribution centre, July 2026"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit"
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark title and slate subtitle on near-white"
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not Urban Institute-style; source shown anyway"
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names Leeds dispatch delay classification, July 2026"
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style"
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style"
       },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate source text on near-white above 4.5:1"
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:f31e412781603e1821bff8ed5c1f0d8d3a6aa5be93e6bcc83110ab5eada0d766",
+    "consulting": "sha256:dfa3c6f581aa293141427a95ef892916ac63847d7d5c3e2798e382916881022e",
+    "editorial": "sha256:d6c21ed65836521a89404e43bda5495be72819557501d50fff84fc8fa43faec7",
+    "midnight": "sha256:57087af8c90d7f6ada15f61ca6ee736547acf812ffbe1b2d2e785f63c672c733",
+    "neutral": "sha256:e60bd5cea4c63d0c4bf81ef6a091359a79a8f854d6952796995402bec793e467",
+    "technical": "sha256:9c829d87185c612820a023af03071db7114c7b361dfe47de59c6dfcf46843646"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:f31e412781603e1821bff8ed5c1f0d8d3a6aa5be93e6bcc83110ab5eada0d766",
+      "freshHash": "sha256:f31e412781603e1821bff8ed5c1f0d8d3a6aa5be93e6bcc83110ab5eada0d766",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:dfa3c6f581aa293141427a95ef892916ac63847d7d5c3e2798e382916881022e",
+      "freshHash": "sha256:dfa3c6f581aa293141427a95ef892916ac63847d7d5c3e2798e382916881022e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:d6c21ed65836521a89404e43bda5495be72819557501d50fff84fc8fa43faec7",
+      "freshHash": "sha256:d6c21ed65836521a89404e43bda5495be72819557501d50fff84fc8fa43faec7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:57087af8c90d7f6ada15f61ca6ee736547acf812ffbe1b2d2e785f63c672c733",
+      "freshHash": "sha256:57087af8c90d7f6ada15f61ca6ee736547acf812ffbe1b2d2e785f63c672c733",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:e60bd5cea4c63d0c4bf81ef6a091359a79a8f854d6952796995402bec793e467",
+      "freshHash": "sha256:e60bd5cea4c63d0c4bf81ef6a091359a79a8f854d6952796995402bec793e467",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:9c829d87185c612820a023af03071db7114c7b361dfe47de59c6dfcf46843646",
+      "freshHash": "sha256:9c829d87185c612820a023af03071db7114c7b361dfe47de59c6dfcf46843646",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:713b60f084626da6ea7beb742592d9c224ce7773f0470a83f28ed549278bffd8",
+      "checklist": "sha256:17411c9cb097bad2a8e54fd88db2b037610bad920ceb636f3a51239ea03d9e44",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure; no abbreviations"
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No IBCS horizontal bars"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit and columns carry no value labels"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No IBCS variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS line chart; only one point labelled anyway"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no negative values"
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart"
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style; 9 words anyway"
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit"
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not Urban Institute-style; source shown anyway"
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style"
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style"
+          }
+        },
+        "consulting": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure"
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No IBCS horizontal bars"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no column value labels"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No IBCS variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no negatives"
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart"
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style; 9 words anyway"
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit"
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not Urban Institute-style; source shown anyway"
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style"
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style"
+          }
+        },
+        "editorial": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure"
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No IBCS horizontal bars"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no column value labels"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No IBCS variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no negatives"
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart"
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style; 9 words anyway"
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit"
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not Urban Institute-style; source shown anyway"
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style"
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style"
+          }
+        },
+        "midnight": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure"
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No IBCS horizontal bars"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no column value labels"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No IBCS variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no negatives"
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart"
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style; 9 words anyway"
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit"
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not Urban Institute-style; source shown anyway"
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style"
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style"
+          }
+        },
+        "neutral": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure"
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No IBCS horizontal bars"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no column value labels"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No IBCS variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no negatives"
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart"
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style; 9 words anyway"
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit"
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not Urban Institute-style; source shown anyway"
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style"
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style"
+          }
+        },
+        "technical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure"
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No IBCS horizontal bars"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no column value labels"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No IBCS variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no negatives"
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart"
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style; 9 words anyway"
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit"
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not Urban Institute-style; source shown anyway"
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style"
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style"
+          }
+        }
+      }
+    }
+  ]
 }

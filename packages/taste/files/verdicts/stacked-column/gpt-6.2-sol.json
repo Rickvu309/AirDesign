@@ -2,7 +2,7 @@
   "block": "stacked-column",
   "variant": "absolute",
   "definition": "sha256:5d5770130e1e6444e5f6d82d1c5b81470264e8d2753600b0cdad2810a347ae26",
-  "checklist": "sha256:fc29dfbd9d15cf0c1cd0d0e10464afe14f806f9e92ae9f1aaed4d942fa02c121",
+  "checklist": "sha256:458bfab0d5c6cd6e295697027a8500ae29e7b58d53a86d514acbfdbfb1a1da82",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -90,14 +90,6 @@
         "answer": "n/a",
         "evidence": "Labels accompany vertical columns."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The source credits AirPassengers without UK government context."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The public-facing labels use conventional month short forms."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark quarter text and slate years stand on white."
@@ -122,10 +114,6 @@
         "answer": "yes",
         "evidence": "The subtitle gives international airline passengers by quarter, 1956–1960, in millions."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "No C4 diagram appears."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "The measure is passenger volume in a public exhibit."
@@ -134,17 +122,9 @@
         "answer": "yes",
         "evidence": "Dark title and slate subtitle sit on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The slide has no Urban Institute framing."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source names Box, Jenkins and Reinsel and the AirPassengers series in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "No UK government publication context appears."
       },
       "source-line-below": {
         "answer": "n/a",
@@ -240,14 +220,6 @@
         "answer": "n/a",
         "evidence": "There are no horizontal bar labels."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The cited series is an R dataset without UK government framing."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Standard month short forms are used in a general-audience chart."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black quarter and dark-grey year labels are on white."
@@ -272,10 +244,6 @@
         "answer": "yes",
         "evidence": "International airline passengers by quarter, 1956–1960 and millions are specified."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The title is for a passenger chart without a C4 diagram."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "There is no IBCS scenario in this passenger-volume title."
@@ -284,17 +252,9 @@
         "answer": "yes",
         "evidence": "The dark headline and deep grey subtitle use white as their background."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The slide does not identify an Urban Institute-style exhibit."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The attribution names the AirPassengers series, R datasets and Box, Jenkins and Reinsel."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The source has no UK government context."
       },
       "source-line-below": {
         "answer": "n/a",
@@ -390,14 +350,6 @@
         "answer": "n/a",
         "evidence": "The categories belong to a vertical stack chart."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No UK government chart context is visible."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The exhibit uses ordinary calendar abbreviations for the general reader."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Quarter labels are dark and the year labels brown-grey on pale cream."
@@ -422,10 +374,6 @@
         "answer": "yes",
         "evidence": "The subtitle specifies international airline passengers, quarterly timing during 1956–1960 and millions."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The slide contains no C4 diagram."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "The chart reports passenger volume without financial reporting."
@@ -434,17 +382,9 @@
         "answer": "yes",
         "evidence": "Dark headline and brown-grey subtitle contrast with cream."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "There is no Urban Institute publishing context."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The citation identifies the AirPassengers series in R and names the three authors."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The source identifies an R series without UK government context."
       },
       "source-line-below": {
         "answer": "n/a",
@@ -540,14 +480,6 @@
         "answer": "n/a",
         "evidence": "The chart has no horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The source is AirPassengers in R, with no UK government context."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The date labels use familiar month forms in a public exhibit."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White quarter names and light slate years stand on navy."
@@ -572,10 +504,6 @@
         "answer": "yes",
         "evidence": "The subtitle states international airline passengers by quarter, 1956–1960 and millions."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The headline refers to seasonal passenger counts without architecture."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "The chart contains no IBCS report."
@@ -584,17 +512,9 @@
         "answer": "yes",
         "evidence": "White title and light slate subtitle use dark navy behind them."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "No Urban Institute framing appears."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The line names Box, Jenkins and Reinsel and the AirPassengers series in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "This is a historical R series with no UK government attribution."
       },
       "source-line-below": {
         "answer": "n/a",
@@ -690,14 +610,6 @@
         "answer": "n/a",
         "evidence": "Categories are for vertical columns."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The exhibit has no UK government context."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Only standard month shortenings appear in the statistical display."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark quarter and grey year labels appear on white."
@@ -722,10 +634,6 @@
         "answer": "yes",
         "evidence": "The subtitle identifies the international passenger measure, date range, quarterly breakdown and millions unit."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "There is no C4 structure."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "The title is about a public passenger count without financial reporting."
@@ -734,17 +642,9 @@
         "answer": "yes",
         "evidence": "The near-black title and deep grey subtitle contrast with white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "There is no Urban Institute context visible."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source names AirPassengers (R datasets) and Box, Jenkins and Reinsel."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "There is no UK government publication context."
       },
       "source-line-below": {
         "answer": "n/a",
@@ -840,14 +740,6 @@
         "answer": "n/a",
         "evidence": "There are no categories beside horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No UK government attribution appears."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Standard calendar month abbreviations appear in a public exhibit."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark quarter and year labels sit on pale grey."
@@ -872,10 +764,6 @@
         "answer": "yes",
         "evidence": "Subtitle gives international airline passengers by quarter for 1956–1960 in millions."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "There is no C4 diagram in this passenger exhibit."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "The title describes seasonal travel volume without a financial scenario."
@@ -884,17 +772,9 @@
         "answer": "yes",
         "evidence": "Navy headline and slate subtitle on pale grey are strongly separated."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "No Urban Institute exhibit is identified."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The attribution identifies the authors and the AirPassengers series in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The cited dataset does not establish UK government context."
       },
       "source-line-below": {
         "answer": "n/a",
@@ -909,5 +789,198 @@
         "evidence": "Dark slate citation text sits on pale grey."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:56275248e20609a0affa3712e62238111348b655c2f76a18620d9a0cec358203",
+    "consulting": "sha256:4052a91ca877ea9099409765a458a9198882c149c891fb2773b1d19993834f28",
+    "editorial": "sha256:8d13ae1fc5b55364cd0565df0764860a879c88ae754df8b5f3329095f651945a",
+    "midnight": "sha256:f74244ccf0a0f4a1dc5440740329d5f29ece8e90891f34fa5abad1b4851d0a94",
+    "neutral": "sha256:572570dbd3c494a9b505e4bd5ce7c34fc313f032b150770ff00672c16674586b",
+    "technical": "sha256:c7bdd5fcfb7e75bda05d927e319b14186b2539838da57b1b234e0641a34c6f3a"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:56275248e20609a0affa3712e62238111348b655c2f76a18620d9a0cec358203",
+      "freshHash": "sha256:56275248e20609a0affa3712e62238111348b655c2f76a18620d9a0cec358203",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:4052a91ca877ea9099409765a458a9198882c149c891fb2773b1d19993834f28",
+      "freshHash": "sha256:4052a91ca877ea9099409765a458a9198882c149c891fb2773b1d19993834f28",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:8d13ae1fc5b55364cd0565df0764860a879c88ae754df8b5f3329095f651945a",
+      "freshHash": "sha256:8d13ae1fc5b55364cd0565df0764860a879c88ae754df8b5f3329095f651945a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:f74244ccf0a0f4a1dc5440740329d5f29ece8e90891f34fa5abad1b4851d0a94",
+      "freshHash": "sha256:f74244ccf0a0f4a1dc5440740329d5f29ece8e90891f34fa5abad1b4851d0a94",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:572570dbd3c494a9b505e4bd5ce7c34fc313f032b150770ff00672c16674586b",
+      "freshHash": "sha256:572570dbd3c494a9b505e4bd5ce7c34fc313f032b150770ff00672c16674586b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:c7bdd5fcfb7e75bda05d927e319b14186b2539838da57b1b234e0641a34c6f3a",
+      "freshHash": "sha256:c7bdd5fcfb7e75bda05d927e319b14186b2539838da57b1b234e0641a34c6f3a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:5d5770130e1e6444e5f6d82d1c5b81470264e8d2753600b0cdad2810a347ae26",
+      "checklist": "sha256:fc29dfbd9d15cf0c1cd0d0e10464afe14f806f9e92ae9f1aaed4d942fa02c121",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The source credits AirPassengers without UK government context."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The public-facing labels use conventional month short forms."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "No C4 diagram appears."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The slide has no Urban Institute framing."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "No UK government publication context appears."
+          }
+        },
+        "consulting": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The cited series is an R dataset without UK government framing."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Standard month short forms are used in a general-audience chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The title is for a passenger chart without a C4 diagram."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The slide does not identify an Urban Institute-style exhibit."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The source has no UK government context."
+          }
+        },
+        "editorial": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No UK government chart context is visible."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The exhibit uses ordinary calendar abbreviations for the general reader."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The slide contains no C4 diagram."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "There is no Urban Institute publishing context."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The source identifies an R series without UK government context."
+          }
+        },
+        "midnight": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The source is AirPassengers in R, with no UK government context."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The date labels use familiar month forms in a public exhibit."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The headline refers to seasonal passenger counts without architecture."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "No Urban Institute framing appears."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "This is a historical R series with no UK government attribution."
+          }
+        },
+        "neutral": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no UK government context."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Only standard month shortenings appear in the statistical display."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "There is no C4 structure."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "There is no Urban Institute context visible."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "There is no UK government publication context."
+          }
+        },
+        "technical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No UK government attribution appears."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Standard calendar month abbreviations appear in a public exhibit."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "There is no C4 diagram in this passenger exhibit."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "No Urban Institute exhibit is identified."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The cited dataset does not establish UK government context."
+          }
+        }
+      }
+    }
+  ]
 }

@@ -1,7 +1,7 @@
 {
   "block": "org-chart",
   "definition": "sha256:083f62ee6640e983cb5c36d190f77642404fd35bea59cda060c5f1b5194b06fd",
-  "checklist": "sha256:c206d0649d649a700d3cde34d07b6c86724829360568786be6c98867372c3440",
+  "checklist": "sha256:da9768eb47702c2685249afd57e1f0eab81bddac765392b5144ca4e29576b1e1",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -37,121 +37,17 @@
         "answer": "yes",
         "evidence": "The title says Halden Foods and 1 January 2027, and the source names the board approval of 12 November 2026."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "The nodes are finance units in an org chart."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The diagram shows roles and occupants."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The boxes list organizational units and people."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "No software containers appear."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The dashed rectangle is an org-chart vacancy."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Reporting lines have no gateways."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Pale fill is shared by finance units."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark unit and occupant labels stand on pale blue-gray."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The unit and occupant text is centered inside each reporting box."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Finance at the root matches the finance function named above."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every name and role runs horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The unit labels are short."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The exhibit contains reporting boxes without bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The chart concerns a private company."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Unit labels are spelled out."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark lettering stands against the pale node fills."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The heading titles an organizational hierarchy."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The heading identifies the finance function and its effective date."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "It is a company org chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS chart is present."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The org chart has no statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The heading names an organizational unit."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The finance department title describes reporting lines."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark headline stands on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The visible attribution supports a company org chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source identifies the finance structure approved by the board on 12 November 2026."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The source is an internal Halden Foods board decision."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Attribution sits below a private company hierarchy."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The source belongs to an org chart outside ONS."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -187,121 +83,17 @@
         "answer": "yes",
         "evidence": "The header gives Halden Foods and 1 January 2027, and the footer gives board approval and its date."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "The nodes are corporate units."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Boxes show a staffing structure."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The hierarchy shows organizational reporting."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "The chart shows no computing components."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The outline marks a staffing vacancy."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "The lines branch for reporting, with no process gateway."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Light gray is used for organization boxes."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "The navy labels and names stand on pale gray."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each label and name is contained by its own rectangle."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Finance in the root matches finance function in the title."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All role and occupant labels read level."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Finance office is only two words."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The diagram has no value bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "This is a private company org chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The staff names and role labels are written out."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text is set on pale gray fills."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The title is on a reporting hierarchy."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The heading states subject and effective date."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The slide shows a company structure."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "This is not an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The hierarchy has no statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The heading names a company department."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Finance is the name of a department here."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark navy title stands on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The visible source supports a company hierarchy."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source identifies the specific finance structure approved by the Halden Foods board on 12 November 2026."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The attribution is to a private company board."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The attribution sits beneath a corporate org chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The source is for a corporate hierarchy."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -337,121 +129,17 @@
         "answer": "yes",
         "evidence": "The title gives Halden Foods and its effective date, and the source gives the board and approval date."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "Nodes depict the finance staffing hierarchy."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Boxes contain units and occupants."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The diagram charts reporting relationships."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "There are no software containers."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Rectangles are boxes in the org chart."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "There are no process gateways."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Beige fill is shared across staff boxes."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black text stands on beige box fills."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Names and roles appear inside their respective reporting boxes."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Finance repeats the title and source's department wording."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All role and person labels run horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Unit names are short and complete."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The chart uses boxes and lines without bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The subject is a company's staffing structure."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "There are no abbreviated unit or person names."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black captions are clear against beige."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The title introduces a corporate org chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The heading identifies the subject and effective date."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The heading is on an org chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The diagram is a private staffing hierarchy."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No statistical subtitle appears."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The heading scopes an organizational chart."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The subject is the finance department structure."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black headline sits on pale cream."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The visible attribution is for an org chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The line cites board approval of the finance structure on 12 November 2026."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The provider is a corporate board rather than a published government dataset."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The bottom source line is on a company hierarchy."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "This source is outside an ONS chart."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -487,121 +175,17 @@
         "answer": "yes",
         "evidence": "The chart names Halden Foods, gives 1 January 2027, and cites the dated board approval."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "Boxes represent finance roles."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The nodes are human organizational units."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The chart depicts staffing and reporting."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "No software containers appear."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "One dashed border marks a staffing vacancy."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "There are reporting lines and no gateways."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Dark navy is the fill for staff boxes."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "White labels and names stand on navy cards."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each label is centered in its own box with its occupant."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Finance matches the function named in the headline."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every role and personal name is horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All unit names are one or two words."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No quantitative bars are shown."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "This is a corporate hierarchy."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "All role and occupant names are spelled out."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White captions are distinct on blue-black backgrounds."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The large title heads an org chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The title identifies subject and effective date."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The exhibit maps company reporting."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "There is no ONS exhibit."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The chart has no statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The heading identifies a company function."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The finance function is an organizational subject."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White headline stands against dark navy."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The visible source belongs to a company hierarchy."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source names Halden Foods board approval of this finance structure on 12 November 2026."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The named board is an internal corporate source."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The attribution sits under the company org chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "An ONS standalone chart is absent."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -637,121 +221,17 @@
         "answer": "yes",
         "evidence": "Halden Foods and 1 January 2027 appear above the chart, with the dated board source below."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "Boxes represent staff units."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The diagram is a reporting hierarchy."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The units are corporate roles and names."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "There are no application components."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The boxes are organizational roles."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "There are no process decisions or gateways."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "The fill is common to staff boxes."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark role and name text are on pale gray boxes."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Roles and occupants are grouped within their respective boxes."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The root's Finance wording agrees with finance function in the title."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels and names run horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The longest role label is Finance office."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no quantitative bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a private company org chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "There are no shortened names or roles."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black labels stand on pale-gray cards."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The heading titles a hierarchy."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The title names the function and effective date."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The heading is on an org chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No statistical ONS treatment appears."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "There is no statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The title scopes a reporting diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The subject is the finance team's staffing structure."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black headline stands on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The source is for a company org chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source specifies the board-approved finance structure and the 12 November 2026 approval date."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Attribution is to an internal board."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The source supports a corporate reporting hierarchy."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "It is a source for a company org chart outside ONS."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -787,126 +267,719 @@
         "answer": "yes",
         "evidence": "Halden Foods and 1 January 2027 appear in the title, and the source records its board approval and date."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "The chart names business units."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The boxes are organizational units and roles."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The nodes show staffing relationships."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "There are no application containers."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The outlined rectangles are posts in an org chart."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Reporting branches have no gateways."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Pale blue is shared by the people and vacancy boxes."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark navy text stands on the pale blue-gray nodes."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each unit name and occupant is contained in one reporting box."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Finance repeats the department term used in the title and source."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All centered role and person labels are level."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The visible unit names are brief."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Nodes and connectors carry no bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The chart is a private company hierarchy."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The units and people use full names."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Navy captions are distinct on light blue-gray."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The heading introduces a staffing hierarchy."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The heading gives the subject and effective date."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a company org chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS chart is present."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The heading has no statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The title names a finance team."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Finance refers to the department being charted."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Navy headline stands on a pale canvas."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The visible source supports a company reporting chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The attribution names the Halden Foods board and the date it approved this finance structure."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The source is a corporate board decision."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "There is a source below the org chart, outside an ONS exhibit."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The source belongs to a private company hierarchy."
       },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Dark slate attribution contrasts with pale blue-gray."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:e30ca373c96b1c6298ab4825f751da9ffc7e2b838bd2ef4e03ed2e5d22a47c0b",
+    "consulting": "sha256:d6bc7f8a754b842acdece5cbe7c3222c75ec862c8cc79db612726d50e068285f",
+    "editorial": "sha256:58aa5133ede6136902b48442ef720e3f1fb5461d835f1ee6d1e626c78df43a1c",
+    "midnight": "sha256:cd559f059019cdcd459b5251990ab3f989e4ff32dfcfe036ae0219e74a3a4746",
+    "neutral": "sha256:0b30cdfa37f563c35492dd4fa781efc156349503637f30cee4f11d686bf8b942",
+    "technical": "sha256:7f3bd94d9800a86a5447010962329c6d76bc32f64601da9588d12f36a541baab"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:e30ca373c96b1c6298ab4825f751da9ffc7e2b838bd2ef4e03ed2e5d22a47c0b",
+      "freshHash": "sha256:e30ca373c96b1c6298ab4825f751da9ffc7e2b838bd2ef4e03ed2e5d22a47c0b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:d6bc7f8a754b842acdece5cbe7c3222c75ec862c8cc79db612726d50e068285f",
+      "freshHash": "sha256:d6bc7f8a754b842acdece5cbe7c3222c75ec862c8cc79db612726d50e068285f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:58aa5133ede6136902b48442ef720e3f1fb5461d835f1ee6d1e626c78df43a1c",
+      "freshHash": "sha256:58aa5133ede6136902b48442ef720e3f1fb5461d835f1ee6d1e626c78df43a1c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:cd559f059019cdcd459b5251990ab3f989e4ff32dfcfe036ae0219e74a3a4746",
+      "freshHash": "sha256:cd559f059019cdcd459b5251990ab3f989e4ff32dfcfe036ae0219e74a3a4746",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:0b30cdfa37f563c35492dd4fa781efc156349503637f30cee4f11d686bf8b942",
+      "freshHash": "sha256:0b30cdfa37f563c35492dd4fa781efc156349503637f30cee4f11d686bf8b942",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:7f3bd94d9800a86a5447010962329c6d76bc32f64601da9588d12f36a541baab",
+      "freshHash": "sha256:7f3bd94d9800a86a5447010962329c6d76bc32f64601da9588d12f36a541baab",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:083f62ee6640e983cb5c36d190f77642404fd35bea59cda060c5f1b5194b06fd",
+      "checklist": "sha256:c206d0649d649a700d3cde34d07b6c86724829360568786be6c98867372c3440",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "The nodes are finance units in an org chart."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The diagram shows roles and occupants."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The boxes list organizational units and people."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "No software containers appear."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The dashed rectangle is an org-chart vacancy."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Reporting lines have no gateways."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Pale fill is shared by finance units."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The unit and occupant text is centered inside each reporting box."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Finance at the root matches the finance function named above."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every name and role runs horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The unit labels are short."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The exhibit contains reporting boxes without bars."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The chart concerns a private company."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Unit labels are spelled out."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark lettering stands against the pale node fills."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The heading titles an organizational hierarchy."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The heading identifies the finance function and its effective date."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "It is a company org chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS chart is present."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The org chart has no statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The heading names an organizational unit."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The finance department title describes reporting lines."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The visible attribution supports a company org chart."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The source is an internal Halden Foods board decision."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Attribution sits below a private company hierarchy."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The source belongs to an org chart outside ONS."
+          }
+        },
+        "consulting": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "The nodes are corporate units."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Boxes show a staffing structure."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The hierarchy shows organizational reporting."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "The chart shows no computing components."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The outline marks a staffing vacancy."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "The lines branch for reporting, with no process gateway."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Light gray is used for organization boxes."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each label and name is contained by its own rectangle."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Finance in the root matches finance function in the title."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All role and occupant labels read level."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Finance office is only two words."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The diagram has no value bars."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "This is a private company org chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The staff names and role labels are written out."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text is set on pale gray fills."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The title is on a reporting hierarchy."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The heading states subject and effective date."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The slide shows a company structure."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "This is not an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The hierarchy has no statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The heading names a company department."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Finance is the name of a department here."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The visible source supports a company hierarchy."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The attribution is to a private company board."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The attribution sits beneath a corporate org chart."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The source is for a corporate hierarchy."
+          }
+        },
+        "editorial": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "Nodes depict the finance staffing hierarchy."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Boxes contain units and occupants."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The diagram charts reporting relationships."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "There are no software containers."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Rectangles are boxes in the org chart."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "There are no process gateways."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Beige fill is shared across staff boxes."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Names and roles appear inside their respective reporting boxes."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Finance repeats the title and source's department wording."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All role and person labels run horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Unit names are short and complete."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The chart uses boxes and lines without bars."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The subject is a company's staffing structure."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "There are no abbreviated unit or person names."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black captions are clear against beige."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The title introduces a corporate org chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The heading identifies the subject and effective date."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The heading is on an org chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The diagram is a private staffing hierarchy."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No statistical subtitle appears."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The heading scopes an organizational chart."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The subject is the finance department structure."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The visible attribution is for an org chart."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The provider is a corporate board rather than a published government dataset."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The bottom source line is on a company hierarchy."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "This source is outside an ONS chart."
+          }
+        },
+        "midnight": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "Boxes represent finance roles."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The nodes are human organizational units."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The chart depicts staffing and reporting."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "No software containers appear."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "One dashed border marks a staffing vacancy."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "There are reporting lines and no gateways."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Dark navy is the fill for staff boxes."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each label is centered in its own box with its occupant."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Finance matches the function named in the headline."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every role and personal name is horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All unit names are one or two words."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No quantitative bars are shown."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "This is a corporate hierarchy."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "All role and occupant names are spelled out."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White captions are distinct on blue-black backgrounds."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The large title heads an org chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The title identifies subject and effective date."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The exhibit maps company reporting."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "There is no ONS exhibit."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The chart has no statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The heading identifies a company function."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The finance function is an organizational subject."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The visible source belongs to a company hierarchy."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The named board is an internal corporate source."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The attribution sits under the company org chart."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "An ONS standalone chart is absent."
+          }
+        },
+        "neutral": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "Boxes represent staff units."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The diagram is a reporting hierarchy."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The units are corporate roles and names."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "There are no application components."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The boxes are organizational roles."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "There are no process decisions or gateways."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "The fill is common to staff boxes."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Roles and occupants are grouped within their respective boxes."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The root's Finance wording agrees with finance function in the title."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels and names run horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The longest role label is Finance office."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no quantitative bars."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a private company org chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "There are no shortened names or roles."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black labels stand on pale-gray cards."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The heading titles a hierarchy."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The title names the function and effective date."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The heading is on an org chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No statistical ONS treatment appears."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "There is no statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The title scopes a reporting diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The subject is the finance team's staffing structure."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The source is for a company org chart."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Attribution is to an internal board."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The source supports a corporate reporting hierarchy."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "It is a source for a company org chart outside ONS."
+          }
+        },
+        "technical": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "The chart names business units."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The boxes are organizational units and roles."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The nodes show staffing relationships."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "There are no application containers."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The outlined rectangles are posts in an org chart."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Reporting branches have no gateways."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Pale blue is shared by the people and vacancy boxes."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each unit name and occupant is contained in one reporting box."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Finance repeats the department term used in the title and source."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All centered role and person labels are level."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The visible unit names are brief."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Nodes and connectors carry no bars."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The chart is a private company hierarchy."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The units and people use full names."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Navy captions are distinct on light blue-gray."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The heading introduces a staffing hierarchy."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The heading gives the subject and effective date."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a company org chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS chart is present."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The heading has no statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The title names a finance team."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Finance refers to the department being charted."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The visible source supports a company reporting chart."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The source is a corporate board decision."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "There is a source below the org chart, outside an ONS exhibit."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The source belongs to a private company hierarchy."
+          }
+        }
+      }
+    }
+  ]
 }

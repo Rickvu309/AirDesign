@@ -1,7 +1,7 @@
 {
   "block": "cycle",
   "definition": "sha256:df552b91604f9405f3f357b034c36546673c4f59e3bf15fc4ba526f3417fa3c0",
-  "checklist": "sha256:5ce5d0dc0a14e70bf545942ad51d153758620179950097b004873f948816bf33",
+  "checklist": "sha256:0c13e9f0f8bec7957b7ded0b5fe479c4fa9c9bcb02409b7eaef7feb2725c5656",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -41,69 +41,9 @@
         "answer": "yes",
         "evidence": "The outlined center names the cycle Growth flywheel."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "The nodes describe market feedback rather than architecture."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The flywheel contains no C4 node types."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The boxes are market changes with no C4 responsibilities."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "There is no C4 container or component."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The hub outline belongs to a cycle outside C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "The loop has no BPMN decision gateway."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "The blue center is a cycle hub with no C4 role."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark text stands out on pale grey and light blue cards."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each action label is inside its own step, with the title centered in the hub."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Sellers and seller sales use consistent ordinary wording across the diagram."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All five text labels read horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Each step name fits in full, including Sales per seller rise."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal data bars are shown."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The market loop is outside UK government chart styling."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The marketplace steps are written in full without technical short forms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark slate labels contrast with the pale fills."
       }
     },
     "consulting": {
@@ -139,69 +79,9 @@
         "answer": "yes",
         "evidence": "The periwinkle center says Growth flywheel and has no step arrows."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "The labels name market feedback events rather than architecture."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "No C4 elements appear."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The nodes are steps in a flywheel with no C4 responsibilities."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "No software containers or components appear."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The colored center has no C4 shape convention."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "The cyclic path contains no BPMN gateway."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "The card fills have no C4 meaning."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Deep navy type contrasts with light grey and periwinkle."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The name of each step is centered in its corresponding rectangle."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Seller and buyer labels describe market changes in ordinary terms."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The four steps and central label are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The full name of each step fits on one line."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The slide contains no data bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The flywheel has no UK government statistical chart context."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The four step descriptions use words without abbreviations."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Navy step labels on grey and title text on periwinkle are distinct."
       }
     },
     "editorial": {
@@ -237,69 +117,9 @@
         "answer": "yes",
         "evidence": "Growth flywheel is in the center, separate from the four steps."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "The boxes describe a marketplace cycle outside architecture."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "There are no C4 node types in the cycle."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The nodes are market conditions without C4 responsibilities."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "No C4 container or component is shown."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The shaded center is a loop hub outside C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "The arcs show one cycle without a BPMN gateway."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "The tan and peach fills carry no C4 meaning."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black names contrast against both tan and peach fills."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "More buyers come labels only the bottom step and Growth flywheel labels the center."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The steps use concrete language about buyers, sellers, choice and sales."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All five names are level even where adjacent arrows curve."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All step phrases fit without abbreviating them."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The tan step boxes are not horizontally encoded bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "There is no UK government chart context."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "There are no technical abbreviations in the market labels."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The dark lettering is distinct from the light warm fills."
       }
     },
     "midnight": {
@@ -335,69 +155,9 @@
         "answer": "yes",
         "evidence": "The distinct blue center names the full Growth flywheel."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "The nodes show market changes outside architecture."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "No C4 type is depicted."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The market stages have no C4 responsibilities."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "No software container or component appears."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The hub outline is outside C4 usage."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "The round path has no BPMN gateway."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "The blue hub and navy steps have no C4 role."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "White labels sit on navy or dark blue."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each white step name is within its own navy card."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Step wording uses consistent market terms, including sellers and sales per seller."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every white label reads left to right horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All step labels are short and fit in full."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The dark rectangles are text cards without data bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "This cycle has no UK government statistical chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "None of the marketplace labels uses abbreviations."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-white text is distinct from both dark blue backgrounds."
       }
     },
     "neutral": {
@@ -433,69 +193,9 @@
         "answer": "yes",
         "evidence": "Growth flywheel describes the whole cycle in its center."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "The boxes show market steps outside architecture."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "No C4 elements are drawn."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The steps show marketplace changes rather than C4 responsibilities."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "There are no C4 components or containers."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The hub shape is used outside C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "No BPMN gateway appears along the loop."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "The center fill has no C4 encoding."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Charcoal text stands out against pale grey and muted blue."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The bold step names are centered in their own boxes."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The diagram consistently describes changes in choice, buyers and sellers in plain terms."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All step names and the title are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No step name is very long or shortened."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars encode values."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "This marketplace flywheel has no UK government chart format."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The market phrases contain no technical abbreviations."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark step and hub names are distinct from their light fills."
       }
     },
     "technical": {
@@ -531,70 +231,443 @@
         "answer": "yes",
         "evidence": "The central navy-edged box names the overall Growth flywheel."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "The labels name marketplace steps outside architecture."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The slide contains no C4 node types."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "No C4 responsibilities are depicted in the feedback loop."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "There is no C4 component or container."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The loop’s hub outline has no C4 role."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "No BPMN decision diamond appears."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "The fills distinguish a title from steps outside C4."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Navy text contrasts with both pale blue-grey and medium blue."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The wrapped sales label stays inside its own step card on the left."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The step descriptions use ordinary terms about buyer and seller behavior."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Both lines of Sales per seller rise remain horizontal, like the other labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The four-word sales label wraps and still reads in full."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal data bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The flywheel shows no UK government chart context."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The step names are written in full without technical acronyms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy lettering stands out on both blue fills."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:776a0adfcdbb50638d517d2e1318c8c13fdf6f1a07ea00a2dc2239e592b841a5",
+    "consulting": "sha256:4140daf83f92418ccb27c8ad84de6005a335b968cccd410f335150a7f5d0b498",
+    "editorial": "sha256:dcd9d485eb2240b93d96184fb4309b994d9d7caf8aaf6f07af7e1e77663de0ea",
+    "midnight": "sha256:cc06dd522672237bc884474af5369a2f53c6b529082f60ffa169bf05b11e425d",
+    "neutral": "sha256:bab6fb1c982878994dfedfccbe9f0cbe0f8e26b8c3920551e9c5b253720d4f86",
+    "technical": "sha256:002b6d2f2acbd0c4dce080b1b5fb558b7569c581a51b931177240b6e6659ad6f"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:776a0adfcdbb50638d517d2e1318c8c13fdf6f1a07ea00a2dc2239e592b841a5",
+      "freshHash": "sha256:776a0adfcdbb50638d517d2e1318c8c13fdf6f1a07ea00a2dc2239e592b841a5",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:4140daf83f92418ccb27c8ad84de6005a335b968cccd410f335150a7f5d0b498",
+      "freshHash": "sha256:4140daf83f92418ccb27c8ad84de6005a335b968cccd410f335150a7f5d0b498",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:dcd9d485eb2240b93d96184fb4309b994d9d7caf8aaf6f07af7e1e77663de0ea",
+      "freshHash": "sha256:dcd9d485eb2240b93d96184fb4309b994d9d7caf8aaf6f07af7e1e77663de0ea",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:cc06dd522672237bc884474af5369a2f53c6b529082f60ffa169bf05b11e425d",
+      "freshHash": "sha256:cc06dd522672237bc884474af5369a2f53c6b529082f60ffa169bf05b11e425d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:bab6fb1c982878994dfedfccbe9f0cbe0f8e26b8c3920551e9c5b253720d4f86",
+      "freshHash": "sha256:bab6fb1c982878994dfedfccbe9f0cbe0f8e26b8c3920551e9c5b253720d4f86",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:002b6d2f2acbd0c4dce080b1b5fb558b7569c581a51b931177240b6e6659ad6f",
+      "freshHash": "sha256:002b6d2f2acbd0c4dce080b1b5fb558b7569c581a51b931177240b6e6659ad6f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:df552b91604f9405f3f357b034c36546673c4f59e3bf15fc4ba526f3417fa3c0",
+      "checklist": "sha256:5ce5d0dc0a14e70bf545942ad51d153758620179950097b004873f948816bf33",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "The nodes describe market feedback rather than architecture."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The flywheel contains no C4 node types."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The boxes are market changes with no C4 responsibilities."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "There is no C4 container or component."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The hub outline belongs to a cycle outside C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "The loop has no BPMN decision gateway."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "The blue center is a cycle hub with no C4 role."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each action label is inside its own step, with the title centered in the hub."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Sellers and seller sales use consistent ordinary wording across the diagram."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All five text labels read horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Each step name fits in full, including Sales per seller rise."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal data bars are shown."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The market loop is outside UK government chart styling."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The marketplace steps are written in full without technical short forms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate labels contrast with the pale fills."
+          }
+        },
+        "consulting": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "The labels name market feedback events rather than architecture."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "No C4 elements appear."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The nodes are steps in a flywheel with no C4 responsibilities."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "No software containers or components appear."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The colored center has no C4 shape convention."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "The cyclic path contains no BPMN gateway."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "The card fills have no C4 meaning."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The name of each step is centered in its corresponding rectangle."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Seller and buyer labels describe market changes in ordinary terms."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The four steps and central label are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The full name of each step fits on one line."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The slide contains no data bars."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The flywheel has no UK government statistical chart context."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The four step descriptions use words without abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Navy step labels on grey and title text on periwinkle are distinct."
+          }
+        },
+        "editorial": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "The boxes describe a marketplace cycle outside architecture."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "There are no C4 node types in the cycle."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The nodes are market conditions without C4 responsibilities."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "No C4 container or component is shown."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The shaded center is a loop hub outside C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "The arcs show one cycle without a BPMN gateway."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "The tan and peach fills carry no C4 meaning."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "More buyers come labels only the bottom step and Growth flywheel labels the center."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The steps use concrete language about buyers, sellers, choice and sales."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All five names are level even where adjacent arrows curve."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All step phrases fit without abbreviating them."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The tan step boxes are not horizontally encoded bars."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "There is no UK government chart context."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "There are no technical abbreviations in the market labels."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark lettering is distinct from the light warm fills."
+          }
+        },
+        "midnight": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "The nodes show market changes outside architecture."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "No C4 type is depicted."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The market stages have no C4 responsibilities."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "No software container or component appears."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The hub outline is outside C4 usage."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "The round path has no BPMN gateway."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "The blue hub and navy steps have no C4 role."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each white step name is within its own navy card."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Step wording uses consistent market terms, including sellers and sales per seller."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every white label reads left to right horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All step labels are short and fit in full."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The dark rectangles are text cards without data bars."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "This cycle has no UK government statistical chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "None of the marketplace labels uses abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-white text is distinct from both dark blue backgrounds."
+          }
+        },
+        "neutral": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "The boxes show market steps outside architecture."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "No C4 elements are drawn."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The steps show marketplace changes rather than C4 responsibilities."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "There are no C4 components or containers."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The hub shape is used outside C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "No BPMN gateway appears along the loop."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "The center fill has no C4 encoding."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The bold step names are centered in their own boxes."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The diagram consistently describes changes in choice, buyers and sellers in plain terms."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All step names and the title are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No step name is very long or shortened."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars encode values."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "This marketplace flywheel has no UK government chart format."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The market phrases contain no technical abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark step and hub names are distinct from their light fills."
+          }
+        },
+        "technical": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "The labels name marketplace steps outside architecture."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The slide contains no C4 node types."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "No C4 responsibilities are depicted in the feedback loop."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "There is no C4 component or container."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The loop’s hub outline has no C4 role."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "No BPMN decision diamond appears."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "The fills distinguish a title from steps outside C4."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The wrapped sales label stays inside its own step card on the left."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The step descriptions use ordinary terms about buyer and seller behavior."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Both lines of Sales per seller rise remain horizontal, like the other labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The four-word sales label wraps and still reads in full."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal data bars."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The flywheel shows no UK government chart context."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The step names are written in full without technical acronyms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy lettering stands out on both blue fills."
+          }
+        }
+      }
+    }
+  ]
 }

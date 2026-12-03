@@ -1,7 +1,7 @@
 {
   "block": "participant-flow",
   "definition": "sha256:bddf02afda7166ce9035301b69142e899af5dd0b11cc67445956136996a93f56",
-  "checklist": "sha256:b7c276a872a6baf6a422bbd68061af0740a2ae3f3a4194c880cb2a90c64578c9",
+  "checklist": "sha256:a312ceadd15b455f4e5c999ce37ebddd385c1c1eabf6d795b6219b701b1f4ca8",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -41,117 +41,21 @@
         "answer": "yes",
         "evidence": "Terms such as Randomised, Allocated and Analysed repeat consistently with the title and subtitle"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels horizontal"
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names to shorten"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels set in a sans serif"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only the conventional n = count notation is used; no invented abbreviations"
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on pale grey and light blue boxes"
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every box starts with a visible name such as Randomised, Text reminders, Analysed"
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram"
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram"
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not C4; fill shade only separates randomised/allocation from other boxes"
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "No BPMN gateways"
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram"
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on pale blue and pale grey fills, above 4.5:1"
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title '104 of 108 randomised participants were analysed'"
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states the result visible in the flow: 104 of 108 analysed"
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Title is 7 words"
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key figure 104 of 108 opens the title"
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives the trial, comparison and measure 'Participant counts through week 12'; no geography is relevant to a counts flow"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit"
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title and subtitle on white"
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No IBCS bars"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values shown"
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart; counts are at most three digits anyway"
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -191,117 +95,21 @@
         "answer": "yes",
         "evidence": "Same plain terms across title, subtitle and boxes"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal"
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif labels"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only conventional n = notation"
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on light grey and periwinkle fills"
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Each box opens with a visible name"
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "No BPMN gateways"
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Black text on light periwinkle and grey, high contrast"
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title '104 of 108 randomised participants were analysed'"
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states the analysed share shown in the flow"
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "7 words"
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "104 of 108 comes first"
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names trial, arms and 'Participant counts through week 12'; geography not applicable"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS"
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark title and subtitle on white"
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values"
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart"
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -341,117 +149,21 @@
         "answer": "yes",
         "evidence": "Consistent plain terms across title and boxes"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal"
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif labels"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only conventional n = notation"
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on beige and salmon fills"
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every box opens with a visible name"
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "No BPMN gateways"
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on salmon and beige, well above 4.5:1"
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top left"
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states 104 of 108 analysed, the flow's outcome"
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "7 words"
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key figure leads"
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives trial, comparison and counts through week 12; geography not applicable"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS"
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark title on cream"
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values"
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart"
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -491,117 +203,21 @@
         "answer": "yes",
         "evidence": "Consistent plain terms"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal"
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif labels"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only conventional n = notation"
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White text on navy and dark blue boxes"
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every box opens with a visible name"
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "No BPMN gateways"
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "White text on dark navy and mid-blue fills, high contrast"
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold white title at top"
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states 104 of 108 analysed"
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "7 words"
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key figure leads"
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives trial, arms and participant counts through week 12; geography not applicable"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS"
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White title on near-black navy"
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values"
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart"
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -641,117 +257,21 @@
         "answer": "yes",
         "evidence": "Consistent plain terms"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal"
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif labels"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only conventional n = notation"
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on light grey and lavender fills"
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every box opens with a visible name"
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "No BPMN gateways"
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Black text on light fills"
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top left"
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states 104 of 108 analysed"
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "7 words"
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key figure leads"
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names trial, arms and counts through week 12; geography not applicable"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS"
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title on white"
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values"
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart"
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -791,122 +311,675 @@
         "answer": "yes",
         "evidence": "Consistent plain terms"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal"
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif labels"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only conventional n = notation"
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy text on pale blue-grey and steel-blue fills"
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every box opens with a visible name"
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "No BPMN gateways"
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on steel-blue and pale fills, above 4.5:1"
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top left"
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states 104 of 108 analysed"
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "7 words"
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key figure leads"
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives trial, arms and counts through week 12; geography not applicable"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS"
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy title on off-white"
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values"
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart"
       },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Dark counts on light fills"
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:007e1104760bf87da34fa7b0d37e574380fb6e136e1b2764d24515ff3a78a701",
+    "consulting": "sha256:273da8f834471cd5e0691483cd801f098096a0f1c898bfeabd6cb07c1d320212",
+    "editorial": "sha256:1d3df78f458e97adfa36477b0c5915dab73866f49106fa99d9c8a420b1c81583",
+    "midnight": "sha256:cba0750c485088e301734847d74ce91d75010003d37aca36e6cdee90e404b78e",
+    "neutral": "sha256:2b6cc2dd75f09a6a77f230ecce7ef24ae1ceb44e0a8bd9459a8e2542f6f34fd4",
+    "technical": "sha256:fecdbe950612c23bfa628bf9fc3ff5950c1ccfa8f4c04b33cfc6ab2381e52646"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:007e1104760bf87da34fa7b0d37e574380fb6e136e1b2764d24515ff3a78a701",
+      "freshHash": "sha256:007e1104760bf87da34fa7b0d37e574380fb6e136e1b2764d24515ff3a78a701",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:273da8f834471cd5e0691483cd801f098096a0f1c898bfeabd6cb07c1d320212",
+      "freshHash": "sha256:273da8f834471cd5e0691483cd801f098096a0f1c898bfeabd6cb07c1d320212",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:18fab42af0c731f07f8201dc833cc2c475db928793b5fc105c1bb6fe3df46b5e",
+      "freshHash": "sha256:1d3df78f458e97adfa36477b0c5915dab73866f49106fa99d9c8a420b1c81583",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 34
+    },
+    "midnight": {
+      "judgedHash": "sha256:e4a5d05b78fd5affbfc9c357657f6e7546b976d409c514e3a7554a3a86845caf",
+      "freshHash": "sha256:cba0750c485088e301734847d74ce91d75010003d37aca36e6cdee90e404b78e",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 39
+    },
+    "neutral": {
+      "judgedHash": "sha256:ef5290470564d30cf7fce4f42125cbb20b863410b78fc04405615129cae37431",
+      "freshHash": "sha256:2b6cc2dd75f09a6a77f230ecce7ef24ae1ceb44e0a8bd9459a8e2542f6f34fd4",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 36
+    },
+    "technical": {
+      "judgedHash": "sha256:cbcc4414cbad4f4ba4087c016716a5316d8f56d8bb1ae2cefc9d83d53dbe512e",
+      "freshHash": "sha256:fecdbe950612c23bfa628bf9fc3ff5950c1ccfa8f4c04b33cfc6ab2381e52646",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00014467592592592592,
+      "maxChannelDelta": 23
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:bddf02afda7166ce9035301b69142e899af5dd0b11cc67445956136996a93f56",
+      "checklist": "sha256:b7c276a872a6baf6a422bbd68061af0740a2ae3f3a4194c880cb2a90c64578c9",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels horizontal"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names to shorten"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Labels set in a sans serif"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only the conventional n = count notation is used; no invented abbreviations"
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every box starts with a visible name such as Randomised, Text reminders, Analysed"
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram"
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram"
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not C4; fill shade only separates randomised/allocation from other boxes"
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "No BPMN gateways"
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram"
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title '104 of 108 randomised participants were analysed'"
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states the result visible in the flow: 104 of 108 analysed"
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Title is 7 words"
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Key figure 104 of 108 opens the title"
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives the trial, comparison and measure 'Participant counts through week 12'; no geography is relevant to a counts flow"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit"
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No IBCS bars"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values shown"
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart; counts are at most three digits anyway"
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif labels"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only conventional n = notation"
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each box opens with a visible name"
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "No BPMN gateways"
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title '104 of 108 randomised participants were analysed'"
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states the analysed share shown in the flow"
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "7 words"
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "104 of 108 comes first"
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle names trial, arms and 'Participant counts through week 12'; geography not applicable"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS"
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values"
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart"
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif labels"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only conventional n = notation"
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every box opens with a visible name"
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "No BPMN gateways"
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title at top left"
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states 104 of 108 analysed, the flow's outcome"
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "7 words"
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Key figure leads"
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives trial, comparison and counts through week 12; geography not applicable"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS"
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values"
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart"
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif labels"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only conventional n = notation"
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every box opens with a visible name"
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "No BPMN gateways"
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold white title at top"
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states 104 of 108 analysed"
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "7 words"
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Key figure leads"
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives trial, arms and participant counts through week 12; geography not applicable"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS"
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values"
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart"
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif labels"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only conventional n = notation"
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every box opens with a visible name"
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "No BPMN gateways"
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title at top left"
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states 104 of 108 analysed"
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "7 words"
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Key figure leads"
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle names trial, arms and counts through week 12; geography not applicable"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS"
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values"
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart"
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif labels"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only conventional n = notation"
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every box opens with a visible name"
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "No BPMN gateways"
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title at top left"
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states 104 of 108 analysed"
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "7 words"
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Key figure leads"
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives trial, arms and counts through week 12; geography not applicable"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS"
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values"
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart"
+          }
+        }
+      }
+    }
+  ]
 }

@@ -1,7 +1,7 @@
 {
   "block": "error-bar-chart",
   "definition": "sha256:95df898e94c5c3e0077ad6f8e451b3e6eecaa5ffa9f734a7b7f52bfce34e1d9d",
-  "checklist": "sha256:fe584bbc39ea6e8348584cc7af97368c893acb85f74fe2c1704dcd6a2ca64095",
+  "checklist": "sha256:77c04dd3e1d31f6af7a7d31991cccfbdb475323089dfaf130b46a861454b5af7",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -49,10 +49,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
       "label-new-abbreviations": {
         "answer": "yes",
         "evidence": "Only 'n' used in the note, a standard sample-size symbol defined by 'per estimate'."
@@ -69,49 +65,17 @@
         "answer": "yes",
         "evidence": "Toledo's dot (75) is highest and its interval clears the rest."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "7 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with 'Toledo had the highest'."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives mean final test score, training cohort, Ohio plants, 2025, points."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Training cohort at Ohio plants, mean score in points, 2025."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title, slate subtitle on white pass."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line at bottom."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names 'Ohio plant training cohort score summaries, 2025'."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "AirDesign named."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Sits below the chart and its note."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Starts at x=120."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -159,10 +123,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
       "label-new-abbreviations": {
         "answer": "yes",
         "evidence": "Only standard 'n' in note."
@@ -179,49 +139,17 @@
         "answer": "yes",
         "evidence": "Toledo highest and separate."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "7 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with 'Toledo had the highest'."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, cohort, Ohio plants, 2025, points."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Cohort at Ohio plants, points, 2025."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark title, grey subtitle on white pass."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line at bottom."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names cohort score summaries, 2025."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "AirDesign named."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Below chart and note."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Starts at x=120."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -269,10 +197,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
       "label-new-abbreviations": {
         "answer": "yes",
         "evidence": "Only standard 'n' in note."
@@ -289,49 +213,17 @@
         "answer": "yes",
         "evidence": "Toledo highest and separate."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "7 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with 'Toledo had the highest'."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, cohort, Ohio plants, 2025, points."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Cohort at Ohio plants, points, 2025."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title, warm grey subtitle on cream pass."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line at bottom."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names cohort score summaries, 2025."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "AirDesign named."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Below chart and note."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Starts at x=120."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -379,10 +271,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
       "label-new-abbreviations": {
         "answer": "yes",
         "evidence": "Only standard 'n' in note."
@@ -399,49 +287,17 @@
         "answer": "yes",
         "evidence": "Toledo highest and separate."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "7 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with 'Toledo had the highest'."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, cohort, Ohio plants, 2025, points."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Cohort at Ohio plants, points, 2025."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White title, light grey-blue subtitle on navy pass."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line at bottom."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names cohort score summaries, 2025."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "AirDesign named."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Below chart and note."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Starts at x=120."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -489,10 +345,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
       "label-new-abbreviations": {
         "answer": "yes",
         "evidence": "Only standard 'n' in note."
@@ -509,49 +361,17 @@
         "answer": "yes",
         "evidence": "Toledo highest and separate."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "7 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with 'Toledo had the highest'."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, cohort, Ohio plants, 2025, points."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Cohort at Ohio plants, points, 2025."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Black title, grey subtitle on white pass."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line at bottom."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names cohort score summaries, 2025."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "AirDesign named."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Below chart and note."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Starts at x=120."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -599,10 +419,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
       "label-new-abbreviations": {
         "answer": "yes",
         "evidence": "Only standard 'n' in note."
@@ -619,54 +435,311 @@
         "answer": "yes",
         "evidence": "Toledo highest and separate."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "7 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with 'Toledo had the highest'."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, cohort, Ohio plants, 2025, points."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Cohort at Ohio plants, points, 2025."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark title, slate subtitle on near-white pass."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line at bottom."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names cohort score summaries, 2025."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "AirDesign named."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Below chart and note."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Starts at x=120."
       },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate on near-white passes."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:53b92ebfc693e3c0c90771dd18d59d5ec522a34d8992e6708060d101ad67672c",
+    "consulting": "sha256:9c7c19c855d025f3521a246d0e1f36dbcbb4e68f88d5543aad765f5db0a03804",
+    "editorial": "sha256:78de7c1f0aabd12f7ecdc65b8d4f2817a862edeea0d67bcfeadf0a2ac8606841",
+    "midnight": "sha256:d669e5c3dd73e1de2870aad8b9f518b63ae5e54a922404a33ea4708e5ff00e3a",
+    "neutral": "sha256:a72529404178066f753907a2e7ea2583b9b15a1bf7aa0bfa223c766b7f14476f",
+    "technical": "sha256:38655f3dd4d0b4b5a87cf123dd2a20b148cd2a52de1fb0d0bbccf28a00d5a089"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:53b92ebfc693e3c0c90771dd18d59d5ec522a34d8992e6708060d101ad67672c",
+      "freshHash": "sha256:53b92ebfc693e3c0c90771dd18d59d5ec522a34d8992e6708060d101ad67672c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:9c7c19c855d025f3521a246d0e1f36dbcbb4e68f88d5543aad765f5db0a03804",
+      "freshHash": "sha256:9c7c19c855d025f3521a246d0e1f36dbcbb4e68f88d5543aad765f5db0a03804",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:78de7c1f0aabd12f7ecdc65b8d4f2817a862edeea0d67bcfeadf0a2ac8606841",
+      "freshHash": "sha256:78de7c1f0aabd12f7ecdc65b8d4f2817a862edeea0d67bcfeadf0a2ac8606841",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:d669e5c3dd73e1de2870aad8b9f518b63ae5e54a922404a33ea4708e5ff00e3a",
+      "freshHash": "sha256:d669e5c3dd73e1de2870aad8b9f518b63ae5e54a922404a33ea4708e5ff00e3a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:a72529404178066f753907a2e7ea2583b9b15a1bf7aa0bfa223c766b7f14476f",
+      "freshHash": "sha256:a72529404178066f753907a2e7ea2583b9b15a1bf7aa0bfa223c766b7f14476f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:38655f3dd4d0b4b5a87cf123dd2a20b148cd2a52de1fb0d0bbccf28a00d5a089",
+      "freshHash": "sha256:38655f3dd4d0b4b5a87cf123dd2a20b148cd2a52de1fb0d0bbccf28a00d5a089",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:95df898e94c5c3e0077ad6f8e451b3e6eecaa5ffa9f734a7b7f52bfce34e1d9d",
+      "checklist": "sha256:fe584bbc39ea6e8348584cc7af97368c893acb85f74fe2c1704dcd6a2ca64095",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "7 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with 'Toledo had the highest'."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Training cohort at Ohio plants, mean score in points, 2025."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line at bottom."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "AirDesign named."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Sits below the chart and its note."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Starts at x=120."
+          }
+        },
+        "consulting": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "7 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with 'Toledo had the highest'."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Cohort at Ohio plants, points, 2025."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line at bottom."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "AirDesign named."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Below chart and note."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Starts at x=120."
+          }
+        },
+        "editorial": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "7 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with 'Toledo had the highest'."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Cohort at Ohio plants, points, 2025."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line at bottom."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "AirDesign named."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Below chart and note."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Starts at x=120."
+          }
+        },
+        "midnight": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "7 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with 'Toledo had the highest'."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Cohort at Ohio plants, points, 2025."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line at bottom."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "AirDesign named."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Below chart and note."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Starts at x=120."
+          }
+        },
+        "neutral": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "7 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with 'Toledo had the highest'."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Cohort at Ohio plants, points, 2025."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line at bottom."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "AirDesign named."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Below chart and note."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Starts at x=120."
+          }
+        },
+        "technical": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "7 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with 'Toledo had the highest'."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Cohort at Ohio plants, points, 2025."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line at bottom."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "AirDesign named."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Below chart and note."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Starts at x=120."
+          }
+        }
+      }
+    }
+  ]
 }

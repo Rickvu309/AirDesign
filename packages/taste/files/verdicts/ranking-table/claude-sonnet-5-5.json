@@ -1,7 +1,7 @@
 {
   "block": "ranking-table",
   "definition": "sha256:43de92829828f4e00d4b5c4bbff05530e39bb53904c9045af5d3267ad81e889d",
-  "checklist": "sha256:4b427c6d03c8add92e4f7f4a37b22af8eaa76f67aef109b5aa088d66347efd47",
+  "checklist": "sha256:a33e7d2dcf7ae63526b4c01ab5d4ad4a6d2fd29bcbae0ef3ea8c4d24184d5e5f",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -49,81 +49,21 @@
         "answer": "yes",
         "evidence": "Plain terms like Store, Rank, Net sales"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels horizontal"
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Longest store name fits on one line"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only the £M unit; no invented abbreviation"
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on white, slate headers about 7:1"
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "Net sales figures share one right edge"
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Store names left-aligned"
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "All net sales have one decimal place"
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimal below one"
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Rows use rules, no empty spacer rows or columns"
       },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "No missing values; New is a status"
-      },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Near-black cell text on white"
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks, only rank-change arrows in cells"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative numbers shown"
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Values like 48.2 have three digits"
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -171,81 +111,21 @@
         "answer": "yes",
         "evidence": "Plain terms"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal"
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Names fit"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only £M"
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black on white, grey headers about 5.7:1"
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "Common right edge for figures"
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Left-aligned names"
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "One decimal throughout"
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimal below one"
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "No spacer rows"
       },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "No missing values"
-      },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Black on white"
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negatives"
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Three-digit values"
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -293,81 +173,21 @@
         "answer": "yes",
         "evidence": "Plain terms"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal"
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Names fit"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only £M"
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on cream, brown-grey headers around 5:1"
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "Common right edge"
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Left-aligned names"
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "One decimal throughout"
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimal below one"
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "No spacer rows"
       },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "No missing values"
-      },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Near-black on cream"
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negatives"
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Three-digit values"
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -415,81 +235,21 @@
         "answer": "yes",
         "evidence": "Plain terms"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal"
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Names fit"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only £M"
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White text and grey-blue headers on dark navy"
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "Common right edge"
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Left-aligned names"
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "One decimal throughout"
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimal below one"
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "No spacer rows"
       },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "No missing values"
-      },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "White on dark navy"
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negatives"
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Three-digit values"
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -537,81 +297,21 @@
         "answer": "yes",
         "evidence": "Plain terms"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal"
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Names fit"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only £M"
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black on white, grey headers above 4.5:1"
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "Common right edge"
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Left-aligned names"
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "One decimal throughout"
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimal below one"
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "No spacer rows"
       },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "No missing values"
-      },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Black on white"
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negatives"
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Three-digit values"
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -659,86 +359,459 @@
         "answer": "yes",
         "evidence": "Plain terms"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal"
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Names fit"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only £M"
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black on near-white, slate headers above 7:1"
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "Common right edge"
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Left-aligned names"
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "One decimal throughout"
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimal below one"
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "No spacer rows"
       },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "No missing values"
-      },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Near-black on near-white"
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negatives"
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Three-digit values"
       },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Near-black on near-white"
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:3415bb8b8f500a9c5d53ad61977c0ba30be79bcb7042326a4d774361f5bc56e7",
+    "consulting": "sha256:a0629f06844c867db5a20286f58e1ee0ac348cc906096cf187629fa323dde84f",
+    "editorial": "sha256:948ca3719466d612b16ae8903051e19ce9adf69dd8992020a9ae5b3804fca73e",
+    "midnight": "sha256:ad4ef98641bc62ee9b4453c94d0b5f5e0383e59af1b8acf44fe0118edc200cfb",
+    "neutral": "sha256:9b8aa3908f85cdc92296a363c327bf72aeb47d853c147f4fb200bab4b6b4d489",
+    "technical": "sha256:301dbba6f7ed2d8cfb4bf9ed0596b82fd3db0ec7de893f096d32c009d859d25a"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:3415bb8b8f500a9c5d53ad61977c0ba30be79bcb7042326a4d774361f5bc56e7",
+      "freshHash": "sha256:3415bb8b8f500a9c5d53ad61977c0ba30be79bcb7042326a4d774361f5bc56e7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:a0629f06844c867db5a20286f58e1ee0ac348cc906096cf187629fa323dde84f",
+      "freshHash": "sha256:a0629f06844c867db5a20286f58e1ee0ac348cc906096cf187629fa323dde84f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:98b324bb018a30fee7f34c1e189c386294f388160a282fdf9f8c31237bc63fc4",
+      "freshHash": "sha256:948ca3719466d612b16ae8903051e19ce9adf69dd8992020a9ae5b3804fca73e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "midnight": {
+      "judgedHash": "sha256:d64497f6dc278371b46bc735f50fd6cff8db08f914c22fdd7c34ad106a2363ab",
+      "freshHash": "sha256:ad4ef98641bc62ee9b4453c94d0b5f5e0383e59af1b8acf44fe0118edc200cfb",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00014467592592592592,
+      "maxChannelDelta": 13
+    },
+    "neutral": {
+      "judgedHash": "sha256:c667897532bc55189e2d05e2a1d2f75f0a88fe2069f6621c26433b860487a230",
+      "freshHash": "sha256:9b8aa3908f85cdc92296a363c327bf72aeb47d853c147f4fb200bab4b6b4d489",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    },
+    "technical": {
+      "judgedHash": "sha256:301dbba6f7ed2d8cfb4bf9ed0596b82fd3db0ec7de893f096d32c009d859d25a",
+      "freshHash": "sha256:301dbba6f7ed2d8cfb4bf9ed0596b82fd3db0ec7de893f096d32c009d859d25a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:43de92829828f4e00d4b5c4bbff05530e39bb53904c9045af5d3267ad81e889d",
+      "checklist": "sha256:4b427c6d03c8add92e4f7f4a37b22af8eaa76f67aef109b5aa088d66347efd47",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels horizontal"
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Longest store name fits on one line"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only the £M unit; no invented abbreviation"
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "Net sales figures share one right edge"
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Store names left-aligned"
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "All net sales have one decimal place"
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimal below one"
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "No missing values; New is a status"
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks, only rank-change arrows in cells"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative numbers shown"
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Values like 48.2 have three digits"
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal"
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Names fit"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only £M"
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "Common right edge for figures"
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Left-aligned names"
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "One decimal throughout"
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimal below one"
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "No missing values"
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negatives"
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Three-digit values"
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal"
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Names fit"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only £M"
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "Common right edge"
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Left-aligned names"
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "One decimal throughout"
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimal below one"
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "No missing values"
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negatives"
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Three-digit values"
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal"
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Names fit"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only £M"
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "Common right edge"
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Left-aligned names"
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "One decimal throughout"
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimal below one"
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "No missing values"
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negatives"
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Three-digit values"
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal"
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Names fit"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only £M"
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "Common right edge"
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Left-aligned names"
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "One decimal throughout"
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimal below one"
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "No missing values"
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negatives"
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Three-digit values"
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal"
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Names fit"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only £M"
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "Common right edge"
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Left-aligned names"
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "One decimal throughout"
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimal below one"
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "No missing values"
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negatives"
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Three-digit values"
+          }
+        }
+      }
+    }
+  ]
 }

@@ -73,6 +73,7 @@
       "id": "header-statistical-context",
       "scope": ["statistical-chart"],
       "rule": "If a general-audience statistical chart uses a subtitle, does it identify the measure, geographic coverage and time period where applicable?",
+      "when": "a subtitle",
       "source": {
         "id": "AF-C",
         "section": "What to supply with charts / Titles"

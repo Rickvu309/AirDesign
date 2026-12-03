@@ -1,7 +1,7 @@
 {
   "block": "pareto",
   "definition": "sha256:713b60f084626da6ea7beb742592d9c224ce7773f0470a83f28ed549278bffd8",
-  "checklist": "sha256:17411c9cb097bad2a8e54fd88db2b037610bad920ceb636f3a51239ea03d9e44",
+  "checklist": "sha256:82542a1a1b7ab3b288ac0b6792d3660c0fda076f30da04bb820377b0aabc2d79",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -49,41 +49,9 @@
         "answer": "n/a",
         "evidence": "Category labels are below vertical columns."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "AirDesign's Leeds figures are labelled illustrative."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The operational chart uses fully written terms."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark category labels and axes contrast with white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The bars are vertical."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "There are no individual exterior column values."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The callout marks the cumulative total."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The line is the cumulative overlay in a Pareto chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All labelled counts and percentages are nonnegative."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "A finding-led Pareto tracks an operational count."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -97,49 +65,17 @@
         "answer": "yes",
         "evidence": "The first three bars account for 148 of 200, agreeing with 74% in the title."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Eight words form the headline."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Three causes and 74% precede the late-dispatch context."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle identifies primary cause, Leeds distribution centre and July 2026."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a statistical ranking of dispatch causes."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "This general-audience Pareto counts dispatches."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The charcoal title and slate subtitle stand out on white."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "A visible source appears under the plot."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source names the illustrative Leeds dispatch delay classification, July 2026."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The Leeds figures are illustrative AirDesign data."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "The footer is below the category names."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The source starts at the headline's left margin."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -187,41 +123,9 @@
         "answer": "n/a",
         "evidence": "These are vertical columns."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The source names illustrative AirDesign data."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The operational labels use plain unabbreviated names."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Navy category and axis labels are on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars are drawn."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The columns do not carry outside values."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The annotation gives cumulative share."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The line is part of a Pareto overlay."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The chart shows counts and percentages from zero upward."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "This is an operational Pareto with dual axes."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -235,49 +139,17 @@
         "answer": "yes",
         "evidence": "The first three columns and their 74% callout substantiate the claim."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline is eight words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Three causes and 74% lead the statement."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle gives the primary cause measure, Leeds centre and July 2026."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The slide depicts a dispatch Pareto."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The chart counts operational dispatch incidents."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The navy heading and gray subtitle contrast with white."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "A Source label appears below the one plot."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The attribution identifies AirDesign's Leeds dispatch delay classification for July 2026."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The source is illustrative rather than published government data."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "The attribution follows the column names."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The credit begins flush with the heading."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -325,41 +197,9 @@
         "answer": "n/a",
         "evidence": "The bars are vertical."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "AirDesign labels the dataset illustrative."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The exhibit names causes and measures in full."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark category and axis text appears on pale cream."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The chart has vertical columns."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No numbers label individual columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The annotation indicates cumulative share."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "This is a cumulative overlay on a Pareto."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All printed figures are nonnegative."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The chart reports operational counts with ordinary dual axes."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -373,49 +213,17 @@
         "answer": "yes",
         "evidence": "The first three cause columns are accented and the cumulative cutoff reads 74%."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline has eight words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline leads with three causes and their share."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle names the cause measure, Leeds distribution centre and July 2026."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The chart ranks operational causes."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The exhibit measures late dispatch counts."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The title and subtitle are dark against cream."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "A visible attribution sits below the chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source specifies AirDesign's Leeds dispatch delay classification, July 2026."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The line describes illustrative AirDesign data."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "The attribution sits immediately below the cause names."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "It starts aligned with the title's left edge."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -463,41 +271,9 @@
         "answer": "n/a",
         "evidence": "The category labels sit below vertical columns."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The source credits illustrative AirDesign figures."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The operations exhibit spells out its count and causes."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White category and axis text sits on deep navy."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The bars are vertical."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The individual bars have no outside values."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The annotation indicates cumulative percentage."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The white line is the Pareto overlay."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "There are no negative values."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The exhibit shows an operational count and cumulative share."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -511,49 +287,17 @@
         "answer": "yes",
         "evidence": "The three highlights and cutoff at 74% agree with the title."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline has eight words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title starts with the three-cause share finding."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle names the primary cause metric, Leeds site and July 2026."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "This is an operational Pareto chart."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The slide reports late dispatch counts."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The white headline and light slate subtitle contrast with navy."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "A visible pale Source line sits under the exhibit."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "It identifies the illustrative Leeds dispatch delay classification for July 2026."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "AirDesign credits illustrative data."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "The source is the next line under the category labels."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The source starts flush with the headline."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -601,41 +345,9 @@
         "answer": "n/a",
         "evidence": "The bar labels are under vertical columns."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Data are credited as illustrative AirDesign figures."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The operational comparison uses full words for all labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Charcoal axis and category text contrasts with white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The columns have no direct numerical labels."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "74% is a cumulative share label."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The data line is a cumulative overlay."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Both axes show nonnegative values."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The exhibit uses a Pareto format for an operational count."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -649,49 +361,17 @@
         "answer": "yes",
         "evidence": "The 74% marker follows the three highlighted causes."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Eight words appear in the headline."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Three causes and 74% arrive before the late dispatch measure."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle gives cause of late dispatch, Leeds distribution centre and July 2026."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The slide charts causes and shares of dispatch delays."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The subject is an operations count."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "A black headline and dark gray subtitle sit on white."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "A Source line is visible under the chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "It gives AirDesign's Leeds dispatch delay classification and July 2026."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The caption calls the AirDesign data illustrative."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "The source immediately follows the x-axis labels."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The footer begins at the left margin of the title."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -739,41 +419,9 @@
         "answer": "n/a",
         "evidence": "The category labels are under columns."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The slide names illustrative AirDesign data."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Cause labels and axis names use full wording, without ad hoc abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Navy axis and category text appears against pale blue-gray."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The columns carry no outside labels."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The labelled dot gives cumulative share."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The line is a Pareto cumulative overlay."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No labelled numbers are negative."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "This is a Pareto for operating counts."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -787,54 +435,479 @@
         "answer": "yes",
         "evidence": "Three blue causes are marked at 74% on the cumulative line."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline has eight words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title opens with the top-three result and share."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle gives primary cause, Leeds distribution centre and July 2026."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "This is a dispatch Pareto."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The count is late dispatches in a general-audience chart."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy and slate text sits on pale blue-gray."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "A visible source credit appears below the one plot."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The credit identifies the illustrative July 2026 Leeds dispatch delay classification."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The AirDesign source is illustrative."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "The source follows immediately below the category labels."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The source aligns with the slide's left heading margin."
       },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Dark slate source lettering contrasts with pale blue-gray."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:f31e412781603e1821bff8ed5c1f0d8d3a6aa5be93e6bcc83110ab5eada0d766",
+    "consulting": "sha256:dfa3c6f581aa293141427a95ef892916ac63847d7d5c3e2798e382916881022e",
+    "editorial": "sha256:d6c21ed65836521a89404e43bda5495be72819557501d50fff84fc8fa43faec7",
+    "midnight": "sha256:57087af8c90d7f6ada15f61ca6ee736547acf812ffbe1b2d2e785f63c672c733",
+    "neutral": "sha256:e60bd5cea4c63d0c4bf81ef6a091359a79a8f854d6952796995402bec793e467",
+    "technical": "sha256:9c829d87185c612820a023af03071db7114c7b361dfe47de59c6dfcf46843646"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:f31e412781603e1821bff8ed5c1f0d8d3a6aa5be93e6bcc83110ab5eada0d766",
+      "freshHash": "sha256:f31e412781603e1821bff8ed5c1f0d8d3a6aa5be93e6bcc83110ab5eada0d766",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:dfa3c6f581aa293141427a95ef892916ac63847d7d5c3e2798e382916881022e",
+      "freshHash": "sha256:dfa3c6f581aa293141427a95ef892916ac63847d7d5c3e2798e382916881022e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:d6c21ed65836521a89404e43bda5495be72819557501d50fff84fc8fa43faec7",
+      "freshHash": "sha256:d6c21ed65836521a89404e43bda5495be72819557501d50fff84fc8fa43faec7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:57087af8c90d7f6ada15f61ca6ee736547acf812ffbe1b2d2e785f63c672c733",
+      "freshHash": "sha256:57087af8c90d7f6ada15f61ca6ee736547acf812ffbe1b2d2e785f63c672c733",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:e60bd5cea4c63d0c4bf81ef6a091359a79a8f854d6952796995402bec793e467",
+      "freshHash": "sha256:e60bd5cea4c63d0c4bf81ef6a091359a79a8f854d6952796995402bec793e467",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:9c829d87185c612820a023af03071db7114c7b361dfe47de59c6dfcf46843646",
+      "freshHash": "sha256:9c829d87185c612820a023af03071db7114c7b361dfe47de59c6dfcf46843646",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:713b60f084626da6ea7beb742592d9c224ce7773f0470a83f28ed549278bffd8",
+      "checklist": "sha256:17411c9cb097bad2a8e54fd88db2b037610bad920ceb636f3a51239ea03d9e44",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "AirDesign's Leeds figures are labelled illustrative."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The operational chart uses fully written terms."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The bars are vertical."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "There are no individual exterior column values."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The callout marks the cumulative total."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The line is the cumulative overlay in a Pareto chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All labelled counts and percentages are nonnegative."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "A finding-led Pareto tracks an operational count."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Eight words form the headline."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Three causes and 74% precede the late-dispatch context."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a statistical ranking of dispatch causes."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "This general-audience Pareto counts dispatches."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "A visible source appears under the plot."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The Leeds figures are illustrative AirDesign data."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The footer is below the category names."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The source starts at the headline's left margin."
+          }
+        },
+        "consulting": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The source names illustrative AirDesign data."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The operational labels use plain unabbreviated names."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars are drawn."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The columns do not carry outside values."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The annotation gives cumulative share."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The line is part of a Pareto overlay."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The chart shows counts and percentages from zero upward."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "This is an operational Pareto with dual axes."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline is eight words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Three causes and 74% lead the statement."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The slide depicts a dispatch Pareto."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The chart counts operational dispatch incidents."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "A Source label appears below the one plot."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The source is illustrative rather than published government data."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The attribution follows the column names."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The credit begins flush with the heading."
+          }
+        },
+        "editorial": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "AirDesign labels the dataset illustrative."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The exhibit names causes and measures in full."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The chart has vertical columns."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No numbers label individual columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The annotation indicates cumulative share."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "This is a cumulative overlay on a Pareto."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All printed figures are nonnegative."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The chart reports operational counts with ordinary dual axes."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline has eight words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The headline leads with three causes and their share."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The chart ranks operational causes."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The exhibit measures late dispatch counts."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "A visible attribution sits below the chart."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The line describes illustrative AirDesign data."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The attribution sits immediately below the cause names."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "It starts aligned with the title's left edge."
+          }
+        },
+        "midnight": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The source credits illustrative AirDesign figures."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The operations exhibit spells out its count and causes."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The bars are vertical."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The individual bars have no outside values."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The annotation indicates cumulative percentage."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The white line is the Pareto overlay."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "There are no negative values."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The exhibit shows an operational count and cumulative share."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline has eight words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The title starts with the three-cause share finding."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "This is an operational Pareto chart."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The slide reports late dispatch counts."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "A visible pale Source line sits under the exhibit."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "AirDesign credits illustrative data."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The source is the next line under the category labels."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The source starts flush with the headline."
+          }
+        },
+        "neutral": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Data are credited as illustrative AirDesign figures."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The operational comparison uses full words for all labels."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The columns have no direct numerical labels."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "74% is a cumulative share label."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The data line is a cumulative overlay."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Both axes show nonnegative values."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The exhibit uses a Pareto format for an operational count."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Eight words appear in the headline."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Three causes and 74% arrive before the late dispatch measure."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The slide charts causes and shares of dispatch delays."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The subject is an operations count."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "A Source line is visible under the chart."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The caption calls the AirDesign data illustrative."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The source immediately follows the x-axis labels."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The footer begins at the left margin of the title."
+          }
+        },
+        "technical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The slide names illustrative AirDesign data."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Cause labels and axis names use full wording, without ad hoc abbreviations."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The columns carry no outside labels."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The labelled dot gives cumulative share."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The line is a Pareto cumulative overlay."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No labelled numbers are negative."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "This is a Pareto for operating counts."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline has eight words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The title opens with the top-three result and share."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "This is a dispatch Pareto."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The count is late dispatches in a general-audience chart."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "A visible source credit appears below the one plot."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The AirDesign source is illustrative."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The source follows immediately below the category labels."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The source aligns with the slide's left heading margin."
+          }
+        }
+      }
+    }
+  ]
 }

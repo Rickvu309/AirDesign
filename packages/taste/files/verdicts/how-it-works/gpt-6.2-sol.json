@@ -1,7 +1,7 @@
 {
   "block": "how-it-works",
   "definition": "sha256:2751d1d1420d2a79c959da5fb33b9479bb099b922e0113b2c106f3f85e7b0073",
-  "checklist": "sha256:d155e4e836f3d4af59cdf60b167ccd81afeb7e546fe8ccd9871e4b41c8873940",
+  "checklist": "sha256:b12b5a6e9c728e71d563770d7db1834f0870f8dcdfe29ee118148fe8367dbb4e",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -49,25 +49,9 @@
         "answer": "yes",
         "evidence": "The monthly payout heading uses plain language consistent with the note about the first of the month."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All headings and details are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All four step names fit in full."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The connecting line is not a horizontal bar."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "This cashback explanation is outside government chart conventions."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The terms are consumer-facing and there is no technical notation."
       },
       "label-contrast": {
         "answer": "yes",
@@ -115,25 +99,9 @@
         "answer": "yes",
         "evidence": "Earn cashback and 2% back use compatible plain rewards language."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The row uses level type throughout."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The names fit on single lines."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars appear."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The numbered retail explanation is outside UK government chart style."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "This consumer walkthrough has no technical labels."
       },
       "label-contrast": {
         "answer": "yes",
@@ -181,25 +149,9 @@
         "answer": "yes",
         "evidence": "Watch it add up and See it in the app both refer to viewing the accrued reward."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All step text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No lengthy step category appears."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The row has a connector and no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "This is a cashback explanation outside UK government charts."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The terms are ordinary rewards copy without technical notation."
       },
       "label-contrast": {
         "answer": "yes",
@@ -247,25 +199,9 @@
         "answer": "yes",
         "evidence": "The payout label and timing detail both describe the same bank payment in plain language."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The white and slate text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All labels fit without shortening."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars appear in the sequence."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The cashback sequence is outside UK government chart style."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The consumer copy has no technical notation."
       },
       "label-contrast": {
         "answer": "yes",
@@ -313,25 +249,9 @@
         "answer": "yes",
         "evidence": "Cashback and 2% back use the same plainly described reward concept."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every label reads horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The step names are short and fully visible."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "This is a numbered sequence without bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The slide is outside UK government chart conventions."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The card explanation has consumer labels rather than technical figure labels."
       },
       "label-contrast": {
         "answer": "yes",
@@ -379,30 +299,183 @@
         "answer": "yes",
         "evidence": "The ordinary card wording is explained by the Visa acceptance note."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All headings, badges and details are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long or truncated step name appears."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The thin line is a connector and there are no data bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The cashback walkthrough is outside UK government chart style."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The consumer diagram uses no specialized abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Navy headings and slate notes contrast with the pale blue ground."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:efba44adfe6a6f97fb3dc3a76c8c2518c0b8a9d963ecafcd89918dead28dec40",
+    "consulting": "sha256:e02c8926c1b839779a8cca3d682b95ff48ecb34834ba9a2309f6c76465c35d51",
+    "editorial": "sha256:f35801782c4d5cb07074ca1a20875a79a80183a90fe6d4d620d13dbd9a9c8eee",
+    "midnight": "sha256:64c67bd35b3414c02e4cdbb4fd31f5668baf98a09d0a831e280d9962959f95ac",
+    "neutral": "sha256:55507e5329c2a2bd4b3754aae014ad92b82914ef0fd0291c98502546138bcf43",
+    "technical": "sha256:e0694b537af3f4978c6237a537a487933900f39059d269a9d35383c31c3429ad"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:efba44adfe6a6f97fb3dc3a76c8c2518c0b8a9d963ecafcd89918dead28dec40",
+      "freshHash": "sha256:efba44adfe6a6f97fb3dc3a76c8c2518c0b8a9d963ecafcd89918dead28dec40",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:e02c8926c1b839779a8cca3d682b95ff48ecb34834ba9a2309f6c76465c35d51",
+      "freshHash": "sha256:e02c8926c1b839779a8cca3d682b95ff48ecb34834ba9a2309f6c76465c35d51",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:f35801782c4d5cb07074ca1a20875a79a80183a90fe6d4d620d13dbd9a9c8eee",
+      "freshHash": "sha256:f35801782c4d5cb07074ca1a20875a79a80183a90fe6d4d620d13dbd9a9c8eee",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:64c67bd35b3414c02e4cdbb4fd31f5668baf98a09d0a831e280d9962959f95ac",
+      "freshHash": "sha256:64c67bd35b3414c02e4cdbb4fd31f5668baf98a09d0a831e280d9962959f95ac",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:55507e5329c2a2bd4b3754aae014ad92b82914ef0fd0291c98502546138bcf43",
+      "freshHash": "sha256:55507e5329c2a2bd4b3754aae014ad92b82914ef0fd0291c98502546138bcf43",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:e0694b537af3f4978c6237a537a487933900f39059d269a9d35383c31c3429ad",
+      "freshHash": "sha256:e0694b537af3f4978c6237a537a487933900f39059d269a9d35383c31c3429ad",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:2751d1d1420d2a79c959da5fb33b9479bb099b922e0113b2c106f3f85e7b0073",
+      "checklist": "sha256:d155e4e836f3d4af59cdf60b167ccd81afeb7e546fe8ccd9871e4b41c8873940",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All headings and details are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All four step names fit in full."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "This cashback explanation is outside government chart conventions."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The terms are consumer-facing and there is no technical notation."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The row uses level type throughout."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The names fit on single lines."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The numbered retail explanation is outside UK government chart style."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "This consumer walkthrough has no technical labels."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All step text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No lengthy step category appears."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "This is a cashback explanation outside UK government charts."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The terms are ordinary rewards copy without technical notation."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The white and slate text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All labels fit without shortening."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The cashback sequence is outside UK government chart style."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The consumer copy has no technical notation."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every label reads horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The step names are short and fully visible."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The slide is outside UK government chart conventions."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The card explanation has consumer labels rather than technical figure labels."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All headings, badges and details are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long or truncated step name appears."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The cashback walkthrough is outside UK government chart style."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The consumer diagram uses no specialized abbreviations."
+          }
+        }
+      }
+    }
+  ]
 }

@@ -1,7 +1,7 @@
 {
   "block": "then-and-now",
   "definition": "sha256:2c50937587b6c337fad12e773ed35e76725d1f717b3336588017489465bf0173",
-  "checklist": "sha256:e69791a845fe6054ffb8eb96463daf3edf304e2c6ee983640c13e9dcdb129ee3",
+  "checklist": "sha256:b2ea3898d275ddf1fcf5286725f558d7171adcfedbbaab03ef45fb3a9c430967",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"
@@ -37,34 +37,6 @@
         "answer": "yes",
         "evidence": "Exactly three generations are shown."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "This is a generation comparison, not a statistical chart, so no chart title is required."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led statistical chart is present."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart, so no headline-length rule applies."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart and there is no headline to front-load."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical chart subtitle needs measure, geography and period."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "This is not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "This is not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark text on the pale cards clears WCAG AA."
@@ -77,25 +49,9 @@
         "answer": "yes",
         "evidence": "There is no chart label term to compare with exhibit text."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "No chart label text is present or rotated."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No chart with a long category name is present."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are no horizontal bars or bar-side labels."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "This is not a UK government chart with category labels."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "This is not a technical figure and no abbreviation is invented for a label."
       },
       "label-contrast": {
         "answer": "yes",
@@ -113,17 +69,9 @@
         "answer": "yes",
         "evidence": "Current is a descriptive status word."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "The tag reads Current with only its first letter capitalised."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The word Current states the status; fill colour is not needed to read it."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "There is a single tag placed on the same line as the Sensor 3 heading, so no peer group needs alignment."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -133,29 +81,9 @@
         "answer": "yes",
         "evidence": "White Current text on the blue tag clears WCAG AA."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "This block is not a UK government demonstration table with numeric columns."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "This is not an IBCS table with text columns."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "No table of comparable numbers is present."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No table cell holds a decimal smaller than one."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "There is no table and no empty spacer rows or columns."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "This is not an Urban Institute-style exhibit with a missing table value."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -191,34 +119,6 @@
         "answer": "yes",
         "evidence": "Exactly three generations are shown."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "This is a generation comparison, not a statistical chart, so no chart title is required."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led statistical chart is present."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart, so no headline-length rule applies."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart and there is no headline to front-load."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical chart subtitle needs measure, geography and period."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "This is not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "This is not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on the light gray cards clears WCAG AA."
@@ -231,25 +131,9 @@
         "answer": "yes",
         "evidence": "There is no chart label term to compare with exhibit text."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "No chart label text is present or rotated."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No chart with a long category name is present."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are no horizontal bars or bar-side labels."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "This is not a UK government chart with category labels."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "This is not a technical figure and no abbreviation is invented for a label."
       },
       "label-contrast": {
         "answer": "yes",
@@ -267,17 +151,9 @@
         "answer": "yes",
         "evidence": "Current is a descriptive status word."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "The tag reads Current with only its first letter capitalised."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The word Current states the status; fill colour is not needed to read it."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "There is a single tag placed on the same line as the Sensor 3 heading, so no peer group needs alignment."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -287,29 +163,9 @@
         "answer": "yes",
         "evidence": "White Current text on the blue tag clears WCAG AA."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "This block is not a UK government demonstration table with numeric columns."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "This is not an IBCS table with text columns."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "No table of comparable numbers is present."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No table cell holds a decimal smaller than one."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "There is no table and no empty spacer rows or columns."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "This is not an Urban Institute-style exhibit with a missing table value."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -345,34 +201,6 @@
         "answer": "yes",
         "evidence": "Exactly three generations are shown."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "This is a generation comparison, not a statistical chart, so no chart title is required."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led statistical chart is present."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart, so no headline-length rule applies."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart and there is no headline to front-load."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical chart subtitle needs measure, geography and period."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "This is not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "This is not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark text on the cream cards clears WCAG AA."
@@ -385,25 +213,9 @@
         "answer": "yes",
         "evidence": "There is no chart label term to compare with exhibit text."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "No chart label text is present or rotated."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No chart with a long category name is present."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are no horizontal bars or bar-side labels."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "This is not a UK government chart with category labels."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "This is not a technical figure and no abbreviation is invented for a label."
       },
       "label-contrast": {
         "answer": "yes",
@@ -421,17 +233,9 @@
         "answer": "yes",
         "evidence": "Current is a descriptive status word."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "The tag reads Current with only its first letter capitalised."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The word Current states the status; fill colour is not needed to read it."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "There is a single tag placed on the same line as the Sensor 3 heading, so no peer group needs alignment."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -441,29 +245,9 @@
         "answer": "yes",
         "evidence": "White Current text on the rust tag clears WCAG AA."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "This block is not a UK government demonstration table with numeric columns."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "This is not an IBCS table with text columns."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "No table of comparable numbers is present."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No table cell holds a decimal smaller than one."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "There is no table and no empty spacer rows or columns."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "This is not an Urban Institute-style exhibit with a missing table value."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -499,34 +283,6 @@
         "answer": "yes",
         "evidence": "Exactly three generations are shown."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "This is a generation comparison, not a statistical chart, so no chart title is required."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led statistical chart is present."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart, so no headline-length rule applies."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart and there is no headline to front-load."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical chart subtitle needs measure, geography and period."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "This is not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "This is not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Light text on the dark cards clears WCAG AA."
@@ -539,25 +295,9 @@
         "answer": "yes",
         "evidence": "There is no chart label term to compare with exhibit text."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "No chart label text is present or rotated."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No chart with a long category name is present."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are no horizontal bars or bar-side labels."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "This is not a UK government chart with category labels."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "This is not a technical figure and no abbreviation is invented for a label."
       },
       "label-contrast": {
         "answer": "yes",
@@ -575,17 +315,9 @@
         "answer": "yes",
         "evidence": "Current is a descriptive status word."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "The tag reads Current with only its first letter capitalised."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The word Current states the status; fill colour is not needed to read it."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "There is a single tag placed on the same line as the Sensor 3 heading, so no peer group needs alignment."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -595,29 +327,9 @@
         "answer": "yes",
         "evidence": "Dark Current text on the light-blue tag clears WCAG AA."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "This block is not a UK government demonstration table with numeric columns."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "This is not an IBCS table with text columns."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "No table of comparable numbers is present."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No table cell holds a decimal smaller than one."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "There is no table and no empty spacer rows or columns."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "This is not an Urban Institute-style exhibit with a missing table value."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -653,34 +365,6 @@
         "answer": "yes",
         "evidence": "Exactly three generations are shown."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "This is a generation comparison, not a statistical chart, so no chart title is required."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led statistical chart is present."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart, so no headline-length rule applies."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart and there is no headline to front-load."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical chart subtitle needs measure, geography and period."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "This is not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "This is not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark text on the pale cards clears WCAG AA."
@@ -693,25 +377,9 @@
         "answer": "yes",
         "evidence": "There is no chart label term to compare with exhibit text."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "No chart label text is present or rotated."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No chart with a long category name is present."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are no horizontal bars or bar-side labels."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "This is not a UK government chart with category labels."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "This is not a technical figure and no abbreviation is invented for a label."
       },
       "label-contrast": {
         "answer": "yes",
@@ -729,17 +397,9 @@
         "answer": "yes",
         "evidence": "Current is a descriptive status word."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "The tag reads Current with only its first letter capitalised."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The word Current states the status; fill colour is not needed to read it."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "There is a single tag placed on the same line as the Sensor 3 heading, so no peer group needs alignment."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -749,29 +409,9 @@
         "answer": "yes",
         "evidence": "White Current text on the blue tag clears WCAG AA."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "This block is not a UK government demonstration table with numeric columns."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "This is not an IBCS table with text columns."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "No table of comparable numbers is present."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No table cell holds a decimal smaller than one."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "There is no table and no empty spacer rows or columns."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "This is not an Urban Institute-style exhibit with a missing table value."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -807,34 +447,6 @@
         "answer": "yes",
         "evidence": "Exactly three generations are shown."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "This is a generation comparison, not a statistical chart, so no chart title is required."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led statistical chart is present."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart, so no headline-length rule applies."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart and there is no headline to front-load."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical chart subtitle needs measure, geography and period."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "This is not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "This is not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark text on the very pale cards clears WCAG AA."
@@ -847,25 +459,9 @@
         "answer": "yes",
         "evidence": "There is no chart label term to compare with exhibit text."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "No chart label text is present or rotated."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No chart with a long category name is present."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are no horizontal bars or bar-side labels."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "This is not a UK government chart with category labels."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "This is not a technical figure and no abbreviation is invented for a label."
       },
       "label-contrast": {
         "answer": "yes",
@@ -883,17 +479,9 @@
         "answer": "yes",
         "evidence": "Current is a descriptive status word."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "The tag reads Current with only its first letter capitalised."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The word Current states the status; fill colour is not needed to read it."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "There is a single tag placed on the same line as the Sensor 3 heading, so no peer group needs alignment."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -903,34 +491,519 @@
         "answer": "yes",
         "evidence": "White Current text on the blue tag clears WCAG AA."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "This block is not a UK government demonstration table with numeric columns."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "This is not an IBCS table with text columns."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "No table of comparable numbers is present."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No table cell holds a decimal smaller than one."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "There is no table and no empty spacer rows or columns."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "This is not an Urban Institute-style exhibit with a missing table value."
       },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Dark text on the very pale cards clears WCAG AA."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:5184988eeb4a9589bd32b5d3defc99be1eba3785a2b0c7c01abca03e9ed3d3ef",
+    "consulting": "sha256:be2f028083bb4b1ba30bd8f930521edf41e3bd15f5295b4d900731ed9e5d0f14",
+    "editorial": "sha256:47859e4452538f799159cb3c764131ead26280e7a6853083fd04602e2fb1a7d7",
+    "midnight": "sha256:d9f6c00a6922918db3e548e8775ad9bf1ca488f89f45e0f9469269c724b96fa2",
+    "neutral": "sha256:af2e0391dce42a9e790c0b72f1d564bb14ccb8748af682b60c92f9712d6d0b83",
+    "technical": "sha256:ee6f7695fc0873d5f99fe56646c80b0e327f3ccb6a222dec2d86f78e8ba1d7b3"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:5184988eeb4a9589bd32b5d3defc99be1eba3785a2b0c7c01abca03e9ed3d3ef",
+      "freshHash": "sha256:5184988eeb4a9589bd32b5d3defc99be1eba3785a2b0c7c01abca03e9ed3d3ef",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:be2f028083bb4b1ba30bd8f930521edf41e3bd15f5295b4d900731ed9e5d0f14",
+      "freshHash": "sha256:be2f028083bb4b1ba30bd8f930521edf41e3bd15f5295b4d900731ed9e5d0f14",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:47859e4452538f799159cb3c764131ead26280e7a6853083fd04602e2fb1a7d7",
+      "freshHash": "sha256:47859e4452538f799159cb3c764131ead26280e7a6853083fd04602e2fb1a7d7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:d9f6c00a6922918db3e548e8775ad9bf1ca488f89f45e0f9469269c724b96fa2",
+      "freshHash": "sha256:d9f6c00a6922918db3e548e8775ad9bf1ca488f89f45e0f9469269c724b96fa2",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:af2e0391dce42a9e790c0b72f1d564bb14ccb8748af682b60c92f9712d6d0b83",
+      "freshHash": "sha256:af2e0391dce42a9e790c0b72f1d564bb14ccb8748af682b60c92f9712d6d0b83",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:ee6f7695fc0873d5f99fe56646c80b0e327f3ccb6a222dec2d86f78e8ba1d7b3",
+      "freshHash": "sha256:ee6f7695fc0873d5f99fe56646c80b0e327f3ccb6a222dec2d86f78e8ba1d7b3",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:2c50937587b6c337fad12e773ed35e76725d1f717b3336588017489465bf0173",
+      "checklist": "sha256:e69791a845fe6054ffb8eb96463daf3edf304e2c6ee983640c13e9dcdb129ee3",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "This is a generation comparison, not a statistical chart, so no chart title is required."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No finding-led statistical chart is present."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart, so no headline-length rule applies."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart and there is no headline to front-load."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical chart subtitle needs measure, geography and period."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "This is not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "This is not an IBCS exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "No chart label text is present or rotated."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No chart with a long category name is present."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "This is not a UK government chart with category labels."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "This is not a technical figure and no abbreviation is invented for a label."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "The tag reads Current with only its first letter capitalised."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "There is a single tag placed on the same line as the Sensor 3 heading, so no peer group needs alignment."
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "This block is not a UK government demonstration table with numeric columns."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "This is not an IBCS table with text columns."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "No table of comparable numbers is present."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "No table cell holds a decimal smaller than one."
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "This is not an Urban Institute-style exhibit with a missing table value."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "This is a generation comparison, not a statistical chart, so no chart title is required."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No finding-led statistical chart is present."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart, so no headline-length rule applies."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart and there is no headline to front-load."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical chart subtitle needs measure, geography and period."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "This is not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "This is not an IBCS exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "No chart label text is present or rotated."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No chart with a long category name is present."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "This is not a UK government chart with category labels."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "This is not a technical figure and no abbreviation is invented for a label."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "The tag reads Current with only its first letter capitalised."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "There is a single tag placed on the same line as the Sensor 3 heading, so no peer group needs alignment."
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "This block is not a UK government demonstration table with numeric columns."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "This is not an IBCS table with text columns."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "No table of comparable numbers is present."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "No table cell holds a decimal smaller than one."
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "This is not an Urban Institute-style exhibit with a missing table value."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "This is a generation comparison, not a statistical chart, so no chart title is required."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No finding-led statistical chart is present."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart, so no headline-length rule applies."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart and there is no headline to front-load."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical chart subtitle needs measure, geography and period."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "This is not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "This is not an IBCS exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "No chart label text is present or rotated."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No chart with a long category name is present."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "This is not a UK government chart with category labels."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "This is not a technical figure and no abbreviation is invented for a label."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "The tag reads Current with only its first letter capitalised."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "There is a single tag placed on the same line as the Sensor 3 heading, so no peer group needs alignment."
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "This block is not a UK government demonstration table with numeric columns."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "This is not an IBCS table with text columns."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "No table of comparable numbers is present."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "No table cell holds a decimal smaller than one."
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "This is not an Urban Institute-style exhibit with a missing table value."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "This is a generation comparison, not a statistical chart, so no chart title is required."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No finding-led statistical chart is present."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart, so no headline-length rule applies."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart and there is no headline to front-load."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical chart subtitle needs measure, geography and period."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "This is not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "This is not an IBCS exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "No chart label text is present or rotated."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No chart with a long category name is present."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "This is not a UK government chart with category labels."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "This is not a technical figure and no abbreviation is invented for a label."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "The tag reads Current with only its first letter capitalised."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "There is a single tag placed on the same line as the Sensor 3 heading, so no peer group needs alignment."
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "This block is not a UK government demonstration table with numeric columns."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "This is not an IBCS table with text columns."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "No table of comparable numbers is present."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "No table cell holds a decimal smaller than one."
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "This is not an Urban Institute-style exhibit with a missing table value."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "This is a generation comparison, not a statistical chart, so no chart title is required."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No finding-led statistical chart is present."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart, so no headline-length rule applies."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart and there is no headline to front-load."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical chart subtitle needs measure, geography and period."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "This is not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "This is not an IBCS exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "No chart label text is present or rotated."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No chart with a long category name is present."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "This is not a UK government chart with category labels."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "This is not a technical figure and no abbreviation is invented for a label."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "The tag reads Current with only its first letter capitalised."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "There is a single tag placed on the same line as the Sensor 3 heading, so no peer group needs alignment."
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "This block is not a UK government demonstration table with numeric columns."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "This is not an IBCS table with text columns."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "No table of comparable numbers is present."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "No table cell holds a decimal smaller than one."
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "This is not an Urban Institute-style exhibit with a missing table value."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "This is a generation comparison, not a statistical chart, so no chart title is required."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No finding-led statistical chart is present."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart, so no headline-length rule applies."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart and there is no headline to front-load."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical chart subtitle needs measure, geography and period."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "This is not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "This is not an IBCS exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "No chart label text is present or rotated."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No chart with a long category name is present."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "This is not a UK government chart with category labels."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "This is not a technical figure and no abbreviation is invented for a label."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "The tag reads Current with only its first letter capitalised."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "There is a single tag placed on the same line as the Sensor 3 heading, so no peer group needs alignment."
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "This block is not a UK government demonstration table with numeric columns."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "This is not an IBCS table with text columns."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "No table of comparable numbers is present."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "No table cell holds a decimal smaller than one."
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "This is not an Urban Institute-style exhibit with a missing table value."
+          }
+        }
+      }
+    }
+  ]
 }

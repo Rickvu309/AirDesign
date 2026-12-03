@@ -54,6 +54,7 @@
     {
       "id": "critical-path-schedule-basis",
       "rule": "If the model uses lags or differences in work calendars that affect what finishes first, does the diagram acknowledge them?",
+      "when": "lags or differing work calendars",
       "source": {
         "id": "W3-EP-GAO-CRITICAL-PATH",
         "section": "Best Practice 6 / Common Barriers to a Valid Critical Path"

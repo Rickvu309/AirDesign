@@ -1,7 +1,7 @@
 {
   "block": "pictogram",
   "definition": "sha256:2000785ce14409e17161b2758a71cc025be1c611a9bcaf136ef5b6034c654b06",
-  "checklist": "sha256:f74355a6a8e1a43a49e043ca40f6dd3da4ebcd3167dfa7bc5275896ea7d8b07a",
+  "checklist": "sha256:2829adcc8a69a3681945687ca4d6d8f0a31f55628f629be0a73947561eca6281",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -33,30 +33,6 @@
         "answer": "yes",
         "evidence": "Blue marks occupy 10+10+3 positions on the left and 10+2 on the right from each upper left."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The marks are circles with counts below the arrays."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The two arrays have no column marks."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The labels report attendance counts without variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The rows consist of patient icons without a line series."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The clinic attendance comparison has no IBCS framing or negative values."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The exhibit reports small patient counts outside an IBCS context."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "The counts 23, 77, 12 and 88 use dark ink on white."
@@ -81,14 +57,6 @@
         "answer": "n/a",
         "evidence": "Clinic captions sit under circles rather than beside bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The slide identifies East Wharf clinics without UK government chart framing."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The patient-facing chart uses full clinic and outcome names."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark clinic captions and slate mark note have a white background."
@@ -101,25 +69,9 @@
         "answer": "yes",
         "evidence": "23 per 100 is about 1.92 times 12 per 100, supporting ‘nearly twice as often’."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The clinic pictogram carries no ONS presentation or credit."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The patient comparison has no ONS framing."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle gives follow-up attendance per 100 patients at East Wharf clinics in spring 2025."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The headline describes patient attendance rather than software architecture."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The headline is about follow-up, with no financial reporting scenario."
       },
       "header-contrast": {
         "answer": "yes",
@@ -151,30 +103,6 @@
         "answer": "yes",
         "evidence": "Riverside fills two rows plus three and Hilltop fills one row plus two, starting at the top left."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The comparison uses circles in arrays."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Printed counts describe grids of dots."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The labels give clinic-specific levels without delta marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line or plotted point labels appear in either array."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The exhibit uses clinic counts and no IBCS scenario."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Two per-100 counts are shown in a patient pictogram."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Both sets of bold numerical counts are very dark on white."
@@ -199,14 +127,6 @@
         "answer": "n/a",
         "evidence": "Clinic labels appear below dot grids."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No UK government designation appears on the clinic comparison."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "There is no technical glossary or abbreviated label here."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Clinic and outcome wording is near-black against white."
@@ -219,25 +139,9 @@
         "answer": "yes",
         "evidence": "The title calls out Riverside, whose 23 missed visits are nearly double Hilltop's 12 per 100."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No ONS source or framing is visible."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a clinic comparison with no ONS identification."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle names the attendance measure, East Wharf clinics, spring 2025 and per-100 units."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The header concerns clinic follow-up, with no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The subject is patients and visits rather than financial reporting."
       },
       "header-contrast": {
         "answer": "yes",
@@ -269,30 +173,6 @@
         "answer": "yes",
         "evidence": "Orange fills run from the upper left through 23 places at Riverside and 12 at Hilltop."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The quantitative marks are round icons."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The value text belongs to arrays of circular marks."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The chart gives two clinic rates directly, with no delta mark."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There is no line series in either clinic panel."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "This attendance pictogram uses no IBCS values."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The labels are small patient counts in a general-audience exhibit."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Bold near-black numbers stand on pale cream below both arrays."
@@ -317,14 +197,6 @@
         "answer": "n/a",
         "evidence": "The names sit below pictograms without any horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No UK government status is indicated on this attendance slide."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Plain clinic and attendance terms are spelled out."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The very dark captions and deep brown-grey footer sit on cream."
@@ -337,25 +209,9 @@
         "answer": "yes",
         "evidence": "The orange arrays and 23 versus 12 in 100 support the nearly twofold claim."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The slide shows no ONS affiliation or exhibit context."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS-style statistical publication is identified."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Follow-up attendance, East Wharf clinics, spring 2025 and per 100 patients appear in the subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Two patient arrays form the exhibit, without C4 architecture."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Neither a reporting scenario nor a financial measure appears."
       },
       "header-contrast": {
         "answer": "yes",
@@ -387,30 +243,6 @@
         "answer": "yes",
         "evidence": "Highlights begin at each top left and advance 10+10+3 and 10+2 across rows."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "There are icon arrays in place of a horizontal bar chart."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The marks are separate equal circles without columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "Neither clinic has a variance mark."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There is no line series in the plot."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Patient counts are positive and no IBCS exhibit is indicated."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The labels are counts of patients in a clinic pictogram."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "The counts are bold white on very dark navy."
@@ -435,14 +267,6 @@
         "answer": "n/a",
         "evidence": "The labels describe grids of circular icons."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No UK government publishing context is visible."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The comparison uses complete clinical outcome phrases for a general reader."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White captions and light slate unit text stand against dark navy."
@@ -455,25 +279,9 @@
         "answer": "yes",
         "evidence": "The title's near doubling corresponds to Riverside's 23 versus Hilltop's 12 out of 100."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The dark clinic exhibit has no ONS framing."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS-style presentation is identified."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle specifies follow-up attendance per 100, East Wharf clinics and spring 2025."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The headline concerns health outcomes without a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title is about clinic attendance and no IBCS report is indicated."
       },
       "header-contrast": {
         "answer": "yes",
@@ -505,30 +313,6 @@
         "answer": "yes",
         "evidence": "The colored regions run across the first two rows and three more on the left and one row and two more on the right."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Values are written beneath the icon groups."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical bars are present."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The values give absolute counts without variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The comparison consists of icon grids without lines."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The patient frequencies have no IBCS scenario or negative values."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "This exhibit uses small counts and no IBCS context."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Dark numbers 23, 77, 12 and 88 stand on white."
@@ -553,14 +337,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars accompany the clinic labels."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The exhibit gives a clinic location without UK government identification."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The chart uses plain attendance terms with no abbreviations to establish."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Outcome labels are dark on white and the footer is medium-dark grey on white."
@@ -573,25 +349,9 @@
         "answer": "yes",
         "evidence": "Riverside's 23 in 100 versus Hilltop's 12 in 100 supports ‘nearly twice’."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The patient icon chart has no ONS context."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "There is no evidence of ONS presentation on the slide."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle names follow-up attendance, East Wharf clinics, spring 2025, and per 100 patients."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The grids illustrate attendance rather than C4 structure."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "No IBCS reporting measure appears."
       },
       "header-contrast": {
         "answer": "yes",
@@ -623,30 +383,6 @@
         "answer": "yes",
         "evidence": "The filled dots form two rows and three more for Riverside and one row and two more for Hilltop."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The horizontal arrangements consist of discrete icons."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The counts are captions for dot arrays without column marks."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The exhibit shows a direct clinic frequency for each group."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There is no line joining any plotted values."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No IBCS exhibit or negative patient count is shown."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No IBCS chart or long number appears in the clinic exhibit."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "The navy value text is well separated from the ice-grey background."
@@ -671,14 +407,6 @@
         "answer": "n/a",
         "evidence": "Labels sit beneath pictograms rather than beside bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No UK government unit is named."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The labels use full terms in a plain-language health comparison."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark clinic and outcome text and slate note contrast with the pale background."
@@ -691,30 +419,375 @@
         "answer": "yes",
         "evidence": "The visible result is 23 to 12 per 100, consistent with ‘nearly twice as often’."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The chart gives no ONS designation."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "There is no identified ONS-style publication."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle states the outcome, East Wharf clinics, spring 2025 and the per-100 unit."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The pictogram is about an attendance finding without an architecture diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "This header describes patients without a financial reporting unit."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy headline and slate subtitle contrast with the pale grey field."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:83a3b465b8993a30d30c8a846e7a3aa64afc562662ae5c2ce93111fcba08f1e5",
+    "consulting": "sha256:f0eca07c541155559e3bfb53834097d774950d65cb2ab0393572bec489fd7a3f",
+    "editorial": "sha256:e600e0344ed2036212efe96e858c7701d73ef3ef4469788d0bd588240786eb56",
+    "midnight": "sha256:fecd51f3d6ff5772187e327d53cd6cc21717dc29fc96e273550ec9975b8b567c",
+    "neutral": "sha256:54d92713626ff29bb0c2bdbd4846a2d4dc4bdaa81881c00bb37a2af3bb955680",
+    "technical": "sha256:7b5cc146768aff058dc23d66b8df4ef30b369cbaf40ba5a68b2451fe92be8a12"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:83a3b465b8993a30d30c8a846e7a3aa64afc562662ae5c2ce93111fcba08f1e5",
+      "freshHash": "sha256:83a3b465b8993a30d30c8a846e7a3aa64afc562662ae5c2ce93111fcba08f1e5",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:f0eca07c541155559e3bfb53834097d774950d65cb2ab0393572bec489fd7a3f",
+      "freshHash": "sha256:f0eca07c541155559e3bfb53834097d774950d65cb2ab0393572bec489fd7a3f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:e600e0344ed2036212efe96e858c7701d73ef3ef4469788d0bd588240786eb56",
+      "freshHash": "sha256:e600e0344ed2036212efe96e858c7701d73ef3ef4469788d0bd588240786eb56",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:fecd51f3d6ff5772187e327d53cd6cc21717dc29fc96e273550ec9975b8b567c",
+      "freshHash": "sha256:fecd51f3d6ff5772187e327d53cd6cc21717dc29fc96e273550ec9975b8b567c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:54d92713626ff29bb0c2bdbd4846a2d4dc4bdaa81881c00bb37a2af3bb955680",
+      "freshHash": "sha256:54d92713626ff29bb0c2bdbd4846a2d4dc4bdaa81881c00bb37a2af3bb955680",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:7b5cc146768aff058dc23d66b8df4ef30b369cbaf40ba5a68b2451fe92be8a12",
+      "freshHash": "sha256:7b5cc146768aff058dc23d66b8df4ef30b369cbaf40ba5a68b2451fe92be8a12",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:2000785ce14409e17161b2758a71cc025be1c611a9bcaf136ef5b6034c654b06",
+      "checklist": "sha256:f74355a6a8e1a43a49e043ca40f6dd3da4ebcd3167dfa7bc5275896ea7d8b07a",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The marks are circles with counts below the arrays."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The two arrays have no column marks."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The labels report attendance counts without variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The rows consist of patient icons without a line series."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The clinic attendance comparison has no IBCS framing or negative values."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The exhibit reports small patient counts outside an IBCS context."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The slide identifies East Wharf clinics without UK government chart framing."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The patient-facing chart uses full clinic and outcome names."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The clinic pictogram carries no ONS presentation or credit."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The patient comparison has no ONS framing."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The headline describes patient attendance rather than software architecture."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The headline is about follow-up, with no financial reporting scenario."
+          }
+        },
+        "consulting": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The comparison uses circles in arrays."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Printed counts describe grids of dots."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The labels give clinic-specific levels without delta marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line or plotted point labels appear in either array."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The exhibit uses clinic counts and no IBCS scenario."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Two per-100 counts are shown in a patient pictogram."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No UK government designation appears on the clinic comparison."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "There is no technical glossary or abbreviated label here."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "No ONS source or framing is visible."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a clinic comparison with no ONS identification."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The header concerns clinic follow-up, with no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The subject is patients and visits rather than financial reporting."
+          }
+        },
+        "editorial": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The quantitative marks are round icons."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The value text belongs to arrays of circular marks."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The chart gives two clinic rates directly, with no delta mark."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no line series in either clinic panel."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "This attendance pictogram uses no IBCS values."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The labels are small patient counts in a general-audience exhibit."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No UK government status is indicated on this attendance slide."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Plain clinic and attendance terms are spelled out."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The slide shows no ONS affiliation or exhibit context."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS-style statistical publication is identified."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Two patient arrays form the exhibit, without C4 architecture."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Neither a reporting scenario nor a financial measure appears."
+          }
+        },
+        "midnight": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "There are icon arrays in place of a horizontal bar chart."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The marks are separate equal circles without columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "Neither clinic has a variance mark."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no line series in the plot."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Patient counts are positive and no IBCS exhibit is indicated."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The labels are counts of patients in a clinic pictogram."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No UK government publishing context is visible."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The comparison uses complete clinical outcome phrases for a general reader."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The dark clinic exhibit has no ONS framing."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS-style presentation is identified."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The headline concerns health outcomes without a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title is about clinic attendance and no IBCS report is indicated."
+          }
+        },
+        "neutral": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Values are written beneath the icon groups."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical bars are present."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The values give absolute counts without variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The comparison consists of icon grids without lines."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The patient frequencies have no IBCS scenario or negative values."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "This exhibit uses small counts and no IBCS context."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The exhibit gives a clinic location without UK government identification."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The chart uses plain attendance terms with no abbreviations to establish."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The patient icon chart has no ONS context."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "There is no evidence of ONS presentation on the slide."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The grids illustrate attendance rather than C4 structure."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "No IBCS reporting measure appears."
+          }
+        },
+        "technical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The horizontal arrangements consist of discrete icons."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The counts are captions for dot arrays without column marks."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The exhibit shows a direct clinic frequency for each group."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no line joining any plotted values."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No IBCS exhibit or negative patient count is shown."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No IBCS chart or long number appears in the clinic exhibit."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No UK government unit is named."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The labels use full terms in a plain-language health comparison."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The chart gives no ONS designation."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "There is no identified ONS-style publication."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The pictogram is about an attendance finding without an architecture diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "This header describes patients without a financial reporting unit."
+          }
+        }
+      }
+    }
+  ]
 }

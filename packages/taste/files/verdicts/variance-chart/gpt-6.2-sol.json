@@ -1,7 +1,7 @@
 {
   "block": "variance-chart",
   "definition": "sha256:40a60b79537ec6709926d649cf2153dfafcb4116c4751d0963af17687e18fc8e",
-  "checklist": "sha256:f27a43ea9a29fffc9e8dc788b7052af6cc085c91cc74e3f2cbe433af65aa1142",
+  "checklist": "sha256:d7a5f020f620f0bccc168d4b8485b7d34e26d8fa2c902ce288489cd3a4dfc304",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -57,14 +57,6 @@
         "answer": "yes",
         "evidence": "All state names end on one right edge."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "This is an AirDesign analysis of US data."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The state names are spelled out in this public statistical chart."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark state names sit on white."
@@ -105,21 +97,9 @@
         "answer": "yes",
         "evidence": "The named states have the two largest positive gaps, +178 and +176."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The USArrests analysis has no ONS framing."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "This US state-rate chart has no ONS publication context."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle names the median-relative assault arrest rate per 100,000, selected US states and 1973."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The title describes state statistics without a C4 diagram."
       },
       "header-financial-subject": {
         "answer": "n/a",
@@ -129,25 +109,9 @@
         "answer": "yes",
         "evidence": "Dark navy title and dark slate subtitle are on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "No Urban Institute style or credit is identified."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The line names the AirDesign analysis, USArrests in R datasets and the 50-state median."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "No UK government publication context appears."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The USArrests exhibit has no ONS framing."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "No ONS-style standalone chart is identified."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -203,14 +167,6 @@
         "answer": "yes",
         "evidence": "The state name column has a flush right edge."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The slide is a US statistics analysis without UK government credit."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The state categories use their full names."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black state labels are on white."
@@ -251,21 +207,9 @@
         "answer": "yes",
         "evidence": "North Carolina and Florida lead the positive bars with +178 and +176."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "There is no ONS context around the US arrest analysis."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS-style publication is indicated."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle supplies assault arrests versus median, selected US states, 1973 and per 100,000 residents."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "There is no architecture diagram."
       },
       "header-financial-subject": {
         "answer": "n/a",
@@ -275,25 +219,9 @@
         "answer": "yes",
         "evidence": "The black title and deep grey subtitle stand on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The chart credits AirDesign and does not identify an Urban Institute exhibit."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source identifies USArrests (R datasets) and AirDesign's comparison with all 50 states."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "It is an analysis of US rates without UK government publication context."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "No ONS-style chart is indicated."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The exhibit identifies the USArrests analysis without ONS framing."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -349,14 +277,6 @@
         "answer": "yes",
         "evidence": "The names share a right boundary at the left of the plot."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The exhibit is US arrest data with no UK government framing."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The state names are given in full in this public chart."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark state labels contrast strongly with cream."
@@ -397,21 +317,9 @@
         "answer": "yes",
         "evidence": "North Carolina's +178 and Florida's +176 are the largest increases over the median shown."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The exhibit has no ONS framing."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "This is a US rate exhibit with no ONS identity."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle gives measure versus median, selected US states, 1973 and per 100,000 residents."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The title names a statistical finding without software structure."
       },
       "header-financial-subject": {
         "answer": "n/a",
@@ -421,25 +329,9 @@
         "answer": "yes",
         "evidence": "The dark headline and brown-grey subtitle are on pale cream."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The AirDesign exhibit has no Urban Institute framing."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The attribution names AirDesign's analysis of the R USArrests dataset and its 50-state reference."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "No UK government publication is indicated."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The US data slide has no ONS presentation identified."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The exhibit carries no ONS context."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -495,14 +387,6 @@
         "answer": "yes",
         "evidence": "The state names line up at their right ends."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No UK government context is visible in this US exhibit."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "State rows use their full names."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White state text appears on dark navy."
@@ -543,21 +427,9 @@
         "answer": "yes",
         "evidence": "North Carolina and Florida have the longest above-median bars."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No ONS framing appears on the US arrest chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS-style publication is identified on this exhibit."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle specifies assault arrests relative to the median, selected US states, 1973 and per 100,000."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The chart does not depict C4 structure."
       },
       "header-financial-subject": {
         "answer": "n/a",
@@ -567,25 +439,9 @@
         "answer": "yes",
         "evidence": "White headline and light slate subtitle contrast with navy."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The slide does not identify an Urban Institute-style exhibit."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source names AirDesign's analysis of USArrests in R datasets and the median of all 50 states."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "This is a US statistic with no UK government publication named."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "No ONS chart framing is indicated."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The attribution appears in an AirDesign US exhibit without ONS framing."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -641,14 +497,6 @@
         "answer": "yes",
         "evidence": "All names are right-aligned at the same x-position."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "It is a US arrest chart without government publishing context from the UK."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "State names appear in full in a general-audience chart."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black state names are on white."
@@ -689,21 +537,9 @@
         "answer": "yes",
         "evidence": "The pictured +178 and +176 are higher than all other displayed gaps."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No ONS framing accompanies this US state comparison."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS-specific presentation is identified."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle identifies the measure, selected US states, 1973 and per-100,000 unit."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "There is no architecture exhibit."
       },
       "header-financial-subject": {
         "answer": "n/a",
@@ -713,25 +549,9 @@
         "answer": "yes",
         "evidence": "Headline and subtitle are dark ink on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The source identifies AirDesign without Urban Institute framing."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source names USArrests, R datasets, the analysis author and reference."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "No UK government publication context is present."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "No ONS exhibit is indicated."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The chart has no ONS context."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -787,14 +607,6 @@
         "answer": "yes",
         "evidence": "The right ends of all seven state labels line up."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The measure covers US states without UK government context."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The category labels use full names in a public statistics exhibit."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy names sit on pale grey."
@@ -835,21 +647,9 @@
         "answer": "yes",
         "evidence": "The top two red bars, +178 and +176, support the named finding."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No ONS framing occurs in the US rate comparison."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS-style publication is evident."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle specifies the assault arrest gap, selected US states, 1973 and per 100,000 residents."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "No C4 diagram is present."
       },
       "header-financial-subject": {
         "answer": "n/a",
@@ -859,30 +659,303 @@
         "answer": "yes",
         "evidence": "Deep navy and slate text contrast with pale grey."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The exhibit identifies an AirDesign analysis without Urban Institute framing."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source cites USArrests (R datasets), the author and the 50-state median analysis."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The publication context is outside UK government."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The chart has no ONS framing."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The source belongs to a US exhibit without ONS context."
       },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "The slate source type is dark on pale grey."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:19c04b2debdacc610a65bab012cb0f2e4ee9f8014abb8c153df450b7893d57b3",
+    "consulting": "sha256:84aeab3670d6af42164b3ce5a6816c55f247ca4afd89615b844baf476a0242b9",
+    "editorial": "sha256:c3ebd77c622d0a6e967f26306b4270c7bde39e9d015b3e3cbd46433dd2711478",
+    "midnight": "sha256:bff076add3fa1d43d431460c20577f1d3b4ecc667b087a67961ef3a7e7bb928b",
+    "neutral": "sha256:98f1bbcd8b2a0f6dd86103954d10c408b0131a59ed5203899af21c05b851a3a6",
+    "technical": "sha256:bd5fdb4d43185b5b0d95445f4b4d3c8b7dffcad4b682bedb1b46ac1c12995635"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:270c00bf802729cb59da3a8c27ad066d810c86ee07881d53fdfeb5562810c7c1",
+      "freshHash": "sha256:19c04b2debdacc610a65bab012cb0f2e4ee9f8014abb8c153df450b7893d57b3",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    },
+    "consulting": {
+      "judgedHash": "sha256:b1d73815f2180bdd9969f9c1c83ca322e066b6ba2b09d544d6931a152c644fc7",
+      "freshHash": "sha256:84aeab3670d6af42164b3ce5a6816c55f247ca4afd89615b844baf476a0242b9",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    },
+    "editorial": {
+      "judgedHash": "sha256:1d1959f4d4517c0c1052470012291c8895cafbb7a5e5d2efe58fa38ce5c57873",
+      "freshHash": "sha256:c3ebd77c622d0a6e967f26306b4270c7bde39e9d015b3e3cbd46433dd2711478",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 27
+    },
+    "midnight": {
+      "judgedHash": "sha256:36f71b4417644b4b5f2e629d8b5996b46621eba0666bf9f9b68b5154dba5e6eb",
+      "freshHash": "sha256:bff076add3fa1d43d431460c20577f1d3b4ecc667b087a67961ef3a7e7bb928b",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 39
+    },
+    "neutral": {
+      "judgedHash": "sha256:20da97dbceade5a3bc4b36b5fcc63a02092d0471623546bc65b6a728f2e93d07",
+      "freshHash": "sha256:98f1bbcd8b2a0f6dd86103954d10c408b0131a59ed5203899af21c05b851a3a6",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 29
+    },
+    "technical": {
+      "judgedHash": "sha256:31b08e476020b0b34f4d53a9c5be678cf9e26ce6e150cb8462cec33da1ff088c",
+      "freshHash": "sha256:bd5fdb4d43185b5b0d95445f4b4d3c8b7dffcad4b682bedb1b46ac1c12995635",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 23
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:40a60b79537ec6709926d649cf2153dfafcb4116c4751d0963af17687e18fc8e",
+      "checklist": "sha256:f27a43ea9a29fffc9e8dc788b7052af6cc085c91cc74e3f2cbe433af65aa1142",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "This is an AirDesign analysis of US data."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The state names are spelled out in this public statistical chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The USArrests analysis has no ONS framing."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "This US state-rate chart has no ONS publication context."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The title describes state statistics without a C4 diagram."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "No Urban Institute style or credit is identified."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "No UK government publication context appears."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The USArrests exhibit has no ONS framing."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "No ONS-style standalone chart is identified."
+          }
+        },
+        "consulting": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The slide is a US statistics analysis without UK government credit."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The state categories use their full names."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "There is no ONS context around the US arrest analysis."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS-style publication is indicated."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "There is no architecture diagram."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The chart credits AirDesign and does not identify an Urban Institute exhibit."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "It is an analysis of US rates without UK government publication context."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "No ONS-style chart is indicated."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The exhibit identifies the USArrests analysis without ONS framing."
+          }
+        },
+        "editorial": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The exhibit is US arrest data with no UK government framing."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The state names are given in full in this public chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no ONS framing."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "This is a US rate exhibit with no ONS identity."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The title names a statistical finding without software structure."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The AirDesign exhibit has no Urban Institute framing."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "No UK government publication is indicated."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The US data slide has no ONS presentation identified."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The exhibit carries no ONS context."
+          }
+        },
+        "midnight": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No UK government context is visible in this US exhibit."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "State rows use their full names."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "No ONS framing appears on the US arrest chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS-style publication is identified on this exhibit."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The chart does not depict C4 structure."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The slide does not identify an Urban Institute-style exhibit."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "This is a US statistic with no UK government publication named."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "No ONS chart framing is indicated."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The attribution appears in an AirDesign US exhibit without ONS framing."
+          }
+        },
+        "neutral": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "It is a US arrest chart without government publishing context from the UK."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "State names appear in full in a general-audience chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "No ONS framing accompanies this US state comparison."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS-specific presentation is identified."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "There is no architecture exhibit."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The source identifies AirDesign without Urban Institute framing."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "No UK government publication context is present."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "No ONS exhibit is indicated."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The chart has no ONS context."
+          }
+        },
+        "technical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The measure covers US states without UK government context."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The category labels use full names in a public statistics exhibit."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "No ONS framing occurs in the US rate comparison."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS-style publication is evident."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "No C4 diagram is present."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The exhibit identifies an AirDesign analysis without Urban Institute framing."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The publication context is outside UK government."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The chart has no ONS framing."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The source belongs to a US exhibit without ONS context."
+          }
+        }
+      }
+    }
+  ]
 }

@@ -1,7 +1,7 @@
 {
   "block": "composition-bar",
   "definition": "sha256:a822cecf36c1b09cec284d8452e4977961163f4376b7286da3fa57ebee799728",
-  "checklist": "sha256:3c3cc9728929ab27d4fcfb5ec00e577ec43dd51aec825a5a3bbbe41a6619fa18",
+  "checklist": "sha256:9516a422e326b19e0a3519129a615615a56595b2ccde0a5f33aee9fa52c6855c",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -89,14 +89,6 @@
         "answer": "yes",
         "evidence": "Names are below the bar, not beside bars, so not applicable."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Humanist sans serif throughout."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Category names are unabbreviated."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black category names on white."
@@ -109,21 +101,9 @@
         "answer": "yes",
         "evidence": "A third of hours matches the 34% Checkout segment."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The title is eight words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Checkout leads the title."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives store staff hours by task, 2026 and the 1.2M base."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
@@ -215,14 +195,6 @@
         "answer": "yes",
         "evidence": "No side-placed bar labels."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif labels."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only M for million, a standard unit mark."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Navy-black names on white."
@@ -235,21 +207,9 @@
         "answer": "yes",
         "evidence": "Headline states Checkout's third, the biggest segment."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Eight words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "First word names Checkout."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Measure, task breakdown and year are in the subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram to title."
       },
       "header-financial-subject": {
         "answer": "yes",
@@ -341,14 +301,6 @@
         "answer": "yes",
         "evidence": "Labels under the bar, so the rule does not apply."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Names are in a sans face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Words are written in full."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark names on cream background."
@@ -361,21 +313,9 @@
         "answer": "yes",
         "evidence": "The 34% segment confirms the third in the title."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Title is eight words long."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Checkout comes first."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Store staff hours by task, 2026 is stated."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Inapplicable outside C4."
       },
       "header-financial-subject": {
         "answer": "yes",
@@ -467,14 +407,6 @@
         "answer": "yes",
         "evidence": "Not a beside-the-bar label layout."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif type."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No new abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White names on navy are very clear."
@@ -487,21 +419,9 @@
         "answer": "yes",
         "evidence": "Checkout as a third is visible in the blue segment."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Eight-word headline."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with Checkout."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle covers hours, task split and 2026."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Rule concerns C4 only."
       },
       "header-financial-subject": {
         "answer": "yes",
@@ -593,14 +513,6 @@
         "answer": "yes",
         "evidence": "Category names are beneath, so no right edge applies."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Inter-like sans."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No coined short forms."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black on white names."
@@ -613,21 +525,9 @@
         "answer": "yes",
         "evidence": "Title's finding equals the leading 34% share."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Eight words, within limit."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key subject Checkout is first."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Measure and 2026 period given in the subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not an architecture diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
@@ -719,14 +619,6 @@
         "answer": "yes",
         "evidence": "Rule for side labels; these are below."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Technical sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Names are not abbreviated."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Navy names on off-white."
@@ -739,21 +631,9 @@
         "answer": "yes",
         "evidence": "Chart shows Checkout at 34%, as the title claims."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Title is eight words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Checkout opens the sentence."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle states hours by task for 2026 with the total."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 content."
       },
       "header-financial-subject": {
         "answer": "yes",
@@ -764,5 +644,198 @@
         "evidence": "Slate subtitle on off-white is above 4.5:1."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:424e80390b66b8c72df7247d067af8a5e27b2c034ba5fbbc6b968f93f3a91200",
+    "consulting": "sha256:f82b2a194587bfef3181753aec787efcb0d3bbd70f32b4fa270552a11deb1c70",
+    "editorial": "sha256:f611219bb6abe8e1f7cb458bbcfdce56009ca58e99c72313bad83ba1b5580a49",
+    "midnight": "sha256:9c7a5562e2123917a19b711d1c4b3d86823c6a2473fdeb070ca8894dfcb50c4b",
+    "neutral": "sha256:30fd3e5956e7f585d1bf3fffed0111355868c675f0d31270f775544232820f44",
+    "technical": "sha256:69e8ee12a39274670d8697c54ddbc2c4863c1e0a9e7422211e75579630dbd223"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:424e80390b66b8c72df7247d067af8a5e27b2c034ba5fbbc6b968f93f3a91200",
+      "freshHash": "sha256:424e80390b66b8c72df7247d067af8a5e27b2c034ba5fbbc6b968f93f3a91200",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:f82b2a194587bfef3181753aec787efcb0d3bbd70f32b4fa270552a11deb1c70",
+      "freshHash": "sha256:f82b2a194587bfef3181753aec787efcb0d3bbd70f32b4fa270552a11deb1c70",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:f611219bb6abe8e1f7cb458bbcfdce56009ca58e99c72313bad83ba1b5580a49",
+      "freshHash": "sha256:f611219bb6abe8e1f7cb458bbcfdce56009ca58e99c72313bad83ba1b5580a49",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:9c7a5562e2123917a19b711d1c4b3d86823c6a2473fdeb070ca8894dfcb50c4b",
+      "freshHash": "sha256:9c7a5562e2123917a19b711d1c4b3d86823c6a2473fdeb070ca8894dfcb50c4b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:30fd3e5956e7f585d1bf3fffed0111355868c675f0d31270f775544232820f44",
+      "freshHash": "sha256:30fd3e5956e7f585d1bf3fffed0111355868c675f0d31270f775544232820f44",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:69e8ee12a39274670d8697c54ddbc2c4863c1e0a9e7422211e75579630dbd223",
+      "freshHash": "sha256:69e8ee12a39274670d8697c54ddbc2c4863c1e0a9e7422211e75579630dbd223",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:a822cecf36c1b09cec284d8452e4977961163f4376b7286da3fa57ebee799728",
+      "checklist": "sha256:3c3cc9728929ab27d4fcfb5ec00e577ec43dd51aec825a5a3bbbe41a6619fa18",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Humanist sans serif throughout."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Category names are unabbreviated."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The title is eight words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Checkout leads the title."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          }
+        },
+        "consulting": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif labels."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only M for million, a standard unit mark."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Eight words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "First word names Checkout."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram to title."
+          }
+        },
+        "editorial": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Names are in a sans face."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Words are written in full."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Title is eight words long."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Checkout comes first."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Inapplicable outside C4."
+          }
+        },
+        "midnight": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif type."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No new abbreviations."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Eight-word headline."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with Checkout."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Rule concerns C4 only."
+          }
+        },
+        "neutral": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Inter-like sans."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No coined short forms."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Eight words, within limit."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Key subject Checkout is first."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not an architecture diagram."
+          }
+        },
+        "technical": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Technical sans serif face."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Names are not abbreviated."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Title is eight words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Checkout opens the sentence."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 content."
+          }
+        }
+      }
+    }
+  ]
 }

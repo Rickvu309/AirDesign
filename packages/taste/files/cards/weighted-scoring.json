@@ -93,6 +93,7 @@
     {
       "id": "ws-criteria-grouped",
       "rule": "With more than about seven criteria, are they grouped under a few named objectives?",
+      "when": "more than seven criteria",
       "source": {
         "id": "AF-MCDA",
         "section": "Putting MCDA into practice: \"how many objectives or criteria are expected? – if there are more than around seven, consider producing a hierarchy of objectives or criteria\". St Albans groups twelve criteria under three themes and Omni-Means groups its matrix; Orange lists ten flat."

@@ -1,7 +1,7 @@
 {
   "block": "peer-strip",
   "definition": "sha256:9a27f027f9c5f57ea84e0b9c223904a05e1e0296037b5351bfc94f0bc3f020ee",
-  "checklist": "sha256:927b284122a03a62dbb475dcb76534736ed30e6ff8ad9899b7ed551ca83b1073",
+  "checklist": "sha256:608b873249582482279c0a68b39c99df94c619def0c6fd546d28b9c2a7be19dd",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -37,25 +37,9 @@
         "answer": "yes",
         "evidence": "Labels say 'hub' and 'Service target' and the headline and subtitle use the same 'hub' and 'on-time dispatch' wording."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels run horizontally left to right with no rotated text."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "All category names are short (West hub, South hub, Service target); none needed shortening."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The exhibit is a dot strip with no horizontal bars, so the rule does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All labels are set in a humanist sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations appear apart from the % sign in the subtitle."
       },
       "label-contrast": {
         "answer": "yes",
@@ -91,25 +75,9 @@
         "answer": "yes",
         "evidence": "The same words 'hub' and 'on-time dispatch' appear in the headline, subtitle and labels."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Names are short; nothing is truncated or overly long."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars in this dot-strip, so the rule does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels use a clean sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviations; only the % sign."
       },
       "label-contrast": {
         "answer": "yes",
@@ -145,25 +113,9 @@
         "answer": "yes",
         "evidence": "Headline, subtitle and labels all use 'hub' and 'on-time dispatch' consistently."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every label is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names; all fit without cutting."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are no horizontal bars, so nothing to align."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are in a geometric sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations beyond the % sign."
       },
       "label-contrast": {
         "answer": "yes",
@@ -199,25 +151,9 @@
         "answer": "yes",
         "evidence": "'Hub', 'on-time dispatch' and 'Service target' wording matches across headline, subtitle and labels."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Short names only; nothing truncated."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars exist in this exhibit."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are set in a sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations other than %."
       },
       "label-contrast": {
         "answer": "yes",
@@ -253,25 +189,9 @@
         "answer": "yes",
         "evidence": "'Hub' and 'on-time dispatch' wording is repeated across headline, subtitle and labels."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "No rotated text anywhere."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names; all short and complete."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are no horizontal bars to align."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are in a plain sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations beyond the % sign."
       },
       "label-contrast": {
         "answer": "yes",
@@ -307,30 +227,183 @@
         "answer": "yes",
         "evidence": "Headline, subtitle and labels all say 'hub' and 'on-time dispatch' consistently."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Names are short and unshortened."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars shown, so rule not applicable."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels use a modern sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviations, only the % sign."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate grey and dark navy labels on the near-white background are clearly readable."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:411a8c8aa48895adfeb444a4c25e25e70ee1566ff28f0ac4f57d7ece7a983fcc",
+    "consulting": "sha256:37cf7761702a0f4dc766729cf7ff30ac39dba849230d1b04765be269bdefb56d",
+    "editorial": "sha256:c438a04cba7e5eaf6ae0f7ade42853174a6c43503b072f3e81cdbddaf56a992c",
+    "midnight": "sha256:c1bd4f0883d1265e5de915366a9b1c41fa9d438b4af3b3f31004e7b59877b53d",
+    "neutral": "sha256:cf2aebce3645c2ee8600024243f9d7ff690b3d1ba575e823f0848b19be750d05",
+    "technical": "sha256:bbad3a0eadbd9c3200fb9eacb6bed4543d09f828f2dcf44dfb538d2c0a3c5bef"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:411a8c8aa48895adfeb444a4c25e25e70ee1566ff28f0ac4f57d7ece7a983fcc",
+      "freshHash": "sha256:411a8c8aa48895adfeb444a4c25e25e70ee1566ff28f0ac4f57d7ece7a983fcc",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:37cf7761702a0f4dc766729cf7ff30ac39dba849230d1b04765be269bdefb56d",
+      "freshHash": "sha256:37cf7761702a0f4dc766729cf7ff30ac39dba849230d1b04765be269bdefb56d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:c438a04cba7e5eaf6ae0f7ade42853174a6c43503b072f3e81cdbddaf56a992c",
+      "freshHash": "sha256:c438a04cba7e5eaf6ae0f7ade42853174a6c43503b072f3e81cdbddaf56a992c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:c1bd4f0883d1265e5de915366a9b1c41fa9d438b4af3b3f31004e7b59877b53d",
+      "freshHash": "sha256:c1bd4f0883d1265e5de915366a9b1c41fa9d438b4af3b3f31004e7b59877b53d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:cf2aebce3645c2ee8600024243f9d7ff690b3d1ba575e823f0848b19be750d05",
+      "freshHash": "sha256:cf2aebce3645c2ee8600024243f9d7ff690b3d1ba575e823f0848b19be750d05",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:bbad3a0eadbd9c3200fb9eacb6bed4543d09f828f2dcf44dfb538d2c0a3c5bef",
+      "freshHash": "sha256:bbad3a0eadbd9c3200fb9eacb6bed4543d09f828f2dcf44dfb538d2c0a3c5bef",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:9a27f027f9c5f57ea84e0b9c223904a05e1e0296037b5351bfc94f0bc3f020ee",
+      "checklist": "sha256:927b284122a03a62dbb475dcb76534736ed30e6ff8ad9899b7ed551ca83b1073",
+      "date": "2026-12-01",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels run horizontally left to right with no rotated text."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "All category names are short (West hub, South hub, Service target); none needed shortening."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "All labels are set in a humanist sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations appear apart from the % sign in the subtitle."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Names are short; nothing is truncated or overly long."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Labels use a clean sans serif face."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No invented abbreviations; only the % sign."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every label is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names; all fit without cutting."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Labels are in a geometric sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations beyond the % sign."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Short names only; nothing truncated."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Labels are set in a sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations other than %."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "No rotated text anywhere."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long names; all short and complete."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Labels are in a plain sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations beyond the % sign."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels are horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Names are short and unshortened."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Labels use a modern sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No invented abbreviations, only the % sign."
+          }
+        }
+      }
+    }
+  ]
 }

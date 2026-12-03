@@ -2,7 +2,7 @@
   "block": "pie",
   "variant": "pie",
   "definition": "sha256:e8accce50399faf58b17e806a27182bdc3d4c20a8aedfd611f71f44e31bbfd55",
-  "checklist": "sha256:7436bbf5ebcbaa8d6b856514b8261ac2d434b002e53fd45a6242d08146b89e81",
+  "checklist": "sha256:8a985cd41d698336cefdf95671fca73a82178ab4d797dd3ffec6bf27d79e44c2",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -42,30 +42,6 @@
         "answer": "yes",
         "evidence": "One pie only"
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical columns"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not a line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values"
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Values like 67.7% have three digits; 2,201 in the subtitle is a plain whole number"
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Bold near-black values on white"
@@ -90,29 +66,13 @@
         "answer": "yes",
         "evidence": "Subtitle names the measure (survival outcomes), the population (all 2,201 people aboard the Titanic) and the period (April 1912)"
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS financial exhibit"
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title and slate subtitle on white"
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit"
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
       },
       "source-line-below": {
         "answer": "n/a",
@@ -160,30 +120,6 @@
         "answer": "yes",
         "evidence": "One pie only"
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical columns"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not a line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values"
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Three-digit values like 67.7%"
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Bold dark on white"
@@ -208,29 +144,13 @@
         "answer": "yes",
         "evidence": "Subtitle gives measure, population of 2,201 and April 1912"
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS financial exhibit"
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark title, grey subtitle about 5.7:1 on white"
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit"
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
       },
       "source-line-below": {
         "answer": "n/a",
@@ -278,30 +198,6 @@
         "answer": "yes",
         "evidence": "One pie only"
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical columns"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not a line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values"
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Three-digit values like 67.7%"
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Bold near-black on cream"
@@ -326,29 +222,13 @@
         "answer": "yes",
         "evidence": "Subtitle gives measure, population of 2,201 and April 1912"
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS financial exhibit"
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title, warm grey subtitle on cream"
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit"
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
       },
       "source-line-below": {
         "answer": "n/a",
@@ -396,30 +276,6 @@
         "answer": "yes",
         "evidence": "One pie only"
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical columns"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not a line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values"
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Three-digit values like 67.7%"
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Bold white on dark navy"
@@ -444,29 +300,13 @@
         "answer": "yes",
         "evidence": "Subtitle gives measure, population of 2,201 and April 1912"
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS financial exhibit"
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White title and light blue-grey subtitle on dark navy"
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit"
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
       },
       "source-line-below": {
         "answer": "n/a",
@@ -514,30 +354,6 @@
         "answer": "yes",
         "evidence": "One pie only"
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical columns"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not a line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values"
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Three-digit values like 67.7%"
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Bold near-black on white"
@@ -562,29 +378,13 @@
         "answer": "yes",
         "evidence": "Subtitle gives measure, population of 2,201 and April 1912"
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS financial exhibit"
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title, grey subtitle about 5.7:1 on white"
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit"
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
       },
       "source-line-below": {
         "answer": "n/a",
@@ -632,30 +432,6 @@
         "answer": "yes",
         "evidence": "One pie only"
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical columns"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not a line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values"
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Three-digit values like 67.7%"
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Bold near-black on near-white"
@@ -680,29 +456,13 @@
         "answer": "yes",
         "evidence": "Subtitle gives measure, population of 2,201 and April 1912"
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS financial exhibit"
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark title and slate subtitle on near-white"
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit"
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
       },
       "source-line-below": {
         "answer": "n/a",
@@ -717,5 +477,318 @@
         "evidence": "Slate on near-white above 7:1"
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:a2acb166baef247d4f39fb6f7ef091e821263c63b8c9dc3a4003d9c07d4f04af",
+    "consulting": "sha256:a9d82da2f9008db2f9d8468d9fb60526c6728abc9e73c5be279a15b53a22ac34",
+    "editorial": "sha256:cdf74214b4e4ac3e0796b7e443c34c5803a2942fbd9d316df255f0409a1f3c8e",
+    "midnight": "sha256:47a5bb12201b8165c587777eada039ce69abb81534ec1bd44881e4e83b237626",
+    "neutral": "sha256:6db8187bbe1b43315517fd506cc99a7f19dc7ffe22d2951bd3bbb3b934ab7835",
+    "technical": "sha256:dd8f64bc740481583bd160a4f649f7a2413f752c6fc821f5f55c7e369628b349"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:a2acb166baef247d4f39fb6f7ef091e821263c63b8c9dc3a4003d9c07d4f04af",
+      "freshHash": "sha256:a2acb166baef247d4f39fb6f7ef091e821263c63b8c9dc3a4003d9c07d4f04af",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:a9d82da2f9008db2f9d8468d9fb60526c6728abc9e73c5be279a15b53a22ac34",
+      "freshHash": "sha256:a9d82da2f9008db2f9d8468d9fb60526c6728abc9e73c5be279a15b53a22ac34",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:cdf74214b4e4ac3e0796b7e443c34c5803a2942fbd9d316df255f0409a1f3c8e",
+      "freshHash": "sha256:cdf74214b4e4ac3e0796b7e443c34c5803a2942fbd9d316df255f0409a1f3c8e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:47a5bb12201b8165c587777eada039ce69abb81534ec1bd44881e4e83b237626",
+      "freshHash": "sha256:47a5bb12201b8165c587777eada039ce69abb81534ec1bd44881e4e83b237626",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:6db8187bbe1b43315517fd506cc99a7f19dc7ffe22d2951bd3bbb3b934ab7835",
+      "freshHash": "sha256:6db8187bbe1b43315517fd506cc99a7f19dc7ffe22d2951bd3bbb3b934ab7835",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:dd8f64bc740481583bd160a4f649f7a2413f752c6fc821f5f55c7e369628b349",
+      "freshHash": "sha256:dd8f64bc740481583bd160a4f649f7a2413f752c6fc821f5f55c7e369628b349",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:e8accce50399faf58b17e806a27182bdc3d4c20a8aedfd611f71f44e31bbfd55",
+      "checklist": "sha256:7436bbf5ebcbaa8d6b856514b8261ac2d434b002e53fd45a6242d08146b89e81",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not a line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values"
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Values like 67.7% have three digits; 2,201 in the subtitle is a plain whole number"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS financial exhibit"
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit"
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          }
+        },
+        "consulting": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not a line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values"
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Three-digit values like 67.7%"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS financial exhibit"
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit"
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          }
+        },
+        "editorial": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not a line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values"
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Three-digit values like 67.7%"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS financial exhibit"
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit"
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          }
+        },
+        "midnight": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not a line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values"
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Three-digit values like 67.7%"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS financial exhibit"
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit"
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          }
+        },
+        "neutral": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not a line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values"
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Three-digit values like 67.7%"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS financial exhibit"
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit"
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          }
+        },
+        "technical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not a line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values"
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Three-digit values like 67.7%"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS financial exhibit"
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit"
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          }
+        }
+      }
+    }
+  ]
 }

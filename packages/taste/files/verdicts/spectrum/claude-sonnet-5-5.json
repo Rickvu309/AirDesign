@@ -1,7 +1,7 @@
 {
   "block": "spectrum",
   "definition": "sha256:6394d05075df603872aed6d985b465fbfe4188e5b376161d639a7757d196ce79",
-  "checklist": "sha256:2e4c70d38460a0061803d445bdcf1445acbf605113138cf7fd5cfe202a6f1f9e",
+  "checklist": "sha256:aaefb842913fe13bacbd1f41c762107bf7789acb4a9c9884d95904b9a939ab9f",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -45,25 +45,9 @@
         "answer": "yes",
         "evidence": "'Manual handling' and 'Full automation' echo the 'Manual' and 'Automated' poles."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Longest name is 'Assisted decisions'; it fits without shortening."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars in this block."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif text."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -81,17 +65,9 @@
         "answer": "yes",
         "evidence": "'Current' is a descriptive status word."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Capital C then lower case."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The word 'Current' states the status without its blue fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "The tag is centred at x=960 on the same axis as the title and description above it."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -139,25 +115,9 @@
         "answer": "yes",
         "evidence": "Item names reuse the pole vocabulary (manual, automation)."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal text."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category name."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None."
       },
       "label-contrast": {
         "answer": "yes",
@@ -175,17 +135,9 @@
         "answer": "yes",
         "evidence": "'Current' is a status adjective."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Sentence case."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Text says Current, so it reads without the fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Centred under the third item's text at x=960."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -233,25 +185,9 @@
         "answer": "yes",
         "evidence": "Item and pole wording are consistent."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None."
       },
       "label-contrast": {
         "answer": "yes",
@@ -269,17 +205,9 @@
         "answer": "yes",
         "evidence": "'Current' is a status word."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Sentence case."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The word carries the meaning."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Tag is centred at x=960 below the description."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -327,25 +255,9 @@
         "answer": "yes",
         "evidence": "Consistent plain terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None."
       },
       "label-contrast": {
         "answer": "yes",
@@ -363,17 +275,9 @@
         "answer": "yes",
         "evidence": "Status adjective."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Sentence case."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Word says Current regardless of fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Centred under the third item at x=960."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -421,25 +325,9 @@
         "answer": "yes",
         "evidence": "Consistent plain wording."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "None long."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None."
       },
       "label-contrast": {
         "answer": "yes",
@@ -457,17 +345,9 @@
         "answer": "yes",
         "evidence": "'Current' describes status."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Sentence case."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Readable from the word."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Centred at x=960 under its item."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -515,25 +395,9 @@
         "answer": "yes",
         "evidence": "Item names reuse the pole terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Names are short; the long description wraps rather than being cut."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -551,17 +415,9 @@
         "answer": "yes",
         "evidence": "Descriptive status word."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Sentence case."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Word shows status without fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Centred at x=960 below the third item's text."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -572,5 +428,222 @@
         "evidence": "Light on dark blue (36,79,159) about 7.5:1."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:afa23307db0501a53cf07dc31dbab58a1c81e6e5d5cd4bdf207b815275d645df",
+    "consulting": "sha256:7453d4a9e2f01ff172314d7b074743b80356a6c20e8676223e6887d8212455c1",
+    "editorial": "sha256:34f2ea2200f973805e30c1823b574bd94eeb101fd141a0cb4fd05fa5bdefd512",
+    "midnight": "sha256:932168c4ef4cb0b0a52323a0ff82eed1be64b9b133cc2f0c82bc6126add5cf74",
+    "neutral": "sha256:0d7ad3830170368628590f4e4747129940c5eb032c340a765244c0a624b23393",
+    "technical": "sha256:53ef613b48220b9ea832c810dcdf0f4b19b695e75297de8b5f2e08fdb7d9edeb"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:afa23307db0501a53cf07dc31dbab58a1c81e6e5d5cd4bdf207b815275d645df",
+      "freshHash": "sha256:afa23307db0501a53cf07dc31dbab58a1c81e6e5d5cd4bdf207b815275d645df",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:7453d4a9e2f01ff172314d7b074743b80356a6c20e8676223e6887d8212455c1",
+      "freshHash": "sha256:7453d4a9e2f01ff172314d7b074743b80356a6c20e8676223e6887d8212455c1",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:c7b7c4856ae7f265d983cbc46d14cf7d391cec09a2ea65caec80b8805ec88a49",
+      "freshHash": "sha256:34f2ea2200f973805e30c1823b574bd94eeb101fd141a0cb4fd05fa5bdefd512",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "midnight": {
+      "judgedHash": "sha256:4f93f37f87d99a785fbb39bd43fd838828a9aba65bd3d102e7526d2446d67d7f",
+      "freshHash": "sha256:932168c4ef4cb0b0a52323a0ff82eed1be64b9b133cc2f0c82bc6126add5cf74",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    },
+    "neutral": {
+      "judgedHash": "sha256:356a957ad0dc176b626c480dd19496242ee14718491dec5c045d6f4c352b22b8",
+      "freshHash": "sha256:0d7ad3830170368628590f4e4747129940c5eb032c340a765244c0a624b23393",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    },
+    "technical": {
+      "judgedHash": "sha256:c5e5bb1948790f24a44ec91c48b7f57d7c517557e10a7ab1bd7d159bd33c4e88",
+      "freshHash": "sha256:53ef613b48220b9ea832c810dcdf0f4b19b695e75297de8b5f2e08fdb7d9edeb",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:6394d05075df603872aed6d985b465fbfe4188e5b376161d639a7757d196ce79",
+      "checklist": "sha256:2e4c70d38460a0061803d445bdcf1445acbf605113138cf7fd5cfe202a6f1f9e",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Longest name is 'Assisted decisions'; it fits without shortening."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif text."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Capital C then lower case."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "The tag is centred at x=960 on the same axis as the title and description above it."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal text."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category name."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "None."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Sentence case."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "Centred under the third item's text at x=960."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "None."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Sentence case."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "Tag is centred at x=960 below the description."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "None."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Sentence case."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "Centred under the third item at x=960."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "None long."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "None."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Sentence case."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "Centred at x=960 under its item."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Names are short; the long description wraps rather than being cut."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Sentence case."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "Centred at x=960 below the third item's text."
+          }
+        }
+      }
+    }
+  ]
 }

@@ -1,7 +1,7 @@
 {
   "block": "area",
   "definition": "sha256:4ea471f3c4769f53b83381093d8c42a7bd29943bbf4ed73883479b1900d01194",
-  "checklist": "sha256:ee1c85773770214534301a417e611212f822e4491a22c7b0e88c757f5a464b5d",
+  "checklist": "sha256:81feb858b1e85f9e029df7ca998812f1b226cd62d727ac34ee8005bce557c08a",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -57,14 +57,6 @@
         "answer": "n/a",
         "evidence": "There are filled bands rather than horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The source identifies illustrative AirDesign retail data."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The chart presents a general-audience order finding."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The dark right-side labels and slate ticks sit outside the fills on white."
@@ -77,49 +69,17 @@
         "answer": "yes",
         "evidence": "At 2025, the blue band is about 200 of the 441 px total stack height, supporting 45%."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The chart has no ONS identification."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The source identifies an AirDesign illustration."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle gives order volume in millions by channel and the 2016–2025 period."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "This is a statistical stacked area chart."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS framing on this channel-volume exhibit."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark headline and slate subtitle contrast with white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The chart is an illustrative AirDesign exhibit."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The credit gives AirDesign’s retail order volumes by channel, 2016–2025."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The source identifies the volumes as illustrative."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "No ONS attribution context appears."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The chart has no visible ONS identification."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -175,14 +135,6 @@
         "answer": "n/a",
         "evidence": "The exhibit uses area marks."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "AirDesign credits illustrative volumes."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The chart uses plain-language retail terminology."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text around the plot is on white, with no essential label on a fill."
@@ -195,49 +147,17 @@
         "answer": "yes",
         "evidence": "The blue layer is about 196 px of a roughly 433 px total at 2025, which is about 45%."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The chart is not identified as ONS."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The exhibit credits illustrative AirDesign data."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle specifies orders by channel, millions, and 2016–2025."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exhibit represents retail orders as a statistical plot."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The display is a retail channel comparison without IBCS framing."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark title and grey subtitle are displayed on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "AirDesign’s illustrative dataset is credited."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The footer names the retail order volumes by channel and date range from AirDesign."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The source marks the series illustrative."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "There is no ONS identification."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The exhibit credits AirDesign’s illustration."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -293,14 +213,6 @@
         "answer": "n/a",
         "evidence": "The chart uses stacked areas."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The source is an illustrative AirDesign dataset."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a plain-language retail finding."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels and brown-grey tick text are against cream."
@@ -313,49 +225,17 @@
         "answer": "yes",
         "evidence": "The 2025 rust band is approximately 196 px out of 433 px from zero to the top, about 45%."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "There is no ONS identification on this chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The chart is attributed to an AirDesign illustration."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle gives order volumes by channel in millions, 2016–2025."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a retail statistical chart."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS framing."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark headline and brown-grey subtitle stand out against cream."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The source credits AirDesign’s illustration."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The attribution identifies AirDesign’s retail order volumes by channel, 2016–2025."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The data are described as illustrative."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "No ONS chart is identified."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The exhibit is attributed to AirDesign."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -411,14 +291,6 @@
         "answer": "n/a",
         "evidence": "The figure shows areas rather than horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The source identifies illustrative AirDesign retail data."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The exhibit uses plain retail terms."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The light area names and slate ticks sit on navy outside the plot."
@@ -431,49 +303,17 @@
         "answer": "yes",
         "evidence": "At 2025, the blue band is about 198 px of a roughly 435 px stack, about 45%."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The chart shows no ONS identification."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "AirDesign credits an illustrative dataset."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The supporting line gives orders by channel in millions and the 2016–2025 period."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The slide shows a statistical area chart."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS framing on the chart."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The white title and pale slate subtitle stand out against navy."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "This chart credits AirDesign’s illustrative dataset."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The footer names AirDesign, retail order volumes by channel, and 2016–2025."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The source calls the underlying series illustrative."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The dark exhibit is not identified as ONS."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "No ONS standalone chart is identified."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -529,14 +369,6 @@
         "answer": "n/a",
         "evidence": "The values appear as areas."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The chart is based on illustrative AirDesign retail data."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The exhibit gives a plain-language retail finding."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark right-side channel names and grey axis labels sit on white."
@@ -549,49 +381,17 @@
         "answer": "yes",
         "evidence": "At the right edge the blue band is about 200 px high, about 45% of the roughly 441 px stack."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The chart has no ONS identification."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The footer identifies an illustrative AirDesign chart."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle states the order measure by channel, the unit millions, and 2016–2025."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The slide plots retail volumes over time."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The exhibit does not have IBCS framing."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The title and subtitle use dark text on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The credited data are an AirDesign illustration."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source specifies AirDesign’s retail order volumes by channel for 2016–2025."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The source is marked illustrative."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "There is no ONS identification on the chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The exhibit identifies an AirDesign illustration."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -647,14 +447,6 @@
         "answer": "n/a",
         "evidence": "The exhibit uses stacked areas, with no horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The source names AirDesign’s illustrative volumes."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The chart uses straightforward retail terminology."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy direct labels and dark slate ticks are on pale blue-grey."
@@ -667,54 +459,335 @@
         "answer": "yes",
         "evidence": "The navy band has about 203 of the roughly 449 px of total height at 2025, about 45%."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "There is no visible ONS identification."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The attribution identifies an AirDesign illustration."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle gives order volumes by channel in millions and the 2016–2025 dates."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a statistical chart."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "This illustrative area chart has no IBCS framing."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark headline and slate subtitle stand out against pale blue-grey."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The chart is credited as an AirDesign illustration."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The credit names AirDesign’s retail order volumes by channel, 2016–2025."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The underlying order data are marked illustrative."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "There is no ONS source context on the exhibit."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The figure has AirDesign attribution."
       },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "The slate source note is set on pale blue-grey."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:814d50812166cb390d71366dc4a4f9d1561bfed58441e978540e842b5aa62911",
+    "consulting": "sha256:a8c7384593f082e48f9fde8dcc47fd6c3deb87a48dd13b24db92841489d46dbf",
+    "editorial": "sha256:fa2d327c8a9b873d7320647c985170e35c53e2d1695422324f7a464fe27a07d4",
+    "midnight": "sha256:b872acece2501babe4a0fd547c649f0debe21145f98fbb213e3124112bdfeb94",
+    "neutral": "sha256:b40e7ee824d4d73a66673da86098f97d6a331b551a43ff0bb3f2d02613004265",
+    "technical": "sha256:7b514d93866e866b7ad06f397e69f30037dcdd70d9f798265dd854f92f113c9c"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:814d50812166cb390d71366dc4a4f9d1561bfed58441e978540e842b5aa62911",
+      "freshHash": "sha256:814d50812166cb390d71366dc4a4f9d1561bfed58441e978540e842b5aa62911",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:a8c7384593f082e48f9fde8dcc47fd6c3deb87a48dd13b24db92841489d46dbf",
+      "freshHash": "sha256:a8c7384593f082e48f9fde8dcc47fd6c3deb87a48dd13b24db92841489d46dbf",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:fa2d327c8a9b873d7320647c985170e35c53e2d1695422324f7a464fe27a07d4",
+      "freshHash": "sha256:fa2d327c8a9b873d7320647c985170e35c53e2d1695422324f7a464fe27a07d4",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:b872acece2501babe4a0fd547c649f0debe21145f98fbb213e3124112bdfeb94",
+      "freshHash": "sha256:b872acece2501babe4a0fd547c649f0debe21145f98fbb213e3124112bdfeb94",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:b40e7ee824d4d73a66673da86098f97d6a331b551a43ff0bb3f2d02613004265",
+      "freshHash": "sha256:b40e7ee824d4d73a66673da86098f97d6a331b551a43ff0bb3f2d02613004265",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:7b514d93866e866b7ad06f397e69f30037dcdd70d9f798265dd854f92f113c9c",
+      "freshHash": "sha256:7b514d93866e866b7ad06f397e69f30037dcdd70d9f798265dd854f92f113c9c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:4ea471f3c4769f53b83381093d8c42a7bd29943bbf4ed73883479b1900d01194",
+      "checklist": "sha256:ee1c85773770214534301a417e611212f822e4491a22c7b0e88c757f5a464b5d",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The source identifies illustrative AirDesign retail data."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The chart presents a general-audience order finding."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The chart has no ONS identification."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The source identifies an AirDesign illustration."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "This is a statistical stacked area chart."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS framing on this channel-volume exhibit."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The chart is an illustrative AirDesign exhibit."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The source identifies the volumes as illustrative."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "No ONS attribution context appears."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The chart has no visible ONS identification."
+          }
+        },
+        "consulting": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "AirDesign credits illustrative volumes."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The chart uses plain-language retail terminology."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The chart is not identified as ONS."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The exhibit credits illustrative AirDesign data."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The exhibit represents retail orders as a statistical plot."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The display is a retail channel comparison without IBCS framing."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "AirDesign’s illustrative dataset is credited."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The source marks the series illustrative."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "There is no ONS identification."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The exhibit credits AirDesign’s illustration."
+          }
+        },
+        "editorial": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The source is an illustrative AirDesign dataset."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a plain-language retail finding."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "There is no ONS identification on this chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The chart is attributed to an AirDesign illustration."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a retail statistical chart."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS framing."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The source credits AirDesign’s illustration."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The data are described as illustrative."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "No ONS chart is identified."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The exhibit is attributed to AirDesign."
+          }
+        },
+        "midnight": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The source identifies illustrative AirDesign retail data."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The exhibit uses plain retail terms."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The chart shows no ONS identification."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "AirDesign credits an illustrative dataset."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The slide shows a statistical area chart."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS framing on the chart."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "This chart credits AirDesign’s illustrative dataset."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The source calls the underlying series illustrative."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The dark exhibit is not identified as ONS."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "No ONS standalone chart is identified."
+          }
+        },
+        "neutral": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The chart is based on illustrative AirDesign retail data."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The exhibit gives a plain-language retail finding."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The chart has no ONS identification."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The footer identifies an illustrative AirDesign chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The slide plots retail volumes over time."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The exhibit does not have IBCS framing."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The credited data are an AirDesign illustration."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The source is marked illustrative."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "There is no ONS identification on the chart."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The exhibit identifies an AirDesign illustration."
+          }
+        },
+        "technical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The source names AirDesign’s illustrative volumes."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The chart uses straightforward retail terminology."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "There is no visible ONS identification."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The attribution identifies an AirDesign illustration."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a statistical chart."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "This illustrative area chart has no IBCS framing."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The chart is credited as an AirDesign illustration."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The underlying order data are marked illustrative."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "There is no ONS source context on the exhibit."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The figure has AirDesign attribution."
+          }
+        }
+      }
+    }
+  ]
 }

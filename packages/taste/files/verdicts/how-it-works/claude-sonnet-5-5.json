@@ -1,7 +1,7 @@
 {
   "block": "how-it-works",
   "definition": "sha256:2751d1d1420d2a79c959da5fb33b9479bb099b922e0113b2c106f3f85e7b0073",
-  "checklist": "sha256:d155e4e836f3d4af59cdf60b167ccd81afeb7e546fe8ccd9871e4b41c8873940",
+  "checklist": "sha256:b12b5a6e9c728e71d563770d7db1834f0870f8dcdfe29ee118148fe8367dbb4e",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -49,25 +49,9 @@
         "answer": "yes",
         "evidence": "Plain terms such as cashback and card used consistently."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -115,25 +99,9 @@
         "answer": "yes",
         "evidence": "Consistent plain terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal text."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -181,25 +149,9 @@
         "answer": "yes",
         "evidence": "Consistent plain terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal text."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -247,25 +199,9 @@
         "answer": "yes",
         "evidence": "Consistent plain terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal text."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -313,25 +249,9 @@
         "answer": "yes",
         "evidence": "Consistent plain terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal text."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -379,30 +299,183 @@
         "answer": "yes",
         "evidence": "Consistent plain terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal text."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels and slate descriptions on near-white pass."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:efba44adfe6a6f97fb3dc3a76c8c2518c0b8a9d963ecafcd89918dead28dec40",
+    "consulting": "sha256:e02c8926c1b839779a8cca3d682b95ff48ecb34834ba9a2309f6c76465c35d51",
+    "editorial": "sha256:f35801782c4d5cb07074ca1a20875a79a80183a90fe6d4d620d13dbd9a9c8eee",
+    "midnight": "sha256:64c67bd35b3414c02e4cdbb4fd31f5668baf98a09d0a831e280d9962959f95ac",
+    "neutral": "sha256:55507e5329c2a2bd4b3754aae014ad92b82914ef0fd0291c98502546138bcf43",
+    "technical": "sha256:e0694b537af3f4978c6237a537a487933900f39059d269a9d35383c31c3429ad"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:efba44adfe6a6f97fb3dc3a76c8c2518c0b8a9d963ecafcd89918dead28dec40",
+      "freshHash": "sha256:efba44adfe6a6f97fb3dc3a76c8c2518c0b8a9d963ecafcd89918dead28dec40",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:e02c8926c1b839779a8cca3d682b95ff48ecb34834ba9a2309f6c76465c35d51",
+      "freshHash": "sha256:e02c8926c1b839779a8cca3d682b95ff48ecb34834ba9a2309f6c76465c35d51",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:f35801782c4d5cb07074ca1a20875a79a80183a90fe6d4d620d13dbd9a9c8eee",
+      "freshHash": "sha256:f35801782c4d5cb07074ca1a20875a79a80183a90fe6d4d620d13dbd9a9c8eee",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:64c67bd35b3414c02e4cdbb4fd31f5668baf98a09d0a831e280d9962959f95ac",
+      "freshHash": "sha256:64c67bd35b3414c02e4cdbb4fd31f5668baf98a09d0a831e280d9962959f95ac",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:55507e5329c2a2bd4b3754aae014ad92b82914ef0fd0291c98502546138bcf43",
+      "freshHash": "sha256:55507e5329c2a2bd4b3754aae014ad92b82914ef0fd0291c98502546138bcf43",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:e0694b537af3f4978c6237a537a487933900f39059d269a9d35383c31c3429ad",
+      "freshHash": "sha256:e0694b537af3f4978c6237a537a487933900f39059d269a9d35383c31c3429ad",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:2751d1d1420d2a79c959da5fb33b9479bb099b922e0113b2c106f3f85e7b0073",
+      "checklist": "sha256:d155e4e836f3d4af59cdf60b167ccd81afeb7e546fe8ccd9871e4b41c8873940",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal text."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal text."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal text."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal text."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal text."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          }
+        }
+      }
+    }
+  ]
 }

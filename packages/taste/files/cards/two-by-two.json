@@ -36,6 +36,7 @@
     {
       "id": "two-by-two-split-extra-criteria",
       "rule": "If more than two criteria matter, are they split into pairs on separate matrices rather than added to this one through size, colour or a third axis?",
+      "when": "more than two criteria",
       "source": {
         "id": "NNPM",
         "section": "Adapting the Chart to Your Needs / Increase the number of criteria"
@@ -54,6 +55,7 @@
     {
       "id": "two-by-two-same-orientation",
       "rule": "If the deck holds more than one matrix, does every matrix put the best outcome at the same end of each axis?",
+      "when": "more than one matrix",
       "source": {
         "id": "NNPM",
         "section": "Adapting the Chart to Your Needs / Create multiple plots to compare across criteria"
@@ -81,6 +83,7 @@
     {
       "id": "two-by-two-empty-quadrant",
       "rule": "If a quadrant holds no item, is it still drawn, left empty or marked not applicable?",
+      "when": "an empty quadrant",
       "source": {
         "id": "REF-PWC-EMOBILITY",
         "section": "PDF p. 27, top-left quadrant marked -NA-. Observed in both references that have an empty quadrant."

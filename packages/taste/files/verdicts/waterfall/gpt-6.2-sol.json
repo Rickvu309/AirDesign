@@ -1,7 +1,7 @@
 {
   "block": "waterfall",
   "definition": "sha256:0df3805ce69beeb9cdc5285236e744c468e124bd85715500ccc5a52a7054facb",
-  "checklist": "sha256:07ab18195fc214ac9464fb518b9d97f8209cff2f5fcf42933bbb6cd3aa47ab9e",
+  "checklist": "sha256:fc0b4520f0bfd8f16b8a0a8c081d5d17b022bef9724c7bc2e0f457997bffc0f0",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -89,14 +89,6 @@
         "answer": "n/a",
         "evidence": "The dates label vertical bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The AirPassengers series is credited to Box, Jenkins and Reinsel and R datasets."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The only shortened categories are ordinary month abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The blue-grey date labels are on white."
@@ -109,21 +101,9 @@
         "answer": "yes",
         "evidence": "Starting at 405, the steps reach 622 thousand in July. Subtracting 16 and 98 gives September's 508 thousand."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline takes eleven words counting each comma-grouped number once."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The opening clause gives the traffic rise to the July high, then names the decline."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle names international airline passengers in thousands for December 1959 to September 1960."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The slide shows a passenger-count waterfall."
       },
       "header-financial-subject": {
         "answer": "n/a",
@@ -133,25 +113,9 @@
         "answer": "yes",
         "evidence": "The near-black heading and blue-grey subtitle show against white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The title, scope subtitle and source line follow an ONS-style layout."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The footer names Box, Jenkins and Reinsel and the AirPassengers series from R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The exhibit cites the AirPassengers series and its authors with no UK government attribution."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "The attribution is directly below the horizontal date labels."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The credit starts at the same left edge as the title and baseline."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -239,14 +203,6 @@
         "answer": "n/a",
         "evidence": "The dates label vertical bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The AirPassengers series is credited to Box, Jenkins and Reinsel and R datasets."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The only shortened categories are ordinary month abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey dates appear on the white area below the baseline."
@@ -259,21 +215,9 @@
         "answer": "yes",
         "evidence": "Starting at 405, the steps reach 622 thousand in July. Subtracting 16 and 98 gives September's 508 thousand."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline takes eleven words counting each comma-grouped number once."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The opening clause gives the traffic rise to the July high, then names the decline."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle names international airline passengers in thousands for December 1959 to September 1960."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The slide shows a passenger-count waterfall."
       },
       "header-financial-subject": {
         "answer": "n/a",
@@ -283,25 +227,9 @@
         "answer": "yes",
         "evidence": "The navy-black title and dark grey subtitle sit on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The title, scope subtitle and source line follow an ONS-style layout."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The footer names Box, Jenkins and Reinsel and the AirPassengers series from R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The exhibit cites the AirPassengers series and its authors with no UK government attribution."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "The attribution is directly below the horizontal date labels."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The credit starts at the same left edge as the title and baseline."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -389,14 +317,6 @@
         "answer": "n/a",
         "evidence": "The dates label vertical bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The AirPassengers series is credited to Box, Jenkins and Reinsel and R datasets."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The only shortened categories are ordinary month abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Brown-grey dates sit on a cream background."
@@ -409,21 +329,9 @@
         "answer": "yes",
         "evidence": "Starting at 405, the steps reach 622 thousand in July. Subtracting 16 and 98 gives September's 508 thousand."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline takes eleven words counting each comma-grouped number once."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The opening clause gives the traffic rise to the July high, then names the decline."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle names international airline passengers in thousands for December 1959 to September 1960."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The slide shows a passenger-count waterfall."
       },
       "header-financial-subject": {
         "answer": "n/a",
@@ -433,25 +341,9 @@
         "answer": "yes",
         "evidence": "Black headline and brown-grey subtitle stand on the light cream ground."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The title, scope subtitle and source line follow an ONS-style layout."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The footer names Box, Jenkins and Reinsel and the AirPassengers series from R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The exhibit cites the AirPassengers series and its authors with no UK government attribution."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "The attribution is directly below the horizontal date labels."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The credit starts at the same left edge as the title and baseline."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -539,14 +431,6 @@
         "answer": "n/a",
         "evidence": "The dates label vertical bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The AirPassengers series is credited to Box, Jenkins and Reinsel and R datasets."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The only shortened categories are ordinary month abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The light blue-grey dates sit against dark navy."
@@ -559,21 +443,9 @@
         "answer": "yes",
         "evidence": "Starting at 405, the steps reach 622 thousand in July. Subtracting 16 and 98 gives September's 508 thousand."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline takes eleven words counting each comma-grouped number once."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The opening clause gives the traffic rise to the July high, then names the decline."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle names international airline passengers in thousands for December 1959 to September 1960."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The slide shows a passenger-count waterfall."
       },
       "header-financial-subject": {
         "answer": "n/a",
@@ -583,25 +455,9 @@
         "answer": "yes",
         "evidence": "The white headline and pale blue-grey subtitle stand against midnight navy."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The title, scope subtitle and source line follow an ONS-style layout."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The footer names Box, Jenkins and Reinsel and the AirPassengers series from R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The exhibit cites the AirPassengers series and its authors with no UK government attribution."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "The attribution is directly below the horizontal date labels."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The credit starts at the same left edge as the title and baseline."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -689,14 +545,6 @@
         "answer": "n/a",
         "evidence": "The dates label vertical bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The AirPassengers series is credited to Box, Jenkins and Reinsel and R datasets."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The only shortened categories are ordinary month abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate dates sit on white under the zero line."
@@ -709,21 +557,9 @@
         "answer": "yes",
         "evidence": "Starting at 405, the steps reach 622 thousand in July. Subtracting 16 and 98 gives September's 508 thousand."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline takes eleven words counting each comma-grouped number once."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The opening clause gives the traffic rise to the July high, then names the decline."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle names international airline passengers in thousands for December 1959 to September 1960."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The slide shows a passenger-count waterfall."
       },
       "header-financial-subject": {
         "answer": "n/a",
@@ -733,25 +569,9 @@
         "answer": "yes",
         "evidence": "The main line is black and the subtitle slate on the white slide."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The title, scope subtitle and source line follow an ONS-style layout."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The footer names Box, Jenkins and Reinsel and the AirPassengers series from R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The exhibit cites the AirPassengers series and its authors with no UK government attribution."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "The attribution is directly below the horizontal date labels."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The credit starts at the same left edge as the title and baseline."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -839,14 +659,6 @@
         "answer": "n/a",
         "evidence": "The dates label vertical bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The AirPassengers series is credited to Box, Jenkins and Reinsel and R datasets."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The only shortened categories are ordinary month abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The slate-blue calendar labels sit on a pale ground."
@@ -859,21 +671,9 @@
         "answer": "yes",
         "evidence": "Starting at 405, the steps reach 622 thousand in July. Subtracting 16 and 98 gives September's 508 thousand."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline takes eleven words counting each comma-grouped number once."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The opening clause gives the traffic rise to the July high, then names the decline."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle names international airline passengers in thousands for December 1959 to September 1960."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The slide shows a passenger-count waterfall."
       },
       "header-financial-subject": {
         "answer": "n/a",
@@ -883,30 +683,303 @@
         "answer": "yes",
         "evidence": "The navy-black title and slate subtitle are printed on very pale blue-grey."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The title, scope subtitle and source line follow an ONS-style layout."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The footer names Box, Jenkins and Reinsel and the AirPassengers series from R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The exhibit cites the AirPassengers series and its authors with no UK government attribution."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "The attribution is directly below the horizontal date labels."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The credit starts at the same left edge as the title and baseline."
       },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "The slate-blue credit is visible against pale blue-grey."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:0910c2c4263776402b31093eddf1eec62183f38f888d1aed40cd37b58e7a0503",
+    "consulting": "sha256:571814d4b64d4203036b1898dc52f65c90bbb6aa491945d917255eaf733ae282",
+    "editorial": "sha256:c60b214fb5d36c587bcd41379aab9ff50b1e4cbd8a60b9415d3c17fcd000bdde",
+    "midnight": "sha256:03741351b7c1d7f03ab528321ab2521294c468041d30c3ffe68250494dc10ba4",
+    "neutral": "sha256:d7ed17089060335d31178ecbc3a83baebd97470442cfe200848b4cd7be12ad1f",
+    "technical": "sha256:01e0f0e37a8e57a135d5696fd0a25d24b5b1415e212629b5387afed5919ae632"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:0910c2c4263776402b31093eddf1eec62183f38f888d1aed40cd37b58e7a0503",
+      "freshHash": "sha256:0910c2c4263776402b31093eddf1eec62183f38f888d1aed40cd37b58e7a0503",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:571814d4b64d4203036b1898dc52f65c90bbb6aa491945d917255eaf733ae282",
+      "freshHash": "sha256:571814d4b64d4203036b1898dc52f65c90bbb6aa491945d917255eaf733ae282",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:c6bf461501f65ee9a6dbc88158fb1a8d9b7049cbb967380e4c9b3955d3fb968f",
+      "freshHash": "sha256:c60b214fb5d36c587bcd41379aab9ff50b1e4cbd8a60b9415d3c17fcd000bdde",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 27
+    },
+    "midnight": {
+      "judgedHash": "sha256:30811e671b7c5e18649ce9821ff00871944bd00b85234d6e8c2e7b2120adde46",
+      "freshHash": "sha256:03741351b7c1d7f03ab528321ab2521294c468041d30c3ffe68250494dc10ba4",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 39
+    },
+    "neutral": {
+      "judgedHash": "sha256:fd25a1db489c0d3eb5e54db8c7e6d866d3e95ae8e3f40934a0d9bf0dc17d5339",
+      "freshHash": "sha256:d7ed17089060335d31178ecbc3a83baebd97470442cfe200848b4cd7be12ad1f",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 29
+    },
+    "technical": {
+      "judgedHash": "sha256:01e0f0e37a8e57a135d5696fd0a25d24b5b1415e212629b5387afed5919ae632",
+      "freshHash": "sha256:01e0f0e37a8e57a135d5696fd0a25d24b5b1415e212629b5387afed5919ae632",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:0df3805ce69beeb9cdc5285236e744c468e124bd85715500ccc5a52a7054facb",
+      "checklist": "sha256:07ab18195fc214ac9464fb518b9d97f8209cff2f5fcf42933bbb6cd3aa47ab9e",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The AirPassengers series is credited to Box, Jenkins and Reinsel and R datasets."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The only shortened categories are ordinary month abbreviations."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline takes eleven words counting each comma-grouped number once."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The opening clause gives the traffic rise to the July high, then names the decline."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The slide shows a passenger-count waterfall."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The title, scope subtitle and source line follow an ONS-style layout."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The exhibit cites the AirPassengers series and its authors with no UK government attribution."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The attribution is directly below the horizontal date labels."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The credit starts at the same left edge as the title and baseline."
+          }
+        },
+        "consulting": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The AirPassengers series is credited to Box, Jenkins and Reinsel and R datasets."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The only shortened categories are ordinary month abbreviations."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline takes eleven words counting each comma-grouped number once."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The opening clause gives the traffic rise to the July high, then names the decline."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The slide shows a passenger-count waterfall."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The title, scope subtitle and source line follow an ONS-style layout."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The exhibit cites the AirPassengers series and its authors with no UK government attribution."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The attribution is directly below the horizontal date labels."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The credit starts at the same left edge as the title and baseline."
+          }
+        },
+        "editorial": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The AirPassengers series is credited to Box, Jenkins and Reinsel and R datasets."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The only shortened categories are ordinary month abbreviations."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline takes eleven words counting each comma-grouped number once."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The opening clause gives the traffic rise to the July high, then names the decline."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The slide shows a passenger-count waterfall."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The title, scope subtitle and source line follow an ONS-style layout."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The exhibit cites the AirPassengers series and its authors with no UK government attribution."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The attribution is directly below the horizontal date labels."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The credit starts at the same left edge as the title and baseline."
+          }
+        },
+        "midnight": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The AirPassengers series is credited to Box, Jenkins and Reinsel and R datasets."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The only shortened categories are ordinary month abbreviations."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline takes eleven words counting each comma-grouped number once."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The opening clause gives the traffic rise to the July high, then names the decline."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The slide shows a passenger-count waterfall."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The title, scope subtitle and source line follow an ONS-style layout."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The exhibit cites the AirPassengers series and its authors with no UK government attribution."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The attribution is directly below the horizontal date labels."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The credit starts at the same left edge as the title and baseline."
+          }
+        },
+        "neutral": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The AirPassengers series is credited to Box, Jenkins and Reinsel and R datasets."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The only shortened categories are ordinary month abbreviations."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline takes eleven words counting each comma-grouped number once."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The opening clause gives the traffic rise to the July high, then names the decline."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The slide shows a passenger-count waterfall."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The title, scope subtitle and source line follow an ONS-style layout."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The exhibit cites the AirPassengers series and its authors with no UK government attribution."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The attribution is directly below the horizontal date labels."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The credit starts at the same left edge as the title and baseline."
+          }
+        },
+        "technical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The AirPassengers series is credited to Box, Jenkins and Reinsel and R datasets."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The only shortened categories are ordinary month abbreviations."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline takes eleven words counting each comma-grouped number once."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The opening clause gives the traffic rise to the July high, then names the decline."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The slide shows a passenger-count waterfall."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The title, scope subtitle and source line follow an ONS-style layout."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The exhibit cites the AirPassengers series and its authors with no UK government attribution."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The attribution is directly below the horizontal date labels."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The credit starts at the same left edge as the title and baseline."
+          }
+        }
+      }
+    }
+  ]
 }

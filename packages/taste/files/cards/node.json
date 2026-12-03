@@ -57,6 +57,7 @@
       "id": "node-technology",
       "scope": ["c4"],
       "rule": "For a C4 container or component, does the node identify its technology?",
+      "when": "containers or components",
       "source": {
         "id": "C4N",
         "section": "Elements"

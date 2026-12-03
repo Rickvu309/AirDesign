@@ -55,6 +55,7 @@
     {
       "id": "value-map-midpoint",
       "rule": "When the colours diverge, do they run from a neutral middle colour that sits on a meaningful value, such as zero change?",
+      "when": "a diverging colour scale",
       "source": {
         "id": "W3-PROVE-VALUE",
         "section": "Colour palettes (\"a diverging palette (with two contrasting colours diverging from a neutral midpoint)\")"
@@ -64,6 +65,7 @@
     {
       "id": "value-map-one-period-change",
       "rule": "If the map compares two periods, does it show one computed rate of change, named as such in the key?",
+      "when": "two periods compared",
       "source": {
         "id": "W3-PROVE-VALUE",
         "section": "Showing change (\"consider calculating the rate of change and display it on a single map\")"

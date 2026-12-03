@@ -1,7 +1,7 @@
 {
   "block": "logo-wall",
   "definition": "sha256:be7b11f23d38492bf720dad68c31ccafdc55315037462c74d4f7595ca9876d91",
-  "checklist": "sha256:6414e2815d2b32556683c6ee693eaa35b817ad2a6bf250d6b02ebbf438bd9bd2",
+  "checklist": "sha256:2fd74c4bff94ae5ab13a8de199980e066ed69de84b4b83f83f26f315c9b22e7e",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -37,34 +37,6 @@
         "answer": "yes",
         "evidence": "All thirteen marks look whole with natural proportions (React atom, Node hexagon, GitHub cat, Vite bolt); none is stretched, cropped or redrawn."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold title sits at the top left of the content area, clearly identifiable as the slide title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a chart; the headline says thirteen tools and standards and thirteen logos are shown (5+5+3), so it states what the exhibit shows."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline is nine words, under the fifteen-word limit."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title opens with its subject, 'AirDesign is built with', and puts the count and the kind of thing up front."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle is used, so there is nothing that needs a measure, place or period."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "This is a logo wall, not a C4 diagram, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "This is not an IBCS financial exhibit, so the rule does not apply."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy-grey heading text on white is far above 4.5:1."
@@ -98,34 +70,6 @@
       "logo-wall-unaltered": {
         "answer": "yes",
         "evidence": "All thirteen logos appear complete and in natural proportion, none cropped or squeezed."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A large bold navy title sits above the logos."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a chart; the headline names thirteen tools and standards and thirteen logos are on the slide."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline is nine words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title leads with the subject and the count of tools and standards."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "There is no subtitle, so nothing is missing."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit, so the rule does not apply."
       },
       "header-contrast": {
         "answer": "yes",
@@ -161,34 +105,6 @@
         "answer": "yes",
         "evidence": "Every logo is whole and undistorted, with no cropping or redrawing visible."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold dark title is placed at top left above the logo grid."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a chart; the headline says thirteen tools and standards, matching the thirteen logos shown."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Nine words, within fifteen."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title starts with its subject and the count of tools and standards."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle appears, so no context is missing."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "This slide is not a C4 diagram, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit, so the rule does not apply."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black heading on off-white is far above 4.5:1."
@@ -222,34 +138,6 @@
       "logo-wall-unaltered": {
         "answer": "yes",
         "evidence": "All logos fit fully inside their tiles with margin, none clipped or stretched."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold white title sits at top left above the tiles."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a chart; the headline says thirteen tools and standards and thirteen tiles are shown."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Nine words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title leads with its subject and the count."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle is present."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit, so the rule does not apply."
       },
       "header-contrast": {
         "answer": "yes",
@@ -285,34 +173,6 @@
         "answer": "yes",
         "evidence": "Every logo is whole with natural proportions; nothing cropped, stretched or redrawn."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold near-black title is at the top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a chart; the headline says thirteen tools and standards and thirteen logos appear."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Nine words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title opens with the subject and the count."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle is used."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit, so the rule does not apply."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black heading on white is far above 4.5:1."
@@ -347,38 +207,251 @@
         "answer": "yes",
         "evidence": "All logos look whole and undistorted; none is cropped or redrawn."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold dark navy title sits at top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a chart; the headline names thirteen tools and standards and thirteen logos are shown."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Nine words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title leads with its subject and the count."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle is used."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit, so the rule does not apply."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy heading on a near-white background is far above 4.5:1."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:8cb38601bff38966e01fe29a84a26314e42f58ddeaeb19d9e90d815df1c0eb7d",
+    "consulting": "sha256:cd82e1d0e4b8312464167d155ceb6c420400e8f745c2d91da40d8356460a9981",
+    "editorial": "sha256:62404af2fe0b0f627311098d5764e377731dc26f49727fe7de1d653cf8c7327d",
+    "midnight": "sha256:434dd38424919e96acc3daed880541d78e6887a3666c4b322a85da667611848f",
+    "neutral": "sha256:3f3823d56dfc96c623c6ad3e13890f1610591f6a90fe10770d0ea770758050e8",
+    "technical": "sha256:29c7bd93f284c4994cc938d58ee51fb548b0c89d49e88f308f17eac46e8c956e"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:8cb38601bff38966e01fe29a84a26314e42f58ddeaeb19d9e90d815df1c0eb7d",
+      "freshHash": "sha256:8cb38601bff38966e01fe29a84a26314e42f58ddeaeb19d9e90d815df1c0eb7d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:cd82e1d0e4b8312464167d155ceb6c420400e8f745c2d91da40d8356460a9981",
+      "freshHash": "sha256:cd82e1d0e4b8312464167d155ceb6c420400e8f745c2d91da40d8356460a9981",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:920a02ea1d27a113551346bec03ff55bad4f93a31b9b5e322a62ea72ca6dabdd",
+      "freshHash": "sha256:62404af2fe0b0f627311098d5764e377731dc26f49727fe7de1d653cf8c7327d",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00028935185185185184,
+      "maxChannelDelta": 27
+    },
+    "midnight": {
+      "judgedHash": "sha256:8f6b254a4d626b596b6687abe5804fcb5a1b46d19c49bcd1440541a612de8b45",
+      "freshHash": "sha256:434dd38424919e96acc3daed880541d78e6887a3666c4b322a85da667611848f",
+      "channelDelta": 8,
+      "percentOverDelta": 0.0014949845679012345,
+      "maxChannelDelta": 50
+    },
+    "neutral": {
+      "judgedHash": "sha256:600ec4fd8b50fce2201607dc92f78e94f18abaf51f152583a92b1934236a18ba",
+      "freshHash": "sha256:3f3823d56dfc96c623c6ad3e13890f1610591f6a90fe10770d0ea770758050e8",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 29
+    },
+    "technical": {
+      "judgedHash": "sha256:29c7bd93f284c4994cc938d58ee51fb548b0c89d49e88f308f17eac46e8c956e",
+      "freshHash": "sha256:29c7bd93f284c4994cc938d58ee51fb548b0c89d49e88f308f17eac46e8c956e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:be7b11f23d38492bf720dad68c31ccafdc55315037462c74d4f7595ca9876d91",
+      "checklist": "sha256:6414e2815d2b32556683c6ee693eaa35b817ad2a6bf250d6b02ebbf438bd9bd2",
+      "date": "2026-12-01",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold title sits at the top left of the content area, clearly identifiable as the slide title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a chart; the headline says thirteen tools and standards and thirteen logos are shown (5+5+3), so it states what the exhibit shows."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline is nine words, under the fifteen-word limit."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The title opens with its subject, 'AirDesign is built with', and puts the count and the kind of thing up front."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle is used, so there is nothing that needs a measure, place or period."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "This is a logo wall, not a C4 diagram, so the rule does not apply."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "This is not an IBCS financial exhibit, so the rule does not apply."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A large bold navy title sits above the logos."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a chart; the headline names thirteen tools and standards and thirteen logos are on the slide."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline is nine words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The title leads with the subject and the count of tools and standards."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "There is no subtitle, so nothing is missing."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram, so the rule does not apply."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit, so the rule does not apply."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold dark title is placed at top left above the logo grid."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a chart; the headline says thirteen tools and standards, matching the thirteen logos shown."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Nine words, within fifteen."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The title starts with its subject and the count of tools and standards."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle appears, so no context is missing."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "This slide is not a C4 diagram, so the rule does not apply."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit, so the rule does not apply."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold white title sits at top left above the tiles."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a chart; the headline says thirteen tools and standards and thirteen tiles are shown."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Nine words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The title leads with its subject and the count."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle is present."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram, so the rule does not apply."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit, so the rule does not apply."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold near-black title is at the top left."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a chart; the headline says thirteen tools and standards and thirteen logos appear."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Nine words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The title opens with the subject and the count."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle is used."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram, so the rule does not apply."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit, so the rule does not apply."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold dark navy title sits at top left."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a chart; the headline names thirteen tools and standards and thirteen logos are shown."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Nine words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The title leads with its subject and the count."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle is used."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram, so the rule does not apply."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit, so the rule does not apply."
+          }
+        }
+      }
+    }
+  ]
 }

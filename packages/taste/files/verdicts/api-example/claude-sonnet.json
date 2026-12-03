@@ -1,7 +1,7 @@
 {
   "block": "api-example",
   "definition": "sha256:8670c8b90e61d3978bf8b2b0c372b98c19cdb9486a1d10d5f4ee9b624a92653d",
-  "checklist": "sha256:1e97ea124527999535abb056394377d74c1aff819de450b559c359f1767eceed",
+  "checklist": "sha256:197e104008acd021afdec39baefec36e3f83cd5edaec26a5ba4888c2e136dc8d",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet"
@@ -37,34 +37,6 @@
         "answer": "yes",
         "evidence": "Request panel sits on the left and the Response panel on the right, side by side."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Title 'A 750 g parcel costs $6.50 to ship' is clear."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline states the result the response shows, priceCents 650."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Eight words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Title opens with the parcel and its cost."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; the title already gives the amount and unit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark title on white passes comfortably."
@@ -77,21 +49,9 @@
         "answer": "yes",
         "evidence": "Notes say 'standard or express' and 'business days', matching the field values."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; panel labels are sans-serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -131,34 +91,6 @@
         "answer": "yes",
         "evidence": "Two adjacent panels, Request left then Response right."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Serif title 'A 750 g parcel costs $6.50 to ship'."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states the price the response returns."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Eight words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Parcel and cost come first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; amount and unit are in the title."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy title on white."
@@ -171,21 +103,9 @@
         "answer": "yes",
         "evidence": "Notes use 'standard or express' and 'business days' consistent with the values."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; panel labels are sans-serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -225,34 +145,6 @@
         "answer": "yes",
         "evidence": "Request panel left, response panel right, grouped together."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Serif title on cream background."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title gives the $6.50 result shown in priceCents."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Eight words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key subject leads."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title on cream."
@@ -265,21 +157,9 @@
         "answer": "yes",
         "evidence": "Notes use the same plain words as the values."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "None present."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; panel labels are sans-serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -319,34 +199,6 @@
         "answer": "yes",
         "evidence": "Request left, response right in matching navy cards."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "White title on dark navy reads 'A 750 g parcel costs $6.50 to ship'."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states the price returned."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Eight words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Parcel and price lead."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White on dark navy is very high contrast."
@@ -359,21 +211,9 @@
         "answer": "yes",
         "evidence": "Notes match the values' plain terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long categories."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; sans-serif panel labels."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -413,34 +253,6 @@
         "answer": "yes",
         "evidence": "Request then response, side by side."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title above the panels."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states the $6.50 result."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Eight words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Parcel and cost first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title on white."
@@ -453,21 +265,9 @@
         "answer": "yes",
         "evidence": "Notes use plain terms matching values."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "None present."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; sans-serif labels."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -507,34 +307,6 @@
         "answer": "yes",
         "evidence": "Request on the left, response on the right in one grouped row."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title 'A 750 g parcel costs $6.50 to ship'."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states the price shown in the response."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Eight words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Parcel and cost lead."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy on near-white."
@@ -547,21 +319,9 @@
         "answer": "yes",
         "evidence": "Notes use the same plain terms as the values."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; sans-serif labels."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -572,5 +332,318 @@
         "evidence": "Slate note text on light lavender panel is about 6:1."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:c83dc3918f18e93b8aa4afb0a353da04488b0050aae30db58358c2d015157389",
+    "consulting": "sha256:d21c4097080a47d145b3d3357f7e9e2d4520becbace008d3a26a699f8ee8e81c",
+    "editorial": "sha256:fc2adebc7c5108517307bd620f89f7c28389dd8bd2d8292849c3941b7e7b7a74",
+    "midnight": "sha256:f8cc6d3d76a2f5d174db4a9afed97dd2f20e8ebbd6a9e38ab74b04de6d1b544e",
+    "neutral": "sha256:a5c7e0a3683bce7c97b2548a18a46949104110032749ffcc008612f9ebc42485",
+    "technical": "sha256:0485f6714be0479b9c936acb9302530d2fe950a61e8543d04a940f7d1d2e94b0"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:c83dc3918f18e93b8aa4afb0a353da04488b0050aae30db58358c2d015157389",
+      "freshHash": "sha256:c83dc3918f18e93b8aa4afb0a353da04488b0050aae30db58358c2d015157389",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:f3d9deb830eac5a9239b57bbfde26095f611d4915043a03bac2b25c76122ca41",
+      "freshHash": "sha256:d21c4097080a47d145b3d3357f7e9e2d4520becbace008d3a26a699f8ee8e81c",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 27
+    },
+    "editorial": {
+      "judgedHash": "sha256:a1fbb5d3b9d87e42b3fa63dd80685de68bb0c3699e4795e43f6d82eb3d08a02b",
+      "freshHash": "sha256:fc2adebc7c5108517307bd620f89f7c28389dd8bd2d8292849c3941b7e7b7a74",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 27
+    },
+    "midnight": {
+      "judgedHash": "sha256:0a0feb673c86f2fa17acf75623075a279f7eba7396811cc451e68e2df4076fce",
+      "freshHash": "sha256:f8cc6d3d76a2f5d174db4a9afed97dd2f20e8ebbd6a9e38ab74b04de6d1b544e",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 26
+    },
+    "neutral": {
+      "judgedHash": "sha256:c061f368464f6dcadfca8920e5880a6e5d58c208c669c6d1f1ceb2f82679a7a8",
+      "freshHash": "sha256:a5c7e0a3683bce7c97b2548a18a46949104110032749ffcc008612f9ebc42485",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 15
+    },
+    "technical": {
+      "judgedHash": "sha256:0485f6714be0479b9c936acb9302530d2fe950a61e8543d04a940f7d1d2e94b0",
+      "freshHash": "sha256:0485f6714be0479b9c936acb9302530d2fe950a61e8543d04a940f7d1d2e94b0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:8670c8b90e61d3978bf8b2b0c372b98c19cdb9486a1d10d5f4ee9b624a92653d",
+      "checklist": "sha256:1e97ea124527999535abb056394377d74c1aff819de450b559c359f1767eceed",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Title 'A 750 g parcel costs $6.50 to ship' is clear."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline states the result the response shows, priceCents 650."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Eight words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Title opens with the parcel and its cost."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit; the title already gives the amount and unit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; panel labels are sans-serif."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Serif title 'A 750 g parcel costs $6.50 to ship'."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states the price the response returns."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Eight words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Parcel and cost come first."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit; amount and unit are in the title."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; panel labels are sans-serif."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Serif title on cream background."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title gives the $6.50 result shown in priceCents."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Eight words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Key subject leads."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "None present."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; panel labels are sans-serif."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "White title on dark navy reads 'A 750 g parcel costs $6.50 to ship'."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states the price returned."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Eight words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Parcel and price lead."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long categories."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; sans-serif panel labels."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title above the panels."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states the $6.50 result."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Eight words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Parcel and cost first."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "None present."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; sans-serif labels."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title 'A 750 g parcel costs $6.50 to ship'."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states the price shown in the response."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Eight words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Parcel and cost lead."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; sans-serif labels."
+          }
+        }
+      }
+    }
+  ]
 }

@@ -1,7 +1,7 @@
 {
   "block": "pictogram",
   "definition": "sha256:2000785ce14409e17161b2758a71cc025be1c611a9bcaf136ef5b6034c654b06",
-  "checklist": "sha256:f74355a6a8e1a43a49e043ca40f6dd3da4ebcd3167dfa7bc5275896ea7d8b07a",
+  "checklist": "sha256:2829adcc8a69a3681945687ca4d6d8f0a31f55628f629be0a73947561eca6281",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -33,30 +33,6 @@
         "answer": "yes",
         "evidence": "Filled circles run contiguously from top left: 10+10+3 for Riverside and 10+2 for Hilltop."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; values are two or three digits anyway."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Bold near-black counts on white."
@@ -81,14 +57,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "No abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black labels on white."
@@ -101,25 +69,9 @@
         "answer": "yes",
         "evidence": "23 against 12 is 1.9 times, shown by 23 vs 12 filled circles."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure (follow-up attendance), coverage (East Wharf clinics), period (spring 2025) and per 100 patients."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS financial."
       },
       "header-contrast": {
         "answer": "yes",
@@ -151,30 +103,6 @@
         "answer": "yes",
         "evidence": "Filled circles are contiguous from top left: 10+10+3 and 10+2."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; short numbers anyway."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Bold black counts on white."
@@ -199,14 +127,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not UK government."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "No abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black labels on white."
@@ -219,25 +139,9 @@
         "answer": "yes",
         "evidence": "23 vs 12 is 1.9 times, shown by the circles."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, East Wharf clinics, spring 2025, per 100 patients."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS financial."
       },
       "header-contrast": {
         "answer": "yes",
@@ -269,30 +173,6 @@
         "answer": "yes",
         "evidence": "Filled circles contiguous from top left: 10+10+3 and 10+2."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; short numbers anyway."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Bold near-black counts on cream."
@@ -317,14 +197,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not UK government."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "No abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black labels on cream."
@@ -337,25 +209,9 @@
         "answer": "yes",
         "evidence": "23 vs 12 is 1.9 times, shown by the circles."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, East Wharf clinics, spring 2025, per 100 patients."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS financial."
       },
       "header-contrast": {
         "answer": "yes",
@@ -387,30 +243,6 @@
         "answer": "yes",
         "evidence": "Filled circles contiguous from top left: 10+10+3 and 10+2."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; short numbers anyway."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Bold white counts on dark navy."
@@ -435,14 +267,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not UK government."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "No abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White labels on dark navy."
@@ -455,25 +279,9 @@
         "answer": "yes",
         "evidence": "23 vs 12 is 1.9 times, shown by the circles."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, East Wharf clinics, spring 2025, per 100 patients."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS financial."
       },
       "header-contrast": {
         "answer": "yes",
@@ -505,30 +313,6 @@
         "answer": "yes",
         "evidence": "Filled circles contiguous from top left: 10+10+3 and 10+2."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; short numbers anyway."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Bold black counts on white."
@@ -553,14 +337,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not UK government."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "No abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black labels on white."
@@ -573,25 +349,9 @@
         "answer": "yes",
         "evidence": "23 vs 12 is 1.9 times, shown by the circles."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, East Wharf clinics, spring 2025, per 100 patients."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS financial."
       },
       "header-contrast": {
         "answer": "yes",
@@ -623,30 +383,6 @@
         "answer": "yes",
         "evidence": "Filled circles contiguous from top left: 10+10+3 and 10+2."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; short numbers anyway."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Bold near-black counts on near-white."
@@ -671,14 +407,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not UK government."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "No abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black labels on near-white."
@@ -691,30 +419,375 @@
         "answer": "yes",
         "evidence": "23 vs 12 is 1.9 times, shown by the circles."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, East Wharf clinics, spring 2025, per 100 patients."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS financial."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Navy title and slate subtitle on near-white."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:83a3b465b8993a30d30c8a846e7a3aa64afc562662ae5c2ce93111fcba08f1e5",
+    "consulting": "sha256:f0eca07c541155559e3bfb53834097d774950d65cb2ab0393572bec489fd7a3f",
+    "editorial": "sha256:e600e0344ed2036212efe96e858c7701d73ef3ef4469788d0bd588240786eb56",
+    "midnight": "sha256:fecd51f3d6ff5772187e327d53cd6cc21717dc29fc96e273550ec9975b8b567c",
+    "neutral": "sha256:54d92713626ff29bb0c2bdbd4846a2d4dc4bdaa81881c00bb37a2af3bb955680",
+    "technical": "sha256:7b5cc146768aff058dc23d66b8df4ef30b369cbaf40ba5a68b2451fe92be8a12"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:83a3b465b8993a30d30c8a846e7a3aa64afc562662ae5c2ce93111fcba08f1e5",
+      "freshHash": "sha256:83a3b465b8993a30d30c8a846e7a3aa64afc562662ae5c2ce93111fcba08f1e5",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:f0eca07c541155559e3bfb53834097d774950d65cb2ab0393572bec489fd7a3f",
+      "freshHash": "sha256:f0eca07c541155559e3bfb53834097d774950d65cb2ab0393572bec489fd7a3f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:e600e0344ed2036212efe96e858c7701d73ef3ef4469788d0bd588240786eb56",
+      "freshHash": "sha256:e600e0344ed2036212efe96e858c7701d73ef3ef4469788d0bd588240786eb56",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:fecd51f3d6ff5772187e327d53cd6cc21717dc29fc96e273550ec9975b8b567c",
+      "freshHash": "sha256:fecd51f3d6ff5772187e327d53cd6cc21717dc29fc96e273550ec9975b8b567c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:54d92713626ff29bb0c2bdbd4846a2d4dc4bdaa81881c00bb37a2af3bb955680",
+      "freshHash": "sha256:54d92713626ff29bb0c2bdbd4846a2d4dc4bdaa81881c00bb37a2af3bb955680",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:7b5cc146768aff058dc23d66b8df4ef30b369cbaf40ba5a68b2451fe92be8a12",
+      "freshHash": "sha256:7b5cc146768aff058dc23d66b8df4ef30b369cbaf40ba5a68b2451fe92be8a12",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:2000785ce14409e17161b2758a71cc025be1c611a9bcaf136ef5b6034c654b06",
+      "checklist": "sha256:f74355a6a8e1a43a49e043ca40f6dd3da4ebcd3167dfa7bc5275896ea7d8b07a",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; values are two or three digits anyway."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "No abbreviations."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS financial."
+          }
+        },
+        "consulting": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; short numbers anyway."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not UK government."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "No abbreviations."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS financial."
+          }
+        },
+        "editorial": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; short numbers anyway."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not UK government."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "No abbreviations."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS financial."
+          }
+        },
+        "midnight": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; short numbers anyway."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not UK government."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "No abbreviations."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS financial."
+          }
+        },
+        "neutral": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; short numbers anyway."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not UK government."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "No abbreviations."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS financial."
+          }
+        },
+        "technical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; short numbers anyway."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not UK government."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "No abbreviations."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS financial."
+          }
+        }
+      }
+    }
+  ]
 }

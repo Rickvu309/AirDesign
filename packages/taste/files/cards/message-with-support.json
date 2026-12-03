@@ -69,6 +69,7 @@
     {
       "id": "message-support-icons-all",
       "rule": "If icons are used, does every support have one, from one set, and does each support still read without its icon?",
+      "when": "icons",
       "source": {
         "id": "USIL",
         "section": "Icon list: same icon treatment for every item; text carries the meaning"

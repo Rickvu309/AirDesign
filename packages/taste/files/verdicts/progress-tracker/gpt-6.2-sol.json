@@ -1,7 +1,7 @@
 {
   "block": "progress-tracker",
   "definition": "sha256:c9c587e6f112d32cc943e7d9b6711501accbe9ae80cd326848aaa14daa6b0bac",
-  "checklist": "sha256:2de7be761df72746dab793aec672fa3057f4e5babf0d43357912f9e7ae0346b1",
+  "checklist": "sha256:c7872cf286206647702dbafb76c9272614747cd9be8d3241df937ad1da01646a",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -45,25 +45,9 @@
         "answer": "n/a",
         "evidence": "No prose gives a second name for any step."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a progress tracker without a chart."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "There are no chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The line connects steps without bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "There is no UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The labels are plain stage names without technical notation."
       },
       "label-contrast": {
         "answer": "yes",
@@ -107,25 +91,9 @@
         "answer": "n/a",
         "evidence": "There is no separate narration restating the step labels."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The exhibit depicts process steps."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart category appears."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The horizontal marks are connectors."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No UK government chart is present."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The stages use unabridged everyday words."
       },
       "label-contrast": {
         "answer": "yes",
@@ -169,25 +137,9 @@
         "answer": "n/a",
         "evidence": "There is no separate exhibit text rephrasing any named stage."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The picture is a stage tracker."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart categories are shown."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are connecting lines without bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "This is a progress display outside UK government charts."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The stage names are ordinary action words."
       },
       "label-contrast": {
         "answer": "yes",
@@ -231,25 +183,9 @@
         "answer": "n/a",
         "evidence": "No separate text restates an individual stage name."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "There is no chart."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "There are no chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bar appears."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a step tracker."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The action labels are spelled out in plain language."
       },
       "label-contrast": {
         "answer": "yes",
@@ -293,25 +229,9 @@
         "answer": "n/a",
         "evidence": "The caption states position without repeating any stage name."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a tracker outside charts."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "There are no chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The strokes connect marks without encoding bar values."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "There is no UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The stage labels use ordinary words."
       },
       "label-contrast": {
         "answer": "yes",
@@ -355,30 +275,183 @@
         "answer": "n/a",
         "evidence": "No prose uses alternate names for the tracker steps."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "No chart label appears."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The exhibit contains no chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars appear."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a process tracker."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The display gives unabridged everyday stage names."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Navy stage names and slate statuses contrast with pale gray, and the white 3 sits on dark blue."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:ece2b62b562532e91476973e9f1ac76a847aba20c9d94662aa01032b09876d4e",
+    "consulting": "sha256:610f2c52ba507026aa0b02f11df6139f76a3afaa893554504cac1ac37aed714d",
+    "editorial": "sha256:6f9ea7c7072f287cd9e993bc6ba6e9b7405cfc0d7dc2122890985c4b8cadceb3",
+    "midnight": "sha256:4ca1dfd101bed6a514ddde5f4484010bda852d0523fbccef8e574bc510d197a4",
+    "neutral": "sha256:b9766005da548d65e64ef84bf5f449be9b64516760120370f8ce41d60a6aa716",
+    "technical": "sha256:27383b97240b7e182c815059e1e0a548f9284ff620ff03ad040a5d308944cce4"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:ece2b62b562532e91476973e9f1ac76a847aba20c9d94662aa01032b09876d4e",
+      "freshHash": "sha256:ece2b62b562532e91476973e9f1ac76a847aba20c9d94662aa01032b09876d4e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:610f2c52ba507026aa0b02f11df6139f76a3afaa893554504cac1ac37aed714d",
+      "freshHash": "sha256:610f2c52ba507026aa0b02f11df6139f76a3afaa893554504cac1ac37aed714d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:b5352c1f4b0eccd3f459675164229a26e0f28d0d4158019c43d688745bd1d01e",
+      "freshHash": "sha256:6f9ea7c7072f287cd9e993bc6ba6e9b7405cfc0d7dc2122890985c4b8cadceb3",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "midnight": {
+      "judgedHash": "sha256:19ab885d247dd9c21441ffb164f648e08a70e9993e4a3abeacaa3033c4b1ec37",
+      "freshHash": "sha256:4ca1dfd101bed6a514ddde5f4484010bda852d0523fbccef8e574bc510d197a4",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 13
+    },
+    "neutral": {
+      "judgedHash": "sha256:57425b0a5304ec8286c94b44d1a277892128cdf4d17318c4be5144ea2adcd144",
+      "freshHash": "sha256:b9766005da548d65e64ef84bf5f449be9b64516760120370f8ce41d60a6aa716",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    },
+    "technical": {
+      "judgedHash": "sha256:27383b97240b7e182c815059e1e0a548f9284ff620ff03ad040a5d308944cce4",
+      "freshHash": "sha256:27383b97240b7e182c815059e1e0a548f9284ff620ff03ad040a5d308944cce4",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:c9c587e6f112d32cc943e7d9b6711501accbe9ae80cd326848aaa14daa6b0bac",
+      "checklist": "sha256:2de7be761df72746dab793aec672fa3057f4e5babf0d43357912f9e7ae0346b1",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a progress tracker without a chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There are no chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "There is no UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The labels are plain stage names without technical notation."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The exhibit depicts process steps."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart category appears."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No UK government chart is present."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The stages use unabridged everyday words."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The picture is a stage tracker."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart categories are shown."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "This is a progress display outside UK government charts."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The stage names are ordinary action words."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "There is no chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There are no chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a step tracker."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The action labels are spelled out in plain language."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a tracker outside charts."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There are no chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "There is no UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The stage labels use ordinary words."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "No chart label appears."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The exhibit contains no chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a process tracker."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The display gives unabridged everyday stage names."
+          }
+        }
+      }
+    }
+  ]
 }

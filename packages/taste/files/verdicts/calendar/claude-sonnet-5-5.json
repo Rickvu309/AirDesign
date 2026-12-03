@@ -1,7 +1,7 @@
 {
   "block": "calendar",
   "definition": "sha256:c7627339dd246dbd8c543fccd30ea9343618df8a293bb19d475b7a580d466343",
-  "checklist": "sha256:6ee32ddcbba8cd9ea7f0cf2852460db40dd38ebfb59a37ec35cd8b383b44f4fe",
+  "checklist": "sha256:e4394a292cd3a9d7f32f4c199e83c3609d835be76cd16b493e3fa9ded54528a7",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -41,53 +41,17 @@
         "answer": "yes",
         "evidence": "'Book drive' is worded identically in the cells and the footnote."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only standard weekday and month abbreviations (Mon, Sep)."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Blue 'Book drive' (about 6:1) and dark text on pale grey cells; footnote slate on white."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "Not a UK government demonstration table."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS table."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No comparable numeric values."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimals."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Cells are separated by thin white gutters, with no empty spacer rows or columns."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute exhibit."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -127,53 +91,17 @@
         "answer": "yes",
         "evidence": "'Book drive' matches in cells and footnote."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not UK government."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Standard weekday and month abbreviations only."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Bright blue event text on light grey about 5:1; dark text elsewhere."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "Not a UK government table."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS table."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No comparable numbers."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimals."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Thin gutters only."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Not Urban Institute."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -213,53 +141,17 @@
         "answer": "yes",
         "evidence": "'Book drive' same in cells and footnote."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not UK government."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Standard abbreviations only."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Rust text on beige cells about 5:1; dark text elsewhere."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "Not a UK government table."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS table."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No comparable numbers."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimals."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Thin gutters only."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Not Urban Institute."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -299,53 +191,17 @@
         "answer": "yes",
         "evidence": "'Book drive' consistent."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not UK government."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Standard abbreviations only."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light blue and white text on dark navy cells; footnote grey-blue about 5:1."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "Not a UK government table."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS table."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No comparable numbers."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimals."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Thin gutters only."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Not Urban Institute."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -385,53 +241,17 @@
         "answer": "yes",
         "evidence": "'Book drive' consistent."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not UK government."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Standard abbreviations only."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Blue event text on pale grey about 5.5:1."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "Not a UK government table."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS table."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No comparable numbers."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimals."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Thin gutters only."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Not Urban Institute."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -471,58 +291,311 @@
         "answer": "yes",
         "evidence": "'Book drive' consistent."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not UK government."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Standard abbreviations only."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Navy-blue event text on pale blue-grey about 7:1."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "Not a UK government table."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS table."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No comparable numbers."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimals."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Thin gutters only."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Not Urban Institute."
       },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Dark dates on pale blue-grey cells."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:448044137dab63ca9db11bee050d33ab9332a560195f37a062b96d2cbcb31c6a",
+    "consulting": "sha256:bd158939c79d8800d6d77359a9573bd0bf9f37213f8fff70f9f5d530fa0d5a9b",
+    "editorial": "sha256:74579052c08992592b0c1764b6fe420957c23fc5c1baa3c2e99818057daf2293",
+    "midnight": "sha256:5916957788416f0c3112232ba1c750b48499c1baea66733281112aa22bc591c3",
+    "neutral": "sha256:f8a38acf89e1f2cc514f74ee7615b7cfadb15e8714ce081048843c218c9c5021",
+    "technical": "sha256:7f21028486309352e06a51155aa8bf53e1bbff4a9ed451d7a25abe147a201526"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:448044137dab63ca9db11bee050d33ab9332a560195f37a062b96d2cbcb31c6a",
+      "freshHash": "sha256:448044137dab63ca9db11bee050d33ab9332a560195f37a062b96d2cbcb31c6a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:bd158939c79d8800d6d77359a9573bd0bf9f37213f8fff70f9f5d530fa0d5a9b",
+      "freshHash": "sha256:bd158939c79d8800d6d77359a9573bd0bf9f37213f8fff70f9f5d530fa0d5a9b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:74579052c08992592b0c1764b6fe420957c23fc5c1baa3c2e99818057daf2293",
+      "freshHash": "sha256:74579052c08992592b0c1764b6fe420957c23fc5c1baa3c2e99818057daf2293",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:e91699290111668153e3624e5bc9ac52081ecb73aa1498d503a18f4cffda568f",
+      "freshHash": "sha256:5916957788416f0c3112232ba1c750b48499c1baea66733281112aa22bc591c3",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 4
+    },
+    "neutral": {
+      "judgedHash": "sha256:f8a38acf89e1f2cc514f74ee7615b7cfadb15e8714ce081048843c218c9c5021",
+      "freshHash": "sha256:f8a38acf89e1f2cc514f74ee7615b7cfadb15e8714ce081048843c218c9c5021",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:7f21028486309352e06a51155aa8bf53e1bbff4a9ed451d7a25abe147a201526",
+      "freshHash": "sha256:7f21028486309352e06a51155aa8bf53e1bbff4a9ed451d7a25abe147a201526",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:c7627339dd246dbd8c543fccd30ea9343618df8a293bb19d475b7a580d466343",
+      "checklist": "sha256:6ee32ddcbba8cd9ea7f0cf2852460db40dd38ebfb59a37ec35cd8b383b44f4fe",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only standard weekday and month abbreviations (Mon, Sep)."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "Not a UK government demonstration table."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS table."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No comparable numeric values."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimals."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute exhibit."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not UK government."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Standard weekday and month abbreviations only."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "Not a UK government table."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS table."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No comparable numbers."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimals."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Not Urban Institute."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not UK government."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Standard abbreviations only."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "Not a UK government table."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS table."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No comparable numbers."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimals."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Not Urban Institute."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not UK government."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Standard abbreviations only."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "Not a UK government table."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS table."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No comparable numbers."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimals."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Not Urban Institute."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not UK government."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Standard abbreviations only."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "Not a UK government table."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS table."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No comparable numbers."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimals."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Not Urban Institute."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not UK government."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Standard abbreviations only."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "Not a UK government table."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS table."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No comparable numbers."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimals."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Not Urban Institute."
+          }
+        }
+      }
+    }
+  ]
 }

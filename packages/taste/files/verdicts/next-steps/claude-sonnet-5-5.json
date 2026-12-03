@@ -1,7 +1,7 @@
 {
   "block": "next-steps",
   "definition": "sha256:e5531d649964e21c54b56fb5658e2f86c8b0724cac7a13a48da26572d66bd9c7",
-  "checklist": "sha256:2f24c25c130e816480cb4f269f3102ca1b78f2127dd52eb2c96363bb8a79223b",
+  "checklist": "sha256:6d4f48483b1800a83a9f53a7f9f6cfd7122e2f3a720a7aae6c315cbd4b6756f7",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -41,25 +41,9 @@
         "answer": "yes",
         "evidence": "Plain terms such as staffing agencies and country manager; no conflicting wording."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names; Owner to be agreed fits on one line."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars here; owner names are right-aligned in a tidy column."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations other than standard month names."
       },
       "label-contrast": {
         "answer": "yes",
@@ -81,10 +65,6 @@
         "answer": "yes",
         "evidence": "Heading Five steps set up the Benelux launch by March introduces the list."
       },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Every item is a short single clause."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "No trailing commas, semicolons or conjunctions on any item."
@@ -96,34 +76,6 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Item text, muted sub-point and dates all read clearly on white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold heading sits above the list."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The heading states what the five steps achieve, set up Benelux launch by March."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The title is eight words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key information, Five steps set up the Benelux launch, comes first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle is used and this is not a statistical chart."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so it does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit, so it does not apply."
       },
       "header-contrast": {
         "answer": "yes",
@@ -163,25 +115,9 @@
         "answer": "yes",
         "evidence": "Wording is plain and consistent across steps."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category label needs shortening."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars; owner names are right-aligned in a clean column."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "List and owner labels are sans serif (only the title is serif)."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -203,10 +139,6 @@
         "answer": "yes",
         "evidence": "A serif heading, Five steps set up the Benelux launch by March, leads in."
       },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each item is one short clause."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "No trailing punctuation or conjunctions."
@@ -218,34 +150,6 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Grey sub-point and dates are legible on white, above 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A serif title is at the top of the block."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The title says what the steps accomplish: the Benelux launch set up by March."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Eight words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with Five steps set up the Benelux launch, the key point."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle, and not a statistical chart."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -285,25 +189,9 @@
         "answer": "yes",
         "evidence": "Plain terms throughout, no conflicting names for the same thing."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars; owner names share a right edge anyway."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are sans serif; only the title uses serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations other than months."
       },
       "label-contrast": {
         "answer": "yes",
@@ -325,10 +213,6 @@
         "answer": "yes",
         "evidence": "The serif title introduces the list."
       },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each item is a brief clause."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "No trailing commas, semicolons or conjunctions."
@@ -340,34 +224,6 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "The muted brown-grey sub-point on cream still looks above 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Serif title at top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states the outcome, the Benelux launch set up by March."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Eight words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key information comes first in the title."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle; not a statistical chart."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -407,25 +263,9 @@
         "answer": "yes",
         "evidence": "Wording is plain and consistent."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Nothing long enough to need shortening."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars; owner column is right-aligned."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All labels are sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No new abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -447,10 +287,6 @@
         "answer": "yes",
         "evidence": "The heading above the list introduces it."
       },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each item is one short clause."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "No trailing punctuation."
@@ -462,34 +298,6 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "The dimmer blue-grey sub-point and dates remain legible on navy, well over 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold white title at top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title names the result: Benelux launch set up by March."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Eight words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Starts with Five steps set up the Benelux launch."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle; not a statistical chart."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -529,25 +337,9 @@
         "answer": "yes",
         "evidence": "Plain wording that matches across rows."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category to shorten."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars; owner labels end on a shared right edge."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None beyond month names."
       },
       "label-contrast": {
         "answer": "yes",
@@ -569,10 +361,6 @@
         "answer": "yes",
         "evidence": "A heading introduces the steps."
       },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each item is one short clause."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "No trailing commas or conjunctions."
@@ -584,34 +372,6 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Grey sub-point and dates are readable on white above 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "States the point: Benelux launch set up by March."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Eight words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key information leads the title."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle; not a statistical chart."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -651,25 +411,9 @@
         "answer": "yes",
         "evidence": "Plain, consistent terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category needs shortening."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars; owners are right-aligned together."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All text is sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -691,10 +435,6 @@
         "answer": "yes",
         "evidence": "A bold heading introduces the list."
       },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each item is a single short clause."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "No trailing punctuation."
@@ -707,38 +447,371 @@
         "answer": "yes",
         "evidence": "Slate sub-point and dates on the pale ground remain above 4.5:1."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title above the steps."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states the result, the Benelux launch set up by March."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Eight words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key information first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle; not a statistical chart."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy title on a near-white background."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:6565a79edea7a74e53bc268bc70a318d9aa0534621f17f3bb5bb2fe8df7656b3",
+    "consulting": "sha256:bd33b4ca786f1fb56e9dc34d5e7414a9ab6b421da2a12b220a7719244dcea544",
+    "editorial": "sha256:f33a0320e697013e320adbb36c8741e25aa79aab0016c972622fc50a4e1970d8",
+    "midnight": "sha256:b652aa50c942bbbb0a7746d70f0e94535f3130a0bb6e89878642f7fe07f73987",
+    "neutral": "sha256:71228928f70a2c0a981e7ad528550b922ce0dadd73abe4dbf551bcaa77f0beac",
+    "technical": "sha256:72a95e9f9a67621063cb41818daa7e5df3ff36498094aa608843fc02b9a3d749"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:87ec01940ada787909104a1d85c7735fe975ae7b80ab6996c9c9e5856ddbc172",
+      "freshHash": "sha256:6565a79edea7a74e53bc268bc70a318d9aa0534621f17f3bb5bb2fe8df7656b3",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "consulting": {
+      "judgedHash": "sha256:98a5d1fa99cd2d9183b1fd23fe3c49c0f884ae8fede287f5f1ecc1ead4891c4f",
+      "freshHash": "sha256:bd33b4ca786f1fb56e9dc34d5e7414a9ab6b421da2a12b220a7719244dcea544",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    },
+    "editorial": {
+      "judgedHash": "sha256:87318a1278017de0d497ccaf8bbc64ac6bc5622713bac9145427d02951254967",
+      "freshHash": "sha256:f33a0320e697013e320adbb36c8741e25aa79aab0016c972622fc50a4e1970d8",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "midnight": {
+      "judgedHash": "sha256:97b7ed26d9b42b313effd5c60930babda2c76a7103b19f37de7e634043f361bf",
+      "freshHash": "sha256:b652aa50c942bbbb0a7746d70f0e94535f3130a0bb6e89878642f7fe07f73987",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    },
+    "neutral": {
+      "judgedHash": "sha256:1eefb919a360b1b5b750f0e2b7d4f3a2e9534f8701a19ead060dea4ee3a8d676",
+      "freshHash": "sha256:71228928f70a2c0a981e7ad528550b922ce0dadd73abe4dbf551bcaa77f0beac",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "technical": {
+      "judgedHash": "sha256:d2cd6f7280c17d79f64c198f9e8873cdfc93a4592b002df96b36259a7a4ab77e",
+      "freshHash": "sha256:72a95e9f9a67621063cb41818daa7e5df3ff36498094aa608843fc02b9a3d749",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:e5531d649964e21c54b56fb5658e2f86c8b0724cac7a13a48da26572d66bd9c7",
+      "checklist": "sha256:2f24c25c130e816480cb4f269f3102ca1b78f2127dd52eb2c96363bb8a79223b",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names; Owner to be agreed fits on one line."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Labels are sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations other than standard month names."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Every item is a short single clause."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold heading sits above the list."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The heading states what the five steps achieve, set up Benelux launch by March."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The title is eight words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Key information, Five steps set up the Benelux launch, comes first."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle is used and this is not a statistical chart."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram, so it does not apply."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit, so it does not apply."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category label needs shortening."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "List and owner labels are sans serif (only the title is serif)."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No invented abbreviations."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each item is one short clause."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A serif title is at the top of the block."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The title says what the steps accomplish: the Benelux launch set up by March."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Eight words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with Five steps set up the Benelux launch, the key point."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle, and not a statistical chart."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Labels are sans serif; only the title uses serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations other than months."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each item is a brief clause."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Serif title at top."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states the outcome, the Benelux launch set up by March."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Eight words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Key information comes first in the title."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle; not a statistical chart."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Nothing long enough to need shortening."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "All labels are sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No new abbreviations."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each item is one short clause."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold white title at top."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title names the result: Benelux launch set up by March."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Eight words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Starts with Five steps set up the Benelux launch."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle; not a statistical chart."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category to shorten."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif throughout."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "None beyond month names."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each item is one short clause."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title at top."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "States the point: Benelux launch set up by March."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Eight words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Key information leads the title."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle; not a statistical chart."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category needs shortening."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "All text is sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No invented abbreviations."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each item is a single short clause."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title above the steps."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states the result, the Benelux launch set up by March."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Eight words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Key information first."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle; not a statistical chart."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          }
+        }
+      }
+    }
+  ]
 }

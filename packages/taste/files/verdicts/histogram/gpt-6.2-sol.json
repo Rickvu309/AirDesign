@@ -1,7 +1,7 @@
 {
   "block": "histogram",
   "definition": "sha256:3e5e5e4901773271f6827cae3dad54e781a869af9be0dd07042e7b14eb6fa03b",
-  "checklist": "sha256:0d4053c4eb59a967b0432d81dc35a371229cd72195a149c4b65d60ac2c9d98c6",
+  "checklist": "sha256:5fe5bf857b3c37d98d47d2aeeeaa7113df31c6a62b179cf43406fcbc60ed14c4",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -37,30 +37,6 @@
         "answer": "yes",
         "evidence": "The finding concerns the right tail of time to payment."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The bars are vertical."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "This is a finding-led histogram with no IBCS framing."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No IBCS variances are plotted."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There is no line series."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The exhibit has no IBCS framing."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The display is a claims histogram without IBCS framing."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "All percentages are dark on white above the bars."
@@ -85,14 +61,6 @@
         "answer": "n/a",
         "evidence": "The chart has vertical columns."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The data are an AirDesign illustration."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The plain-language claims finding is for general readers."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark slate ticks and axis text are on white."
@@ -105,49 +73,17 @@
         "answer": "yes",
         "evidence": "The three highlighted tail bins add to 14% (6% + 4% + 4%)."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The exhibit has no visible ONS framing."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The chart is identified as an AirDesign illustration."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle gives the share of home insurance claims paid and FY26."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "This is a statistical histogram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a claims distribution without IBCS framing."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark headline and slate subtitle are on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The source is an illustrative AirDesign exhibit."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source names AirDesign’s home insurance claim payment times for FY26."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The data are illustrative."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "No ONS identification is visible."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The exhibit is attributed to AirDesign."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -183,30 +119,6 @@
         "answer": "yes",
         "evidence": "The headline quantifies a payment-time tail."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The exhibit contains no horizontal bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The plotted columns form an illustrative histogram without IBCS framing."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks are shown."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "This is a histogram."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No IBCS presentation is identified."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The chart is not framed as IBCS."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "The percentages above both grey and blue columns are dark on white."
@@ -231,14 +143,6 @@
         "answer": "n/a",
         "evidence": "There are no horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "AirDesign provides the illustrative data."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The labels accompany an ordinary-language insurance finding."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Everything from the 16+ edge to the axis title is dark grey on white."
@@ -251,49 +155,17 @@
         "answer": "yes",
         "evidence": "The 12–14, 14–16 and 16+ shares add to 14%."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "There is no ONS identification."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The source identifies the data as an AirDesign illustration."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle specifies share, the type of claims and FY26."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "This is a quantitative payment distribution."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS presentation on the chart."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The bold headline and darker grey subtitle sit on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The slide credits an illustrative AirDesign example."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The agency line identifies AirDesign’s FY26 home insurance claim payment times."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The series is sourced to AirDesign and marked illustrative."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The chart is not identified as ONS."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "No ONS standalone exhibit is indicated."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -329,30 +201,6 @@
         "answer": "yes",
         "evidence": "The headline singles out the share taking at least 12 weeks."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "There are vertical columns only."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "This claims histogram has no IBCS framing."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No IBCS variance marks are drawn."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There is no line in the histogram."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The exhibit has no IBCS presentation."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The chart is an illustrative distribution without IBCS framing."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "The column-top percentages are dark on cream."
@@ -377,14 +225,6 @@
         "answer": "n/a",
         "evidence": "The marks are columns."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The source is an AirDesign illustration."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The claim about payment time is worded for general readers."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The axis caption and numbers appear in dark brown-grey on cream."
@@ -397,49 +237,17 @@
         "answer": "yes",
         "evidence": "The three rust labels are 6%, 4% and 4%, totaling the headline’s 14%."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "There is no ONS identification on the slide."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The chart credits illustrative data from AirDesign."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle gives home insurance claims paid, share in percent, and FY26."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exhibit plots a distribution."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title is a general-audience finding on a histogram."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark title and brown-grey subtitle stand out on cream."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The attribution identifies the contents as an AirDesign illustration."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The footer names the AirDesign home insurance claim payment times and FY26."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The source calls the data illustrative."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "No ONS setting is identified."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The standalone chart credits AirDesign."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -475,30 +283,6 @@
         "answer": "yes",
         "evidence": "The highlighted finding measures the longer-payment tail."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The exhibit is an illustrative histogram with no IBCS framing."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No IBCS variance symbol appears."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The chart has no line series."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The chart is not identified as IBCS."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "This is a share histogram without IBCS framing."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "The white percentages are against navy above the bars."
@@ -523,14 +307,6 @@
         "answer": "n/a",
         "evidence": "The chart uses vertical columns."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The figure credits illustrative AirDesign data."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The chart presents a plainly worded consumer insurance finding."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The pale slate labels stand out against navy."
@@ -543,49 +319,17 @@
         "answer": "yes",
         "evidence": "The blue tail sums to 14% with bars labelled 6%, 4% and 4%."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "There is no ONS identity visible."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The exhibit identifies illustrative AirDesign data."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle names the percent share of home insurance claims paid during FY26."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a statistical distribution."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "No IBCS title convention is identified."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White and light slate header text sits on navy."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The footer identifies an AirDesign illustration."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The footer gives the data owner, home insurance claim payment times and FY26."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The data are marked illustrative."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The chart is not identified as ONS."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "No ONS standalone chart context is visible."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -621,30 +365,6 @@
         "answer": "yes",
         "evidence": "The message is about the share of claims in the long-payment tail."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The chart draws columns instead of horizontal bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The claims histogram has no IBCS framing."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance mark is present."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There is no connected line."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS framing on the exhibit."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The exhibit is not presented as IBCS."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "The black percentages contrast with white above the columns."
@@ -669,14 +389,6 @@
         "answer": "n/a",
         "evidence": "There are no horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The source names AirDesign’s illustration."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The insurance headline addresses general readers."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The dark axis text stands out against white."
@@ -689,49 +401,17 @@
         "answer": "yes",
         "evidence": "The blue tail’s 6%, 4% and 4% make the stated 14%."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No ONS context is visible."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The source line identifies an AirDesign chart."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle names the FY26 time frame and share of home insurance claims paid."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The slide shows a histogram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The format is a finding-led histogram without IBCS framing."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark headline and muted dark subtitle contrast with white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The credit identifies AirDesign’s illustrative data."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source names home insurance claim payment times from AirDesign in FY26."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The data are illustrative."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "There is no ONS identity."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The exhibit is sourced to AirDesign."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -767,30 +447,6 @@
         "answer": "yes",
         "evidence": "The finding is the long tail of time to payment."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "This chart is presented as a claims histogram without IBCS framing."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No IBCS variance mark is shown."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The chart plots bars and no line."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The chart has no IBCS presentation."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The shares are presented in a standalone histogram without IBCS framing."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Dark percentages sit above the bars on pale blue-grey."
@@ -815,14 +471,6 @@
         "answer": "n/a",
         "evidence": "The plot has vertical columns."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "This is an AirDesign illustrative histogram."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The plain-language headline and share labels are for general readers."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark slate axis labels are set on pale blue-grey."
@@ -835,54 +483,479 @@
         "answer": "yes",
         "evidence": "The three navy columns add to 14% (6% + 4% + 4%)."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The chart has no visible ONS framing."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The figure credits AirDesign’s illustrative example."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle gives the percentage share, home insurance claims and FY26."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "This is a statistical chart."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS framing for the claims histogram."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Navy and slate title text are legible against the pale background."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The source identifies an AirDesign illustration."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "AirDesign’s home insurance claim payment times and FY26 are specified."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The source is illustrative."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "No ONS chart is identified."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The slide has no ONS identification."
       },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "The dark slate footer contrasts with pale blue-grey."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:e67d1b431092b08fd6b7ce77be5b7e0503332145f57d6fb19e6f231d9bc4b5dc",
+    "consulting": "sha256:c84779541b7b13185606c8aac5bda54948a2df601369c36d31332bfa434d533e",
+    "editorial": "sha256:3da4f863fc35880afd2b55596699ad82f85b93a04c3ee30d4a85ba2bdfd33517",
+    "midnight": "sha256:99256da4381fbd7d5396f839bce181141bd975be4ed0a734d17905039938c026",
+    "neutral": "sha256:5d6a4e5d2110d2de41721b34249105f9c58f85839db71f64b293dd84304ad93e",
+    "technical": "sha256:924398413fc5f9fb8c324bd4eeedeebda3fa3bfc86bb5d5cef6ea82e3a64148a"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:28ea870a2dce2510888859aac9b1022cb8fa4eac02a2c41fb32a9a5a5ccb72e3",
+      "freshHash": "sha256:e67d1b431092b08fd6b7ce77be5b7e0503332145f57d6fb19e6f231d9bc4b5dc",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    },
+    "consulting": {
+      "judgedHash": "sha256:b03787948448d6b6dd8f842bd1cda8b9eaed2c5b9cd9a8ed5ae8367d6a1c883b",
+      "freshHash": "sha256:c84779541b7b13185606c8aac5bda54948a2df601369c36d31332bfa434d533e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    },
+    "editorial": {
+      "judgedHash": "sha256:d2e05a238b0eaafc2b49fe304a1f93891ee54b3825094f880e41eed479c47991",
+      "freshHash": "sha256:3da4f863fc35880afd2b55596699ad82f85b93a04c3ee30d4a85ba2bdfd33517",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "midnight": {
+      "judgedHash": "sha256:a8c0b1650b146569c8d963a5ef7b7f463650b7bc0ab12cad636ff7b473c7c834",
+      "freshHash": "sha256:99256da4381fbd7d5396f839bce181141bd975be4ed0a734d17905039938c026",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    },
+    "neutral": {
+      "judgedHash": "sha256:439c2ebd4f6e7234320887aad076c64cb03ab797b916005b6c15b84b605c5244",
+      "freshHash": "sha256:5d6a4e5d2110d2de41721b34249105f9c58f85839db71f64b293dd84304ad93e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    },
+    "technical": {
+      "judgedHash": "sha256:3668db64acc2b94c0ba6b4a1c77dcf6754ee562a4966fc1db121f24ddb16d374",
+      "freshHash": "sha256:924398413fc5f9fb8c324bd4eeedeebda3fa3bfc86bb5d5cef6ea82e3a64148a",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00038580246913580245,
+      "maxChannelDelta": 26
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:3e5e5e4901773271f6827cae3dad54e781a869af9be0dd07042e7b14eb6fa03b",
+      "checklist": "sha256:0d4053c4eb59a967b0432d81dc35a371229cd72195a149c4b65d60ac2c9d98c6",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The bars are vertical."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "This is a finding-led histogram with no IBCS framing."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No IBCS variances are plotted."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no line series."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no IBCS framing."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The display is a claims histogram without IBCS framing."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The data are an AirDesign illustration."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The plain-language claims finding is for general readers."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no visible ONS framing."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The chart is identified as an AirDesign illustration."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "This is a statistical histogram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a claims distribution without IBCS framing."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The source is an illustrative AirDesign exhibit."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The data are illustrative."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "No ONS identification is visible."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The exhibit is attributed to AirDesign."
+          }
+        },
+        "consulting": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The exhibit contains no horizontal bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The plotted columns form an illustrative histogram without IBCS framing."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks are shown."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "This is a histogram."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No IBCS presentation is identified."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The chart is not framed as IBCS."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "AirDesign provides the illustrative data."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The labels accompany an ordinary-language insurance finding."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "There is no ONS identification."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The source identifies the data as an AirDesign illustration."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "This is a quantitative payment distribution."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS presentation on the chart."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The slide credits an illustrative AirDesign example."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The series is sourced to AirDesign and marked illustrative."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The chart is not identified as ONS."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "No ONS standalone exhibit is indicated."
+          }
+        },
+        "editorial": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "There are vertical columns only."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "This claims histogram has no IBCS framing."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No IBCS variance marks are drawn."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no line in the histogram."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no IBCS presentation."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The chart is an illustrative distribution without IBCS framing."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The source is an AirDesign illustration."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The claim about payment time is worded for general readers."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "There is no ONS identification on the slide."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The chart credits illustrative data from AirDesign."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The exhibit plots a distribution."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title is a general-audience finding on a histogram."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The attribution identifies the contents as an AirDesign illustration."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The source calls the data illustrative."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "No ONS setting is identified."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The standalone chart credits AirDesign."
+          }
+        },
+        "midnight": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The exhibit is an illustrative histogram with no IBCS framing."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No IBCS variance symbol appears."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The chart has no line series."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The chart is not identified as IBCS."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "This is a share histogram without IBCS framing."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The figure credits illustrative AirDesign data."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The chart presents a plainly worded consumer insurance finding."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "There is no ONS identity visible."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The exhibit identifies illustrative AirDesign data."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a statistical distribution."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "No IBCS title convention is identified."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The footer identifies an AirDesign illustration."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The data are marked illustrative."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The chart is not identified as ONS."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "No ONS standalone chart context is visible."
+          }
+        },
+        "neutral": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The chart draws columns instead of horizontal bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The claims histogram has no IBCS framing."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance mark is present."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no connected line."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS framing on the exhibit."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The exhibit is not presented as IBCS."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The source names AirDesign’s illustration."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The insurance headline addresses general readers."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "No ONS context is visible."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The source line identifies an AirDesign chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The slide shows a histogram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The format is a finding-led histogram without IBCS framing."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The credit identifies AirDesign’s illustrative data."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The data are illustrative."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "There is no ONS identity."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The exhibit is sourced to AirDesign."
+          }
+        },
+        "technical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "This chart is presented as a claims histogram without IBCS framing."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No IBCS variance mark is shown."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The chart plots bars and no line."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The chart has no IBCS presentation."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The shares are presented in a standalone histogram without IBCS framing."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "This is an AirDesign illustrative histogram."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The plain-language headline and share labels are for general readers."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The chart has no visible ONS framing."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The figure credits AirDesign’s illustrative example."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "This is a statistical chart."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS framing for the claims histogram."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The source identifies an AirDesign illustration."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The source is illustrative."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "No ONS chart is identified."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The slide has no ONS identification."
+          }
+        }
+      }
+    }
+  ]
 }

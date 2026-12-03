@@ -1,7 +1,7 @@
 {
   "block": "takeaways",
   "definition": "sha256:9e0e29ad0bf84701d30003232115408e946d32b65141bb13bba3fd20320a1df8",
-  "checklist": "sha256:a5270213694670ad6fdadc069bcb593255e4cbc35c6759c0b2818a69e89c4456",
+  "checklist": "sha256:ff30bfefff71fb28a519f1ed0a105e8a49c7808575f408d67506629bbacb0901",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -37,34 +37,6 @@
         "answer": "yes",
         "evidence": "The block ends with the annual store profit fact on the same light ground, with no 'So what' label or dark box."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The heading introduces four written findings. No statistical chart is present."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The opening headline summarizes a takeaway list without an accompanying chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The headline sits above four bulleted conclusions, with no ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The slide has no title belonging to an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "Numbers about footfall, costs and profit appear in the list text. There is no statistical chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The four rows contain market and investment findings, with no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The economic figures are support for the store-opening findings. No IBCS exhibit is shown."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The heading about four findings is rendered in dark slate on the nearly white canvas."
@@ -84,10 +56,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "'Four findings support opening 40 stores in Benelux' introduces the list before the first rule."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "This takeaway layout uses styled leads and separate support lines, with no GOV.UK-style list."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -131,34 +99,6 @@
         "answer": "yes",
         "evidence": "The row about payback ends the list on the white canvas. The block has no 'So what' label or boxed takeaway."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The slide shows a headline over a list of findings, with no statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The headline names what the written findings support. There is no chart exhibit."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The bold title introduces four textual findings without an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The title belongs to the findings list and there is no ONS chart to assess."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The text beneath each lead supports that row and the slide contains no statistical chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Each horizontal band is a conclusion and support. There is no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The payback and costs are narrative findings and the heading is outside any IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The large bold heading is very dark navy on the light canvas."
@@ -178,10 +118,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The heading says that four findings support opening 40 stores in Benelux and precedes the first bullet."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The slide is an executive takeaway list with bold conclusions and support, without GOV.UK list styling."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -225,34 +161,6 @@
         "answer": "yes",
         "evidence": "The slide ends with the fourth supporting line on cream. No 'So what' label or additional dark box appears."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "There is a heading for the cream takeaway list and no statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The heading synthesizes four written findings without a chart underneath it."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The text heads four summary rows and the slide contains no ONS chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "There is no ONS-style chart title visible above or within the four findings."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The block includes row-level supporting facts and has no statistical chart or chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The slide shows four horizontal takeaway rows, with no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The finance figures appear as evidence within a findings list, with no IBCS exhibit title."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The heading uses a very dark warm foreground across a pale cream background."
@@ -272,10 +180,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The bold line about four findings introducing the Benelux expansion appears directly above the first divider."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The ruled editorial layout is a takeaway block and uses no GOV.UK-style bullet list."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -319,34 +223,6 @@
         "answer": "yes",
         "evidence": "The $6.5M annual profit support line is the last content. The dark canvas is continuous and there is no extra box or label."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The heading introduces a text summary of four findings and the slide has no statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The headline summarizes four bullets about expansion with no chart exhibit."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The heading describes the findings list and has no associated ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "There is no ONS chart title in the dark takeaway layout."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The footfall, rent, share and profit lines sit under individual conclusions. No statistical chart subtitle is present."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The slide has only a heading and four text rows, with no C4 architecture diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The last row states payback and annual profit as takeaways. The slide contains no IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The summary heading is near-white and bold on the deep navy background."
@@ -366,10 +242,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The white heading states what the four findings support before introducing the first bullet."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The four entries are takeaway rows with separate support, with no GOV.UK-style list in the exhibit."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -413,34 +285,6 @@
         "answer": "yes",
         "evidence": "Below the final annual profit line the canvas is blank, with no added takeaway box or 'So what' label."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The heading introduces a findings list on a white slide and there is no statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The headline states the expansion supported by the list. There is no finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The heading sits over four prose takeaways. No ONS chart appears."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The only heading is for the four takeaway rows, with no ONS-style title in sight."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The gray fact lines support individual takeaways. No chart subtitle appears."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The ruled rows present written points without a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Budget and payback are embedded in a store expansion summary without an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The heading is bold near-black on a near-white ground."
@@ -460,10 +304,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The heading promises four findings in support of opening 40 Benelux stores before the four rows."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "This is a findings summary with supporting lines and no GOV.UK-style bullet list."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -507,34 +347,6 @@
         "answer": "yes",
         "evidence": "The annual profit text ends the block on a continuous light blue-gray field, with no 'So what' label or dark box."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The slide has a heading and four written findings with no statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The headline synthesizes the four written points without a finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The line above the first rule heads a takeaway list. There is no ONS chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "There is no ONS-style chart title in the single-column summary."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The quantitative evidence is written into the rows and no statistical chart subtitle appears."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The four text bands contain no C4 architecture diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The heading introduces research findings with financial evidence in the rows. There is no IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark navy heading stands against a very light blue-gray ground."
@@ -555,10 +367,6 @@
         "answer": "yes",
         "evidence": "The heading explicitly introduces the four findings about opening stores in Benelux."
       },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The findings are styled as larger leads with subordinate support text, with no GOV.UK-style list."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "The leads and their supporting lines finish without any terminal semicolons, commas or conjunctions."
@@ -572,5 +380,270 @@
         "evidence": "The navy leads and darker blue-gray supports contrast with the very light blue-gray canvas."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:9ce1f27fd6c35da0f88d7e571faac0a25f87f42e0222c3c014cedeb8d60cb247",
+    "consulting": "sha256:c8bcedc27c848ad1baf23ec05126310d434e852e71ce92b6acaae6f29856f147",
+    "editorial": "sha256:3074ca258d2148064ec984b3dbc73245a9df37377d0636a878928353e7940aeb",
+    "midnight": "sha256:56080839421b52f18aea360c9b8a7bf5fb0ae99e2659af0a798e1ffcb343dc78",
+    "neutral": "sha256:cf5994dcdfd4a25b641e1a831ec7caa62684a95f03ecaabd6e620b02a1039a24",
+    "technical": "sha256:55814cd744500a997058be7435c5324ba8f008f005b6b5d836e14504067f3633"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:9ce1f27fd6c35da0f88d7e571faac0a25f87f42e0222c3c014cedeb8d60cb247",
+      "freshHash": "sha256:9ce1f27fd6c35da0f88d7e571faac0a25f87f42e0222c3c014cedeb8d60cb247",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:c8bcedc27c848ad1baf23ec05126310d434e852e71ce92b6acaae6f29856f147",
+      "freshHash": "sha256:c8bcedc27c848ad1baf23ec05126310d434e852e71ce92b6acaae6f29856f147",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:3074ca258d2148064ec984b3dbc73245a9df37377d0636a878928353e7940aeb",
+      "freshHash": "sha256:3074ca258d2148064ec984b3dbc73245a9df37377d0636a878928353e7940aeb",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:56080839421b52f18aea360c9b8a7bf5fb0ae99e2659af0a798e1ffcb343dc78",
+      "freshHash": "sha256:56080839421b52f18aea360c9b8a7bf5fb0ae99e2659af0a798e1ffcb343dc78",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:cf5994dcdfd4a25b641e1a831ec7caa62684a95f03ecaabd6e620b02a1039a24",
+      "freshHash": "sha256:cf5994dcdfd4a25b641e1a831ec7caa62684a95f03ecaabd6e620b02a1039a24",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:55814cd744500a997058be7435c5324ba8f008f005b6b5d836e14504067f3633",
+      "freshHash": "sha256:55814cd744500a997058be7435c5324ba8f008f005b6b5d836e14504067f3633",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:9e0e29ad0bf84701d30003232115408e946d32b65141bb13bba3fd20320a1df8",
+      "checklist": "sha256:a5270213694670ad6fdadc069bcb593255e4cbc35c6759c0b2818a69e89c4456",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The heading introduces four written findings. No statistical chart is present."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The opening headline summarizes a takeaway list without an accompanying chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The headline sits above four bulleted conclusions, with no ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The slide has no title belonging to an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "Numbers about footfall, costs and profit appear in the list text. There is no statistical chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The four rows contain market and investment findings, with no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The economic figures are support for the store-opening findings. No IBCS exhibit is shown."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "This takeaway layout uses styled leads and separate support lines, with no GOV.UK-style list."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The slide shows a headline over a list of findings, with no statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The headline names what the written findings support. There is no chart exhibit."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The bold title introduces four textual findings without an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The title belongs to the findings list and there is no ONS chart to assess."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The text beneath each lead supports that row and the slide contains no statistical chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Each horizontal band is a conclusion and support. There is no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The payback and costs are narrative findings and the heading is outside any IBCS exhibit."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The slide is an executive takeaway list with bold conclusions and support, without GOV.UK list styling."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "There is a heading for the cream takeaway list and no statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The heading synthesizes four written findings without a chart underneath it."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The text heads four summary rows and the slide contains no ONS chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "There is no ONS-style chart title visible above or within the four findings."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The block includes row-level supporting facts and has no statistical chart or chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The slide shows four horizontal takeaway rows, with no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The finance figures appear as evidence within a findings list, with no IBCS exhibit title."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The ruled editorial layout is a takeaway block and uses no GOV.UK-style bullet list."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The heading introduces a text summary of four findings and the slide has no statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The headline summarizes four bullets about expansion with no chart exhibit."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The heading describes the findings list and has no associated ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "There is no ONS chart title in the dark takeaway layout."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The footfall, rent, share and profit lines sit under individual conclusions. No statistical chart subtitle is present."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The slide has only a heading and four text rows, with no C4 architecture diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The last row states payback and annual profit as takeaways. The slide contains no IBCS exhibit."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The four entries are takeaway rows with separate support, with no GOV.UK-style list in the exhibit."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The heading introduces a findings list on a white slide and there is no statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The headline states the expansion supported by the list. There is no finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The heading sits over four prose takeaways. No ONS chart appears."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The only heading is for the four takeaway rows, with no ONS-style title in sight."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The gray fact lines support individual takeaways. No chart subtitle appears."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The ruled rows present written points without a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Budget and payback are embedded in a store expansion summary without an IBCS exhibit."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "This is a findings summary with supporting lines and no GOV.UK-style bullet list."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The slide has a heading and four written findings with no statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The headline synthesizes the four written points without a finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The line above the first rule heads a takeaway list. There is no ONS chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "There is no ONS-style chart title in the single-column summary."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The quantitative evidence is written into the rows and no statistical chart subtitle appears."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The four text bands contain no C4 architecture diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The heading introduces research findings with financial evidence in the rows. There is no IBCS exhibit."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The findings are styled as larger leads with subordinate support text, with no GOV.UK-style list."
+          }
+        }
+      }
+    }
+  ]
 }

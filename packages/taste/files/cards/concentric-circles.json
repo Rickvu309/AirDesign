@@ -81,6 +81,7 @@
     {
       "id": "conc-influence-stated",
       "rule": "If the rings are levels that influence each other rather than subsets, does the title or a note say so?",
+      "when": "rings that influence each other",
       "source": {
         "id": "CDC-SEM",
         "section": "\"The overlapping rings in the model illustrate how factors at one level influence factors at another level\""

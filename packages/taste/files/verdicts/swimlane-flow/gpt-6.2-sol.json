@@ -1,7 +1,7 @@
 {
   "block": "swimlane-flow",
   "definition": "sha256:5a95706e99dba02664ae83b8f7830b05bb16a2d290369d2c5824e3fd15fd62ad",
-  "checklist": "sha256:e3445d1a17180e9aafd3c9417df0b0e5f5776eb40ca0767f260a269f8deb10e4",
+  "checklist": "sha256:e9fd698bbd2e2c266c75f72509e57ed29ad021b61b85a191258a72e038947a8e",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -41,69 +41,9 @@
         "answer": "n/a",
         "evidence": "The action cards are uniform and the endpoint ovals say Start and End."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "The nodes are return actions rather than architecture."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The refund process has no C4 node types."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The cards are workflow tasks outside C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "There are no software components or containers."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The start and end ovals appear in a workflow outside C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "The swimlane shows no BPMN gateways."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "The grey cards have no C4 fill meaning."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark navy text contrasts with pale grey step and endpoint fills."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each action appears in its own card and the role labels start their respective lanes."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Refunds the card and Sees the refund use the same term for the hand-off."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Role names and wrapped action lines all read horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The role and task names are short and written out."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The lanes have no horizontal data bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The swimlane is outside UK government chart styling."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The workflow uses plain terms with no shortened technical names."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark labels are distinct against the pale rows and cards."
       }
     },
     "consulting": {
@@ -139,69 +79,9 @@
         "answer": "n/a",
         "evidence": "Grey action cards have no special marks, and ovals spell out their endpoint roles."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "The cards are refund workflow steps outside architecture."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "There are no C4 elements."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The flow depicts actions without C4 responsibilities."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "No software container or component is present."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Oval endpoints are used here in a process diagram outside C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "No BPMN gateway appears."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "The light grey card fills have no C4 role."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Navy task and endpoint names appear on light grey."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Logs the return is enclosed in its own step in the Store team row."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The returning, checking and logging action labels use ordinary terms for the same item and return."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels are horizontal, including at the stepped connectors."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The brief names are displayed in full."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The layout contains no horizontal data bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The refund process is outside a UK government chart context."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "No technical abbreviations appear in the action names."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Deep navy text contrasts with the light grey labels and steps."
       }
     },
     "editorial": {
@@ -237,69 +117,9 @@
         "answer": "n/a",
         "evidence": "No action card is singled out. The two ovals explicitly name the endpoints."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "The blocks represent actions in a return workflow."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "There is no C4 diagram."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The refund workflow contains no C4 responsibilities."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "No C4 software container or component is drawn."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The endpoint ovals belong to a flow outside C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "The workflow contains no BPMN gateway."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Tan is used for workflow cards outside C4."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black action and endpoint text stands out on pale tan."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Sees the refund sits in its own Customer step and End appears within the final oval."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Returns the item and Checks the item use the same plain name for the object."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Both lines of each wrapped action remain horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The short action names fit in full across one or two lines."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The tan rectangles contain actions rather than data bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The process flow has no UK government statistical format."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "There are no abbreviations in the retail workflow wording."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The near-black role and step labels are clear on tan."
       }
     },
     "midnight": {
@@ -335,69 +155,9 @@
         "answer": "n/a",
         "evidence": "Only the explicitly named endpoints have special shapes."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "The labelled boxes are workflow steps rather than architecture."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "No C4 element appears."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The steps show actions outside C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "There are no C4 components or containers."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Ovals distinguish endpoints outside C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "There is no BPMN gateway in the linear flow."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "The dark blue cards have no C4 role."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "White action and endpoint labels sit on dark navy."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The action names are enclosed and each white role name is aligned to one lane."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Refunds the card and Sees the refund identify the same event in plain words."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The labels are horizontal even on wrapped steps."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Every short task name is given in full."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontally encoded data bars appear."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The dark workflow shows no UK government chart format."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The action labels use full words without technical acronyms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-white lettering contrasts with the dark blue elements."
       }
     },
     "neutral": {
@@ -433,69 +193,9 @@
         "answer": "n/a",
         "evidence": "Actions share a style. Start and End display their meaning directly."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "The diagram describes a retail workflow without architecture nodes."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "There are no C4 elements."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The cards name actions rather than C4 roles."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "No C4 containers or components appear."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Start and End have oval shapes in a non-C4 flow."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "There is no BPMN gateway among the steps."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "The grey workflow nodes are outside C4 notation."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Charcoal step and endpoint labels contrast with light grey."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Refunds the card is inside the sole Finance action box."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Returns the item and Logs the return refer consistently to the same return."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All task and lane labels read horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short owner and step names appear unabbreviated."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bar chart is drawn."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "There is no UK government chart context."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "There are no technical abbreviations in the flow labels."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Black role, action and endpoint lettering sits on light fills."
       }
     },
     "technical": {
@@ -531,70 +231,443 @@
         "answer": "n/a",
         "evidence": "The action boxes share one style and the ovals are named Start and End."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "The boxes describe returns and refunds rather than an architecture."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The diagram contains no C4 node types."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "No C4 responsibilities appear in the workflow."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "The lanes do not include C4 software components."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The oval and rectangular shapes are used in a flow outside C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "No BPMN gateway is drawn in the linear workflow."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Node fills are uniform outside any C4 colour coding."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Navy task and endpoint lettering stands out on pale blue-grey."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each full owner name aligns with a row and each action is enclosed in its own step."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The repeated words item, return and refund keep the workflow terms consistent."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All lines of the lane and step labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The step wording fits in full, including Logs the return."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The step rectangles contain words without data bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The refund swimlane is outside UK government chart styling."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The action and owner labels use no technical abbreviations."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy role and action labels contrast with their pale fills."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:df36ff7675fab2f1597c4dadbfb9ed4cf4304c7b574d6feb62ffbb45e9f596e6",
+    "consulting": "sha256:b1fd315b6b266e3ae5ded247e88a014e758baf0b14246a3549ee9c46d5e182ca",
+    "editorial": "sha256:6a5ac9bb6681453d4e04559d9c47910f00c1f5f1f4ede65a159b4573a31cbd5a",
+    "midnight": "sha256:9aa770821b1f8dc363611743b745ae9114fd0f397989703557c28eb278046a2e",
+    "neutral": "sha256:9bcff86988cbace56bcaca3421ab7b21d79f532cbf0ad4b1c7b7c81c7bb0ca82",
+    "technical": "sha256:9bbad9d8c47b6390d7b96328affd7d99b871a47bbbe79a8312132d4b35d9e500"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:df36ff7675fab2f1597c4dadbfb9ed4cf4304c7b574d6feb62ffbb45e9f596e6",
+      "freshHash": "sha256:df36ff7675fab2f1597c4dadbfb9ed4cf4304c7b574d6feb62ffbb45e9f596e6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:b1fd315b6b266e3ae5ded247e88a014e758baf0b14246a3549ee9c46d5e182ca",
+      "freshHash": "sha256:b1fd315b6b266e3ae5ded247e88a014e758baf0b14246a3549ee9c46d5e182ca",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:6a5ac9bb6681453d4e04559d9c47910f00c1f5f1f4ede65a159b4573a31cbd5a",
+      "freshHash": "sha256:6a5ac9bb6681453d4e04559d9c47910f00c1f5f1f4ede65a159b4573a31cbd5a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:9aa770821b1f8dc363611743b745ae9114fd0f397989703557c28eb278046a2e",
+      "freshHash": "sha256:9aa770821b1f8dc363611743b745ae9114fd0f397989703557c28eb278046a2e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:9bcff86988cbace56bcaca3421ab7b21d79f532cbf0ad4b1c7b7c81c7bb0ca82",
+      "freshHash": "sha256:9bcff86988cbace56bcaca3421ab7b21d79f532cbf0ad4b1c7b7c81c7bb0ca82",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:9bbad9d8c47b6390d7b96328affd7d99b871a47bbbe79a8312132d4b35d9e500",
+      "freshHash": "sha256:9bbad9d8c47b6390d7b96328affd7d99b871a47bbbe79a8312132d4b35d9e500",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:5a95706e99dba02664ae83b8f7830b05bb16a2d290369d2c5824e3fd15fd62ad",
+      "checklist": "sha256:e3445d1a17180e9aafd3c9417df0b0e5f5776eb40ca0767f260a269f8deb10e4",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "The nodes are return actions rather than architecture."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The refund process has no C4 node types."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The cards are workflow tasks outside C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "There are no software components or containers."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The start and end ovals appear in a workflow outside C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "The swimlane shows no BPMN gateways."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "The grey cards have no C4 fill meaning."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each action appears in its own card and the role labels start their respective lanes."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Refunds the card and Sees the refund use the same term for the hand-off."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Role names and wrapped action lines all read horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The role and task names are short and written out."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The lanes have no horizontal data bars."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The swimlane is outside UK government chart styling."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The workflow uses plain terms with no shortened technical names."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark labels are distinct against the pale rows and cards."
+          }
+        },
+        "consulting": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "The cards are refund workflow steps outside architecture."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "There are no C4 elements."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The flow depicts actions without C4 responsibilities."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "No software container or component is present."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Oval endpoints are used here in a process diagram outside C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "No BPMN gateway appears."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "The light grey card fills have no C4 role."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Logs the return is enclosed in its own step in the Store team row."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The returning, checking and logging action labels use ordinary terms for the same item and return."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels are horizontal, including at the stepped connectors."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The brief names are displayed in full."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The layout contains no horizontal data bars."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The refund process is outside a UK government chart context."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "No technical abbreviations appear in the action names."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Deep navy text contrasts with the light grey labels and steps."
+          }
+        },
+        "editorial": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "The blocks represent actions in a return workflow."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "There is no C4 diagram."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The refund workflow contains no C4 responsibilities."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "No C4 software container or component is drawn."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The endpoint ovals belong to a flow outside C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "The workflow contains no BPMN gateway."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Tan is used for workflow cards outside C4."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Sees the refund sits in its own Customer step and End appears within the final oval."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Returns the item and Checks the item use the same plain name for the object."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Both lines of each wrapped action remain horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The short action names fit in full across one or two lines."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The tan rectangles contain actions rather than data bars."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The process flow has no UK government statistical format."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "There are no abbreviations in the retail workflow wording."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black role and step labels are clear on tan."
+          }
+        },
+        "midnight": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "The labelled boxes are workflow steps rather than architecture."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "No C4 element appears."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The steps show actions outside C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "There are no C4 components or containers."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Ovals distinguish endpoints outside C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "There is no BPMN gateway in the linear flow."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "The dark blue cards have no C4 role."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The action names are enclosed and each white role name is aligned to one lane."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Refunds the card and Sees the refund identify the same event in plain words."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The labels are horizontal even on wrapped steps."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Every short task name is given in full."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontally encoded data bars appear."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The dark workflow shows no UK government chart format."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The action labels use full words without technical acronyms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-white lettering contrasts with the dark blue elements."
+          }
+        },
+        "neutral": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "The diagram describes a retail workflow without architecture nodes."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "There are no C4 elements."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The cards name actions rather than C4 roles."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "No C4 containers or components appear."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Start and End have oval shapes in a non-C4 flow."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "There is no BPMN gateway among the steps."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "The grey workflow nodes are outside C4 notation."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Refunds the card is inside the sole Finance action box."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Returns the item and Logs the return refer consistently to the same return."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All task and lane labels read horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short owner and step names appear unabbreviated."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bar chart is drawn."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "There is no UK government chart context."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "There are no technical abbreviations in the flow labels."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black role, action and endpoint lettering sits on light fills."
+          }
+        },
+        "technical": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "The boxes describe returns and refunds rather than an architecture."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The diagram contains no C4 node types."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "No C4 responsibilities appear in the workflow."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "The lanes do not include C4 software components."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The oval and rectangular shapes are used in a flow outside C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "No BPMN gateway is drawn in the linear workflow."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Node fills are uniform outside any C4 colour coding."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each full owner name aligns with a row and each action is enclosed in its own step."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The repeated words item, return and refund keep the workflow terms consistent."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All lines of the lane and step labels are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The step wording fits in full, including Logs the return."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The step rectangles contain words without data bars."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The refund swimlane is outside UK government chart styling."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The action and owner labels use no technical abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy role and action labels contrast with their pale fills."
+          }
+        }
+      }
+    }
+  ]
 }

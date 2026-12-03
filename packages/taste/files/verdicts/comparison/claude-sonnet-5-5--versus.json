@@ -2,7 +2,7 @@
   "block": "comparison",
   "variant": "versus",
   "definition": "sha256:bd5266a8f50c7f91806a72c85e4fb723ff8bf7a2bb8340c0a140c89d66099726",
-  "checklist": "sha256:9ec1c32fad5d331b9a75899872f2268093789571379dfcb20d94494dcd71897d",
+  "checklist": "sha256:1356957e25523e53cfbc2589f48d377b4f279ac2ef047e23e7be69c3bb617d4c",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -42,34 +42,6 @@
         "answer": "yes",
         "evidence": "Current is left, Proposed right, and both headings name their state."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title 'Shared dispatch would assign jobs as calls arrive'."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states what the proposed column shows: jobs assigned as calls arrive."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title on white."
@@ -86,17 +58,9 @@
         "answer": "n/a",
         "evidence": "The VS chip is a connector, not a status tag."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style status tag."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "'VS' reads as versus from its text, not its fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "Not Carbon-style tags."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -121,10 +85,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Column headings introduce the bullets."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style list."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -172,34 +132,6 @@
         "answer": "yes",
         "evidence": "Current left, Proposed right, both headings name their state."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states what the proposal does, shown in the right column."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black navy title on white."
@@ -216,17 +148,9 @@
         "answer": "n/a",
         "evidence": "VS is a connector, not a status tag."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style status tag."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Meaning is in the text 'VS'."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "Not Carbon-style tags."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -251,10 +175,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Headings introduce the bullets."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style list."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -302,34 +222,6 @@
         "answer": "yes",
         "evidence": "Current left, Proposed right, both headings name their state."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states what the proposal does, shown in the right column."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title on cream."
@@ -346,17 +238,9 @@
         "answer": "n/a",
         "evidence": "VS is a connector, not a status tag."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style status tag."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Meaning is in the text 'VS'."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "Not Carbon-style tags."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -381,10 +265,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Headings introduce the bullets."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style list."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -432,34 +312,6 @@
         "answer": "yes",
         "evidence": "Current left, Proposed right, both headings name their state."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold white title at top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states what the proposal does, shown in the right column."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White title on dark navy."
@@ -476,17 +328,9 @@
         "answer": "n/a",
         "evidence": "VS is a connector, not a status tag."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style status tag."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Meaning is in the text 'VS'."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "Not Carbon-style tags."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -511,10 +355,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Headings introduce the bullets."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style list."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -562,34 +402,6 @@
         "answer": "yes",
         "evidence": "Current left, Proposed right, both headings name their state."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states what the proposal does, shown in the right column."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title on white."
@@ -606,17 +418,9 @@
         "answer": "n/a",
         "evidence": "VS is a connector, not a status tag."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style status tag."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Meaning is in the text 'VS'."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "Not Carbon-style tags."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -641,10 +445,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Headings introduce the bullets."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style list."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -692,34 +492,6 @@
         "answer": "yes",
         "evidence": "Current left, Proposed right, both headings name their state."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states what the proposal does, shown in the right column."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy title on near-white."
@@ -736,17 +508,9 @@
         "answer": "n/a",
         "evidence": "VS is a connector, not a status tag."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style status tag."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Meaning is in the text 'VS'."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "Not Carbon-style tags."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -772,10 +536,6 @@
         "answer": "yes",
         "evidence": "Headings introduce the bullets."
       },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style list."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "No trailing punctuation."
@@ -789,5 +549,318 @@
         "evidence": "Dark text on near-white."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:9550eddb6443722557705793b577847b43932181f6bad4688f3dbca362c0ed70",
+    "consulting": "sha256:05a43fd7f5b45af1dd425a241324004b4ed85855406c7ea30a9dcbfcffde1350",
+    "editorial": "sha256:93ced01ca900a1d72a97b4d0fc6ed05623617d7665a19ead72fcc68117a75e8e",
+    "midnight": "sha256:059dd1cb837270e8ac5171fa34161b0bfed9dc4b5727255108ffd078ef2f8f1d",
+    "neutral": "sha256:fa36fd6dd215f45af95f39b01befc8d092edc81fe6be282689e7955a208a5be1",
+    "technical": "sha256:13c6c736b9f677d5bf90b6af49d6ac1e58f08b25001c88019edff5b8e666123b"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:9550eddb6443722557705793b577847b43932181f6bad4688f3dbca362c0ed70",
+      "freshHash": "sha256:9550eddb6443722557705793b577847b43932181f6bad4688f3dbca362c0ed70",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:05a43fd7f5b45af1dd425a241324004b4ed85855406c7ea30a9dcbfcffde1350",
+      "freshHash": "sha256:05a43fd7f5b45af1dd425a241324004b4ed85855406c7ea30a9dcbfcffde1350",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:93ced01ca900a1d72a97b4d0fc6ed05623617d7665a19ead72fcc68117a75e8e",
+      "freshHash": "sha256:93ced01ca900a1d72a97b4d0fc6ed05623617d7665a19ead72fcc68117a75e8e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:059dd1cb837270e8ac5171fa34161b0bfed9dc4b5727255108ffd078ef2f8f1d",
+      "freshHash": "sha256:059dd1cb837270e8ac5171fa34161b0bfed9dc4b5727255108ffd078ef2f8f1d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:fa36fd6dd215f45af95f39b01befc8d092edc81fe6be282689e7955a208a5be1",
+      "freshHash": "sha256:fa36fd6dd215f45af95f39b01befc8d092edc81fe6be282689e7955a208a5be1",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:13c6c736b9f677d5bf90b6af49d6ac1e58f08b25001c88019edff5b8e666123b",
+      "freshHash": "sha256:13c6c736b9f677d5bf90b6af49d6ac1e58f08b25001c88019edff5b8e666123b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:bd5266a8f50c7f91806a72c85e4fb723ff8bf7a2bb8340c0a140c89d66099726",
+      "checklist": "sha256:9ec1c32fad5d331b9a75899872f2268093789571379dfcb20d94494dcd71897d",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title 'Shared dispatch would assign jobs as calls arrive'."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states what the proposed column shows: jobs assigned as calls arrive."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style status tag."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "Not Carbon-style tags."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style list."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title at top left."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states what the proposal does, shown in the right column."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style status tag."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "Not Carbon-style tags."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style list."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title at top left."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states what the proposal does, shown in the right column."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style status tag."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "Not Carbon-style tags."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style list."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold white title at top left."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states what the proposal does, shown in the right column."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style status tag."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "Not Carbon-style tags."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style list."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title at top left."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states what the proposal does, shown in the right column."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style status tag."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "Not Carbon-style tags."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style list."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title at top left."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states what the proposal does, shown in the right column."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style status tag."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "Not Carbon-style tags."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style list."
+          }
+        }
+      }
+    }
+  ]
 }

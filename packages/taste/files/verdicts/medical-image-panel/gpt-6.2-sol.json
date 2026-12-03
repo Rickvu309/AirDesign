@@ -1,7 +1,7 @@
 {
   "block": "medical-image-panel",
   "definition": "sha256:7badb18df3c85a2f2ae31d79864a969d461e3e2d64ed11d8fc25c62dc5c7d13b",
-  "checklist": "sha256:969cbe5322cdc634846df75168750b1aec733c80f8f35f96ef4d8eaa63b5de15",
+  "checklist": "sha256:86b1b756dfb956a8e42578038419b30b67b330299121be5a42eaee6acc22b4da",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -37,34 +37,6 @@
         "answer": "yes",
         "evidence": "The cropped skull images show anatomical overlays, side badges and a scale with no visible patient, institution or vendor markings."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Three landmarks define the Frankfurt plane appears in bold above the two CT views."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The title states the finding, and the axial view marks the three landmarks with red points."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The Frankfurt plane headline is seven words, within the 15-word cap."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title starts with Three landmarks and immediately states what they define."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The images are CT views with a caption about anatomical landmarks, so the statistical subtitle requirement does not apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The paired skull views are anatomical images, so the C4 title rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The slide shows CT anatomy and a millimeter scale, making the IBCS rule inapplicable."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The title and caption measure 14.4:1 and 6.4:1 against white, with matching high-contrast badge lettering and a white-on-black scale label."
@@ -98,34 +70,6 @@
       "medical-image-panel-identifiers": {
         "answer": "yes",
         "evidence": "The scan area and the 3D view show no visible names, record numbers, hospital labels or vendor logos."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold navy title names the Frankfurt plane finding across the top of the pair."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The title states that three landmarks define the plane, and three marked points are visible in b."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The title is seven words long."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The opening phrase Three landmarks puts the count and subject first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The exhibit shows an oblique rendering and an axial CT slice with a single title, so the statistical subtitle rule is inapplicable."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The panels depict skull anatomy rather than a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The title and images concern anatomy, so there is no IBCS reporting unit or measure to identify."
       },
       "header-contrast": {
         "answer": "yes",
@@ -161,34 +105,6 @@
         "answer": "yes",
         "evidence": "No patient text, institutional branding or equipment watermark is visible in either image."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The Frankfurt plane headline sits in bold dark type above the panel letters."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline gives the three-landmark finding shown by the three arrows and red dots in the axial image."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The one-line headline contains seven words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline begins with the three landmarks before naming the plane they define."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The caption describes CT anatomy and acquisition views, so general-audience statistical subtitle requirements do not apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The oblique skull rendering and axial scan make the C4 diagram rule inapplicable."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The title refers to anatomical landmarks and the Frankfurt plane, outside the IBCS exhibit rule."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The title measures 15.4:1 and the caption 6.0:1 on cream, while the scale text is white on black."
@@ -222,34 +138,6 @@
       "medical-image-panel-identifiers": {
         "answer": "yes",
         "evidence": "Only the anatomical images, letters, landmark overlays and scale are visible in the image area, with no patient or equipment identifiers."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The Frankfurt plane finding appears as a bright bold title above the two views."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline’s three-landmark finding corresponds to the three marked locations in the axial image."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The white headline has seven words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Three landmarks is the opening phrase, followed directly by the finding."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The two CT views are accompanied by an anatomical caption, so the statistical subtitle rule does not apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The panels are an oblique anatomical rendering and an axial slice, which do not call for a C4 title."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The annotations identify anatomical sites and a 30 mm scale, making the IBCS rule inapplicable."
       },
       "header-contrast": {
         "answer": "yes",
@@ -285,34 +173,6 @@
         "answer": "yes",
         "evidence": "No patient label, institution name or vendor logo is visible on either the skull rendering or the axial scan."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Three landmarks define the Frankfurt plane is the bold line above both images."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The axial image shows three red targets, giving a visible basis for the title’s three-landmark claim."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The title contains seven words, below the 15-word limit."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The subject and count appear in the first two words, Three landmarks."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The text below the images explains the anatomy and CT views, so no statistical subtitle requirements apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The slide contains clinical imaging rather than a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The exhibit documents an anatomical plane, so the IBCS subject requirements do not apply."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark title and gray caption measure 17.6:1 and 6.0:1 on white, with white-on-dark labels for the badges and scale."
@@ -347,38 +207,251 @@
         "answer": "yes",
         "evidence": "Neither image shows a patient name or number, an institution label or a vendor watermark."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold navy heading above both panels names the Frankfurt plane finding."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The title identifies three landmarks, and the axial panel visibly marks three points with arrows."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline is seven words on one line."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline opens with the three landmarks and links them to the Frankfurt plane with define."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The panels are two CT views with anatomical descriptions, so the statistical subtitle rule is inapplicable."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Both panels show skull anatomy, so the C4 type and scope rule is inapplicable."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The title and the 30 mm anatomical scale concern a medical exhibit, so the IBCS rule does not apply."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The title measures 15.9:1 and caption 7.2:1 against the pale background, with white lettering on navy badges and a white-on-black scale label."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:2581b7c145a375cd7f032f8ce80414a1f17a968beca36ecdc72556e4e3611038",
+    "consulting": "sha256:a64174ad5233acb9227e9e13b688d927564977545d750cc1bcf395ed9b9c6896",
+    "editorial": "sha256:edd2f85413be9c7c702acf4fc40e06fd382585f71c850720b2a0455ef89c572a",
+    "midnight": "sha256:98bd8ef82f71eb5366befc8045ec458002f30df92746b960de0cafc56102319d",
+    "neutral": "sha256:1e01bd6235f32928082cb44320cef43552898da3b50dd217f77529822bb0a18a",
+    "technical": "sha256:6c8677e04d5aa45c479a9913d41a4447979d617d79bcb8b1e8e844d3f0b6aa25"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:2581b7c145a375cd7f032f8ce80414a1f17a968beca36ecdc72556e4e3611038",
+      "freshHash": "sha256:2581b7c145a375cd7f032f8ce80414a1f17a968beca36ecdc72556e4e3611038",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:a64174ad5233acb9227e9e13b688d927564977545d750cc1bcf395ed9b9c6896",
+      "freshHash": "sha256:a64174ad5233acb9227e9e13b688d927564977545d750cc1bcf395ed9b9c6896",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:edd2f85413be9c7c702acf4fc40e06fd382585f71c850720b2a0455ef89c572a",
+      "freshHash": "sha256:edd2f85413be9c7c702acf4fc40e06fd382585f71c850720b2a0455ef89c572a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:98bd8ef82f71eb5366befc8045ec458002f30df92746b960de0cafc56102319d",
+      "freshHash": "sha256:98bd8ef82f71eb5366befc8045ec458002f30df92746b960de0cafc56102319d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:1e01bd6235f32928082cb44320cef43552898da3b50dd217f77529822bb0a18a",
+      "freshHash": "sha256:1e01bd6235f32928082cb44320cef43552898da3b50dd217f77529822bb0a18a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:6c8677e04d5aa45c479a9913d41a4447979d617d79bcb8b1e8e844d3f0b6aa25",
+      "freshHash": "sha256:6c8677e04d5aa45c479a9913d41a4447979d617d79bcb8b1e8e844d3f0b6aa25",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:7badb18df3c85a2f2ae31d79864a969d461e3e2d64ed11d8fc25c62dc5c7d13b",
+      "checklist": "sha256:969cbe5322cdc634846df75168750b1aec733c80f8f35f96ef4d8eaa63b5de15",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Three landmarks define the Frankfurt plane appears in bold above the two CT views."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The title states the finding, and the axial view marks the three landmarks with red points."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The Frankfurt plane headline is seven words, within the 15-word cap."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The title starts with Three landmarks and immediately states what they define."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The images are CT views with a caption about anatomical landmarks, so the statistical subtitle requirement does not apply."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The paired skull views are anatomical images, so the C4 title rule does not apply."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The slide shows CT anatomy and a millimeter scale, making the IBCS rule inapplicable."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold navy title names the Frankfurt plane finding across the top of the pair."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The title states that three landmarks define the plane, and three marked points are visible in b."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The title is seven words long."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The opening phrase Three landmarks puts the count and subject first."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The exhibit shows an oblique rendering and an axial CT slice with a single title, so the statistical subtitle rule is inapplicable."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The panels depict skull anatomy rather than a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The title and images concern anatomy, so there is no IBCS reporting unit or measure to identify."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The Frankfurt plane headline sits in bold dark type above the panel letters."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline gives the three-landmark finding shown by the three arrows and red dots in the axial image."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The one-line headline contains seven words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The headline begins with the three landmarks before naming the plane they define."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The caption describes CT anatomy and acquisition views, so general-audience statistical subtitle requirements do not apply."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The oblique skull rendering and axial scan make the C4 diagram rule inapplicable."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The title refers to anatomical landmarks and the Frankfurt plane, outside the IBCS exhibit rule."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The Frankfurt plane finding appears as a bright bold title above the two views."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline’s three-landmark finding corresponds to the three marked locations in the axial image."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The white headline has seven words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Three landmarks is the opening phrase, followed directly by the finding."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The two CT views are accompanied by an anatomical caption, so the statistical subtitle rule does not apply."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The panels are an oblique anatomical rendering and an axial slice, which do not call for a C4 title."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The annotations identify anatomical sites and a 30 mm scale, making the IBCS rule inapplicable."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Three landmarks define the Frankfurt plane is the bold line above both images."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The axial image shows three red targets, giving a visible basis for the title’s three-landmark claim."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The title contains seven words, below the 15-word limit."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The subject and count appear in the first two words, Three landmarks."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The text below the images explains the anatomy and CT views, so no statistical subtitle requirements apply."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The slide contains clinical imaging rather than a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The exhibit documents an anatomical plane, so the IBCS subject requirements do not apply."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold navy heading above both panels names the Frankfurt plane finding."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The title identifies three landmarks, and the axial panel visibly marks three points with arrows."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline is seven words on one line."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The headline opens with the three landmarks and links them to the Frankfurt plane with define."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The panels are two CT views with anatomical descriptions, so the statistical subtitle rule is inapplicable."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Both panels show skull anatomy, so the C4 type and scope rule is inapplicable."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The title and the 30 mm anatomical scale concern a medical exhibit, so the IBCS rule does not apply."
+          }
+        }
+      }
+    }
+  ]
 }

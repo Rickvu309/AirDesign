@@ -84,6 +84,7 @@
     {
       "id": "gantt-status-date",
       "rule": "If the Gantt reports progress, is there a single labelled line at today's date across every row, with nothing still to do drawn as finished before it?",
+      "when": "progress reported",
       "source": {
         "id": "GAO-SAG",
         "section": "Best Practice 9, Statusing Progress: one status date divides completed from remaining work; no dates in the past are estimates"

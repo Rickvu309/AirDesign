@@ -1,7 +1,7 @@
 {
   "block": "learning-objectives",
   "definition": "sha256:4ce3b413c71cf8d5147bdfaf37001cb6d84de899019ff4d56a6cb46a25790162",
-  "checklist": "sha256:3a87cb0b075c1d109066018bc854a2c303cca2cca164fec61155dd1237f1ac69",
+  "checklist": "sha256:6d428aed7333c94ac9fd60e50653cd68f612fe97b3ada8c8e2ba890c9818bf9f",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -33,34 +33,6 @@
         "answer": "yes",
         "evidence": "The bullets ask for duplicate invoices, a net-sales figure, and causes of a revenue variance."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The large line heads a set of workshop outcomes. The slide has no statistical chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The heading promises workshop outcomes, and the area below contains bullets rather than a finding-led chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The 12-word lead-in introduces workshop objectives. There is no ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The lead-in opens with the workshop endpoint and introduces only objectives. There is no ONS-style chart title."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The heading is followed directly by the list, with no statistical chart or subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Only a heading and three bullets are visible. There is no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Net sales and the ledger appear as exercise wording inside the list. There is no IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark bold heading stands out strongly against the nearly white background."
@@ -80,10 +52,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The bold phrase ending in ‘will be able to’ leads straight into the verbs below."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is a single verb phrase completing the lead-in."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -123,34 +91,6 @@
         "answer": "yes",
         "evidence": "Duplicate detection, net-sales calculation, and variance explanation are three different outcomes."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The serif line titles a workshop list. There is no statistical chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The heading introduces what new analysts will do. There is no plotted exhibit to summarize."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The slide shows a workshop lead-in and bullets, with no ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The lead-in belongs to the objectives. The slide has no ONS-style chart title."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "There is only a lead-in above the objectives, with no statistical chart subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The slide contains text and list markers, with no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The financial terms describe workshop tasks. No IBCS reporting exhibit appears."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The very dark serif heading has strong contrast against the white field."
@@ -170,10 +110,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The line above the bullets introduces who will act and by when."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet contains just one action phrase."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -213,34 +149,6 @@
         "answer": "yes",
         "evidence": "Identifying duplicate invoices, computing net sales, and explaining a variance ask for separate deliverables."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The prominent heading introduces objectives. There is no chart on the cream canvas."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The exhibit area is occupied by three objective bullets, with no finding-led chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The serif heading spans 12 words and belongs to an objectives list. No ONS-style chart is present."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline opens with the workshop timeframe. The slide has no ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Only a workshop lead-in appears above the bullets. There is no statistical chart subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The image has no diagram components or labeled relationships."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The 5% figure is a learning criterion inside a bullet. There is no IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The near-black serif heading contrasts strongly with the pale cream background."
@@ -260,10 +168,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The large serif line directly above the bullets completes grammatically with each item."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each of the three bullets is a single clause fragment."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -303,34 +207,6 @@
         "answer": "yes",
         "evidence": "The three lines target duplicate invoices, a net-sales calculation, and reasons for a revenue variance."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The heading belongs to the workshop objectives. The dark slide has no statistical chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The header states the audience and timing for the bullets. No finding-led chart is shown."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The heading introduces a list of workshop outcomes. There is no ONS chart headline."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The opening words give the workshop endpoint, and the slide has no ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The bullet list begins under the heading with no subtitle or statistical plot."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The slide shows a text list, with no C4 boxes or connections."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The slide uses financial measures as exercise topics and shows no reporting exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The near-white heading has strong contrast against the deep navy canvas."
@@ -350,10 +226,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The bold heading ends with ‘will be able to’ immediately above the three actions."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Every bullet consists of one verb phrase."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -393,34 +265,6 @@
         "answer": "yes",
         "evidence": "The learner identifies invoices, calculates an amount, and explains causes."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A large bold heading introduces the objectives. There is no statistical chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The slide displays planned learning outcomes, with no chart or chart finding."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The only headline is the workshop lead-in. No ONS-style chart is present."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title starts with the workshop endpoint and sits over an objectives list. There is no ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The bullets follow the bold line directly, with no statistical subtitle or chart."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The slide has three lines of bullet text and no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Net sales and revenue variance appear as subjects of learning tasks. No IBCS exhibit is visible."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The near-black bold headline stands out strongly on the nearly white background."
@@ -440,10 +284,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The heading above the bullets introduces the actions with ‘will be able to’."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is a single phrase without a second sentence."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -483,34 +323,6 @@
         "answer": "yes",
         "evidence": "The outcomes cover detection, calculation, and explanation with different objects."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The heading is above a workshop list on a pale field, with no statistical chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The header introduces what learners will do and no charted finding is shown."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The 12-word header introduces the three bullets. The slide has no ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The bold line gives the workshop timeframe first. No ONS-style chart appears."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "There is no statistical subtitle between the lead-in and the bullets, and no chart below them."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The slide consists solely of its workshop lead-in and bullets. There is no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The ledger comparison is phrased as a task for learners. There is no IBCS report."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark navy heading contrasts strongly with the pale blue-gray background."
@@ -531,10 +343,6 @@
         "answer": "yes",
         "evidence": "The bold lead-in flows into each of the three verb phrases below."
       },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet contains one action phrase and occupies one line."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "The entries end on ‘file’, ‘total’, and ‘file’, without commas, semicolons, or conjunctions."
@@ -548,5 +356,270 @@
         "evidence": "The text on all three lines is dark navy against the pale blue-gray field."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:3b8269d929714cd48afaf64e7a7b40813e947822073803b5c251a26497fde9dd",
+    "consulting": "sha256:1a5affbf064231bcc87e2ef796fa2f06b076863099bfadf0cd3c8334cd8d9f14",
+    "editorial": "sha256:5ca3ba72d6ce045a53cdfde5087ff2723bb48e80d57d69314f600980de6beab0",
+    "midnight": "sha256:c22d155cbc8d27e05dd23eaba08ab2e9ebf81b40fe7bd22f805cf25b4c472644",
+    "neutral": "sha256:c829a80eeca64f53dae303519502af79b4cf166948c806c41f150f32d36d55fa",
+    "technical": "sha256:d5b550c63bb579c4d1f4dbff1be62538463a0660c2e18c4eef262ade4303691c"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:3b8269d929714cd48afaf64e7a7b40813e947822073803b5c251a26497fde9dd",
+      "freshHash": "sha256:3b8269d929714cd48afaf64e7a7b40813e947822073803b5c251a26497fde9dd",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:1a5affbf064231bcc87e2ef796fa2f06b076863099bfadf0cd3c8334cd8d9f14",
+      "freshHash": "sha256:1a5affbf064231bcc87e2ef796fa2f06b076863099bfadf0cd3c8334cd8d9f14",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:5ca3ba72d6ce045a53cdfde5087ff2723bb48e80d57d69314f600980de6beab0",
+      "freshHash": "sha256:5ca3ba72d6ce045a53cdfde5087ff2723bb48e80d57d69314f600980de6beab0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:c22d155cbc8d27e05dd23eaba08ab2e9ebf81b40fe7bd22f805cf25b4c472644",
+      "freshHash": "sha256:c22d155cbc8d27e05dd23eaba08ab2e9ebf81b40fe7bd22f805cf25b4c472644",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:c829a80eeca64f53dae303519502af79b4cf166948c806c41f150f32d36d55fa",
+      "freshHash": "sha256:c829a80eeca64f53dae303519502af79b4cf166948c806c41f150f32d36d55fa",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:d5b550c63bb579c4d1f4dbff1be62538463a0660c2e18c4eef262ade4303691c",
+      "freshHash": "sha256:d5b550c63bb579c4d1f4dbff1be62538463a0660c2e18c4eef262ade4303691c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:4ce3b413c71cf8d5147bdfaf37001cb6d84de899019ff4d56a6cb46a25790162",
+      "checklist": "sha256:3a87cb0b075c1d109066018bc854a2c303cca2cca164fec61155dd1237f1ac69",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The large line heads a set of workshop outcomes. The slide has no statistical chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The heading promises workshop outcomes, and the area below contains bullets rather than a finding-led chart."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The 12-word lead-in introduces workshop objectives. There is no ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The lead-in opens with the workshop endpoint and introduces only objectives. There is no ONS-style chart title."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The heading is followed directly by the list, with no statistical chart or subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Only a heading and three bullets are visible. There is no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Net sales and the ledger appear as exercise wording inside the list. There is no IBCS exhibit."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each bullet is a single verb phrase completing the lead-in."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The serif line titles a workshop list. There is no statistical chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The heading introduces what new analysts will do. There is no plotted exhibit to summarize."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The slide shows a workshop lead-in and bullets, with no ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The lead-in belongs to the objectives. The slide has no ONS-style chart title."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "There is only a lead-in above the objectives, with no statistical chart subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The slide contains text and list markers, with no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The financial terms describe workshop tasks. No IBCS reporting exhibit appears."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each bullet contains just one action phrase."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The prominent heading introduces objectives. There is no chart on the cream canvas."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The exhibit area is occupied by three objective bullets, with no finding-led chart."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The serif heading spans 12 words and belongs to an objectives list. No ONS-style chart is present."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The headline opens with the workshop timeframe. The slide has no ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Only a workshop lead-in appears above the bullets. There is no statistical chart subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The image has no diagram components or labeled relationships."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The 5% figure is a learning criterion inside a bullet. There is no IBCS exhibit."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each of the three bullets is a single clause fragment."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The heading belongs to the workshop objectives. The dark slide has no statistical chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The header states the audience and timing for the bullets. No finding-led chart is shown."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The heading introduces a list of workshop outcomes. There is no ONS chart headline."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The opening words give the workshop endpoint, and the slide has no ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The bullet list begins under the heading with no subtitle or statistical plot."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The slide shows a text list, with no C4 boxes or connections."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The slide uses financial measures as exercise topics and shows no reporting exhibit."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Every bullet consists of one verb phrase."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A large bold heading introduces the objectives. There is no statistical chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The slide displays planned learning outcomes, with no chart or chart finding."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The only headline is the workshop lead-in. No ONS-style chart is present."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The title starts with the workshop endpoint and sits over an objectives list. There is no ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The bullets follow the bold line directly, with no statistical subtitle or chart."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The slide has three lines of bullet text and no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Net sales and revenue variance appear as subjects of learning tasks. No IBCS exhibit is visible."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each bullet is a single phrase without a second sentence."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The heading is above a workshop list on a pale field, with no statistical chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The header introduces what learners will do and no charted finding is shown."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The 12-word header introduces the three bullets. The slide has no ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The bold line gives the workshop timeframe first. No ONS-style chart appears."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "There is no statistical subtitle between the lead-in and the bullets, and no chart below them."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The slide consists solely of its workshop lead-in and bullets. There is no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The ledger comparison is phrased as a task for learners. There is no IBCS report."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each bullet contains one action phrase and occupies one line."
+          }
+        }
+      }
+    }
+  ]
 }

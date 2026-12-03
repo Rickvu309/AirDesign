@@ -1,7 +1,7 @@
 {
   "block": "terminal-output",
   "definition": "sha256:0de23691052431019af62bafa32edb3b9977b7bed29c7d95d37a7e1f195c0512",
-  "checklist": "sha256:eec31565460d8c5d381e69db0f67be96059f10eacbbcb368e534bcfb8547d72a",
+  "checklist": "sha256:b0c74acbd5befde1b2e31ab31b5d11dcff209becbc1fab70512b1f529751dbfa",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -37,34 +37,6 @@
         "answer": "yes",
         "evidence": "FILESYSTEM_TYPE is in uppercase and the line immediately below the command explains what to substitute."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The heading introduces shell output with no statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The 90% finding is shown in terminal text with no chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No ONS-style chart appears around the command output."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The root filesystem headline heads a CLI example without an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The slide has shell example instructions and no statistical chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The df example contains no C4 architecture diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Disk usage is shown in a terminal example without an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The large dark navy title has strong contrast against white."
@@ -77,25 +49,9 @@
         "answer": "yes",
         "evidence": "The check sentence uses the exact output label Use% and repeats mounted at for the mount location."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The labels are terminal column headers, with no chart."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The body contains filesystem paths with no chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "Usage is shown as text percentages and there are no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The slide shows Linux terminal output, with no UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The output panel reproduces command text and does not contain a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
@@ -131,34 +87,6 @@
         "answer": "yes",
         "evidence": "The all-caps FILESYSTEM_TYPE is explained below, with squashfs as an example."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The serif title heads text output rather than a statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The 90% value comes from a command response with no finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The disk-usage display has no ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The headline precedes a terminal example and no ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The sentence after the command explains a placeholder and no statistical chart is present."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The terminal panels contain no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The slide concerns filesystem capacity without an IBCS report."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The large near-black serif heading reads clearly on white."
@@ -171,25 +99,9 @@
         "answer": "yes",
         "evidence": "The note repeats Use% verbatim to point to the column the reader should check."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The text names terminal columns and there is no chart."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The fields hold native filesystem text with no chart category labels."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "Percentages are printed numerically and no bar marks appear."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The command output is not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The exhibit reproduces a shell session with no technical figure."
       },
       "label-contrast": {
         "answer": "yes",
@@ -225,34 +137,6 @@
         "answer": "yes",
         "evidence": "The uppercase FILESYSTEM_TYPE is explained just below the panel, with squashfs supplied as an example."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The heading introduces command-line output and no statistical chart is drawn."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The finding is borne out by terminal text without a chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The two beige terminal panels contain no ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The heading belongs to a CLI example without an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The supporting lines explain a command and output, with no statistical subtitle or chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The text panels show a shell command without a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Filesystem usage is shown without IBCS financial reporting."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Large dark serif text stands clearly on warm off-white."
@@ -265,25 +149,9 @@
         "answer": "yes",
         "evidence": "Use% is named exactly the same way in the output header and the instruction below it."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The labels are terminal output headers rather than chart labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Filesystem and mount path values are CLI fields without chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars accompany the numeric Use% values."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The labels belong to df output without a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "There is literal terminal output, with no technical figure labels."
       },
       "label-contrast": {
         "answer": "yes",
@@ -319,34 +187,6 @@
         "answer": "yes",
         "evidence": "The uppercase placeholder is followed by a separate replacement sentence that names squashfs."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The white headline labels a shell output example without a statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The disk usage number is shown in plain terminal rows and there is no chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "There is no ONS-style chart in the dark terminal exhibit."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The heading introduces a shell command without an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "Explanatory lines refer to the command and there is no statistical chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "There are two text panels and no system architecture diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Root filesystem capacity is shown without an IBCS financial exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The large white root-filesystem headline is prominent on deep navy."
@@ -359,25 +199,9 @@
         "answer": "yes",
         "evidence": "The final white sentence repeats Use% exactly and points to the mounted-at row."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The white column labels belong to terminal output with no chart."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Mount paths are textual output fields without chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The dark output panel contains no horizontal data bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The terminal example contains no UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The slide shows literal CLI fields with no technical figure."
       },
       "label-contrast": {
         "answer": "yes",
@@ -413,34 +237,6 @@
         "answer": "yes",
         "evidence": "The top strip uses FILESYSTEM_TYPE and the next line explains the intended substitution."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The heading introduces terminal output without a statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The value in the headline is backed by sample output, with no finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The rounded output panel is not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The title labels a command example without an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The exhibit shows command instructions without a statistical chart or subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The two text blocks contain no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The filesystem example includes no IBCS financial report."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The large near-black title stands out against white."
@@ -453,25 +249,9 @@
         "answer": "yes",
         "evidence": "The prose below the rounded panel uses the same Use% wording as the output header."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The visible labels belong to terminal columns and there is no chart."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "There are literal device names and paths, with no chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no bar marks beside the filesystem rows."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The command output is shown without a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The slide reproduces CLI output rather than a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
@@ -507,34 +287,6 @@
         "answer": "yes",
         "evidence": "FILESYSTEM_TYPE is marked in uppercase and the next line explains the value to substitute."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The heading belongs to a terminal example, without a statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The terminal output supports the 90% statement and no finding-led chart is shown."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No ONS-style chart appears in the command and output layout."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The title is for a text output sample without an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The lines after the title are command documentation, with no statistical chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The technical subject is disk usage and there is no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The display shows filesystem usage rather than an IBCS reporting exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark navy headline is clearly visible on the near-white cool canvas."
@@ -547,30 +299,351 @@
         "answer": "yes",
         "evidence": "The check instruction below the block names Use% exactly as the terminal header does."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The labels name columns of CLI text and no chart is present."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart categories are represented by the output rows."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "Numeric disk usage appears without horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The terminal output has no UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The exhibit reproduces a command and its text output, with no technical figure."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The dark monospace labels read clearly against the pale blue-gray output block."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:fa01ab77d3c3e03bedb47a28b715ea2dda4771f3e115db58d6b1bba0efb26ede",
+    "consulting": "sha256:78e2a652e4ed27242435af39a7a0ae0d2196f7565efa241cd9a9cfafa2cc9f8a",
+    "editorial": "sha256:4962da484c44c702344bd74f8ca9b1ffc3e13dd207a2f88cd740ff46401eec24",
+    "midnight": "sha256:38efcb16c93a6f41bfd5ecc394ae18537c13001fc0c419ae6a6a59ee00f17864",
+    "neutral": "sha256:b3a49922347ccb7bcd732e91e7670994f05395fd6d98c9dad3cdf6a65f3a3766",
+    "technical": "sha256:0b1ea9e33dd5bca9a9d589e6bfa53d5f899df04f6644dc2806fd215820ce9243"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:42f7f0586c67dd58764383fd0e7667ecd37af4bb166850f2b99f853ead9fa4ca",
+      "freshHash": "sha256:fa01ab77d3c3e03bedb47a28b715ea2dda4771f3e115db58d6b1bba0efb26ede",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    },
+    "consulting": {
+      "judgedHash": "sha256:87c4e4b02ff42ae9c45a14328c3cfcc951e9db4523c410021fbaf13db172f6c8",
+      "freshHash": "sha256:78e2a652e4ed27242435af39a7a0ae0d2196f7565efa241cd9a9cfafa2cc9f8a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    },
+    "editorial": {
+      "judgedHash": "sha256:7bec7f74309c2d04ed8618316c4cf32b083eaf99350edf845fb211d8a29f5400",
+      "freshHash": "sha256:4962da484c44c702344bd74f8ca9b1ffc3e13dd207a2f88cd740ff46401eec24",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    },
+    "midnight": {
+      "judgedHash": "sha256:26cbc13c6165078a557a995ba7ac1dbd91ed873c93bb97e0e937805305d1c9c4",
+      "freshHash": "sha256:38efcb16c93a6f41bfd5ecc394ae18537c13001fc0c419ae6a6a59ee00f17864",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 4
+    },
+    "neutral": {
+      "judgedHash": "sha256:9f983c8437714f5f3eec0f3617700cd4dc100307a1315950d01d8468f13b17ec",
+      "freshHash": "sha256:b3a49922347ccb7bcd732e91e7670994f05395fd6d98c9dad3cdf6a65f3a3766",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    },
+    "technical": {
+      "judgedHash": "sha256:6be4ad7b4558532e88f15723c3fdee81720c8a93918caa46ddaf3a2f4f6305e6",
+      "freshHash": "sha256:0b1ea9e33dd5bca9a9d589e6bfa53d5f899df04f6644dc2806fd215820ce9243",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00024112654320987653,
+      "maxChannelDelta": 23
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:0de23691052431019af62bafa32edb3b9977b7bed29c7d95d37a7e1f195c0512",
+      "checklist": "sha256:eec31565460d8c5d381e69db0f67be96059f10eacbbcb368e534bcfb8547d72a",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The heading introduces shell output with no statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The 90% finding is shown in terminal text with no chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "No ONS-style chart appears around the command output."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The root filesystem headline heads a CLI example without an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The slide has shell example instructions and no statistical chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The df example contains no C4 architecture diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Disk usage is shown in a terminal example without an IBCS exhibit."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The labels are terminal column headers, with no chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The body contains filesystem paths with no chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The slide shows Linux terminal output, with no UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The output panel reproduces command text and does not contain a technical figure."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The serif title heads text output rather than a statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The 90% value comes from a command response with no finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The disk-usage display has no ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The headline precedes a terminal example and no ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The sentence after the command explains a placeholder and no statistical chart is present."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The terminal panels contain no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The slide concerns filesystem capacity without an IBCS report."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The text names terminal columns and there is no chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The fields hold native filesystem text with no chart category labels."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The command output is not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The exhibit reproduces a shell session with no technical figure."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The heading introduces command-line output and no statistical chart is drawn."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The finding is borne out by terminal text without a chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The two beige terminal panels contain no ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The heading belongs to a CLI example without an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The supporting lines explain a command and output, with no statistical subtitle or chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The text panels show a shell command without a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Filesystem usage is shown without IBCS financial reporting."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The labels are terminal output headers rather than chart labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Filesystem and mount path values are CLI fields without chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The labels belong to df output without a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "There is literal terminal output, with no technical figure labels."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The white headline labels a shell output example without a statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The disk usage number is shown in plain terminal rows and there is no chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "There is no ONS-style chart in the dark terminal exhibit."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The heading introduces a shell command without an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "Explanatory lines refer to the command and there is no statistical chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "There are two text panels and no system architecture diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Root filesystem capacity is shown without an IBCS financial exhibit."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The white column labels belong to terminal output with no chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Mount paths are textual output fields without chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The terminal example contains no UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The slide shows literal CLI fields with no technical figure."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The heading introduces terminal output without a statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The value in the headline is backed by sample output, with no finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The rounded output panel is not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The title labels a command example without an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The exhibit shows command instructions without a statistical chart or subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The two text blocks contain no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The filesystem example includes no IBCS financial report."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The visible labels belong to terminal columns and there is no chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There are literal device names and paths, with no chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The command output is shown without a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The slide reproduces CLI output rather than a technical figure."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The heading belongs to a terminal example, without a statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The terminal output supports the 90% statement and no finding-led chart is shown."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "No ONS-style chart appears in the command and output layout."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The title is for a text output sample without an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The lines after the title are command documentation, with no statistical chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The technical subject is disk usage and there is no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The display shows filesystem usage rather than an IBCS reporting exhibit."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The labels name columns of CLI text and no chart is present."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart categories are represented by the output rows."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The terminal output has no UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The exhibit reproduces a command and its text output, with no technical figure."
+          }
+        }
+      }
+    }
+  ]
 }

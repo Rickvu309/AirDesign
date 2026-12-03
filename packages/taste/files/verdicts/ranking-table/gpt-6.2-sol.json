@@ -1,7 +1,7 @@
 {
   "block": "ranking-table",
   "definition": "sha256:43de92829828f4e00d4b5c4bbff05530e39bb53904c9045af5d3267ad81e889d",
-  "checklist": "sha256:4b427c6d03c8add92e4f7f4a37b22af8eaa76f67aef109b5aa088d66347efd47",
+  "checklist": "sha256:a33e7d2dcf7ae63526b4c01ab5d4ad4a6d2fd29bcbae0ef3ea8c4d24184d5e5f",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -49,81 +49,21 @@
         "answer": "n/a",
         "evidence": "No surrounding prose renames the measures."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The headings and store names are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Cardiff Queen Street fits at full length."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars accompany the store labels."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The store table has no government designation."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "£M is a conventional sales unit."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark blue-gray headings and dark names contrast on white."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "This retailer table is not a UK government demonstration."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "No IBCS context is indicated for the Store column."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The one-decimal sales values are in a store report without government context."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No subunit decimals appear."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Fine rules and padding separate eight consecutive rows."
       },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "New is an explicit classification and every sales value is present."
-      },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "The printed cells are dark on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal value bars are drawn."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "There are no columns used as marks."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The arrow statuses show rank changes outside an IBCS chart."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Sales are printed as cells, with no line plot."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The table shows sales and directional changes, with no IBCS negative values."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The sales values are already short £M figures in a table."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -171,81 +111,21 @@
         "answer": "n/a",
         "evidence": "There is no separate text describing the measure."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Store and measure labels all read left to right."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Manchester Arndale and Cardiff Queen Street fit in full."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The sales are values without bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The table has no UK government attribution."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The table's only shortened unit is standard £M."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark gray headers and blue-black names stand out on white."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "No UK government demo is identified."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The store ranking does not identify IBCS styling."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "This sales table lacks UK government demonstration context."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "Sales figures all exceed one."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Rules between populated lines provide separation."
       },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "The rows are complete, including an explicit New status."
-      },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Deep navy cell text contrasts with white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars appear."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical data columns are drawn."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "Rank symbols are not IBCS variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There is no line series."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Directional ranks are written as arrows with magnitudes, outside IBCS."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "There are no long chart values."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -293,81 +173,21 @@
         "answer": "n/a",
         "evidence": "The table has no accompanying narrative."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All headings and store names are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Each store name fits without wrapping."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The table contains no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "This is a retailer ranking without UK government chart styling."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "£M is conventional financial shorthand."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark brown headers and near-black rows contrast with cream."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The table is not marked as a UK government demonstration."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The Store text column has no indicated IBCS context."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The sales entries are in a retailer exhibit without UK government attribution."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimal is smaller than one."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Thin rules separate rows with no empty row or column."
       },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "All sales are present and New explicitly marks the entrant."
-      },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Near-black text and marks are distinct on cream."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars carry value labels."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical bars are shown."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The triangles show rank movement outside an IBCS variance plot."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There is no line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No IBCS negative number labels appear."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Sales are printed as short values in a table."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -415,81 +235,21 @@
         "answer": "n/a",
         "evidence": "No prose accompanies the columns."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Headers and store names have horizontal baselines."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All store names fit unclipped."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars are present."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The dark retail ranking has no UK government context."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The only shortened unit is standard £M."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Blue-gray headers and white names stand out on navy."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "There is no UK government demonstration table."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS attribution for the store-name column."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The data are retail sales, with no demo context."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No fractional value below one is shown."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Subtle row rules separate eight populated rows."
       },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "All cells are filled, with New stated explicitly."
-      },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Bright white cells contrast with navy."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "There are no vertical value bars."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The arrows are rank statuses rather than IBCS variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There is no line series."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "There are no IBCS negative figures displayed."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The numeric entries are scaled table values, with no chart series."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -537,81 +297,21 @@
         "answer": "n/a",
         "evidence": "There is no accompanying exhibit prose."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The longest store names stay on one line."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars are drawn."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The table ranks retailers without official chart attribution."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "£M is standard currency notation for the sales column."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Gray headings and black names contrast on white."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "No government demonstration context appears."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "No IBCS reporting convention is identified."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The table gives private store sales rather than a government demo."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "There are no decimals below one."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Fine horizontal separators sit between populated rows."
       },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "The table has no blank sales or movement cell."
-      },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Dark entries stand out on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The exhibit contains no bar values."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The exhibit has no vertical value marks."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "It has directional rank indicators without IBCS variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The sales are shown in a table without a line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "There are no labeled negatives in an IBCS exhibit."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The visible sales figures already use short notation in a table."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -659,86 +359,459 @@
         "answer": "n/a",
         "evidence": "The table is presented without narrative text."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All headers and row labels run horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Cardiff Queen Street and the other names fit without compression."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars are attached to the labels."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The retail exhibit has no UK government chart cues."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The pound-million label is ordinary financial notation."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Muted navy headers and dark names contrast on pale blue-gray."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "No UK government demonstration styling is indicated."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "No IBCS text-column setting is shown."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The one-decimal sales table has no UK government attribution."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No sales value under one appears."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Gray rules divide the eight real rows."
       },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Every cell is populated and the new entry has a status."
-      },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Navy cell contents contrast with the pale background."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The slide has no horizontal bar marks."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The rows contain cells rather than vertical bars."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The rank-change symbols are not IBCS variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The table has no line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No IBCS negative labels appear."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No long number labels on a chart are shown."
       },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy figures are distinct from the blue-gray fill."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:3415bb8b8f500a9c5d53ad61977c0ba30be79bcb7042326a4d774361f5bc56e7",
+    "consulting": "sha256:a0629f06844c867db5a20286f58e1ee0ac348cc906096cf187629fa323dde84f",
+    "editorial": "sha256:948ca3719466d612b16ae8903051e19ce9adf69dd8992020a9ae5b3804fca73e",
+    "midnight": "sha256:ad4ef98641bc62ee9b4453c94d0b5f5e0383e59af1b8acf44fe0118edc200cfb",
+    "neutral": "sha256:9b8aa3908f85cdc92296a363c327bf72aeb47d853c147f4fb200bab4b6b4d489",
+    "technical": "sha256:301dbba6f7ed2d8cfb4bf9ed0596b82fd3db0ec7de893f096d32c009d859d25a"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:3415bb8b8f500a9c5d53ad61977c0ba30be79bcb7042326a4d774361f5bc56e7",
+      "freshHash": "sha256:3415bb8b8f500a9c5d53ad61977c0ba30be79bcb7042326a4d774361f5bc56e7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:a0629f06844c867db5a20286f58e1ee0ac348cc906096cf187629fa323dde84f",
+      "freshHash": "sha256:a0629f06844c867db5a20286f58e1ee0ac348cc906096cf187629fa323dde84f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:98b324bb018a30fee7f34c1e189c386294f388160a282fdf9f8c31237bc63fc4",
+      "freshHash": "sha256:948ca3719466d612b16ae8903051e19ce9adf69dd8992020a9ae5b3804fca73e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "midnight": {
+      "judgedHash": "sha256:d64497f6dc278371b46bc735f50fd6cff8db08f914c22fdd7c34ad106a2363ab",
+      "freshHash": "sha256:ad4ef98641bc62ee9b4453c94d0b5f5e0383e59af1b8acf44fe0118edc200cfb",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00014467592592592592,
+      "maxChannelDelta": 13
+    },
+    "neutral": {
+      "judgedHash": "sha256:c667897532bc55189e2d05e2a1d2f75f0a88fe2069f6621c26433b860487a230",
+      "freshHash": "sha256:9b8aa3908f85cdc92296a363c327bf72aeb47d853c147f4fb200bab4b6b4d489",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    },
+    "technical": {
+      "judgedHash": "sha256:301dbba6f7ed2d8cfb4bf9ed0596b82fd3db0ec7de893f096d32c009d859d25a",
+      "freshHash": "sha256:301dbba6f7ed2d8cfb4bf9ed0596b82fd3db0ec7de893f096d32c009d859d25a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:43de92829828f4e00d4b5c4bbff05530e39bb53904c9045af5d3267ad81e889d",
+      "checklist": "sha256:4b427c6d03c8add92e4f7f4a37b22af8eaa76f67aef109b5aa088d66347efd47",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The headings and store names are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Cardiff Queen Street fits at full length."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The store table has no government designation."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "£M is a conventional sales unit."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "This retailer table is not a UK government demonstration."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "No IBCS context is indicated for the Store column."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The one-decimal sales values are in a store report without government context."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No subunit decimals appear."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "New is an explicit classification and every sales value is present."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal value bars are drawn."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "There are no columns used as marks."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The arrow statuses show rank changes outside an IBCS chart."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Sales are printed as cells, with no line plot."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The table shows sales and directional changes, with no IBCS negative values."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The sales values are already short £M figures in a table."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Store and measure labels all read left to right."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Manchester Arndale and Cardiff Queen Street fit in full."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The table has no UK government attribution."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The table's only shortened unit is standard £M."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "No UK government demo is identified."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The store ranking does not identify IBCS styling."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "This sales table lacks UK government demonstration context."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "Sales figures all exceed one."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "The rows are complete, including an explicit New status."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars appear."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical data columns are drawn."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "Rank symbols are not IBCS variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no line series."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Directional ranks are written as arrows with magnitudes, outside IBCS."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "There are no long chart values."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All headings and store names are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Each store name fits without wrapping."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "This is a retailer ranking without UK government chart styling."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "£M is conventional financial shorthand."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The table is not marked as a UK government demonstration."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The Store text column has no indicated IBCS context."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The sales entries are in a retailer exhibit without UK government attribution."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimal is smaller than one."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "All sales are present and New explicitly marks the entrant."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars carry value labels."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical bars are shown."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The triangles show rank movement outside an IBCS variance plot."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No IBCS negative number labels appear."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Sales are printed as short values in a table."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Headers and store names have horizontal baselines."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All store names fit unclipped."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The dark retail ranking has no UK government context."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The only shortened unit is standard £M."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "There is no UK government demonstration table."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS attribution for the store-name column."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The data are retail sales, with no demo context."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No fractional value below one is shown."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "All cells are filled, with New stated explicitly."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "There are no vertical value bars."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The arrows are rank statuses rather than IBCS variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no line series."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "There are no IBCS negative figures displayed."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The numeric entries are scaled table values, with no chart series."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text labels are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The longest store names stay on one line."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The table ranks retailers without official chart attribution."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "£M is standard currency notation for the sales column."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "No government demonstration context appears."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "No IBCS reporting convention is identified."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The table gives private store sales rather than a government demo."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "There are no decimals below one."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "The table has no blank sales or movement cell."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The exhibit contains no bar values."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no vertical value marks."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "It has directional rank indicators without IBCS variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The sales are shown in a table without a line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "There are no labeled negatives in an IBCS exhibit."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The visible sales figures already use short notation in a table."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All headers and row labels run horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Cardiff Queen Street and the other names fit without compression."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The retail exhibit has no UK government chart cues."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The pound-million label is ordinary financial notation."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "No UK government demonstration styling is indicated."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "No IBCS text-column setting is shown."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The one-decimal sales table has no UK government attribution."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No sales value under one appears."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Every cell is populated and the new entry has a status."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The slide has no horizontal bar marks."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The rows contain cells rather than vertical bars."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The rank-change symbols are not IBCS variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The table has no line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No IBCS negative labels appear."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No long number labels on a chart are shown."
+          }
+        }
+      }
+    }
+  ]
 }

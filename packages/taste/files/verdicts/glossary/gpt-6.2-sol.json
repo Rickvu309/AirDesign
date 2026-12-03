@@ -1,7 +1,7 @@
 {
   "block": "glossary",
   "definition": "sha256:691dfcf56061ba4961dcb54685753eedecc8e88253f1aff9bfee4178cf8bde91",
-  "checklist": "sha256:2bd84c1adae92fb8ddb393850ce7eedfbb46c1c9510464a8d5f9254f18437d73",
+  "checklist": "sha256:ffba28fb3a8165edc1c6c5c8db605a2099a6132beef1343723ca068ed85a42f1",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -29,61 +29,13 @@
         "answer": "yes",
         "evidence": "Booking window, grace period and missed slot name distinct concepts in separate rows."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The image shows a glossary table and no statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The headline explains a glossary concept and accompanies no finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "There is no ONS chart headline."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The grace-period headline sits over definitions rather than an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No chart or statistical subtitle appears."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "There is no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The term–definition table is a logistics glossary with no IBCS reporting title."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark headline and slate column headers are distinct against white."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The glossary has text only and is not a UK government demonstration table."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The two columns are glossary text, with no IBCS table."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No comparable numbers or UK government demonstration table appear."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "The table contains no decimals or UK government exhibit."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Thin row rules and padding separate eight populated rows and two populated columns."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Both cells on each row are filled and the exhibit has no Urban Institute styling."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -111,61 +63,13 @@
         "answer": "yes",
         "evidence": "The deadlines, extra time and missed arrival each have distinct definitions on their own rows."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "There is no statistical chart below the truck headline."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The display is a glossary, without a chart showing a finding."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No ONS-style chart is visible."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The heading belongs to a term–definition table with no ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The headings are column labels rather than a statistical chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The slide contains no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "No IBCS exhibit appears in the logistics glossary."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The near-black title and dark gray column headers stand out on white."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no numeric columns or UK government demonstration table."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The entries are in a glossary and have no IBCS context."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The table contains no comparable numeric cells and is not a UK government demonstration."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimal is present in this glossary table."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "The eight term rows are separated by rules, with no empty rows or columns."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Both cells of each row are populated and no Urban Institute-style exhibit is present."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -193,61 +97,13 @@
         "answer": "yes",
         "evidence": "Each logistics sense occupies its own row, including separate Booking window and Cutoff time entries."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The cream slide includes a glossary and no chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The headline sits above definitions rather than a finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "There is no ONS chart to title."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The truck title belongs to a glossary, with no ONS-style exhibit."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "There is no statistical chart subtitle above the two columns."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The grid of terms does not depict C4 components or relationships."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The table defines logistics vocabulary and has no IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The near-black main heading and dark brown-gray column headers stand out against cream."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "Both content columns contain words only and this is not a UK government demonstration table."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The table is a glossary without IBCS reporting conventions."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No numeric measurements appear in the term–definition table."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "There are no decimals or a UK government demonstration table."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "All rows contain text and the only separation is row padding, rules and the gutter between columns."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "The cream glossary has no missing entries or Urban Institute-style content."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -275,61 +131,13 @@
         "answer": "yes",
         "evidence": "There is one meaning to a row, with Grace period and Missed slot defined separately."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "No statistical chart appears on the dark slide."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The heading states a glossary rule about truck arrivals and accompanies no finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No ONS-style title is present."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The navy exhibit is a glossary rather than an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "There is no statistical chart with a subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "No C4 diagram is drawn on the dark canvas."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS exhibit with financial measures or periods."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The white headline and light slate column labels stand out from navy."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The glossary contains no numeric cells or UK government example."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The definitions occupy a glossary table, with no IBCS exhibit."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "There are no comparable numerical entries or UK government demonstration table."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimals appear in these dark glossary rows."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Muted rules separate uniformly padded rows, and the two text columns have no empty column between them."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "There are no unfilled values in this glossary and no Urban Institute-style exhibit."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -357,61 +165,13 @@
         "answer": "yes",
         "evidence": "Arrival scan, booking window and the other concepts each have one distinct meaning in a separate row."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Only the heading and glossary table are visible, with no chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "There is no general-audience finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The slide has no ONS chart headline."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The title is above a term–definition list and does not title an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The table column names are present, but there is no statistical chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "There is no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "No IBCS reporting unit or exhibit appears."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The black title and dark gray header labels are readable against white."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The columns are textual and there is no UK government numeric demonstration."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The table has glossary terms and definitions, without IBCS scope."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The table has no numerical values to compare."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "There are no decimals or government demonstration data."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Lines and ordinary row height separate filled cells without blank table rows or columns."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "All definitions are present and this is not an Urban Institute-style table."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -439,66 +199,379 @@
         "answer": "yes",
         "evidence": "Cutoff time, booking window and grace period get distinct rows and separate senses."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "No statistical chart appears in this logistics glossary."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The top statement introduces definitions rather than a finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No ONS-style chart headline is visible."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The logistics headline belongs to a glossary without an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "There is no subtitle for a statistical chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The slide contains no C4 drawing."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS financial exhibit on the slide."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy title and slate headings separate clearly from pale blue-gray."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "No numeric cells or UK government demonstration table appear."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The left-aligned text is in a glossary rather than an IBCS table."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "There are no numeric columns in the logistics definitions."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "The pale table has no decimals and is not a UK government demonstration."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "The body is eight filled rows with thin rules and a gutter between two filled columns."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "The term and definition columns have no missing values or Urban Institute-style data."
       },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Dark navy type in both columns is clear on pale blue-gray."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:1739b5f81eece370c37bd846e26d34ab06666315851bae75041d5856b4300dbf",
+    "consulting": "sha256:69b4d9c660d78cc73fd37606d0a7acaf9a72a480bb783fb575114240b6fa3010",
+    "editorial": "sha256:1a00d254f843067b7962bd083756a56b911cb3b3ece1f940ea73e7013fa25731",
+    "midnight": "sha256:79d815e246bfdaed49f88b2e7fef70a2343e0a4d4f0b9c72900fd462687fd52e",
+    "neutral": "sha256:cfe2cb134d1b8c85be0866df5eb491e1c8a89fb06522b4f132088da9ec552d0b",
+    "technical": "sha256:54d2eabf8e4010b3ec292a0fc12162b63a0cd59322f5cb261657df9ad4984e1a"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:1739b5f81eece370c37bd846e26d34ab06666315851bae75041d5856b4300dbf",
+      "freshHash": "sha256:1739b5f81eece370c37bd846e26d34ab06666315851bae75041d5856b4300dbf",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:69b4d9c660d78cc73fd37606d0a7acaf9a72a480bb783fb575114240b6fa3010",
+      "freshHash": "sha256:69b4d9c660d78cc73fd37606d0a7acaf9a72a480bb783fb575114240b6fa3010",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:1a00d254f843067b7962bd083756a56b911cb3b3ece1f940ea73e7013fa25731",
+      "freshHash": "sha256:1a00d254f843067b7962bd083756a56b911cb3b3ece1f940ea73e7013fa25731",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:79d815e246bfdaed49f88b2e7fef70a2343e0a4d4f0b9c72900fd462687fd52e",
+      "freshHash": "sha256:79d815e246bfdaed49f88b2e7fef70a2343e0a4d4f0b9c72900fd462687fd52e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:cfe2cb134d1b8c85be0866df5eb491e1c8a89fb06522b4f132088da9ec552d0b",
+      "freshHash": "sha256:cfe2cb134d1b8c85be0866df5eb491e1c8a89fb06522b4f132088da9ec552d0b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:54d2eabf8e4010b3ec292a0fc12162b63a0cd59322f5cb261657df9ad4984e1a",
+      "freshHash": "sha256:54d2eabf8e4010b3ec292a0fc12162b63a0cd59322f5cb261657df9ad4984e1a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:691dfcf56061ba4961dcb54685753eedecc8e88253f1aff9bfee4178cf8bde91",
+      "checklist": "sha256:2bd84c1adae92fb8ddb393850ce7eedfbb46c1c9510464a8d5f9254f18437d73",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The image shows a glossary table and no statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The headline explains a glossary concept and accompanies no finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "There is no ONS chart headline."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The grace-period headline sits over definitions rather than an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No chart or statistical subtitle appears."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "There is no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The term–definition table is a logistics glossary with no IBCS reporting title."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The glossary has text only and is not a UK government demonstration table."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The two columns are glossary text, with no IBCS table."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No comparable numbers or UK government demonstration table appear."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "The table contains no decimals or UK government exhibit."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Both cells on each row are filled and the exhibit has no Urban Institute styling."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "There is no statistical chart below the truck headline."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The display is a glossary, without a chart showing a finding."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "No ONS-style chart is visible."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The heading belongs to a term–definition table with no ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The headings are column labels rather than a statistical chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The slide contains no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "No IBCS exhibit appears in the logistics glossary."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no numeric columns or UK government demonstration table."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The entries are in a glossary and have no IBCS context."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The table contains no comparable numeric cells and is not a UK government demonstration."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimal is present in this glossary table."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Both cells of each row are populated and no Urban Institute-style exhibit is present."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The cream slide includes a glossary and no chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The headline sits above definitions rather than a finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "There is no ONS chart to title."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The truck title belongs to a glossary, with no ONS-style exhibit."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "There is no statistical chart subtitle above the two columns."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The grid of terms does not depict C4 components or relationships."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The table defines logistics vocabulary and has no IBCS exhibit."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "Both content columns contain words only and this is not a UK government demonstration table."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The table is a glossary without IBCS reporting conventions."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No numeric measurements appear in the term–definition table."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "There are no decimals or a UK government demonstration table."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "The cream glossary has no missing entries or Urban Institute-style content."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "No statistical chart appears on the dark slide."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The heading states a glossary rule about truck arrivals and accompanies no finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "No ONS-style title is present."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The navy exhibit is a glossary rather than an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "There is no statistical chart with a subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "No C4 diagram is drawn on the dark canvas."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS exhibit with financial measures or periods."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The glossary contains no numeric cells or UK government example."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The definitions occupy a glossary table, with no IBCS exhibit."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "There are no comparable numerical entries or UK government demonstration table."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimals appear in these dark glossary rows."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "There are no unfilled values in this glossary and no Urban Institute-style exhibit."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "Only the heading and glossary table are visible, with no chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "There is no general-audience finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The slide has no ONS chart headline."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The title is above a term–definition list and does not title an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The table column names are present, but there is no statistical chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "There is no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "No IBCS reporting unit or exhibit appears."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The columns are textual and there is no UK government numeric demonstration."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The table has glossary terms and definitions, without IBCS scope."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The table has no numerical values to compare."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "There are no decimals or government demonstration data."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "All definitions are present and this is not an Urban Institute-style table."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "No statistical chart appears in this logistics glossary."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The top statement introduces definitions rather than a finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "No ONS-style chart headline is visible."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The logistics headline belongs to a glossary without an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "There is no subtitle for a statistical chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The slide contains no C4 drawing."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS financial exhibit on the slide."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "No numeric cells or UK government demonstration table appear."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The left-aligned text is in a glossary rather than an IBCS table."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "There are no numeric columns in the logistics definitions."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "The pale table has no decimals and is not a UK government demonstration."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "The term and definition columns have no missing values or Urban Institute-style data."
+          }
+        }
+      }
+    }
+  ]
 }

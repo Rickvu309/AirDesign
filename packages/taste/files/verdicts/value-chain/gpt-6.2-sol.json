@@ -1,7 +1,7 @@
 {
   "block": "value-chain",
   "definition": "sha256:57df29d10a22d32780a740de761a547bfe8684f0154f885722cd91510fdf7e93",
-  "checklist": "sha256:797ff992fd20776811d560aaa6f7a7eb5328a049b1c2495c2d0002dc92ebe757",
+  "checklist": "sha256:46d5e91be46ab1c557e1be59d479e0b3c2a8eb1ef2ee7c36d3f3b5df6d8276da",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -45,25 +45,9 @@
         "answer": "yes",
         "evidence": "Growing and Roasting match grow and roast in the supporting bullets, and the remaining stages use direct trade terms."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The stage text labels a value-chain diagram without a chart."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The exhibit has short stage names without chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The chevrons show order and are not horizontal data bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The coffee chain is not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The stage labels are spelled out in a value-chain diagram without a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
@@ -84,10 +68,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The stage name and its bold price share precede each pair of examples."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The lists are stage details within a value chain without a GOV.UK-style list."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -139,25 +119,9 @@
         "answer": "yes",
         "evidence": "Growing is described with grow, Roasting with roast, and retail sales are described as shops selling bags and cafés serving cups."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The labels belong to a diagram of stages without a chart."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The chain presents four stage names with no chart category text."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The chevron widths do not depict data bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a coffee value chain without a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The business diagram uses full stage labels such as Exporting."
       },
       "label-contrast": {
         "answer": "yes",
@@ -178,10 +142,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Growing, Exporting, Roasting and Retailing each introduce their own bullets."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "No GOV.UK-style list is indicated in the coffee chain."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -233,25 +193,9 @@
         "answer": "yes",
         "evidence": "The supporting copy describes the same activities as the labels, including growing, roasting and selling the coffee."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The labels are for value-chain stages without a chart."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "There are no chart categories in the stage sequence."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The arrow shapes do not represent horizontal bar values."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "This coffee diagram has no UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The stage labels are full words in a value-chain diagram without a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
@@ -272,10 +216,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The named stages and associated price shares identify each list of examples."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The examples are bullets within a coffee value chain without GOV.UK list styling."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -327,25 +267,9 @@
         "answer": "yes",
         "evidence": "The descriptions use the same plain activities as the labels, including growing on farms and roasting single origins."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The text labels stages of a value chain without a chart."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart category names appear."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The chevrons indicate sequence without any horizontal data bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The coffee value chain is not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The value-chain stage names are full words and the exhibit is not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
@@ -366,10 +290,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The arrow title and share line introduce the bullets in each column."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The examples are bullets in a value-chain diagram without a GOV.UK-style list."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -421,25 +341,9 @@
         "answer": "yes",
         "evidence": "The examples explain each label with plain terms, such as growing on farms and roasting or blending beans."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The value-chain arrows have diagram labels without a chart."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The exhibit has short stage names and no chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The arrows have constant size and there are no horizontal chart bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No UK government data chart appears."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The diagram uses complete stage names in a business value chain."
       },
       "label-contrast": {
         "answer": "yes",
@@ -460,10 +364,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "A stage label and bold share line introduce the examples beneath each chevron."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The bullets are attached to stages, with no GOV.UK-style list."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -515,25 +415,9 @@
         "answer": "yes",
         "evidence": "The detail text matches the stage meanings with grow, sell via brokers, roast or blend, and sell to households."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "These are stage labels in a value-chain diagram without a chart."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "There are no chart category names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The equal-size chevrons show sequence rather than horizontal bar values."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a coffee value chain without a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The diagram's stage names are written in full and it does not depict a technical system."
       },
       "label-contrast": {
         "answer": "yes",
@@ -555,10 +439,6 @@
         "answer": "yes",
         "evidence": "Each pair of examples follows the named stage and corresponding price share."
       },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "No GOV.UK-style list is presented among the stage details."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "All bullet items end on their final words with no trailing separators or conjunctions."
@@ -572,5 +452,198 @@
         "evidence": "Navy bullet text appears against the very pale blue-gray slide background."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:378082e0d167cb893950591f5f30bfe0a768fbd78a24bf696e53d7191a33ff10",
+    "consulting": "sha256:55a7235296ed99b6201797f288f2c6f71ffb5596eb24ccda51b56e4c79ca9def",
+    "editorial": "sha256:5d5765f83292184720f4a4f86eecbbae12f76d2502cf6b9b53fdfbad6d9a024f",
+    "midnight": "sha256:f60940ba595fada244b1d585f02de917effb5b872a0c0d352c4ddc8ab356ccd3",
+    "neutral": "sha256:cd3bb745c09e525fd7102d950849ec80b60af96be16e2b008532708173f84866",
+    "technical": "sha256:c3e91a3930b56e7c6f1fe32898f8566d43792599c4dd4fd01127d8aea487627d"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:378082e0d167cb893950591f5f30bfe0a768fbd78a24bf696e53d7191a33ff10",
+      "freshHash": "sha256:378082e0d167cb893950591f5f30bfe0a768fbd78a24bf696e53d7191a33ff10",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:55a7235296ed99b6201797f288f2c6f71ffb5596eb24ccda51b56e4c79ca9def",
+      "freshHash": "sha256:55a7235296ed99b6201797f288f2c6f71ffb5596eb24ccda51b56e4c79ca9def",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:5d5765f83292184720f4a4f86eecbbae12f76d2502cf6b9b53fdfbad6d9a024f",
+      "freshHash": "sha256:5d5765f83292184720f4a4f86eecbbae12f76d2502cf6b9b53fdfbad6d9a024f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:f60940ba595fada244b1d585f02de917effb5b872a0c0d352c4ddc8ab356ccd3",
+      "freshHash": "sha256:f60940ba595fada244b1d585f02de917effb5b872a0c0d352c4ddc8ab356ccd3",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:cd3bb745c09e525fd7102d950849ec80b60af96be16e2b008532708173f84866",
+      "freshHash": "sha256:cd3bb745c09e525fd7102d950849ec80b60af96be16e2b008532708173f84866",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:c3e91a3930b56e7c6f1fe32898f8566d43792599c4dd4fd01127d8aea487627d",
+      "freshHash": "sha256:c3e91a3930b56e7c6f1fe32898f8566d43792599c4dd4fd01127d8aea487627d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:57df29d10a22d32780a740de761a547bfe8684f0154f885722cd91510fdf7e93",
+      "checklist": "sha256:797ff992fd20776811d560aaa6f7a7eb5328a049b1c2495c2d0002dc92ebe757",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The stage text labels a value-chain diagram without a chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The exhibit has short stage names without chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The coffee chain is not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The stage labels are spelled out in a value-chain diagram without a technical figure."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The lists are stage details within a value chain without a GOV.UK-style list."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The labels belong to a diagram of stages without a chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The chain presents four stage names with no chart category text."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a coffee value chain without a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The business diagram uses full stage labels such as Exporting."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "No GOV.UK-style list is indicated in the coffee chain."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The labels are for value-chain stages without a chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There are no chart categories in the stage sequence."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "This coffee diagram has no UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The stage labels are full words in a value-chain diagram without a technical figure."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The examples are bullets within a coffee value chain without GOV.UK list styling."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The text labels stages of a value chain without a chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart category names appear."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The coffee value chain is not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The value-chain stage names are full words and the exhibit is not a technical figure."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The examples are bullets in a value-chain diagram without a GOV.UK-style list."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The value-chain arrows have diagram labels without a chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The exhibit has short stage names and no chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No UK government data chart appears."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The diagram uses complete stage names in a business value chain."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The bullets are attached to stages, with no GOV.UK-style list."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "These are stage labels in a value-chain diagram without a chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There are no chart category names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a coffee value chain without a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The diagram's stage names are written in full and it does not depict a technical system."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "No GOV.UK-style list is presented among the stage details."
+          }
+        }
+      }
+    }
+  ]
 }

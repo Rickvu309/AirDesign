@@ -1,7 +1,7 @@
 {
   "block": "conversation",
   "definition": "sha256:d2b120b29fdbc3e366eca1ea9d85f97db35be050171c57c828812a15ae7cf924",
-  "checklist": "sha256:ec96de9a57fb1c4ab19d32e61d8b8ab54255fb32d5f3171351c397078855e280",
+  "checklist": "sha256:81d1ee9de9e0b9ce5df8b692010b9b5ead909c6212ed2763e79e763f95a6c38d",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -29,57 +29,13 @@
         "answer": "yes",
         "evidence": "The AirDesign credit explicitly says fictional dispatch call."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The bay-change title heads a dialogue, with no statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Dialogue illustrates the headline without a finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "There is no ONS-style chart in the transcript."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The heading introduces a phone exchange with no ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The secondary line credits fiction and no statistical chart is shown."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The four turns form a call without a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The heading describes loading bays and no IBCS reporting exhibit appears."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The bold dark-blue headline stands out on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The credit labels a fictional call without an Urban Institute-style chart or table."
-      },
       "source-line-specific": {
         "answer": "n/a",
         "evidence": "AirDesign labels the call fictional, with no underlying dataset, publication, survey or analysis to identify."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The credited call appears without a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The credit labels the conversation and there is no ONS chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "There is no standalone ONS chart for the AirDesign credit."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -93,25 +49,9 @@
         "answer": "yes",
         "evidence": "Dispatch uses the same ordinary word as the fictional dispatch call credit."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The labels identify speakers and there is no chart."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The two roles are speech labels with no chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The rectangles contain speech and no horizontal bars are plotted."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No UK government chart accompanies the call."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The phone transcript contains no technical figure."
       },
       "label-contrast": {
         "answer": "yes",
@@ -139,57 +79,13 @@
         "answer": "yes",
         "evidence": "The gray line calls the exchange an AirDesign fictional dispatch call."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The bold title heads a conversation without a statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The title describes an illustrated phone call with no finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No ONS chart is shown in the four gray bubbles."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "This is a transcript title without an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The line below the title credits the dialogue and no statistical chart appears."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Speech turns appear with no C4 architecture diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The example is an operational dispatch with no IBCS report."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The very dark bold title is conspicuous on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The illustrated dialogue has no Urban Institute-style chart or data table."
-      },
       "source-line-specific": {
         "answer": "n/a",
         "evidence": "The AirDesign source identifies a fictional scenario without an underlying research source."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The fictional call has no UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The source accompanies dialogue and no ONS chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "There is no standalone ONS chart in the credited exhibit."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -203,25 +99,9 @@
         "answer": "yes",
         "evidence": "The credit calls it a dispatch call and the replies are labelled Dispatch."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The role headings belong to bubbles with no chart labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The short participant labels have no chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal data bars appear beside the roles."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The exchange has no UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The labels are in a conversation without a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
@@ -249,57 +129,13 @@
         "answer": "yes",
         "evidence": "The AirDesign line above the transcript explicitly says fictional dispatch call."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The heading introduces speech without a statistics chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The phone exchange is the exhibit and no finding-led chart appears."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The four beige turns contain no ONS chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The heading leads into dialogue without an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The secondary text credits fiction, without a statistical chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The slide is a call transcript without a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The topic is loading-bay changes without an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The bold dark title contrasts against the warm near-white canvas."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The credit serves a fictional exchange without an Urban Institute-style data chart or table."
-      },
       "source-line-specific": {
         "answer": "n/a",
         "evidence": "The AirDesign credit describes an invented call and no underlying study or publication."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The illustrative call has no UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The credit belongs to a transcript and no ONS chart is present."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "There is no standalone ONS chart above or below the credit."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -313,25 +149,9 @@
         "answer": "yes",
         "evidence": "The role heading Dispatch matches the source description of the call."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The only headers inside the boxes are speaker roles, with no chart labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The roles are dialogue labels with no chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bar marks occur in the beige panels."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The speaker labels belong to fiction without a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The call contains no technical figure."
       },
       "label-contrast": {
         "answer": "yes",
@@ -359,57 +179,13 @@
         "answer": "yes",
         "evidence": "The source calls this an AirDesign fictional dispatch call."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The white headline heads a phone exchange with no statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The body is dialogue and no finding-led chart is shown."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The dark dialogue stack has no ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The conversation heading does not title an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The secondary line identifies fiction and no statistical chart appears."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The layout shows dialogue without a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The bay allocation scenario contains no IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The white bold heading has strong contrast on deep navy."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The slide credits fictional dialogue without an Urban Institute-style chart or table."
-      },
       "source-line-specific": {
         "answer": "n/a",
         "evidence": "The line identifies fiction and makes no claim to an underlying dataset, survey, analysis or publication."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The AirDesign call has no UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The credit serves the call and no ONS-style chart appears."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "There is no ONS standalone chart on the dark slide."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -423,25 +199,9 @@
         "answer": "yes",
         "evidence": "Dispatch matches the ordinary wording of the source description."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The role names are dialogue labels with no chart."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The speech roles do not represent chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The navy panels hold speech with no plotted bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The fictional call contains no UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The role-labelled transcript contains no technical figure."
       },
       "label-contrast": {
         "answer": "yes",
@@ -469,57 +229,13 @@
         "answer": "yes",
         "evidence": "The AirDesign credit names the scene a fictional dispatch call."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The title heads rounded dialogue boxes with no statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The claim is illustrated by a call without a finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The rounded transcript contains no ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The title introduces an exchange and there is no ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The line below the heading is a fiction credit and there is no statistical chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Four speech bubbles appear without a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The illustrated bay change has no IBCS finance content."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The near-black heading is clear against white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The credited fiction is shown without an Urban Institute-style chart or data table."
-      },
       "source-line-specific": {
         "answer": "n/a",
         "evidence": "The line credits AirDesign's fiction without any underlying research or publication source."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The AirDesign credit accompanies a fictional call without a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The scene has a fiction credit and no ONS-style chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The dialogue is the credited exhibit and there is no standalone ONS chart."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -533,25 +249,9 @@
         "answer": "yes",
         "evidence": "Dispatch repeats the term in the note identifying the fictional call."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The visible labels belong to speakers with no chart."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart category names appear in the exchange."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The rounded containers hold text and no horizontal data bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Driver and Dispatch are roles in a fictional call without a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The exhibit shows dialogue without a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
@@ -579,57 +279,13 @@
         "answer": "yes",
         "evidence": "The line credits AirDesign and explicitly calls the exchange fictional."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The heading belongs to dialogue with no statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Speech illustrates the bay-change heading and there is no finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The transcript has no ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The heading serves a fictional call without an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The second line identifies an invented call and no statistical exhibit appears."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The panels are speaker turns without C4 diagram notation."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The operational dialogue lacks an IBCS financial exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The bold navy title stands out on the cool near-white canvas."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The fictional exchange has no Urban Institute-style chart or data table."
-      },
       "source-line-specific": {
         "answer": "n/a",
         "evidence": "The line describes AirDesign's own fictional dialogue without an underlying dataset or publication to cite."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The fictional-call credit appears without a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The line credits the dialogue and no ONS chart is displayed."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "There is no standalone ONS chart on the call slide."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -643,30 +299,447 @@
         "answer": "yes",
         "evidence": "The label Dispatch uses the same term as the source description."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "There are speaker roles and no chart labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart categories appear in the dialogue."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The staggered boxes hold only conversation, with no data bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The AirDesign speaker headings accompany fiction without a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The slide shows a transcript without a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The bold navy roles have clear contrast on pale blue-gray."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:c838ef38d0cfd40fbb29acedf372663be591149c6f861d80283b310df5cf177f",
+    "consulting": "sha256:ef7a86d5653b65eeb2d376ffd78906091e891ebba4de5c93d29040ca9492d487",
+    "editorial": "sha256:7929fa97ea06ed95b95aa8d222a27d1a1dd6c0f1bb1327d87eb6f9f88665db67",
+    "midnight": "sha256:f10f9b9dc4ceb2884a865ab3582a16a9f02ae40200d5d8fabcee9a49a52351b1",
+    "neutral": "sha256:64923a4892e5fedf17d727605cfb55129a5332694fbb1f79a6690352a63f8219",
+    "technical": "sha256:fa801b33d9ad9776de0bda12eaaa318754b0ba37f86c86e35243b14318ba2828"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:c838ef38d0cfd40fbb29acedf372663be591149c6f861d80283b310df5cf177f",
+      "freshHash": "sha256:c838ef38d0cfd40fbb29acedf372663be591149c6f861d80283b310df5cf177f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:ef7a86d5653b65eeb2d376ffd78906091e891ebba4de5c93d29040ca9492d487",
+      "freshHash": "sha256:ef7a86d5653b65eeb2d376ffd78906091e891ebba4de5c93d29040ca9492d487",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:7929fa97ea06ed95b95aa8d222a27d1a1dd6c0f1bb1327d87eb6f9f88665db67",
+      "freshHash": "sha256:7929fa97ea06ed95b95aa8d222a27d1a1dd6c0f1bb1327d87eb6f9f88665db67",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:f10f9b9dc4ceb2884a865ab3582a16a9f02ae40200d5d8fabcee9a49a52351b1",
+      "freshHash": "sha256:f10f9b9dc4ceb2884a865ab3582a16a9f02ae40200d5d8fabcee9a49a52351b1",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:64923a4892e5fedf17d727605cfb55129a5332694fbb1f79a6690352a63f8219",
+      "freshHash": "sha256:64923a4892e5fedf17d727605cfb55129a5332694fbb1f79a6690352a63f8219",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:fa801b33d9ad9776de0bda12eaaa318754b0ba37f86c86e35243b14318ba2828",
+      "freshHash": "sha256:fa801b33d9ad9776de0bda12eaaa318754b0ba37f86c86e35243b14318ba2828",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:d2b120b29fdbc3e366eca1ea9d85f97db35be050171c57c828812a15ae7cf924",
+      "checklist": "sha256:ec96de9a57fb1c4ab19d32e61d8b8ab54255fb32d5f3171351c397078855e280",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The bay-change title heads a dialogue, with no statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Dialogue illustrates the headline without a finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "There is no ONS-style chart in the transcript."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The heading introduces a phone exchange with no ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The secondary line credits fiction and no statistical chart is shown."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The four turns form a call without a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The heading describes loading bays and no IBCS reporting exhibit appears."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The credit labels a fictional call without an Urban Institute-style chart or table."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The credited call appears without a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The credit labels the conversation and there is no ONS chart."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "There is no standalone ONS chart for the AirDesign credit."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The labels identify speakers and there is no chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The two roles are speech labels with no chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No UK government chart accompanies the call."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The phone transcript contains no technical figure."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The bold title heads a conversation without a statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The title describes an illustrated phone call with no finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "No ONS chart is shown in the four gray bubbles."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "This is a transcript title without an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The line below the title credits the dialogue and no statistical chart appears."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Speech turns appear with no C4 architecture diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The example is an operational dispatch with no IBCS report."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The illustrated dialogue has no Urban Institute-style chart or data table."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The fictional call has no UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The source accompanies dialogue and no ONS chart."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "There is no standalone ONS chart in the credited exhibit."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The role headings belong to bubbles with no chart labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The short participant labels have no chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The exchange has no UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The labels are in a conversation without a technical figure."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The heading introduces speech without a statistics chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The phone exchange is the exhibit and no finding-led chart appears."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The four beige turns contain no ONS chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The heading leads into dialogue without an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The secondary text credits fiction, without a statistical chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The slide is a call transcript without a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The topic is loading-bay changes without an IBCS exhibit."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The credit serves a fictional exchange without an Urban Institute-style data chart or table."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The illustrative call has no UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The credit belongs to a transcript and no ONS chart is present."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "There is no standalone ONS chart above or below the credit."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The only headers inside the boxes are speaker roles, with no chart labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The roles are dialogue labels with no chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The speaker labels belong to fiction without a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The call contains no technical figure."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The white headline heads a phone exchange with no statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The body is dialogue and no finding-led chart is shown."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The dark dialogue stack has no ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The conversation heading does not title an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The secondary line identifies fiction and no statistical chart appears."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The layout shows dialogue without a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The bay allocation scenario contains no IBCS exhibit."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The slide credits fictional dialogue without an Urban Institute-style chart or table."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The AirDesign call has no UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The credit serves the call and no ONS-style chart appears."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "There is no ONS standalone chart on the dark slide."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The role names are dialogue labels with no chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The speech roles do not represent chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The fictional call contains no UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The role-labelled transcript contains no technical figure."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The title heads rounded dialogue boxes with no statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The claim is illustrated by a call without a finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The rounded transcript contains no ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The title introduces an exchange and there is no ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The line below the heading is a fiction credit and there is no statistical chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Four speech bubbles appear without a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The illustrated bay change has no IBCS finance content."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The credited fiction is shown without an Urban Institute-style chart or data table."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The AirDesign credit accompanies a fictional call without a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The scene has a fiction credit and no ONS-style chart."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The dialogue is the credited exhibit and there is no standalone ONS chart."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The visible labels belong to speakers with no chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart category names appear in the exchange."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Driver and Dispatch are roles in a fictional call without a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The exhibit shows dialogue without a technical figure."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The heading belongs to dialogue with no statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Speech illustrates the bay-change heading and there is no finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The transcript has no ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The heading serves a fictional call without an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The second line identifies an invented call and no statistical exhibit appears."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The panels are speaker turns without C4 diagram notation."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The operational dialogue lacks an IBCS financial exhibit."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The fictional exchange has no Urban Institute-style chart or data table."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The fictional-call credit appears without a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The line credits the dialogue and no ONS chart is displayed."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "There is no standalone ONS chart on the call slide."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "There are speaker roles and no chart labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart categories appear in the dialogue."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The AirDesign speaker headings accompany fiction without a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The slide shows a transcript without a technical figure."
+          }
+        }
+      }
+    }
+  ]
 }

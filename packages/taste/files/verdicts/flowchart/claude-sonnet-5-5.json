@@ -1,7 +1,7 @@
 {
   "block": "flowchart",
   "definition": "sha256:eb90789e89a40f9a7ce5df6faaf86799d085f426c64922184f17320ead2ba358",
-  "checklist": "sha256:867c6921d50ecc219627791b2cb7c0323a6d0a91c9c69762e84ddebc5292869b",
+  "checklist": "sha256:0dc75dbaca36f213256dd3b7d9fc86f2ab94fd7ebc3cdc16830d5eb7b1fb82fa",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -45,69 +45,9 @@
         "answer": "yes",
         "evidence": "Claim filed, Check, decision, Pay the claim and Claim paid share one horizontal centre line; the fix step drops below"
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every node has a visible bold name"
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram"
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram"
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Plain flowchart, not BPMN"
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not C4; all nodes share one pale fill"
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark slate bold text on pale grey fill"
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Yes and No sit on the exits they name"
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain wording; receipts and claim repeat across nodes"
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal"
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif text"
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "No abbreviations"
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on white and pale fills"
       }
     },
     "consulting": {
@@ -147,69 +87,9 @@
         "answer": "yes",
         "evidence": "Main path nodes share one baseline; fix step is below"
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every node has a visible name"
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Not BPMN"
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black navy text on light grey fill"
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Yes and No sit on their exits"
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain wording"
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal"
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif text"
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "No abbreviations"
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on light fills"
       }
     },
     "editorial": {
@@ -249,69 +129,9 @@
         "answer": "yes",
         "evidence": "Main-path nodes share a baseline; fix step sits below"
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every node has a name"
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Not BPMN"
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on beige fill"
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Yes and No sit on their exits"
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain wording"
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal"
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif text"
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "No abbreviations"
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on cream and beige"
       }
     },
     "midnight": {
@@ -351,69 +171,9 @@
         "answer": "yes",
         "evidence": "Main-path nodes share a baseline; fix step below"
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every node has a white bold name"
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Not BPMN"
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "White text on dark navy nodes"
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Yes and No sit on their exits"
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain wording"
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal"
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif text"
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "No abbreviations"
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White text on dark navy and page"
       }
     },
     "neutral": {
@@ -453,69 +213,9 @@
         "answer": "yes",
         "evidence": "Main-path nodes share a baseline; fix step below"
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every node has a visible name"
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Not BPMN"
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on very pale grey fill"
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Yes and No sit on their exits"
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain wording"
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal"
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif text"
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "No abbreviations"
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on white and pale fills"
       }
     },
     "technical": {
@@ -555,70 +255,443 @@
         "answer": "yes",
         "evidence": "Main-path nodes share a baseline; fix step below"
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every node has a visible name"
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Not BPMN"
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark navy text on pale blue-grey fill"
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Yes and No sit on their exits"
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain wording"
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal"
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif text"
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "No abbreviations"
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on off-white and pale fills"
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:89a004d85202f0c778349737816d2ed64e3ee9ad456133d042359605532159bc",
+    "consulting": "sha256:9b5718f915dc85994f33046bcfb1e08485eba5e32387745ba5584c9fb29674a6",
+    "editorial": "sha256:3ff2fad78a456cc4ec177e5cc254cedf5d76d08c6152997002aac048e33b56c0",
+    "midnight": "sha256:eac356bcab31c02fa3133f305219cf721e1fa1edb682449049d6b484f4bf21c7",
+    "neutral": "sha256:521634404c066efc4b74a0aaaf7952ed2711c3314766dd0d1f55a1ca0e781bbf",
+    "technical": "sha256:30bcc9bb18a96d37a59916bff8cf0116d6f0dab09869aa0a796f7656cb5687a4"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:89a004d85202f0c778349737816d2ed64e3ee9ad456133d042359605532159bc",
+      "freshHash": "sha256:89a004d85202f0c778349737816d2ed64e3ee9ad456133d042359605532159bc",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:9b5718f915dc85994f33046bcfb1e08485eba5e32387745ba5584c9fb29674a6",
+      "freshHash": "sha256:9b5718f915dc85994f33046bcfb1e08485eba5e32387745ba5584c9fb29674a6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:3ff2fad78a456cc4ec177e5cc254cedf5d76d08c6152997002aac048e33b56c0",
+      "freshHash": "sha256:3ff2fad78a456cc4ec177e5cc254cedf5d76d08c6152997002aac048e33b56c0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:eac356bcab31c02fa3133f305219cf721e1fa1edb682449049d6b484f4bf21c7",
+      "freshHash": "sha256:eac356bcab31c02fa3133f305219cf721e1fa1edb682449049d6b484f4bf21c7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:521634404c066efc4b74a0aaaf7952ed2711c3314766dd0d1f55a1ca0e781bbf",
+      "freshHash": "sha256:521634404c066efc4b74a0aaaf7952ed2711c3314766dd0d1f55a1ca0e781bbf",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:30bcc9bb18a96d37a59916bff8cf0116d6f0dab09869aa0a796f7656cb5687a4",
+      "freshHash": "sha256:30bcc9bb18a96d37a59916bff8cf0116d6f0dab09869aa0a796f7656cb5687a4",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:eb90789e89a40f9a7ce5df6faaf86799d085f426c64922184f17320ead2ba358",
+      "checklist": "sha256:867c6921d50ecc219627791b2cb7c0323a6d0a91c9c69762e84ddebc5292869b",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every node has a visible bold name"
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram"
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram"
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Plain flowchart, not BPMN"
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not C4; all nodes share one pale fill"
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Yes and No sit on the exits they name"
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain wording; receipts and claim repeat across nodes"
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names"
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif text"
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "No abbreviations"
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on white and pale fills"
+          }
+        },
+        "consulting": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every node has a visible name"
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Not BPMN"
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Yes and No sit on their exits"
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain wording"
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names"
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif text"
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "No abbreviations"
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on light fills"
+          }
+        },
+        "editorial": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every node has a name"
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Not BPMN"
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Yes and No sit on their exits"
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain wording"
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names"
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif text"
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "No abbreviations"
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on cream and beige"
+          }
+        },
+        "midnight": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every node has a white bold name"
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Not BPMN"
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Yes and No sit on their exits"
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain wording"
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names"
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif text"
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "No abbreviations"
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White text on dark navy and page"
+          }
+        },
+        "neutral": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every node has a visible name"
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Not BPMN"
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Yes and No sit on their exits"
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain wording"
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names"
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif text"
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "No abbreviations"
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on white and pale fills"
+          }
+        },
+        "technical": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every node has a visible name"
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Not BPMN"
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Yes and No sit on their exits"
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain wording"
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names"
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif text"
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "No abbreviations"
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on off-white and pale fills"
+          }
+        }
+      }
+    }
+  ]
 }

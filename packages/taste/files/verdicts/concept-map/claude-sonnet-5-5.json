@@ -1,7 +1,7 @@
 {
   "block": "concept-map",
   "definition": "sha256:a883dd5d64157f9019808e94941af3cbc379df91618dfebc253076db87818c74",
-  "checklist": "sha256:34979bf4909416f75d72af169dd7f0dd68a981121db03226eb15069e60ec7f52",
+  "checklist": "sha256:17a305acd13e474ebce65231174a8636d43316958b8b5256268c3e0185037098",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -37,34 +37,6 @@
         "answer": "yes",
         "evidence": "Nine concepts, under the twelve limit."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every box has a visible bold name."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "Shape carries no C4 meaning; all boxes are plain rectangles."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "Not a BPMN diagram."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "Only the root is blue and the rest pale grey; no C4 colour meaning, and the grey is consistent."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark bold text on pale grey or light blue boxes, far above 4.5:1."
@@ -77,57 +49,13 @@
         "answer": "yes",
         "evidence": "Plain terms, and names such as Wetlands are used consistently."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names; the example wraps onto two lines."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All text is sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'e.g.', which is standard; nothing invented."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate example text on white is above 4.5:1; link phrases are dark."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold question title at top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a statistical chart; the title is the focus question."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; the title is 8 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -163,34 +91,6 @@
         "answer": "yes",
         "evidence": "Nine concepts."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "All boxes are named in bold."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "No shape meaning; plain rectangles only."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "Not a BPMN diagram."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "Root in periwinkle, rest in light grey; no C4 colour meaning."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark navy bold on light grey and on periwinkle, well over 4.5:1."
@@ -203,57 +103,13 @@
         "answer": "yes",
         "evidence": "Consistent plain terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long labels."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Box and link labels are sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'e.g.'."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The grey example text (around #767676) on white is about 4.5:1 or better and looks readable; the rest is dark."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Serif question title at top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a statistical chart; the title is the focus question."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; 8 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -289,34 +145,6 @@
         "answer": "yes",
         "evidence": "Nine concepts."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Each box carries a bold name."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "Shape carries no meaning; plain rectangles."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "Not a BPMN diagram."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "Terracotta root and beige others, with no C4 meaning and consistent use."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on beige and on terracotta, well above 4.5:1."
@@ -329,57 +157,13 @@
         "answer": "yes",
         "evidence": "Plain, consistent terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'e.g.'."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Brown-grey example text on cream is about 5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Serif title present."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a statistical chart; the title is the focus question."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; 8 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -415,34 +199,6 @@
         "answer": "yes",
         "evidence": "Nine concepts."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "All boxes have bold white names."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "Shape carries no meaning; all rectangles."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "Not a BPMN diagram."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "Blue root, dark navy others; no C4 colour meaning."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "White text on dark navy and on mid blue is far above 4.5:1."
@@ -455,57 +211,13 @@
         "answer": "yes",
         "evidence": "Plain, consistent terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'e.g.'."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Link phrases are white; muted grey-blue example text is still well over 4.5:1 on navy."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "White title present."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a statistical chart; the title is the focus question."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; 8 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -541,34 +253,6 @@
         "answer": "yes",
         "evidence": "Nine concepts."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every box has a bold name."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "Plain rectangles, no shape meaning."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "Not a BPMN diagram."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "Periwinkle root, light grey others; no C4 meaning."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on light grey and periwinkle."
@@ -581,57 +265,13 @@
         "answer": "yes",
         "evidence": "Plain and consistent."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'e.g.'."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Mid-grey example text on white is around 5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title present."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a statistical chart; title is the focus question."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; 8 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -667,34 +307,6 @@
         "answer": "yes",
         "evidence": "Nine concepts."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every box has a bold name."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "Plain rectangles; no shape meaning."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "Not a BPMN diagram."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "Blue root, pale boxes elsewhere; no C4 meaning."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark navy text on pale and steel-blue fills."
@@ -707,62 +319,523 @@
         "answer": "yes",
         "evidence": "Plain, consistent terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'e.g.'."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate example text on near-white is above 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title present."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a statistical chart; title is the focus question."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; 8 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy on near-white."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:b641d72a1dbf1835a1eb5b604841d1bee83bbfa878316d43f04efd4e73a5e579",
+    "consulting": "sha256:180bf330a7aef129abcdb016adeae38de9052323a7f9c81174afa2441ff5f515",
+    "editorial": "sha256:a3e0bd5fd2e4a2f7f33c355c0a3002706f44786d306e76bd35a58afe776dabdc",
+    "midnight": "sha256:d21e9a340564eece2b1807a13493284744b73e712e3dd4ab62cf587afb1e003a",
+    "neutral": "sha256:7723d117e8dc070599b549fb3daec8e0815e4466a90d84c0cc982dd3065a90e1",
+    "technical": "sha256:63ed2ee1282b35138437201e1d9b4ca824ffd4b92eb10dcafccf0874c629ac8b"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:b641d72a1dbf1835a1eb5b604841d1bee83bbfa878316d43f04efd4e73a5e579",
+      "freshHash": "sha256:b641d72a1dbf1835a1eb5b604841d1bee83bbfa878316d43f04efd4e73a5e579",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:180bf330a7aef129abcdb016adeae38de9052323a7f9c81174afa2441ff5f515",
+      "freshHash": "sha256:180bf330a7aef129abcdb016adeae38de9052323a7f9c81174afa2441ff5f515",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:a3e0bd5fd2e4a2f7f33c355c0a3002706f44786d306e76bd35a58afe776dabdc",
+      "freshHash": "sha256:a3e0bd5fd2e4a2f7f33c355c0a3002706f44786d306e76bd35a58afe776dabdc",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:d21e9a340564eece2b1807a13493284744b73e712e3dd4ab62cf587afb1e003a",
+      "freshHash": "sha256:d21e9a340564eece2b1807a13493284744b73e712e3dd4ab62cf587afb1e003a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:7723d117e8dc070599b549fb3daec8e0815e4466a90d84c0cc982dd3065a90e1",
+      "freshHash": "sha256:7723d117e8dc070599b549fb3daec8e0815e4466a90d84c0cc982dd3065a90e1",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:63ed2ee1282b35138437201e1d9b4ca824ffd4b92eb10dcafccf0874c629ac8b",
+      "freshHash": "sha256:63ed2ee1282b35138437201e1d9b4ca824ffd4b92eb10dcafccf0874c629ac8b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:a883dd5d64157f9019808e94941af3cbc379df91618dfebc253076db87818c74",
+      "checklist": "sha256:34979bf4909416f75d72af169dd7f0dd68a981121db03226eb15069e60ec7f52",
+      "date": "2026-12-01",
+      "answers": {
+        "clinical": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every box has a visible bold name."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram, so the rule does not apply."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "Shape carries no C4 meaning; all boxes are plain rectangles."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "Not a BPMN diagram."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "Only the root is blue and the rest pale grey; no C4 colour meaning, and the grey is consistent."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long names; the example wraps onto two lines."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "All text is sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only 'e.g.', which is standard; nothing invented."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold question title at top."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a statistical chart; the title is the focus question."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; the title is 8 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS financial exhibit."
+          }
+        },
+        "consulting": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All boxes are named in bold."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "No shape meaning; plain rectangles only."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "Not a BPMN diagram."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "Root in periwinkle, rest in light grey; no C4 colour meaning."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long labels."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Box and link labels are sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only 'e.g.'."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Serif question title at top."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a statistical chart; the title is the focus question."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; 8 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS financial exhibit."
+          }
+        },
+        "editorial": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each box carries a bold name."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "Shape carries no meaning; plain rectangles."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "Not a BPMN diagram."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "Terracotta root and beige others, with no C4 meaning and consistent use."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Labels are sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only 'e.g.'."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Serif title present."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a statistical chart; the title is the focus question."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; 8 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS financial exhibit."
+          }
+        },
+        "midnight": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All boxes have bold white names."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "Shape carries no meaning; all rectangles."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "Not a BPMN diagram."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "Blue root, dark navy others; no C4 colour meaning."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif throughout."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only 'e.g.'."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "White title present."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a statistical chart; the title is the focus question."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; 8 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS financial exhibit."
+          }
+        },
+        "neutral": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every box has a bold name."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "Plain rectangles, no shape meaning."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "Not a BPMN diagram."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "Periwinkle root, light grey others; no C4 meaning."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif throughout."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only 'e.g.'."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title present."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a statistical chart; title is the focus question."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; 8 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS financial exhibit."
+          }
+        },
+        "technical": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every box has a bold name."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "Plain rectangles; no shape meaning."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "Not a BPMN diagram."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "Blue root, pale boxes elsewhere; no C4 meaning."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only 'e.g.'."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title present."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a statistical chart; title is the focus question."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; 8 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS financial exhibit."
+          }
+        }
+      }
+    }
+  ]
 }

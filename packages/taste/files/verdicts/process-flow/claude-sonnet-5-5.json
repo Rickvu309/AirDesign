@@ -1,7 +1,7 @@
 {
   "block": "process-flow",
   "definition": "sha256:027e360ec1ead4ab33c68b41274819db9a9e8d7c01adae6b025746fe2005e906",
-  "checklist": "sha256:a9d3c81a09c7c0505e3f8d61c2d31fe0e1e254eb2a300063f952edd44caac2d5",
+  "checklist": "sha256:8bbaca0624c9769ee7fbd4c27e37f3ed6b7a9ef5f53db1bbfc3c203ee0f806e1",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -41,69 +41,9 @@
         "answer": "yes",
         "evidence": "Each detail line sits directly under its step within that step's width."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Each step box has a bold name."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Not BPMN."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark bold text on light blue and pale grey fills."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Detail text sits under the step it explains."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain wording such as 'carrier' and 'parcels' is consistent."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif labels."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Slate detail text on white and dark step names pass."
       }
     },
     "consulting": {
@@ -139,69 +79,9 @@
         "answer": "yes",
         "evidence": "Detail sits under each step inside its width."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every step has a bold name."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Not BPMN."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on periwinkle and light grey."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Detail lines are tied to their steps by position."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent plain wording."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal text."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark names and grey details on white pass."
       }
     },
     "editorial": {
@@ -237,69 +117,9 @@
         "answer": "yes",
         "evidence": "Details sit under their own step within its width."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Each step is named in bold."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Not BPMN."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark text on salmon and beige."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Details are tied to their steps."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent plain wording."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal text."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark names and brown-grey details on cream are readable."
       }
     },
     "midnight": {
@@ -335,69 +155,9 @@
         "answer": "yes",
         "evidence": "Details under their steps within width."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Each step named in bold white."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Not BPMN."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "White text on navy and mid-blue fills."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Details are tied to their steps."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent plain wording."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal text."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Light grey-blue details on dark navy pass."
       }
     },
     "neutral": {
@@ -433,69 +193,9 @@
         "answer": "yes",
         "evidence": "Details directly under each step."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Each step named."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Not BPMN."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Black text on lavender and pale grey."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Details tied to steps by position."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent plain wording."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal text."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark names and grey details on white pass."
       }
     },
     "technical": {
@@ -531,70 +231,443 @@
         "answer": "yes",
         "evidence": "Details under their own step within its width."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Each step named in bold."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Not BPMN."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark navy text on steel blue and pale fills."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Details tied to steps."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent plain wording."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal text."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark names and slate details on near-white pass."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:1f1c2eb75154899ab25a016f2ac127a885a78f507257cf39596d0bf5e43dacc7",
+    "consulting": "sha256:acc6af8863038a86cf11d7379583e7cf2157aa01c87ba249864249eec95ecf8f",
+    "editorial": "sha256:7247a0c3e9523a11c366b1e986c9e4480ad9337343471e18a14118287e9b81c9",
+    "midnight": "sha256:f91661e3c401363989078758869d7bcf33bcd21547444736d772eef7ebaf13d9",
+    "neutral": "sha256:6fd035541bcfd0a5f6e1ccd05a1455185b8b4329cd94e8870184920f99656b34",
+    "technical": "sha256:2f435ec9d566c66cb431d21542b01f1be8314f016811e3d75a23ad683c99bb3b"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:1f1c2eb75154899ab25a016f2ac127a885a78f507257cf39596d0bf5e43dacc7",
+      "freshHash": "sha256:1f1c2eb75154899ab25a016f2ac127a885a78f507257cf39596d0bf5e43dacc7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:acc6af8863038a86cf11d7379583e7cf2157aa01c87ba249864249eec95ecf8f",
+      "freshHash": "sha256:acc6af8863038a86cf11d7379583e7cf2157aa01c87ba249864249eec95ecf8f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:1b97cb57add74270da5a5e35cc9128e3bb1fcb154ec9d53f7bc10050f4c71952",
+      "freshHash": "sha256:7247a0c3e9523a11c366b1e986c9e4480ad9337343471e18a14118287e9b81c9",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 34
+    },
+    "midnight": {
+      "judgedHash": "sha256:a8ecc719700593444538ac56ae837496b1071d5c5d6971bbe7b285e0d944d59d",
+      "freshHash": "sha256:f91661e3c401363989078758869d7bcf33bcd21547444736d772eef7ebaf13d9",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 39
+    },
+    "neutral": {
+      "judgedHash": "sha256:b0599957a35543ef53ba83e9a588f50b51bbd53ea2a82f761f06bd265de8e39e",
+      "freshHash": "sha256:6fd035541bcfd0a5f6e1ccd05a1455185b8b4329cd94e8870184920f99656b34",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 36
+    },
+    "technical": {
+      "judgedHash": "sha256:22c76d0db808a2a3bf52fcfa7d47a21314f1f52f907627cd120b4db941708b1b",
+      "freshHash": "sha256:2f435ec9d566c66cb431d21542b01f1be8314f016811e3d75a23ad683c99bb3b",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00014467592592592592,
+      "maxChannelDelta": 23
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:027e360ec1ead4ab33c68b41274819db9a9e8d7c01adae6b025746fe2005e906",
+      "checklist": "sha256:a9d3c81a09c7c0505e3f8d61c2d31fe0e1e254eb2a300063f952edd44caac2d5",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each step box has a bold name."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Not BPMN."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Detail text sits under the step it explains."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain wording such as 'carrier' and 'parcels' is consistent."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif labels."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Slate detail text on white and dark step names pass."
+          }
+        },
+        "consulting": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every step has a bold name."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Not BPMN."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Detail lines are tied to their steps by position."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent plain wording."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal text."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark names and grey details on white pass."
+          }
+        },
+        "editorial": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each step is named in bold."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Not BPMN."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Details are tied to their steps."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent plain wording."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal text."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark names and brown-grey details on cream are readable."
+          }
+        },
+        "midnight": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each step named in bold white."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Not BPMN."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Details are tied to their steps."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent plain wording."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal text."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Light grey-blue details on dark navy pass."
+          }
+        },
+        "neutral": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each step named."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Not BPMN."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Details tied to steps by position."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent plain wording."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal text."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark names and grey details on white pass."
+          }
+        },
+        "technical": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each step named in bold."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Not BPMN."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Details tied to steps."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent plain wording."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal text."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark names and slate details on near-white pass."
+          }
+        }
+      }
+    }
+  ]
 }

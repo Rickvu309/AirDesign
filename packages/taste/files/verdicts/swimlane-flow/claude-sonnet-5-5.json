@@ -1,7 +1,7 @@
 {
   "block": "swimlane-flow",
   "definition": "sha256:5a95706e99dba02664ae83b8f7830b05bb16a2d290369d2c5824e3fd15fd62ad",
-  "checklist": "sha256:e3445d1a17180e9aafd3c9417df0b0e5f5776eb40ca0767f260a269f8deb10e4",
+  "checklist": "sha256:e9fd698bbd2e2c266c75f72509e57ed29ad021b61b85a191258a72e038947a8e",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -41,69 +41,9 @@
         "answer": "n/a",
         "evidence": "No marked steps (no pain point or focus marks); only standard Start and End ovals."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every step has a visible name such as 'Refunds the card'."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "No gateways or BPMN diamonds."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "No C4 colour meaning."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark text on pale grey step boxes, well above 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Lane names and step names are on the things they name."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms, e.g. 'return' and 'refund' used consistently."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text, including lane names, is horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Labels are short."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart (text is sans serif)."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on pale lane band and boxes."
       }
     },
     "consulting": {
@@ -139,69 +79,9 @@
         "answer": "n/a",
         "evidence": "No marked steps."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every step is named."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "No gateways."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "No C4 colour meaning."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on light grey boxes."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Lane and step names sit on what they name."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain consistent terms."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Labels are short."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart (text is sans serif)."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black text on light grey."
       }
     },
     "editorial": {
@@ -237,69 +117,9 @@
         "answer": "n/a",
         "evidence": "No marked steps."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every step is named."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "No gateways."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "No C4 colour meaning."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on beige boxes."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Lane and step names sit on what they name."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain consistent terms."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Labels are short."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart (text is sans serif)."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black text on beige."
       }
     },
     "midnight": {
@@ -335,69 +155,9 @@
         "answer": "n/a",
         "evidence": "No marked steps."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every step is named."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "No gateways."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "No C4 colour meaning."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "White text on dark navy boxes."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Lane and step names sit on what they name."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain consistent terms."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Labels are short."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart (text is sans serif)."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White text on dark navy."
       }
     },
     "neutral": {
@@ -433,69 +193,9 @@
         "answer": "n/a",
         "evidence": "No marked steps."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every step is named."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "No gateways."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "No C4 colour meaning."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on very light grey boxes."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Lane and step names sit on what they name."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain consistent terms."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Labels are short."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart (text is sans serif)."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black text on light grey."
       }
     },
     "technical": {
@@ -531,70 +231,443 @@
         "answer": "n/a",
         "evidence": "No marked steps."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every step is named."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "No gateways."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "No C4 colour meaning."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark navy text on pale blue-grey boxes."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Lane and step names sit on what they name."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain consistent terms."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Labels are short."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart (text is sans serif)."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy text on pale fills."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:df36ff7675fab2f1597c4dadbfb9ed4cf4304c7b574d6feb62ffbb45e9f596e6",
+    "consulting": "sha256:b1fd315b6b266e3ae5ded247e88a014e758baf0b14246a3549ee9c46d5e182ca",
+    "editorial": "sha256:6a5ac9bb6681453d4e04559d9c47910f00c1f5f1f4ede65a159b4573a31cbd5a",
+    "midnight": "sha256:9aa770821b1f8dc363611743b745ae9114fd0f397989703557c28eb278046a2e",
+    "neutral": "sha256:9bcff86988cbace56bcaca3421ab7b21d79f532cbf0ad4b1c7b7c81c7bb0ca82",
+    "technical": "sha256:9bbad9d8c47b6390d7b96328affd7d99b871a47bbbe79a8312132d4b35d9e500"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:df36ff7675fab2f1597c4dadbfb9ed4cf4304c7b574d6feb62ffbb45e9f596e6",
+      "freshHash": "sha256:df36ff7675fab2f1597c4dadbfb9ed4cf4304c7b574d6feb62ffbb45e9f596e6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:b1fd315b6b266e3ae5ded247e88a014e758baf0b14246a3549ee9c46d5e182ca",
+      "freshHash": "sha256:b1fd315b6b266e3ae5ded247e88a014e758baf0b14246a3549ee9c46d5e182ca",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:6a5ac9bb6681453d4e04559d9c47910f00c1f5f1f4ede65a159b4573a31cbd5a",
+      "freshHash": "sha256:6a5ac9bb6681453d4e04559d9c47910f00c1f5f1f4ede65a159b4573a31cbd5a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:9aa770821b1f8dc363611743b745ae9114fd0f397989703557c28eb278046a2e",
+      "freshHash": "sha256:9aa770821b1f8dc363611743b745ae9114fd0f397989703557c28eb278046a2e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:9bcff86988cbace56bcaca3421ab7b21d79f532cbf0ad4b1c7b7c81c7bb0ca82",
+      "freshHash": "sha256:9bcff86988cbace56bcaca3421ab7b21d79f532cbf0ad4b1c7b7c81c7bb0ca82",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:9bbad9d8c47b6390d7b96328affd7d99b871a47bbbe79a8312132d4b35d9e500",
+      "freshHash": "sha256:9bbad9d8c47b6390d7b96328affd7d99b871a47bbbe79a8312132d4b35d9e500",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:5a95706e99dba02664ae83b8f7830b05bb16a2d290369d2c5824e3fd15fd62ad",
+      "checklist": "sha256:e3445d1a17180e9aafd3c9417df0b0e5f5776eb40ca0767f260a269f8deb10e4",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every step has a visible name such as 'Refunds the card'."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "No gateways or BPMN diamonds."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "No C4 colour meaning."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Lane names and step names are on the things they name."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain terms, e.g. 'return' and 'refund' used consistently."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text, including lane names, is horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Labels are short."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart (text is sans serif)."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on pale lane band and boxes."
+          }
+        },
+        "consulting": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every step is named."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "No gateways."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "No C4 colour meaning."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Lane and step names sit on what they name."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain consistent terms."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Labels are short."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart (text is sans serif)."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text on light grey."
+          }
+        },
+        "editorial": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every step is named."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "No gateways."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "No C4 colour meaning."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Lane and step names sit on what they name."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain consistent terms."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Labels are short."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart (text is sans serif)."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text on beige."
+          }
+        },
+        "midnight": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every step is named."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "No gateways."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "No C4 colour meaning."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Lane and step names sit on what they name."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain consistent terms."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Labels are short."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart (text is sans serif)."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White text on dark navy."
+          }
+        },
+        "neutral": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every step is named."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "No gateways."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "No C4 colour meaning."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Lane and step names sit on what they name."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain consistent terms."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Labels are short."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart (text is sans serif)."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text on light grey."
+          }
+        },
+        "technical": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every step is named."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "No gateways."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "No C4 colour meaning."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Lane and step names sit on what they name."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain consistent terms."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Labels are short."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart (text is sans serif)."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on pale fills."
+          }
+        }
+      }
+    }
+  ]
 }

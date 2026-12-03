@@ -1,7 +1,7 @@
 {
   "block": "maturity-assessment",
   "definition": "sha256:f8fbd255d02c5623abab1a9e9ad93f67ccd8155a197894b1ff25b963d8c1f136",
-  "checklist": "sha256:d6fc2a5d0e90869d6c3ede2a0615588a3590821948b90f290411dc6bce34bab8",
+  "checklist": "sha256:e1a50b03fb23ebad6564e28b076d7d08b5b0660c68d12910e6370af106a83801",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -37,25 +37,9 @@
         "answer": "yes",
         "evidence": "Chip words Current, Target, Both match the footnote 'Both = current and target'"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels horizontal"
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Longest area name 'Service monitoring' is short"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only the plain quarter labels Q3 and Q1"
       },
       "label-contrast": {
         "answer": "yes",
@@ -91,25 +75,9 @@
         "answer": "yes",
         "evidence": "Chip words match the footnote key"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels horizontal"
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only Q3 and Q1"
       },
       "label-contrast": {
         "answer": "yes",
@@ -145,25 +113,9 @@
         "answer": "yes",
         "evidence": "Chip words match the footnote key"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels horizontal"
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only Q3 and Q1"
       },
       "label-contrast": {
         "answer": "yes",
@@ -199,25 +151,9 @@
         "answer": "yes",
         "evidence": "Pill words match the footnote key"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels horizontal"
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only Q3 and Q1"
       },
       "label-contrast": {
         "answer": "yes",
@@ -253,25 +189,9 @@
         "answer": "yes",
         "evidence": "Pill words match the footnote key"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels horizontal"
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only Q3 and Q1"
       },
       "label-contrast": {
         "answer": "yes",
@@ -307,30 +227,183 @@
         "answer": "yes",
         "evidence": "Chip words match the footnote key"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels horizontal"
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only Q3 and Q1"
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Measured: area names 15.9:1, headings 7.2:1, Current chip 6.7:1, Target chip 7.5:1"
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:768e636281b5e9b90746468ddf8b06cfc7138c198a0003867a8ab65fbf66402a",
+    "consulting": "sha256:977d0ab22a33960e2cb8fa7bd675bec7c1835e7462df186eb30c13f681cd5265",
+    "editorial": "sha256:324f28eeeb82247a13baa3e9bfbea6cec4ca2f3241ee399ee11d7dfd1e0f758f",
+    "midnight": "sha256:316485a09bcbd06565ab64c4880908784a526b2bc96371e392e6e07d9c960abd",
+    "neutral": "sha256:e59acca26695ccbe65592112de43793c740b01396bd734231a236df27c331025",
+    "technical": "sha256:525c842bb82bceeecbe26b14409eeaceb6b86678e5c7b58bd02f3b67c6feadcc"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:93c3c84dd04bee039470a2dfa59676af40a7728286fb5b6829c7fb5954cc011f",
+      "freshHash": "sha256:768e636281b5e9b90746468ddf8b06cfc7138c198a0003867a8ab65fbf66402a",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 14
+    },
+    "consulting": {
+      "judgedHash": "sha256:ac5ce6be06f4f9719814fc7f62e12dc20fe4d45adbc6db4c36f9eac8b536a1b6",
+      "freshHash": "sha256:977d0ab22a33960e2cb8fa7bd675bec7c1835e7462df186eb30c13f681cd5265",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 16
+    },
+    "editorial": {
+      "judgedHash": "sha256:c439f769725f82646c8a7b2679ad6b557cfad2e39819aab9996fc6549793c783",
+      "freshHash": "sha256:324f28eeeb82247a13baa3e9bfbea6cec4ca2f3241ee399ee11d7dfd1e0f758f",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 21
+    },
+    "midnight": {
+      "judgedHash": "sha256:e7b4f282cd5a72be3d58fdb930882254920e6bf285710224f756bcf303d6b052",
+      "freshHash": "sha256:316485a09bcbd06565ab64c4880908784a526b2bc96371e392e6e07d9c960abd",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00014467592592592592,
+      "maxChannelDelta": 26
+    },
+    "neutral": {
+      "judgedHash": "sha256:98c9e28089fe6a648a31fe555129888ff18d879b09e4c6f16df1a5d6923564fd",
+      "freshHash": "sha256:e59acca26695ccbe65592112de43793c740b01396bd734231a236df27c331025",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 22
+    },
+    "technical": {
+      "judgedHash": "sha256:525c842bb82bceeecbe26b14409eeaceb6b86678e5c7b58bd02f3b67c6feadcc",
+      "freshHash": "sha256:525c842bb82bceeecbe26b14409eeaceb6b86678e5c7b58bd02f3b67c6feadcc",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:f8fbd255d02c5623abab1a9e9ad93f67ccd8155a197894b1ff25b963d8c1f136",
+      "checklist": "sha256:d6fc2a5d0e90869d6c3ede2a0615588a3590821948b90f290411dc6bce34bab8",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels horizontal"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Longest area name 'Service monitoring' is short"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif throughout"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only the plain quarter labels Q3 and Q1"
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels horizontal"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif throughout"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only Q3 and Q1"
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels horizontal"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif throughout"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only Q3 and Q1"
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels horizontal"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif throughout"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only Q3 and Q1"
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels horizontal"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif throughout"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only Q3 and Q1"
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels horizontal"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif throughout"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only Q3 and Q1"
+          }
+        }
+      }
+    }
+  ]
 }

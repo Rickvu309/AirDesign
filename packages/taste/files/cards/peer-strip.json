@@ -60,6 +60,7 @@
     {
       "id": "peer-strip-04",
       "rule": "Do ties occupy the same value position even if their labels are staggered off the track?",
+      "when": "tied values",
       "source": {
         "id": "W3-CS-PEER-HEALTH",
         "section": "AirDesign convention informed by OECD cross-country benchmarks"

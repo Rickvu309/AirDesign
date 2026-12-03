@@ -1,7 +1,7 @@
 {
   "block": "video",
   "definition": "sha256:1aaadf67dbbac0fe75518b362ae07e394c79fbae5c88b483634c4624a859da85",
-  "checklist": "sha256:a386cefad9aa1b38a6aae41a94b41af094bfadf14b88df40292d61e873ca7599",
+  "checklist": "sha256:79aeeceb664dd6045167ea1d255901b2d7631b6a5e1b8229def4e860f159f151",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"
@@ -163,6 +163,58 @@
         "answer": "yes",
         "evidence": "The caption says the clip carries English captions."
       }
+    }
+  },
+  "images": {
+    "clinical": "sha256:4c2f3f26b2cf85a33c89c998d8854d82bcde6d89ec1872b416c0c77bb826259c",
+    "consulting": "sha256:0065611468db6b16e1e0b71a824dd3c4325a79b6545d34a33e2f93f20389c009",
+    "editorial": "sha256:ea878dcc488cbfb7ab14a507aa0e454886595f0a03d70f71c4a60b1440b79af0",
+    "midnight": "sha256:2c9a44d0fea0739b226e8b53324a8b6778c0d244af992a6e63374d42d725c50f",
+    "neutral": "sha256:e2ecc51a4094fdeff954fd7986b7bd17a32f416bcfea0dea28dec764d1be3da2",
+    "technical": "sha256:f8f81dddacd10d0acf60dc80d12caab9f093e7069b30f350e90e12f9031aad7a"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:4c2f3f26b2cf85a33c89c998d8854d82bcde6d89ec1872b416c0c77bb826259c",
+      "freshHash": "sha256:4c2f3f26b2cf85a33c89c998d8854d82bcde6d89ec1872b416c0c77bb826259c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:0065611468db6b16e1e0b71a824dd3c4325a79b6545d34a33e2f93f20389c009",
+      "freshHash": "sha256:0065611468db6b16e1e0b71a824dd3c4325a79b6545d34a33e2f93f20389c009",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:ea878dcc488cbfb7ab14a507aa0e454886595f0a03d70f71c4a60b1440b79af0",
+      "freshHash": "sha256:ea878dcc488cbfb7ab14a507aa0e454886595f0a03d70f71c4a60b1440b79af0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:2c9a44d0fea0739b226e8b53324a8b6778c0d244af992a6e63374d42d725c50f",
+      "freshHash": "sha256:2c9a44d0fea0739b226e8b53324a8b6778c0d244af992a6e63374d42d725c50f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:e2ecc51a4094fdeff954fd7986b7bd17a32f416bcfea0dea28dec764d1be3da2",
+      "freshHash": "sha256:e2ecc51a4094fdeff954fd7986b7bd17a32f416bcfea0dea28dec764d1be3da2",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:f8f81dddacd10d0acf60dc80d12caab9f093e7069b30f350e90e12f9031aad7a",
+      "freshHash": "sha256:f8f81dddacd10d0acf60dc80d12caab9f093e7069b30f350e90e12f9031aad7a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
     }
   }
 }

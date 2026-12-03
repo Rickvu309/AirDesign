@@ -36,6 +36,7 @@
       "id": "legend-single-series",
       "scope": ["ibcs"],
       "rule": "In an IBCS chart with one data series, is the series named in the title with no separate legend?",
+      "when": "a single data series",
       "source": {
         "id": "IBCS",
         "section": "UN 2.3 Use consistent legends and labels"
@@ -46,6 +47,7 @@
       "id": "legend-stack-order",
       "variants": ["bar/stacked", "stacked-column/100%"],
       "rule": "If a stack uses a separate key, are its category entries in the order of the corresponding segments?",
+      "when": "a stack with a separate key",
       "source": {
         "id": "AF-C",
         "section": "Formatting stacked bar charts / Legends"

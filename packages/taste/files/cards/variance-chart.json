@@ -79,6 +79,7 @@
     {
       "id": "variance-percent-pins",
       "rule": "If the variances are percentages of the reference, are they drawn as thin pins rather than full bars, with “n.a.” where the reference is negative?",
+      "when": "variances as percentages of the reference",
       "source": {
         "id": "IBCS",
         "section": "UN 4.1 Unify scenario analyses / Relative variances (thin pins; “n.a.” when it cannot be interpreted)"

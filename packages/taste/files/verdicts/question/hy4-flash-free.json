@@ -1,7 +1,7 @@
 {
   "block": "question",
   "definition": "sha256:827e88d58e1b430c34f6cce46325013917d85453e03dee4b9c0acb5517feda2a",
-  "checklist": "sha256:e5460e6949604e4ea53863f4f2494e9ef655ff3bc22888c4c9e8b16e0126bcf0",
+  "checklist": "sha256:0eb6d90e38d13942738a09369325e417235fcb4f69b1845d674a424e5b633c9b",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"
@@ -41,34 +41,6 @@
         "answer": "yes",
         "evidence": "The smaller blue line 'We asked 40 exporters what stands in their way' sits directly beneath the question."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No chart is shown on this slide, so there is no chart title to judge."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No chart is present, so a finding-led headline does not apply here."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No chart headline is present to count words in."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No chart headline is present whose ordering could be assessed."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "There is no chart subtitle on this slide."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The slide contains no C4 diagram to give a scope to."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The slide contains no IBCS exhibit to give a financial subject to."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark-navy question and muted-blue follow-up both stand out clearly against the white background."
@@ -81,25 +53,9 @@
         "answer": "yes",
         "evidence": "With no chart label shown, there is no term to compare with exhibit text."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "No chart label text is shown on the slide."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "There are no chart category names to judge for length."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are no horizontal bars or bar labels on this slide."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "No UK-government chart category labels are present."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No technical figure or newly invented abbreviation appears."
       },
       "label-contrast": {
         "answer": "yes",
@@ -139,34 +95,6 @@
         "answer": "yes",
         "evidence": "The smaller gray line 'We asked 40 exporters what stands in their way' sits immediately under the question."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "This slide has no chart, hence no chart title to check."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "There is no chart on the slide, so no finding headline is needed."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No chart headline exists here to count."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No chart headline exists here to check word order."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The slide has no chart subtitle giving measure, place or time."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram is drawn on this slide."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit is drawn on this slide."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy question and medium gray follow-up are both comfortably readable on white."
@@ -179,25 +107,9 @@
         "answer": "yes",
         "evidence": "There is no labelled chart, so no label term needs matching to exhibit text."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "No chart label text is visible."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "There are no chart category names visible."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bar labels or horizontal bars appear."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "There is no UK-government chart with category labels."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No technical figure or new abbreviation is shown."
       },
       "label-contrast": {
         "answer": "yes",
@@ -237,34 +149,6 @@
         "answer": "yes",
         "evidence": "The smaller brown-gray follow-up line is placed directly under the question."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "There is no chart on this editorial slide, so no title to judge."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No chart is present, so the finding-led headline rule does not apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No chart headline is present to count."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No chart headline is present to examine."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No chart subtitle is shown."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram appears on the slide."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit appears on the slide."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark brown question and lighter brown follow-up both read clearly on the cream background."
@@ -277,25 +161,9 @@
         "answer": "yes",
         "evidence": "No chart label exists to compare with exhibit wording."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "No chart label text is visible."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No category names are shown."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars or their labels are shown."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "No UK-government chart labels are shown."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No technical figure with abbreviations is shown."
       },
       "label-contrast": {
         "answer": "yes",
@@ -335,34 +203,6 @@
         "answer": "yes",
         "evidence": "The smaller muted-blue 'We asked 40 exporters...' line sits directly below the question."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No chart is shown, so there is no chart title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Without a chart there is no finding-led headline to check."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "There is no chart headline to count."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "There is no chart headline to check for front-loading."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No chart subtitle is shown on the dark slide."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram is present."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit is present."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White question and the blue-gray follow-up both stand out well against the navy background."
@@ -375,25 +215,9 @@
         "answer": "yes",
         "evidence": "No chart label or exhibit text is present to compare."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "No label text is shown."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No chart category names are shown."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars or bar-side labels are present."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "No UK-government chart labels are present."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No technical figure or abbreviation appears."
       },
       "label-contrast": {
         "answer": "yes",
@@ -433,34 +257,6 @@
         "answer": "yes",
         "evidence": "The gray follow-up line is directly under the question and plainly smaller."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "There is no chart on the slide, so no chart title exists."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No chart is present for a finding headline to describe."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No chart headline is present to count."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No chart headline is present to assess."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No chart subtitle is shown."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "There is no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "There is no IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Black question and gray follow-up are both high contrast on white."
@@ -473,25 +269,9 @@
         "answer": "yes",
         "evidence": "There is no chart label to match against exhibit text."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "No chart label text is visible."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No category names appear."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars with labels appear."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "No UK-government chart labels appear."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No technical figure or new abbreviation appears."
       },
       "label-contrast": {
         "answer": "yes",
@@ -531,34 +311,6 @@
         "answer": "yes",
         "evidence": "The smaller blue follow-up sits directly beneath the question."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No chart is shown, so there is no title to assess."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led chart is present."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "There is no chart headline to count."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "There is no chart headline to examine."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No chart subtitle is present."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram is present."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit is present."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Navy question and blue follow-up are both strongly legible on the near-white background."
@@ -571,30 +323,351 @@
         "answer": "yes",
         "evidence": "No chart label exists to compare with wording elsewhere."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "There is no chart label text."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No chart category names are shown."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bar labels are shown."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "No government chart labels are shown."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No technical figure or new abbreviation is shown."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "No label text is shown to assess."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:ca20838810a8230b2ee3f11e3e6e8052f54546655b62bf966c5986b828d04d2f",
+    "consulting": "sha256:f2565077face138f35934ff76253b8e4c5394f77dde1f2aabcb9606bdd589203",
+    "editorial": "sha256:036a6d8f0b29eaaf75a6e0bfaf280e7706194eec4fdd6252c4a7a2a2a863c527",
+    "midnight": "sha256:89440113e38bcd7dda8b29559e24c1cd8337a158857326d185c58c367e879021",
+    "neutral": "sha256:6fef002a4ff523bd02ad3bd45ecab4c934fe5a6be7116b1d184d87a7a7b0ac18",
+    "technical": "sha256:424930c158a93b165bbb79ae4ac9ffd483adb1eb78723ca6ffeabc47f66a8bd7"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:0e2d5d414256e9bdc75673d074af9783126eceb6bf30f27a55b7ca8bfa51d163",
+      "freshHash": "sha256:ca20838810a8230b2ee3f11e3e6e8052f54546655b62bf966c5986b828d04d2f",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 13
+    },
+    "consulting": {
+      "judgedHash": "sha256:6cb7230aefe243ab48d661924e5c46307ac37a18835e32c582958069242e76c0",
+      "freshHash": "sha256:f2565077face138f35934ff76253b8e4c5394f77dde1f2aabcb9606bdd589203",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 14
+    },
+    "editorial": {
+      "judgedHash": "sha256:655151a334b900c6dd577167f95ca30ff74d4c80bde7e5e8b8612b90461934ec",
+      "freshHash": "sha256:036a6d8f0b29eaaf75a6e0bfaf280e7706194eec4fdd6252c4a7a2a2a863c527",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 21
+    },
+    "midnight": {
+      "judgedHash": "sha256:1d3a92ba9424c7f0ff1dfd05bd83577c470668ff24af04ec27c0e74340319bf5",
+      "freshHash": "sha256:89440113e38bcd7dda8b29559e24c1cd8337a158857326d185c58c367e879021",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 18
+    },
+    "neutral": {
+      "judgedHash": "sha256:28d8d0d230a23f8ed14d5e01bb144186c88a310a01faf058117641e5aec9fb18",
+      "freshHash": "sha256:6fef002a4ff523bd02ad3bd45ecab4c934fe5a6be7116b1d184d87a7a7b0ac18",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 19
+    },
+    "technical": {
+      "judgedHash": "sha256:f194d5ecaca4ca3334612377c014d2cd4c619d0c9d72f03a942ff98f859017f8",
+      "freshHash": "sha256:424930c158a93b165bbb79ae4ac9ffd483adb1eb78723ca6ffeabc47f66a8bd7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:827e88d58e1b430c34f6cce46325013917d85453e03dee4b9c0acb5517feda2a",
+      "checklist": "sha256:e5460e6949604e4ea53863f4f2494e9ef655ff3bc22888c4c9e8b16e0126bcf0",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No chart is shown on this slide, so there is no chart title to judge."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No chart is present, so a finding-led headline does not apply here."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "No chart headline is present to count words in."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "No chart headline is present whose ordering could be assessed."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "There is no chart subtitle on this slide."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The slide contains no C4 diagram to give a scope to."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The slide contains no IBCS exhibit to give a financial subject to."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "No chart label text is shown on the slide."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "There are no chart category names to judge for length."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "No UK-government chart category labels are present."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No technical figure or newly invented abbreviation appears."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "This slide has no chart, hence no chart title to check."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "There is no chart on the slide, so no finding headline is needed."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "No chart headline exists here to count."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "No chart headline exists here to check word order."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The slide has no chart subtitle giving measure, place or time."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram is drawn on this slide."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS exhibit is drawn on this slide."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "No chart label text is visible."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "There are no chart category names visible."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "There is no UK-government chart with category labels."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No technical figure or new abbreviation is shown."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "There is no chart on this editorial slide, so no title to judge."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No chart is present, so the finding-led headline rule does not apply."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "No chart headline is present to count."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "No chart headline is present to examine."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No chart subtitle is shown."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram appears on the slide."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS exhibit appears on the slide."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "No chart label text is visible."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No category names are shown."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "No UK-government chart labels are shown."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No technical figure with abbreviations is shown."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No chart is shown, so there is no chart title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Without a chart there is no finding-led headline to check."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "There is no chart headline to count."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "There is no chart headline to check for front-loading."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No chart subtitle is shown on the dark slide."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram is present."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS exhibit is present."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "No label text is shown."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No chart category names are shown."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "No UK-government chart labels are present."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No technical figure or abbreviation appears."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "There is no chart on the slide, so no chart title exists."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No chart is present for a finding headline to describe."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "No chart headline is present to count."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "No chart headline is present to assess."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No chart subtitle is shown."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "There is no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "There is no IBCS exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "No chart label text is visible."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No category names appear."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "No UK-government chart labels appear."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No technical figure or new abbreviation appears."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No chart is shown, so there is no title to assess."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No finding-led chart is present."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "There is no chart headline to count."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "There is no chart headline to examine."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No chart subtitle is present."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram is present."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS exhibit is present."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "There is no chart label text."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No chart category names are shown."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "No government chart labels are shown."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No technical figure or new abbreviation is shown."
+          }
+        }
+      }
+    }
+  ]
 }

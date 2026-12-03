@@ -1,7 +1,7 @@
 {
   "block": "worked-example",
   "definition": "sha256:80020da85a4a76567abb369883adee65d60e78b9647b46816abc0ef819db6464",
-  "checklist": "sha256:62208f5aa70576738d43b6d3706912756121fc90084685f6da7bafd25b025e55",
+  "checklist": "sha256:cc8ce0bacb5522b4f86f5ddd713e74a4ce522661f27e0725cc78ab8a471d56ab",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet"
@@ -41,57 +41,13 @@
         "answer": "yes",
         "evidence": "Notes use plain words like 'Expand', 'Subtract', 'Divide' that match the changes."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; labels are sans-serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations are used."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate note text on white is about 8:1; number badges are readable."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold headline at top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline states the task and method, and the result y = 2 is visible."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Eight words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with 'Solve for y', the key action."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -131,57 +87,13 @@
         "answer": "yes",
         "evidence": "Plain verbs match the algebra."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "None present."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; notes are sans-serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey notes (about #555) on white are above 4.5:1; white digit on blue badge is above 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Serif headline."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline states the method and the answer is shown below."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Eight words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Starts with 'Solve for y'."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -221,57 +133,13 @@
         "answer": "yes",
         "evidence": "Plain words like 'Add 6 and 8' match the equation change."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "None."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; notes are sans-serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Warm grey notes on cream are above 4.5:1; white digit on rust badge is above 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Serif title at top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline states the task and the result is visible."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Eight words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Begins with 'Solve for y'."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -311,57 +179,13 @@
         "answer": "yes",
         "evidence": "Plain operation words match the changes."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "None."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; sans-serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey-blue notes on #0f1626 are about 6:1; dark digit on light-blue badge is readable; badge digits 1-4 are light grey on a slate circle, above 3:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "White bold title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline states the method and the result is on the slide."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Eight words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Starts with 'Solve for y'."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -401,57 +225,13 @@
         "answer": "yes",
         "evidence": "Plain verbs match the operations."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "None."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; sans-serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey notes (about #666) on white pass 4.5:1; white digit on blue badge passes."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline names the method and the result is shown below."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Eight words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Begins with 'Solve for y'."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -491,62 +271,355 @@
         "answer": "yes",
         "evidence": "Plain words match the algebraic changes."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "None."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; sans-serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate notes on near-white are about 7:1; white digit on dark blue badge passes."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline states the method; the result y = 2 is visible."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Eight words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Starts with 'Solve for y'."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy on near-white."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:83af3f3b25f85f4c82e4883e1317d75c0b5ae36dc6b5089d4e09ad4f26eafc4b",
+    "consulting": "sha256:889bca928f19c4109e506e250beecba193e3e68de8d8028284ad315427f135f0",
+    "editorial": "sha256:b5b67eb961ac085cf75791326d48d58f4bb354acf5c6cf18513b124bfc337b3b",
+    "midnight": "sha256:a5c0bebe18e80c40dd46a2611b92d7402f3e3538581f353eeb71e7d62c7f4595",
+    "neutral": "sha256:fa86784851f4eb2ddb2c0791e6ec4b91ca29ffbeabb3c3a60a43be4adde78801",
+    "technical": "sha256:22504ed28e106773ce323ff530dd534097d284c467d498004fd7f245b53616f3"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:b2b69a598f58d14875839a8649aba2e9aa6b39dd8dfa8c24b5a80780bce120ad",
+      "freshHash": "sha256:83af3f3b25f85f4c82e4883e1317d75c0b5ae36dc6b5089d4e09ad4f26eafc4b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    },
+    "consulting": {
+      "judgedHash": "sha256:76380be57d2547ccc61feeacc88bce99067e97a905e6e53cb0e569bcb0c89b84",
+      "freshHash": "sha256:889bca928f19c4109e506e250beecba193e3e68de8d8028284ad315427f135f0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 1
+    },
+    "editorial": {
+      "judgedHash": "sha256:3838e67d96ed0a16216d891f1352c685b83fb93be5dd794fb312a74e89f2f945",
+      "freshHash": "sha256:b5b67eb961ac085cf75791326d48d58f4bb354acf5c6cf18513b124bfc337b3b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "midnight": {
+      "judgedHash": "sha256:30728f860b57237677fc74d5f7c8b466303897020bae0c034d21f717b373e3cf",
+      "freshHash": "sha256:a5c0bebe18e80c40dd46a2611b92d7402f3e3538581f353eeb71e7d62c7f4595",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00014467592592592592,
+      "maxChannelDelta": 13
+    },
+    "neutral": {
+      "judgedHash": "sha256:70c6a344790ef463ec3ad3d639612a4b349f95daec33fe53a4ab70f8ac0f358a",
+      "freshHash": "sha256:fa86784851f4eb2ddb2c0791e6ec4b91ca29ffbeabb3c3a60a43be4adde78801",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    },
+    "technical": {
+      "judgedHash": "sha256:2ba9b6618d1d1d950fce733a8ebdf9a642ff663231d36eb4c93e59797f033d36",
+      "freshHash": "sha256:22504ed28e106773ce323ff530dd534097d284c467d498004fd7f245b53616f3",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:80020da85a4a76567abb369883adee65d60e78b9647b46816abc0ef819db6464",
+      "checklist": "sha256:62208f5aa70576738d43b6d3706912756121fc90084685f6da7bafd25b025e55",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; labels are sans-serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations are used."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold headline at top."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Headline states the task and method, and the result y = 2 is visible."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Eight words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with 'Solve for y', the key action."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "None present."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; notes are sans-serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Serif headline."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Headline states the method and the answer is shown below."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Eight words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Starts with 'Solve for y'."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "None."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; notes are sans-serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Serif title at top."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Headline states the task and the result is visible."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Eight words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Begins with 'Solve for y'."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "None."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; sans-serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "None."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "White bold title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Headline states the method and the result is on the slide."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Eight words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Starts with 'Solve for y'."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "None."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; sans-serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "None."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title at top."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Headline names the method and the result is shown below."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Eight words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Begins with 'Solve for y'."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "None."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; sans-serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "None."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Headline states the method; the result y = 2 is visible."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Eight words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Starts with 'Solve for y'."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          }
+        }
+      }
+    }
+  ]
 }

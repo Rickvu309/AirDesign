@@ -102,6 +102,7 @@
     {
       "id": "rt-uncertainty",
       "rule": "When the header names an estimate, such as a survey score, a rate or index points, does the block show how sure each rank is, as a range of plausible ranks or a note that close ranks may not differ?",
+      "when": "an estimated measure in the header",
       "source": {
         "id": "RSS-PI",
         "section": "4.3 League tables of performance, or of change in performance: “the uncertainty of ranking should be indicated through the use of plausible ranges of rank for each institution, or some comparable approach.” and “League tables without demonstration of ranking uncertainty should be avoided”. AF-T, Layout / Ranking categories, agrees: “Be aware that in some cases, the relative positions may be determined by random variation.” Observed in 0 of 5 references, though EY's two rank index scores; see D-COMPARE-A-2."

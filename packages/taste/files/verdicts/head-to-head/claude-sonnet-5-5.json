@@ -1,7 +1,7 @@
 {
   "block": "head-to-head",
   "definition": "sha256:1528a63a3a5ebf7685d16987f4f22d056d6ca8795134285e8d309b4eab0da29c",
-  "checklist": "sha256:5b2170bbd9f500857fa5bd586e84965162be0bf9b5684bf2c28d6a5d0bd36f89",
+  "checklist": "sha256:6a99d751393bff461e4dd7028367e8a9d23beb8519f6123d3edad864b7d692eb",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -33,34 +33,6 @@
         "answer": "yes",
         "evidence": "Measure names sit in the central band; 97, 2.1, 92, 6 sit left of the left bars' outer ends and 91, 3.4, 81, 6 right of the right bars' ends."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title 'Cedar delivers faster and has a higher renewal rate' at top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline says faster and higher renewal, which the 2.1 vs 3.4 days and 92 vs 81 rows show."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Headline is nine words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Title opens with Cedar and the finding, key information first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle 'UK parcel delivery, claims and contract renewals · Q2 2026' gives measures, geography and period."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit; units and period are still given in labels and subtitle."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black bold title and mid slate-blue subtitle on white both read clearly at large size."
@@ -73,45 +45,9 @@
         "answer": "yes",
         "evidence": "Labels use 'Renewals' and 'Transit days', matching the headline's renewal and subtitle wording."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels and headings are set horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Longest label 'Claims per 1,000 parcels (lower)' wraps to two lines without cutting meaning."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All text is a clean sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviations; only '%' and 'per 1,000'."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark bold labels on white background have high contrast."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No vertical columns in the slide, so not applicable."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks present."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart present."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "All values are positive; no negatives shown."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Values are short: 97, 2.1, 92, 6, 91, 3.4, 81, 6."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -143,34 +79,6 @@
         "answer": "yes",
         "evidence": "Measure names are centred between the bars; value numbers sit just outside each bar's outer end."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title 'Cedar delivers faster and has a higher renewal rate' above the chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline states the finding that rows 2 and 3 show: shorter transit days, higher renewals."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Nine-word headline."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Starts with 'Cedar delivers faster', the key point."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Grey subtitle gives measures, 'UK' coverage and 'Q2 2026'."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; rule not applicable."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit; units and period are present anyway."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title and mid-grey subtitle on white, subtitle about 5:1 at large size."
@@ -183,45 +91,9 @@
         "answer": "yes",
         "evidence": "'Renewals' and 'Transit days' match the headline and subtitle wording."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "'Claims per 1,000 parcels (lower)' wraps onto two lines with meaning intact."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are in a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black bold labels on white."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No vertical columns; not applicable."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negative values."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Labels are one to two digits, e.g. 97, 2.1, 3.4."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -253,34 +125,6 @@
         "answer": "yes",
         "evidence": "Measure names are centred; numbers 97, 2.1, 92, 6 sit outside the left bar ends and 91, 3.4, 81, 6 outside the right bar ends."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title 'Cedar delivers faster and has a higher renewal rate' on cream background."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline's faster and higher renewal match the 2.1 vs 3.4 and 92 vs 81 rows."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Nine words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key finding comes first in the sentence."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names measures, UK, and Q2 2026."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit; units and period still shown."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title and mid-grey subtitle on cream, subtitle roughly 5:1."
@@ -293,45 +137,9 @@
         "answer": "yes",
         "evidence": "'Renewals' and 'Transit days' echo the headline and subtitle terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Longest label wraps to two lines, still complete."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Text is set in a sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No made-up abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels on cream background."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No vertical columns."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negative values."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Short one to two digit labels."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -363,34 +171,6 @@
         "answer": "yes",
         "evidence": "Measure names centred; value labels 97, 2.1, 92, 6 to the left of left bars and 91, 3.4, 81, 6 to the right of right bars."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "White bold title 'Cedar delivers faster and has a higher renewal rate' on dark navy."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline matches the visible faster transit and higher renewals."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Nine words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with Cedar and the finding."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measures, UK and Q2 2026."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White title and light grey-blue subtitle on very dark navy, well above 4.5:1."
@@ -403,45 +183,9 @@
         "answer": "yes",
         "evidence": "'Renewals' and 'Transit days' align with the headline and subtitle."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Longest label wraps in two lines, meaning intact."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White labels on dark navy."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No vertical columns."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Labels at most two digits plus one decimal."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -473,34 +217,6 @@
         "answer": "yes",
         "evidence": "Measure names centred; value numbers sit at the outer ends of each bar."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title 'Cedar delivers faster and has a higher renewal rate' at top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline's faster and higher renewal rate are visible in rows 2 and 3."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Nine words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Finding comes first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, UK and Q2 2026."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title and grey subtitle on white, about 5:1."
@@ -513,45 +229,9 @@
         "answer": "yes",
         "evidence": "Labels reuse 'Renewals' and 'Transit days' consistent with the headline."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Longest label wraps over two lines, complete."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif text."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black labels on white."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No vertical columns."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Labels are short numbers."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -583,34 +263,6 @@
         "answer": "yes",
         "evidence": "Measure names in the centre; numbers at the outward bar ends, left on left bars and right on right bars."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title 'Cedar delivers faster and has a higher renewal rate'."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline matches faster transit (2.1 vs 3.4) and higher renewals (92 vs 81)."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Nine words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Starts with the finding."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names measures, UK, Q2 2026."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy title and slate subtitle on off-white, subtitle around 7:1."
@@ -623,50 +275,471 @@
         "answer": "yes",
         "evidence": "'Renewals' and 'Transit days' consistent with headline and subtitle."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Longest label wraps to two lines without losing meaning."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy labels on off-white."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No vertical columns."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Short labels such as 97, 2.1, 3.4."
       },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Dark numbers on off-white."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:8767593bfb1e3e2308cbc29f95bc170333b9e17ce149904afc50b20cd0bd7991",
+    "consulting": "sha256:bb9b8d601edbb65e5b6130a3dba37231498faea004f72fcf5ada5f76c79eb51b",
+    "editorial": "sha256:fec0fc157297165274af0e3b53732faa1f30c90876d2f0bbb40027d27484ab80",
+    "midnight": "sha256:6d73444b80d67680c2f6d1c9c74971b57dd93a5e23b2dc744783fbd41dc05412",
+    "neutral": "sha256:ef0c7db8a6bc17999e4475eff2ae332087b0236466c78c8511053d552aca9626",
+    "technical": "sha256:a0a667870142f2258e9702aa9f63924f0e7eae20f753e73166b4e6c048bfa68f"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:a227deb9729fd74f69011cf9264274ab05a786e6096843c80c5a0d469a151672",
+      "freshHash": "sha256:8767593bfb1e3e2308cbc29f95bc170333b9e17ce149904afc50b20cd0bd7991",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 14
+    },
+    "consulting": {
+      "judgedHash": "sha256:0141a92c71bc11bf48d993b12dace0ce766be78d0d1938226ac685a7e73a0644",
+      "freshHash": "sha256:bb9b8d601edbb65e5b6130a3dba37231498faea004f72fcf5ada5f76c79eb51b",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 16
+    },
+    "editorial": {
+      "judgedHash": "sha256:a13fa2352e33b506a0c40896378a9881e313e6606bc9957621af6542e019104b",
+      "freshHash": "sha256:fec0fc157297165274af0e3b53732faa1f30c90876d2f0bbb40027d27484ab80",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 21
+    },
+    "midnight": {
+      "judgedHash": "sha256:189111c89a21e4a6102b6c2e1669590c29ba6fee9cc009c0bf95ac900f710780",
+      "freshHash": "sha256:6d73444b80d67680c2f6d1c9c74971b57dd93a5e23b2dc744783fbd41dc05412",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00014467592592592592,
+      "maxChannelDelta": 26
+    },
+    "neutral": {
+      "judgedHash": "sha256:3c41336e04b07c4cdc69b933016c9e5911a03119a4171ac035e45c69e65557d7",
+      "freshHash": "sha256:ef0c7db8a6bc17999e4475eff2ae332087b0236466c78c8511053d552aca9626",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 22
+    },
+    "technical": {
+      "judgedHash": "sha256:a0a667870142f2258e9702aa9f63924f0e7eae20f753e73166b4e6c048bfa68f",
+      "freshHash": "sha256:a0a667870142f2258e9702aa9f63924f0e7eae20f753e73166b4e6c048bfa68f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:1528a63a3a5ebf7685d16987f4f22d056d6ca8795134285e8d309b4eab0da29c",
+      "checklist": "sha256:5b2170bbd9f500857fa5bd586e84965162be0bf9b5684bf2c28d6a5d0bd36f89",
+      "date": "2026-12-01",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title 'Cedar delivers faster and has a higher renewal rate' at top left."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Headline says faster and higher renewal, which the 2.1 vs 3.4 days and 92 vs 81 rows show."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Headline is nine words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Title opens with Cedar and the finding, key information first."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle 'UK parcel delivery, claims and contract renewals · Q2 2026' gives measures, geography and period."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram, so the rule does not apply."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS financial exhibit; units and period are still given in labels and subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels and headings are set horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Longest label 'Claims per 1,000 parcels (lower)' wraps to two lines without cutting meaning."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "All text is a clean sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No invented abbreviations; only '%' and 'per 1,000'."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "No vertical columns in the slide, so not applicable."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "No variance marks present."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "No line chart present."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "All values are positive; no negatives shown."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Values are short: 97, 2.1, 92, 6, 91, 3.4, 81, 6."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title 'Cedar delivers faster and has a higher renewal rate' above the chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Headline states the finding that rows 2 and 3 show: shorter transit days, higher renewals."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Nine-word headline."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Starts with 'Cedar delivers faster', the key point."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Grey subtitle gives measures, 'UK' coverage and 'Q2 2026'."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram; rule not applicable."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS financial exhibit; units and period are present anyway."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "'Claims per 1,000 parcels (lower)' wraps onto two lines with meaning intact."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Labels are in a sans serif face."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No invented abbreviations."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "No vertical columns; not applicable."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "No negative values."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Labels are one to two digits, e.g. 97, 2.1, 3.4."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title 'Cedar delivers faster and has a higher renewal rate' on cream background."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Headline's faster and higher renewal match the 2.1 vs 3.4 and 92 vs 81 rows."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Nine words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Key finding comes first in the sentence."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle names measures, UK, and Q2 2026."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS financial exhibit; units and period still shown."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Longest label wraps to two lines, still complete."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Text is set in a sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No made-up abbreviations."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "No vertical columns."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "No negative values."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Short one to two digit labels."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "White bold title 'Cedar delivers faster and has a higher renewal rate' on dark navy."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Headline matches the visible faster transit and higher renewals."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Nine words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with Cedar and the finding."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measures, UK and Q2 2026."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS financial exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Longest label wraps in two lines, meaning intact."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif throughout."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No invented abbreviations."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "No vertical columns."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "No negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Labels at most two digits plus one decimal."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title 'Cedar delivers faster and has a higher renewal rate' at top."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Headline's faster and higher renewal rate are visible in rows 2 and 3."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Nine words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Finding comes first."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, UK and Q2 2026."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS financial exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Longest label wraps over two lines, complete."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif text."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No invented abbreviations."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "No vertical columns."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "No negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Labels are short numbers."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title 'Cedar delivers faster and has a higher renewal rate'."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Headline matches faster transit (2.1 vs 3.4) and higher renewals (92 vs 81)."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Nine words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Starts with the finding."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle names measures, UK, Q2 2026."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS financial exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Longest label wraps to two lines without losing meaning."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif throughout."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No invented abbreviations."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "No vertical columns."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "No negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Short labels such as 97, 2.1, 3.4."
+          }
+        }
+      }
+    }
+  ]
 }

@@ -1,7 +1,7 @@
 {
   "block": "two-by-two",
   "definition": "sha256:a83b044d87c484cb1f4841d27f51c689fc3c5d35b02e1124e7051f3b6701d138",
-  "checklist": "sha256:d45595d4b5c693b596695efe3840ecc96a4d72911e799096b29b723fe959b644",
+  "checklist": "sha256:ce475063078737906538079107f2c6d5949855e374f169ff506a264b02cfa497",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -45,65 +45,17 @@
         "answer": "yes",
         "evidence": "Plain words throughout, and Nordics and Benelux in the Invest cell match the title wording."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Market growth, Our share today and all cell text are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names; longest label is Our share today."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars on this slide."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure and no abbreviations appear."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate-blue labels and dark cell text on white or pale grey-blue are well above 4.5:1."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "A conceptual 2x2 with no data, not a statistical chart (it does have the title Invest in the Nordics and Benelux)."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Not a general-audience finding-led statistical chart; a strategy matrix."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle and not a statistical chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title on white, far above 3:1 for large text."
-      },
-      "axis-bar-zero": {
-        "answer": "n/a",
-        "evidence": "No bar, column or area chart."
       },
       "axis-same-scale": {
         "answer": "n/a",
@@ -121,37 +73,13 @@
         "answer": "n/a",
         "evidence": "No tick labels."
       },
-      "axis-units": {
-        "answer": "n/a",
-        "evidence": "Not a Nature-style research figure and axes have no measurement unit."
-      },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "Axis names in slate blue on white, about 6:1 or better."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "No table and no numeric cells."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS table."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No numbers."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimals."
-      },
       "cell-spacers": {
         "answer": "n/a",
         "evidence": "No table; quadrants are separated by gutters, not spacer rows."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute table and no missing values."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -195,65 +123,17 @@
         "answer": "yes",
         "evidence": "Plain terms; Nordics and Benelux repeat the title's wording."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels, including the vertical axis name, read horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart (the cell titles are serif, but the rule does not apply)."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure; no abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Mid-grey (#666) labels on white and on #efefef are about 5:1 or higher."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Not a statistical chart; it is a strategy 2x2 (title Invest in the Nordics and Benelux is present)."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Not a general-audience finding-led statistical chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle and not a statistical chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy serif title on white, very high contrast."
-      },
-      "axis-bar-zero": {
-        "answer": "n/a",
-        "evidence": "No bars or areas."
       },
       "axis-same-scale": {
         "answer": "n/a",
@@ -271,37 +151,13 @@
         "answer": "n/a",
         "evidence": "No tick labels."
       },
-      "axis-units": {
-        "answer": "n/a",
-        "evidence": "Not a Nature-style figure; no measurement units."
-      },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "Grey axis names on white are about 5.7:1."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "No table or numbers."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS table."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No numbers."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimals."
-      },
       "cell-spacers": {
         "answer": "n/a",
         "evidence": "No table."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute table; no missing values."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -345,65 +201,17 @@
         "answer": "yes",
         "evidence": "Plain wording, and Nordics and Benelux match the title."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal, including the vertical axis name."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category labels."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure; no abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Brown-grey labels on cream (#faf7f2) and item names on beige (#efe8dd) are about 5:1 or higher."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Not a statistical chart; strategy matrix with title Invest in the Nordics and Benelux."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Not a general-audience finding-led statistical chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle and not a statistical chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black serif title on cream, very high contrast."
-      },
-      "axis-bar-zero": {
-        "answer": "n/a",
-        "evidence": "No bars or areas."
       },
       "axis-same-scale": {
         "answer": "n/a",
@@ -421,37 +229,13 @@
         "answer": "n/a",
         "evidence": "No tick labels."
       },
-      "axis-units": {
-        "answer": "n/a",
-        "evidence": "Not a Nature-style figure; no units."
-      },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "Brown axis names on cream are well above 4.5:1."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "No table or numbers."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS table."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No numbers."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimals."
-      },
       "cell-spacers": {
         "answer": "n/a",
         "evidence": "No table."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute table; no missing values."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -495,65 +279,17 @@
         "answer": "yes",
         "evidence": "Plain terms, and Nordics and Benelux repeat the title."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text, including the vertical axis name, is horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure; no abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light grey-blue labels on near-black navy (#0f1626) and on #1b253b cells are about 6:1 or higher."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Not a statistical chart; strategy matrix with title Invest in the Nordics and Benelux."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Not a general-audience finding-led statistical chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle and not a statistical chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White title on near-black navy, very high contrast."
-      },
-      "axis-bar-zero": {
-        "answer": "n/a",
-        "evidence": "No bars or areas."
       },
       "axis-same-scale": {
         "answer": "n/a",
@@ -571,37 +307,13 @@
         "answer": "n/a",
         "evidence": "No tick labels."
       },
-      "axis-units": {
-        "answer": "n/a",
-        "evidence": "Not a Nature-style figure; no units."
-      },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "Light slate axis names on dark navy are well above 4.5:1."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "No table or numbers."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS table."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No numbers."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimals."
-      },
       "cell-spacers": {
         "answer": "n/a",
         "evidence": "No table."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute table; no missing values."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -645,65 +357,17 @@
         "answer": "yes",
         "evidence": "Plain terms; Nordics and Benelux match the title."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure; no abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark grey labels on white and on #f2f3f7 cells are about 5.5:1 or higher."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Not a statistical chart; strategy matrix with title Invest in the Nordics and Benelux."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Not a general-audience finding-led statistical chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle and not a statistical chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title on white, very high contrast."
-      },
-      "axis-bar-zero": {
-        "answer": "n/a",
-        "evidence": "No bars or areas."
       },
       "axis-same-scale": {
         "answer": "n/a",
@@ -721,37 +385,13 @@
         "answer": "n/a",
         "evidence": "No tick labels."
       },
-      "axis-units": {
-        "answer": "n/a",
-        "evidence": "Not a Nature-style figure; no units."
-      },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "Dark grey axis names on white are well above 4.5:1."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "No table or numbers."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS table."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No numbers."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimals."
-      },
       "cell-spacers": {
         "answer": "n/a",
         "evidence": "No table."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute table; no missing values."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -795,65 +435,17 @@
         "answer": "yes",
         "evidence": "Plain terms; Nordics and Benelux match the title."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "No abbreviations appear, so none is invented to fit a label."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate-navy labels on near-white (#f8faff) and on #eef1f8 cells are about 7:1 or higher."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Not a statistical chart; strategy matrix with title Invest in the Nordics and Benelux."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Not a general-audience finding-led statistical chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle and not a statistical chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy title on near-white, very high contrast."
-      },
-      "axis-bar-zero": {
-        "answer": "n/a",
-        "evidence": "No bars or areas."
       },
       "axis-same-scale": {
         "answer": "n/a",
@@ -871,42 +463,523 @@
         "answer": "n/a",
         "evidence": "No tick labels."
       },
-      "axis-units": {
-        "answer": "n/a",
-        "evidence": "Not a Nature-style figure; no units."
-      },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "Slate-navy axis names on near-white are well above 4.5:1."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "No table or numbers."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS table."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No numbers."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimals."
-      },
       "cell-spacers": {
         "answer": "n/a",
         "evidence": "No table."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute table; no missing values."
       },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Near-black headings and slate item names on #eef1f8 cells are above 4.5:1."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:9ee6c4221fc6db8d9882fc8104d5d001f9bf8a9da931ccde59f358341c81bc00",
+    "consulting": "sha256:c05c21ec0b1674e07d75517348428a522e3aa064a04e72cd03323a0345f349e1",
+    "editorial": "sha256:0ed5fc2429da03ebe109142e8832e5d7f2de77607189439656a80e2c571c5909",
+    "midnight": "sha256:08d2e771b071a468a4ff21625a49f09134bd8263629473d178122d25979ea5da",
+    "neutral": "sha256:8cb98d6ca642aad1908a1e17d74b187a22f18e5de3877f054153bd69aa054811",
+    "technical": "sha256:7d6d31a094796b7570243db5e2627b1db5ed135b2a89d0303a1923c440a21a37"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:9ee6c4221fc6db8d9882fc8104d5d001f9bf8a9da931ccde59f358341c81bc00",
+      "freshHash": "sha256:9ee6c4221fc6db8d9882fc8104d5d001f9bf8a9da931ccde59f358341c81bc00",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:c05c21ec0b1674e07d75517348428a522e3aa064a04e72cd03323a0345f349e1",
+      "freshHash": "sha256:c05c21ec0b1674e07d75517348428a522e3aa064a04e72cd03323a0345f349e1",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:0ed5fc2429da03ebe109142e8832e5d7f2de77607189439656a80e2c571c5909",
+      "freshHash": "sha256:0ed5fc2429da03ebe109142e8832e5d7f2de77607189439656a80e2c571c5909",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:08d2e771b071a468a4ff21625a49f09134bd8263629473d178122d25979ea5da",
+      "freshHash": "sha256:08d2e771b071a468a4ff21625a49f09134bd8263629473d178122d25979ea5da",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:8cb98d6ca642aad1908a1e17d74b187a22f18e5de3877f054153bd69aa054811",
+      "freshHash": "sha256:8cb98d6ca642aad1908a1e17d74b187a22f18e5de3877f054153bd69aa054811",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:7d6d31a094796b7570243db5e2627b1db5ed135b2a89d0303a1923c440a21a37",
+      "freshHash": "sha256:7d6d31a094796b7570243db5e2627b1db5ed135b2a89d0303a1923c440a21a37",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:a83b044d87c484cb1f4841d27f51c689fc3c5d35b02e1124e7051f3b6701d138",
+      "checklist": "sha256:d45595d4b5c693b596695efe3840ecc96a4d72911e799096b29b723fe959b644",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Market growth, Our share today and all cell text are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names; longest label is Our share today."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure and no abbreviations appear."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "A conceptual 2x2 with no data, not a statistical chart (it does have the title Invest in the Nordics and Benelux)."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Not a general-audience finding-led statistical chart; a strategy matrix."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle and not a statistical chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "axis-bar-zero": {
+            "answer": "n/a",
+            "evidence": "No bar, column or area chart."
+          },
+          "axis-units": {
+            "answer": "n/a",
+            "evidence": "Not a Nature-style research figure and axes have no measurement unit."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "No table and no numeric cells."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS table."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No numbers."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimals."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute table and no missing values."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels, including the vertical axis name, read horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart (the cell titles are serif, but the rule does not apply)."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure; no abbreviations."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "Not a statistical chart; it is a strategy 2x2 (title Invest in the Nordics and Benelux is present)."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Not a general-audience finding-led statistical chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle and not a statistical chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "axis-bar-zero": {
+            "answer": "n/a",
+            "evidence": "No bars or areas."
+          },
+          "axis-units": {
+            "answer": "n/a",
+            "evidence": "Not a Nature-style figure; no measurement units."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "No table or numbers."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS table."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No numbers."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimals."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute table; no missing values."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal, including the vertical axis name."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category labels."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure; no abbreviations."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "Not a statistical chart; strategy matrix with title Invest in the Nordics and Benelux."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Not a general-audience finding-led statistical chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle and not a statistical chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "axis-bar-zero": {
+            "answer": "n/a",
+            "evidence": "No bars or areas."
+          },
+          "axis-units": {
+            "answer": "n/a",
+            "evidence": "Not a Nature-style figure; no units."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "No table or numbers."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS table."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No numbers."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimals."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute table; no missing values."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text, including the vertical axis name, is horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure; no abbreviations."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "Not a statistical chart; strategy matrix with title Invest in the Nordics and Benelux."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Not a general-audience finding-led statistical chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle and not a statistical chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "axis-bar-zero": {
+            "answer": "n/a",
+            "evidence": "No bars or areas."
+          },
+          "axis-units": {
+            "answer": "n/a",
+            "evidence": "Not a Nature-style figure; no units."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "No table or numbers."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS table."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No numbers."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimals."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute table; no missing values."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure; no abbreviations."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "Not a statistical chart; strategy matrix with title Invest in the Nordics and Benelux."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Not a general-audience finding-led statistical chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle and not a statistical chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "axis-bar-zero": {
+            "answer": "n/a",
+            "evidence": "No bars or areas."
+          },
+          "axis-units": {
+            "answer": "n/a",
+            "evidence": "Not a Nature-style figure; no units."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "No table or numbers."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS table."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No numbers."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimals."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute table; no missing values."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "No abbreviations appear, so none is invented to fit a label."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "Not a statistical chart; strategy matrix with title Invest in the Nordics and Benelux."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Not a general-audience finding-led statistical chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle and not a statistical chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "axis-bar-zero": {
+            "answer": "n/a",
+            "evidence": "No bars or areas."
+          },
+          "axis-units": {
+            "answer": "n/a",
+            "evidence": "Not a Nature-style figure; no units."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "No table or numbers."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS table."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No numbers."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimals."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute table; no missing values."
+          }
+        }
+      }
+    }
+  ]
 }

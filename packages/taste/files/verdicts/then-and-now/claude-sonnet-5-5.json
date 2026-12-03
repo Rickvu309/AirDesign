@@ -1,7 +1,7 @@
 {
   "block": "then-and-now",
   "definition": "sha256:2c50937587b6c337fad12e773ed35e76725d1f717b3336588017489465bf0173",
-  "checklist": "sha256:e69791a845fe6054ffb8eb96463daf3edf304e2c6ee983640c13e9dcdb129ee3",
+  "checklist": "sha256:b2ea3898d275ddf1fcf5286725f558d7171adcfedbbaab03ef45fb3a9c430967",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -37,34 +37,6 @@
         "answer": "yes",
         "evidence": "Three generations are shown."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No title is drawn because the block is shown without a slide headline by design, and it is not a statistical chart; nothing breaks."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No chart headline in the block; the rule has nothing to test here."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No headline is drawn, so no over-long title."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No title present; the card names themselves lead with the key word, Sensor."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle is used, so nothing is missing from one."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "This is not a C4 diagram; the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit, so the rule does not apply."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The card titles are near-black on pale grey, far above 4.5:1; no headline text is low contrast."
@@ -77,25 +49,9 @@
         "answer": "yes",
         "evidence": "'Days of wear' and 'Finger pricks' reuse the card wording ('7 days of wear', 'Finger-prick calibration')."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names; the longest label, 'Finger-prick calibration', fits on one line."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars; rule does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Every label is set in a humanist sans."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations; words are written in full."
       },
       "label-contrast": {
         "answer": "yes",
@@ -113,17 +69,9 @@
         "answer": "yes",
         "evidence": "'Current' is a descriptive status adjective."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "'Current' is written with a capital first letter only."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The word 'Current' carries the meaning without the blue fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "The tag is vertically centred on the 'Sensor 3' heading text next to it."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -133,29 +81,9 @@
         "answer": "yes",
         "evidence": "White on the clinical blue tag measures about 6.4:1."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "No table in this block, so the rule does not apply."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "No table; the card lines are all left-aligned anyway."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "No table of decimal figures."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals appear."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "No table and no empty spacer rows or columns."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "No table and no missing values."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -191,34 +119,6 @@
         "answer": "yes",
         "evidence": "Exactly three generations."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No headline is drawn because the block is shown alone by design; it is a comparison of cards, not a statistical chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No chart headline to judge; the rule does not apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No headline in the block, so none exceeds 15 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No title is drawn; card titles lead with the key noun, Sensor."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle is used."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; not applicable."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not a financial exhibit; not applicable."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black card titles on light grey are far above 4.5:1."
@@ -231,25 +131,9 @@
         "answer": "yes",
         "evidence": "'Days of wear' in the change line matches '15 days of wear' in the card."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names; each label fits on one line."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars here."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All labels are in a sans serif (Source Sans style)."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations are used."
       },
       "label-contrast": {
         "answer": "yes",
@@ -267,17 +151,9 @@
         "answer": "yes",
         "evidence": "'Current' is a descriptive status word."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Only the first letter is capitalised."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The word 'Current' reads without relying on the blue colour."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "The tag is centred on the 'Sensor 3' title line beside it."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -287,29 +163,9 @@
         "answer": "yes",
         "evidence": "White on the bright blue tag is about 5.7:1."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "No table in this block; not applicable."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "No table; card lines are left aligned regardless."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "No decimal columns."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals appear."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "No table and no spacer rows."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "No table with missing values."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -345,34 +201,6 @@
         "answer": "yes",
         "evidence": "Three generations are shown."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No headline is drawn because the block is judged alone by design; it is not a statistical chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No chart headline in this block; not applicable."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No headline is present, so none runs long."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No title to test; card titles begin with 'Sensor'."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle is used."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black card titles on beige are far above 4.5:1."
@@ -385,25 +213,9 @@
         "answer": "yes",
         "evidence": "'Finger pricks' and 'Days of wear' echo the card lines 'Finger-prick calibration' and '15 days of wear'."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category; every label fits on one line."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars in the block."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All labels are in an Inter-like sans; no serif labels."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations present."
       },
       "label-contrast": {
         "answer": "yes",
@@ -421,17 +233,9 @@
         "answer": "yes",
         "evidence": "'Current' is descriptive status wording."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Capital first letter only."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The meaning is in the word, not the rust fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "The tag sits centred on the 'Sensor 3' heading baseline band."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -441,29 +245,9 @@
         "answer": "yes",
         "evidence": "Cream text on the rust tag measures about 5.3:1."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "No table; not applicable."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "No table; lines are left aligned anyway."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "No decimal columns."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "No table, no spacer rows."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "No table with missing values."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -499,34 +283,6 @@
         "answer": "yes",
         "evidence": "Three generations."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No headline drawn since the block is shown without a slide title by design; not a statistical chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No chart headline to evaluate; not applicable."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No headline is present."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No title; card titles start with 'Sensor'."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle appears."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White card titles on dark navy are far above 4.5:1."
@@ -539,25 +295,9 @@
         "answer": "yes",
         "evidence": "'Days of wear' and 'Finger pricks' match the card wording."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Nothing long; each label stays on one line."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All labels in a geometric sans."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -575,17 +315,9 @@
         "answer": "yes",
         "evidence": "'Current' is a status adjective."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Only the first letter is capital."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The word itself conveys the state, not the blue fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "The pill is centred on the 'Sensor 3' heading line."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -595,29 +327,9 @@
         "answer": "yes",
         "evidence": "Dark navy text on the light blue pill measures about 6.7:1."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "No table in the block."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "No table; lines are left aligned."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "No decimal columns."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "No table or spacer rows."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "No missing values to mark."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -653,34 +365,6 @@
         "answer": "yes",
         "evidence": "Three generations."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No headline is drawn; the block is shown alone by design and is not a statistical chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No chart headline in the block; not applicable."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No headline is present, so none is too long."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No title to test; card titles open with 'Sensor'."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle is used."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black card titles on pale grey are far above 4.5:1."
@@ -693,25 +377,9 @@
         "answer": "yes",
         "evidence": "'Days of wear' and 'Finger pricks' follow the card wording."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long labels."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Neutral grotesque sans throughout."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -729,17 +397,9 @@
         "answer": "yes",
         "evidence": "'Current' is a status adjective."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Only the first letter is capital."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Readable from the word alone."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "The blue pill is vertically centred on the 'Sensor 3' heading."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -749,29 +409,9 @@
         "answer": "yes",
         "evidence": "White on the mid-blue pill measures about 5.9:1."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "No table; not applicable."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "No table; lines left aligned anyway."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "No decimal columns."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "No table or spacer rows."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "No missing values."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -807,34 +447,6 @@
         "answer": "yes",
         "evidence": "Three generations."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No headline is drawn; the block is shown alone by design and is not a statistical chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No chart headline to test; not applicable."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No headline is present."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No title; card titles begin with 'Sensor'."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Very dark navy card titles on pale blue-grey are far above 4.5:1."
@@ -847,25 +459,9 @@
         "answer": "yes",
         "evidence": "'Days of wear' in the change line mirrors '15 days of wear' in the card."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long labels."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Technical sans (Inter-style) throughout."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -883,17 +479,9 @@
         "answer": "yes",
         "evidence": "'Current' is a status adjective."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Only the first letter is capitalised."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The word carries the status without the fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "The tag is centred on the 'Sensor 3' heading line."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -903,34 +491,519 @@
         "answer": "yes",
         "evidence": "White on the deep blue tag measures about 7.5:1."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "No table; not applicable."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "No table; lines are left aligned."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "No decimal columns."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "No table or spacer rows."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "No missing values."
       },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Dark navy and 6.7:1 slate text on pale cards pass."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:5184988eeb4a9589bd32b5d3defc99be1eba3785a2b0c7c01abca03e9ed3d3ef",
+    "consulting": "sha256:be2f028083bb4b1ba30bd8f930521edf41e3bd15f5295b4d900731ed9e5d0f14",
+    "editorial": "sha256:47859e4452538f799159cb3c764131ead26280e7a6853083fd04602e2fb1a7d7",
+    "midnight": "sha256:d9f6c00a6922918db3e548e8775ad9bf1ca488f89f45e0f9469269c724b96fa2",
+    "neutral": "sha256:af2e0391dce42a9e790c0b72f1d564bb14ccb8748af682b60c92f9712d6d0b83",
+    "technical": "sha256:ee6f7695fc0873d5f99fe56646c80b0e327f3ccb6a222dec2d86f78e8ba1d7b3"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:5184988eeb4a9589bd32b5d3defc99be1eba3785a2b0c7c01abca03e9ed3d3ef",
+      "freshHash": "sha256:5184988eeb4a9589bd32b5d3defc99be1eba3785a2b0c7c01abca03e9ed3d3ef",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:be2f028083bb4b1ba30bd8f930521edf41e3bd15f5295b4d900731ed9e5d0f14",
+      "freshHash": "sha256:be2f028083bb4b1ba30bd8f930521edf41e3bd15f5295b4d900731ed9e5d0f14",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:47859e4452538f799159cb3c764131ead26280e7a6853083fd04602e2fb1a7d7",
+      "freshHash": "sha256:47859e4452538f799159cb3c764131ead26280e7a6853083fd04602e2fb1a7d7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:d9f6c00a6922918db3e548e8775ad9bf1ca488f89f45e0f9469269c724b96fa2",
+      "freshHash": "sha256:d9f6c00a6922918db3e548e8775ad9bf1ca488f89f45e0f9469269c724b96fa2",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:af2e0391dce42a9e790c0b72f1d564bb14ccb8748af682b60c92f9712d6d0b83",
+      "freshHash": "sha256:af2e0391dce42a9e790c0b72f1d564bb14ccb8748af682b60c92f9712d6d0b83",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:ee6f7695fc0873d5f99fe56646c80b0e327f3ccb6a222dec2d86f78e8ba1d7b3",
+      "freshHash": "sha256:ee6f7695fc0873d5f99fe56646c80b0e327f3ccb6a222dec2d86f78e8ba1d7b3",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:2c50937587b6c337fad12e773ed35e76725d1f717b3336588017489465bf0173",
+      "checklist": "sha256:e69791a845fe6054ffb8eb96463daf3edf304e2c6ee983640c13e9dcdb129ee3",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No title is drawn because the block is shown without a slide headline by design, and it is not a statistical chart; nothing breaks."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No chart headline in the block; the rule has nothing to test here."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "No headline is drawn, so no over-long title."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "No title present; the card names themselves lead with the key word, Sensor."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle is used, so nothing is missing from one."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "This is not a C4 diagram; the rule does not apply."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS financial exhibit, so the rule does not apply."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names; the longest label, 'Finger-prick calibration', fits on one line."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Every label is set in a humanist sans."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations; words are written in full."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "'Current' is written with a capital first letter only."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "The tag is vertically centred on the 'Sensor 3' heading text next to it."
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "No table in this block, so the rule does not apply."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "No table; the card lines are all left-aligned anyway."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "No table of decimal figures."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "No decimals appear."
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "No table and no missing values."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No headline is drawn because the block is shown alone by design; it is a comparison of cards, not a statistical chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No chart headline to judge; the rule does not apply."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "No headline in the block, so none exceeds 15 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "No title is drawn; card titles lead with the key noun, Sensor."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle is used."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram; not applicable."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not a financial exhibit; not applicable."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels are horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long names; each label fits on one line."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "All labels are in a sans serif (Source Sans style)."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations are used."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Only the first letter is capitalised."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "The tag is centred on the 'Sensor 3' title line beside it."
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "No table in this block; not applicable."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "No table; card lines are left aligned regardless."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "No decimal columns."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "No decimals appear."
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "No table with missing values."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No headline is drawn because the block is judged alone by design; it is not a statistical chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No chart headline in this block; not applicable."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "No headline is present, so none runs long."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "No title to test; card titles begin with 'Sensor'."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle is used."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category; every label fits on one line."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "All labels are in an Inter-like sans; no serif labels."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations present."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Capital first letter only."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "The tag sits centred on the 'Sensor 3' heading baseline band."
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "No table; not applicable."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "No table; lines are left aligned anyway."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "No decimal columns."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "No decimals."
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "No table with missing values."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No headline drawn since the block is shown without a slide title by design; not a statistical chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No chart headline to evaluate; not applicable."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "No headline is present."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "No title; card titles start with 'Sensor'."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle appears."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Nothing long; each label stays on one line."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "All labels in a geometric sans."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Only the first letter is capital."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "The pill is centred on the 'Sensor 3' heading line."
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "No table in the block."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "No table; lines are left aligned."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "No decimal columns."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "No decimals."
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "No missing values to mark."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No headline is drawn; the block is shown alone by design and is not a statistical chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No chart headline in the block; not applicable."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "No headline is present, so none is too long."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "No title to test; card titles open with 'Sensor'."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle is used."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long labels."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Neutral grotesque sans throughout."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Only the first letter is capital."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "The blue pill is vertically centred on the 'Sensor 3' heading."
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "No table; not applicable."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "No table; lines left aligned anyway."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "No decimal columns."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "No decimals."
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "No missing values."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No headline is drawn; the block is shown alone by design and is not a statistical chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No chart headline to test; not applicable."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "No headline is present."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "No title; card titles begin with 'Sensor'."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long labels."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Technical sans (Inter-style) throughout."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Only the first letter is capitalised."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "The tag is centred on the 'Sensor 3' heading line."
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "No table; not applicable."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "No table; lines are left aligned."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "No decimal columns."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "No decimals."
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "No missing values."
+          }
+        }
+      }
+    }
+  ]
 }

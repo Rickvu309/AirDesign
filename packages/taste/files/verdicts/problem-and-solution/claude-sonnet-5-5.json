@@ -1,7 +1,7 @@
 {
   "block": "problem-and-solution",
   "definition": "sha256:316423a675bfcf0c06707ad9ce3e3df2ba5b959c3a1d92f7e6ca23f160dc2ea4",
-  "checklist": "sha256:f63d750dd23314756b51025c9b8581af471dcadbe69ff42da020f1c9cec3a238",
+  "checklist": "sha256:aa9279062669ed5f9dfb066f4bd610a283cd23377347a8d0ce536791b767bc62",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -29,34 +29,6 @@
         "answer": "yes",
         "evidence": "Only the solution boxes have the blue outline; problem boxes are plain grey."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Not a statistical chart; each side has a clear heading."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led chart; headings state roles."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Headings are two words each."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Headings lead with the role."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle is used."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark bold headings on white."
@@ -69,25 +41,9 @@
         "answer": "yes",
         "evidence": "Plain words such as problem and solution are used."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif text."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -115,34 +71,6 @@
         "answer": "yes",
         "evidence": "Bright blue outline appears only on solution boxes."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No chart; both sides carry headings."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Two-word headings."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Headings lead with their role."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy serif headings on white."
@@ -155,25 +83,9 @@
         "answer": "yes",
         "evidence": "Plain terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; box text is sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -201,34 +113,6 @@
         "answer": "yes",
         "evidence": "Rust outline only on the solution boxes; problem boxes are plain beige."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No chart; sides have headings."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Two-word headings."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Role first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark brown-black serif on cream."
@@ -241,25 +125,9 @@
         "answer": "yes",
         "evidence": "Plain terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; body text is sans."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -287,34 +155,6 @@
         "answer": "yes",
         "evidence": "Blue outline only on solution boxes."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No chart; headings present."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Two words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Role leads."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White headings on dark navy."
@@ -327,25 +167,9 @@
         "answer": "yes",
         "evidence": "Plain terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -373,34 +197,6 @@
         "answer": "yes",
         "evidence": "Blue outline appears on the solution side only."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No chart; headings present."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Two words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Role first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black headings on white."
@@ -413,25 +209,9 @@
         "answer": "yes",
         "evidence": "Plain terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -459,34 +239,6 @@
         "answer": "yes",
         "evidence": "Navy-blue outline only on solution boxes."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No chart; side headings present."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Two words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Role first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy headings on pale background."
@@ -499,30 +251,351 @@
         "answer": "yes",
         "evidence": "Plain terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on pale blue-grey boxes."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:bf135d63e504840af4f704a267cd1ba11a35de6cbd6b5b6447d67774cff46103",
+    "consulting": "sha256:d3ced59942ed657d056c42d6664e2e6753e207215e2e84074c5dc5c258f92555",
+    "editorial": "sha256:1e6ea61a2dcf9057c9a98e9754084c337651d87807a95b862d3e56a445c9c618",
+    "midnight": "sha256:528010af7fe3573b8729b0d9455468908322be15d9b7d79118173ffb1dce87c1",
+    "neutral": "sha256:59af72922862439aa30d6853c92a8a055b270dc7bd8991acf629c081c138a13f",
+    "technical": "sha256:8ac93708fe9ca023edc76e29b709d88f18eed7d43ff98d951028b8c001d08db3"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:bc60fdad5a40c38c1b2b6e53e2a6135ae096f9b4c58fed77db5df7daf1e13b9d",
+      "freshHash": "sha256:bf135d63e504840af4f704a267cd1ba11a35de6cbd6b5b6447d67774cff46103",
+      "channelDelta": 8,
+      "percentOverDelta": 0.014033564814814815,
+      "maxChannelDelta": 180
+    },
+    "consulting": {
+      "judgedHash": "sha256:c8f565a26235a3603d02b7d0c1d50be832bfbbbba3f49470a602901ab32acba1",
+      "freshHash": "sha256:d3ced59942ed657d056c42d6664e2e6753e207215e2e84074c5dc5c258f92555",
+      "channelDelta": 8,
+      "percentOverDelta": 0.013744212962962963,
+      "maxChannelDelta": 155
+    },
+    "editorial": {
+      "judgedHash": "sha256:d88c897830e2627479ddfa8e7a69f2ac28f0b17696149ae63395027f98d7d1de",
+      "freshHash": "sha256:1e6ea61a2dcf9057c9a98e9754084c337651d87807a95b862d3e56a445c9c618",
+      "channelDelta": 8,
+      "percentOverDelta": 0.013888888888888888,
+      "maxChannelDelta": 162
+    },
+    "midnight": {
+      "judgedHash": "sha256:6d317fb5ca461dd74f917f052215ba93e2c7ad0a77e90776a76383bf218f9c94",
+      "freshHash": "sha256:528010af7fe3573b8729b0d9455468908322be15d9b7d79118173ffb1dce87c1",
+      "channelDelta": 8,
+      "percentOverDelta": 0.013744212962962963,
+      "maxChannelDelta": 148
+    },
+    "neutral": {
+      "judgedHash": "sha256:31665615bded4d13f2ec7ba9b46a56867c0e70175f5e059ab254a54c268e10e3",
+      "freshHash": "sha256:59af72922862439aa30d6853c92a8a055b270dc7bd8991acf629c081c138a13f",
+      "channelDelta": 8,
+      "percentOverDelta": 0.013744212962962963,
+      "maxChannelDelta": 161
+    },
+    "technical": {
+      "judgedHash": "sha256:76b349478f256255d8fd8a5cca8dc247781bae96af54a9ad75f9d50f4689bab0",
+      "freshHash": "sha256:8ac93708fe9ca023edc76e29b709d88f18eed7d43ff98d951028b8c001d08db3",
+      "channelDelta": 8,
+      "percentOverDelta": 0.014178240740740741,
+      "maxChannelDelta": 179
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:316423a675bfcf0c06707ad9ce3e3df2ba5b959c3a1d92f7e6ca23f160dc2ea4",
+      "checklist": "sha256:f63d750dd23314756b51025c9b8581af471dcadbe69ff42da020f1c9cec3a238",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Not a statistical chart; each side has a clear heading."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a finding-led chart; headings state roles."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Headings are two words each."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Headings lead with the role."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle is used."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif text."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No chart; both sides carry headings."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a finding-led chart."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Two-word headings."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Headings lead with their role."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; box text is sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No chart; sides have headings."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a finding-led chart."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Two-word headings."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Role first."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; body text is sans."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No chart; headings present."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a finding-led chart."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Two words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Role leads."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No chart; headings present."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a finding-led chart."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Two words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Role first."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No chart; side headings present."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a finding-led chart."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Two words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Role first."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          }
+        }
+      }
+    }
+  ]
 }

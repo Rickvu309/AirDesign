@@ -55,6 +55,7 @@
     {
       "id": "survival-curve-uncertainty",
       "rule": "When bands or bars show uncertainty along the curves, does the figure say what they are, confidence intervals or standard errors, and at what level?",
+      "when": "uncertainty bands or bars",
       "source": {
         "id": "W3R-PB-CUMMING-2007",
         "section": "Rule 1 (“when showing error bars, always describe in the figure legends what they are”); Pocock et al. 2007 recommendation 15 and KMunicate Figure 5 show such intervals"

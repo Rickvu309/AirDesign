@@ -1,7 +1,7 @@
 {
   "block": "causal-loop",
   "definition": "sha256:2bc2c5956c434338779448c850043c53a0d788e296a86091ca0da123c6f60f71",
-  "checklist": "sha256:71d22990a1b846ea49de2c0782dc10c986f734a2f356c11aa323da4b58e3ce5c",
+  "checklist": "sha256:619fa0adf849b47c98fc89152197e97d93140b0c9dcd9387e900bd40db6d6e25",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -37,34 +37,6 @@
         "answer": "yes",
         "evidence": "Five variables and two named loops address the service backlog."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The backlog title heads a causal model without statistical results."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The heading says a backlog can feed itself, as the Call spiral loop shows."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The signed feedback exhibit has no ONS chart format."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The headline introduces causal loops outside an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "There is no statistical subtitle beneath the heading."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The arcs show feedback instead of a C4 system view."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The diagram is about request volumes and staffing without financial reporting."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark slate heading appears on white."
@@ -81,17 +53,9 @@
         "answer": "n/a",
         "evidence": "The staffing and call captions give loop names only."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "No GOV.UK-style status tag is drawn."
-      },
       "tag-visible-meaning": {
         "answer": "n/a",
         "evidence": "The loop codes are legend symbols rather than tags."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "No Carbon-style tags appear between the loops."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -109,21 +73,9 @@
         "answer": "yes",
         "evidence": "Requests waiting describes the backlog in the title in ordinary words."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Even the delay label on the descending right arc is horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Variable names are short, up to three words."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The exhibit is built from curves and has no data bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The loop diagram has no UK government chart designation."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -163,34 +115,6 @@
         "answer": "yes",
         "evidence": "The diagram has one backlog story, five variables and two loop labels."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The serif title introduces a feedback model without statistical observations."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline describes the self-reinforcement depicted by the positive call loop."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a causal diagram outside the ONS chart format."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The serif headline is for feedback loops and no ONS chart appears."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "A diagram and key follow the title without a statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The title describes service feedback and the exhibit contains no C4 system."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The Staffing goal is a queue target without an IBCS measure."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The deep navy serif title contrasts with the white slide."
@@ -207,17 +131,9 @@
         "answer": "n/a",
         "evidence": "Call spiral and Staffing name loops without status tags."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "There is no GOV.UK-style tag component."
-      },
       "tag-visible-meaning": {
         "answer": "n/a",
         "evidence": "The loop codes are keyed notation without tags."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "No Carbon-style tag group is present."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -235,21 +151,9 @@
         "answer": "yes",
         "evidence": "The Call spiral caption matches Status calls and Hours on calls."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Variable names, polarity key and delay text all read horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Names such as Staffing pressure and Staffed hours are short."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "Arcs show relations and no horizontal bars appear."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The service feedback diagram is outside UK statistical chart styling."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -289,34 +193,6 @@
         "answer": "yes",
         "evidence": "Five variable labels and two named loops explain the same backlog."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The serif heading titles causal feedback and no statistical chart appears."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The idea that a service backlog can feed itself is visible in the three positive Call spiral links."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The feedback exhibit uses no ONS chart format."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The title belongs to a qualitative loop diagram outside ONS charting."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No statistical measure, period or geography is introduced by a subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The arrows show a backlog mechanism outside C4 notation."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The only target shown belongs to the service queue."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The near-black serif heading contrasts with the cream field."
@@ -333,17 +209,9 @@
         "answer": "n/a",
         "evidence": "The captions give the loop names and a target without status tags."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "No GOV.UK-style status tag appears."
-      },
       "tag-visible-meaning": {
         "answer": "n/a",
         "evidence": "There are no tags with fill or content to distinguish a category."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "The diagram shows no group of Carbon-style tags."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -361,21 +229,9 @@
         "answer": "yes",
         "evidence": "Staffing, Staffing pressure and Staffed hours use consistent language in the right circuit."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The two lines of Requests waiting are both horizontal, as are the arc captions."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All five variables have brief names written in full."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no horizontal bars in the feedback diagram."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The cream feedback slide shows no UK government chart styling."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -415,34 +271,6 @@
         "answer": "yes",
         "evidence": "The single service backlog story uses five variables and two loops."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The white heading titles a feedback diagram without plotted statistics."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The heading’s self-feeding backlog claim is represented by R1."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The midnight feedback diagram has no ONS chart context."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The visible title describes the feedback model outside an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The model begins below the title without a statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The paths represent causal influence without C4 architecture."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The hours and requests shown are operational rather than reported financial values."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The near-white headline has a deep navy background."
@@ -459,17 +287,9 @@
         "answer": "n/a",
         "evidence": "No status badge accompanies the target or named loops."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "The loop diagram contains no GOV.UK-style status tag."
-      },
       "tag-visible-meaning": {
         "answer": "n/a",
         "evidence": "The letters identifying the loops are part of the diagram notation."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "No Carbon-style tags are placed beside the variables."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -487,21 +307,9 @@
         "answer": "yes",
         "evidence": "Requests waiting is a plain expression of the service backlog named above."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels, including the key and the sign by the delayed arrow, read horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The labels are all short, including Hours on calls."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal data bars are drawn."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No UK government chart context is indicated."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -541,34 +349,6 @@
         "answer": "yes",
         "evidence": "Two labeled loops use only five variables to explain the backlog."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The bold headline is over a feedback model without a statistical chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The title states self-feeding backlog, and R1 shows how waiting leads back to more waiting."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The diagram is a feedback model rather than an ONS chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The slide’s title accompanies causal arrows outside ONS statistical styling."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No statistical subtitle is present."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exhibit contains no C4 diagram type."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The slide models staffing and calls without a financial reporting exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The charcoal headline is on white."
@@ -585,17 +365,9 @@
         "answer": "n/a",
         "evidence": "The two loop captions name mechanisms rather than presenting status tags."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "No GOV.UK status tag is drawn."
-      },
       "tag-visible-meaning": {
         "answer": "n/a",
         "evidence": "There is no fill-coded tag in either loop."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "The loops include no Carbon-style tags."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -613,21 +385,9 @@
         "answer": "yes",
         "evidence": "The call labels repeat the ordinary word calls used to name the Call spiral."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The variable lines and words beside steep arcs stay horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All five named variables are two or three words long."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The slide has no horizontally encoded bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The causal model is outside a UK government chart context."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -667,34 +427,6 @@
         "answer": "yes",
         "evidence": "Five labels and two loops tell one service backlog story."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The title sits above feedback paths rather than a statistical chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The positive Call spiral makes visible the self-feeding backlog stated in the title."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The feedback model is outside an ONS chart format."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The heading is for a causal diagram with no ONS plot."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The heading is followed directly by the diagram without a statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The visual uses feedback notation and has no C4 scope."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Waiting requests and staffing time are the diagram’s variables, without an IBCS report."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The navy heading is set on nearly white blue-grey."
@@ -711,17 +443,9 @@
         "answer": "n/a",
         "evidence": "The names Call spiral and Staffing are loop captions with no status badge."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "There is no GOV.UK-style status tag."
-      },
       "tag-visible-meaning": {
         "answer": "n/a",
         "evidence": "The loop letters have a legend and no tag treatment."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "No Carbon-style tag group is present."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -739,21 +463,9 @@
         "answer": "yes",
         "evidence": "The Staffing caption and its pressure and hours variables use related plain terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every variable label and arrow annotation reads horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The longest variable label is only three words."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars encode quantities along the labelled loops."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No UK government statistical chart is shown."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -764,5 +476,366 @@
         "evidence": "Deep navy labels and slate legend text stand out on the pale blue-grey field."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:412317ff2dc815b890b3b174dc16fc74d32a08889f3009aa67cd6047ea1cad0d",
+    "consulting": "sha256:5b6a5a6393add928c9715fc34072782a95202f6375a09a7cd88e96a2a8baa992",
+    "editorial": "sha256:0343c3b49cb97e7d0c9eb200d9eba35418bed1352b53ad090bef7606cb0d60de",
+    "midnight": "sha256:fd74760454b0766449c7df041e70769d4fb620666f81597d145b7dd07e632af3",
+    "neutral": "sha256:10789c277275ccad8dbfcc82f6002befa2460f3fad467f0fc939020c19f7b19b",
+    "technical": "sha256:a9ed1a519bbbb385263a79067a9c2b0686a67fae35d2cf364692a6b517490a92"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:412317ff2dc815b890b3b174dc16fc74d32a08889f3009aa67cd6047ea1cad0d",
+      "freshHash": "sha256:412317ff2dc815b890b3b174dc16fc74d32a08889f3009aa67cd6047ea1cad0d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:5b6a5a6393add928c9715fc34072782a95202f6375a09a7cd88e96a2a8baa992",
+      "freshHash": "sha256:5b6a5a6393add928c9715fc34072782a95202f6375a09a7cd88e96a2a8baa992",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:0343c3b49cb97e7d0c9eb200d9eba35418bed1352b53ad090bef7606cb0d60de",
+      "freshHash": "sha256:0343c3b49cb97e7d0c9eb200d9eba35418bed1352b53ad090bef7606cb0d60de",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:fd74760454b0766449c7df041e70769d4fb620666f81597d145b7dd07e632af3",
+      "freshHash": "sha256:fd74760454b0766449c7df041e70769d4fb620666f81597d145b7dd07e632af3",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:10789c277275ccad8dbfcc82f6002befa2460f3fad467f0fc939020c19f7b19b",
+      "freshHash": "sha256:10789c277275ccad8dbfcc82f6002befa2460f3fad467f0fc939020c19f7b19b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:a9ed1a519bbbb385263a79067a9c2b0686a67fae35d2cf364692a6b517490a92",
+      "freshHash": "sha256:a9ed1a519bbbb385263a79067a9c2b0686a67fae35d2cf364692a6b517490a92",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:2bc2c5956c434338779448c850043c53a0d788e296a86091ca0da123c6f60f71",
+      "checklist": "sha256:71d22990a1b846ea49de2c0782dc10c986f734a2f356c11aa323da4b58e3ce5c",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The backlog title heads a causal model without statistical results."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The heading says a backlog can feed itself, as the Call spiral loop shows."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The signed feedback exhibit has no ONS chart format."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The headline introduces causal loops outside an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "There is no statistical subtitle beneath the heading."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The arcs show feedback instead of a C4 system view."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The diagram is about request volumes and staffing without financial reporting."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "No GOV.UK-style status tag is drawn."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "No Carbon-style tags appear between the loops."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Even the delay label on the descending right arc is horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Variable names are short, up to three words."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The loop diagram has no UK government chart designation."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The serif title introduces a feedback model without statistical observations."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline describes the self-reinforcement depicted by the positive call loop."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a causal diagram outside the ONS chart format."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The serif headline is for feedback loops and no ONS chart appears."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "A diagram and key follow the title without a statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The title describes service feedback and the exhibit contains no C4 system."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The Staffing goal is a queue target without an IBCS measure."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "There is no GOV.UK-style tag component."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "No Carbon-style tag group is present."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Variable names, polarity key and delay text all read horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Names such as Staffing pressure and Staffed hours are short."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The service feedback diagram is outside UK statistical chart styling."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The serif heading titles causal feedback and no statistical chart appears."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The idea that a service backlog can feed itself is visible in the three positive Call spiral links."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The feedback exhibit uses no ONS chart format."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The title belongs to a qualitative loop diagram outside ONS charting."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No statistical measure, period or geography is introduced by a subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The arrows show a backlog mechanism outside C4 notation."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The only target shown belongs to the service queue."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "No GOV.UK-style status tag appears."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "The diagram shows no group of Carbon-style tags."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The two lines of Requests waiting are both horizontal, as are the arc captions."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All five variables have brief names written in full."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The cream feedback slide shows no UK government chart styling."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The white heading titles a feedback diagram without plotted statistics."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The heading’s self-feeding backlog claim is represented by R1."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The midnight feedback diagram has no ONS chart context."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The visible title describes the feedback model outside an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The model begins below the title without a statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The paths represent causal influence without C4 architecture."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The hours and requests shown are operational rather than reported financial values."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "The loop diagram contains no GOV.UK-style status tag."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "No Carbon-style tags are placed beside the variables."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels, including the key and the sign by the delayed arrow, read horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The labels are all short, including Hours on calls."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No UK government chart context is indicated."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The bold headline is over a feedback model without a statistical chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The title states self-feeding backlog, and R1 shows how waiting leads back to more waiting."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The diagram is a feedback model rather than an ONS chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The slide’s title accompanies causal arrows outside ONS statistical styling."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No statistical subtitle is present."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The exhibit contains no C4 diagram type."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The slide models staffing and calls without a financial reporting exhibit."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "No GOV.UK status tag is drawn."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "The loops include no Carbon-style tags."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The variable lines and words beside steep arcs stay horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All five named variables are two or three words long."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The causal model is outside a UK government chart context."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The title sits above feedback paths rather than a statistical chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The positive Call spiral makes visible the self-feeding backlog stated in the title."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The feedback model is outside an ONS chart format."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The heading is for a causal diagram with no ONS plot."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The heading is followed directly by the diagram without a statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The visual uses feedback notation and has no C4 scope."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Waiting requests and staffing time are the diagram’s variables, without an IBCS report."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "There is no GOV.UK-style status tag."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "No Carbon-style tag group is present."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every variable label and arrow annotation reads horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The longest variable label is only three words."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No UK government statistical chart is shown."
+          }
+        }
+      }
+    }
+  ]
 }

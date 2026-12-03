@@ -1,7 +1,7 @@
 {
   "block": "problem-and-solution",
   "definition": "sha256:316423a675bfcf0c06707ad9ce3e3df2ba5b959c3a1d92f7e6ca23f160dc2ea4",
-  "checklist": "sha256:f63d750dd23314756b51025c9b8581af471dcadbe69ff42da020f1c9cec3a238",
+  "checklist": "sha256:aa9279062669ed5f9dfb066f4bd610a283cd23377347a8d0ce536791b767bc62",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -29,34 +29,6 @@
         "answer": "yes",
         "evidence": "Blue outlines frame only the solution cards, with neutral fills on both sides."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The diagram has role headings for paired cards and no statistical plot that needs a title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The slide pairs problems and solutions rather than presenting a finding-led chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The visible headings The problem and Our solution are two words each."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headings immediately name the problem and solution roles, and there is no ONS chart title."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The figures appear within problem statements and there is no statistical chart subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The arrows link service problems to remedies, with no C4 diagram elements."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The paired cards describe service operations and do not present an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Both headings use dark navy type on white."
@@ -69,25 +41,9 @@
         "answer": "yes",
         "evidence": "The role labels use plain words, and peak hours and three systems carry through to the corresponding remedies."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All headings and sentences read horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The diagram uses paired statements and has no chart categories to shorten."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The connecting lines are arrows between cards and there are no bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The diagram is made of cards rather than a UK government category chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The wording spells out minutes and systems without shorthand."
       },
       "label-contrast": {
         "answer": "yes",
@@ -115,34 +71,6 @@
         "answer": "yes",
         "evidence": "Only the right-hand rectangles have vivid blue borders."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Two role headings identify the paired lists, and there is no statistical chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The exhibit shows fixes opposite issues and does not use a finding-led chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The only visible headings, The problem and Our solution, are both short."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headings name the two roles directly, with no ONS-style chart in the exhibit."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The 31% appears inline on a card, and no statistical subtitle is present."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The diagram is a service comparison with arrows between statements and no C4 scope to name."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The headings frame a customer-service discussion and no financial reporting exhibit is shown."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The near-black serif headings are legible against white."
@@ -155,25 +83,9 @@
         "answer": "yes",
         "evidence": "The middle row refers to a bill on both sides, using the same everyday word."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Both headings and every statement appear on level baselines."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The cards are sentence-length statements and there are no chart category names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal data bars appear between or inside the cards."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The serif headings name columns in a paired diagram, so there is no UK government category label."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The statements use full words such as minutes, calls and systems."
       },
       "label-contrast": {
         "answer": "yes",
@@ -201,34 +113,6 @@
         "answer": "yes",
         "evidence": "Rust borders surround the right-hand solution cards only."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The display has two headings for a paired diagram and no statistical chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headings organize service issues and remedies, with no finding-led chart shown."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The problem and Our solution each occupy a short two-word heading."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headings lead with the roles the two stacks play, and there is no ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The cream area above the cards has role headings only and no statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "There are no C4 system boundaries or diagram elements in the paired service cards."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The bill question is part of a service problem, and no IBCS reporting exhibit appears."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The near-black serif headings are clear on the pale cream background."
@@ -241,25 +125,9 @@
         "answer": "yes",
         "evidence": "The bottom pair uses case and three systems in both the issue and its remedy."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The tan cards and their headings use horizontal text."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The exhibit contains prose cards and no chart category labels."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The connectors are arrows between cards, with no horizontal bar series."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The figure is a paired diagram without UK government chart categories."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "There are no abbreviated terms in the headings or the service descriptions."
       },
       "label-contrast": {
         "answer": "yes",
@@ -287,34 +155,6 @@
         "answer": "yes",
         "evidence": "The light blue border is reserved for the three right-hand solution cards."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Two role headings organize the card pairs, with no statistical chart visible."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The white headings organize a problem-and-remedy diagram without a finding-led plot."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Each of the two headings is two words long."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headings immediately distinguish the two roles, and there is no ONS-style plot."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No chart subtitle appears, and the numeric details are embedded in individual cards."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit shows customer-service remedies and no C4 diagram scope."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The arrows connect service statements and there is no IBCS exhibit title."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Bright white headings stand out on the dark navy canvas."
@@ -327,25 +167,9 @@
         "answer": "yes",
         "evidence": "The wait and call-back rows use the same phrase peak hours."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All card text and the role headings are horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "There are no chart category names, and the paired statements all fit on one line."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The slide contains arrows and text cards without horizontal data bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "There is no UK government chart category, and the visible labels are sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The cards spell out their service terms with no abbreviations in the labels."
       },
       "label-contrast": {
         "answer": "yes",
@@ -373,34 +197,6 @@
         "answer": "yes",
         "evidence": "Blue outlines distinguish the right-hand cards, while the left-hand cards carry neutral fills."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The slide has role headings over card stacks and no statistical chart to title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The two columns pair descriptions and fixes without a finding-led chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Both visible headings are two words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headings lead with the role of each stack, and no ONS-style chart is shown."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle appears and the inline percentage belongs to a single problem card."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The three pairs form a service diagram without C4 notation."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The exhibit proposes service fixes and has no IBCS reporting heading."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Bold near-black role headings stand out on white."
@@ -413,25 +209,9 @@
         "answer": "yes",
         "evidence": "The bill wording and the case wording carry from each issue to the matched fix."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels and sentences use horizontal baselines."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The diagram contains full sentences in place of any chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars appear in the paired-card illustration."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "This is a service diagram without chart category labels, and its headings are sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The role labels and service terms are written out."
       },
       "label-contrast": {
         "answer": "yes",
@@ -459,34 +239,6 @@
         "answer": "yes",
         "evidence": "The saturated blue outline is used only around the solution stack."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The problem and Our solution identify the card columns, and there is no statistical plot."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The screenshot shows an issue-to-remedy diagram with no finding-led chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Both role headings contain two words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headings immediately name the two roles, with no ONS chart title present."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The slide does not use a statistical chart subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The diagram matches service issues to improvements and shows no C4 boundaries."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The cards show timings and process changes rather than an IBCS report."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The navy headings read clearly against the pale blue-white canvas."
@@ -499,30 +251,351 @@
         "answer": "yes",
         "evidence": "The two lower cards both use case and three systems to describe the workflow."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The role labels and card copy are horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "There are no chart categories to shorten in this service diagram."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The horizontal marks are three arrows, with no bar categories."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "This diagram has sans serif headings and no UK government chart labels."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Minutes, calls and systems are spelled out without invented abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Navy body text stands out against the light blue-grey cards."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:bf135d63e504840af4f704a267cd1ba11a35de6cbd6b5b6447d67774cff46103",
+    "consulting": "sha256:d3ced59942ed657d056c42d6664e2e6753e207215e2e84074c5dc5c258f92555",
+    "editorial": "sha256:1e6ea61a2dcf9057c9a98e9754084c337651d87807a95b862d3e56a445c9c618",
+    "midnight": "sha256:528010af7fe3573b8729b0d9455468908322be15d9b7d79118173ffb1dce87c1",
+    "neutral": "sha256:59af72922862439aa30d6853c92a8a055b270dc7bd8991acf629c081c138a13f",
+    "technical": "sha256:8ac93708fe9ca023edc76e29b709d88f18eed7d43ff98d951028b8c001d08db3"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:bc60fdad5a40c38c1b2b6e53e2a6135ae096f9b4c58fed77db5df7daf1e13b9d",
+      "freshHash": "sha256:bf135d63e504840af4f704a267cd1ba11a35de6cbd6b5b6447d67774cff46103",
+      "channelDelta": 8,
+      "percentOverDelta": 0.014033564814814815,
+      "maxChannelDelta": 180
+    },
+    "consulting": {
+      "judgedHash": "sha256:c8f565a26235a3603d02b7d0c1d50be832bfbbbba3f49470a602901ab32acba1",
+      "freshHash": "sha256:d3ced59942ed657d056c42d6664e2e6753e207215e2e84074c5dc5c258f92555",
+      "channelDelta": 8,
+      "percentOverDelta": 0.013744212962962963,
+      "maxChannelDelta": 155
+    },
+    "editorial": {
+      "judgedHash": "sha256:d88c897830e2627479ddfa8e7a69f2ac28f0b17696149ae63395027f98d7d1de",
+      "freshHash": "sha256:1e6ea61a2dcf9057c9a98e9754084c337651d87807a95b862d3e56a445c9c618",
+      "channelDelta": 8,
+      "percentOverDelta": 0.013888888888888888,
+      "maxChannelDelta": 162
+    },
+    "midnight": {
+      "judgedHash": "sha256:6d317fb5ca461dd74f917f052215ba93e2c7ad0a77e90776a76383bf218f9c94",
+      "freshHash": "sha256:528010af7fe3573b8729b0d9455468908322be15d9b7d79118173ffb1dce87c1",
+      "channelDelta": 8,
+      "percentOverDelta": 0.013744212962962963,
+      "maxChannelDelta": 148
+    },
+    "neutral": {
+      "judgedHash": "sha256:31665615bded4d13f2ec7ba9b46a56867c0e70175f5e059ab254a54c268e10e3",
+      "freshHash": "sha256:59af72922862439aa30d6853c92a8a055b270dc7bd8991acf629c081c138a13f",
+      "channelDelta": 8,
+      "percentOverDelta": 0.013744212962962963,
+      "maxChannelDelta": 161
+    },
+    "technical": {
+      "judgedHash": "sha256:76b349478f256255d8fd8a5cca8dc247781bae96af54a9ad75f9d50f4689bab0",
+      "freshHash": "sha256:8ac93708fe9ca023edc76e29b709d88f18eed7d43ff98d951028b8c001d08db3",
+      "channelDelta": 8,
+      "percentOverDelta": 0.014178240740740741,
+      "maxChannelDelta": 179
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:316423a675bfcf0c06707ad9ce3e3df2ba5b959c3a1d92f7e6ca23f160dc2ea4",
+      "checklist": "sha256:f63d750dd23314756b51025c9b8581af471dcadbe69ff42da020f1c9cec3a238",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The diagram has role headings for paired cards and no statistical plot that needs a title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The slide pairs problems and solutions rather than presenting a finding-led chart."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The visible headings The problem and Our solution are two words each."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The headings immediately name the problem and solution roles, and there is no ONS chart title."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The figures appear within problem statements and there is no statistical chart subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The arrows link service problems to remedies, with no C4 diagram elements."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The paired cards describe service operations and do not present an IBCS exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All headings and sentences read horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The diagram uses paired statements and has no chart categories to shorten."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The diagram is made of cards rather than a UK government category chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The wording spells out minutes and systems without shorthand."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Two role headings identify the paired lists, and there is no statistical chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The exhibit shows fixes opposite issues and does not use a finding-led chart."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The only visible headings, The problem and Our solution, are both short."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The headings name the two roles directly, with no ONS-style chart in the exhibit."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The 31% appears inline on a card, and no statistical subtitle is present."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The diagram is a service comparison with arrows between statements and no C4 scope to name."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The headings frame a customer-service discussion and no financial reporting exhibit is shown."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Both headings and every statement appear on level baselines."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The cards are sentence-length statements and there are no chart category names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The serif headings name columns in a paired diagram, so there is no UK government category label."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The statements use full words such as minutes, calls and systems."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The display has two headings for a paired diagram and no statistical chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headings organize service issues and remedies, with no finding-led chart shown."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The problem and Our solution each occupy a short two-word heading."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The headings lead with the roles the two stacks play, and there is no ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The cream area above the cards has role headings only and no statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "There are no C4 system boundaries or diagram elements in the paired service cards."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The bill question is part of a service problem, and no IBCS reporting exhibit appears."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The tan cards and their headings use horizontal text."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The exhibit contains prose cards and no chart category labels."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The figure is a paired diagram without UK government chart categories."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "There are no abbreviated terms in the headings or the service descriptions."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Two role headings organize the card pairs, with no statistical chart visible."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The white headings organize a problem-and-remedy diagram without a finding-led plot."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Each of the two headings is two words long."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The headings immediately distinguish the two roles, and there is no ONS-style plot."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No chart subtitle appears, and the numeric details are embedded in individual cards."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The exhibit shows customer-service remedies and no C4 diagram scope."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The arrows connect service statements and there is no IBCS exhibit title."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All card text and the role headings are horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "There are no chart category names, and the paired statements all fit on one line."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "There is no UK government chart category, and the visible labels are sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The cards spell out their service terms with no abbreviations in the labels."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The slide has role headings over card stacks and no statistical chart to title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The two columns pair descriptions and fixes without a finding-led chart."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Both visible headings are two words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The headings lead with the role of each stack, and no ONS-style chart is shown."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle appears and the inline percentage belongs to a single problem card."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The three pairs form a service diagram without C4 notation."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The exhibit proposes service fixes and has no IBCS reporting heading."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels and sentences use horizontal baselines."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The diagram contains full sentences in place of any chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "This is a service diagram without chart category labels, and its headings are sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The role labels and service terms are written out."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The problem and Our solution identify the card columns, and there is no statistical plot."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The screenshot shows an issue-to-remedy diagram with no finding-led chart."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Both role headings contain two words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The headings immediately name the two roles, with no ONS chart title present."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The slide does not use a statistical chart subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The diagram matches service issues to improvements and shows no C4 boundaries."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The cards show timings and process changes rather than an IBCS report."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The role labels and card copy are horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "There are no chart categories to shorten in this service diagram."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "This diagram has sans serif headings and no UK government chart labels."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Minutes, calls and systems are spelled out without invented abbreviations."
+          }
+        }
+      }
+    }
+  ]
 }

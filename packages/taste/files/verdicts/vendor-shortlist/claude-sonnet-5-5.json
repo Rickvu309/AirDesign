@@ -1,7 +1,7 @@
 {
   "block": "vendor-shortlist",
   "definition": "sha256:9b127fc70d8cfdeffd49a901b49ac14292fd31537e4134eca59f6d703e6ef916",
-  "checklist": "sha256:9e3feaee3ed545872783b6d7e6d94605ed7fdd45e9d9c63af045fb0070f00509",
+  "checklist": "sha256:c8667eeb684d990fcfd5dc5cfdcd53aaa5fa1e25cdb1f69927083529eab5d268",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -33,34 +33,6 @@
         "answer": "yes",
         "evidence": "Fenwick (preferred, 4/4) is left of Marsh (reserve, 2/4)"
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title 'The panel recommends Fenwick for the payroll pilot'"
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states the recommendation the cards support"
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Title is 8 words"
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with the panel's recommendation and the name Fenwick"
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives UK payroll pilot, May 2026, accuracy and recovery, 0-4 scale"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS financial exhibit"
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title and slate subtitle on white"
@@ -73,25 +45,9 @@
         "answer": "yes",
         "evidence": "Plain words, vendor names match the title"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal"
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Labels short"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels in sans serif"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations invented"
       },
       "label-contrast": {
         "answer": "yes",
@@ -112,10 +68,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Strengths and Concerns headings introduce bullets"
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is a short phrase"
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -141,17 +93,9 @@
         "answer": "yes",
         "evidence": "Descriptive status wording for selection stage"
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Sentence case, only first word capitalised"
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Status is in words, not fill"
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Both statuses on the same baseline at card foot"
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -187,34 +131,6 @@
         "answer": "yes",
         "evidence": "Preferred Fenwick first, reserve Marsh second"
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title above the cards"
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states panel recommends Fenwick"
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "8 words"
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Recommendation comes first"
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle has UK, May 2026, measure and 0-4 scale"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit"
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Navy-black title and grey subtitle on white"
@@ -227,25 +143,9 @@
         "answer": "yes",
         "evidence": "Plain terms consistent with title"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal"
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Short labels"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None"
       },
       "label-contrast": {
         "answer": "yes",
@@ -266,10 +166,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Strengths/Concerns headings"
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Short phrases"
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -295,17 +191,9 @@
         "answer": "yes",
         "evidence": "Descriptive status phrases"
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Sentence case"
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Words state status"
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Same row in both cards"
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -341,34 +229,6 @@
         "answer": "yes",
         "evidence": "Preferred first"
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Title on cream background"
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "States the recommendation"
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "8 words"
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Recommendation up front"
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives coverage, May 2026, measure and scale"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit"
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark title and brown-grey subtitle on cream, above 4.5:1"
@@ -381,25 +241,9 @@
         "answer": "yes",
         "evidence": "Plain terms"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal"
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Short"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None"
       },
       "label-contrast": {
         "answer": "yes",
@@ -420,10 +264,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Headings introduce lists"
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Short phrases"
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -449,17 +289,9 @@
         "answer": "yes",
         "evidence": "Descriptive status phrases"
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Sentence case"
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Read from words"
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Same row both cards"
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -495,34 +327,6 @@
         "answer": "yes",
         "evidence": "Preferred Fenwick first"
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "White bold title on navy"
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "States recommendation"
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "8 words"
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Recommendation first"
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle with place, date, measure, scale"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS"
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White title and grey-blue subtitle on near-black navy"
@@ -535,25 +339,9 @@
         "answer": "yes",
         "evidence": "Plain terms"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal"
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Short"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None"
       },
       "label-contrast": {
         "answer": "yes",
@@ -574,10 +362,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Headings introduce lists"
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Short phrases"
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -603,17 +387,9 @@
         "answer": "yes",
         "evidence": "Descriptive status phrases"
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Sentence case"
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Words state status"
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Same row both cards"
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -649,34 +425,6 @@
         "answer": "yes",
         "evidence": "Preferred first"
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title above cards"
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "States recommendation"
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "8 words"
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Recommendation first"
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives coverage, date, measure, scale"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS"
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Black title, grey subtitle on white"
@@ -689,25 +437,9 @@
         "answer": "yes",
         "evidence": "Plain terms"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal"
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Short"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None"
       },
       "label-contrast": {
         "answer": "yes",
@@ -728,10 +460,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Headings introduce lists"
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Short phrases"
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -757,17 +485,9 @@
         "answer": "yes",
         "evidence": "Descriptive status phrases"
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Sentence case"
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Words state status"
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Same row both cards"
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -803,34 +523,6 @@
         "answer": "yes",
         "evidence": "Preferred first"
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title above cards"
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "States recommendation"
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "8 words"
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Recommendation first"
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives coverage, date, measure, scale"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS"
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Navy title, slate subtitle on near-white"
@@ -843,25 +535,9 @@
         "answer": "yes",
         "evidence": "Plain terms"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal"
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Short"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None"
       },
       "label-contrast": {
         "answer": "yes",
@@ -882,10 +558,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Headings introduce lists"
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Short phrases"
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -911,17 +583,9 @@
         "answer": "yes",
         "evidence": "Descriptive status phrases"
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Sentence case"
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Words state status"
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Same row both cards"
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -932,5 +596,414 @@
         "evidence": "Dark on pale blue-grey"
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:e6b7c124dcefa5b8f8443ac516ab9f450e9eb3b12f195400c6bb2c75f798f6fa",
+    "consulting": "sha256:8b18fe8e524e302be8e6c3280de60c83e02c46ac4463f3f05367325aa574abfc",
+    "editorial": "sha256:b6f0bc7083a1bbdfc2822ae7c8f8d7aea1b42dd8cd92a232c1c9d184e0c132f6",
+    "midnight": "sha256:3bf639db7720be5e75bdde9666be368603bc5fa07878d48b50273a90da69f778",
+    "neutral": "sha256:344ec5d13195801034e264af3f7ec1fc6519787bd0e07b1dd788fb445b05c162",
+    "technical": "sha256:0ad3f044580bb2cda01a608db244f855d9ba286d23cb178266df3f5e11c8d3a4"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:a65757c8eac8d50acbaa09973da5ee9f8e01a73a69232b5906c63fe0d00b2000",
+      "freshHash": "sha256:e6b7c124dcefa5b8f8443ac516ab9f450e9eb3b12f195400c6bb2c75f798f6fa",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 9
+    },
+    "consulting": {
+      "judgedHash": "sha256:cd68ab44166e6a34e8ac4dbddc392f23999874f90096f57613dfd8b49060174b",
+      "freshHash": "sha256:8b18fe8e524e302be8e6c3280de60c83e02c46ac4463f3f05367325aa574abfc",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 10
+    },
+    "editorial": {
+      "judgedHash": "sha256:b6f0bc7083a1bbdfc2822ae7c8f8d7aea1b42dd8cd92a232c1c9d184e0c132f6",
+      "freshHash": "sha256:b6f0bc7083a1bbdfc2822ae7c8f8d7aea1b42dd8cd92a232c1c9d184e0c132f6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:3bf639db7720be5e75bdde9666be368603bc5fa07878d48b50273a90da69f778",
+      "freshHash": "sha256:3bf639db7720be5e75bdde9666be368603bc5fa07878d48b50273a90da69f778",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:344ec5d13195801034e264af3f7ec1fc6519787bd0e07b1dd788fb445b05c162",
+      "freshHash": "sha256:344ec5d13195801034e264af3f7ec1fc6519787bd0e07b1dd788fb445b05c162",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:0ad3f044580bb2cda01a608db244f855d9ba286d23cb178266df3f5e11c8d3a4",
+      "freshHash": "sha256:0ad3f044580bb2cda01a608db244f855d9ba286d23cb178266df3f5e11c8d3a4",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:9b127fc70d8cfdeffd49a901b49ac14292fd31537e4134eca59f6d703e6ef916",
+      "checklist": "sha256:9e3feaee3ed545872783b6d7e6d94605ed7fdd45e9d9c63af045fb0070f00509",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title 'The panel recommends Fenwick for the payroll pilot'"
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states the recommendation the cards support"
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Title is 8 words"
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with the panel's recommendation and the name Fenwick"
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives UK payroll pilot, May 2026, accuracy and recovery, 0-4 scale"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS financial exhibit"
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal"
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Labels short"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Labels in sans serif"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations invented"
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each bullet is a short phrase"
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Sentence case, only first word capitalised"
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "Both statuses on the same baseline at card foot"
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title above the cards"
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states panel recommends Fenwick"
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "8 words"
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Recommendation comes first"
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle has UK, May 2026, measure and 0-4 scale"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit"
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal"
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Short labels"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "None"
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Short phrases"
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Sentence case"
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "Same row in both cards"
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Title on cream background"
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "States the recommendation"
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "8 words"
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Recommendation up front"
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives coverage, May 2026, measure and scale"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit"
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal"
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Short"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "None"
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Short phrases"
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Sentence case"
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "Same row both cards"
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "White bold title on navy"
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "States recommendation"
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "8 words"
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Recommendation first"
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle with place, date, measure, scale"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS"
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal"
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Short"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "None"
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Short phrases"
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Sentence case"
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "Same row both cards"
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title above cards"
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "States recommendation"
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "8 words"
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Recommendation first"
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives coverage, date, measure, scale"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS"
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal"
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Short"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "None"
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Short phrases"
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Sentence case"
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "Same row both cards"
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title above cards"
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "States recommendation"
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "8 words"
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Recommendation first"
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives coverage, date, measure, scale"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS"
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal"
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Short"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "None"
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Short phrases"
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Sentence case"
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "Same row both cards"
+          }
+        }
+      }
+    }
+  ]
 }

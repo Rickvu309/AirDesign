@@ -1,7 +1,7 @@
 {
   "block": "pros-and-cons",
   "definition": "sha256:5a41ce1f8d04619885c69b2dbe4ba391e2180a7d87a1b3d49a858e4d2b0af067",
-  "checklist": "sha256:a05685fc110a6d7e086027b2787c7cf48d37af76cd989d438094f4bf75ee35b2",
+  "checklist": "sha256:a2028b7c615f3905c24fc158c339ccd64603b502f56d5ff52c7b997e2487c575",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -45,34 +45,6 @@
         "answer": "yes",
         "evidence": "Each bullet states its point itself, e.g. 'Two legacy systems to rework first', not just a bare label."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No chart here; the slide has a clear bold title line above the two boxes."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led statistical chart, so the rule does not apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; the title is only six words anyway."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; the title opens with the key phrase 'Moving every service'."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical chart or subtitle is shown, so the rule does not apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram on this slide."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit on this slide."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title and headings on white and light grey, well above 4.5:1."
@@ -92,10 +64,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Each list sits under its Advantages or Disadvantages heading."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is a short single fragment on one line."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -147,34 +115,6 @@
         "answer": "yes",
         "evidence": "Items like 'No rival bid to hold prices down' state the point in their own text."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No chart; the bold title sits above the boxes."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led statistical chart, so not applicable."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; the title is six words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; the title leads with 'Moving every service'."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical chart or subtitle on the slide."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram shown."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit shown."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Very dark navy title and headings on white and light grey, high contrast."
@@ -194,10 +134,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Each list is introduced by its heading bar."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is one short fragment."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -249,34 +185,6 @@
         "answer": "yes",
         "evidence": "Each bullet makes its own point, e.g. 'Fewer platform skills to hire'."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No chart; a bold title line heads the slide."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led statistical chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; title is six words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; the title starts with the key phrase."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle or statistical chart to qualify."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram on this slide."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit on this slide."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on cream and beige, strong contrast."
@@ -296,10 +204,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Each list sits under a named heading."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Every bullet is a single short fragment."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -351,34 +255,6 @@
         "answer": "yes",
         "evidence": "Bullets such as 'Nine months of migration and two release freezes' state the point themselves."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No chart; a bold white title heads the slide."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led statistical chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; title is six words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; the key phrase comes first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical subtitle on the slide."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram shown."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit shown."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White title and headings on dark navy, very high contrast."
@@ -398,10 +274,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Each list has its heading bar above it."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is one short fragment."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -453,34 +325,6 @@
         "answer": "yes",
         "evidence": "Each bullet states its own point, e.g. 'One security model to audit, not three'."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No chart; a bold title heads the slide."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led statistical chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; six-word title."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; key phrase first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical subtitle shown."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title and headings on white and pale grey."
@@ -500,10 +344,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Heading bars introduce each list."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is a single short fragment."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -555,34 +395,6 @@
         "answer": "yes",
         "evidence": "Each bullet makes its own point, e.g. 'An 18% volume discount from year two'."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No chart; a bold title leads the slide."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led statistical chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; six words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; key phrase first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle or statistical chart."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy text on off-white and pale grey, high contrast."
@@ -603,10 +415,6 @@
         "answer": "yes",
         "evidence": "Each list sits under a heading."
       },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is one short fragment."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "No trailing semicolons, commas or conjunctions."
@@ -620,5 +428,270 @@
         "evidence": "Dark text on near-white, well above 4.5:1."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:3b57d9fc7739a7e056bd40fe4d82019cc60d163efcac9f3cffc01b407487aed7",
+    "consulting": "sha256:0507e75fc77adc3bc04329cdb928f5d21d65ad02119d1aa459c894e285629f97",
+    "editorial": "sha256:f1d3c9ea38f11f4c108223eb9f71a77e13da16f56f55007c570af33985955059",
+    "midnight": "sha256:6fcbe8762ae84ea09652da447088bc86e0eed6ffddb8240bec493fc398662d63",
+    "neutral": "sha256:588418750542ddc3b124ea266889a826bce7e1e8c99aa2813a58878a2814472b",
+    "technical": "sha256:499328ee5bedf721245ca5fe471b68894e2168e7c2850eabca895870d4da2729"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:3b57d9fc7739a7e056bd40fe4d82019cc60d163efcac9f3cffc01b407487aed7",
+      "freshHash": "sha256:3b57d9fc7739a7e056bd40fe4d82019cc60d163efcac9f3cffc01b407487aed7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:0507e75fc77adc3bc04329cdb928f5d21d65ad02119d1aa459c894e285629f97",
+      "freshHash": "sha256:0507e75fc77adc3bc04329cdb928f5d21d65ad02119d1aa459c894e285629f97",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:f1d3c9ea38f11f4c108223eb9f71a77e13da16f56f55007c570af33985955059",
+      "freshHash": "sha256:f1d3c9ea38f11f4c108223eb9f71a77e13da16f56f55007c570af33985955059",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:6fcbe8762ae84ea09652da447088bc86e0eed6ffddb8240bec493fc398662d63",
+      "freshHash": "sha256:6fcbe8762ae84ea09652da447088bc86e0eed6ffddb8240bec493fc398662d63",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:588418750542ddc3b124ea266889a826bce7e1e8c99aa2813a58878a2814472b",
+      "freshHash": "sha256:588418750542ddc3b124ea266889a826bce7e1e8c99aa2813a58878a2814472b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:499328ee5bedf721245ca5fe471b68894e2168e7c2850eabca895870d4da2729",
+      "freshHash": "sha256:499328ee5bedf721245ca5fe471b68894e2168e7c2850eabca895870d4da2729",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:5a41ce1f8d04619885c69b2dbe4ba391e2180a7d87a1b3d49a858e4d2b0af067",
+      "checklist": "sha256:a05685fc110a6d7e086027b2787c7cf48d37af76cd989d438094f4bf75ee35b2",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No chart here; the slide has a clear bold title line above the two boxes."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a finding-led statistical chart, so the rule does not apply."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; the title is only six words anyway."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; the title opens with the key phrase 'Moving every service'."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical chart or subtitle is shown, so the rule does not apply."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram on this slide."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS exhibit on this slide."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each bullet is a short single fragment on one line."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No chart; the bold title sits above the boxes."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No finding-led statistical chart, so not applicable."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; the title is six words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; the title leads with 'Moving every service'."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical chart or subtitle on the slide."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram shown."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS exhibit shown."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each bullet is one short fragment."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No chart; a bold title line heads the slide."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a finding-led statistical chart."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; title is six words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; the title starts with the key phrase."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle or statistical chart to qualify."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram on this slide."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS exhibit on this slide."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Every bullet is a single short fragment."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No chart; a bold white title heads the slide."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a finding-led statistical chart."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; title is six words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; the key phrase comes first."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical subtitle on the slide."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram shown."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS exhibit shown."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each bullet is one short fragment."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No chart; a bold title heads the slide."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a finding-led statistical chart."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; six-word title."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; key phrase first."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical subtitle shown."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS exhibit."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each bullet is a single short fragment."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No chart; a bold title leads the slide."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a finding-led statistical chart."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; six words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; key phrase first."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle or statistical chart."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS exhibit."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each bullet is one short fragment."
+          }
+        }
+      }
+    }
+  ]
 }

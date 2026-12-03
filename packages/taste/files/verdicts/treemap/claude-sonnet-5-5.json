@@ -1,7 +1,7 @@
 {
   "block": "treemap",
   "definition": "sha256:4cc57a9ffaf8f0eab8e6f256fbf54e3caf78a52f6e3bbefe182c95cbfa29e868",
-  "checklist": "sha256:03e3a092d46184045279cb48db97bc36fa58d62c7aae4ba2568ce48912d577ac",
+  "checklist": "sha256:aa6375b42f7a6d5bdcc0eac847aebed06d9987448d7ef2be8f01f1cfaaabb5d0",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -61,41 +61,9 @@
         "answer": "n/a",
         "evidence": "No horizontal bars; this is a treemap."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; it is a US land-area treemap (labels are sans serif anyway)."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure and the labels contain no abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White on the mid blue Alaska box (about 6:1) and near-black on pale grey boxes (well above 4.5:1)."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars and not an IBCS exhibit."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical columns and not an IBCS exhibit."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit and there are no negative values."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart; values are already three-digit numbers in thousands of square miles."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -109,25 +77,9 @@
         "answer": "yes",
         "evidence": "Headline states the finding the exhibit shows: Alaska's box is 38% of the total (566 of 1,475)."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart (the headline is 11 words in any case)."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart (the title does lead with Alaska and 38%)."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives the measure (land area, thousands of square miles) and coverage (seven largest US states); time period does not apply to land area."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS financial exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -140,18 +92,6 @@
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Source names the Statistical Abstract of the United States and the dataset state.x77."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart (the provider U.S. Department of Commerce is named anyway)."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart (the source does sit directly under the treemap)."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart (the source is left aligned anyway)."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -211,41 +151,9 @@
         "answer": "n/a",
         "evidence": "No horizontal bars in a treemap."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart (labels are sans serif regardless)."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure; no abbreviations in labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White on vivid blue Alaska box is about 5.7:1; near-black text on light grey boxes is far above 4.5:1."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars; not IBCS."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns; not IBCS."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; all values positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; values are three-digit thousands anyway."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -259,25 +167,9 @@
         "answer": "yes",
         "evidence": "Title states Alaska is 38% of the area, which the large blue box shows (566 of 1,475)."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart (11 words anyway)."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure and unit (land area, thousands of square miles) and coverage (seven largest US states); no period applies."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS financial exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -290,18 +182,6 @@
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names Statistical Abstract of the United States and state.x77 dataset."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart (U.S. Department of Commerce is named anyway)."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -361,41 +241,9 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart (a sans serif is used anyway)."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure; no abbreviations in labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White on rust Alaska box about 5.7:1; near-black on beige boxes very high."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars; not IBCS."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns; not IBCS."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not IBCS and no negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; values are at most three digits."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -409,25 +257,9 @@
         "answer": "yes",
         "evidence": "Title says Alaska is 38% of the seven largest states' land area, which is what the big rust box shows."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle names the measure and unit (land area, thousands of square miles) and the coverage (seven largest US states); no time period applies."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS financial exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -440,18 +272,6 @@
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names the Statistical Abstract of the United States and state.x77."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart (provider named anyway)."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -511,41 +331,9 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure; labels have no abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy text on light blue Alaska box about 6.5:1; white text on dark navy boxes about 14:1."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars; not IBCS."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns; not IBCS."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; values are three digits at most."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -559,25 +347,9 @@
         "answer": "yes",
         "evidence": "Title says Alaska is 38% of the seven largest states' land area, matching the dominant box (566 of 1,475)."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle names measure and unit and the coverage of seven largest US states; time period not applicable."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS financial exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -590,18 +362,6 @@
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names Statistical Abstract of the United States and state.x77."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -661,41 +421,9 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure; no abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White on royal blue about 5.8:1; near-black on pale grey far above 4.5:1."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars; not IBCS."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns; not IBCS."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; values already at most three digits."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -709,25 +437,9 @@
         "answer": "yes",
         "evidence": "Title states Alaska's 38% share, which the large blue box shows."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure (land area, thousands of square miles) and coverage (seven largest US states); no period applies."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS financial exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -740,18 +452,6 @@
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names Statistical Abstract of the United States and state.x77."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -811,41 +511,9 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Labels have no abbreviations; only the source cites the dataset name state.x77, which is not a label."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White on deep blue Alaska box about 7.7:1; near-black on pale boxes far above 4.5:1."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars; not IBCS."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns; not IBCS."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; values already at most three digits."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -859,25 +527,9 @@
         "answer": "yes",
         "evidence": "Title states Alaska is 38% of the seven largest states' land area, visible in the big box."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle names measure, unit and coverage (land area of seven largest US states, thousands of square miles); no period applies."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS financial exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -891,22 +543,443 @@
         "answer": "yes",
         "evidence": "Names Statistical Abstract of the United States and state.x77."
       },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate source and total lines on near-white are about 7:1."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:e2b140742ce206fccf310bf82d2213b6b8e69028bfa34ddc21fd209ebcbbb72d",
+    "consulting": "sha256:6667db1725a2b97637dabcd990cf346b8f78007bfe4ea503805ba7a6e1f8a72b",
+    "editorial": "sha256:6207c4fdc2c257f72da397f79fbb7e1b87d5d9428df36af47b073a06de9210cf",
+    "midnight": "sha256:b587170af7d8d0a7583ca16cf41c219b2607c2802867106f103eb2d920d3faaa",
+    "neutral": "sha256:04576e9e255f4a4d47a624b8a70ebd49b21d3bf618811ab1c4aa8acc1639f948",
+    "technical": "sha256:6c02880cab3e877711aeab9a13e14c2dd871dece548ed49c264c2c2624f283cf"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:e2b140742ce206fccf310bf82d2213b6b8e69028bfa34ddc21fd209ebcbbb72d",
+      "freshHash": "sha256:e2b140742ce206fccf310bf82d2213b6b8e69028bfa34ddc21fd209ebcbbb72d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:6667db1725a2b97637dabcd990cf346b8f78007bfe4ea503805ba7a6e1f8a72b",
+      "freshHash": "sha256:6667db1725a2b97637dabcd990cf346b8f78007bfe4ea503805ba7a6e1f8a72b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:6207c4fdc2c257f72da397f79fbb7e1b87d5d9428df36af47b073a06de9210cf",
+      "freshHash": "sha256:6207c4fdc2c257f72da397f79fbb7e1b87d5d9428df36af47b073a06de9210cf",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:b587170af7d8d0a7583ca16cf41c219b2607c2802867106f103eb2d920d3faaa",
+      "freshHash": "sha256:b587170af7d8d0a7583ca16cf41c219b2607c2802867106f103eb2d920d3faaa",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:04576e9e255f4a4d47a624b8a70ebd49b21d3bf618811ab1c4aa8acc1639f948",
+      "freshHash": "sha256:04576e9e255f4a4d47a624b8a70ebd49b21d3bf618811ab1c4aa8acc1639f948",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:6c02880cab3e877711aeab9a13e14c2dd871dece548ed49c264c2c2624f283cf",
+      "freshHash": "sha256:6c02880cab3e877711aeab9a13e14c2dd871dece548ed49c264c2c2624f283cf",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:4cc57a9ffaf8f0eab8e6f256fbf54e3caf78a52f6e3bbefe182c95cbfa29e868",
+      "checklist": "sha256:03e3a092d46184045279cb48db97bc36fa58d62c7aae4ba2568ce48912d577ac",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; it is a US land-area treemap (labels are sans serif anyway)."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure and the labels contain no abbreviations."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars and not an IBCS exhibit."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns and not an IBCS exhibit."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit and there are no negative values."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart; values are already three-digit numbers in thousands of square miles."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart (the headline is 11 words in any case)."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart (the title does lead with Alaska and 38%)."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS financial exhibit."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart (the provider U.S. Department of Commerce is named anyway)."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart (the source does sit directly under the treemap)."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart (the source is left aligned anyway)."
+          }
+        },
+        "consulting": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart (labels are sans serif regardless)."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure; no abbreviations in labels."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars; not IBCS."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns; not IBCS."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; all values positive."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; values are three-digit thousands anyway."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart (11 words anyway)."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS financial exhibit."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart (U.S. Department of Commerce is named anyway)."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          }
+        },
+        "editorial": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart (a sans serif is used anyway)."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure; no abbreviations in labels."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars; not IBCS."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns; not IBCS."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not IBCS and no negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; values are at most three digits."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS financial exhibit."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart (provider named anyway)."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          }
+        },
+        "midnight": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure; labels have no abbreviations."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars; not IBCS."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns; not IBCS."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; values are three digits at most."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS financial exhibit."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          }
+        },
+        "neutral": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure; no abbreviations."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars; not IBCS."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns; not IBCS."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; values already at most three digits."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS financial exhibit."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          }
+        },
+        "technical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Labels have no abbreviations; only the source cites the dataset name state.x77, which is not a label."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars; not IBCS."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns; not IBCS."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; values already at most three digits."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS financial exhibit."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          }
+        }
+      }
+    }
+  ]
 }

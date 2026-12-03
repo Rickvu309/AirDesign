@@ -1,7 +1,7 @@
 {
   "block": "small-multiples",
   "definition": "sha256:1c2afe503f490d5643f0d857ecf443189b6d2ca01cb28165627e5572a0422eb2",
-  "checklist": "sha256:83ba29e1550df388a9462f6826b4f3f0cd759989f471bf532177efcecc2d4249",
+  "checklist": "sha256:1dc10a14192989a55411e3e8aaab34bec2524439d084fc427e39931e3379c26b",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -69,14 +69,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; data is AirDesign illustrative and type is sans anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure; no abbreviations beyond the percent sign."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate ticks and near-black panel titles on white above 4.5:1."
@@ -89,49 +81,17 @@
         "answer": "yes",
         "evidence": "All six blue lines rise and the North ends lowest near 30 percent, as the title says."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; headline is 12 words."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; title does open with the key claim."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle: Orders placed online, % of all orders, by UK region, 2016 to 2025 gives measure, geography and period."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title and slate subtitle on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit; a source line is shown anyway."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Source: AirDesign, UK retail orders by region and channel, 2016-2025 names the dataset and years."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; AirDesign is named."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; source is below the panels anyway."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; left-aligned anyway."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -199,14 +159,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; sans anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey ticks and near-black panel titles on white."
@@ -219,49 +171,17 @@
         "answer": "yes",
         "evidence": "Every line rises; North ends lowest."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; 12 words."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, UK region and 2016 to 2025."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy title and grey subtitle on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit; source shown."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names UK retail orders by region and channel, 2016-2025."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; below anyway."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; left-aligned anyway."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -329,14 +249,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; sans anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey ticks on cream about 5:1, titles near-black."
@@ -349,49 +261,17 @@
         "answer": "yes",
         "evidence": "All lines rise, North lowest."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; 12 words."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, UK region, period."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title and grey subtitle on cream."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit; source shown."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names UK retail orders by region and channel, 2016-2025."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; below anyway."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; left-aligned anyway."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -459,14 +339,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; sans anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light grey ticks and white titles on dark navy."
@@ -479,49 +351,17 @@
         "answer": "yes",
         "evidence": "All lines rise, North lowest."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; 12 words."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, UK region, period."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White title and light grey subtitle on navy."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit; source shown."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names UK retail orders by region and channel, 2016-2025."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; below anyway."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; left-aligned anyway."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -589,14 +429,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; sans anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey ticks on white about 5.5:1, titles near-black."
@@ -609,49 +441,17 @@
         "answer": "yes",
         "evidence": "All lines rise, North lowest."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; 12 words."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, UK region, period."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title and grey subtitle on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit; source shown."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names UK retail orders by region and channel, 2016-2025."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; below anyway."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; left-aligned anyway."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -719,14 +519,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; sans anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure in the rule's sense."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate ticks and near-black titles on near-white."
@@ -739,54 +531,335 @@
         "answer": "yes",
         "evidence": "All lines rise, North lowest."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; 12 words."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, UK region, period."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title and slate subtitle on near-white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit; source shown."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names UK retail orders by region and channel, 2016-2025."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; below anyway."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; left-aligned anyway."
       },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate on near-white above 7:1."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:538487cb715e915cb9e0ada083c9e716366be1ae159b1f5ba88fff4d8ca8eaa5",
+    "consulting": "sha256:7dae7f4de928646867cc796ed0c97fa7c3c31312a3633cdc25740efbac2fa4a3",
+    "editorial": "sha256:1c735c4f4ef9ba3b15e03143574b565a13c88bcccbffcb6eff68c5f87d15029d",
+    "midnight": "sha256:939aec48d0402fe6216ed6533d6b7e18903d601c7bd04fccb2eaf24ff81434d7",
+    "neutral": "sha256:fa572bd8ee72a67b268313350c2c857b86107cfe56fed8eca9068413f8a0894d",
+    "technical": "sha256:62eb8d1bcf6aa029f8b881524b6ab348996c3afa4d1274dba0ee0e634e57e447"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:538487cb715e915cb9e0ada083c9e716366be1ae159b1f5ba88fff4d8ca8eaa5",
+      "freshHash": "sha256:538487cb715e915cb9e0ada083c9e716366be1ae159b1f5ba88fff4d8ca8eaa5",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:7dae7f4de928646867cc796ed0c97fa7c3c31312a3633cdc25740efbac2fa4a3",
+      "freshHash": "sha256:7dae7f4de928646867cc796ed0c97fa7c3c31312a3633cdc25740efbac2fa4a3",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:1c735c4f4ef9ba3b15e03143574b565a13c88bcccbffcb6eff68c5f87d15029d",
+      "freshHash": "sha256:1c735c4f4ef9ba3b15e03143574b565a13c88bcccbffcb6eff68c5f87d15029d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:939aec48d0402fe6216ed6533d6b7e18903d601c7bd04fccb2eaf24ff81434d7",
+      "freshHash": "sha256:939aec48d0402fe6216ed6533d6b7e18903d601c7bd04fccb2eaf24ff81434d7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:fa572bd8ee72a67b268313350c2c857b86107cfe56fed8eca9068413f8a0894d",
+      "freshHash": "sha256:fa572bd8ee72a67b268313350c2c857b86107cfe56fed8eca9068413f8a0894d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:62eb8d1bcf6aa029f8b881524b6ab348996c3afa4d1274dba0ee0e634e57e447",
+      "freshHash": "sha256:62eb8d1bcf6aa029f8b881524b6ab348996c3afa4d1274dba0ee0e634e57e447",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:1c2afe503f490d5643f0d857ecf443189b6d2ca01cb28165627e5572a0422eb2",
+      "checklist": "sha256:83ba29e1550df388a9462f6826b4f3f0cd759989f471bf532177efcecc2d4249",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; data is AirDesign illustrative and type is sans anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure; no abbreviations beyond the percent sign."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; headline is 12 words."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; title does open with the key claim."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit; a source line is shown anyway."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; AirDesign is named."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; source is below the panels anyway."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; left-aligned anyway."
+          }
+        },
+        "consulting": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; sans anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; 12 words."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit; source shown."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; below anyway."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; left-aligned anyway."
+          }
+        },
+        "editorial": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; sans anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; 12 words."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit; source shown."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; below anyway."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; left-aligned anyway."
+          }
+        },
+        "midnight": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; sans anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; 12 words."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit; source shown."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; below anyway."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; left-aligned anyway."
+          }
+        },
+        "neutral": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; sans anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; 12 words."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit; source shown."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; below anyway."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; left-aligned anyway."
+          }
+        },
+        "technical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; sans anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure in the rule's sense."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; 12 words."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit; source shown."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; below anyway."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; left-aligned anyway."
+          }
+        }
+      }
+    }
+  ]
 }

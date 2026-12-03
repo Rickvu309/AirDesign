@@ -1,7 +1,7 @@
 {
   "block": "test-result",
   "definition": "sha256:79ce04b8019bfa42b96b68367cd14c47e1b1b064090b1e2f2cf127d098016d96",
-  "checklist": "sha256:47f10157419957d6e0abe1559a2573070006bd3fe3429b6a01d3798a9b1ec7ec",
+  "checklist": "sha256:ce6381a09b2e2d36c30b2e883dc31478ca07b4ba807dbaa3a2cbac6377980ab6",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -37,85 +37,17 @@
         "answer": "yes",
         "evidence": "Uses 'completion', 'Control', 'Treatment', consistent with headline and subtitle."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars, only an interval whisker."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All text is sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "'vs' is the only abbreviation and is ordinary; none invented."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate and black labels on white or pale grey are legible; small grey labels are about 6:1."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title 'One-step checkout lifted completion'."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states the lift, matching 61.2% to 63.8% and +2.6 points."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Five words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Starts with the one-step checkout and its effect."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure (checkout completion rate), coverage (US mobile store) and dates (4–17 May 2026)."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark title and slate subtitle on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No horizontal bars with outside labels."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No vertical columns."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "The +2.6 difference is a text callout beside the interval, not a variance mark, and it is a positive figure."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negative values."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Numbers are 61.2%, 63.8%, +1.2, +4.0, +2.6, three digits."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -151,85 +83,17 @@
         "answer": "yes",
         "evidence": "Plain terms completion, control and treatment repeat across headline, subtitle and cards."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels (Control, Treatment, No difference) are sans serif; only the big values are serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviations beyond ordinary 'vs'."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Mid-grey labels on white or light grey are around 5:1, dark labels higher."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Title 'One-step checkout lifted completion'."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline matches the rise from 61.2% to 63.8%."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Five words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Subject and effect lead."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle has measure, 'US mobile store' and dates."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Very dark navy title and grey subtitle on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No horizontal bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No vertical columns."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance mark; the +2.6 is a positive text callout."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Values 61.2%, 63.8%, +1.2, +4.0, +2.6 are three digits."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -265,85 +129,17 @@
         "answer": "yes",
         "evidence": "Control, Treatment, completion reused consistently."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are sans serif; serif is used only for the big values."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Brown-grey labels on beige are about 4.5:1 or bold and large; dark labels higher."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title 'One-step checkout lifted completion'."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title matches the 61.2% to 63.8% rise."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Five words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Subject and result open the title."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, US mobile store and dates."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title and brown-grey subtitle on cream, subtitle about 5:1."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No horizontal bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No vertical columns."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance mark."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Short values 61.2%, 63.8%, +2.6."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -379,85 +175,17 @@
         "answer": "yes",
         "evidence": "Consistent plain terms control, treatment and completion."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All text, including the big numbers, is sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light grey-blue and white text on dark navy cards and background."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "White bold title 'One-step checkout lifted completion'."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title matches 61.2% to 63.8% lift."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Five words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Subject and effect first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, US mobile store and 4–17 May 2026."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White title and light grey subtitle on near-black navy."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No horizontal bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No vertical columns."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance mark."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Values are short, at most three digits."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -493,85 +221,17 @@
         "answer": "yes",
         "evidence": "Plain terms control, treatment, completion used consistently."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All text is sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey labels on white and pale card about 5:1; dark labels higher."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title 'One-step checkout lifted completion'."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title matches the rise 61.2% to 63.8%."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Five words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Subject and result come first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle states measure, US mobile store and dates."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title and grey subtitle on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No horizontal bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No vertical columns."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance mark."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Values short, up to three digits."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -607,90 +267,503 @@
         "answer": "yes",
         "evidence": "Plain terms control, treatment, completion repeat consistently."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All text is sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate and dark navy text on off-white or pale blue-grey cards, about 7:1."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title 'One-step checkout lifted completion'."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title matches the 61.2% to 63.8% increase."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Five words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Subject and effect lead."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, US mobile store and dates."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy title and slate subtitle on off-white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No horizontal bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No vertical columns."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance mark."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Values at most three digits."
       },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy values on pale card and dark green delta on off-white."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:e0d324cf72f6a29e72276f711c65d39910ee2a0ae570698bc8c323329e1b6d47",
+    "consulting": "sha256:59bf423ae413018975209a86178f8896bad893f574b8af1942c5c95f7c8ed9b5",
+    "editorial": "sha256:15e433cd12e8d879400b02ad23aba2bebe4040aae24bebd7a5cc33ff06ca3c6a",
+    "midnight": "sha256:57d3317dc05cb87978e10c5a0dfe2106022c0ecd90883c97b3c010425a0b8138",
+    "neutral": "sha256:8a170ab2a13febcd7a49a677209a41ba79f076656b6799cf154495f429604044",
+    "technical": "sha256:e24f07835cbed9024e94f26bfc56fa33195fd35b89c72daf5b216cababa7cdda"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:e0d324cf72f6a29e72276f711c65d39910ee2a0ae570698bc8c323329e1b6d47",
+      "freshHash": "sha256:e0d324cf72f6a29e72276f711c65d39910ee2a0ae570698bc8c323329e1b6d47",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:59bf423ae413018975209a86178f8896bad893f574b8af1942c5c95f7c8ed9b5",
+      "freshHash": "sha256:59bf423ae413018975209a86178f8896bad893f574b8af1942c5c95f7c8ed9b5",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:15e433cd12e8d879400b02ad23aba2bebe4040aae24bebd7a5cc33ff06ca3c6a",
+      "freshHash": "sha256:15e433cd12e8d879400b02ad23aba2bebe4040aae24bebd7a5cc33ff06ca3c6a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:57d3317dc05cb87978e10c5a0dfe2106022c0ecd90883c97b3c010425a0b8138",
+      "freshHash": "sha256:57d3317dc05cb87978e10c5a0dfe2106022c0ecd90883c97b3c010425a0b8138",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:8a170ab2a13febcd7a49a677209a41ba79f076656b6799cf154495f429604044",
+      "freshHash": "sha256:8a170ab2a13febcd7a49a677209a41ba79f076656b6799cf154495f429604044",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:e24f07835cbed9024e94f26bfc56fa33195fd35b89c72daf5b216cababa7cdda",
+      "freshHash": "sha256:e24f07835cbed9024e94f26bfc56fa33195fd35b89c72daf5b216cababa7cdda",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:79ce04b8019bfa42b96b68367cd14c47e1b1b064090b1e2f2cf127d098016d96",
+      "checklist": "sha256:47f10157419957d6e0abe1559a2573070006bd3fe3429b6a01d3798a9b1ec7ec",
+      "date": "2026-12-01",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels are horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "All text is sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "'vs' is the only abbreviation and is ordinary; none invented."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title 'One-step checkout lifted completion'."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states the lift, matching 61.2% to 63.8% and +2.6 points."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Five words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Starts with the one-step checkout and its effect."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure (checkout completion rate), coverage (US mobile store) and dates (4–17 May 2026)."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS financial exhibit."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "No horizontal bars with outside labels."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "No vertical columns."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "The +2.6 difference is a text callout beside the interval, not a variance mark, and it is a positive figure."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "No negative values."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Numbers are 61.2%, 63.8%, +1.2, +4.0, +2.6, three digits."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Labels (Control, Treatment, No difference) are sans serif; only the big values are serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No invented abbreviations beyond ordinary 'vs'."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Title 'One-step checkout lifted completion'."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Headline matches the rise from 61.2% to 63.8%."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Five words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Subject and effect lead."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle has measure, 'US mobile store' and dates."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS financial exhibit."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "No horizontal bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "No vertical columns."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "No variance mark; the +2.6 is a positive text callout."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "No negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Values 61.2%, 63.8%, +1.2, +4.0, +2.6 are three digits."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Labels are sans serif; serif is used only for the big values."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No invented abbreviations."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title 'One-step checkout lifted completion'."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title matches the 61.2% to 63.8% rise."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Five words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Subject and result open the title."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, US mobile store and dates."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS financial exhibit."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "No horizontal bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "No vertical columns."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "No variance mark."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "No negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Short values 61.2%, 63.8%, +2.6."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "All text, including the big numbers, is sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No invented abbreviations."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "White bold title 'One-step checkout lifted completion'."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title matches 61.2% to 63.8% lift."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Five words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Subject and effect first."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, US mobile store and 4–17 May 2026."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS financial exhibit."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "No horizontal bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "No vertical columns."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "No variance mark."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "No negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Values are short, at most three digits."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "All text is sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No invented abbreviations."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title 'One-step checkout lifted completion'."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title matches the rise 61.2% to 63.8%."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Five words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Subject and result come first."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle states measure, US mobile store and dates."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS financial exhibit."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "No horizontal bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "No vertical columns."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "No variance mark."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "No negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Values short, up to three digits."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "All text is sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No invented abbreviations."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title 'One-step checkout lifted completion'."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title matches the 61.2% to 63.8% increase."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Five words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Subject and effect lead."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, US mobile store and dates."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS financial exhibit."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "No horizontal bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "No vertical columns."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "No variance mark."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "No negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Values at most three digits."
+          }
+        }
+      }
+    }
+  ]
 }

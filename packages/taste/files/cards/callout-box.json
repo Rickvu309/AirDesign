@@ -72,6 +72,7 @@
     {
       "id": "cb-icon-with-words",
       "rule": "If an icon is shown, is it one simple symbol beside the words that matches the note's kind?",
+      "when": "an icon",
       "source": {
         "id": "NNIC",
         "section": "Icons need a visible text label; keep the design simple and schematic"
@@ -81,6 +82,7 @@
     {
       "id": "cb-warning",
       "rule": "If the note warns of a serious consequence, is it in bold text with a warning icon?",
+      "when": "a warning of a serious consequence",
       "source": {
         "id": "GOVWT",
         "section": "Warning text: use for important legal or safety consequences, with an icon and bold text"

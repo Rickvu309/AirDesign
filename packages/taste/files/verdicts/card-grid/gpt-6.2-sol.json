@@ -1,7 +1,7 @@
 {
   "block": "card-grid",
   "definition": "sha256:102d95c245aa895e9b5fbe593d9f39d4e8625fdc178482a1941da1401f1528cc",
-  "checklist": "sha256:f909d714d3f13490a89539ce2e0d2a52d60e4eb080cede959d86b7e78e26b79c",
+  "checklist": "sha256:ba5959252c754b239f510dd7cf86e47d3424d9df66d945e9f40b5e4d9815b7be",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -37,34 +37,6 @@
         "answer": "yes",
         "evidence": "The row follows the header's ship-to-gate movement from crane to tractor."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a grid of machine examples without a statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The ship-to-gate heading introduces photos and descriptions of machines."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The four equipment cards do not form an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "A machinery photo grid sits beneath the heading, with no ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The header stands alone above the cards without a statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exhibit depicts physical cargo-handling machinery, with no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "No financial reporting exhibit accompanies the ship-to-gate heading."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The bold near-black headline sits on white."
@@ -98,34 +70,6 @@
       "card-grid-order": {
         "answer": "yes",
         "evidence": "The ship-to-shore crane comes first, quay-to-stack carrier and stacking machine follow, and the gate tractor ends the row."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "There are four equipment examples and no statistical plot."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The heading describes a cargo process shown through photos rather than a statistical chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The layout is an equipment card grid, outside the ONS chart scope."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The headline appears over machine cards rather than an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No statistical chart or subtitle appears between the title and cards."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The photos depict port machines and carry no C4 architecture notation."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The display is an equipment walkthrough without financial reporting."
       },
       "header-contrast": {
         "answer": "yes",
@@ -161,34 +105,6 @@
         "answer": "yes",
         "evidence": "Quay unloading starts at the left and the yard tractor taking the box to the gate closes the row."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The slide shows photographs with equipment captions and contains no statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The lead text introduces a four-machine workflow illustrated with photos."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The cream layout displays photo cards, with no ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "There is no ONS-style chart below the headline."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The workflow headline is followed directly by the photographs."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "There is no system-architecture diagram on the slide."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The content explains container handling without financial data."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark, heavy headline contrasts strongly with the warm off-white canvas."
@@ -222,34 +138,6 @@
       "card-grid-order": {
         "answer": "yes",
         "evidence": "The left-to-right crane, carrier, stacker and tractor sequence tracks ship, quay, stack and gate."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The dark slide features four photo cards without a statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The title explains the process represented by the four equipment examples."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Nothing on the slide is an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The title governs a row of photo examples rather than an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The white heading is the only line above the cards and there is no statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The four pictured entities are port machines, with no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The ship-to-gate workflow contains no financial exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -285,34 +173,6 @@
         "answer": "yes",
         "evidence": "The captions trace a box from ship to quay, then to the stack and onward to the gate."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The four columns are equipment photos and captions with no statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The heading introduces a series of cargo-handling examples."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "This row of equipment examples falls outside the ONS chart scope."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS-style chart is shown beneath the heading."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "There is no statistical chart or subtitle attached to the grid."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exhibit is photographic and shows no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The cards describe physical actions without financial reporting measures."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Large dark lettering is drawn directly over a white canvas."
@@ -347,38 +207,251 @@
         "answer": "yes",
         "evidence": "The boxes follow the ship-to-gate direction across the four equipment steps."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The pale blue slide displays an equipment grid with no statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The four-machine claim is illustrated with equipment photos rather than chart data."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The heading belongs to a photo grid without an ONS chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The exhibit contains no ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No statistical subtitle or general-audience chart appears."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The cards depict machinery, with no C4 architecture drawing."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The display describes a logistics workflow without a financial exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The large dark navy headline has strong contrast on pale blue-gray."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:ba65b5914c6c408dcc8d0b001722d455aa2dcd97c901ac1a0e286f3fe0f740d9",
+    "consulting": "sha256:0db2ae80085ee5d8aa8be0a6198db2e7d7b631466041e5c4c141d30c645a8754",
+    "editorial": "sha256:3fd36524a1d545a58140fc15536779a0d55bb44d6f7630b7741ac473dc1f8f99",
+    "midnight": "sha256:33c4ea6916cf08c2b88f06e7e984921fe485f03e0265d7db875580b981168540",
+    "neutral": "sha256:4076922c89543e94359a8be39cacd8d3ccba9cad268749481ead26b226102d94",
+    "technical": "sha256:e6e92b31c950523aeffb37d3db3feb47505616e70185e8e3e54212e8c78d4bd3"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:ba65b5914c6c408dcc8d0b001722d455aa2dcd97c901ac1a0e286f3fe0f740d9",
+      "freshHash": "sha256:ba65b5914c6c408dcc8d0b001722d455aa2dcd97c901ac1a0e286f3fe0f740d9",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:0db2ae80085ee5d8aa8be0a6198db2e7d7b631466041e5c4c141d30c645a8754",
+      "freshHash": "sha256:0db2ae80085ee5d8aa8be0a6198db2e7d7b631466041e5c4c141d30c645a8754",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:3fd36524a1d545a58140fc15536779a0d55bb44d6f7630b7741ac473dc1f8f99",
+      "freshHash": "sha256:3fd36524a1d545a58140fc15536779a0d55bb44d6f7630b7741ac473dc1f8f99",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:33c4ea6916cf08c2b88f06e7e984921fe485f03e0265d7db875580b981168540",
+      "freshHash": "sha256:33c4ea6916cf08c2b88f06e7e984921fe485f03e0265d7db875580b981168540",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:4076922c89543e94359a8be39cacd8d3ccba9cad268749481ead26b226102d94",
+      "freshHash": "sha256:4076922c89543e94359a8be39cacd8d3ccba9cad268749481ead26b226102d94",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:e6e92b31c950523aeffb37d3db3feb47505616e70185e8e3e54212e8c78d4bd3",
+      "freshHash": "sha256:e6e92b31c950523aeffb37d3db3feb47505616e70185e8e3e54212e8c78d4bd3",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:102d95c245aa895e9b5fbe593d9f39d4e8625fdc178482a1941da1401f1528cc",
+      "checklist": "sha256:f909d714d3f13490a89539ce2e0d2a52d60e4eb080cede959d86b7e78e26b79c",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a grid of machine examples without a statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The ship-to-gate heading introduces photos and descriptions of machines."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The four equipment cards do not form an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "A machinery photo grid sits beneath the heading, with no ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The header stands alone above the cards without a statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The exhibit depicts physical cargo-handling machinery, with no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "No financial reporting exhibit accompanies the ship-to-gate heading."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "There are four equipment examples and no statistical plot."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The heading describes a cargo process shown through photos rather than a statistical chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The layout is an equipment card grid, outside the ONS chart scope."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The headline appears over machine cards rather than an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No statistical chart or subtitle appears between the title and cards."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The photos depict port machines and carry no C4 architecture notation."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The display is an equipment walkthrough without financial reporting."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The slide shows photographs with equipment captions and contains no statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The lead text introduces a four-machine workflow illustrated with photos."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The cream layout displays photo cards, with no ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "There is no ONS-style chart below the headline."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The workflow headline is followed directly by the photographs."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "There is no system-architecture diagram on the slide."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The content explains container handling without financial data."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The dark slide features four photo cards without a statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The title explains the process represented by the four equipment examples."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Nothing on the slide is an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The title governs a row of photo examples rather than an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The white heading is the only line above the cards and there is no statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The four pictured entities are port machines, with no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The ship-to-gate workflow contains no financial exhibit."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The four columns are equipment photos and captions with no statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The heading introduces a series of cargo-handling examples."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "This row of equipment examples falls outside the ONS chart scope."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS-style chart is shown beneath the heading."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "There is no statistical chart or subtitle attached to the grid."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The exhibit is photographic and shows no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The cards describe physical actions without financial reporting measures."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The pale blue slide displays an equipment grid with no statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The four-machine claim is illustrated with equipment photos rather than chart data."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The heading belongs to a photo grid without an ONS chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The exhibit contains no ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No statistical subtitle or general-audience chart appears."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The cards depict machinery, with no C4 architecture drawing."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The display describes a logistics workflow without a financial exhibit."
+          }
+        }
+      }
+    }
+  ]
 }

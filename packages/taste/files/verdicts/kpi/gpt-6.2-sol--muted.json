@@ -2,7 +2,7 @@
   "block": "kpi",
   "variant": "muted",
   "definition": "sha256:c9165d3bc7f4d96c0ce05d756f24626ed43c59fb2b828f63dbb4e9c049e6275d",
-  "checklist": "sha256:2b9267909aba0f66cb724e3969a9c1e8a92c4aa6d568909897664efb194069db",
+  "checklist": "sha256:9e6938a23d51612289c3f55dcc992aa9c6735b8effdfc4e628c222eec29d97d5",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -46,25 +46,9 @@
         "answer": "n/a",
         "evidence": "The supporting text compares benchmarks and gives no second name for the measure."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The label and comparison use level lines."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The gross-margin label fits as written without truncation."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "This number tile has no horizontal data bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The subject is Nordic business performance, with no UK government context."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "No technical figure is indicated. The comparison line uses familiar fiscal shorthand."
       },
       "label-contrast": {
         "answer": "yes",
@@ -108,25 +92,9 @@
         "answer": "n/a",
         "evidence": "The benchmark line does not restate the metric name, leaving one visible label."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The metric and benchmark lines read horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Gross margin in the Nordics appears in full on a single line."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The only line graphic is the thin upper divider, with no data bar."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No government identity accompanies the business margin figure."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The business comparison uses points and fiscal-year shorthand without a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
@@ -170,25 +138,9 @@
         "answer": "n/a",
         "evidence": "Only the central label names the measure, and the line below gives benchmarks."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All three lines read left to right on level baselines."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The short label needs no abbreviation or shortening to fit."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The tile shows no horizontal bar chart."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "A business margin is given without UK government context."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The comparison uses common financial shorthand on a business KPI rather than a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
@@ -232,25 +184,9 @@
         "answer": "n/a",
         "evidence": "The comparison names target and prior year without renaming the margin."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Both pieces of smaller text read horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The five-word margin label is displayed whole without wrapping."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars are visible in the tile."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The dark slide reports Nordic gross margin with no UK government attribution."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "FY25 and pts appear in a business comparison, with no technical figure indicated."
       },
       "label-contrast": {
         "answer": "yes",
@@ -294,25 +230,9 @@
         "answer": "n/a",
         "evidence": "There is no second description of the measure in the numeric comparison."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The label and its comparison are both horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The measure name and region fit in one short line."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars appear below the thin divider."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The business slide shows no UK government context."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The comparison uses standard fiscal shorthand and there is no technical exhibit."
       },
       "label-contrast": {
         "answer": "yes",
@@ -356,30 +276,183 @@
         "answer": "n/a",
         "evidence": "The accompanying benchmarks do not give the measure another name."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Both explanatory lines sit on horizontal baselines."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The label is shown in full within a single line."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The upper divider does not encode values and there are no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The pale slide gives no UK government context for this business metric."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The comparison contains standard business shorthand, without a technical figure indicated."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The slate value and comparison and the darker label contrast with the very light blue-gray field."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:673722f499ad83b6fc544cc45cf9b541a3c2cfcd7e5e1a8c5c498311ee9f2dd2",
+    "consulting": "sha256:9a15763b2235f663a3bab1ce70fe998910b0707d07879ae239b8ec4fa1ba24b1",
+    "editorial": "sha256:3079ab03fb3aa15760c76cef5d3cba19a83370509b1cc417ba16103d5fd0390c",
+    "midnight": "sha256:16170e47dbe497d7d65dddcdbb239669df26425b6ae79e7fddc246dd21ee89e6",
+    "neutral": "sha256:20da42aeee6b2719a859bf66946f9d69157066a20d99aad1995b2ca3eb89768c",
+    "technical": "sha256:453fb3f607470793e6d09c5fe665d87c36db97143a98f3ff06218496d3311a2e"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:ad0f08789325800bc8f5472d481d342d931407983eb8890925597cb4dbfb5544",
+      "freshHash": "sha256:673722f499ad83b6fc544cc45cf9b541a3c2cfcd7e5e1a8c5c498311ee9f2dd2",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 27
+    },
+    "consulting": {
+      "judgedHash": "sha256:19280e1c23e683fe646d2c869ded30e53ca5352064bf5494fa5ba3336f51f2f7",
+      "freshHash": "sha256:9a15763b2235f663a3bab1ce70fe998910b0707d07879ae239b8ec4fa1ba24b1",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 29
+    },
+    "editorial": {
+      "judgedHash": "sha256:09548fe96a09ea489c1c8e480dbb1328909478cdfdf485a57c751018f76a9cbe",
+      "freshHash": "sha256:3079ab03fb3aa15760c76cef5d3cba19a83370509b1cc417ba16103d5fd0390c",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 11
+    },
+    "midnight": {
+      "judgedHash": "sha256:be7ac9310c0b5b6ea8feb3d341e2868c6062961f10ba17f39c41248b2292b2e4",
+      "freshHash": "sha256:16170e47dbe497d7d65dddcdbb239669df26425b6ae79e7fddc246dd21ee89e6",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 13
+    },
+    "neutral": {
+      "judgedHash": "sha256:86acf0b66bc3b5806577ec25bd9d5e460b0ba5a0841ef15c388e31f56817d104",
+      "freshHash": "sha256:20da42aeee6b2719a859bf66946f9d69157066a20d99aad1995b2ca3eb89768c",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 10
+    },
+    "technical": {
+      "judgedHash": "sha256:841ba46770d3ca66b4c550e575fb3b0d263e9821559f055649df76d3cc7fce5e",
+      "freshHash": "sha256:453fb3f607470793e6d09c5fe665d87c36db97143a98f3ff06218496d3311a2e",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 13
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:c9165d3bc7f4d96c0ce05d756f24626ed43c59fb2b828f63dbb4e9c049e6275d",
+      "checklist": "sha256:2b9267909aba0f66cb724e3969a9c1e8a92c4aa6d568909897664efb194069db",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The label and comparison use level lines."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The gross-margin label fits as written without truncation."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The subject is Nordic business performance, with no UK government context."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "No technical figure is indicated. The comparison line uses familiar fiscal shorthand."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The metric and benchmark lines read horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Gross margin in the Nordics appears in full on a single line."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No government identity accompanies the business margin figure."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The business comparison uses points and fiscal-year shorthand without a technical figure."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All three lines read left to right on level baselines."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The short label needs no abbreviation or shortening to fit."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "A business margin is given without UK government context."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The comparison uses common financial shorthand on a business KPI rather than a technical figure."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Both pieces of smaller text read horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The five-word margin label is displayed whole without wrapping."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The dark slide reports Nordic gross margin with no UK government attribution."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "FY25 and pts appear in a business comparison, with no technical figure indicated."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The label and its comparison are both horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The measure name and region fit in one short line."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The business slide shows no UK government context."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The comparison uses standard fiscal shorthand and there is no technical exhibit."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Both explanatory lines sit on horizontal baselines."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The label is shown in full within a single line."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The pale slide gives no UK government context for this business metric."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The comparison contains standard business shorthand, without a technical figure indicated."
+          }
+        }
+      }
+    }
+  ]
 }

@@ -26,6 +26,7 @@
     {
       "id": "label-identifies-target",
       "rule": "Can a reader tell which thing the label names?",
+      "when": "the exhibit shows labels",
       "source": {
         "id": "AF-C",
         "section": "Formatting charts / Chart labels"
@@ -35,6 +36,7 @@
     {
       "id": "label-plain-terms",
       "rule": "Does the label use the same plain-language term as the accompanying exhibit text for the same thing?",
+      "when": "the exhibit shows labels",
       "source": {
         "id": "ONS-TEXT",
         "section": "Overview"
@@ -45,6 +47,7 @@
       "id": "label-horizontal",
       "scope": ["statistical-chart"],
       "rule": "Is chart label text horizontal?",
+      "when": "the exhibit shows labels",
       "source": {
         "id": "AF-C",
         "section": "Formatting charts / Chart labels / Tips for chart labels"
@@ -55,6 +58,7 @@
       "id": "label-long-category",
       "scope": ["statistical-chart"],
       "rule": "If a chart’s category name is very long, is it shortened without obscuring its meaning?",
+      "when": "a very long category name",
       "source": {
         "id": "ONS-TEXT",
         "section": "Category labels"
@@ -65,6 +69,7 @@
       "id": "label-bar-category-alignment",
       "variants": ["bar/grouped", "bar/stacked"],
       "rule": "For labels beside horizontal bars, do the label boxes share a right edge?",
+      "when": "category labels beside horizontal bars",
       "source": {
         "id": "ONS-TYPE",
         "section": "Axis labels / y-axis labels (categorical)"
@@ -75,6 +80,7 @@
       "id": "label-sans-serif",
       "scope": ["uk-government-chart"],
       "rule": "For a UK government chart, is the category label set in a sans serif typeface?",
+      "when": "the exhibit shows labels",
       "source": {
         "id": "AF-ACCESS",
         "section": "Chart labels and annotations"
@@ -85,6 +91,7 @@
       "id": "label-new-abbreviations",
       "scope": ["technical-figure"],
       "rule": "For a technical figure, are abbreviations already established in the prose or glossary, with no new abbreviation invented to make the label fit?",
+      "when": "the exhibit shows labels",
       "source": {
         "id": "GDS",
         "section": "Text in images"
@@ -94,6 +101,7 @@
     {
       "id": "label-contrast",
       "rule": "Does essential text meet WCAG AA against its immediate background, with at least 4.5:1 for normal text and 3:1 for large text?",
+      "when": "the exhibit shows labels",
       "source": {
         "id": "WCAG-TEXT",
         "section": "Success Criterion 1.4.3 and Key Terms / large scale"

@@ -1,7 +1,7 @@
 {
   "block": "feature-matrix",
   "definition": "sha256:f22f5a8b2e6be707b9878d54d6f795c88a670739de9e678aa205737195ff0b5a",
-  "checklist": "sha256:9fb513c1fe99b82aa034884f008427835c84e510ad620b2958cafa5df78017ba",
+  "checklist": "sha256:77450be4ca64bfdaa00f91831ed927f840e976abe2423d6bf2302831ab720a46",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -49,25 +49,9 @@
         "answer": "yes",
         "evidence": "Plain terms such as Single sign-on, Audit trail"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels horizontal"
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Longest label 'Data residency in the EU' fits on one line"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only common EU and API, nothing invented to fit"
       },
       "label-contrast": {
         "answer": "yes",
@@ -77,10 +61,6 @@
         "answer": "yes",
         "evidence": "Symbols cannot be labelled directly, so one compact key is needed"
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "Not a data series chart"
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stacks"
@@ -88,10 +68,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "Key sits free, no enclosing box"
-      },
-      "legend-unbroken-entry": {
-        "answer": "yes",
-        "evidence": "Each key entry on one line in a single row"
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -101,29 +77,9 @@
         "answer": "yes",
         "evidence": "Slate key text on white above 4.5:1"
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "No numeric cells"
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Feature names share a left edge"
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No numbers"
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimals"
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Rows spaced by rules, no empty spacer rows or columns"
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "Not known is marked with a dash in Corvus data residency"
       },
       "cell-contrast": {
         "answer": "yes",
@@ -171,25 +127,9 @@
         "answer": "yes",
         "evidence": "Plain terms"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal"
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Fits on one line"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "EU and API only, common"
       },
       "label-contrast": {
         "answer": "yes",
@@ -199,10 +139,6 @@
         "answer": "yes",
         "evidence": "Key needed for symbols"
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "Not a series chart"
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stacks"
@@ -210,10 +146,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "No box around key"
-      },
-      "legend-unbroken-entry": {
-        "answer": "yes",
-        "evidence": "One line, intact entries"
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -223,29 +155,9 @@
         "answer": "yes",
         "evidence": "Grey key text on white about 5:1"
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "No numbers"
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Feature names left-aligned"
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No numbers"
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimals"
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "No empty spacer rows"
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "Not known shown as a dash"
       },
       "cell-contrast": {
         "answer": "yes",
@@ -293,25 +205,9 @@
         "answer": "yes",
         "evidence": "Plain terms"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal"
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Fits on one line"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "EU and API only"
       },
       "label-contrast": {
         "answer": "yes",
@@ -321,10 +217,6 @@
         "answer": "yes",
         "evidence": "Symbols need a key"
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "Not a series chart"
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stacks"
@@ -332,10 +224,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "No box"
-      },
-      "legend-unbroken-entry": {
-        "answer": "yes",
-        "evidence": "One line"
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -345,29 +233,9 @@
         "answer": "yes",
         "evidence": "Brown-grey key text on cream around 4.8:1"
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "No numbers"
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Feature names left-aligned"
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No numbers"
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimals"
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "No spacer rows"
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "Dash marks Not known"
       },
       "cell-contrast": {
         "answer": "yes",
@@ -415,25 +283,9 @@
         "answer": "yes",
         "evidence": "Plain terms"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal"
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Fits one line"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "EU and API only"
       },
       "label-contrast": {
         "answer": "yes",
@@ -443,10 +295,6 @@
         "answer": "yes",
         "evidence": "Symbols need a key"
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "Not a series chart"
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stacks"
@@ -454,10 +302,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "No box"
-      },
-      "legend-unbroken-entry": {
-        "answer": "yes",
-        "evidence": "One line"
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -467,29 +311,9 @@
         "answer": "yes",
         "evidence": "Light grey-blue key text on navy well above 4.5:1"
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "No numbers"
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Feature names left-aligned"
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No numbers"
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimals"
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "No spacer rows"
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "White dash marks Not known"
       },
       "cell-contrast": {
         "answer": "yes",
@@ -537,25 +361,9 @@
         "answer": "yes",
         "evidence": "Plain terms"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal"
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Fits one line"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "EU and API only"
       },
       "label-contrast": {
         "answer": "yes",
@@ -565,10 +373,6 @@
         "answer": "yes",
         "evidence": "Symbols need a key"
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "Not a series chart"
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stacks"
@@ -576,10 +380,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "No box"
-      },
-      "legend-unbroken-entry": {
-        "answer": "yes",
-        "evidence": "One line"
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -589,29 +389,9 @@
         "answer": "yes",
         "evidence": "Grey key text on white above 4.5:1"
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "No numbers"
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Feature names left-aligned"
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No numbers"
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimals"
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "No spacer rows"
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "Dash marks Not known"
       },
       "cell-contrast": {
         "answer": "yes",
@@ -659,25 +439,9 @@
         "answer": "yes",
         "evidence": "Plain terms"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal"
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Fits one line"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "EU and API only"
       },
       "label-contrast": {
         "answer": "yes",
@@ -687,10 +451,6 @@
         "answer": "yes",
         "evidence": "Symbols need a key"
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "Not a series chart"
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stacks"
@@ -698,10 +458,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "No box"
-      },
-      "legend-unbroken-entry": {
-        "answer": "yes",
-        "evidence": "One line"
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -711,34 +467,351 @@
         "answer": "yes",
         "evidence": "Slate key text on near-white above 4.5:1"
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "No numbers"
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Feature names left-aligned"
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No numbers"
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimals"
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "No spacer rows"
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "Dash marks Not known"
       },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Dark blue marks on near-white"
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:189b8523c938de4ab1522339114dc1978a48a74af351a35a0dc57ab2b81a6a96",
+    "consulting": "sha256:20bddccbd909d60e8e8efd4ead5bbd4088b0cdc40bf1595d34ec60bc747450af",
+    "editorial": "sha256:65eead932ae417cdc928155da2d27346f9038291d2bcdeee6bc86db94432b2c8",
+    "midnight": "sha256:7da80414eac48674faad504dc8bcae3c0f131e9d4d297e25c6cd8504bbc65245",
+    "neutral": "sha256:1f28e3b0ae2b7825f62d4ab0cb5968e97d15b32490558e85fccb82c42ac3c4c1",
+    "technical": "sha256:7cef1ef87f545ae947444b097a46734a2d68c48552a853be07941f058df08d6d"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:189b8523c938de4ab1522339114dc1978a48a74af351a35a0dc57ab2b81a6a96",
+      "freshHash": "sha256:189b8523c938de4ab1522339114dc1978a48a74af351a35a0dc57ab2b81a6a96",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:20bddccbd909d60e8e8efd4ead5bbd4088b0cdc40bf1595d34ec60bc747450af",
+      "freshHash": "sha256:20bddccbd909d60e8e8efd4ead5bbd4088b0cdc40bf1595d34ec60bc747450af",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:65eead932ae417cdc928155da2d27346f9038291d2bcdeee6bc86db94432b2c8",
+      "freshHash": "sha256:65eead932ae417cdc928155da2d27346f9038291d2bcdeee6bc86db94432b2c8",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:180d0d074e37416b61ffd2fedab5da8a8a963ce1d50fd2b13b21cdb78333ac53",
+      "freshHash": "sha256:7da80414eac48674faad504dc8bcae3c0f131e9d4d297e25c6cd8504bbc65245",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    },
+    "neutral": {
+      "judgedHash": "sha256:1f28e3b0ae2b7825f62d4ab0cb5968e97d15b32490558e85fccb82c42ac3c4c1",
+      "freshHash": "sha256:1f28e3b0ae2b7825f62d4ab0cb5968e97d15b32490558e85fccb82c42ac3c4c1",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:7cef1ef87f545ae947444b097a46734a2d68c48552a853be07941f058df08d6d",
+      "freshHash": "sha256:7cef1ef87f545ae947444b097a46734a2d68c48552a853be07941f058df08d6d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:f22f5a8b2e6be707b9878d54d6f795c88a670739de9e678aa205737195ff0b5a",
+      "checklist": "sha256:9fb513c1fe99b82aa034884f008427835c84e510ad620b2958cafa5df78017ba",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels horizontal"
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Longest label 'Data residency in the EU' fits on one line"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif throughout"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only common EU and API, nothing invented to fit"
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "Not a data series chart"
+          },
+          "legend-unbroken-entry": {
+            "answer": "yes",
+            "evidence": "Each key entry on one line in a single row"
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "No numeric cells"
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Feature names share a left edge"
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No numbers"
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimals"
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "Not known is marked with a dash in Corvus data residency"
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal"
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Fits on one line"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "EU and API only, common"
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "Not a series chart"
+          },
+          "legend-unbroken-entry": {
+            "answer": "yes",
+            "evidence": "One line, intact entries"
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "No numbers"
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Feature names left-aligned"
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No numbers"
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimals"
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "Not known shown as a dash"
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal"
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Fits on one line"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "EU and API only"
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "Not a series chart"
+          },
+          "legend-unbroken-entry": {
+            "answer": "yes",
+            "evidence": "One line"
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "No numbers"
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Feature names left-aligned"
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No numbers"
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimals"
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "Dash marks Not known"
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal"
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Fits one line"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "EU and API only"
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "Not a series chart"
+          },
+          "legend-unbroken-entry": {
+            "answer": "yes",
+            "evidence": "One line"
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "No numbers"
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Feature names left-aligned"
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No numbers"
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimals"
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "White dash marks Not known"
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal"
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Fits one line"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "EU and API only"
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "Not a series chart"
+          },
+          "legend-unbroken-entry": {
+            "answer": "yes",
+            "evidence": "One line"
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "No numbers"
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Feature names left-aligned"
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No numbers"
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimals"
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "Dash marks Not known"
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal"
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Fits one line"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "EU and API only"
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "Not a series chart"
+          },
+          "legend-unbroken-entry": {
+            "answer": "yes",
+            "evidence": "One line"
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "No numbers"
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Feature names left-aligned"
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No numbers"
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimals"
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "Dash marks Not known"
+          }
+        }
+      }
+    }
+  ]
 }

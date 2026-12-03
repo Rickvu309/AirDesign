@@ -1,7 +1,7 @@
 {
   "block": "participant-flow",
   "definition": "sha256:bddf02afda7166ce9035301b69142e899af5dd0b11cc67445956136996a93f56",
-  "checklist": "sha256:b7c276a872a6baf6a422bbd68061af0740a2ae3f3a4194c880cb2a90c64578c9",
+  "checklist": "sha256:a312ceadd15b455f4e5c999ce37ebddd385c1c1eabf6d795b6219b701b1f4ca8",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -41,117 +41,21 @@
         "answer": "yes",
         "evidence": "Text reminders and Usual care in the subtitle match the allocation names."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text reads horizontally, including both lines of Primary analysis."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The phase and group names are short."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The diagram uses flow boxes without value bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The subtitle identifies an illustrative trial."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The subtitle establishes participant counts, and conventional n notation is used throughout."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels stand on white, pale gray and light blue."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "Nodes show trial phases and outcomes."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The boxes describe a clinical trial flow."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Nodes hold counts of participants."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "No software component appears."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Rectangles organize trial participant counts."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "The split is random allocation in a trial."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Blue distinguishes trial randomisation and allocation."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark text stands on both the pale gray and blue boxes."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The bold headline above the flow gives the analysed total."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline's 104 of 108 matches 51 plus 53 analysed from 108 randomised."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The slide is a trial participant-flow diagram."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The diagram follows trial-flow conventions."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle specifies participant counts through week 12 for an illustrative text reminder trial without a stated geography."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The heading introduces an illustrative trial."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The headline reports participant counts."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark headline and subtitle are on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Counts are inside boxes without horizontal bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "There are no quantitative columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks appear."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The lines are connectors between boxes."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All printed values are nonnegative participant counts."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The trial counts are exact integers of at most three digits."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -191,117 +95,21 @@
         "answer": "yes",
         "evidence": "The group names repeat the comparison in the subtitle."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Phase, group and numeric labels all read left to right."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The wrapped Primary analysis label is only two words."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The diagram contains no horizontal value bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "This is an illustrative trial exhibit."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Participant counts are introduced in the subtitle and n is the standard count notation throughout."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Navy text stands on white, pale gray and lavender."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "The nodes depict trial stages."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The boxes hold phase events and counts."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The nodes record participant disposition."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "There are no software containers."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Rectangles belong to a trial flow diagram."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Random allocation is a clinical study branch."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Lavender marks trial randomisation and allocation."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Both blue and gray node fills use dark navy text."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold 104 of 108 headline tops the exhibit."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline reports the combined analysed count visible at the bottom and the randomised denominator at enrolment."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The display is a trial flow diagram."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The headline introduces a clinical trial flow outside ONS."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle states the illustrative comparison and participant counts through week 12."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The title is about trial participants."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title reports analysis enrollment counts."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark headline and subtitle stand on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The group columns contain boxes rather than value marks."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The numbers are raw counts with no variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There is no plotted line."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All counts shown are nonnegative."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The trial counts are exact and short."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -341,117 +149,21 @@
         "answer": "yes",
         "evidence": "The subtitle and first allocation lines both call the arms Text reminders and Usual care."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels, including wrapped Primary analysis, are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The phase and trial-group names are brief."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The exhibit displays counts in boxes."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The subtitle describes an illustrative clinical trial."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Participant counts are named in the subtitle and shown with standard n notation."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black labels stand against cream, beige and terracotta."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "Nodes depict study events and participant counts."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The exhibit depicts clinical trial disposition."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The boxes show how participants passed through a trial."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "There are no computing containers."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Rectangles present the trial counts."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Arrows trace trial allocation and attrition."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Terracotta marks randomisation and allocation stages."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark captions are distinct inside the beige and terracotta boxes."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "104 of 108 randomised participants were analysed is the bold headline."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The two analysis counts, 51 and 53, sum to the stated 104 of 108."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The slide is an illustrative trial flow."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The heading belongs to a clinical flow diagram."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle gives the arms, participant counts and the week 12 cutoff for the illustrative trial."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The headline reports trial counts."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The measure is trial participants."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark headline and subtitle sit on cream."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Numbers are printed within flow boxes."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No quantitative column marks appear."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "There are no variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The lines are flow arrows rather than plots."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Participant counts are zero or positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Exact counts shown have at most three digits."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -491,117 +203,21 @@
         "answer": "yes",
         "evidence": "Text reminders and Usual care use the same terms in the subtitle and boxes."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All white label text reads horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The event and phase labels are brief."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no horizontal value bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The subtitle identifies an illustrative trial."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The subtitle identifies participant counts and n is used consistently as standard count notation."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White labels stand on dark navy and medium-blue fills."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "Nodes show trial events and figures."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The visual encodes clinical study phases."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Nodes record what happened to participants."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "No software component is drawn."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Rectangles group study-phase counts."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "The branching represents study allocation."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Blue marks randomisation and allocation in a clinical trial."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "White captions are distinct on navy and medium blue."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A large white title reports the 104 of 108 analysed figure."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The title matches 51 and 53 analysed from 108 randomised."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The diagram tracks participants in a trial."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The heading belongs to a trial flow."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle specifies participant counts, the comparison and the period through week 12."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The title introduces a trial."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The heading shows numbers of people."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White headline and subtitle stand on dark navy."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Counts sit within boxes and no horizontal bars are plotted."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The group columns are stacks of boxes without plotted bars."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "There are no variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There is no line plot."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The slide contains only nonnegative counts."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Each exact count has at most three digits."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -641,117 +257,21 @@
         "answer": "yes",
         "evidence": "The experimental and control names match the text in the subtitle."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The two-line Primary analysis label and other text remain horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The phase names and group names are short."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars accompany the phase rows."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The subject is an illustrative clinical trial."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Participant counts are introduced in the subtitle and use standard n notation."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black labels sit on white and pale fills."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "The nodes are trial records."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The boxes give clinical trial phases."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The boxes capture disposition events."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "No software elements are shown."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Rectangles display trial numbers."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "The path branches at trial randomisation and screening."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Periwinkle highlights allocation and randomisation in the trial."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark node text is readable on pale gray and periwinkle."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The 104 of 108 headline is the bold title above the boxes."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The title reports the two bottom counts summed against the randomised total."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The visual is a clinical trial flow."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The title belongs to the trial flow."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle names the illustrative trial, text reminders compared with usual care, and counts through week 12."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The header concerns an illustrative trial."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The measure is a count of participants."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark title and subtitle text stand on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "There are only flow boxes and arrows."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "There are no plotted column marks."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The exhibit gives phase counts without variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The lines only connect boxes."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "There are no negative counts."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The count labels are exact small integers."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -791,122 +311,675 @@
         "answer": "yes",
         "evidence": "The arm names repeat the wording Text reminders and Usual care from the subtitle."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Names and counts read left to right throughout."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "There are no long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The rectangular nodes do not encode values by length."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The subtitle labels the exhibit an illustrative trial."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The subtitle identifies participant counts and n uses the standard sample-count notation."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Navy text stands on blue-gray and pale blue."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "The diagram shows participant disposition."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Nodes represent clinical events and groups."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The boxes record what occurred during a trial."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "There is no software container."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Rectangles contain clinical trial counts."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Study screening and randomisation are the only branches."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Slate-blue highlighting identifies trial allocation phases."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Navy node text contrasts with both kinds of blue fill."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold title above the graphic states the 104 of 108 finding."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "51 analysed and 53 analysed total 104, from the 108 randomised at enrolment."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The exhibit uses a clinical participant flow."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The heading introduces trial enrolment and completion."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle explains the comparison and reports participant counts through week 12 in an illustrative trial."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The header states a clinical trial total."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The header reports people analysed."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Navy heading and subtitle stand on pale blue-gray."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Participant values sit on text lines without bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The two arms are flow columns without value marks."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The counts have no variance symbols."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Connectors show direction rather than a series."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The minimum count shown is zero."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The values are exact integers of one to three digits."
       },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Navy n counts are distinct against the light boxes."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:007e1104760bf87da34fa7b0d37e574380fb6e136e1b2764d24515ff3a78a701",
+    "consulting": "sha256:273da8f834471cd5e0691483cd801f098096a0f1c898bfeabd6cb07c1d320212",
+    "editorial": "sha256:1d3df78f458e97adfa36477b0c5915dab73866f49106fa99d9c8a420b1c81583",
+    "midnight": "sha256:cba0750c485088e301734847d74ce91d75010003d37aca36e6cdee90e404b78e",
+    "neutral": "sha256:2b6cc2dd75f09a6a77f230ecce7ef24ae1ceb44e0a8bd9459a8e2542f6f34fd4",
+    "technical": "sha256:fecdbe950612c23bfa628bf9fc3ff5950c1ccfa8f4c04b33cfc6ab2381e52646"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:007e1104760bf87da34fa7b0d37e574380fb6e136e1b2764d24515ff3a78a701",
+      "freshHash": "sha256:007e1104760bf87da34fa7b0d37e574380fb6e136e1b2764d24515ff3a78a701",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:273da8f834471cd5e0691483cd801f098096a0f1c898bfeabd6cb07c1d320212",
+      "freshHash": "sha256:273da8f834471cd5e0691483cd801f098096a0f1c898bfeabd6cb07c1d320212",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:18fab42af0c731f07f8201dc833cc2c475db928793b5fc105c1bb6fe3df46b5e",
+      "freshHash": "sha256:1d3df78f458e97adfa36477b0c5915dab73866f49106fa99d9c8a420b1c81583",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 34
+    },
+    "midnight": {
+      "judgedHash": "sha256:e4a5d05b78fd5affbfc9c357657f6e7546b976d409c514e3a7554a3a86845caf",
+      "freshHash": "sha256:cba0750c485088e301734847d74ce91d75010003d37aca36e6cdee90e404b78e",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 39
+    },
+    "neutral": {
+      "judgedHash": "sha256:ef5290470564d30cf7fce4f42125cbb20b863410b78fc04405615129cae37431",
+      "freshHash": "sha256:2b6cc2dd75f09a6a77f230ecce7ef24ae1ceb44e0a8bd9459a8e2542f6f34fd4",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 36
+    },
+    "technical": {
+      "judgedHash": "sha256:cbcc4414cbad4f4ba4087c016716a5316d8f56d8bb1ae2cefc9d83d53dbe512e",
+      "freshHash": "sha256:fecdbe950612c23bfa628bf9fc3ff5950c1ccfa8f4c04b33cfc6ab2381e52646",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00014467592592592592,
+      "maxChannelDelta": 23
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:bddf02afda7166ce9035301b69142e899af5dd0b11cc67445956136996a93f56",
+      "checklist": "sha256:b7c276a872a6baf6a422bbd68061af0740a2ae3f3a4194c880cb2a90c64578c9",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text reads horizontally, including both lines of Primary analysis."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The phase and group names are short."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The subtitle identifies an illustrative trial."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The subtitle establishes participant counts, and conventional n notation is used throughout."
+          },
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "Nodes show trial phases and outcomes."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The boxes describe a clinical trial flow."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Nodes hold counts of participants."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "No software component appears."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Rectangles organize trial participant counts."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "The split is random allocation in a trial."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Blue distinguishes trial randomisation and allocation."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The bold headline above the flow gives the analysed total."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline's 104 of 108 matches 51 plus 53 analysed from 108 randomised."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The slide is a trial participant-flow diagram."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The diagram follows trial-flow conventions."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle specifies participant counts through week 12 for an illustrative text reminder trial without a stated geography."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The heading introduces an illustrative trial."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The headline reports participant counts."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Counts are inside boxes without horizontal bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "There are no quantitative columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks appear."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The lines are connectors between boxes."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All printed values are nonnegative participant counts."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The trial counts are exact integers of at most three digits."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Phase, group and numeric labels all read left to right."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The wrapped Primary analysis label is only two words."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "This is an illustrative trial exhibit."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Participant counts are introduced in the subtitle and n is the standard count notation throughout."
+          },
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "The nodes depict trial stages."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The boxes hold phase events and counts."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The nodes record participant disposition."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "There are no software containers."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Rectangles belong to a trial flow diagram."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Random allocation is a clinical study branch."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Lavender marks trial randomisation and allocation."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold 104 of 108 headline tops the exhibit."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline reports the combined analysed count visible at the bottom and the randomised denominator at enrolment."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The display is a trial flow diagram."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The headline introduces a clinical trial flow outside ONS."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle states the illustrative comparison and participant counts through week 12."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The title is about trial participants."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title reports analysis enrollment counts."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The group columns contain boxes rather than value marks."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The numbers are raw counts with no variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no plotted line."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All counts shown are nonnegative."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The trial counts are exact and short."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels, including wrapped Primary analysis, are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The phase and trial-group names are brief."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The subtitle describes an illustrative clinical trial."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Participant counts are named in the subtitle and shown with standard n notation."
+          },
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "Nodes depict study events and participant counts."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The exhibit depicts clinical trial disposition."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The boxes show how participants passed through a trial."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "There are no computing containers."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Rectangles present the trial counts."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Arrows trace trial allocation and attrition."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Terracotta marks randomisation and allocation stages."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "104 of 108 randomised participants were analysed is the bold headline."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The two analysis counts, 51 and 53, sum to the stated 104 of 108."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The slide is an illustrative trial flow."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The heading belongs to a clinical flow diagram."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle gives the arms, participant counts and the week 12 cutoff for the illustrative trial."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The headline reports trial counts."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The measure is trial participants."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Numbers are printed within flow boxes."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No quantitative column marks appear."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "There are no variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The lines are flow arrows rather than plots."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Participant counts are zero or positive."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Exact counts shown have at most three digits."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All white label text reads horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The event and phase labels are brief."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The subtitle identifies an illustrative trial."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The subtitle identifies participant counts and n is used consistently as standard count notation."
+          },
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "Nodes show trial events and figures."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The visual encodes clinical study phases."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Nodes record what happened to participants."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "No software component is drawn."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Rectangles group study-phase counts."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "The branching represents study allocation."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Blue marks randomisation and allocation in a clinical trial."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A large white title reports the 104 of 108 analysed figure."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The title matches 51 and 53 analysed from 108 randomised."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The diagram tracks participants in a trial."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The heading belongs to a trial flow."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle specifies participant counts, the comparison and the period through week 12."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The title introduces a trial."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The heading shows numbers of people."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Counts sit within boxes and no horizontal bars are plotted."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The group columns are stacks of boxes without plotted bars."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "There are no variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no line plot."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The slide contains only nonnegative counts."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Each exact count has at most three digits."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The two-line Primary analysis label and other text remain horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The phase names and group names are short."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The subject is an illustrative clinical trial."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Participant counts are introduced in the subtitle and use standard n notation."
+          },
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "The nodes are trial records."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The boxes give clinical trial phases."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The boxes capture disposition events."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "No software elements are shown."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Rectangles display trial numbers."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "The path branches at trial randomisation and screening."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Periwinkle highlights allocation and randomisation in the trial."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The 104 of 108 headline is the bold title above the boxes."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The title reports the two bottom counts summed against the randomised total."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The visual is a clinical trial flow."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The title belongs to the trial flow."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle names the illustrative trial, text reminders compared with usual care, and counts through week 12."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The header concerns an illustrative trial."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The measure is a count of participants."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "There are only flow boxes and arrows."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "There are no plotted column marks."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The exhibit gives phase counts without variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The lines only connect boxes."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "There are no negative counts."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The count labels are exact small integers."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Names and counts read left to right throughout."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There are no long category names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The subtitle labels the exhibit an illustrative trial."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The subtitle identifies participant counts and n uses the standard sample-count notation."
+          },
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "The diagram shows participant disposition."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Nodes represent clinical events and groups."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The boxes record what occurred during a trial."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "There is no software container."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Rectangles contain clinical trial counts."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Study screening and randomisation are the only branches."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Slate-blue highlighting identifies trial allocation phases."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold title above the graphic states the 104 of 108 finding."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "51 analysed and 53 analysed total 104, from the 108 randomised at enrolment."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The exhibit uses a clinical participant flow."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The heading introduces trial enrolment and completion."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle explains the comparison and reports participant counts through week 12 in an illustrative trial."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The header states a clinical trial total."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The header reports people analysed."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Participant values sit on text lines without bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The two arms are flow columns without value marks."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The counts have no variance symbols."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Connectors show direction rather than a series."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The minimum count shown is zero."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The values are exact integers of one to three digits."
+          }
+        }
+      }
+    }
+  ]
 }

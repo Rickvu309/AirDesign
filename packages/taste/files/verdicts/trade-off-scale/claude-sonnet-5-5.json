@@ -1,7 +1,7 @@
 {
   "block": "trade-off-scale",
   "definition": "sha256:0c17253d79ea2774786dc0f4b51d0ac5cf02aff2dcc50f344ac10c6b21534f6e",
-  "checklist": "sha256:4b3d45add76ca8b42d72935d179f4ca4c0b3db2e16efd895e49d12d6ffd8d9fc",
+  "checklist": "sha256:03496dfcecd373c4c09979e5cb6038c7b269685c5105563bdaa8744f4329f941",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -37,25 +37,9 @@
         "answer": "yes",
         "evidence": "Caption talks about schedule and hubs; end labels use plain centralized/decentralized wording that fits the headline's 'shared dispatch'."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Both end labels and caption are horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "End names are single words, not truncated."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars; scale is a single dotted track."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are in a sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations at all."
       },
       "label-contrast": {
         "answer": "yes",
@@ -91,25 +75,9 @@
         "answer": "yes",
         "evidence": "End labels and caption use plain everyday wording consistent with the headline."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "End labels are single short words."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars appear."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Text is set in sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations present."
       },
       "label-contrast": {
         "answer": "yes",
@@ -145,25 +113,9 @@
         "answer": "yes",
         "evidence": "Plain words centralized and decentralized with a caption in everyday language."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Labels and caption are horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Single-word ends; no truncation."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars; not applicable."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All text is in a sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -199,25 +151,9 @@
         "answer": "yes",
         "evidence": "End words and caption use plain, matching language."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "End names are one word each."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars in this exhibit."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations used."
       },
       "label-contrast": {
         "answer": "yes",
@@ -253,25 +189,9 @@
         "answer": "yes",
         "evidence": "Plain wording across end labels and caption."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Text is all horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "End labels are short single words."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars present."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif type."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -307,30 +227,183 @@
         "answer": "yes",
         "evidence": "Plain consistent wording across labels, headline and caption."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "One-word end labels, not truncated."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars appear, so not applicable."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations in the figure."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy text on a near-white background and a dark blue headline are high contrast."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:711e710f638625c6be97e49bd93714bd984520bc6ecb8e590c384e5e5204ef79",
+    "consulting": "sha256:f76cf48aefe3c658a1dd9a0f03435c5f1af62c69b703340c4d4e67e627bfc1a1",
+    "editorial": "sha256:4ef1736d9356dfff89d9e4d3aab700ae07d9080f068cde749ed25c17c0f4178d",
+    "midnight": "sha256:df9880ce0a664dac4c70de5dd28548cb131576b08e4c382bf85a5762259505b9",
+    "neutral": "sha256:2044c53e06831f4403a470ed61b1971b8d06491936679c6413a8a6180510a1d7",
+    "technical": "sha256:29ce5eb881a75082c8b5904f595d869df7ebcb97dc933b425e5898333acb63b7"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:711e710f638625c6be97e49bd93714bd984520bc6ecb8e590c384e5e5204ef79",
+      "freshHash": "sha256:711e710f638625c6be97e49bd93714bd984520bc6ecb8e590c384e5e5204ef79",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:f76cf48aefe3c658a1dd9a0f03435c5f1af62c69b703340c4d4e67e627bfc1a1",
+      "freshHash": "sha256:f76cf48aefe3c658a1dd9a0f03435c5f1af62c69b703340c4d4e67e627bfc1a1",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:4ef1736d9356dfff89d9e4d3aab700ae07d9080f068cde749ed25c17c0f4178d",
+      "freshHash": "sha256:4ef1736d9356dfff89d9e4d3aab700ae07d9080f068cde749ed25c17c0f4178d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:df9880ce0a664dac4c70de5dd28548cb131576b08e4c382bf85a5762259505b9",
+      "freshHash": "sha256:df9880ce0a664dac4c70de5dd28548cb131576b08e4c382bf85a5762259505b9",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:2044c53e06831f4403a470ed61b1971b8d06491936679c6413a8a6180510a1d7",
+      "freshHash": "sha256:2044c53e06831f4403a470ed61b1971b8d06491936679c6413a8a6180510a1d7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:29ce5eb881a75082c8b5904f595d869df7ebcb97dc933b425e5898333acb63b7",
+      "freshHash": "sha256:29ce5eb881a75082c8b5904f595d869df7ebcb97dc933b425e5898333acb63b7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:0c17253d79ea2774786dc0f4b51d0ac5cf02aff2dcc50f344ac10c6b21534f6e",
+      "checklist": "sha256:4b3d45add76ca8b42d72935d179f4ca4c0b3db2e16efd895e49d12d6ffd8d9fc",
+      "date": "2026-12-01",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Both end labels and caption are horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "End names are single words, not truncated."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Labels are in a sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations at all."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "End labels are single short words."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Text is set in sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations present."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Labels and caption are horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Single-word ends; no truncation."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "All text is in a sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "End names are one word each."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif throughout."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations used."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Text is all horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "End labels are short single words."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif type."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "One-word end labels, not truncated."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif throughout."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations in the figure."
+          }
+        }
+      }
+    }
+  ]
 }

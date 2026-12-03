@@ -1,7 +1,7 @@
 {
   "block": "bump-chart",
   "definition": "sha256:f80483cc7671c9f0f487911767857f6304d9fd4c928b8d6829f7f6e3155c30de",
-  "checklist": "sha256:e776c844b6a88cb7d1c8f2857cfda993a2713c39c2b62ce5f728b6587e1ab468",
+  "checklist": "sha256:7af0eb098bc621a3106e4ad8225da6a8872a12d438bc90ba56822e8ed05f5997",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -57,14 +57,6 @@
         "answer": "n/a",
         "evidence": "The chart labels rank paths rather than bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "AirDesign describes its contact data as illustrative."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "This is a general-audience comparison using familiar channel names."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark slate channel and year text contrasts against white."
@@ -77,49 +69,17 @@
         "answer": "yes",
         "evidence": "Blue App begins fourth in 2021 and ends first in 2025."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The finding headline has ten words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The app's fourth-to-first rise leads the headline."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle defines rank by number of first contacts and gives 2021 to 2025."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The title introduces a statistical rank comparison."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The exhibit ranks customer-contact channels."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Charcoal headline and slate subtitle sit on white."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "A visible Source line sits beneath the single chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The credit specifies first customer contacts by channel in 2021–2025."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The source is AirDesign illustrative contact data."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "The source is below rank 7."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The source begins at the title's left edge."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -175,14 +135,6 @@
         "answer": "n/a",
         "evidence": "Ranks are shown by connected dots."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The source calls the AirDesign contact counts illustrative."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "A general-audience exhibit uses familiar channel names."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The navy and dark gray labels sit on white."
@@ -195,49 +147,17 @@
         "answer": "yes",
         "evidence": "App moves upward from rank 4 in 2021 to rank 1 at the right."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The title has ten words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The app and its fourth-to-first rise come first."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle explains rank by number of first contacts and states 2021 to 2025."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The slide displays ordered channel ranks."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The measure is first customer contacts."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The navy and gray header text contrasts with white."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "The chart has a visible AirDesign source credit."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The credit identifies the first customer contacts by channel series and date range."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The contact series is illustrative."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "The source is immediately beneath the lowest rank row."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The footer begins aligned with the title."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -293,14 +213,6 @@
         "answer": "n/a",
         "evidence": "The names label ranked trajectories."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The source labels the first-contact data illustrative."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The chart uses familiar retail contact channel names."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark brown-gray label text contrasts with pale cream."
@@ -313,49 +225,17 @@
         "answer": "yes",
         "evidence": "The rust App path goes from fourth to first across the plotted years."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline contains ten words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "App and its rank change are the first part of the headline."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle defines channel rank by first contacts and states 2021 to 2025."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exhibit depicts a rank comparison."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "First contacts is an operational measure."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "A dark charcoal title and brown-gray subtitle sit on pale cream."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "The chart has a printed Source credit at its foot."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source names AirDesign's illustrative first customer contacts by channel for 2021–2025."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "AirDesign credits illustrative contact data."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "The source is immediately below the last rank row."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The source begins flush with the title."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -411,14 +291,6 @@
         "answer": "n/a",
         "evidence": "The categories are rank paths."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The source gives an illustrative AirDesign data series."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The ranking uses familiar general-audience channel names."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White and pale slate text contrasts with dark navy."
@@ -431,49 +303,17 @@
         "answer": "yes",
         "evidence": "The blue App path rises from rank 4 to rank 1 as claimed."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline is ten words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "App and its fourth-to-first rise lead the headline."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle specifies the number of first contacts as the ranking basis and gives 2021 to 2025."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a rank chart."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The chart ranks customer contacts by channel."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White title and light slate subtitle show clearly on navy."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "A visible AirDesign Source line is printed below the exhibit."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "It identifies illustrative first customer contacts by channel for 2021–2025."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The source marks the contacts data illustrative."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "The attribution is just below the last row."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The source lines up with the left heading margin."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -529,14 +369,6 @@
         "answer": "n/a",
         "evidence": "Channels label rank paths."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The source attributes illustrative data to AirDesign."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The exhibit uses everyday channel names for a general audience."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark gray and charcoal type contrasts with white."
@@ -549,49 +381,17 @@
         "answer": "yes",
         "evidence": "The emphasized App line goes from fourth to first."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline contains ten words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline puts the app's rank rise first."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle identifies channel rank by number of first contacts for 2021 to 2025."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The title is for a statistical bump chart."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The chart ranks first-contact channels."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Charcoal and dark gray header text contrasts with white."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "The credit is visibly printed under the one chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The credit names first customer contacts by channel for 2021–2025."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The AirDesign contact data are explicitly illustrative."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "The source appears directly below the seventh rank."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The credit starts flush with the left headline edge."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -647,14 +447,6 @@
         "answer": "n/a",
         "evidence": "These are endpoint rank labels."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The statistics are described as illustrative AirDesign data."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The labels use full familiar names including App, which already appears in the title."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark slate ranks and navy App text sit on pale blue-gray."
@@ -667,54 +459,335 @@
         "answer": "yes",
         "evidence": "The blue line starts at fourth and finishes first."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The title has ten words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The app and rank change precede the contact context."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle gives rank by number of first contacts and 2021 to 2025."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The chart shows channel ranks."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The exhibit reports a ranking of first customer contacts."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy and slate heading text contrasts with pale blue-gray."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "The chart has a visible source credit below it."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The line specifies AirDesign first customer contacts by channel, 2021–2025."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The AirDesign data are labelled illustrative."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "The source follows directly under the plotted ranks."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The footer begins at the title's left margin."
       },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Dark slate text is readable on pale blue-gray."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:2894de499d89806c3f39f6c3b9868169218c3d715d48e89331dbb2f200841bde",
+    "consulting": "sha256:8acf58633817f242edf8f0f095f079e043852944a192b18359555e56f0103eb0",
+    "editorial": "sha256:b863c6c130cc7058d8e492519c563f79139a089bd4d54c279f66fcda8db97654",
+    "midnight": "sha256:cf40d9e1b257045771cfd908a892e7b2faa377ec66d0ae03b8281c964d63c116",
+    "neutral": "sha256:5205c92a9d17689ad005e548d5e099f768c3e398c90afda93d6efc14a8f89112",
+    "technical": "sha256:4583962bcdcadda3f53cb0e5e63593563f3ca4d0080816544833362ba02cd001"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:2894de499d89806c3f39f6c3b9868169218c3d715d48e89331dbb2f200841bde",
+      "freshHash": "sha256:2894de499d89806c3f39f6c3b9868169218c3d715d48e89331dbb2f200841bde",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:8acf58633817f242edf8f0f095f079e043852944a192b18359555e56f0103eb0",
+      "freshHash": "sha256:8acf58633817f242edf8f0f095f079e043852944a192b18359555e56f0103eb0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:b863c6c130cc7058d8e492519c563f79139a089bd4d54c279f66fcda8db97654",
+      "freshHash": "sha256:b863c6c130cc7058d8e492519c563f79139a089bd4d54c279f66fcda8db97654",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:cf40d9e1b257045771cfd908a892e7b2faa377ec66d0ae03b8281c964d63c116",
+      "freshHash": "sha256:cf40d9e1b257045771cfd908a892e7b2faa377ec66d0ae03b8281c964d63c116",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:5205c92a9d17689ad005e548d5e099f768c3e398c90afda93d6efc14a8f89112",
+      "freshHash": "sha256:5205c92a9d17689ad005e548d5e099f768c3e398c90afda93d6efc14a8f89112",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:4583962bcdcadda3f53cb0e5e63593563f3ca4d0080816544833362ba02cd001",
+      "freshHash": "sha256:4583962bcdcadda3f53cb0e5e63593563f3ca4d0080816544833362ba02cd001",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:f80483cc7671c9f0f487911767857f6304d9fd4c928b8d6829f7f6e3155c30de",
+      "checklist": "sha256:e776c844b6a88cb7d1c8f2857cfda993a2713c39c2b62ce5f728b6587e1ab468",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "AirDesign describes its contact data as illustrative."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "This is a general-audience comparison using familiar channel names."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The finding headline has ten words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The app's fourth-to-first rise leads the headline."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The title introduces a statistical rank comparison."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The exhibit ranks customer-contact channels."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "A visible Source line sits beneath the single chart."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The source is AirDesign illustrative contact data."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The source is below rank 7."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The source begins at the title's left edge."
+          }
+        },
+        "consulting": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The source calls the AirDesign contact counts illustrative."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "A general-audience exhibit uses familiar channel names."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The title has ten words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The app and its fourth-to-first rise come first."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The slide displays ordered channel ranks."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The measure is first customer contacts."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "The chart has a visible AirDesign source credit."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The contact series is illustrative."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The source is immediately beneath the lowest rank row."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The footer begins aligned with the title."
+          }
+        },
+        "editorial": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The source labels the first-contact data illustrative."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The chart uses familiar retail contact channel names."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline contains ten words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "App and its rank change are the first part of the headline."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The exhibit depicts a rank comparison."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "First contacts is an operational measure."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "The chart has a printed Source credit at its foot."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "AirDesign credits illustrative contact data."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The source is immediately below the last rank row."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The source begins flush with the title."
+          }
+        },
+        "midnight": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The source gives an illustrative AirDesign data series."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The ranking uses familiar general-audience channel names."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline is ten words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "App and its fourth-to-first rise lead the headline."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a rank chart."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The chart ranks customer contacts by channel."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "A visible AirDesign Source line is printed below the exhibit."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The source marks the contacts data illustrative."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The attribution is just below the last row."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The source lines up with the left heading margin."
+          }
+        },
+        "neutral": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The source attributes illustrative data to AirDesign."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The exhibit uses everyday channel names for a general audience."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline contains ten words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The headline puts the app's rank rise first."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The title is for a statistical bump chart."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The chart ranks first-contact channels."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "The credit is visibly printed under the one chart."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The AirDesign contact data are explicitly illustrative."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The source appears directly below the seventh rank."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The credit starts flush with the left headline edge."
+          }
+        },
+        "technical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The statistics are described as illustrative AirDesign data."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The labels use full familiar names including App, which already appears in the title."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The title has ten words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The app and rank change precede the contact context."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The chart shows channel ranks."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The exhibit reports a ranking of first customer contacts."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "The chart has a visible source credit below it."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The AirDesign data are labelled illustrative."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The source follows directly under the plotted ranks."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The footer begins at the title's left margin."
+          }
+        }
+      }
+    }
+  ]
 }

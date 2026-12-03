@@ -64,6 +64,7 @@
     {
       "id": "gauge-bands",
       "rule": "If bands mark poor, fair and good, are there two to five of them (ideally three), each told apart by more than hue (shades of one hue, or each band named)?",
+      "when": "poor, fair and good bands",
       "source": {
         "id": "FEW-BULLET",
         "section": "The Qualitative Ranges (at most five, ideally three; intensities of a single hue rather than distinct hues); WCAG-COLOR 1.4.1"

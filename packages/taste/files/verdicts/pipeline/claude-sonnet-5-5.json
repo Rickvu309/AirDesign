@@ -1,7 +1,7 @@
 {
   "block": "pipeline",
   "definition": "sha256:fdb5bc5ad454393f9830e9a75532467be6659f771da4e786bd4859830965ef54",
-  "checklist": "sha256:51ca02ce3e93e9779011b68fc8290612e6057832a8a0b680287c59e9d183e9e0",
+  "checklist": "sha256:e720bcc2d8c0b5f1bc0ddf48deef1efc4421c64b6f3558ea849d60db55a0d0b9",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -33,101 +33,13 @@
         "answer": "yes",
         "evidence": "The emphasised Check receipts box carries its own annotation 'Match receipts to policy'."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Title 'One ledger records routine and flagged claims' at top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states that both claim types end in one ledger, which the diagram shows."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Title is 8 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Leads with 'One ledger records', the key point."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle and not a statistical chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark slate title on white."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every node has a visible bold name such as Sort claims or Post decisions."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not C4; blue fill marks the focus stage and is explained by its annotation."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Not BPMN."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark text on pale grey and on light blue focus fill."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Small role words (Source, Destination, Routine claims) sit with the node they describe."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Title terms routine, flagged and ledger match the node text."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Node labels are sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on light fills."
       }
     },
     "consulting": {
@@ -155,101 +67,13 @@
         "answer": "yes",
         "evidence": "Blue emphasised box states 'Check receipts / Match receipts to policy'."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Serif title at top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states that one ledger takes both claim types."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "8 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key point 'One ledger records' comes first."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark title on white."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Each node shows a bold name."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Not BPMN."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark text on light grey and periwinkle focus fill."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Role words sit inside the node they describe."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Node and title wording agree."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal text."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Node labels are sans serif although the title is serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark on light."
       }
     },
     "editorial": {
@@ -277,101 +101,13 @@
         "answer": "yes",
         "evidence": "Salmon focus box is annotated 'Check receipts / Match receipts to policy'."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Serif title top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "States one ledger records both claim types."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "8 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with the key point."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark title on cream."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every node has a bold name."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Not BPMN."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark text on beige and salmon fills."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Role words are inside the node they describe."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent wording."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal text."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Node labels are sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark on beige passes."
       }
     },
     "midnight": {
@@ -399,101 +135,13 @@
         "answer": "yes",
         "evidence": "Blue-outlined box reads 'Check receipts / Match receipts to policy'."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "White title at top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "States that one ledger records both claim types."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "8 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key point first."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White title on dark navy."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every node named in bold white."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Not BPMN."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "White text on dark and mid-blue fills."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Role words are inside their nodes."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent terms."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal text."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif labels."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White on navy passes."
       }
     },
     "neutral": {
@@ -521,101 +169,13 @@
         "answer": "yes",
         "evidence": "Blue focus box carries 'Match receipts to policy'."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Sans title at top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "States that one ledger takes both claim types."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "8 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key point first."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Black title on white."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Each node has a bold name."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Not BPMN."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark text on pale grey and light blue."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Role words sit inside their nodes."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent wording."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal text."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif labels."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark on light passes."
       }
     },
     "technical": {
@@ -643,102 +203,615 @@
         "answer": "yes",
         "evidence": "Blue-outlined box annotated 'Match receipts to policy'."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Navy title top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "States that one ledger takes both claim types."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "8 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key point first."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Navy title on near-white."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every node named."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Not BPMN."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark text on pale and steel-blue fills."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Role words sit in their nodes."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent wording."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal text."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif labels."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark on light passes."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:cb95ea5eb600e7ba3b93dd8a4cc1f85e48e39aaa4771bc0983fa67a7109f8c73",
+    "consulting": "sha256:f4b61003577d7e14205a3d582de7d03d0995578b988a52de0cc0615dbcdd49c0",
+    "editorial": "sha256:b173c7af894885fc519d49828572a65c3b483ca05f1fcc311c1a7b578c70e24f",
+    "midnight": "sha256:6e9bb1d5743426a0f134221c037a08103436e690fc147ddc59e373fd1ecd1b93",
+    "neutral": "sha256:9270f25f90fc7a4fddedf0a95b88e82c2feeabdcd6158c7b49261781cb3ba7fb",
+    "technical": "sha256:535b075bcbf1b2330d760c2e807d9154b015db5067658ba0dbe8623cf3b1bf68"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:cb95ea5eb600e7ba3b93dd8a4cc1f85e48e39aaa4771bc0983fa67a7109f8c73",
+      "freshHash": "sha256:cb95ea5eb600e7ba3b93dd8a4cc1f85e48e39aaa4771bc0983fa67a7109f8c73",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:f4b61003577d7e14205a3d582de7d03d0995578b988a52de0cc0615dbcdd49c0",
+      "freshHash": "sha256:f4b61003577d7e14205a3d582de7d03d0995578b988a52de0cc0615dbcdd49c0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:b173c7af894885fc519d49828572a65c3b483ca05f1fcc311c1a7b578c70e24f",
+      "freshHash": "sha256:b173c7af894885fc519d49828572a65c3b483ca05f1fcc311c1a7b578c70e24f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:6e9bb1d5743426a0f134221c037a08103436e690fc147ddc59e373fd1ecd1b93",
+      "freshHash": "sha256:6e9bb1d5743426a0f134221c037a08103436e690fc147ddc59e373fd1ecd1b93",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:9270f25f90fc7a4fddedf0a95b88e82c2feeabdcd6158c7b49261781cb3ba7fb",
+      "freshHash": "sha256:9270f25f90fc7a4fddedf0a95b88e82c2feeabdcd6158c7b49261781cb3ba7fb",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:535b075bcbf1b2330d760c2e807d9154b015db5067658ba0dbe8623cf3b1bf68",
+      "freshHash": "sha256:535b075bcbf1b2330d760c2e807d9154b015db5067658ba0dbe8623cf3b1bf68",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:fdb5bc5ad454393f9830e9a75532467be6659f771da4e786bd4859830965ef54",
+      "checklist": "sha256:51ca02ce3e93e9779011b68fc8290612e6057832a8a0b680287c59e9d183e9e0",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Title 'One ledger records routine and flagged claims' at top left."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states that both claim types end in one ledger, which the diagram shows."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Title is 8 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Leads with 'One ledger records', the key point."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle and not a statistical chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every node has a visible bold name such as Sort claims or Post decisions."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not C4; blue fill marks the focus stage and is explained by its annotation."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Not BPMN."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Small role words (Source, Destination, Routine claims) sit with the node they describe."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title terms routine, flagged and ledger match the node text."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Node labels are sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on light fills."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Serif title at top left."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states that one ledger takes both claim types."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "8 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Key point 'One ledger records' comes first."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each node shows a bold name."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Not BPMN."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Role words sit inside the node they describe."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Node and title wording agree."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal text."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Node labels are sans serif although the title is serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark on light."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Serif title top left."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "States one ledger records both claim types."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "8 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with the key point."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every node has a bold name."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Not BPMN."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Role words are inside the node they describe."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent wording."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal text."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Node labels are sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark on beige passes."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "White title at top left."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "States that one ledger records both claim types."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "8 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Key point first."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every node named in bold white."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Not BPMN."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Role words are inside their nodes."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent terms."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal text."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif labels."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White on navy passes."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Sans title at top left."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "States that one ledger takes both claim types."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "8 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Key point first."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each node has a bold name."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Not BPMN."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Role words sit inside their nodes."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent wording."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal text."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif labels."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark on light passes."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Navy title top left."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "States that one ledger takes both claim types."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "8 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Key point first."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every node named."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Not BPMN."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Role words sit in their nodes."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent wording."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal text."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif labels."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark on light passes."
+          }
+        }
+      }
+    }
+  ]
 }

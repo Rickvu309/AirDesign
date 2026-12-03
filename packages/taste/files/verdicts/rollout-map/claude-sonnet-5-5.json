@@ -1,7 +1,7 @@
 {
   "block": "rollout-map",
   "definition": "sha256:5d18f89165609c88245d3ec4322490cba6eef4be55b38e6399b9cc8e1e9fbbe9",
-  "checklist": "sha256:890b338f6253391c0db06e0a472c8f8b3d94f288799e29d4113129d867616db1",
+  "checklist": "sha256:7a7a8a9bc32ea64631dc630b80cf858af7360b4763e05882ce4fadd5c6cf1b2f",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -41,57 +41,13 @@
         "answer": "yes",
         "evidence": "Labels use region name and phase number, matching Phase 1-4 in the key."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All region labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Longest name is shortened to Yorkshire & Humber and stays clear."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; labels are sans serif anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure; no invented abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on white background."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title London and the South East launch first."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title matches London and South East being Phase 1 on the map."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; 7 words anyway."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; key point leads anyway."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names the measure (digital outpatient letters), geography (UK region) and period (2027)."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -101,10 +57,6 @@
         "answer": "yes",
         "evidence": "Key is needed because region labels give only a phase number, not the launch month."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "Not a stack."
@@ -112,10 +64,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "Key has no enclosing box."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style key; entries are single lines anyway."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -125,25 +73,9 @@
         "answer": "yes",
         "evidence": "Dark key text on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit; a source line is shown anyway."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Source: UK outpatient letters rollout schedule (AirDesign demo, 2027) names the dataset."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; ONS boundaries and Open Government Licence are credited anyway."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; source sits below the map anyway."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style standalone chart; source is left-aligned anyway."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -183,57 +115,13 @@
         "answer": "yes",
         "evidence": "Region and phase number match the key's Phase wording."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Yorkshire & Humber is shortened and clear."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; sans anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black labels on white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title London and the South East launch first."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "London and South East are the Phase 1 regions on the map."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; 7 words anyway."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle states the measure, UK region coverage and 2027."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -243,10 +131,6 @@
         "answer": "yes",
         "evidence": "Key needed for launch months; labels carry only phase number."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "Not a stack."
@@ -254,10 +138,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "No box around key."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style key."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -267,25 +147,9 @@
         "answer": "yes",
         "evidence": "Dark key text on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit; a source is shown anyway."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names UK outpatient letters rollout schedule (AirDesign demo, 2027)."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; below the map anyway."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; left-aligned anyway."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -325,57 +189,13 @@
         "answer": "yes",
         "evidence": "Region plus phase number match key."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Yorkshire & Humber shortened and clear."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; sans anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black labels on cream."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title London and the South East launch first."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Matches Phase 1 London and South East."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; 7 words anyway."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names measure, UK region coverage and 2027."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -385,10 +205,6 @@
         "answer": "yes",
         "evidence": "Key needed for launch months."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "Not a stack."
@@ -396,10 +212,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "No box around key."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style key."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -409,25 +221,9 @@
         "answer": "yes",
         "evidence": "Dark key text on cream."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit; source shown anyway."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names the UK outpatient letters rollout schedule."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; below the map anyway."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; left-aligned anyway."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -467,57 +263,13 @@
         "answer": "yes",
         "evidence": "Region plus phase number match key."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Yorkshire & Humber shortened and clear."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; sans anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White labels on dark navy."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "White bold title London and the South East launch first."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Phase 1 regions are London and South East."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; 7 words anyway."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names measure, UK region coverage and 2027."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -527,10 +279,6 @@
         "answer": "yes",
         "evidence": "Key needed for launch months."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "Not a stack."
@@ -538,10 +286,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "No box around key."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style key."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -551,25 +295,9 @@
         "answer": "yes",
         "evidence": "White key text on navy."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit; source shown anyway."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names the UK outpatient letters rollout schedule."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; below the map anyway."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; left-aligned anyway."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -609,57 +337,13 @@
         "answer": "yes",
         "evidence": "Region plus phase number match key."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Yorkshire & Humber shortened and clear."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; sans anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black labels on white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title present."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "London and South East are Phase 1 on the map."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; 7 words anyway."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names measure, UK region coverage and 2027."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -669,10 +353,6 @@
         "answer": "yes",
         "evidence": "Key needed for launch months."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "Not a stack."
@@ -680,10 +360,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "No box around key."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style key."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -693,25 +369,9 @@
         "answer": "yes",
         "evidence": "Dark key text on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit; source shown anyway."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names the UK outpatient letters rollout schedule."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; below the map anyway."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; left-aligned anyway."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -751,57 +411,13 @@
         "answer": "yes",
         "evidence": "Region plus phase number match key."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Yorkshire & Humber shortened and clear."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; sans anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "No abbreviations invented; Not a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels on pale background."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold navy title present."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "London and South East are Phase 1 on the map."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; 7 words anyway."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names measure, UK region coverage and 2027."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -811,10 +427,6 @@
         "answer": "yes",
         "evidence": "Key needed for launch months."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "Not a stack."
@@ -822,10 +434,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "No box around key."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style key."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -835,30 +443,495 @@
         "answer": "yes",
         "evidence": "Dark key text on pale background."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit; source shown anyway."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names the UK outpatient letters rollout schedule."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; below the map anyway."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; left-aligned anyway."
       },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate grey on near-white, above 4.5:1."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:4996f9bef9d7ce3dd94e77984ae602f5482738513d46983566c8641f40fd09ca",
+    "consulting": "sha256:26773a2c76813674376658085fa174c1ac5d9cebb316de188caf82578c989e97",
+    "editorial": "sha256:72fb4e65c04b3a0de7eec1f8a1fb8923eb05ba66a8ddf83a77c246c8d0089bbc",
+    "midnight": "sha256:18d046c01efd994ec549404189b821bdf528a519c7c754f14319843cfaa4593c",
+    "neutral": "sha256:71d88fbd96e9d33e5088c6003d7c900e61c5a31c2bcce56a29cdf99ea9285014",
+    "technical": "sha256:3ce17a7cc4afcb200c6edfd35807a7756e88144f4763866de79d013fc9b0dd23"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:4996f9bef9d7ce3dd94e77984ae602f5482738513d46983566c8641f40fd09ca",
+      "freshHash": "sha256:4996f9bef9d7ce3dd94e77984ae602f5482738513d46983566c8641f40fd09ca",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:26773a2c76813674376658085fa174c1ac5d9cebb316de188caf82578c989e97",
+      "freshHash": "sha256:26773a2c76813674376658085fa174c1ac5d9cebb316de188caf82578c989e97",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:72fb4e65c04b3a0de7eec1f8a1fb8923eb05ba66a8ddf83a77c246c8d0089bbc",
+      "freshHash": "sha256:72fb4e65c04b3a0de7eec1f8a1fb8923eb05ba66a8ddf83a77c246c8d0089bbc",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:18d046c01efd994ec549404189b821bdf528a519c7c754f14319843cfaa4593c",
+      "freshHash": "sha256:18d046c01efd994ec549404189b821bdf528a519c7c754f14319843cfaa4593c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:71d88fbd96e9d33e5088c6003d7c900e61c5a31c2bcce56a29cdf99ea9285014",
+      "freshHash": "sha256:71d88fbd96e9d33e5088c6003d7c900e61c5a31c2bcce56a29cdf99ea9285014",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:6f447750962db1504fe0b80576ec5dbfe96145518183a3831301893c6e217b9e",
+      "freshHash": "sha256:3ce17a7cc4afcb200c6edfd35807a7756e88144f4763866de79d013fc9b0dd23",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:5d18f89165609c88245d3ec4322490cba6eef4be55b38e6399b9cc8e1e9fbbe9",
+      "checklist": "sha256:890b338f6253391c0db06e0a472c8f8b3d94f288799e29d4113129d867616db1",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All region labels are horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Longest name is shortened to Yorkshire & Humber and stays clear."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; labels are sans serif anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure; no invented abbreviations."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title London and the South East launch first."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title matches London and South East being Phase 1 on the map."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; 7 words anyway."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; key point leads anyway."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle names the measure (digital outpatient letters), geography (UK region) and period (2027)."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style key; entries are single lines anyway."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit; a source line is shown anyway."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; ONS boundaries and Open Government Licence are credited anyway."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; source sits below the map anyway."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style standalone chart; source is left-aligned anyway."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Yorkshire & Humber is shortened and clear."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; sans anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title London and the South East launch first."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "London and South East are the Phase 1 regions on the map."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; 7 words anyway."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle states the measure, UK region coverage and 2027."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style key."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit; a source is shown anyway."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style; below the map anyway."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style; left-aligned anyway."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Yorkshire & Humber shortened and clear."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; sans anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title London and the South East launch first."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Matches Phase 1 London and South East."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; 7 words anyway."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle names measure, UK region coverage and 2027."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style key."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit; source shown anyway."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style; below the map anyway."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style; left-aligned anyway."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Yorkshire & Humber shortened and clear."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; sans anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "White bold title London and the South East launch first."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Phase 1 regions are London and South East."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; 7 words anyway."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle names measure, UK region coverage and 2027."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style key."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit; source shown anyway."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style; below the map anyway."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style; left-aligned anyway."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Yorkshire & Humber shortened and clear."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; sans anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title present."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "London and South East are Phase 1 on the map."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; 7 words anyway."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle names measure, UK region coverage and 2027."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style key."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit; source shown anyway."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style; below the map anyway."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style; left-aligned anyway."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Yorkshire & Humber shortened and clear."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; sans anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "No abbreviations invented; Not a technical figure."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold navy title present."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "London and South East are Phase 1 on the map."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; 7 words anyway."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle names measure, UK region coverage and 2027."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style key."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit; source shown anyway."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style; below the map anyway."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style; left-aligned anyway."
+          }
+        }
+      }
+    }
+  ]
 }

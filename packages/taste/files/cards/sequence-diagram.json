@@ -70,6 +70,7 @@
     {
       "id": "sequence-diagram-fragments",
       "rule": "When alternatives, optional behavior or repeats are drawn, does the interaction frame name the operator and show the conditions that govern its operands where supplied?",
+      "when": "alt, opt or loop frames",
       "source": {
         "id": "W3-EP-OMG-UML-INTERACTIONS",
         "section": "§§17.6.4.1–17.6.4.5, CombinedFragments and guards"

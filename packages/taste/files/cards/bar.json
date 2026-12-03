@@ -52,6 +52,7 @@
     {
       "id": "bar-focus",
       "rule": "If colour singles out one or more bars, does each accent identify a category or finding that the exhibit asks the reader to notice?",
+      "when": "bars singled out by colour",
       "source": {
         "id": "AF-K",
         "section": "Simple bar charts and Focus charts colour palette"
@@ -62,6 +63,7 @@
       "id": "bar-grouped-comparison",
       "variants": ["grouped"],
       "rule": "On a grouped chart, are the bars the audience is meant to compare most directly placed inside the same cluster?",
+      "when": "grouped bars",
       "source": {
         "id": "ONS-CLUSTER-BAR",
         "section": "Deciding primary and secondary categories"
@@ -72,6 +74,7 @@
       "id": "bar-grouped-spacing",
       "variants": ["grouped"],
       "rule": "On a grouped chart, are gaps between clusters visibly wider than gaps within a cluster?",
+      "when": "grouped bars",
       "source": {
         "id": "AF-C",
         "section": "Formatting clustered bar charts / Gaps between bars and clusters"
@@ -82,6 +85,7 @@
       "id": "bar-stack-meaning",
       "variants": ["stacked"],
       "rule": "For a part-to-whole stack, does each segment represent a distinct component of the total stated for its row?",
+      "when": "stacked bars",
       "source": {
         "id": "ONS-STACK-BAR",
         "section": "Data type and Primary and secondary categories"
@@ -92,6 +96,7 @@
       "id": "bar-stack-shared-edge",
       "variants": ["stacked"],
       "rule": "When the takeaway compares a single component across stacks, is that component at the common baseline or at the common end of a 100% stack?",
+      "when": "stacked bars",
       "source": {
         "id": "AF-C",
         "section": "Stacked bar charts / First and last categories within the stack"
@@ -102,6 +107,7 @@
       "id": "bar-stack-normalised-extent",
       "variants": ["100%"],
       "rule": "For a chart presented as 100% stacked, do all stacks reach the same 100% endpoint?",
+      "when": "a 100% stacked chart",
       "source": {
         "id": "ONS-STACK-BAR",
         "section": "Types of stacked bar charts / 100% stacked bar chart"

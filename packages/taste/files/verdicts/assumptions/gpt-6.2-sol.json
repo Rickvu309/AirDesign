@@ -1,7 +1,7 @@
 {
   "block": "assumptions",
   "definition": "sha256:7bbb6afe912af2f035e87b2a3b4e1b2a211f4593c774757474c45180c312ebdf",
-  "checklist": "sha256:447095cd4c47a538a2fe932235a0192ca3832f8a3dbbe201a03680e90f3c164b",
+  "checklist": "sha256:bef4d9a5d514f2d0b2d2962ef556f92915bafce1908fffdc483f7c251e8deb97",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -45,45 +45,13 @@
         "answer": "yes",
         "evidence": "The Confidence heading and badge words recur in the confidence key."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a table without a chart."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "There are no chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars are drawn."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "This is a Finance assumptions table without a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a retail assumptions table without a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The three slate column headings stand out on white."
-      },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The table shows retail planning assumptions, with no UK government demonstration context."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS reporting context on the assumptions table."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "There is no UK government demonstration table."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "There is no UK government demonstration table or subunit decimal."
       },
       "cell-spacers": {
         "answer": "yes",
@@ -105,17 +73,9 @@
         "answer": "yes",
         "evidence": "High, Medium and Low describe confidence."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "These are internal confidence badges without GOV.UK status styling."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The words distinguish the levels on the pale badges."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "The slide gives no indication of a Carbon-style tag group."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -163,45 +123,13 @@
         "answer": "yes",
         "evidence": "The bottom key uses Confidence and repeats High, Medium and Low as printed above."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The exhibit has table headings only."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart categories appear in the exhibit."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The numbers sit in cells without bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "There is no UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "No technical figure appears in the assumptions block."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The dark gray headings are distinct on white."
-      },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "This is an internal Finance assumptions exhibit."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The columns are for assumptions, values and confidence, with no IBCS exhibit indicated."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The table has no UK government demonstration context."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "The business inputs include no subunit decimals for a UK government table."
       },
       "cell-spacers": {
         "answer": "yes",
@@ -223,17 +151,9 @@
         "answer": "yes",
         "evidence": "The badges use descriptive levels of confidence."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "There is no GOV.UK status presentation in the confidence column."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "High, Medium and Low are visible independently of the gray backgrounds."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "The generic confidence badges are not identified as Carbon-style tags."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -281,45 +201,13 @@
         "answer": "yes",
         "evidence": "The column called Confidence has the same level words as the Confidence key."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The block consists of a table and two notes."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The row names identify assumptions, with no chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no horizontal bars beside the labels."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No UK government chart is shown."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The retail planning table is not a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark warm-gray headers are clear on the pale cream background."
-      },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The table is an assumptions exhibit for Finance."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "There is no indication of an IBCS report table."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The exhibit is not a UK government demonstration table."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimal smaller than one or UK government demonstration appears."
       },
       "cell-spacers": {
         "answer": "yes",
@@ -341,17 +229,9 @@
         "answer": "yes",
         "evidence": "The badge words express High, Medium or Low confidence."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "The confidence chips sit in an editorial table without GOV.UK status styling."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The identical beige fill still leaves all three levels distinguishable by text."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "No Carbon-style group is evident in the table."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -399,45 +279,13 @@
         "answer": "yes",
         "evidence": "The Confidence heading and pill wording agree with the bottom key."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "No chart labels appear."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The exhibit contains assumptions in table rows, with no chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The table does not contain horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "There is no UK government chart in the block."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The exhibit is an assumptions table without a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The light blue-gray headers stand out against the navy canvas."
-      },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The figures are business planning inputs without UK government demonstration context."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The visible table lists working assumptions without IBCS report framing."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No UK government demonstration table is present."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No subunit decimal or UK government demonstration table is shown."
       },
       "cell-spacers": {
         "answer": "yes",
@@ -459,17 +307,9 @@
         "answer": "yes",
         "evidence": "Each pill gives a descriptive level of confidence."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "The dark rounded confidence pills are outside a GOV.UK status exhibit."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "White text spells out each level despite the shared dark fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "No Carbon-style tag group is indicated."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -517,45 +357,13 @@
         "answer": "yes",
         "evidence": "The key repeats the exact heading Confidence and its three tag terms."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The only exhibit is a table."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "There are no labeled chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The value column has numbers without horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "There is no UK government chart to label."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "There is no technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The gray heading text stands out against white."
-      },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "Finance's operational assumptions are outside a UK government demonstration."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "No IBCS context accompanies the three-column assumptions table."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No UK government demonstration table is visible."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "The assumptions table has neither UK government context nor a decimal below one."
       },
       "cell-spacers": {
         "answer": "yes",
@@ -577,17 +385,9 @@
         "answer": "yes",
         "evidence": "The labels describe testing confidence as High, Medium or Low."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "These are general confidence pills without GOV.UK status presentation."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Level names remain clear even across identical pill colors."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "The block does not indicate a Carbon-style badge group."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -635,45 +435,13 @@
         "answer": "yes",
         "evidence": "The Confidence key repeats the heading and the same three words as in the badges."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "There is a table without a chart."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The assumptions are row text without any chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars appear in the table."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The retail planning block has no UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The block shows business input rows without a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Blue-gray heading text stands out on the pale canvas."
-      },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The planning table has no UK government demonstration context."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The table is framed as assumptions and confidence without IBCS reporting context."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No UK government demonstration table is indicated."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "There is no UK government table or displayed decimal value smaller than one."
       },
       "cell-spacers": {
         "answer": "yes",
@@ -695,17 +463,9 @@
         "answer": "yes",
         "evidence": "The adjectives give the confidence status for each row."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "These are confidence chips without GOV.UK status context."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Medium, High and Low are spelled out over shared pale fills."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "Nothing in the exhibit identifies a Carbon-style tag group."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -716,5 +476,318 @@
         "evidence": "The near-black words are distinct on the blue-gray badges."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:9781b52cf57744b82ab199ad55c3c1f9225449c1b77690edea5a4bcd481764b9",
+    "consulting": "sha256:10e71d4d3fbc2a6ef0881f48526b1b430af876c9a8f2ad874db14b600b9abd89",
+    "editorial": "sha256:56452b9ecceb47097fe1e2b0717d6d3d89fca8563c080db0d0c7f1f82a3a3c03",
+    "midnight": "sha256:e483e57a122e6e2dc8cfee2b51e9f07dad8de705c020175b82f3c49ab0fffad6",
+    "neutral": "sha256:2a5b575c53e4021b0e2e576bcb01419ed1646bc0051cf258fc4cc96929800af1",
+    "technical": "sha256:64cc14f1b84e3bae4dbfdee842199d0ae2920bceaded6cac3e64c5e9c562f4f8"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:9781b52cf57744b82ab199ad55c3c1f9225449c1b77690edea5a4bcd481764b9",
+      "freshHash": "sha256:9781b52cf57744b82ab199ad55c3c1f9225449c1b77690edea5a4bcd481764b9",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:10e71d4d3fbc2a6ef0881f48526b1b430af876c9a8f2ad874db14b600b9abd89",
+      "freshHash": "sha256:10e71d4d3fbc2a6ef0881f48526b1b430af876c9a8f2ad874db14b600b9abd89",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:56452b9ecceb47097fe1e2b0717d6d3d89fca8563c080db0d0c7f1f82a3a3c03",
+      "freshHash": "sha256:56452b9ecceb47097fe1e2b0717d6d3d89fca8563c080db0d0c7f1f82a3a3c03",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:e483e57a122e6e2dc8cfee2b51e9f07dad8de705c020175b82f3c49ab0fffad6",
+      "freshHash": "sha256:e483e57a122e6e2dc8cfee2b51e9f07dad8de705c020175b82f3c49ab0fffad6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:2a5b575c53e4021b0e2e576bcb01419ed1646bc0051cf258fc4cc96929800af1",
+      "freshHash": "sha256:2a5b575c53e4021b0e2e576bcb01419ed1646bc0051cf258fc4cc96929800af1",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:64cc14f1b84e3bae4dbfdee842199d0ae2920bceaded6cac3e64c5e9c562f4f8",
+      "freshHash": "sha256:64cc14f1b84e3bae4dbfdee842199d0ae2920bceaded6cac3e64c5e9c562f4f8",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:7bbb6afe912af2f035e87b2a3b4e1b2a211f4593c774757474c45180c312ebdf",
+      "checklist": "sha256:447095cd4c47a538a2fe932235a0192ca3832f8a3dbbe201a03680e90f3c164b",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a table without a chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There are no chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "This is a Finance assumptions table without a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a retail assumptions table without a technical figure."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The table shows retail planning assumptions, with no UK government demonstration context."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS reporting context on the assumptions table."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "There is no UK government demonstration table."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "There is no UK government demonstration table or subunit decimal."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "These are internal confidence badges without GOV.UK status styling."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "The slide gives no indication of a Carbon-style tag group."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The exhibit has table headings only."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart categories appear in the exhibit."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "There is no UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "No technical figure appears in the assumptions block."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "This is an internal Finance assumptions exhibit."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The columns are for assumptions, values and confidence, with no IBCS exhibit indicated."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The table has no UK government demonstration context."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "The business inputs include no subunit decimals for a UK government table."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "There is no GOV.UK status presentation in the confidence column."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "The generic confidence badges are not identified as Carbon-style tags."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The block consists of a table and two notes."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The row names identify assumptions, with no chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No UK government chart is shown."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The retail planning table is not a technical figure."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The table is an assumptions exhibit for Finance."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "There is no indication of an IBCS report table."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The exhibit is not a UK government demonstration table."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimal smaller than one or UK government demonstration appears."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "The confidence chips sit in an editorial table without GOV.UK status styling."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "No Carbon-style group is evident in the table."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "No chart labels appear."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The exhibit contains assumptions in table rows, with no chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "There is no UK government chart in the block."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The exhibit is an assumptions table without a technical figure."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The figures are business planning inputs without UK government demonstration context."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The visible table lists working assumptions without IBCS report framing."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No UK government demonstration table is present."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No subunit decimal or UK government demonstration table is shown."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "The dark rounded confidence pills are outside a GOV.UK status exhibit."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "No Carbon-style tag group is indicated."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The only exhibit is a table."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There are no labeled chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "There is no UK government chart to label."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "There is no technical figure."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "Finance's operational assumptions are outside a UK government demonstration."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "No IBCS context accompanies the three-column assumptions table."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No UK government demonstration table is visible."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "The assumptions table has neither UK government context nor a decimal below one."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "These are general confidence pills without GOV.UK status presentation."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "The block does not indicate a Carbon-style badge group."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "There is a table without a chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The assumptions are row text without any chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The retail planning block has no UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The block shows business input rows without a technical figure."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The planning table has no UK government demonstration context."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The table is framed as assumptions and confidence without IBCS reporting context."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No UK government demonstration table is indicated."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "There is no UK government table or displayed decimal value smaller than one."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "These are confidence chips without GOV.UK status context."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "Nothing in the exhibit identifies a Carbon-style tag group."
+          }
+        }
+      }
+    }
+  ]
 }

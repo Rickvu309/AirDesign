@@ -1,7 +1,7 @@
 {
   "block": "vendor-shortlist",
   "definition": "sha256:9b127fc70d8cfdeffd49a901b49ac14292fd31537e4134eca59f6d703e6ef916",
-  "checklist": "sha256:9e3feaee3ed545872783b6d7e6d94605ed7fdd45e9d9c63af045fb0070f00509",
+  "checklist": "sha256:c8667eeb684d990fcfd5dc5cfdcd53aaa5fa1e25cdb1f69927083529eab5d268",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -33,34 +33,6 @@
         "answer": "yes",
         "evidence": "Preferred Fenwick precedes reserve Marsh."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The bold recommendation heads both cards."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The title names Fenwick as the recommended pilot vendor."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The vendor decision has no ONS styling context."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "There is no ONS designation for the heading."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle gives UK, May 2026, accuracy and recovery, and 0–4 overall."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "There is no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "This shortlist has no IBCS reporting title."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy and blue-gray header text contrast on white."
@@ -73,25 +45,9 @@
         "answer": "yes",
         "evidence": "Fenwick in the title matches Fenwick Payroll in the card."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Names and section labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Both company names fit in full."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The ratings are circles rather than bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "UK states the pilot scope without identifying a government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The vendor names and findings use ordinary wording."
       },
       "label-contrast": {
         "answer": "yes",
@@ -112,10 +68,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Strengths and Concerns head their respective lists."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "No GOV.UK list styling is indicated."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -141,17 +93,9 @@
         "answer": "yes",
         "evidence": "Preferred for pilot and Reserve finalist both describe selection standing."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "The statuses are plain text without GOV.UK badge styling."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Each status is written out."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "The flat footer labels are not Carbon tags."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -187,34 +131,6 @@
         "answer": "yes",
         "evidence": "The 4 / 4 preferred card is to the left of the 2 / 4 reserve."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold exhibit title sits over the subtitle."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The recommendation for Fenwick matches the higher score and pilot preference."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The procurement exhibit has no ONS context."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The decision headline has no ONS designation."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle gives the UK pilot, May 2026 and the overall accuracy and recovery scale."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exhibit shows vendor cards without architecture."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The heading concerns procurement without IBCS context."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Deep navy and dark gray header text contrast on white."
@@ -227,25 +143,9 @@
         "answer": "yes",
         "evidence": "Fenwick in the headline and Fenwick Payroll identify the same vendor."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All card labels read horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Neither vendor name is very long."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The scoring uses circle symbols without bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "There is no UK government chart attribution."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "There is no specialized shorthand in the labels."
       },
       "label-contrast": {
         "answer": "yes",
@@ -266,10 +166,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "A labelled header introduces each group."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The custom cards have no GOV.UK list context."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -295,17 +191,9 @@
         "answer": "yes",
         "evidence": "Status wording describes pilot preference or reserve standing."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "There are no GOV.UK badges."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The footer text communicates each status independently of hue."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "No Carbon tags appear."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -341,34 +229,6 @@
         "answer": "yes",
         "evidence": "Fenwick is first, followed by Marsh."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The title appears at the upper left above the shortlist."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The title states the panel's Fenwick recommendation."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "There is no ONS context for the recommendation."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The cream exhibit shows no ONS chart designation."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The brown subtitle gives pilot geography, May 2026 and the score criteria and scale."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "No C4 diagram appears."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "No IBCS reporting measures appear."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black and brown header type contrasts with off-white."
@@ -381,25 +241,9 @@
         "answer": "yes",
         "evidence": "The title's Fenwick matches the first card."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Vendor, section and status labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The vendor names fit without truncation."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The geographic scope is UK without a government chart designation."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The assessment uses plain vendor terms."
       },
       "label-contrast": {
         "answer": "yes",
@@ -420,10 +264,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Both cards introduce each list with Strengths or Concerns."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "No GOV.UK bullet style is indicated."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -449,17 +289,9 @@
         "answer": "yes",
         "evidence": "The status text describes pilot preference and reserve standing."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "The plain statuses have no GOV.UK badge style."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The words fully identify the status."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "The unboxed statuses have no Carbon tag treatment."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -495,34 +327,6 @@
         "answer": "yes",
         "evidence": "The preferred vendor sits left of the reserve."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A prominent white recommendation appears above the cards."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "It names Fenwick for the pilot, matching the preferred card."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The dark decision exhibit has no ONS context."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "There is no ONS style indicated for the heading."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The blue-gray subtitle names the criteria, scale, UK scope and May 2026."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The panels show a selection decision outside C4 diagrams."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The exhibit has no IBCS reporting context."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White headline and light blue-gray subtitle stand out on navy."
@@ -535,25 +339,9 @@
         "answer": "yes",
         "evidence": "Fenwick in the title matches the name of the left-hand vendor."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The card labels all read horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Both vendor names fit a single line."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The UK pilot is shown without government chart cues."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The list labels use ordinary assessment terms."
       },
       "label-contrast": {
         "answer": "yes",
@@ -574,10 +362,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The white section headings introduce the lists."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "There are no GOV.UK list cues."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -603,17 +387,9 @@
         "answer": "yes",
         "evidence": "The phrases describe the two selection standings."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "The white text is unboxed without GOV.UK tag treatment."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Plain footer text gives the meaning directly."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "The cards show no Carbon tag group."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -649,34 +425,6 @@
         "answer": "yes",
         "evidence": "Fenwick, the preferred vendor, appears before Marsh."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The bold recommendation has a title position above the cards."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The title recommends Fenwick, consistent with its 4 / 4 and preferred status."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "There is no ONS context for the vendor assessment."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The selection headline has no ONS designation."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle states the measure, scale, time and UK pilot scope."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "There is no architecture diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS exhibit title."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark heading and dark gray subtitle contrast on white."
@@ -689,25 +437,9 @@
         "answer": "yes",
         "evidence": "The headline uses the Fenwick name displayed in the first card."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All card labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Neither vendor name requires shortening."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "Ratings use circles with no bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No UK government chart context appears."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The labels use familiar terms, with no technical shorthand."
       },
       "label-contrast": {
         "answer": "yes",
@@ -728,10 +460,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Strengths and Concerns serve as lead-ins."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The cards show no GOV.UK styling."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -757,17 +485,9 @@
         "answer": "yes",
         "evidence": "The words describe each vendor's standing."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "The plain footer text has no GOV.UK tag treatment."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Black wording supplies both statuses independently of color."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "No Carbon-style tags are present."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -803,34 +523,6 @@
         "answer": "yes",
         "evidence": "The preferred card appears first."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The navy recommendation headline is prominent above both vendors."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "It recommends Fenwick for the pilot, matching the first card."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The decision display has no ONS context."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The pilot heading has no ONS chart designation."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle specifies UK, May 2026 and an overall accuracy and recovery measure."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The display contains assessments without C4 architecture."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS reporting subject."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy title and slate subtitle contrast on pale blue-gray."
@@ -843,25 +535,9 @@
         "answer": "yes",
         "evidence": "Fenwick consistently names the preferred vendor in title and card."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The labels and score numerals are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The two vendor names fit intact."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The ratings use circle marks without bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The UK pilot scope carries no government chart attribution."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The vendor labels use full ordinary words."
       },
       "label-contrast": {
         "answer": "yes",
@@ -882,10 +558,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Strengths and Concerns introduce the relevant bullets."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "No GOV.UK list context is visible."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -911,17 +583,9 @@
         "answer": "yes",
         "evidence": "The written statuses name pilot preference and reserve finalist."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "The plain navy footer words have no GOV.UK badge styling."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The text states the status without relying on fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "No Carbon-style status footer is used."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -932,5 +596,414 @@
         "evidence": "Dark navy status words contrast with blue-gray."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:e6b7c124dcefa5b8f8443ac516ab9f450e9eb3b12f195400c6bb2c75f798f6fa",
+    "consulting": "sha256:8b18fe8e524e302be8e6c3280de60c83e02c46ac4463f3f05367325aa574abfc",
+    "editorial": "sha256:b6f0bc7083a1bbdfc2822ae7c8f8d7aea1b42dd8cd92a232c1c9d184e0c132f6",
+    "midnight": "sha256:3bf639db7720be5e75bdde9666be368603bc5fa07878d48b50273a90da69f778",
+    "neutral": "sha256:344ec5d13195801034e264af3f7ec1fc6519787bd0e07b1dd788fb445b05c162",
+    "technical": "sha256:0ad3f044580bb2cda01a608db244f855d9ba286d23cb178266df3f5e11c8d3a4"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:a65757c8eac8d50acbaa09973da5ee9f8e01a73a69232b5906c63fe0d00b2000",
+      "freshHash": "sha256:e6b7c124dcefa5b8f8443ac516ab9f450e9eb3b12f195400c6bb2c75f798f6fa",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 9
+    },
+    "consulting": {
+      "judgedHash": "sha256:cd68ab44166e6a34e8ac4dbddc392f23999874f90096f57613dfd8b49060174b",
+      "freshHash": "sha256:8b18fe8e524e302be8e6c3280de60c83e02c46ac4463f3f05367325aa574abfc",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 10
+    },
+    "editorial": {
+      "judgedHash": "sha256:b6f0bc7083a1bbdfc2822ae7c8f8d7aea1b42dd8cd92a232c1c9d184e0c132f6",
+      "freshHash": "sha256:b6f0bc7083a1bbdfc2822ae7c8f8d7aea1b42dd8cd92a232c1c9d184e0c132f6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:3bf639db7720be5e75bdde9666be368603bc5fa07878d48b50273a90da69f778",
+      "freshHash": "sha256:3bf639db7720be5e75bdde9666be368603bc5fa07878d48b50273a90da69f778",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:344ec5d13195801034e264af3f7ec1fc6519787bd0e07b1dd788fb445b05c162",
+      "freshHash": "sha256:344ec5d13195801034e264af3f7ec1fc6519787bd0e07b1dd788fb445b05c162",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:0ad3f044580bb2cda01a608db244f855d9ba286d23cb178266df3f5e11c8d3a4",
+      "freshHash": "sha256:0ad3f044580bb2cda01a608db244f855d9ba286d23cb178266df3f5e11c8d3a4",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:9b127fc70d8cfdeffd49a901b49ac14292fd31537e4134eca59f6d703e6ef916",
+      "checklist": "sha256:9e3feaee3ed545872783b6d7e6d94605ed7fdd45e9d9c63af045fb0070f00509",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The bold recommendation heads both cards."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The title names Fenwick as the recommended pilot vendor."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The vendor decision has no ONS styling context."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "There is no ONS designation for the heading."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle gives UK, May 2026, accuracy and recovery, and 0–4 overall."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "There is no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "This shortlist has no IBCS reporting title."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Names and section labels are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Both company names fit in full."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "UK states the pilot scope without identifying a government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The vendor names and findings use ordinary wording."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "No GOV.UK list styling is indicated."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "The statuses are plain text without GOV.UK badge styling."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "The flat footer labels are not Carbon tags."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold exhibit title sits over the subtitle."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The recommendation for Fenwick matches the higher score and pilot preference."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The procurement exhibit has no ONS context."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The decision headline has no ONS designation."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle gives the UK pilot, May 2026 and the overall accuracy and recovery scale."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The exhibit shows vendor cards without architecture."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The heading concerns procurement without IBCS context."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All card labels read horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Neither vendor name is very long."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "There is no UK government chart attribution."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "There is no specialized shorthand in the labels."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The custom cards have no GOV.UK list context."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "There are no GOV.UK badges."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "No Carbon tags appear."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The title appears at the upper left above the shortlist."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The title states the panel's Fenwick recommendation."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "There is no ONS context for the recommendation."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The cream exhibit shows no ONS chart designation."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The brown subtitle gives pilot geography, May 2026 and the score criteria and scale."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "No C4 diagram appears."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "No IBCS reporting measures appear."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Vendor, section and status labels are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The vendor names fit without truncation."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The geographic scope is UK without a government chart designation."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The assessment uses plain vendor terms."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "No GOV.UK bullet style is indicated."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "The plain statuses have no GOV.UK badge style."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "The unboxed statuses have no Carbon tag treatment."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A prominent white recommendation appears above the cards."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "It names Fenwick for the pilot, matching the preferred card."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The dark decision exhibit has no ONS context."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "There is no ONS style indicated for the heading."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The blue-gray subtitle names the criteria, scale, UK scope and May 2026."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The panels show a selection decision outside C4 diagrams."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no IBCS reporting context."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The card labels all read horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Both vendor names fit a single line."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The UK pilot is shown without government chart cues."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The list labels use ordinary assessment terms."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "There are no GOV.UK list cues."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "The white text is unboxed without GOV.UK tag treatment."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "The cards show no Carbon tag group."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The bold recommendation has a title position above the cards."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The title recommends Fenwick, consistent with its 4 / 4 and preferred status."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "There is no ONS context for the vendor assessment."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The selection headline has no ONS designation."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle states the measure, scale, time and UK pilot scope."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "There is no architecture diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS exhibit title."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All card labels are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Neither vendor name requires shortening."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No UK government chart context appears."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The labels use familiar terms, with no technical shorthand."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The cards show no GOV.UK styling."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "The plain footer text has no GOV.UK tag treatment."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "No Carbon-style tags are present."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The navy recommendation headline is prominent above both vendors."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "It recommends Fenwick for the pilot, matching the first card."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The decision display has no ONS context."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The pilot heading has no ONS chart designation."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle specifies UK, May 2026 and an overall accuracy and recovery measure."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The display contains assessments without C4 architecture."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS reporting subject."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The labels and score numerals are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The two vendor names fit intact."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The UK pilot scope carries no government chart attribution."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The vendor labels use full ordinary words."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "No GOV.UK list context is visible."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "The plain navy footer words have no GOV.UK badge styling."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "No Carbon-style status footer is used."
+          }
+        }
+      }
+    }
+  ]
 }

@@ -35,6 +35,7 @@
     {
       "id": "location-map-not-colour-only",
       "rule": "Where marker types mean categories, does each type differ by shape, pattern or label as well as colour, with every type named in the key?",
+      "when": "several marker types",
       "source": {
         "id": "W3R-SHOW-GOVUK-MAPS",
         "section": "Map accessibility / Colour (\"Do not use colour as the only way to show differences on a map. Use patterns, shapes or clear labels alongside colour\")"
@@ -53,6 +54,7 @@
     {
       "id": "location-map-legend-order",
       "rule": "Does the key list the most important marker type first?",
+      "when": "several marker types",
       "source": {
         "id": "W3R-SHOW-GOVUK-MAPS",
         "section": "Elements of a map / Legend (\"Organise the legend from the most important data to the least important\")"
@@ -62,6 +64,7 @@
     {
       "id": "location-map-inset",
       "rule": "When sites crowd a small area or lie outside the main view, are they shown in an inset named for the area it shows?",
+      "when": "crowded or outlying sites",
       "source": {
         "id": "W3R-SHOW-GSS-MAPS",
         "section": "Insets, p. 7 (\"Use an inset to distinguish small areas, or to highlight details for a particular region or provide context.\")"
@@ -71,6 +74,7 @@
     {
       "id": "location-map-traceable-label",
       "rule": "If a crowded site’s label is moved off its marker, can the reader trace it back by a leader or a matching number?",
+      "when": "a label moved off its marker",
       "source": {
         "id": "W3-CS-LOCATIONS-NPS",
         "section": "Convention informed by the national parks research map, p. 4"

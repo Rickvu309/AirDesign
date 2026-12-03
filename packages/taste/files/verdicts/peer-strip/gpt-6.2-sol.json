@@ -1,7 +1,7 @@
 {
   "block": "peer-strip",
   "definition": "sha256:9a27f027f9c5f57ea84e0b9c223904a05e1e0296037b5351bfc94f0bc3f020ee",
-  "checklist": "sha256:927b284122a03a62dbb475dcb76534736ed30e6ff8ad9899b7ed551ca83b1073",
+  "checklist": "sha256:608b873249582482279c0a68b39c99df94c619def0c6fd546d28b9c2a7be19dd",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -37,25 +37,9 @@
         "answer": "yes",
         "evidence": "The headline and the blue mark both say North hub, and the metric line repeats on-time dispatch."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The values and hub names above and below the line are set horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The hub names are short and fully spelled out."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The chart uses dots and a benchmark tick on one track with no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The category labels, including West hub, have sans-serif letterforms."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "All hub and benchmark names use full words, and the subheading carries the conventional % and Q3 notation."
       },
       "label-contrast": {
         "answer": "yes",
@@ -91,25 +75,9 @@
         "answer": "yes",
         "evidence": "North hub appears verbatim in the headline and on the selected mark."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The two label rows read left to right, including the target under the track."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Each hub name comprises a direction and the word hub, with enough room for the full name."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "A shared line carries circular position markers and a vertical tick, with no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The dark gray West, South and East labels are set in sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The marks use full names, and the heading uses ordinary quarter and percent notation."
       },
       "label-contrast": {
         "answer": "yes",
@@ -145,25 +113,9 @@
         "answer": "yes",
         "evidence": "North hub and on-time dispatch retain their headline wording in the mark label and metric header."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The warm gray peer labels and rust focal label all sit on horizontal baselines."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The short directional hub names fit with their numbers in full."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The exhibit has a thin track with dots and a perpendicular benchmark tick in place of bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The hub labels have plain sans-serif strokes, visible in labels such as East hub."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The plot spells out Service target and all four hub names, with standard % and Q3 in the heading."
       },
       "label-contrast": {
         "answer": "yes",
@@ -199,25 +151,9 @@
         "answer": "yes",
         "evidence": "The blue headline names North hub using the same words as the rightmost blue label."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "North hub, Service target and all peer labels read horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The compact hub categories fit without clipping or abbreviation."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The dark track locates dots and one tick and shows no horizontal data bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The light gray category text uses sans-serif forms."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Hub names and the target are written out, while Q3 and % serve as standard period and unit notation."
       },
       "label-contrast": {
         "answer": "yes",
@@ -253,25 +189,9 @@
         "answer": "yes",
         "evidence": "North hub in the title matches the blue point label, and on-time dispatch matches the metric line."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All five names with values are written horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "West hub, South hub, East hub and North hub are concise and visibly complete."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Positions are shown with individual marks on one track, so there are no bar label boxes."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The directional hub labels use unadorned sans-serif lettering."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Every named mark uses complete words, with only standard unit and quarter notation in the descriptor."
       },
       "label-contrast": {
         "answer": "yes",
@@ -307,30 +227,183 @@
         "answer": "yes",
         "evidence": "The exhibit title and the focal point use North hub, and the header uses the same on-time dispatch wording as the title."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All chart names and their values are horizontal on the blue-gray slide."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The full directional hub labels fit in their allotted space."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The strip uses circles and a cross-track tick without horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The category typography is sans serif, as seen in South hub · 87."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The hub and benchmark terms are fully spelled out. Q3 and % are conventional notation in the common heading."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Deep blue, dark slate and navy text are legible on the pale blue-gray background."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:411a8c8aa48895adfeb444a4c25e25e70ee1566ff28f0ac4f57d7ece7a983fcc",
+    "consulting": "sha256:37cf7761702a0f4dc766729cf7ff30ac39dba849230d1b04765be269bdefb56d",
+    "editorial": "sha256:c438a04cba7e5eaf6ae0f7ade42853174a6c43503b072f3e81cdbddaf56a992c",
+    "midnight": "sha256:c1bd4f0883d1265e5de915366a9b1c41fa9d438b4af3b3f31004e7b59877b53d",
+    "neutral": "sha256:cf2aebce3645c2ee8600024243f9d7ff690b3d1ba575e823f0848b19be750d05",
+    "technical": "sha256:bbad3a0eadbd9c3200fb9eacb6bed4543d09f828f2dcf44dfb538d2c0a3c5bef"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:411a8c8aa48895adfeb444a4c25e25e70ee1566ff28f0ac4f57d7ece7a983fcc",
+      "freshHash": "sha256:411a8c8aa48895adfeb444a4c25e25e70ee1566ff28f0ac4f57d7ece7a983fcc",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:37cf7761702a0f4dc766729cf7ff30ac39dba849230d1b04765be269bdefb56d",
+      "freshHash": "sha256:37cf7761702a0f4dc766729cf7ff30ac39dba849230d1b04765be269bdefb56d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:c438a04cba7e5eaf6ae0f7ade42853174a6c43503b072f3e81cdbddaf56a992c",
+      "freshHash": "sha256:c438a04cba7e5eaf6ae0f7ade42853174a6c43503b072f3e81cdbddaf56a992c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:c1bd4f0883d1265e5de915366a9b1c41fa9d438b4af3b3f31004e7b59877b53d",
+      "freshHash": "sha256:c1bd4f0883d1265e5de915366a9b1c41fa9d438b4af3b3f31004e7b59877b53d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:cf2aebce3645c2ee8600024243f9d7ff690b3d1ba575e823f0848b19be750d05",
+      "freshHash": "sha256:cf2aebce3645c2ee8600024243f9d7ff690b3d1ba575e823f0848b19be750d05",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:bbad3a0eadbd9c3200fb9eacb6bed4543d09f828f2dcf44dfb538d2c0a3c5bef",
+      "freshHash": "sha256:bbad3a0eadbd9c3200fb9eacb6bed4543d09f828f2dcf44dfb538d2c0a3c5bef",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:9a27f027f9c5f57ea84e0b9c223904a05e1e0296037b5351bfc94f0bc3f020ee",
+      "checklist": "sha256:927b284122a03a62dbb475dcb76534736ed30e6ff8ad9899b7ed551ca83b1073",
+      "date": "2026-12-01",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The values and hub names above and below the line are set horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The hub names are short and fully spelled out."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The category labels, including West hub, have sans-serif letterforms."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "All hub and benchmark names use full words, and the subheading carries the conventional % and Q3 notation."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The two label rows read left to right, including the target under the track."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Each hub name comprises a direction and the word hub, with enough room for the full name."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The dark gray West, South and East labels are set in sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The marks use full names, and the heading uses ordinary quarter and percent notation."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The warm gray peer labels and rust focal label all sit on horizontal baselines."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The short directional hub names fit with their numbers in full."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The hub labels have plain sans-serif strokes, visible in labels such as East hub."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The plot spells out Service target and all four hub names, with standard % and Q3 in the heading."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "North hub, Service target and all peer labels read horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The compact hub categories fit without clipping or abbreviation."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The light gray category text uses sans-serif forms."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Hub names and the target are written out, while Q3 and % serve as standard period and unit notation."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All five names with values are written horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "West hub, South hub, East hub and North hub are concise and visibly complete."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The directional hub labels use unadorned sans-serif lettering."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Every named mark uses complete words, with only standard unit and quarter notation in the descriptor."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All chart names and their values are horizontal on the blue-gray slide."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The full directional hub labels fit in their allotted space."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The category typography is sans serif, as seen in South hub · 87."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The hub and benchmark terms are fully spelled out. Q3 and % are conventional notation in the common heading."
+          }
+        }
+      }
+    }
+  ]
 }

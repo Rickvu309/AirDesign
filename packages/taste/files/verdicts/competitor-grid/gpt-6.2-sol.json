@@ -1,7 +1,7 @@
 {
   "block": "competitor-grid",
   "definition": "sha256:d696a35165fc17aacbbf53def4aa9ba22ab8d05db3155036205bef8d7353bd03",
-  "checklist": "sha256:9c1220feb96d4ec4763dd5b9da84b19d6588017191bccbccf10c805ff298353a",
+  "checklist": "sha256:eeb09c245a593acd9253c44d11431bf3669b5b74eb88c184273fcc69c0a2c2d0",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -45,53 +45,17 @@
         "answer": "yes",
         "evidence": "The key uses plain terms Yes, Partly, No and Not known."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All table and key labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No company label needs shortening."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars appear."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "This is a commercial grid without government chart context."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "EU and US are conventional region labels."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark company names and blue-gray headings contrast against pale backgrounds."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The company comparison has no government demo context."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The exhibit has no IBCS table designation."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The customer counts are plain integers in a commercial table."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimal values occur."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Fine rules separate the populated company rows."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Tailspin has a keyed dash, on a grid without Urban Institute context."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -101,10 +65,6 @@
         "answer": "yes",
         "evidence": "The circles and unknown dash require decoding by the key."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "The grid compares companies and attributes without a single IBCS series."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No mark is part of a stack."
@@ -112,10 +72,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The key sits directly on white."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "The symbol key has no ONS context."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -163,53 +119,17 @@
         "answer": "yes",
         "evidence": "The key spells out the four states in everyday words."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Headers, names and key entries are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All company and attribute labels fit at full length."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The marks are circles with no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The table does not identify a government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Its region abbreviations are conventional."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Gray headers and navy names contrast on white or gray."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "No UK government demonstration context is shown."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "No IBCS table framing appears."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "This competitor display has no government data context."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No values need a decimal leading zero."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Rules separate the five actual rows."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "The missing count is a keyed dash on a commercial grid."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -219,10 +139,6 @@
         "answer": "yes",
         "evidence": "A key is useful for decoding partially filled and open circles."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a multi-attribute grid without a single plotted series."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "The circle fills are not stacks."
@@ -230,10 +146,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "No enclosing box appears around the key."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "The key has no ONS designation."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -281,53 +193,17 @@
         "answer": "yes",
         "evidence": "Yes, Partly, No and Not known use plain descriptions."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels read horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "None of the company names is unusually long."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no horizontal bar marks."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No government chart context is visible."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "EU and US are ordinary geographic initialisms."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Brown headings and near-black company names contrast with cream."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "This sales comparison is not a UK government demonstration."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "No IBCS text table context is present."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "Customer counts have no government demo context."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "Numbers are whole customer counts."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Fine rules provide separation without any spacer rows."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Tailspin's dash is defined, with no Urban Institute indication."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -337,10 +213,6 @@
         "answer": "yes",
         "evidence": "The key gives meanings for four repeated marks that are not directly labelled."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "No one-series IBCS chart appears."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "The circles are individual status marks."
@@ -348,10 +220,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The key is unenclosed on off-white."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "The cream competitor key has no ONS context."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -399,53 +267,17 @@
         "answer": "yes",
         "evidence": "The key expressly names Yes, Partly, No and Not known."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The grid labels, company names and key are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Every company name fits intact."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars accompany the labels."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "There is no UK government chart designation."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The only abbreviated region labels are commonplace EU and US."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White company names and light blue-gray headings contrast on navy."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The comparison is not a government demonstration."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The dark commercial grid has no IBCS text-table context."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The customer counts are not UK government demo figures."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "There are no decimal entries."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Rules separate populated rows without empty rows or columns."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "The missing count is a keyed unknown in a commercial grid."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -455,10 +287,6 @@
         "answer": "yes",
         "evidence": "The key explains status patterns not spelled out inside cells."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "Multiple attributes and companies are shown, not a single IBCS series."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stack is drawn."
@@ -466,10 +294,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The key sits freely on dark navy."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "There is no ONS key context."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -517,53 +341,17 @@
         "answer": "yes",
         "evidence": "The key uses ordinary status words, including Not known."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The full grid uses horizontal labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Company names are short and all shown in full."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars are visible."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "There is no government-chart context."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The geographic abbreviations are standard."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Gray column labels and dark company names contrast on white or pale gray."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "No UK government demonstration is identified."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The table has no IBCS text-column context."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The customer count is not presented as UK government sample data."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimals appear."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "The rows are separated by fine gray lines."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "The Tailspin dash is explicitly keyed without Urban Institute context."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -573,10 +361,6 @@
         "answer": "yes",
         "evidence": "The status key translates the fills and the dash that carry meaning in the table."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "There is no single-series IBCS chart."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "The marks do not stack."
@@ -584,10 +368,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The key sits in open white space above the table."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "There is no visible ONS key treatment."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -635,53 +415,17 @@
         "answer": "yes",
         "evidence": "The key defines the statuses using familiar words."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The text runs horizontally throughout."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All company labels fit unshortened."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars are shown."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The competitor display has no UK government chart attribution."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The region names use established EU and US abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate headers and dark names stand out on light blue-gray."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The customer table has no UK government demo context."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "No IBCS text table appears."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "These are whole commercial customer counts."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimals are printed."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Fine lines and padding separate all five populated rows."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "The unknown count uses a keyed dash outside Urban Institute context."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -691,10 +435,6 @@
         "answer": "yes",
         "evidence": "The repeated patterns and dash need the concise key to name their status."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "The grid has several attributes and no one-series IBCS plot."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No segments form a stack."
@@ -702,10 +442,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "No frame surrounds the key."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "The key is not presented as ONS style."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -716,5 +452,342 @@
         "evidence": "The slate key labels contrast against the pale blue-gray slide."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:01b1024e2fb9bd39b02c8f1ae08f69dfca311a6c8ae2a20d17f9d775671f4a58",
+    "consulting": "sha256:6d1f3b990c610f40859b946448d73c3b17fc7c1faae0ceab2abd745ce463b3d2",
+    "editorial": "sha256:b00d715a30afc0e47fe5cb4c55f70a1585f4326c506486b673027f099e48a2c5",
+    "midnight": "sha256:525cac58fee79b1967dac09b6be8c2a3220a82b6b2976a4d47dd962903593296",
+    "neutral": "sha256:008e1404943feab6aaf68584676775fd7e8374f897dad9649529e9348b0b1735",
+    "technical": "sha256:4b48aea093ccf27eab1d9c021da0c98bb28226f9afaa76e590c8e02cdbcdf9cf"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:41a8e9bcb71125400a0c75da69fa0ac9bec3c28daa326703225062a331dc22d5",
+      "freshHash": "sha256:01b1024e2fb9bd39b02c8f1ae08f69dfca311a6c8ae2a20d17f9d775671f4a58",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 14
+    },
+    "consulting": {
+      "judgedHash": "sha256:2b5947e3050c270856c50b6bcacf88dca7568504a942c8a837aca3dfd747520e",
+      "freshHash": "sha256:6d1f3b990c610f40859b946448d73c3b17fc7c1faae0ceab2abd745ce463b3d2",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 16
+    },
+    "editorial": {
+      "judgedHash": "sha256:03c5d521bc239e312c375dfc7c9a09e81eaaf55cdd56eb4d412362371d62ec65",
+      "freshHash": "sha256:b00d715a30afc0e47fe5cb4c55f70a1585f4326c506486b673027f099e48a2c5",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 21
+    },
+    "midnight": {
+      "judgedHash": "sha256:3448e1d71d4093ab3aea74505800e3fc1813f0485f7b6f63018e858c4494c227",
+      "freshHash": "sha256:525cac58fee79b1967dac09b6be8c2a3220a82b6b2976a4d47dd962903593296",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00014467592592592592,
+      "maxChannelDelta": 26
+    },
+    "neutral": {
+      "judgedHash": "sha256:23f005fc155865af4c914528eb0c1179d0f3a8debcc1215d4344411be5d5f0b8",
+      "freshHash": "sha256:008e1404943feab6aaf68584676775fd7e8374f897dad9649529e9348b0b1735",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 22
+    },
+    "technical": {
+      "judgedHash": "sha256:4b48aea093ccf27eab1d9c021da0c98bb28226f9afaa76e590c8e02cdbcdf9cf",
+      "freshHash": "sha256:4b48aea093ccf27eab1d9c021da0c98bb28226f9afaa76e590c8e02cdbcdf9cf",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:d696a35165fc17aacbbf53def4aa9ba22ab8d05db3155036205bef8d7353bd03",
+      "checklist": "sha256:9c1220feb96d4ec4763dd5b9da84b19d6588017191bccbccf10c805ff298353a",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All table and key labels are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No company label needs shortening."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "This is a commercial grid without government chart context."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "EU and US are conventional region labels."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The company comparison has no government demo context."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no IBCS table designation."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The customer counts are plain integers in a commercial table."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimal values occur."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Tailspin has a keyed dash, on a grid without Urban Institute context."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "The grid compares companies and attributes without a single IBCS series."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "The symbol key has no ONS context."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Headers, names and key entries are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All company and attribute labels fit at full length."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The table does not identify a government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Its region abbreviations are conventional."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "No UK government demonstration context is shown."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "No IBCS table framing appears."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "This competitor display has no government data context."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No values need a decimal leading zero."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "The missing count is a keyed dash on a commercial grid."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a multi-attribute grid without a single plotted series."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "The key has no ONS designation."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels read horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "None of the company names is unusually long."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No government chart context is visible."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "EU and US are ordinary geographic initialisms."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "This sales comparison is not a UK government demonstration."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "No IBCS text table context is present."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "Customer counts have no government demo context."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "Numbers are whole customer counts."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Tailspin's dash is defined, with no Urban Institute indication."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "No one-series IBCS chart appears."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "The cream competitor key has no ONS context."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The grid labels, company names and key are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Every company name fits intact."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "There is no UK government chart designation."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The only abbreviated region labels are commonplace EU and US."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The comparison is not a government demonstration."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The dark commercial grid has no IBCS text-table context."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The customer counts are not UK government demo figures."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "There are no decimal entries."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "The missing count is a keyed unknown in a commercial grid."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "Multiple attributes and companies are shown, not a single IBCS series."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "There is no ONS key context."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The full grid uses horizontal labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Company names are short and all shown in full."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "There is no government-chart context."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The geographic abbreviations are standard."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "No UK government demonstration is identified."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The table has no IBCS text-column context."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The customer count is not presented as UK government sample data."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimals appear."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "The Tailspin dash is explicitly keyed without Urban Institute context."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "There is no single-series IBCS chart."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "There is no visible ONS key treatment."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The text runs horizontally throughout."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All company labels fit unshortened."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The competitor display has no UK government chart attribution."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The region names use established EU and US abbreviations."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The customer table has no UK government demo context."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "No IBCS text table appears."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "These are whole commercial customer counts."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimals are printed."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "The unknown count uses a keyed dash outside Urban Institute context."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "The grid has several attributes and no one-series IBCS plot."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "The key is not presented as ONS style."
+          }
+        }
+      }
+    }
+  ]
 }

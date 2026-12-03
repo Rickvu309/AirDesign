@@ -1,7 +1,7 @@
 {
   "block": "butterfly",
   "definition": "sha256:a2a7391cad150d9edeb5cf6a626ba613fda6ac89f2a9189d846c879c1e796b06",
-  "checklist": "sha256:a4f38384b94efe1061a2f242e61231c8eee1c5fba199f331b32373e145137cda",
+  "checklist": "sha256:61821906ebfa4d91139059fcf0fb00a7dc466fb4a216e64ea72a974a4a2f5b57",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -65,41 +65,9 @@
         "answer": "yes",
         "evidence": "Category labels all end at the same right edge, x=378"
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart (Titanic data); labels are sans serif anyway"
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure and no abbreviations are used in the labels"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black labels on white, well above 4.5:1"
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Left-half values 31%, 23%, 42%, 5% sit left of their bar ends and right-half values 10%, 10%, 29%, 50% sit right of theirs"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical columns in this block"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not a line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values; the left half is a share drawn leftwards, labelled without a sign"
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "All labels are whole percentages of at most two digits"
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -113,49 +81,17 @@
         "answer": "yes",
         "evidence": "Title states the finding: females spread across passenger classes, males clustered in crew and third class, which the bars show (males 50% crew, 29% third)"
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart (title is 14 words anyway)"
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle names the measure (share of each sex) and the population (people aboard the Titanic by ticket class or crew status); no geography needed and the event fixes the period"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS financial exhibit"
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title and slate subtitle on white, both above 4.5:1"
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit (a source line is shown anyway below the chart)"
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names the British Board of Trade inquiry (1912) and the Titanic table in R datasets"
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart (source does sit below the chart)"
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart (text is left-aligned at x=120 anyway)"
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -219,41 +155,9 @@
         "answer": "yes",
         "evidence": "Category labels share a right edge at x=378"
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure; no abbreviations"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black labels on white"
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Left values sit left of the blue bar ends and right values sit right of the navy bar ends"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical columns"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not a line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values"
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Whole percentages of at most two digits"
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -267,49 +171,17 @@
         "answer": "yes",
         "evidence": "Title states the finding that the bars show (males 50% crew, 29% third class; females spread 31/23/42/5)"
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle names the measure (share of each sex) and population (people aboard the Titanic by ticket class or crew status)"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS financial exhibit"
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy title and mid-grey subtitle on white, grey about 5.7:1"
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit"
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -373,41 +245,9 @@
         "answer": "yes",
         "evidence": "Category labels end at the same right edge x=378"
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure; no abbreviations"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black labels on cream background"
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Left values left of rust bar ends, right values right of green bar ends"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical columns"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not a line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values"
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Whole percentages, two digits at most"
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -421,49 +261,17 @@
         "answer": "yes",
         "evidence": "Title states the finding visible in the bars"
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure (share of each sex) and population (people aboard the Titanic by class or crew status)"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS financial exhibit"
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title, warm grey subtitle (about 5.5:1) on cream"
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit"
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names the British Board of Trade inquiry (1912) and Titanic table in R datasets"
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -527,41 +335,9 @@
         "answer": "yes",
         "evidence": "Right edges aligned at x=378"
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure; no abbreviations"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White labels on dark navy, above 12:1"
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Left values left of blue bar ends, right values right of teal bar ends"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical columns"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not a line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values"
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Whole percentages of at most two digits"
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -575,49 +351,17 @@
         "answer": "yes",
         "evidence": "Title states the finding the bars show"
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle names the measure (share of each sex) and the population (Titanic by ticket class or crew status)"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS financial exhibit"
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White title and light blue-grey subtitle on dark navy, both well above 4.5:1"
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit"
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -681,41 +425,9 @@
         "answer": "yes",
         "evidence": "Right edges aligned at x=378"
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure; no abbreviations"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black labels on white"
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Left values sit left of blue bar ends, right values right of teal bar ends"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical columns"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not a line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values"
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Whole percentages, at most two digits"
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -729,49 +441,17 @@
         "answer": "yes",
         "evidence": "Title states the finding shown by the bars"
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle names measure (share of each sex) and population (Titanic by ticket class or crew status)"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS financial exhibit"
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title, mid-grey subtitle about 5.7:1 on white"
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit"
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -835,41 +515,9 @@
         "answer": "yes",
         "evidence": "Right edges aligned at x=378"
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure in the rule's sense and no abbreviations in labels"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black labels on near-white"
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Left values left of blue bar ends, right values right of teal bar ends"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical columns"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not a line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values"
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Whole percentages, at most two digits"
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -883,54 +531,479 @@
         "answer": "yes",
         "evidence": "Title states the finding the bars show"
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle names measure (share of each sex) and population (Titanic by ticket class or crew status)"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS financial exhibit"
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy title and slate subtitle on near-white, above 4.5:1"
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit"
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
       },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate source text on near-white, above 7:1"
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:5069d2ef11917d8dfeae68cf1529150e5301936428be7ad8c7936134712f1b1e",
+    "consulting": "sha256:4a9b4ab54dd21fb535a28c51d6923c2e6e96e5f6622fb7b5b5ac3ba1f7a3a58c",
+    "editorial": "sha256:9a4ead90a10ba6b5afd1b330128e70797748a9dce04eb62aabef37f3d09e43a0",
+    "midnight": "sha256:241f088ae830ec3feae741005acfa76562795980629bd2734f34f9bf88b8a262",
+    "neutral": "sha256:82eee5b539e31b5c1a80d200ab5423c45a6b422b0547e809b476d7b5d9c0a91c",
+    "technical": "sha256:e6be131c3d2d1e6ed91cee1c4471676e60cbf7c343569415ec9e80400c1227b5"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:5069d2ef11917d8dfeae68cf1529150e5301936428be7ad8c7936134712f1b1e",
+      "freshHash": "sha256:5069d2ef11917d8dfeae68cf1529150e5301936428be7ad8c7936134712f1b1e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:4a9b4ab54dd21fb535a28c51d6923c2e6e96e5f6622fb7b5b5ac3ba1f7a3a58c",
+      "freshHash": "sha256:4a9b4ab54dd21fb535a28c51d6923c2e6e96e5f6622fb7b5b5ac3ba1f7a3a58c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:9a4ead90a10ba6b5afd1b330128e70797748a9dce04eb62aabef37f3d09e43a0",
+      "freshHash": "sha256:9a4ead90a10ba6b5afd1b330128e70797748a9dce04eb62aabef37f3d09e43a0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:241f088ae830ec3feae741005acfa76562795980629bd2734f34f9bf88b8a262",
+      "freshHash": "sha256:241f088ae830ec3feae741005acfa76562795980629bd2734f34f9bf88b8a262",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:82eee5b539e31b5c1a80d200ab5423c45a6b422b0547e809b476d7b5d9c0a91c",
+      "freshHash": "sha256:82eee5b539e31b5c1a80d200ab5423c45a6b422b0547e809b476d7b5d9c0a91c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:e6be131c3d2d1e6ed91cee1c4471676e60cbf7c343569415ec9e80400c1227b5",
+      "freshHash": "sha256:e6be131c3d2d1e6ed91cee1c4471676e60cbf7c343569415ec9e80400c1227b5",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:a2a7391cad150d9edeb5cf6a626ba613fda6ac89f2a9189d846c879c1e796b06",
+      "checklist": "sha256:a4f38384b94efe1061a2f242e61231c8eee1c5fba199f331b32373e145137cda",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart (Titanic data); labels are sans serif anyway"
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure and no abbreviations are used in the labels"
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Left-half values 31%, 23%, 42%, 5% sit left of their bar ends and right-half values 10%, 10%, 29%, 50% sit right of theirs"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns in this block"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not a line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values; the left half is a share drawn leftwards, labelled without a sign"
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "All labels are whole percentages of at most two digits"
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart (title is 14 words anyway)"
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS financial exhibit"
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit (a source line is shown anyway below the chart)"
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart (source does sit below the chart)"
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart (text is left-aligned at x=120 anyway)"
+          }
+        },
+        "consulting": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure; no abbreviations"
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Left values sit left of the blue bar ends and right values sit right of the navy bar ends"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not a line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values"
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Whole percentages of at most two digits"
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS financial exhibit"
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit"
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          }
+        },
+        "editorial": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure; no abbreviations"
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Left values left of rust bar ends, right values right of green bar ends"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not a line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values"
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Whole percentages, two digits at most"
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS financial exhibit"
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit"
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          }
+        },
+        "midnight": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure; no abbreviations"
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Left values left of blue bar ends, right values right of teal bar ends"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not a line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values"
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Whole percentages of at most two digits"
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS financial exhibit"
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit"
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          }
+        },
+        "neutral": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure; no abbreviations"
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Left values sit left of blue bar ends, right values right of teal bar ends"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not a line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values"
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Whole percentages, at most two digits"
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS financial exhibit"
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit"
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          }
+        },
+        "technical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure in the rule's sense and no abbreviations in labels"
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Left values left of blue bar ends, right values right of teal bar ends"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not a line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values"
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Whole percentages, at most two digits"
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS financial exhibit"
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit"
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          }
+        }
+      }
+    }
+  ]
 }

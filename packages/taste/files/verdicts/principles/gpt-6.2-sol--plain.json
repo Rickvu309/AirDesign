@@ -2,7 +2,7 @@
   "block": "principles",
   "variant": "plain",
   "definition": "sha256:b6878ada46f3efa001b8d69aa85e5d9d6e0600f143d2529c6059bb22ec2657bf",
-  "checklist": "sha256:da61b3d0cf9b6fa7cb771200abcf9c5f5aef11b11f739f2aa7d58bb9afb2e79f",
+  "checklist": "sha256:9dadf5e83685b5b33f55f591bf6804aa2122364bd4adf80eecf623dd62a89cac",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -188,6 +188,58 @@
         "answer": "yes",
         "evidence": "Dark navy headlines stand out on the cool, very light grey field."
       }
+    }
+  },
+  "images": {
+    "clinical": "sha256:ecb3e8cc5c00d684b0d07365ac52d36835da03aea6fecee6f151e4c9d26309a9",
+    "consulting": "sha256:26a44766295069827aec398ffbdaf8d0a55397092e0b187de0cfc93b8706cfdd",
+    "editorial": "sha256:d82299c0853bfccde26d8b19488260e1317bb5ca5d456ebe125902d3965e13b8",
+    "midnight": "sha256:6251e03776f5a0f28b885273aa3cfa261f0c1727dc8ba55f17d106b230d5bfed",
+    "neutral": "sha256:6175e024803b244e10981bff54c92cda6e65a09a0aa13a619a8b06ab94b37d36",
+    "technical": "sha256:81b645a8f256b5d63ec38ef5491eb071565fc1b86b787b97a9fddf02eb2076e7"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:0016da4db97f33f539d56f8c1ab437773c1b75d6c4d711a93ce66c005594e26a",
+      "freshHash": "sha256:ecb3e8cc5c00d684b0d07365ac52d36835da03aea6fecee6f151e4c9d26309a9",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 13
+    },
+    "consulting": {
+      "judgedHash": "sha256:72827e52f40ff893dffa158654446305fc34490b473c696b438992a9e76b7ed4",
+      "freshHash": "sha256:26a44766295069827aec398ffbdaf8d0a55397092e0b187de0cfc93b8706cfdd",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 14
+    },
+    "editorial": {
+      "judgedHash": "sha256:16021b99c38c7ca17eb6e7aaaaa9532058b3f478813b49b9d59c6ce9c11f99f0",
+      "freshHash": "sha256:d82299c0853bfccde26d8b19488260e1317bb5ca5d456ebe125902d3965e13b8",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 21
+    },
+    "midnight": {
+      "judgedHash": "sha256:249fd07473d0a94fc22eacddc96a894c90cc8375b5ca0ba836bac416e0b0f846",
+      "freshHash": "sha256:6251e03776f5a0f28b885273aa3cfa261f0c1727dc8ba55f17d106b230d5bfed",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 18
+    },
+    "neutral": {
+      "judgedHash": "sha256:a927c1a302136247d4f5ce28bbc3fe581d5a99ca87103b520f5a3021282e018f",
+      "freshHash": "sha256:6175e024803b244e10981bff54c92cda6e65a09a0aa13a619a8b06ab94b37d36",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 19
+    },
+    "technical": {
+      "judgedHash": "sha256:35b529045c10f1acf588bfa89d44626f7fc76403ec7b4fe33d70b9fe5bea0d74",
+      "freshHash": "sha256:81b645a8f256b5d63ec38ef5491eb071565fc1b86b787b97a9fddf02eb2076e7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
     }
   }
 }

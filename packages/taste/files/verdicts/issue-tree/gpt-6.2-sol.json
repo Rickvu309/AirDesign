@@ -1,7 +1,7 @@
 {
   "block": "issue-tree",
   "definition": "sha256:f5c98d327e7b03dac1fd6b8ed1ee9275779ed04b078ca90aadff3febeccf07b2",
-  "checklist": "sha256:e2652e489c5fc9d573fe5660278a0313e3d5e33a6c9cfafdf8537e8337e7567c",
+  "checklist": "sha256:49f67d36e2e421628853bc52dee05e7a2cc8da7ebaab8423f9bc792d8ebc1cde",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -37,34 +37,6 @@
         "answer": "yes",
         "evidence": "The revenue and cost fork lines stay in separate gaps without crossing nodes or unrelated branches."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Each branch box and leaf has a visible business hypothesis or problem label."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "The tree concerns profit and its drivers, with no C4 element types."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "The boxes are financial hypotheses such as Revenue fell and Costs rose."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "There is no technical container or component among the profit hypotheses."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "Box outlines emphasize the profit tree's highlighted branch, with no C4 shape encoding."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "The forks break down causes and contain no BPMN gateways."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "Blue follows the highlighted hypothesis path in this business issue tree."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark root text contrasts with pale fill and slate leaf text remains distinct on near-white."
@@ -77,25 +49,9 @@
         "answer": "yes",
         "evidence": "The leaves retain business terms such as prices, costs and customers used in their visible explanations."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every label is set horizontally, including the wrapped customer leaf."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The longer customer hypothesis wraps into two complete lines and retains the active-account figure."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The horizontal strokes are tree connectors and the slide shows no bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The root, branches and status labels all use sans-serif lettering."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The only shorthand is standard period and amount notation such as Q3 and $41M."
       },
       "label-contrast": {
         "answer": "yes",
@@ -131,34 +87,6 @@
         "answer": "yes",
         "evidence": "The blue and gray forks travel through the whitespace between nodes and meet only at their own branch junctions."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Visible text names every boxed node and terminal cause in the issue tree."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "The nodes describe business questions and explanations without C4 entities."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "The diagram breaks down an operating profit problem into hypotheses."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "The revenue, volume and cost boxes do not represent software components."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "Outline emphasis highlights issue-tree nodes in a profit investigation."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "The visual contains cause branches, with no BPMN decision symbols."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "Bright blue traces the proven hypothesis in a financial tree."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark navy text on pale gray and medium gray leaf labels on white remain distinct."
@@ -171,25 +99,9 @@
         "answer": "yes",
         "evidence": "Branch and leaf text use ordinary terms such as Costs rose, Cost of goods and Operating costs."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every word reads left to right, including the status column at the far right."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Long hypotheses are written out and Fewer customers ordered wraps with its full evidence intact."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The exhibit uses tree branches and no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The hypothesis text and the blue Proven status use sans-serif lettering."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The findings are written in full words apart from familiar Q3 and $41M notation."
       },
       "label-contrast": {
         "answer": "yes",
@@ -225,34 +137,6 @@
         "answer": "yes",
         "evidence": "The taupe and rust lines turn in the column gaps and stop next to their own child labels."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every box and connected leaf names a visible financial issue or explanation."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "All nodes are financial drivers or observations with no C4 system types shown."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "The text names causes and evidence for a profit change rather than software responsibilities."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "The boxes concern operating profit, revenue, volume and costs, with no technology components."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "The boxes and colored outlines belong to a financial issue tree."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "The exhibit uses parent-child cause forks and shows no BPMN gateways."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "Rust indicates the emphasized cause path in the issue tree."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Deep brown boxed text and dark taupe leaf text stand out on beige and cream."
@@ -265,25 +149,9 @@
         "answer": "yes",
         "evidence": "The text expands Volume fell into familiar phrases about customer counts and basket size."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The labels and accompanying evidence all read horizontally on the cream slide."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The longer customer-count evidence wraps while retaining the complete claim and percentage."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "All thin lines belong to the hierarchy, with no horizontal bars or bar labels."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Both the bold node names and the lighter leaf text are sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The cost and customer explanations stay spelled out, with standard Q3 and $41M notation."
       },
       "label-contrast": {
         "answer": "yes",
@@ -319,34 +187,6 @@
         "answer": "yes",
         "evidence": "Each light or blue connector goes around nearby boxes and touches only its attached branch."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "All filled boxes and endpoint hypotheses have readable names."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "The visible hierarchy is an operating-profit investigation rather than a system architecture."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Revenue and cost boxes identify hypotheses in a cause tree."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "No C4 container or component appears among the business causes."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "The shapes box the question and key branches of an issue tree."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "All forks are cause splits with no BPMN gateways visible."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "Bright blue traces the emphasized profit driver and the nodes are business hypotheses."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-white boxed text and muted light-blue leaf text stand out on dark navy."
@@ -359,25 +199,9 @@
         "answer": "yes",
         "evidence": "The labels use direct business language such as Costs rose and Fewer customers ordered."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every hypothesis and status is horizontal, including the second line of the account-count finding."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The longest bold leaf wraps across two complete lines without abbreviation of its customer finding."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The slide contains tree edges and text, with no bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The visible white, gray and blue labels use sans-serif type."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The labels spell out causes and use familiar quarter and million notation."
       },
       "label-contrast": {
         "answer": "yes",
@@ -413,34 +237,6 @@
         "answer": "yes",
         "evidence": "The forks sit in open gutters between the boxes and do not cross unrelated lines or text."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Visible labels identify all boxed causes and all connected leaves."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "The diagram shows profit drivers and no C4 architecture nodes."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "The nodes represent causes such as Revenue fell and Volume fell in an issue tree."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "No node represents a software container or technical component."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "Blue outlines emphasize the root, Revenue fell and Volume fell."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "The branch junctions decompose questions and show no BPMN gateway symbols."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "The blue border is used to emphasize the path to the Proven leaf."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark node text on pale gray and medium-dark leaf text on white are readily legible."
@@ -453,25 +249,9 @@
         "answer": "yes",
         "evidence": "The branch and evidence wording uses familiar terms like customer, basket size and operating costs."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All label lines read horizontally across the slide."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The multiline customer hypothesis retains the full reason and the 9% evidence."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The visible horizontal marks are issue-tree connectors, with no bar series."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The root and all status text are set in sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Q3 and $41M are standard notation and the hypotheses otherwise appear in full words."
       },
       "label-contrast": {
         "answer": "yes",
@@ -507,34 +287,6 @@
         "answer": "yes",
         "evidence": "The connectors leave the boxes into clear gutters and the wrapped leaves begin just beyond their branch tips."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "The boxes and leaves all have visible financial labels."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "The nodes concern operating-profit drivers and contain no C4 architecture types."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "The text gives financial hypotheses and their evidence in a cause tree."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "There are no containers or components among the revenue, cost and volume nodes."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "The blue outlines highlight specific branches of a business issue tree."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "The connected rectangles and text leaves show no BPMN gateways."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "Blue emphasizes the customer-volume hypothesis path, with no C4 color coding."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark navy branch text and slate leaf text are visible on very light blue-gray."
@@ -547,30 +299,351 @@
         "answer": "yes",
         "evidence": "The text expresses costs, customer counts and order size in ordinary financial language."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The line break in Each customer ordered less keeps both lines horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Both longer volume leaves wrap cleanly and retain their full evidence phrases."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars are present beside the cause labels."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The technical-style root and the smaller status labels both use sans-serif letterforms."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No specialized initialism appears in the labels beyond standard quarter and amount notation."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The dark blue Proven and slate Disproven labels have strong contrast against the light blue-gray canvas."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:7da72150804fd5cc9ea8ee6edb692676a7971a9c0f4d4fc3b31a82d729b7225a",
+    "consulting": "sha256:0061223cf1d1d47b3787d3b4ab011a9e5ca99bf97f2693fa4f8104404a08e139",
+    "editorial": "sha256:aff8afd72a503c3bb7c4ac65abb6c7b94d720360ff838882c917215ba6729540",
+    "midnight": "sha256:4f58daa01c1531e8c0acfcf0af1bbc84d2da7535fd72ea053e6ba231d4a8bd59",
+    "neutral": "sha256:b5a108b4d33001d02e159d83941f68315a6cff24076b05f6c64230946e296a00",
+    "technical": "sha256:26080351cbd1d3d368a60ce0b18f3d72e5682f0866721a2d4f5a8cfc9dbac8e8"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:7da72150804fd5cc9ea8ee6edb692676a7971a9c0f4d4fc3b31a82d729b7225a",
+      "freshHash": "sha256:7da72150804fd5cc9ea8ee6edb692676a7971a9c0f4d4fc3b31a82d729b7225a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:0061223cf1d1d47b3787d3b4ab011a9e5ca99bf97f2693fa4f8104404a08e139",
+      "freshHash": "sha256:0061223cf1d1d47b3787d3b4ab011a9e5ca99bf97f2693fa4f8104404a08e139",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:aff8afd72a503c3bb7c4ac65abb6c7b94d720360ff838882c917215ba6729540",
+      "freshHash": "sha256:aff8afd72a503c3bb7c4ac65abb6c7b94d720360ff838882c917215ba6729540",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:679d07a21c589322f5ae828b133a29015b804bab1424bdcdb162698280b6466e",
+      "freshHash": "sha256:4f58daa01c1531e8c0acfcf0af1bbc84d2da7535fd72ea053e6ba231d4a8bd59",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 4
+    },
+    "neutral": {
+      "judgedHash": "sha256:f007894022158aa56ab3f47c56c9ed595b7aa20d6eff2699f3a8426950934c0c",
+      "freshHash": "sha256:b5a108b4d33001d02e159d83941f68315a6cff24076b05f6c64230946e296a00",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    },
+    "technical": {
+      "judgedHash": "sha256:26080351cbd1d3d368a60ce0b18f3d72e5682f0866721a2d4f5a8cfc9dbac8e8",
+      "freshHash": "sha256:26080351cbd1d3d368a60ce0b18f3d72e5682f0866721a2d4f5a8cfc9dbac8e8",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:f5c98d327e7b03dac1fd6b8ed1ee9275779ed04b078ca90aadff3febeccf07b2",
+      "checklist": "sha256:e2652e489c5fc9d573fe5660278a0313e3d5e33a6c9cfafdf8537e8337e7567c",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each branch box and leaf has a visible business hypothesis or problem label."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "The tree concerns profit and its drivers, with no C4 element types."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "The boxes are financial hypotheses such as Revenue fell and Costs rose."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "There is no technical container or component among the profit hypotheses."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "Box outlines emphasize the profit tree's highlighted branch, with no C4 shape encoding."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "The forks break down causes and contain no BPMN gateways."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "Blue follows the highlighted hypothesis path in this business issue tree."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every label is set horizontally, including the wrapped customer leaf."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The longer customer hypothesis wraps into two complete lines and retains the active-account figure."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The root, branches and status labels all use sans-serif lettering."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The only shorthand is standard period and amount notation such as Q3 and $41M."
+          }
+        },
+        "consulting": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Visible text names every boxed node and terminal cause in the issue tree."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "The nodes describe business questions and explanations without C4 entities."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "The diagram breaks down an operating profit problem into hypotheses."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "The revenue, volume and cost boxes do not represent software components."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "Outline emphasis highlights issue-tree nodes in a profit investigation."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "The visual contains cause branches, with no BPMN decision symbols."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "Bright blue traces the proven hypothesis in a financial tree."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every word reads left to right, including the status column at the far right."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Long hypotheses are written out and Fewer customers ordered wraps with its full evidence intact."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The hypothesis text and the blue Proven status use sans-serif lettering."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The findings are written in full words apart from familiar Q3 and $41M notation."
+          }
+        },
+        "editorial": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every box and connected leaf names a visible financial issue or explanation."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "All nodes are financial drivers or observations with no C4 system types shown."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "The text names causes and evidence for a profit change rather than software responsibilities."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "The boxes concern operating profit, revenue, volume and costs, with no technology components."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "The boxes and colored outlines belong to a financial issue tree."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "The exhibit uses parent-child cause forks and shows no BPMN gateways."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "Rust indicates the emphasized cause path in the issue tree."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The labels and accompanying evidence all read horizontally on the cream slide."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The longer customer-count evidence wraps while retaining the complete claim and percentage."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Both the bold node names and the lighter leaf text are sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The cost and customer explanations stay spelled out, with standard Q3 and $41M notation."
+          }
+        },
+        "midnight": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All filled boxes and endpoint hypotheses have readable names."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "The visible hierarchy is an operating-profit investigation rather than a system architecture."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "Revenue and cost boxes identify hypotheses in a cause tree."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "No C4 container or component appears among the business causes."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "The shapes box the question and key branches of an issue tree."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "All forks are cause splits with no BPMN gateways visible."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "Bright blue traces the emphasized profit driver and the nodes are business hypotheses."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every hypothesis and status is horizontal, including the second line of the account-count finding."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The longest bold leaf wraps across two complete lines without abbreviation of its customer finding."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The visible white, gray and blue labels use sans-serif type."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The labels spell out causes and use familiar quarter and million notation."
+          }
+        },
+        "neutral": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Visible labels identify all boxed causes and all connected leaves."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "The diagram shows profit drivers and no C4 architecture nodes."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "The nodes represent causes such as Revenue fell and Volume fell in an issue tree."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "No node represents a software container or technical component."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "Blue outlines emphasize the root, Revenue fell and Volume fell."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "The branch junctions decompose questions and show no BPMN gateway symbols."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "The blue border is used to emphasize the path to the Proven leaf."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All label lines read horizontally across the slide."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The multiline customer hypothesis retains the full reason and the 9% evidence."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The root and all status text are set in sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Q3 and $41M are standard notation and the hypotheses otherwise appear in full words."
+          }
+        },
+        "technical": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "The boxes and leaves all have visible financial labels."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "The nodes concern operating-profit drivers and contain no C4 architecture types."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "The text gives financial hypotheses and their evidence in a cause tree."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "There are no containers or components among the revenue, cost and volume nodes."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "The blue outlines highlight specific branches of a business issue tree."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "The connected rectangles and text leaves show no BPMN gateways."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "Blue emphasizes the customer-volume hypothesis path, with no C4 color coding."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The line break in Each customer ordered less keeps both lines horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Both longer volume leaves wrap cleanly and retain their full evidence phrases."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The technical-style root and the smaller status labels both use sans-serif letterforms."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No specialized initialism appears in the labels beyond standard quarter and amount notation."
+          }
+        }
+      }
+    }
+  ]
 }

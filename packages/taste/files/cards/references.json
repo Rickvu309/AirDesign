@@ -2,6 +2,14 @@
   "name": "references",
   "kind": "block",
   "layout": "sequence",
+  "itemOrder": {
+    "kind": "keyed",
+    "reason": "Each number is the citation key the text uses for that work (Vancouver style), so it identifies the entry the reader looks up rather than ranking it.",
+    "source": {
+      "id": "W3-CS-ICMJE",
+      "section": "IV.A.3.g.i General Considerations (\"Identify references in text, tables, and legends by Arabic numerals in parentheses.\")"
+    }
+  },
   "job": "List the numbered sources a deck cites so readers can find each work and map it back to its citation.",
   "references": [
     {
@@ -36,6 +44,7 @@
     {
       "id": "references-02",
       "rule": "Does the visible reference number match the number used to refer to the work on the slide when shown together?",
+      "when": "citations on the slide",
       "source": {
         "id": "W3-CS-ICMJE",
         "section": "IV.A.3.g.i General Considerations (\"Identify references in text, tables, and legends by Arabic numerals in parentheses.\")"

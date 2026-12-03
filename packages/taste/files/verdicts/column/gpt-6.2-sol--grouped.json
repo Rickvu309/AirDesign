@@ -2,7 +2,7 @@
   "block": "column",
   "variant": "grouped",
   "definition": "sha256:dcabc5e49908e65994c87c4f1b2d4a3378bfb436cce53cf5aeb47f10eae679a4",
-  "checklist": "sha256:6920d6cd94a5e56e2d4c983b69deac0308e99a1b91352af49e95dcdcc8c11795",
+  "checklist": "sha256:d0fbaeb3e5d5038dc3a53ffb06f806e76b08e320121baa783f93b2265b94da41",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -58,14 +58,6 @@
         "answer": "n/a",
         "evidence": "The plotted marks stand vertically and their category labels sit beneath them."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The source is the AirPassengers series in R and no UK government context is shown."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "This public-facing chart uses conventional month labels and year numerals in the plot."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The blue-gray month text measures 6.37:1 on white, and the dark year lettering measures 14.42:1."
@@ -118,10 +110,6 @@
         "answer": "yes",
         "evidence": "The subtitle gives international coverage, passenger counts in thousands, and June through August 1960 against the prior year."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "This is a statistical column exhibit with no C4 system diagram."
-      },
       "header-financial-subject": {
         "answer": "yes",
         "evidence": "In the title block, the report covers international airline traffic, measures passengers in thousands, and specifies June to August 1960 actual versus prior year."
@@ -130,17 +118,9 @@
         "answer": "yes",
         "evidence": "On white, the dark title measures 14.42:1 and the blue-gray subtitle 6.37:1."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The chart uses an actual-versus-prior-year scenario pair and has no visible Urban Institute exhibit context."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source names Box, Jenkins and Reinsel and identifies their AirPassengers series in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The chart cites an R statistical series and does not identify itself as a UK government chart."
       },
       "source-line-below": {
         "answer": "yes",
@@ -204,14 +184,6 @@
         "answer": "n/a",
         "evidence": "There are no horizontal bars or label boxes on their left."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The data attribution is AirPassengers in R datasets. The slide shows no UK government chart context."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The general-audience chart labels months using ordinary calendar short forms."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The gray month names measure 5.83:1 on white, and the dark series labels measure 17.37:1."
@@ -264,10 +236,6 @@
         "answer": "yes",
         "evidence": "The subtitle specifies international airline passengers, measured in thousands, for June to August 1960 compared with the prior year."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The slide compares passenger counts with columns and contains no C4 diagram."
-      },
       "header-financial-subject": {
         "answer": "yes",
         "evidence": "The title block establishes international airline traffic as the scope, passenger counts in thousands as the measure, and 1960 summer actual versus prior year as the scenario."
@@ -276,17 +244,9 @@
         "answer": "yes",
         "evidence": "The title and subtitle contrast with white at 17.37:1 and 5.83:1, respectively."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The slide shows an IBCS-style actual/reference exhibit without any visible Urban Institute-style context."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The attribution calls out the AirPassengers series by name and identifies its authors and R collection."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "AirPassengers is credited to Box, Jenkins and Reinsel. No UK government chart is indicated."
       },
       "source-line-below": {
         "answer": "yes",
@@ -350,14 +310,6 @@
         "answer": "n/a",
         "evidence": "The category labels appear below vertical columns. There are no horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The source identifies an R data series, with no UK government chart attribution."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The public-facing plot uses standard short calendar names, without technical label abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Brown-gray months measure 5.98:1 on cream, and the dark years measure 15.44:1."
@@ -410,10 +362,6 @@
         "answer": "yes",
         "evidence": "The subtitle gives international coverage, the count of airline passengers in thousands, and June to August 1960 versus the prior year."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The title belongs to a passenger-count chart, with no C4 diagram present."
-      },
       "header-financial-subject": {
         "answer": "yes",
         "evidence": "The title block names international airline traffic and passenger counts in thousands for June–August 1960 actuals compared with the prior year."
@@ -422,17 +370,9 @@
         "answer": "yes",
         "evidence": "The dark title measures 15.44:1 and the brown-gray subtitle measures 5.98:1 against cream."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The exhibit shows an actual-versus-prior comparison in a standalone chart, with no Urban Institute-style context visible."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The citation gives the AirPassengers series from R datasets and credits Box, Jenkins and Reinsel."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The only publication context shown is the credited R series, with no UK government chart identity."
       },
       "source-line-below": {
         "answer": "yes",
@@ -496,14 +436,6 @@
         "answer": "n/a",
         "evidence": "The chart contains vertical columns only, with labels below the groups."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "This is an international air travel series sourced to R datasets, with no UK government chart context."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The public-facing exhibit uses only standard month abbreviations and calendar years in the plot."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Blue-gray months have 7.35:1 contrast on midnight navy and the light year labels have 16.71:1."
@@ -556,10 +488,6 @@
         "answer": "yes",
         "evidence": "The subtitle states June through August 1960 against the prior year, gives the international scope and identifies the measure as thousands of airline passengers."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The figure is a statistical chart and has no C4 architecture diagram."
-      },
       "header-financial-subject": {
         "answer": "yes",
         "evidence": "The report title and subtitle together give the international airline traffic scope, passenger counts in thousands, and the 1960 period with its prior-year scenario."
@@ -568,17 +496,9 @@
         "answer": "yes",
         "evidence": "The light title has 16.71:1 contrast on midnight navy and the muted subtitle has 7.35:1."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The standalone scenario comparison has no visible Urban Institute-style exhibit context."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source line explicitly identifies AirPassengers as a series in the R datasets and names Box, Jenkins and Reinsel."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The citation identifies a statistics dataset and authors, with no sign that this is a UK government chart."
       },
       "source-line-below": {
         "answer": "yes",
@@ -642,14 +562,6 @@
         "answer": "n/a",
         "evidence": "The category names sit below paired vertical columns, with no horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The slide names AirPassengers in R as its source, without UK government chart context."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The general-audience series uses standard short calendar names and no technical plot shorthand."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The months' gray on white measures 5.96:1 while the dark years on white measure 17.63:1."
@@ -702,10 +614,6 @@
         "answer": "yes",
         "evidence": "The subtitle identifies the international passenger count in thousands and the June to August 1960 span against its prior year."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The chart compares statistical observations and shows no C4 model."
-      },
       "header-financial-subject": {
         "answer": "yes",
         "evidence": "The title block covers international airline traffic, identifies passengers in thousands and sets out June to August 1960 actual versus prior year."
@@ -714,17 +622,9 @@
         "answer": "yes",
         "evidence": "The headline and subtitle have contrast ratios of 17.63:1 and 5.96:1 against white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "This is a standalone actual-versus-prior exhibit and no Urban Institute-style context is visible."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The credit identifies the AirPassengers series in R datasets and gives the three authors' names."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The attribution is to a named series from R datasets and gives no UK government chart indication."
       },
       "source-line-below": {
         "answer": "yes",
@@ -788,14 +688,6 @@
         "answer": "n/a",
         "evidence": "There are no categories beside horizontal bars. All marks are upright columns."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The comparison cites an international passenger series in R and shows no UK government chart context."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The plot presents a general-audience passenger comparison and uses only conventional calendar abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Blue-gray month text on pale blue measures 7.22:1, and dark year labels measure 15.91:1."
@@ -848,10 +740,6 @@
         "answer": "yes",
         "evidence": "The subtitle includes the international coverage and the passenger measure in thousands for June–August 1960 versus the prior year."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The title is for an air travel chart. There is no C4 software diagram."
-      },
       "header-financial-subject": {
         "answer": "yes",
         "evidence": "The title block identifies international airline traffic as the reporting scope, passengers in thousands as the measure, and June through August 1960 actual versus prior year."
@@ -860,17 +748,9 @@
         "answer": "yes",
         "evidence": "The navy-black title contrasts at 15.91:1 and the blue-gray subtitle at 7.22:1 on the pale slide."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a statistical actual/reference comparison, with no visible Urban Institute-style context."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The attribution specifies the AirPassengers series, its R dataset collection and the authors Box, Jenkins and Reinsel."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The published source named is an R series credited to three authors, with no UK government chart context."
       },
       "source-line-below": {
         "answer": "yes",
@@ -885,5 +765,198 @@
         "evidence": "The blue-gray source text on the pale blue-white canvas measures 7.22:1."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:00e4e07c0ea4512850633d3264ccc4f525c96d544f409e8521349071e2c83e08",
+    "consulting": "sha256:478faddcd3b88efa787f904a937e653f1463d42db901d1be0cb3ca1428bbb4b4",
+    "editorial": "sha256:a8560539e2058900fa3969dc4f1f43445033b0d91b1e353145cffc2fc2ece7e4",
+    "midnight": "sha256:5763928946dc52964443388da0cee71fd40d46076930a2a717ad5996f3cbe33a",
+    "neutral": "sha256:b81d954f4c348d75d901a66feb4985af18bce6818e65bb878e8a3796ca7fc4e1",
+    "technical": "sha256:ea1bae573011b60c7205fd8b81553dc1afd16a7b370789876b139b1591f21ba6"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:00e4e07c0ea4512850633d3264ccc4f525c96d544f409e8521349071e2c83e08",
+      "freshHash": "sha256:00e4e07c0ea4512850633d3264ccc4f525c96d544f409e8521349071e2c83e08",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:478faddcd3b88efa787f904a937e653f1463d42db901d1be0cb3ca1428bbb4b4",
+      "freshHash": "sha256:478faddcd3b88efa787f904a937e653f1463d42db901d1be0cb3ca1428bbb4b4",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:a8560539e2058900fa3969dc4f1f43445033b0d91b1e353145cffc2fc2ece7e4",
+      "freshHash": "sha256:a8560539e2058900fa3969dc4f1f43445033b0d91b1e353145cffc2fc2ece7e4",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:5763928946dc52964443388da0cee71fd40d46076930a2a717ad5996f3cbe33a",
+      "freshHash": "sha256:5763928946dc52964443388da0cee71fd40d46076930a2a717ad5996f3cbe33a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:b81d954f4c348d75d901a66feb4985af18bce6818e65bb878e8a3796ca7fc4e1",
+      "freshHash": "sha256:b81d954f4c348d75d901a66feb4985af18bce6818e65bb878e8a3796ca7fc4e1",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:ea1bae573011b60c7205fd8b81553dc1afd16a7b370789876b139b1591f21ba6",
+      "freshHash": "sha256:ea1bae573011b60c7205fd8b81553dc1afd16a7b370789876b139b1591f21ba6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:dcabc5e49908e65994c87c4f1b2d4a3378bfb436cce53cf5aeb47f10eae679a4",
+      "checklist": "sha256:6920d6cd94a5e56e2d4c983b69deac0308e99a1b91352af49e95dcdcc8c11795",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The source is the AirPassengers series in R and no UK government context is shown."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "This public-facing chart uses conventional month labels and year numerals in the plot."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "This is a statistical column exhibit with no C4 system diagram."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The chart uses an actual-versus-prior-year scenario pair and has no visible Urban Institute exhibit context."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The chart cites an R statistical series and does not identify itself as a UK government chart."
+          }
+        },
+        "consulting": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The data attribution is AirPassengers in R datasets. The slide shows no UK government chart context."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The general-audience chart labels months using ordinary calendar short forms."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The slide compares passenger counts with columns and contains no C4 diagram."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The slide shows an IBCS-style actual/reference exhibit without any visible Urban Institute-style context."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "AirPassengers is credited to Box, Jenkins and Reinsel. No UK government chart is indicated."
+          }
+        },
+        "editorial": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The source identifies an R data series, with no UK government chart attribution."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The public-facing plot uses standard short calendar names, without technical label abbreviations."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The title belongs to a passenger-count chart, with no C4 diagram present."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The exhibit shows an actual-versus-prior comparison in a standalone chart, with no Urban Institute-style context visible."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The only publication context shown is the credited R series, with no UK government chart identity."
+          }
+        },
+        "midnight": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "This is an international air travel series sourced to R datasets, with no UK government chart context."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The public-facing exhibit uses only standard month abbreviations and calendar years in the plot."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The figure is a statistical chart and has no C4 architecture diagram."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The standalone scenario comparison has no visible Urban Institute-style exhibit context."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The citation identifies a statistics dataset and authors, with no sign that this is a UK government chart."
+          }
+        },
+        "neutral": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The slide names AirPassengers in R as its source, without UK government chart context."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The general-audience series uses standard short calendar names and no technical plot shorthand."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The chart compares statistical observations and shows no C4 model."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "This is a standalone actual-versus-prior exhibit and no Urban Institute-style context is visible."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The attribution is to a named series from R datasets and gives no UK government chart indication."
+          }
+        },
+        "technical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The comparison cites an international passenger series in R and shows no UK government chart context."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The plot presents a general-audience passenger comparison and uses only conventional calendar abbreviations."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The title is for an air travel chart. There is no C4 software diagram."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a statistical actual/reference comparison, with no visible Urban Institute-style context."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The published source named is an R series credited to three authors, with no UK government chart context."
+          }
+        }
+      }
+    }
+  ]
 }

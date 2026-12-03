@@ -1,7 +1,7 @@
 {
   "block": "now-next-later",
   "definition": "sha256:9294412bf112c471c8ef21f6f53169a49d7ddaef1c81b234d06fa3bffc3a6f63",
-  "checklist": "sha256:c8e446ff8a5a6db729d1e3cba4ccfda11e2ee3f73839921b3ca6051564126f61",
+  "checklist": "sha256:540d608d8291f6efd4c4790ea5aeeb20f24632b5326118d39b6823a43b888e20",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -53,10 +53,6 @@
         "answer": "yes",
         "evidence": "Each numbered group sits under its own horizon heading."
       },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each numbered entry is a single result statement and its separate chip is a team label."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "The outcome rows end with words such as shift or Benelux without dangling punctuation or conjunctions."
@@ -81,17 +77,9 @@
         "answer": "yes",
         "evidence": "Stores, Commercial, People and Digital label teams, and the roadmap displays no status chips."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "The one-word chips appear as Stores and Commercial with only the first letter capitalized."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Store and commercial ownership can be read directly from the chip text independently of their common gray fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "The first tag in each column sits at the same height, and each chip aligns with its column's list inset."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -147,10 +135,6 @@
         "answer": "yes",
         "evidence": "The bold Now, Next and Later headings introduce their respective lists."
       },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each numbered item contains one result clause, separate from its owner tag."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "No row ends in a semicolon, comma or conjunction."
@@ -175,17 +159,9 @@
         "answer": "yes",
         "evidence": "The tags label owners such as Digital and People, and there are no status labels."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "The owner names have initial capitals without all-cap words."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The text differentiates teams such as Commercial and Digital even though both fills are gray."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "The chips share the list's left inset within each card and the first three tags line up across the cards."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -241,10 +217,6 @@
         "answer": "yes",
         "evidence": "Each list begins below its labeled cream heading band."
       },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each outcome fits in a single clause, with a separate team chip below."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "Each entry stops at the last word of its outcome phrase, such as margins."
@@ -269,17 +241,9 @@
         "answer": "yes",
         "evidence": "The tags show team names and no progress status."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "The team tags use initial capitals, visible in Digital and People."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The text on the identical beige fills spells out the team on every item."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "The first chips align across the three columns and all chips share the list inset in their card."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -335,10 +299,6 @@
         "answer": "yes",
         "evidence": "Each list starts below a bold white horizon heading."
       },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each numbered entry is one short result clause, with its owner on a separate pill."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "The final words, such as plan or margins, have no trailing commas, semicolons or conjunctions."
@@ -363,17 +323,9 @@
         "answer": "yes",
         "evidence": "The pills identify teams and show no progress status."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Stores and the other team labels are written with a single initial capital."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The white text spells out the owners even though all pills use the same dark-slate fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "The first pills line up across columns, and their left edges follow the list inset in each card."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -429,10 +381,6 @@
         "answer": "yes",
         "evidence": "Now, Next and Later each introduce the content of their own card."
       },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Every outcome has one result clause, with the owner in a separate tag."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "The list lines end with the last word of each result, such as started or margins."
@@ -457,17 +405,9 @@
         "answer": "yes",
         "evidence": "Every pill contains an owner name and none displays a status."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "The tags show ordinary capitalization, such as People and Digital."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The text names each owning team directly on the pale gray pill."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "The first pill in each column is on the same row and every pill uses the consistent column inset."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -523,10 +463,6 @@
         "answer": "yes",
         "evidence": "A bold horizon heading introduces each group of numbered results."
       },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Even the two-line Later item is a single clause."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "The last line in Later ends at margins, and no other result ends with a comma, semicolon or conjunction."
@@ -551,17 +487,9 @@
         "answer": "yes",
         "evidence": "The chips name teams such as Stores and Commercial, with no status chips visible."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "The chips show ordinary initial capitals, including Stores and Commercial."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Each blue-gray chip spells out its team name, so ownership is readable from text alone."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Each chip aligns to the list's left inset below its own result, including the wrapped Later entry."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -572,5 +500,150 @@
         "evidence": "Navy owner names are clearly legible on the blue-gray tag fills."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:d6e2ed3c3a6f3a6e7f12b38ac9d2b6aa90563376e4608dee1eee1e4591016ee4",
+    "consulting": "sha256:f86cf855b336d3997fc1f2d1fb7112648e82038fd3f1c0b910da345f632ddfc6",
+    "editorial": "sha256:8a47921916c8596ea96889c26dad6f85ef592e99192476d97d3ea3c54bb813e2",
+    "midnight": "sha256:844c058abeee0449309684609ff7b44a656d80e169396ea537c0cbb49ba985c0",
+    "neutral": "sha256:f20ac75788d9f09f0c5683eda241b7822c7e553d0bdb65ce534b00abf728a3c2",
+    "technical": "sha256:b172791f894f60db94ef434a6b3b27a6ecd944b4561a799b9597ee5b86d103ec"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:d6e2ed3c3a6f3a6e7f12b38ac9d2b6aa90563376e4608dee1eee1e4591016ee4",
+      "freshHash": "sha256:d6e2ed3c3a6f3a6e7f12b38ac9d2b6aa90563376e4608dee1eee1e4591016ee4",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:f86cf855b336d3997fc1f2d1fb7112648e82038fd3f1c0b910da345f632ddfc6",
+      "freshHash": "sha256:f86cf855b336d3997fc1f2d1fb7112648e82038fd3f1c0b910da345f632ddfc6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:8a47921916c8596ea96889c26dad6f85ef592e99192476d97d3ea3c54bb813e2",
+      "freshHash": "sha256:8a47921916c8596ea96889c26dad6f85ef592e99192476d97d3ea3c54bb813e2",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:844c058abeee0449309684609ff7b44a656d80e169396ea537c0cbb49ba985c0",
+      "freshHash": "sha256:844c058abeee0449309684609ff7b44a656d80e169396ea537c0cbb49ba985c0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:f20ac75788d9f09f0c5683eda241b7822c7e553d0bdb65ce534b00abf728a3c2",
+      "freshHash": "sha256:f20ac75788d9f09f0c5683eda241b7822c7e553d0bdb65ce534b00abf728a3c2",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:b172791f894f60db94ef434a6b3b27a6ecd944b4561a799b9597ee5b86d103ec",
+      "freshHash": "sha256:b172791f894f60db94ef434a6b3b27a6ecd944b4561a799b9597ee5b86d103ec",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:9294412bf112c471c8ef21f6f53169a49d7ddaef1c81b234d06fa3bffc3a6f63",
+      "checklist": "sha256:c8e446ff8a5a6db729d1e3cba4ccfda11e2ee3f73839921b3ca6051564126f61",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each numbered entry is a single result statement and its separate chip is a team label."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "The one-word chips appear as Stores and Commercial with only the first letter capitalized."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "The first tag in each column sits at the same height, and each chip aligns with its column's list inset."
+          }
+        },
+        "consulting": {
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each numbered item contains one result clause, separate from its owner tag."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "The owner names have initial capitals without all-cap words."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "The chips share the list's left inset within each card and the first three tags line up across the cards."
+          }
+        },
+        "editorial": {
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each outcome fits in a single clause, with a separate team chip below."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "The team tags use initial capitals, visible in Digital and People."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "The first chips align across the three columns and all chips share the list inset in their card."
+          }
+        },
+        "midnight": {
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each numbered entry is one short result clause, with its owner on a separate pill."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Stores and the other team labels are written with a single initial capital."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "The first pills line up across columns, and their left edges follow the list inset in each card."
+          }
+        },
+        "neutral": {
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Every outcome has one result clause, with the owner in a separate tag."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "The tags show ordinary capitalization, such as People and Digital."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "The first pill in each column is on the same row and every pill uses the consistent column inset."
+          }
+        },
+        "technical": {
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Even the two-line Later item is a single clause."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "The chips show ordinary initial capitals, including Stores and Commercial."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "Each chip aligns to the list's left inset below its own result, including the wrapped Later entry."
+          }
+        }
+      }
+    }
+  ]
 }

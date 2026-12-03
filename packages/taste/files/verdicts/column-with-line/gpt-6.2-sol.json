@@ -1,7 +1,7 @@
 {
   "block": "column-with-line",
   "definition": "sha256:5822826f1fd192ff48b1dd5d3c4271af66acacacc1f8c2375f57f7941688a97b",
-  "checklist": "sha256:bd6325de9bdb8172bee7bed8b46f5c203ab9dccaf8ccebb51891e4aaec02dde3",
+  "checklist": "sha256:3e04b557d643ea56ab10794cf561541765393f018f3e75af73f77a5796b314b2",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -89,14 +89,6 @@
         "answer": "n/a",
         "evidence": "Years are centred below columns."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The international traffic exhibit is not identified as a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The exhibit is general-audience and the series names are spelled out."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Year labels are dark slate and series names dark navy on white."
@@ -109,21 +101,9 @@
         "answer": "yes",
         "evidence": "Column labels increase every year and the growth line reaches its 3.4% trough in 1958."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "There is no identifiable ONS styling on the exhibit."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The standalone exhibit has no identified ONS layout."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle states international passenger totals and annual growth for 1956–1960."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "This is a statistical airline chart."
       },
       "header-financial-subject": {
         "answer": "n/a",
@@ -133,25 +113,9 @@
         "answer": "yes",
         "evidence": "The title is deep navy and the subtitle slate on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "No recognizable Urban Institute styling is indicated."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source names Box, Jenkins and Reinsel and the AirPassengers series in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "No UK government chart or data publication is identified."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "No ONS style is identifiable on this exhibit."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The exhibit has no identified ONS-style context."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -239,14 +203,6 @@
         "answer": "n/a",
         "evidence": "There are no horizontal bars with side labels."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The source names the AirPassengers series and no UK government publisher."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The plot uses plain names with standard numeric units in a public exhibit."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark grey years and black series labels stand out on white."
@@ -259,21 +215,9 @@
         "answer": "yes",
         "evidence": "The passenger columns rise throughout while the line makes its deepest dip in 1958."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The chart is a generic historical exhibit."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The style is generic public statistics rather than an identified ONS format."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The measure, international coverage and period appear in the subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exhibit has no C4 diagram."
       },
       "header-financial-subject": {
         "answer": "n/a",
@@ -283,25 +227,9 @@
         "answer": "yes",
         "evidence": "The near-black title and dark grey subtitle sit on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The airline chart has no identifiable Urban Institute treatment."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The citation identifies the AirPassengers series and its authors."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The data are attributed to Box, Jenkins and Reinsel via R datasets."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The historical chart has no distinct ONS styling."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The generic airline exhibit is standalone without identifiable ONS styling."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -389,14 +317,6 @@
         "answer": "n/a",
         "evidence": "The labels sit below vertical columns."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The historical series is not shown as government output."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "This is a public historical figure with ordinary names."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The dates and the dark series names contrast with cream."
@@ -409,21 +329,9 @@
         "answer": "yes",
         "evidence": "3.94 to 5.71 rises every year in the columns, and the growth low is 3.4% in 1958."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No distinct ONS treatment is identified."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The title has no identifiable ONS style context."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle gives international airline passengers, annual growth and 1956–1960."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "No architecture appears."
       },
       "header-financial-subject": {
         "answer": "n/a",
@@ -433,25 +341,9 @@
         "answer": "yes",
         "evidence": "The title and subtitle are dark on cream."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The historical airline exhibit is generically styled."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "AirPassengers is named as the particular series in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The source is a statistical series without government attribution."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "No ONS format is identified."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "There is no ONS treatment identified."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -539,14 +431,6 @@
         "answer": "n/a",
         "evidence": "The chart has no horizontal bar categories."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No UK government chart identification is visible."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "No technical glossary applies to the public growth chart."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Series labels are white and the years light slate against navy."
@@ -559,21 +443,9 @@
         "answer": "yes",
         "evidence": "The headline matches the sequence of rising columns and the obvious centre trough."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The dark combo chart has no visible ONS style designation."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS formatting is identifiable."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Both measures, the international scope and the five-year period are stated."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The chart is a time series."
       },
       "header-financial-subject": {
         "answer": "n/a",
@@ -583,25 +455,9 @@
         "answer": "yes",
         "evidence": "The white title and light slate subtitle stand out on navy."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "No Urban Institute-style exhibit is identified."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source names the three authors and their AirPassengers series."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The attribution is to research authors and an R dataset."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The dark statistical figure has no identifiable ONS layout."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "This standalone chart has no identifiable ONS style."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -689,14 +545,6 @@
         "answer": "n/a",
         "evidence": "The dates belong to an axis under columns."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "This is a generic historical airline chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The chart addresses a general audience using plain labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The date and measure text has dark ink on white."
@@ -709,21 +557,9 @@
         "answer": "yes",
         "evidence": "Passenger values rise from 3.94 to 5.71 and 1958 has the labelled 3.4% slowdown."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No identifiable ONS styling is shown."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The airline exhibit is generically styled."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle identifies the international scope, passenger and growth measures, and year range."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The title is for a statistical exhibit."
       },
       "header-financial-subject": {
         "answer": "n/a",
@@ -733,25 +569,9 @@
         "answer": "yes",
         "evidence": "Both dark header lines contrast with the white background."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The AirPassengers exhibit does not show identifiable Urban Institute styling."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The footline identifies AirPassengers (R datasets) and the cited authors."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "This is an academic data exhibit with no UK government provenance indicated."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The slide has generic statistical styling."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The source is on a generically styled airline chart."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -839,14 +659,6 @@
         "answer": "n/a",
         "evidence": "The year labels sit beneath their columns."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The citation identifies an R dataset, with no UK government chart indicated."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The exhibit uses ordinary statistical terms for a general audience."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark blue-grey years and navy series labels stand out on the pale field."
@@ -859,21 +671,9 @@
         "answer": "yes",
         "evidence": "Growth bottoms at 3.4% in 1958 despite the increase from 4.42 to 4.57 million."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The historical time series is shown in a generic chart style."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "An ONS-style presentation is not identifiable."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The line names the two measures, international traffic and the 1956–1960 period."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Passenger counts and their growth are the subject."
       },
       "header-financial-subject": {
         "answer": "n/a",
@@ -883,30 +683,303 @@
         "answer": "yes",
         "evidence": "The navy title and blue-grey subtitle appear on the pale slide."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "No Urban Institute treatment is apparent."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The visible attribution names the exact series, its collection and authors."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The chart is sourced to AirPassengers in R datasets."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "No ONS-style chart is identifiable."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "No specific ONS style is identified on the slide."
       },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "The bottom source uses dark slate on a pale background."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:67f24d9ec27717197031e464abb4eada1195a019901891c961993a31fc65f530",
+    "consulting": "sha256:9e7a19210705a5b1ec78eb92b37e199879312265c2364df9f669f5e70793ad4d",
+    "editorial": "sha256:7f4c141b55a3d52febc6eaeac9f2987b7242b438781559521a202db585397e73",
+    "midnight": "sha256:975e6816f96fe962976df5bbfd958e83ad664dfe4990de5a6e73c03dab82281b",
+    "neutral": "sha256:f4870b5df26020e85fe87f52b6df4c65028ddd9a9fcb7fcfe5ae050bd97a6617",
+    "technical": "sha256:0d504f823c5766c75622366fb4c7615098abcfa323a0b02e08cd4531723c1014"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:67f24d9ec27717197031e464abb4eada1195a019901891c961993a31fc65f530",
+      "freshHash": "sha256:67f24d9ec27717197031e464abb4eada1195a019901891c961993a31fc65f530",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:9e7a19210705a5b1ec78eb92b37e199879312265c2364df9f669f5e70793ad4d",
+      "freshHash": "sha256:9e7a19210705a5b1ec78eb92b37e199879312265c2364df9f669f5e70793ad4d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:2782a6ced486ff6d1dc25827f450f453cd596c8527c1af463182b234becfdd16",
+      "freshHash": "sha256:7f4c141b55a3d52febc6eaeac9f2987b7242b438781559521a202db585397e73",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 27
+    },
+    "midnight": {
+      "judgedHash": "sha256:b297deaeea76b896e9dbbb5e55c60cf196032c58b28d58187805cf9de3f85697",
+      "freshHash": "sha256:975e6816f96fe962976df5bbfd958e83ad664dfe4990de5a6e73c03dab82281b",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 39
+    },
+    "neutral": {
+      "judgedHash": "sha256:47f1c5c07689818c67e2af02272a1e9be48f2332d6e0034703a212b0a587ad20",
+      "freshHash": "sha256:f4870b5df26020e85fe87f52b6df4c65028ddd9a9fcb7fcfe5ae050bd97a6617",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 29
+    },
+    "technical": {
+      "judgedHash": "sha256:0d504f823c5766c75622366fb4c7615098abcfa323a0b02e08cd4531723c1014",
+      "freshHash": "sha256:0d504f823c5766c75622366fb4c7615098abcfa323a0b02e08cd4531723c1014",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:5822826f1fd192ff48b1dd5d3c4271af66acacacc1f8c2375f57f7941688a97b",
+      "checklist": "sha256:bd6325de9bdb8172bee7bed8b46f5c203ab9dccaf8ccebb51891e4aaec02dde3",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The international traffic exhibit is not identified as a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The exhibit is general-audience and the series names are spelled out."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "There is no identifiable ONS styling on the exhibit."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The standalone exhibit has no identified ONS layout."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "This is a statistical airline chart."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "No recognizable Urban Institute styling is indicated."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "No UK government chart or data publication is identified."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "No ONS style is identifiable on this exhibit."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no identified ONS-style context."
+          }
+        },
+        "consulting": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The source names the AirPassengers series and no UK government publisher."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The plot uses plain names with standard numeric units in a public exhibit."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The chart is a generic historical exhibit."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The style is generic public statistics rather than an identified ONS format."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no C4 diagram."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The airline chart has no identifiable Urban Institute treatment."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The data are attributed to Box, Jenkins and Reinsel via R datasets."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The historical chart has no distinct ONS styling."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The generic airline exhibit is standalone without identifiable ONS styling."
+          }
+        },
+        "editorial": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The historical series is not shown as government output."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "This is a public historical figure with ordinary names."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "No distinct ONS treatment is identified."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The title has no identifiable ONS style context."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "No architecture appears."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The historical airline exhibit is generically styled."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The source is a statistical series without government attribution."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "No ONS format is identified."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "There is no ONS treatment identified."
+          }
+        },
+        "midnight": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No UK government chart identification is visible."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "No technical glossary applies to the public growth chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The dark combo chart has no visible ONS style designation."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS formatting is identifiable."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The chart is a time series."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "No Urban Institute-style exhibit is identified."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The attribution is to research authors and an R dataset."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The dark statistical figure has no identifiable ONS layout."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "This standalone chart has no identifiable ONS style."
+          }
+        },
+        "neutral": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "This is a generic historical airline chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The chart addresses a general audience using plain labels."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "No identifiable ONS styling is shown."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The airline exhibit is generically styled."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The title is for a statistical exhibit."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The AirPassengers exhibit does not show identifiable Urban Institute styling."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "This is an academic data exhibit with no UK government provenance indicated."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The slide has generic statistical styling."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The source is on a generically styled airline chart."
+          }
+        },
+        "technical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The citation identifies an R dataset, with no UK government chart indicated."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The exhibit uses ordinary statistical terms for a general audience."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The historical time series is shown in a generic chart style."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "An ONS-style presentation is not identifiable."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Passenger counts and their growth are the subject."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "No Urban Institute treatment is apparent."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The chart is sourced to AirPassengers in R datasets."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "No ONS-style chart is identifiable."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "No specific ONS style is identified on the slide."
+          }
+        }
+      }
+    }
+  ]
 }

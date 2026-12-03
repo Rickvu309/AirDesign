@@ -60,6 +60,7 @@
     {
       "id": "disclaimer-04",
       "rule": "If the notice points to another document for the risk factors, does it name that document or the part of it?",
+      "when": "a pointer to another document",
       "source": {
         "id": "W3-CS-DISCLAIMER-LAW",
         "section": "15 USC 78u-5(c)(2)(B)(ii), oral statements: the accompanying statement \"identifies the document, or portion thereof, that contains the additional information about those factors\""
@@ -87,6 +88,7 @@
     {
       "id": "disclaimer-proximity",
       "rule": "When the notice qualifies one claim on the slide, does it sit next to that claim rather than apart from it?",
+      "when": "a notice qualifying one claim",
       "source": {
         "id": "W3R-SHOW-FTC-DOTCOM",
         "section": "III.C.1 Proximity and Placement (\"A disclosure is more effective if it is placed near the claim it qualifies\")"

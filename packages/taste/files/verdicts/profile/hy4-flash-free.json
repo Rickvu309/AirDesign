@@ -1,7 +1,7 @@
 {
   "block": "profile",
   "definition": "sha256:67ee0b06026ea5e93e46c5e9ff7c856990b2c707907828850e06db03e089ee48",
-  "checklist": "sha256:a95f0fc81794d5b2fe1b94d64530fa09e94fa9688e89bad62188b5a329817fcb",
+  "checklist": "sha256:c817744e9a52ee8908c7ddc7dea1e8a556ea51207026b14bb1e36d60fa6c7b03",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"
@@ -37,34 +37,6 @@
         "answer": "yes",
         "evidence": "Labels are regular weight and values are bold, so they are separated by weight rather than colour."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "This is a text profile with a name, not a statistical chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No chart exhibit or finding is present."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart; there is no chart headline."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart; the person's name is the leading text."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle or statistical chart appears."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram is present."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit is present."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark name and labels on white are strongly legible."
@@ -77,25 +49,9 @@
         "answer": "yes",
         "evidence": "No exhibit text to conflict; labels use ordinary words."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All fact lines are horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No chart categories are present."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are no horizontal bars in this profile."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the text is sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No technical figure; 'NASA' is an established name, not an invented shorthand."
       },
       "label-contrast": {
         "answer": "yes",
@@ -131,34 +87,6 @@
         "answer": "yes",
         "evidence": "Values are bold while labels are lighter and regular, so weight separates them."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart is present; the slide is a personal profile."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "There is no chart and no finding to headline."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart; the name leads the content."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle or statistical chart is used."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram appears."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit appears."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark name and grey facts are legible against the white background."
@@ -171,25 +99,9 @@
         "answer": "yes",
         "evidence": "No exhibit text to match; labels are plain language."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text lines are horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No chart categories appear."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bar chart exists here."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; a serif face is used stylistically."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No technical figure and no made-up abbreviation."
       },
       "label-contrast": {
         "answer": "yes",
@@ -225,34 +137,6 @@
         "answer": "yes",
         "evidence": "Labels are lighter regular text and values are bold, a weight distinction rather than colour alone."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "This is a profile, not a statistical chart requiring a title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No chart exhibit or headline finding is present."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart; the person's name heads the block."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle or statistical chart is present."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram is present."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit is present."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark serif name and labels and brown-grey facts read clearly on the warm off-white background."
@@ -265,25 +149,9 @@
         "answer": "yes",
         "evidence": "There is no exhibit text to be inconsistent with; wording is plain."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No chart categories are shown."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars exist."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the serif face is a style choice."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No technical figure and no newly invented abbreviation appear."
       },
       "label-contrast": {
         "answer": "yes",
@@ -319,34 +187,6 @@
         "answer": "yes",
         "evidence": "Labels are regular-weight white and values are bold white, distinguished by weight not colour."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart is present on this dark profile slide."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "There is no chart and no finding headline."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart; the name is first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle or statistical chart is used."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram is present."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit is present."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White name and light blue-grey facts have strong contrast against the dark navy background."
@@ -359,25 +199,9 @@
         "answer": "yes",
         "evidence": "No chart exhibit text accompanies these plain labels."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every line of text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No chart categories are present."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the type is sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No technical figure or invented abbreviation is shown."
       },
       "label-contrast": {
         "answer": "yes",
@@ -413,34 +237,6 @@
         "answer": "yes",
         "evidence": "Labels are regular weight and the values bold, so weight does the separating."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "This is a profile, not a statistical chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No chart exhibit or finding is present."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart; the leading text is the subject's name."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle or statistical chart appears."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram is shown."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit is shown."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark name and mid-grey labels are easily read on the white background."
@@ -453,25 +249,9 @@
         "answer": "yes",
         "evidence": "No exhibit wording to diverge from; labels are plain."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is set horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No chart categories occur."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars or bar labels appear."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; text is sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No technical figure and no new abbreviation."
       },
       "label-contrast": {
         "answer": "yes",
@@ -507,34 +287,6 @@
         "answer": "yes",
         "evidence": "Labels are lighter regular text while values are bold, so weight, not just colour, separates them."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart is present in this profile."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "There is no chart exhibit to state a finding about."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart; the name comes first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle or statistical chart appears."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram appears."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit appears."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Navy name and labels and blue-grey facts are clear on the pale grey-white background."
@@ -547,30 +299,351 @@
         "answer": "yes",
         "evidence": "No accompanying exhibit text; plain terms are used consistently."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No chart categories are present."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; typeface is sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No technical figure is drawn and no abbreviation is invented for a label."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The muted blue labels and dark bold values are readily legible on the light ground."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:b8f46027d483a01b18fa14dfaa39d80e1bdcd8a4925aafeb20d5485de20590ee",
+    "consulting": "sha256:480f58bf193490a64067c2652de9dc062c571a501dd00dc292ffad87bc4f043f",
+    "editorial": "sha256:9b57df088596f2084fff3057abc327f36350b9db8562305fdbf97f9c7e000a32",
+    "midnight": "sha256:0abb291c69191ab7e79e703d6e76925fcf48fc16d9e289c35a9334f969fbad5e",
+    "neutral": "sha256:93e738692585a6b3eec3a1c154e29207c7d53bd90725bb5066a23feaa205e5bc",
+    "technical": "sha256:c5bcc2d00665afbc29dcef3d8272565327ec23c37736d54276ac3ef85dc18e23"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:b8f46027d483a01b18fa14dfaa39d80e1bdcd8a4925aafeb20d5485de20590ee",
+      "freshHash": "sha256:b8f46027d483a01b18fa14dfaa39d80e1bdcd8a4925aafeb20d5485de20590ee",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:7aaaf8475516606f03ba4b12523fd98fdd3ec26b6f412ba70c412fdfbb8d45d5",
+      "freshHash": "sha256:480f58bf193490a64067c2652de9dc062c571a501dd00dc292ffad87bc4f043f",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00028935185185185184,
+      "maxChannelDelta": 11
+    },
+    "editorial": {
+      "judgedHash": "sha256:9b57df088596f2084fff3057abc327f36350b9db8562305fdbf97f9c7e000a32",
+      "freshHash": "sha256:9b57df088596f2084fff3057abc327f36350b9db8562305fdbf97f9c7e000a32",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:0abb291c69191ab7e79e703d6e76925fcf48fc16d9e289c35a9334f969fbad5e",
+      "freshHash": "sha256:0abb291c69191ab7e79e703d6e76925fcf48fc16d9e289c35a9334f969fbad5e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:93e738692585a6b3eec3a1c154e29207c7d53bd90725bb5066a23feaa205e5bc",
+      "freshHash": "sha256:93e738692585a6b3eec3a1c154e29207c7d53bd90725bb5066a23feaa205e5bc",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:c5bcc2d00665afbc29dcef3d8272565327ec23c37736d54276ac3ef85dc18e23",
+      "freshHash": "sha256:c5bcc2d00665afbc29dcef3d8272565327ec23c37736d54276ac3ef85dc18e23",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:67ee0b06026ea5e93e46c5e9ff7c856990b2c707907828850e06db03e089ee48",
+      "checklist": "sha256:a95f0fc81794d5b2fe1b94d64530fa09e94fa9688e89bad62188b5a329817fcb",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "This is a text profile with a name, not a statistical chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No chart exhibit or finding is present."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart; there is no chart headline."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart; the person's name is the leading text."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle or statistical chart appears."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram is present."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS exhibit is present."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All fact lines are horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No chart categories are present."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; the text is sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No technical figure; 'NASA' is an established name, not an invented shorthand."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No statistical chart is present; the slide is a personal profile."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "There is no chart and no finding to headline."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart; the name leads the content."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle or statistical chart is used."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram appears."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS exhibit appears."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text lines are horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No chart categories appear."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; a serif face is used stylistically."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No technical figure and no made-up abbreviation."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "This is a profile, not a statistical chart requiring a title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No chart exhibit or headline finding is present."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart; the person's name heads the block."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle or statistical chart is present."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram is present."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS exhibit is present."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No chart categories are shown."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; the serif face is a style choice."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No technical figure and no newly invented abbreviation appear."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No statistical chart is present on this dark profile slide."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "There is no chart and no finding headline."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart; the name is first."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle or statistical chart is used."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram is present."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS exhibit is present."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every line of text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No chart categories are present."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; the type is sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No technical figure or invented abbreviation is shown."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "This is a profile, not a statistical chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No chart exhibit or finding is present."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart; the leading text is the subject's name."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle or statistical chart appears."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram is shown."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS exhibit is shown."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is set horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No chart categories occur."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; text is sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No technical figure and no new abbreviation."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No statistical chart is present in this profile."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "There is no chart exhibit to state a finding about."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart; the name comes first."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle or statistical chart appears."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram appears."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS exhibit appears."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No chart categories are present."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; typeface is sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No technical figure is drawn and no abbreviation is invented for a label."
+          }
+        }
+      }
+    }
+  ]
 }

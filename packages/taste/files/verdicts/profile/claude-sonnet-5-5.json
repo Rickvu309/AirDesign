@@ -1,7 +1,7 @@
 {
   "block": "profile",
   "definition": "sha256:67ee0b06026ea5e93e46c5e9ff7c856990b2c707907828850e06db03e089ee48",
-  "checklist": "sha256:a95f0fc81794d5b2fe1b94d64530fa09e94fa9688e89bad62188b5a329817fcb",
+  "checklist": "sha256:c817744e9a52ee8908c7ddc7dea1e8a556ea51207026b14bb1e36d60fa6c7b03",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -37,34 +37,6 @@
         "answer": "yes",
         "evidence": "Labels are regular weight and values are bold, so weight separates them."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No chart here; the large name Christina Koch works as the slide's title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "This is not a finding-led chart, so the rule does not apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart; the name heading is two words anyway."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart title; the name and role lead the text."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical subtitle is used, so the rule does not apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit, so the rule does not apply."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black name on white, and the slate role line below it is still comfortably above 4.5:1."
@@ -77,25 +49,9 @@
         "answer": "yes",
         "evidence": "Labels use plain words and the role line uses the same mission terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "All labels are short and unshortened meaning is intact."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars appear, so the rule does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels and name are in a sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only h, min and NASA appear, all standard; no invented abbreviation."
       },
       "label-contrast": {
         "answer": "yes",
@@ -131,34 +87,6 @@
         "answer": "yes",
         "evidence": "Labels are regular weight and values are noticeably bolder and darker."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No chart; the serif name Christina Koch acts as the heading."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led chart, so the rule does not apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart; the heading is two words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart title; the name leads."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical subtitle, so it does not apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so it does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit, so it does not apply."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Very dark navy name on white and grey role line both read with high contrast."
@@ -171,25 +99,9 @@
         "answer": "yes",
         "evidence": "Labels are plain words consistent with the role line."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No label is long or shortened."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars on this slide, so it does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The fact labels are in a sans serif; only the name heading is serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only h, min and NASA, all standard; nothing invented."
       },
       "label-contrast": {
         "answer": "yes",
@@ -225,34 +137,6 @@
         "answer": "yes",
         "evidence": "Labels are light weight in warm grey while values are bold and darker, so weight differs as well as colour."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No chart present; the serif name Christina Koch is the slide's heading."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led chart, so it does not apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; the name heading is two words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart title; the name comes first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical subtitle is used."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so it does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit, so it does not apply."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black name on cream and a darker warm-grey role line, both high contrast."
@@ -265,25 +149,9 @@
         "answer": "yes",
         "evidence": "Plain language labels consistent with the role line."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Labels are short, nothing is truncated."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars appear, so it does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Fact labels are in a sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only h, min and NASA, all standard."
       },
       "label-contrast": {
         "answer": "yes",
@@ -319,34 +187,6 @@
         "answer": "yes",
         "evidence": "Labels are regular weight and values are bold, so weight separates them."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No chart; the white name Christina Koch is the heading."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led chart, so it does not apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; the heading is two words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart title; the name leads."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical subtitle, so it does not apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so it does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit, so it does not apply."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White name and light blue-grey role line on dark navy, high contrast."
@@ -359,25 +199,9 @@
         "answer": "yes",
         "evidence": "Plain wording that matches the role line."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Labels are short, none is shortened."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars, so it does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Name and labels are in a sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only h, min and NASA appear; nothing invented."
       },
       "label-contrast": {
         "answer": "yes",
@@ -413,34 +237,6 @@
         "answer": "yes",
         "evidence": "Grey regular labels versus bold black values differ in weight, not colour alone."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No chart; the bold name Christina Koch serves as the heading."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led chart, so it does not apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; the heading is two words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart title; the name leads."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical subtitle appears."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so it does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit, so it does not apply."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black name on white and a mid-grey role line well above 4.5:1."
@@ -453,25 +249,9 @@
         "answer": "yes",
         "evidence": "Plain wording, consistent with the role line."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Labels are short; none is cut."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars, so it does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Name and labels are in a sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only h, min and NASA, all standard."
       },
       "label-contrast": {
         "answer": "yes",
@@ -507,34 +287,6 @@
         "answer": "yes",
         "evidence": "Slate regular-weight labels against bold dark values, so weight separates them."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No chart here; the bold name Christina Koch is the heading."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led chart, so it does not apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; the name heading is two words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart title; the name comes first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical subtitle is used."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so it does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit, so it does not apply."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy name and slate role line on near-white, high contrast."
@@ -547,30 +299,351 @@
         "answer": "yes",
         "evidence": "Labels use plain terms matching the role line."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Labels are short, none shortened."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars, so it does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Name and labels are in a sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only h, min and NASA appear; none invented."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate-grey labels on near-white are well above 4.5:1."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:b8f46027d483a01b18fa14dfaa39d80e1bdcd8a4925aafeb20d5485de20590ee",
+    "consulting": "sha256:480f58bf193490a64067c2652de9dc062c571a501dd00dc292ffad87bc4f043f",
+    "editorial": "sha256:9b57df088596f2084fff3057abc327f36350b9db8562305fdbf97f9c7e000a32",
+    "midnight": "sha256:0abb291c69191ab7e79e703d6e76925fcf48fc16d9e289c35a9334f969fbad5e",
+    "neutral": "sha256:93e738692585a6b3eec3a1c154e29207c7d53bd90725bb5066a23feaa205e5bc",
+    "technical": "sha256:c5bcc2d00665afbc29dcef3d8272565327ec23c37736d54276ac3ef85dc18e23"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:b8f46027d483a01b18fa14dfaa39d80e1bdcd8a4925aafeb20d5485de20590ee",
+      "freshHash": "sha256:b8f46027d483a01b18fa14dfaa39d80e1bdcd8a4925aafeb20d5485de20590ee",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:7aaaf8475516606f03ba4b12523fd98fdd3ec26b6f412ba70c412fdfbb8d45d5",
+      "freshHash": "sha256:480f58bf193490a64067c2652de9dc062c571a501dd00dc292ffad87bc4f043f",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00028935185185185184,
+      "maxChannelDelta": 11
+    },
+    "editorial": {
+      "judgedHash": "sha256:9b57df088596f2084fff3057abc327f36350b9db8562305fdbf97f9c7e000a32",
+      "freshHash": "sha256:9b57df088596f2084fff3057abc327f36350b9db8562305fdbf97f9c7e000a32",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:0abb291c69191ab7e79e703d6e76925fcf48fc16d9e289c35a9334f969fbad5e",
+      "freshHash": "sha256:0abb291c69191ab7e79e703d6e76925fcf48fc16d9e289c35a9334f969fbad5e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:93e738692585a6b3eec3a1c154e29207c7d53bd90725bb5066a23feaa205e5bc",
+      "freshHash": "sha256:93e738692585a6b3eec3a1c154e29207c7d53bd90725bb5066a23feaa205e5bc",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:c5bcc2d00665afbc29dcef3d8272565327ec23c37736d54276ac3ef85dc18e23",
+      "freshHash": "sha256:c5bcc2d00665afbc29dcef3d8272565327ec23c37736d54276ac3ef85dc18e23",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:67ee0b06026ea5e93e46c5e9ff7c856990b2c707907828850e06db03e089ee48",
+      "checklist": "sha256:a95f0fc81794d5b2fe1b94d64530fa09e94fa9688e89bad62188b5a329817fcb",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No chart here; the large name Christina Koch works as the slide's title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "This is not a finding-led chart, so the rule does not apply."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart; the name heading is two words anyway."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart title; the name and role lead the text."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical subtitle is used, so the rule does not apply."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram, so the rule does not apply."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS financial exhibit, so the rule does not apply."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels are horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "All labels are short and unshortened meaning is intact."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Labels and name are in a sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only h, min and NASA appear, all standard; no invented abbreviation."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No chart; the serif name Christina Koch acts as the heading."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a finding-led chart, so the rule does not apply."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart; the heading is two words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart title; the name leads."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical subtitle, so it does not apply."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram, so it does not apply."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS financial exhibit, so it does not apply."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No label is long or shortened."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The fact labels are in a sans serif; only the name heading is serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only h, min and NASA, all standard; nothing invented."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No chart present; the serif name Christina Koch is the slide's heading."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a finding-led chart, so it does not apply."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; the name heading is two words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart title; the name comes first."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical subtitle is used."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram, so it does not apply."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS financial exhibit, so it does not apply."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Labels are short, nothing is truncated."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Fact labels are in a sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only h, min and NASA, all standard."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No chart; the white name Christina Koch is the heading."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a finding-led chart, so it does not apply."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; the heading is two words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart title; the name leads."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical subtitle, so it does not apply."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram, so it does not apply."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS financial exhibit, so it does not apply."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Labels are short, none is shortened."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Name and labels are in a sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only h, min and NASA appear; nothing invented."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No chart; the bold name Christina Koch serves as the heading."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a finding-led chart, so it does not apply."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; the heading is two words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart title; the name leads."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical subtitle appears."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram, so it does not apply."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS financial exhibit, so it does not apply."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Labels are short; none is cut."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Name and labels are in a sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only h, min and NASA, all standard."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No chart here; the bold name Christina Koch is the heading."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a finding-led chart, so it does not apply."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; the name heading is two words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart title; the name comes first."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical subtitle is used."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram, so it does not apply."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS financial exhibit, so it does not apply."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Labels are short, none shortened."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Name and labels are in a sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only h, min and NASA appear; none invented."
+          }
+        }
+      }
+    }
+  ]
 }

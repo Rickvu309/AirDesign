@@ -38,6 +38,7 @@
     {
       "id": "terminal-output-prompt",
       "rule": "Where input and output share one panel, or the input runs to several commands, does each typed input line start with the prompt symbol (such as $), with no directory path before it?",
+      "when": "input lines sharing a panel with output",
       "source": {
         "id": "W4-EFS-GOOGLE-CLI",
         "section": "Command prompt (\"start each line of input with the prompt symbol\"; \"Don't show the current directory path before the prompt\"; for a one-line command the prompt \"is optional\"). Red Hat SSG, Shell prompts in code blocks, drops prompts from runnable blocks but shows one for \"an interactive shell session\", which is \"illustrative rather than runnable\", as a slide is."
@@ -74,6 +75,7 @@
     {
       "id": "terminal-output-continuations",
       "rule": "When the command runs over several lines, does every line but the last end with the continuation character ( \\ in a Linux shell), with the following lines indented?",
+      "when": "a command over several lines",
       "source": {
         "id": "W4-EFS-GOOGLE-CLI",
         "section": "Format a command (\"each line except the last line must end with the command-continuation character\"; \"indent each line by four spaces\")"

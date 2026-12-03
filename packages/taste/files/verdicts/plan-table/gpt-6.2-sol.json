@@ -1,7 +1,7 @@
 {
   "block": "plan-table",
   "definition": "sha256:e10ddb71cc074cf7d994baaab6c4ee96587355867687ae1589c37f71716bcd59",
-  "checklist": "sha256:c25171d1cbb45a2184043be8f637fcd733ee4f2cf3d8fc7f1e8f9b244fc5a7cd",
+  "checklist": "sha256:0e2fdba011e27108f467b9a965ac3a685a33ba5820eaee6e141c902a9a91c277",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -37,29 +37,9 @@
         "answer": "yes",
         "evidence": "Action extends over well over half the table, wider than Owner or Due."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a retail launch plan with dates rather than government demonstration numeric data."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The text fields belong to a plan table outside IBCS."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The due date column contains calendar dates in a business plan."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "There are no decimal values in the action table."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Fine divider lines and padding separate occupied rows without empty spacer rows or columns."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "There are no missing values in the displayed plan."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -73,25 +53,9 @@
         "answer": "n/a",
         "evidence": "There is no accompanying prose repeating the action, owner or due labels."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "These labels head table columns."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart categories are shown."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The displayed exhibit is a business action table."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The plan contains ordinary task text and familiar month abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -127,29 +91,9 @@
         "answer": "yes",
         "evidence": "The space for the action text is roughly three times the width of the owner field."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The table shows business tasks and deadlines."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The Action and Owner columns are in a business plan outside IBCS."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No UK government numeric demonstration is shown."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "The dates are the only numeric entries and are not decimals."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Dividers separate rows, and all rows and columns show content."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Owners and due dates are present for all actions."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -163,25 +107,9 @@
         "answer": "n/a",
         "evidence": "The table is shown without prose restating the field names."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The text labels a plan table rather than plotted marks."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart category is present."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no horizontal bar marks."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The slide presents a retail action plan."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The dates and actions are in a business plan table."
       },
       "label-contrast": {
         "answer": "yes",
@@ -217,29 +145,9 @@
         "answer": "yes",
         "evidence": "The first column takes most of the table width and exceeds the other columns individually."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "This is a business launch plan rather than a government demonstration."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "These are action and owner fields in a business plan."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The numbers are parts of dates rather than government numeric data."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "The table has no decimal values."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Thin rules and padding separate the four populated action rows."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "No action, owner or date value is missing."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -253,25 +161,9 @@
         "answer": "n/a",
         "evidence": "The slide contains no separate narrative that refers to these field labels."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The exhibit has table labels alone."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "There are no plotted categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The data area contains no bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a work plan table."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The business plan is outside technical-figure scope."
       },
       "label-contrast": {
         "answer": "yes",
@@ -307,29 +199,9 @@
         "answer": "yes",
         "evidence": "The Action field occupies the broad left side while Owner and Due are narrower fields."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a retail action plan with no UK government demonstration data."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The displayed text columns are outside IBCS reporting."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No numeric data column appears outside the due dates."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "There are no decimal numbers in the action plan."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Thin dark rules distinguish successive action rows and each column is used."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "The plan table contains no missing fields."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -343,25 +215,9 @@
         "answer": "n/a",
         "evidence": "The labels have no separate accompanying text that names those fields again."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The labels name columns rather than chart marks."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart categories are shown."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No category text accompanies bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The exhibit presents business actions rather than a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Abbreviations Jan and Feb occur in a business plan rather than a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
@@ -397,29 +253,9 @@
         "answer": "yes",
         "evidence": "The task field spans about three fifths of the table before Owner begins."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The plan is a business action table outside the UK government scope."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The columns list actions and owners in a business plan, outside IBCS."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The figures are deadline dates, with no comparable government demonstration values."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimal appears."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Faint dividers and row padding separate four populated rows."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "All dates and owners are supplied in the business action table."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -433,25 +269,9 @@
         "answer": "n/a",
         "evidence": "There is no prose alongside the table using the same field names."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "Only table column headings appear."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No plotted categories appear."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The table has no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a commercial plan table."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The table contains a retail action plan rather than a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
@@ -487,29 +307,9 @@
         "answer": "yes",
         "evidence": "The left action column spans far more horizontal space than Owner or Due."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The exhibit gives work deadlines rather than a UK government numeric demonstration."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The text is part of a launch action table outside IBCS."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The date column belongs to a business plan."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimal figures appear in the business plan."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Light horizontal separators and padding divide filled rows without empty spacer rows or columns."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "There are no missing fields in the plan table."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -523,30 +323,303 @@
         "answer": "n/a",
         "evidence": "The slide contains no second reference to these columns in accompanying prose."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The labels occur in a table rather than a chart."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No categories are plotted."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The exhibit contains no bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a business action plan."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The business plan uses ordinary month abbreviations rather than technical labels."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Deep slate headings contrast with the pale blue-white page."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:29c4eadbae81050715b256a93dd3006b535f182e17804798d5cd8e1b82385f28",
+    "consulting": "sha256:7a1ea4aa76e7439cdcb72f8dacf70487df0a29064562c859c545cc32001f8775",
+    "editorial": "sha256:cfca782a33ea6e695fd3c6e333b7a087bed8ea19415207dbaa2485cfee57e47d",
+    "midnight": "sha256:5f19b51f5b0801d33f7c974e1e2c96093cba9944c9a183d26f265a85973a64db",
+    "neutral": "sha256:f42ef7706d84df69935b90a628114afaa040c90802dcdd792604d1b8a8388392",
+    "technical": "sha256:cf8760bf16254bcfc6ec0835b26614c0f5b8be7870f86059f86b187d0acd49a0"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:29c4eadbae81050715b256a93dd3006b535f182e17804798d5cd8e1b82385f28",
+      "freshHash": "sha256:29c4eadbae81050715b256a93dd3006b535f182e17804798d5cd8e1b82385f28",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:7a1ea4aa76e7439cdcb72f8dacf70487df0a29064562c859c545cc32001f8775",
+      "freshHash": "sha256:7a1ea4aa76e7439cdcb72f8dacf70487df0a29064562c859c545cc32001f8775",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:ed0a534ce5955f8c9269ec272907aadc6e81d52737f5f5caaa3d10088a5730c8",
+      "freshHash": "sha256:cfca782a33ea6e695fd3c6e333b7a087bed8ea19415207dbaa2485cfee57e47d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    },
+    "midnight": {
+      "judgedHash": "sha256:af5973a3b3ccc3373af9557d14b84fbcd7d5f317fc455edd1432662c7c40f635",
+      "freshHash": "sha256:5f19b51f5b0801d33f7c974e1e2c96093cba9944c9a183d26f265a85973a64db",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 4
+    },
+    "neutral": {
+      "judgedHash": "sha256:fa65d5151892566cd9b7352e1361bb8ecde3980b22e75bc456c5dab89bc8e7e5",
+      "freshHash": "sha256:f42ef7706d84df69935b90a628114afaa040c90802dcdd792604d1b8a8388392",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    },
+    "technical": {
+      "judgedHash": "sha256:b41b31126457393e12ce504a09b4ab77a935c5bea74ea8aa99ca4c009856ee4f",
+      "freshHash": "sha256:cf8760bf16254bcfc6ec0835b26614c0f5b8be7870f86059f86b187d0acd49a0",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00014467592592592592,
+      "maxChannelDelta": 23
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:e10ddb71cc074cf7d994baaab6c4ee96587355867687ae1589c37f71716bcd59",
+      "checklist": "sha256:c25171d1cbb45a2184043be8f637fcd733ee4f2cf3d8fc7f1e8f9b244fc5a7cd",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a retail launch plan with dates rather than government demonstration numeric data."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The text fields belong to a plan table outside IBCS."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The due date column contains calendar dates in a business plan."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "There are no decimal values in the action table."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "There are no missing values in the displayed plan."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "These labels head table columns."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart categories are shown."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The displayed exhibit is a business action table."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The plan contains ordinary task text and familiar month abbreviations."
+          }
+        },
+        "consulting": {
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The table shows business tasks and deadlines."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The Action and Owner columns are in a business plan outside IBCS."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No UK government numeric demonstration is shown."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "The dates are the only numeric entries and are not decimals."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Owners and due dates are present for all actions."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The text labels a plan table rather than plotted marks."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart category is present."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The slide presents a retail action plan."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The dates and actions are in a business plan table."
+          }
+        },
+        "editorial": {
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "This is a business launch plan rather than a government demonstration."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "These are action and owner fields in a business plan."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The numbers are parts of dates rather than government numeric data."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "The table has no decimal values."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "No action, owner or date value is missing."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The exhibit has table labels alone."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There are no plotted categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a work plan table."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The business plan is outside technical-figure scope."
+          }
+        },
+        "midnight": {
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a retail action plan with no UK government demonstration data."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The displayed text columns are outside IBCS reporting."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No numeric data column appears outside the due dates."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "There are no decimal numbers in the action plan."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "The plan table contains no missing fields."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The labels name columns rather than chart marks."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart categories are shown."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The exhibit presents business actions rather than a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Abbreviations Jan and Feb occur in a business plan rather than a technical figure."
+          }
+        },
+        "neutral": {
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The plan is a business action table outside the UK government scope."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The columns list actions and owners in a business plan, outside IBCS."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The figures are deadline dates, with no comparable government demonstration values."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimal appears."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "All dates and owners are supplied in the business action table."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "Only table column headings appear."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No plotted categories appear."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a commercial plan table."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The table contains a retail action plan rather than a technical figure."
+          }
+        },
+        "technical": {
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The exhibit gives work deadlines rather than a UK government numeric demonstration."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The text is part of a launch action table outside IBCS."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The date column belongs to a business plan."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimal figures appear in the business plan."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "There are no missing fields in the plan table."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The labels occur in a table rather than a chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No categories are plotted."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a business action plan."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The business plan uses ordinary month abbreviations rather than technical labels."
+          }
+        }
+      }
+    }
+  ]
 }

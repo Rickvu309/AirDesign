@@ -1,7 +1,7 @@
 {
   "block": "takeaways",
   "definition": "sha256:9e0e29ad0bf84701d30003232115408e946d32b65141bb13bba3fd20320a1df8",
-  "checklist": "sha256:a5270213694670ad6fdadc069bcb593255e4cbc35c6759c0b2818a69e89c4456",
+  "checklist": "sha256:ff30bfefff71fb28a519f1ed0a105e8a49c7808575f408d67506629bbacb0901",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -37,34 +37,6 @@
         "answer": "yes",
         "evidence": "No So what label and no dark box under the points."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Rule is for statistical charts; no chart here."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "No finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark slate heading on white."
@@ -84,10 +56,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Heading Four findings support opening 40 stores in Benelux introduces the list."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style list."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -131,34 +99,6 @@
         "answer": "yes",
         "evidence": "No So what label or dark box."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "No statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "No finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Deep navy heading on white."
@@ -178,10 +118,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Heading above the rule introduces the four findings."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "Not GOV.UK-style."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -225,34 +161,6 @@
         "answer": "yes",
         "evidence": "No So what label or dark box."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "No statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "No finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black heading on cream."
@@ -272,10 +180,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Four findings support opening 40 stores in Benelux heads the list."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "Not GOV.UK-style."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -319,34 +223,6 @@
         "answer": "yes",
         "evidence": "No So what label; no added dark box (slide background itself is dark)."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "No statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "No finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White heading on dark navy."
@@ -366,10 +242,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Heading above the first rule introduces the findings."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "Not GOV.UK-style."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -413,34 +285,6 @@
         "answer": "yes",
         "evidence": "No So what label or dark box."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "No statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "No finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black heading on white."
@@ -460,10 +304,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Heading above the list introduces the four findings."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "Not GOV.UK-style."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -507,34 +347,6 @@
         "answer": "yes",
         "evidence": "No So what label or dark box."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "No statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "No finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy heading on near-white."
@@ -555,10 +367,6 @@
         "answer": "yes",
         "evidence": "Heading above the list introduces the findings."
       },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "Not GOV.UK-style."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "No trailing punctuation."
@@ -572,5 +380,270 @@
         "evidence": "Navy leads and slate support on near-white, above 4.5:1."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:9ce1f27fd6c35da0f88d7e571faac0a25f87f42e0222c3c014cedeb8d60cb247",
+    "consulting": "sha256:c8bcedc27c848ad1baf23ec05126310d434e852e71ce92b6acaae6f29856f147",
+    "editorial": "sha256:3074ca258d2148064ec984b3dbc73245a9df37377d0636a878928353e7940aeb",
+    "midnight": "sha256:56080839421b52f18aea360c9b8a7bf5fb0ae99e2659af0a798e1ffcb343dc78",
+    "neutral": "sha256:cf5994dcdfd4a25b641e1a831ec7caa62684a95f03ecaabd6e620b02a1039a24",
+    "technical": "sha256:55814cd744500a997058be7435c5324ba8f008f005b6b5d836e14504067f3633"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:9ce1f27fd6c35da0f88d7e571faac0a25f87f42e0222c3c014cedeb8d60cb247",
+      "freshHash": "sha256:9ce1f27fd6c35da0f88d7e571faac0a25f87f42e0222c3c014cedeb8d60cb247",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:c8bcedc27c848ad1baf23ec05126310d434e852e71ce92b6acaae6f29856f147",
+      "freshHash": "sha256:c8bcedc27c848ad1baf23ec05126310d434e852e71ce92b6acaae6f29856f147",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:3074ca258d2148064ec984b3dbc73245a9df37377d0636a878928353e7940aeb",
+      "freshHash": "sha256:3074ca258d2148064ec984b3dbc73245a9df37377d0636a878928353e7940aeb",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:56080839421b52f18aea360c9b8a7bf5fb0ae99e2659af0a798e1ffcb343dc78",
+      "freshHash": "sha256:56080839421b52f18aea360c9b8a7bf5fb0ae99e2659af0a798e1ffcb343dc78",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:cf5994dcdfd4a25b641e1a831ec7caa62684a95f03ecaabd6e620b02a1039a24",
+      "freshHash": "sha256:cf5994dcdfd4a25b641e1a831ec7caa62684a95f03ecaabd6e620b02a1039a24",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:55814cd744500a997058be7435c5324ba8f008f005b6b5d836e14504067f3633",
+      "freshHash": "sha256:55814cd744500a997058be7435c5324ba8f008f005b6b5d836e14504067f3633",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:9e0e29ad0bf84701d30003232115408e946d32b65141bb13bba3fd20320a1df8",
+      "checklist": "sha256:a5270213694670ad6fdadc069bcb593255e4cbc35c6759c0b2818a69e89c4456",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "Rule is for statistical charts; no chart here."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "No finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style list."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "No statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "No finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "Not GOV.UK-style."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "No statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "No finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "Not GOV.UK-style."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "No statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "No finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "Not GOV.UK-style."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "No statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "No finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "Not GOV.UK-style."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "No statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "No finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "Not GOV.UK-style."
+          }
+        }
+      }
+    }
+  ]
 }

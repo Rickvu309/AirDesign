@@ -1,7 +1,7 @@
 {
   "block": "dependency-map",
   "definition": "sha256:cecdf617eb647b544b45f55334e1df7a06231394f041589400274f4e9850d4aa",
-  "checklist": "sha256:0958fbf89cc0e9ace75c72a59f1fa31b367a73f28aa7e09601564b4445bc5840",
+  "checklist": "sha256:be35484df107b305cef7b31c37232aedf18914d56239690ca52e3c9b8a95ad19",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -33,65 +33,9 @@
         "answer": "yes",
         "evidence": "Five nodes and six links."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every node has a bold name."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "Shape carries no meaning; all plain rectangles."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "Not a BPMN diagram."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "Only the root is blue, the rest pale grey; no C4 meaning."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark bold text on pale grey and light blue boxes."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Title 'Booking portal dependencies' at top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a statistical chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; 3 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; it opens with the subject."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -105,25 +49,9 @@
         "answer": "yes",
         "evidence": "Plain node names, used once each."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Longest name is 'Availability index', which fits."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -155,65 +83,9 @@
         "answer": "yes",
         "evidence": "Five nodes, six links."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "All nodes named."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "No shape meaning."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "Not a BPMN diagram."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "Root in periwinkle, others light grey; no C4 meaning."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark navy text on light fills."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Serif title at top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a statistical chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; 3 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -227,25 +99,9 @@
         "answer": "yes",
         "evidence": "Plain names."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Node labels are sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None used."
       },
       "label-contrast": {
         "answer": "yes",
@@ -277,65 +133,9 @@
         "answer": "yes",
         "evidence": "Five nodes and six links."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "All nodes carry a bold name."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "No shape meaning."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "Not a BPMN diagram."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "Terracotta root, beige others; no C4 meaning."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black on beige and terracotta."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Serif title at top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a statistical chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -349,25 +149,9 @@
         "answer": "yes",
         "evidence": "Plain names."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif labels."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None."
       },
       "label-contrast": {
         "answer": "yes",
@@ -399,65 +183,9 @@
         "answer": "yes",
         "evidence": "Five nodes, six links."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "All nodes named in white bold."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "No shape meaning."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "Not a BPMN diagram."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "Blue root, dark navy others; no C4 meaning."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "White on dark navy and mid blue."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "White title at top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a statistical chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -471,25 +199,9 @@
         "answer": "yes",
         "evidence": "Plain names."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None."
       },
       "label-contrast": {
         "answer": "yes",
@@ -521,65 +233,9 @@
         "answer": "yes",
         "evidence": "Five nodes, six links."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "All nodes named."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "No shape meaning."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "Not a BPMN diagram."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "Periwinkle root, light grey others; no C4 meaning."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black on pale fills."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a statistical chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -593,25 +249,9 @@
         "answer": "yes",
         "evidence": "Plain names."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None."
       },
       "label-contrast": {
         "answer": "yes",
@@ -643,65 +283,9 @@
         "answer": "yes",
         "evidence": "Five nodes, six links."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "All nodes named."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "No shape meaning."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "Not a BPMN diagram."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "Blue root, pale others; no C4 meaning."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark navy on pale and steel-blue fills."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a statistical chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -715,30 +299,519 @@
         "answer": "yes",
         "evidence": "Plain names."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels on pale boxes; slate caption above 4.5:1."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:28b9b71c4d3748e03fc6401288e7e5722cf77e64552b14c34f54279abf6f1243",
+    "consulting": "sha256:6cb727695f8cd2c561d4d42ff59f1eaa0a4bbc7aabe3b07185ce8bf5488a9409",
+    "editorial": "sha256:d1d5b37691431f3ab1e98ce417bcf28750fc2dee2921f58d9331ddba8a4e3a06",
+    "midnight": "sha256:d4245cb8f1e6a173fdf0aab38448d177c37da01675d3af19511afda6e774b6b6",
+    "neutral": "sha256:aff9fbc6f04fb2aea1624cd59a5a9d588bf9a60c273ce5050565587e680cf801",
+    "technical": "sha256:d500e0a037a2653d87f0e167f45d9cdad94b6129abc934363f6014b55a325969"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:28b9b71c4d3748e03fc6401288e7e5722cf77e64552b14c34f54279abf6f1243",
+      "freshHash": "sha256:28b9b71c4d3748e03fc6401288e7e5722cf77e64552b14c34f54279abf6f1243",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:6cb727695f8cd2c561d4d42ff59f1eaa0a4bbc7aabe3b07185ce8bf5488a9409",
+      "freshHash": "sha256:6cb727695f8cd2c561d4d42ff59f1eaa0a4bbc7aabe3b07185ce8bf5488a9409",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:d1d5b37691431f3ab1e98ce417bcf28750fc2dee2921f58d9331ddba8a4e3a06",
+      "freshHash": "sha256:d1d5b37691431f3ab1e98ce417bcf28750fc2dee2921f58d9331ddba8a4e3a06",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:d4245cb8f1e6a173fdf0aab38448d177c37da01675d3af19511afda6e774b6b6",
+      "freshHash": "sha256:d4245cb8f1e6a173fdf0aab38448d177c37da01675d3af19511afda6e774b6b6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:aff9fbc6f04fb2aea1624cd59a5a9d588bf9a60c273ce5050565587e680cf801",
+      "freshHash": "sha256:aff9fbc6f04fb2aea1624cd59a5a9d588bf9a60c273ce5050565587e680cf801",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:d500e0a037a2653d87f0e167f45d9cdad94b6129abc934363f6014b55a325969",
+      "freshHash": "sha256:d500e0a037a2653d87f0e167f45d9cdad94b6129abc934363f6014b55a325969",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:cecdf617eb647b544b45f55334e1df7a06231394f041589400274f4e9850d4aa",
+      "checklist": "sha256:0958fbf89cc0e9ace75c72a59f1fa31b367a73f28aa7e09601564b4445bc5840",
+      "date": "2026-12-01",
+      "answers": {
+        "clinical": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every node has a bold name."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "Shape carries no meaning; all plain rectangles."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "Not a BPMN diagram."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "Only the root is blue, the rest pale grey; no C4 meaning."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Title 'Booking portal dependencies' at top."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a statistical chart."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; 3 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; it opens with the subject."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS financial exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Longest name is 'Availability index', which fits."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          }
+        },
+        "consulting": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All nodes named."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "No shape meaning."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "Not a BPMN diagram."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "Root in periwinkle, others light grey; no C4 meaning."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Serif title at top."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a statistical chart."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; 3 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS financial exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Node labels are sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "None used."
+          }
+        },
+        "editorial": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All nodes carry a bold name."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "No shape meaning."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "Not a BPMN diagram."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "Terracotta root, beige others; no C4 meaning."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Serif title at top."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a statistical chart."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS financial exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif labels."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "None."
+          }
+        },
+        "midnight": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All nodes named in white bold."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "No shape meaning."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "Not a BPMN diagram."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "Blue root, dark navy others; no C4 meaning."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "White title at top."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a statistical chart."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS financial exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "None."
+          }
+        },
+        "neutral": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All nodes named."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "No shape meaning."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "Not a BPMN diagram."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "Periwinkle root, light grey others; no C4 meaning."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title at top."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a statistical chart."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS financial exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "None."
+          }
+        },
+        "technical": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All nodes named."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "No shape meaning."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "Not a BPMN diagram."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "Blue root, pale others; no C4 meaning."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title at top."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a statistical chart."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS financial exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "None."
+          }
+        }
+      }
+    }
+  ]
 }

@@ -78,6 +78,7 @@
     {
       "id": "journey-map-known-gap",
       "rule": "If a phase lacks evidence about feeling, is the gap visible without drawing a measured feeling through it?",
+      "when": "a phase without feeling evidence",
       "source": {
         "id": "FIELD-journey-mapping-101",
         "section": "AirDesign convention. The reference supplies context for this block."

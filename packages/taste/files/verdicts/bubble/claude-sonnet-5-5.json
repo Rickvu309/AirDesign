@@ -1,7 +1,7 @@
 {
   "block": "bubble",
   "definition": "sha256:231cdaa9710c00374542cd4af092930fe258fc1c0dc5e8f7bc83c9cdccd836c6",
-  "checklist": "sha256:9b23c3d85503959fded9d39f15c2376236d05929a984463c9b6babe7c42c74e8",
+  "checklist": "sha256:6ac385b5c5d9e3a48e6ec0b3de215ca85056e202c0c5870f6ea9af6a1f654196",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -37,30 +37,6 @@
         "answer": "yes",
         "evidence": "All bubbles are drawn, sizes 36 to 420 are all positive revenue values, none signed."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars and not an IBCS exhibit; the plot has only bubbles."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical columns in this bubble plot."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks drawn."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart on the slide."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values appear in any label."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart; labels are 420 and 380 anyway, three digits."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Cloud 420 and Devices 380 are near-black on white, well over 4.5:1."
@@ -69,10 +45,6 @@
         "answer": "yes",
         "evidence": "No separate series key; the highlighted bubbles are named directly and only a size note is given."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart; one series of product lines, no colour legend present."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stack or stacked key on the slide."
@@ -80,10 +52,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The size note is plain text with no enclosing box."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; the size note does sit on one line anyway."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -113,14 +81,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars with category labels."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; labels are sans serif regardless."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure; only FY25 and $M appear, both ordinary."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Tick and axis text is slate on white, above 4.5:1."
@@ -133,49 +93,17 @@
         "answer": "yes",
         "evidence": "Cloud is the largest bubble at 14 percent growth versus Devices at 2 percent, so the headline matches the plot."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; the headline is 10 words anyway."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; the title starts with Cloud leads revenue."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle Product lines by revenue growth, margin and revenue, FY25 names measures and period; geography does not apply."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black bold title and slate subtitle on white pass 4.5:1."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit; a source line is visible at the bottom anyway."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Source: AirDesign, product-line revenue and margins dataset, FY25 (illustrative) names the dataset and year."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; the provider AirDesign is named anyway."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; the source sits below the axis title."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; the source is left-aligned with the title anyway."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -211,30 +139,6 @@
         "answer": "yes",
         "evidence": "Every bubble has positive size; smallest is a small dot, none negative."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars on the slide."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns on the slide."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative number is shown."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart; the numbers shown are three digits at most."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Near-black point labels on white, far above 4.5:1."
@@ -243,10 +147,6 @@
         "answer": "yes",
         "evidence": "No colour key; direct labels name the highlighted bubbles."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart; no separate series legend exists."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stack."
@@ -254,10 +154,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "Size note is unboxed text."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; the note is one line anyway."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -287,14 +183,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; type is sans anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure; FY25 and $M are ordinary."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey tick labels on white are above 4.5:1."
@@ -307,49 +195,17 @@
         "answer": "yes",
         "evidence": "Cloud tops revenue at 420 and growth 14 percent versus Devices 2 percent, as the title says."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; the headline is 10 words."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle names the measures and FY25; no geography applies."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Very dark navy title and grey subtitle on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit; a source line is shown anyway."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names the product-line revenue and margins dataset, FY25."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; AirDesign is named as provider anyway."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; the source is below the chart anyway."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; the source is left-aligned anyway."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -385,30 +241,6 @@
         "answer": "yes",
         "evidence": "All bubbles have positive area."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative labels."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart; labels are 420 and 380."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Near-black labels on cream background."
@@ -417,10 +249,6 @@
         "answer": "yes",
         "evidence": "No key; bubbles named directly."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart; no legend present."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stack."
@@ -428,10 +256,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "Size note has no box."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; the note is on one line."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -461,14 +285,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; type is sans anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey tick text on cream is about 5:1."
@@ -481,49 +297,17 @@
         "answer": "yes",
         "evidence": "Cloud is largest and fastest growing of the two big lines, matching the title."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; 10 words."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle names measures and FY25."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title on cream; grey subtitle about 5:1."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit; a source line is shown."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names the product-line revenue and margins dataset, FY25."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; source is below anyway."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; source is left-aligned anyway."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -559,30 +343,6 @@
         "answer": "yes",
         "evidence": "All sizes are positive."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart; labels are three digits."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "White labels on dark navy, very high contrast."
@@ -591,10 +351,6 @@
         "answer": "yes",
         "evidence": "No key; direct labels."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart; no legend."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stack."
@@ -602,10 +358,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "Size note has no box."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; note is one line."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -635,14 +387,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; type is sans anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light grey tick text on navy is high contrast."
@@ -655,49 +399,17 @@
         "answer": "yes",
         "evidence": "Cloud largest and growing 14 percent vs Devices 2 percent, matches title."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; 10 words."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle names measures and FY25."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White title and light grey subtitle on dark navy."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit; a source line is shown."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names the product-line revenue and margins dataset, FY25."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; source is below anyway."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; source left-aligned anyway."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -733,30 +445,6 @@
         "answer": "yes",
         "evidence": "All sizes positive."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart; three-digit labels."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Near-black labels on white."
@@ -765,10 +453,6 @@
         "answer": "yes",
         "evidence": "No key; direct labels."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart; no legend."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stack."
@@ -776,10 +460,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "Note has no box."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; one line."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -809,14 +489,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; sans anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey ticks on white above 4.5:1."
@@ -829,49 +501,17 @@
         "answer": "yes",
         "evidence": "Cloud biggest bubble and fastest growth of the two largest; matches title."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; 10 words."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle names measures and FY25."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title, grey subtitle on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit; source shown."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names product-line revenue and margins dataset, FY25."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; below anyway."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; left-aligned anyway."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -907,30 +547,6 @@
         "answer": "yes",
         "evidence": "All sizes positive."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart; three-digit labels."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Near-black labels on very light blue-white."
@@ -939,10 +555,6 @@
         "answer": "yes",
         "evidence": "No key; direct labels."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart; no legend."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stack."
@@ -950,10 +562,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "Note has no box."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; one line."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -983,14 +591,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; sans anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure in the rule's sense; only FY25 and $M."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate ticks on near-white above 4.5:1."
@@ -1003,54 +603,527 @@
         "answer": "yes",
         "evidence": "Cloud largest and faster growing than Devices, matches title."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; 10 words."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle names measures and FY25."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title, slate subtitle on near-white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit; source shown."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names the product-line revenue and margins dataset, FY25."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; below anyway."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; left-aligned anyway."
       },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate source on near-white about 8:1."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:b338963d10dc3a4a1d5843f60eb29c5afc272cd312bf0de4472653661bb41c09",
+    "consulting": "sha256:e9eedc34e86de0149c96c9897259b5c7b4d463fca8cf5fb94698167e7bd8ab30",
+    "editorial": "sha256:0fd516f5c67f6996d3106ca3260dbe654497937b0d7387f5c2b25747d96ecf82",
+    "midnight": "sha256:529657839d258862750b5724a9408cc5e4114681f894845855f3ceaa49253b11",
+    "neutral": "sha256:9927cbea6aa7746919ac823ec9fa5ee313eb3563406ac84c4ff5caf0c6f578dd",
+    "technical": "sha256:5250f0754b2499275b241492389468abbbe54a79680167191b09fedae314f1af"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:fa1bdebe4f233dfc37ad0aee77251135b06b1e02040f04f5709077c28029a073",
+      "freshHash": "sha256:b338963d10dc3a4a1d5843f60eb29c5afc272cd312bf0de4472653661bb41c09",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 9
+    },
+    "consulting": {
+      "judgedHash": "sha256:968e1da8c5fe3e8b5c7876440fea377701314841349bdc9062c4e13249851784",
+      "freshHash": "sha256:e9eedc34e86de0149c96c9897259b5c7b4d463fca8cf5fb94698167e7bd8ab30",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 10
+    },
+    "editorial": {
+      "judgedHash": "sha256:b2aeddb688edadfde09766c7536bbe526a1287b4dac75c4fa09bf86a43ebbe64",
+      "freshHash": "sha256:0fd516f5c67f6996d3106ca3260dbe654497937b0d7387f5c2b25747d96ecf82",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    },
+    "midnight": {
+      "judgedHash": "sha256:6670435f85d869880a651b9e6f9a18863455f3d7519f48c7bdd108d935d3983b",
+      "freshHash": "sha256:529657839d258862750b5724a9408cc5e4114681f894845855f3ceaa49253b11",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 4
+    },
+    "neutral": {
+      "judgedHash": "sha256:9be7154d447da9f70910f2e822360bfa2bf991655c3d8fd82d239b49be4cb82c",
+      "freshHash": "sha256:9927cbea6aa7746919ac823ec9fa5ee313eb3563406ac84c4ff5caf0c6f578dd",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    },
+    "technical": {
+      "judgedHash": "sha256:5250f0754b2499275b241492389468abbbe54a79680167191b09fedae314f1af",
+      "freshHash": "sha256:5250f0754b2499275b241492389468abbbe54a79680167191b09fedae314f1af",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:231cdaa9710c00374542cd4af092930fe258fc1c0dc5e8f7bc83c9cdccd836c6",
+      "checklist": "sha256:9b23c3d85503959fded9d39f15c2376236d05929a984463c9b6babe7c42c74e8",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars and not an IBCS exhibit; the plot has only bubbles."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns in this bubble plot."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks drawn."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart on the slide."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values appear in any label."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart; labels are 420 and 380 anyway, three digits."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart; one series of product lines, no colour legend present."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; the size note does sit on one line anyway."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; labels are sans serif regardless."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure; only FY25 and $M appear, both ordinary."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; the headline is 10 words anyway."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; the title starts with Cloud leads revenue."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit; a source line is visible at the bottom anyway."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; the provider AirDesign is named anyway."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; the source sits below the axis title."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; the source is left-aligned with the title anyway."
+          }
+        },
+        "consulting": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars on the slide."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns on the slide."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative number is shown."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart; the numbers shown are three digits at most."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart; no separate series legend exists."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; the note is one line anyway."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; type is sans anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure; FY25 and $M are ordinary."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; the headline is 10 words."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit; a source line is shown anyway."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; AirDesign is named as provider anyway."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; the source is below the chart anyway."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; the source is left-aligned anyway."
+          }
+        },
+        "editorial": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative labels."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart; labels are 420 and 380."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart; no legend present."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; the note is on one line."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; type is sans anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; 10 words."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit; a source line is shown."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; source is below anyway."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; source is left-aligned anyway."
+          }
+        },
+        "midnight": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart; labels are three digits."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart; no legend."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; note is one line."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; type is sans anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; 10 words."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit; a source line is shown."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; source is below anyway."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; source left-aligned anyway."
+          }
+        },
+        "neutral": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart; three-digit labels."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart; no legend."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; one line."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; sans anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; 10 words."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit; source shown."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; below anyway."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; left-aligned anyway."
+          }
+        },
+        "technical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart; three-digit labels."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart; no legend."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; one line."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; sans anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure in the rule's sense; only FY25 and $M."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; 10 words."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit; source shown."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; below anyway."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; left-aligned anyway."
+          }
+        }
+      }
+    }
+  ]
 }

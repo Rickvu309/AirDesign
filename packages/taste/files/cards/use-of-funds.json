@@ -61,6 +61,7 @@
     {
       "id": "use-of-funds-scope",
       "rule": "If a minimum and maximum ask fund different allocations, does the figure identify which raise each allocation belongs to?",
+      "when": "a minimum and maximum ask",
       "source": {
         "id": "W4-QUAN-RULECFR",
         "section": "§ 227.201(h) and Instruction to paragraph (i): the intended use of proceeds above the target “with similar specificity”"

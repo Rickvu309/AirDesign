@@ -1,21 +1,13 @@
 import assert from "node:assert/strict"
-import { execFileSync, spawnSync } from "node:child_process"
-import {
-  copyFileSync,
-  existsSync,
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  readdirSync,
-  rmSync,
-  writeFileSync,
-} from "node:fs"
+import { execFileSync } from "node:child_process"
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs"
 import os from "node:os"
 import path from "node:path"
-import { fileURLToPath } from "node:url"
 
-import { commitFolder, judgingCommit, restamped, sheetsFor } from "./judge-blocks.mjs"
-import { judgeText } from "./judge-sheet.mjs"
+import { commitFolder, judgingCommit, planBatches, restamped, sheetsFor } from "./judge-blocks.mjs"
+import { answerIssues, conditionOf } from "../packages/taste/src/testing/verdict-evidence.ts"
+import { pngHash, recordAnswers, writeJson } from "./judge-record.mjs"
+import { imageOf, judgeText, requested, sheetName } from "./judge-sheet.mjs"
 
 const roots = []
 process.on("exit", () => {
@@ -118,15 +110,8 @@ await assert.rejects(
 assert.deepEqual(readdirSync(`${stale}.partial`), ["keep.txt"], "an existing partial folder is deleted")
 assert.equal(existsSync(stale), false)
 
-const firstLine = "If any file named below is missing, stop and report it; do not answer."
-assert.equal(
-  judgeText([{ block: "kpi", styles: ["standard"], rules: [{ id: "kpi.rule", rule: "Is it clear?" }] }]).split("\n")[0],
-  firstLine,
-)
-const alone = { block: "kpi", styles: ["standard"], rules: [{ id: "kpi.rule", rule: "Is it clear?" }] }
+const alone = { block: "kpi", format: "wide", styles: ["standard"], rules: [{ id: "kpi.rule", rule: "Is it clear?" }] }
 const qualifying = { ...alone, block: "callout-box", companion: { block: "column", h: 440, props: {} } }
-assert.equal(judgeText([alone]).includes("content above the block"), false)
-assert.equal(judgeText([qualifying]).includes("Judge only the block `images.json` names"), true)
 
 const sheets = [
   {
@@ -140,7 +125,12 @@ const sheets = [
       { id: "label.rule", rule: "Does it have a label?" },
     ],
   },
-  { ...qualifying, rules: [{ id: "callout.rule", rule: "Does it qualify the chart?" }] },
+  {
+    ...qualifying,
+    definition: "sha256:callout",
+    checklist: "sha256:callout-rules",
+    rules: [{ id: "callout.rule", rule: "Does it qualify the chart?" }],
+  },
 ]
 const variants = [sheets[0], { ...sheets[0], variant: "row" }]
 const choices = {
@@ -151,108 +141,170 @@ const choices = {
 assert.deepEqual(sheetsFor({ ...choices, selectors: ["callout-box", "kpi--row"] }), [sheets[1], variants[1]])
 assert.deepEqual(sheetsFor({ ...choices, selectors: ["kpi", "kpi--row"] }), variants)
 assert.deepEqual(sheetsFor({ ...choices, selectors: ["kpi"], variant: "row" }), [variants[1]])
+assert.match(judgeText(sheets, conditionOf), /Folder total: 7 answers/)
 
-const judgeIntro = judgeText(sheets).split("## What to do")[0]
-assert.match(judgeIntro, /kpi.*Answer all 3 rules for each of its 2 images: 3 x 2 answers/)
-assert.match(judgeIntro, /callout-box.*Answer all 1 rule for each of its 1 image: 1 x 1 answers/)
-assert.match(judgeIntro, /Folder total: 7 answers/)
+const pair = { block: "kpi", image: "kpi-standard.png", rule: "label.rule" }
+const catalog = {
+  blocks: new Map([["kpi", { need: "prove" }]]),
+  sheetOf: (name, _format, variant) => choices.sheetOf(name, variant),
+}
+const [{ name, sheets: partial }] = planBatches([pair], catalog)
+assert.equal(name, "prove")
+const prompt = judgeText(partial, conditionOf)
+assert.match(prompt, /Folder total: 1 answers/)
+assert.match(prompt, /label.rule/)
+assert.doesNotMatch(prompt, /kpi-editorial.png|kpi.rule|number.rule/)
+assert.throws(() => planBatches([pair, pair], catalog), /distinct rule ids/)
 
 const judgeFolder = destination()
-const judgeScripts = path.join(judgeFolder, "..", "scripts")
-mkdirSync(judgeFolder)
-mkdirSync(judgeScripts)
-for (const file of [
-  "judge-blocks.mjs",
-  "judge-restamp.mjs",
-  "judge-sheet.mjs",
-  "judge-spaces.mjs",
-  "package-build.mjs",
-]) {
-  copyFileSync(fileURLToPath(new URL(file, import.meta.url)), path.join(judgeScripts, file))
-}
-writeFileSync(path.join(judgeFolder, "manifest.json"), JSON.stringify({ sheets }))
 const answerFile = path.join(judgeFolder, "answers.json")
 const verdicts = path.join(judgeFolder, "..", "packages/taste/files/verdicts")
-const record = (answers) => {
-  writeFileSync(answerFile, JSON.stringify(answers))
-  return spawnSync(
-    process.execPath,
-    [
-      path.join(judgeScripts, "judge-blocks.mjs"),
-      "record",
-      judgeFolder,
-      answerFile,
-      "--vendor",
-      "test",
-      "--model",
-      "judge",
-    ],
-    { encoding: "utf8" },
-  )
+const freezeFixture = (sheets) => {
+  const images = {}
+  const imageHashes = {}
+  mkdirSync(path.join(judgeFolder, "images"), { recursive: true })
+  for (const sheet of sheets) {
+    for (const [style] of requested(sheet, sheet.asks)) {
+      const image = imageOf(sheet, style)
+      images[image] = sheetName(sheet)
+      const file = path.join(judgeFolder, "images", image)
+      writeFileSync(file, image)
+      imageHashes[image] = pngHash(file)
+    }
+  }
+  writeJson(path.join(judgeFolder, "images.json"), images)
+  writeJson(path.join(judgeFolder, "manifest.json"), { sheets, imageHashes })
+  return imageHashes
+}
+const record = (answers, current = sheets) => {
+  writeJson(answerFile, answers)
+  return recordAnswers({
+    folder: judgeFolder,
+    answersFile: answerFile,
+    vendor: "test",
+    model: "judge",
+    verdictsDir: verdicts,
+    answerIssues,
+    currentSheet: ({ block, variant }) => current.find((sheet) => sheet.block === block && sheet.variant === variant),
+  })
 }
 const yes = { answer: "yes", evidence: "A large number sits above its label." }
 const fullKpi = { "kpi.rule": yes, "number.rule": yes, "label.rule": yes }
+const editorial = { ...fullKpi, "number.rule": { answer: "yes", evidence: "White digits stand out on a dark card." } }
 const fullAnswers = {
   "kpi-standard.png": fullKpi,
-  "kpi-editorial.png": fullKpi,
+  "kpi-editorial.png": editorial,
   "callout-box-standard.png": { "callout.rule": yes },
 }
-const short = record({ ...fullAnswers, "kpi-editorial.png": { "kpi.rule": yes } })
-assert.equal(short.status, 1, short.stderr)
-assert.match(
-  short.stderr,
+const hashes = freezeFixture(sheets)
+assert.throws(
+  () => record({ ...fullAnswers, "kpi-editorial.png": { "kpi.rule": yes } }),
   /kpi-editorial\.png: expected 3 answers, got 1\. Missing rule ids: number\.rule, label\.rule\./,
 )
+assert.throws(
+  () => record({ ...fullAnswers, "kpi-editorial.png": { ...editorial, "extra.rule": yes } }),
+  /kpi-editorial\.png: expected 3 answers, got 4\./,
+)
+assert.throws(() => record({ ...fullAnswers, "kpi-editorial.png": fullKpi }), /number\.rule: repeated-evidence/)
 assert.equal(existsSync(verdicts), false)
 
-const extra = record({ ...fullAnswers, "kpi-editorial.png": { ...fullKpi, "extra.rule": yes } })
-assert.equal(extra.status, 1, extra.stderr)
-assert.match(extra.stderr, /kpi-editorial\.png: expected 3 answers, got 4\./)
-assert.equal(existsSync(verdicts), false)
+const png = path.join(judgeFolder, "images/kpi-editorial.png")
+writeFileSync(png, "changed bytes")
+assert.throws(() => record(fullAnswers), /does not match the frozen index and PNG hash/)
+writeFileSync(png, "kpi-editorial.png")
 
-const full = record(fullAnswers)
-assert.equal(full.status, 0, full.stderr)
-const recorded = JSON.parse(readFileSync(path.join(verdicts, "kpi/judge.json"), "utf8"))
+record(fullAnswers)
+const stored = (relative) => JSON.parse(readFileSync(path.join(verdicts, relative), "utf8"))
+const recorded = stored("kpi/judge.json")
 assert.equal(recorded.definition, sheets[0].definition)
 assert.equal(recorded.checklist, sheets[0].checklist)
-assert.deepEqual(recorded.answers, { standard: fullKpi, editorial: fullKpi })
+assert.deepEqual(recorded.images, { standard: hashes["kpi-standard.png"], editorial: hashes["kpi-editorial.png"] })
+assert.deepEqual(recorded.answers, { standard: fullKpi, editorial })
 assert.equal(existsSync(path.join(verdicts, "callout-box/judge.json")), true)
 
-const row = { ...sheets[0], variant: "row", rules: [{ ...alone.rules[0], variants: ["row"] }] }
-writeFileSync(path.join(judgeFolder, "manifest.json"), JSON.stringify({ sheets: [row] }))
-const unavailable = { answer: "n/a", evidence: "No number row is shown." }
-const rowAnswers = Object.fromEntries(row.styles.map((style) => [`kpi--row-${style}.png`, { "kpi.rule": unavailable }]))
-const refused = record(rowAnswers)
-assert.equal(refused.status, 1, refused.stderr)
-assert.match(refused.stderr, /kpi--row-standard\.png:.*Required rule ids: kpi\.rule/)
-assert.equal(existsSync(path.join(verdicts, "kpi/judge--row.json")), false)
-assert.match(judgeText([row]), /Required for this variant/)
-const disguised = record({
-  ...rowAnswers,
-  "kpi--row-standard.png": { "kpi.rule": { answer: "yes", evidence: "This rule does not apply." } },
-})
-assert.match(disguised.stderr, /kpi--row-standard\.png:.*Required rule ids: kpi\.rule/)
-const rowRecorded = record(
-  Object.fromEntries(row.styles.map((style) => [`kpi--row-${style}.png`, { "kpi.rule": yes }])),
-)
-assert.equal(rowRecorded.status, 0, rowRecorded.stderr)
-assert.equal(JSON.parse(readFileSync(path.join(verdicts, "kpi/judge--row.json"), "utf8")).variant, "row")
+freezeFixture(partial)
+const replacement = { answer: "yes", evidence: "Nordics gross margin is printed under 41%." }
+assert.throws(() => record({ "kpi-standard.png": fullKpi }), /Unexpected rule ids/)
+record({ "kpi-standard.png": { "label.rule": replacement } })
+const updated = stored("kpi/judge.json")
+assert.deepEqual(updated.answers, { standard: { ...fullKpi, "label.rule": replacement }, editorial })
+assert.deepEqual(updated.history[0].answers, { standard: { "label.rule": yes } })
+assert.deepEqual(updated.history[0].images, recorded.images)
 
+const changed = { ...sheets[0], checklist: "sha256:new-rules" }
+assert.throws(
+  () => record({ "kpi-standard.png": { "label.rule": replacement } }, [changed]),
+  /checklist changed since rendering/,
+)
+freezeFixture([{ ...changed, asks: partial[0].asks }])
+record({ "kpi-standard.png": { "label.rule": replacement } }, [changed])
+const rejudged = stored("kpi/judge.json")
+assert.deepEqual(rejudged.answers, { standard: { "label.rule": replacement } })
+assert.deepEqual(rejudged.history[1].answers, updated.answers)
+
+const unavailable = { answer: "n/a", evidence: "No number row is shown." }
 const listCard = JSON.parse(
   readFileSync(new URL("../packages/taste/files/cards/list-item.json", import.meta.url), "utf8"),
 )
 const unordered = listCard.rules.find(({ id }) => id === "list-item-unordered")
-const numberedList = { ...alone, block: "list", variant: "number", rules: [unordered] }
-const bulletList = { ...numberedList, variant: "bullet", defaultSample: true }
-writeFileSync(path.join(judgeFolder, "manifest.json"), JSON.stringify({ sheets: [numberedList] }))
-const numberedRecorded = record({
-  "list--number-standard.png": { [unordered.id]: { answer: "n/a", evidence: "The complaints are ranked." } },
+const numbered = { ...alone, block: "list", variant: "number", rules: [unordered] }
+const bullet = { ...numbered, variant: "bullet", defaultSample: true }
+freezeFixture([numbered])
+assert.throws(
+  () =>
+    record(
+      { "list--number-standard.png": { [unordered.id]: { answer: "n/a", evidence: "The complaints are ranked." } } },
+      [numbered],
+    ),
+  /list-item-unordered: absence-evidence-required/,
+)
+const dryRun = recordAnswers({
+  folder: judgeFolder,
+  answersFile: answerFile,
+  vendor: "test",
+  model: "judge",
+  verdictsDir: verdicts,
+  answerIssues,
+  dryRun: true,
+  currentSheet: () => numbered,
 })
-assert.equal(numberedRecorded.status, 0, numberedRecorded.stderr)
-writeFileSync(path.join(judgeFolder, "manifest.json"), JSON.stringify({ sheets: [bulletList] }))
-const bulletRefused = record({ "list-standard.png": { [unordered.id]: unavailable } })
-assert.equal(bulletRefused.status, 1, bulletRefused.stderr)
-assert.match(bulletRefused.stderr, /Required rule ids: list-item-unordered/)
+assert.deepEqual(
+  dryRun.faults.map(({ rule, issues }) => [rule, issues]),
+  [[unordered.id, ["absence-evidence-required"]]],
+)
+assert.equal(dryRun.asked, 1)
+record(
+  {
+    "list--number-standard.png": {
+      [unordered.id]: {
+        answer: "n/a",
+        evidence: "The five complaints are ranked from 42% down to 14%, so the list is ordered, not unordered.",
+      },
+    },
+  },
+  [numbered],
+)
+const { variants: _variants, when: _when, ...stripped } = unordered
+freezeFixture([{ ...bullet, rules: [stripped] }])
+assert.throws(
+  () => record({ "list-standard.png": { [unordered.id]: unavailable } }, [bullet]),
+  /list-item-unordered: applicable-na/,
+  "rejects n/a after removing the rule's variant tag from the manifest",
+)
+for (const [evidence, reason] of [
+  [" ", /blank-evidence/],
+  ["There is no unordered list here", /absence-evidence/],
+  ["No bars, not applicable.", /absence-evidence/],
+]) {
+  assert.throws(
+    () => record({ "list-standard.png": { [unordered.id]: { answer: "yes", evidence } } }, [bullet]),
+    reason,
+  )
+}
+assert.equal(existsSync(path.join(verdicts, "list/judge.json")), false)
+record({ "list-standard.png": { [unordered.id]: { answer: "yes", evidence: "Each row starts with a round dot." } } }, [
+  bullet,
+])
 
 const history = mkdtempSync(path.join(os.tmpdir(), "judge-blocks-history-"))
 roots.push(history)

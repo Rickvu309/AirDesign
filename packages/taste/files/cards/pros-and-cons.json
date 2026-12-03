@@ -75,6 +75,7 @@
     {
       "id": "pros-and-cons-mark-pair",
       "rule": "Where marks rather than headings carry the sides, are the two marks a pair with clear and opposite meaning, so a reader can sort the items without reading them?",
+      "when": "marks carrying the sides",
       "source": {
         "id": "USIL",
         "section": "When to use the icon list component / Do-and-don't lists: \"A pair of icons with clear and opposite meaning, like check_circle and cancel, create an effective do-and-don't list.\""

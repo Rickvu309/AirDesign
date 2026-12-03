@@ -70,6 +70,7 @@
     {
       "id": "api-example-error-case",
       "rule": "When the example shows an error, is its status code shown with what it means for this endpoint?",
+      "when": "an error response",
       "source": {
         "id": "W4-EFS-GDS-API",
         "section": "Error response codes (\"Even if you only expect standard responses such as 400 or 200, you should interpret their specific meaning to your API\")"

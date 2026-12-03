@@ -1,7 +1,7 @@
 {
   "block": "butterfly",
   "definition": "sha256:a2a7391cad150d9edeb5cf6a626ba613fda6ac89f2a9189d846c879c1e796b06",
-  "checklist": "sha256:a4f38384b94efe1061a2f242e61231c8eee1c5fba199f331b32373e145137cda",
+  "checklist": "sha256:61821906ebfa4d91139059fcf0fb00a7dc466fb4a216e64ea72a974a4a2f5b57",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -65,41 +65,9 @@
         "answer": "yes",
         "evidence": "First class, Second class, Third class and Crew end at the same left-side guide."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The Board of Trade is credited as a historical data source on this slide."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The Titanic chart uses everyday labels for sex and class."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark row names and group headings sit on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The mirrored bars compare sex shares in a historical exhibit."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "All marks are horizontal."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The percentages are group shares."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The exhibit uses bars throughout."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All eight printed shares are positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The chart shows historical composition with whole percentages."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -113,49 +81,17 @@
         "answer": "yes",
         "evidence": "Male shares of 50% crew and 29% third class support the stated concentration."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The slide is a historical Titanic exhibit with no ONS framing."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The British inquiry is a source for the Titanic exhibit, with no ONS framing."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle gives the population aboard Titanic, the categories and the share denominator."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The subject is the Titanic passenger and crew distribution."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The headline concerns people aboard the Titanic."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark blue-black title and slate subtitle stand against white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The historical exhibit has no Urban Institute framing."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The footer names the 1912 Board of Trade inquiry and Titanic table in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The historical Board of Trade credit identifies where the slide's data came from."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The Titanic exhibit has no ONS framing."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The exhibit is presented as a Titanic slide without ONS framing."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -219,41 +155,9 @@
         "answer": "yes",
         "evidence": "Crew and the three class names align on their right edge."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The chart is a historical Titanic slide citing a government inquiry."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The chart labels use familiar words like Male and Crew."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black chart labels sit on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The paired bars are a Titanic passenger and crew exhibit."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The marks extend horizontally from the middle."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The labels give percentages of each sex."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The only line is a vertical central reference."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Each of the printed shares is positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "This historical share chart shows rounded percentages."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -267,49 +171,17 @@
         "answer": "yes",
         "evidence": "The male half peaks at Crew and Third class as the title says."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The slide has no ONS framing."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "This is an unbranded historical finding slide."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle specifies people aboard the Titanic by class or crew status as a share of each sex."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The chart shows a population breakdown."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title describes the distribution of people by class or crew status."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "A near-black title and dark gray subtitle are on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The slide has no Urban Institute attribution or framing."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Both the 1912 British Board of Trade inquiry and the Titanic table are named."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "A British government inquiry appears as historical provenance for the slide."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The historical chart carries no ONS framing."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The Titanic slide has no ONS framing."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -373,41 +245,9 @@
         "answer": "yes",
         "evidence": "The four row label endings line up at the left of the chart."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "This is a historical slide drawing on a British inquiry."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Sex and status are labeled in everyday terms."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black group and class labels are set on cream."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The mirrored marks are for Titanic shares in a historical comparison."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The chart has horizontal marks only."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The values are composition percentages."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There is no line series."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The lowest printed share is positive, 5%."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The figures are historical percentage shares."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -421,49 +261,17 @@
         "answer": "yes",
         "evidence": "Female bars of 31%, 23% and 42% support spread across the three passenger classes."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The cream Titanic slide has no ONS framing."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The exhibit presents a historical comparison without ONS framing."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle gives share by sex and status for people aboard the Titanic."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exhibit depicts the ship's passengers and crew by group."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The subject is the composition of people on a ship."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The black title and dark brown-gray subtitle stand out on cream."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The cream historical slide has no Urban Institute framing."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source identifies the Titanic table in R datasets and the 1912 inquiry."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The inquiry is credited as a source for a Titanic slide."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "No ONS framing appears on the historical slide."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The exhibit has no ONS designation."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -527,41 +335,9 @@
         "answer": "yes",
         "evidence": "All four category labels end at a common left-side edge."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The dark historical slide credits a UK inquiry as its data source."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The names Female, Male and Crew are everyday words on a public chart."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White class and sex labels stand against navy."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The bars represent historical shares by sex."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The marks run sideways."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "End labels give shares of each sex."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The plot uses a pair of bars per row."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Neither half contains a negative value."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "This historical chart prints whole percentages."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -575,49 +351,17 @@
         "answer": "yes",
         "evidence": "The longest male bars correspond to Crew and Third class."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The historical Titanic exhibit has no ONS framing."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS framing appears on the slide."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle gives the voyage population and measure, share of each sex."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "This is a chart of people by sex and status."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The subject is Titanic passengers and crew."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The title is white and the subtitle light blue-gray on navy."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "This historical slide has no Urban Institute framing."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The credit identifies the 1912 inquiry and Titanic table."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The slide cites the British Board of Trade as historical provenance."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "This historical slide carries no ONS framing."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "No ONS framing accompanies the source credit."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -681,41 +425,9 @@
         "answer": "yes",
         "evidence": "The four row names align at their right edges."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "This unbranded historical slide credits a government inquiry."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The historical exhibit labels use ordinary words such as Crew."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black group and row names sit on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The mirrored bars depict historical demographic shares."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "There are only horizontal bars."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "Labels give shares of each sex."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No lines carry a data series."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All eight percentages are greater than zero."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The numbers are rounded shares in a historical chart."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -729,49 +441,17 @@
         "answer": "yes",
         "evidence": "The male concentration matches 50% Crew and 29% Third class."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "There is no ONS framing on the Titanic slide."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The chart is an unbranded historical exhibit."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle specifies people aboard the Titanic and the share of each sex by status."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The graphic compares two Titanic populations."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The population shares are historical demographic data."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The headline and gray subtitle stand out on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "There is no Urban Institute framing on the exhibit."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Both the year of the Board of Trade inquiry and the R dataset table are printed."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The British Board of Trade is the historical source cited."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "No ONS framing appears around the exhibit."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The Titanic slide has no ONS designation."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -835,41 +515,9 @@
         "answer": "yes",
         "evidence": "The row labels share their right edge on the left side."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The exhibit cites an old UK inquiry as a historical data source."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The historical exhibit names groups and statuses in everyday terms."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark blue-black labels sit on pale gray-blue."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The mirrored bars show historical sex shares."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "All eight bars are horizontal."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The percentages are within-sex shares."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The data marks are bars."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All printed percentages are positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The values are historical shares printed as whole percentages."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -883,54 +531,479 @@
         "answer": "yes",
         "evidence": "The three passenger-class shares on the left dwarf the female Crew share of 5%."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The chart uses no ONS framing."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The Titanic exhibit is unbranded."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle gives the Titanic population, status categories and denominator."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exhibit charts a shipboard population."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The headline concerns people by sex aboard the Titanic."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark title and subtitle lettering contrast with pale gray-blue."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The Titanic slide has no Urban Institute framing."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source gives the 1912 Board of Trade inquiry and the exact R table."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "A historical UK inquiry is named as the source."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "There is no ONS framing on this historical slide."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "There is no ONS designation on the exhibit."
       },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "The slate attribution sits on a very light field."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:5069d2ef11917d8dfeae68cf1529150e5301936428be7ad8c7936134712f1b1e",
+    "consulting": "sha256:4a9b4ab54dd21fb535a28c51d6923c2e6e96e5f6622fb7b5b5ac3ba1f7a3a58c",
+    "editorial": "sha256:9a4ead90a10ba6b5afd1b330128e70797748a9dce04eb62aabef37f3d09e43a0",
+    "midnight": "sha256:241f088ae830ec3feae741005acfa76562795980629bd2734f34f9bf88b8a262",
+    "neutral": "sha256:82eee5b539e31b5c1a80d200ab5423c45a6b422b0547e809b476d7b5d9c0a91c",
+    "technical": "sha256:e6be131c3d2d1e6ed91cee1c4471676e60cbf7c343569415ec9e80400c1227b5"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:5069d2ef11917d8dfeae68cf1529150e5301936428be7ad8c7936134712f1b1e",
+      "freshHash": "sha256:5069d2ef11917d8dfeae68cf1529150e5301936428be7ad8c7936134712f1b1e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:4a9b4ab54dd21fb535a28c51d6923c2e6e96e5f6622fb7b5b5ac3ba1f7a3a58c",
+      "freshHash": "sha256:4a9b4ab54dd21fb535a28c51d6923c2e6e96e5f6622fb7b5b5ac3ba1f7a3a58c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:9a4ead90a10ba6b5afd1b330128e70797748a9dce04eb62aabef37f3d09e43a0",
+      "freshHash": "sha256:9a4ead90a10ba6b5afd1b330128e70797748a9dce04eb62aabef37f3d09e43a0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:241f088ae830ec3feae741005acfa76562795980629bd2734f34f9bf88b8a262",
+      "freshHash": "sha256:241f088ae830ec3feae741005acfa76562795980629bd2734f34f9bf88b8a262",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:82eee5b539e31b5c1a80d200ab5423c45a6b422b0547e809b476d7b5d9c0a91c",
+      "freshHash": "sha256:82eee5b539e31b5c1a80d200ab5423c45a6b422b0547e809b476d7b5d9c0a91c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:e6be131c3d2d1e6ed91cee1c4471676e60cbf7c343569415ec9e80400c1227b5",
+      "freshHash": "sha256:e6be131c3d2d1e6ed91cee1c4471676e60cbf7c343569415ec9e80400c1227b5",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:a2a7391cad150d9edeb5cf6a626ba613fda6ac89f2a9189d846c879c1e796b06",
+      "checklist": "sha256:a4f38384b94efe1061a2f242e61231c8eee1c5fba199f331b32373e145137cda",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The Board of Trade is credited as a historical data source on this slide."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The Titanic chart uses everyday labels for sex and class."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The mirrored bars compare sex shares in a historical exhibit."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "All marks are horizontal."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The percentages are group shares."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The exhibit uses bars throughout."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All eight printed shares are positive."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The chart shows historical composition with whole percentages."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The slide is a historical Titanic exhibit with no ONS framing."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The British inquiry is a source for the Titanic exhibit, with no ONS framing."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The subject is the Titanic passenger and crew distribution."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The headline concerns people aboard the Titanic."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The historical exhibit has no Urban Institute framing."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The historical Board of Trade credit identifies where the slide's data came from."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The Titanic exhibit has no ONS framing."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The exhibit is presented as a Titanic slide without ONS framing."
+          }
+        },
+        "consulting": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The chart is a historical Titanic slide citing a government inquiry."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The chart labels use familiar words like Male and Crew."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The paired bars are a Titanic passenger and crew exhibit."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The marks extend horizontally from the middle."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The labels give percentages of each sex."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The only line is a vertical central reference."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Each of the printed shares is positive."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "This historical share chart shows rounded percentages."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The slide has no ONS framing."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "This is an unbranded historical finding slide."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The chart shows a population breakdown."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title describes the distribution of people by class or crew status."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The slide has no Urban Institute attribution or framing."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "A British government inquiry appears as historical provenance for the slide."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The historical chart carries no ONS framing."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The Titanic slide has no ONS framing."
+          }
+        },
+        "editorial": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "This is a historical slide drawing on a British inquiry."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Sex and status are labeled in everyday terms."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The mirrored marks are for Titanic shares in a historical comparison."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The chart has horizontal marks only."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The values are composition percentages."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no line series."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The lowest printed share is positive, 5%."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The figures are historical percentage shares."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The cream Titanic slide has no ONS framing."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The exhibit presents a historical comparison without ONS framing."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The exhibit depicts the ship's passengers and crew by group."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The subject is the composition of people on a ship."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The cream historical slide has no Urban Institute framing."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The inquiry is credited as a source for a Titanic slide."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "No ONS framing appears on the historical slide."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no ONS designation."
+          }
+        },
+        "midnight": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The dark historical slide credits a UK inquiry as its data source."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The names Female, Male and Crew are everyday words on a public chart."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The bars represent historical shares by sex."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The marks run sideways."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "End labels give shares of each sex."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The plot uses a pair of bars per row."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Neither half contains a negative value."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "This historical chart prints whole percentages."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The historical Titanic exhibit has no ONS framing."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS framing appears on the slide."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "This is a chart of people by sex and status."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The subject is Titanic passengers and crew."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "This historical slide has no Urban Institute framing."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The slide cites the British Board of Trade as historical provenance."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "This historical slide carries no ONS framing."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "No ONS framing accompanies the source credit."
+          }
+        },
+        "neutral": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "This unbranded historical slide credits a government inquiry."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The historical exhibit labels use ordinary words such as Crew."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The mirrored bars depict historical demographic shares."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "There are only horizontal bars."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "Labels give shares of each sex."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No lines carry a data series."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All eight percentages are greater than zero."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The numbers are rounded shares in a historical chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "There is no ONS framing on the Titanic slide."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The chart is an unbranded historical exhibit."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The graphic compares two Titanic populations."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The population shares are historical demographic data."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "There is no Urban Institute framing on the exhibit."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The British Board of Trade is the historical source cited."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "No ONS framing appears around the exhibit."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The Titanic slide has no ONS designation."
+          }
+        },
+        "technical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The exhibit cites an old UK inquiry as a historical data source."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The historical exhibit names groups and statuses in everyday terms."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The mirrored bars show historical sex shares."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "All eight bars are horizontal."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The percentages are within-sex shares."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The data marks are bars."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All printed percentages are positive."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The values are historical shares printed as whole percentages."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The chart uses no ONS framing."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The Titanic exhibit is unbranded."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The exhibit charts a shipboard population."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The headline concerns people by sex aboard the Titanic."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The Titanic slide has no Urban Institute framing."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "A historical UK inquiry is named as the source."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "There is no ONS framing on this historical slide."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "There is no ONS designation on the exhibit."
+          }
+        }
+      }
+    }
+  ]
 }

@@ -1,7 +1,7 @@
 {
   "block": "summary-box",
   "definition": "sha256:539882557f7fbf908e6910ffe3f6a6633e7d7d767009437814ce2e7e759ee443",
-  "checklist": "sha256:12760be6fb0279cfb13e74f352aff768e968608d3a5cb98c11ff937a896f2ff5",
+  "checklist": "sha256:9030aeaab631dbff92b6f9aa230261782dc808283614cd2b24791a3961ff54d0",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -29,38 +29,6 @@
         "answer": "yes",
         "evidence": "The last bullet requests approval to trial one approver per depot for two weeks."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The summary is a text box without a statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The summary heading has no general-audience finding-led chart beneath it."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The heading belongs to a summary box without an ONS chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "There is no ONS-style chart title."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The figures appear in bullets without a statistical chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The box has no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS exhibit title in this operational summary."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The dark heading is strongly visible on a pale gray strip."
-      },
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "Each bullet is a subject–verb declarative sentence."
@@ -76,10 +44,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Approvals delay stock transfers introduces the points below."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The operational summary is outside a GOV.UK-style exhibit."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -115,38 +79,6 @@
         "answer": "yes",
         "evidence": "The audience is asked to approve one approver per depot for a two-week trial."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The block has no statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The finding leads a summary box without a finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No ONS-style chart is shown."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The box heading is outside an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "There is no statistical chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The slide contains no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The heading is for an operational summary without an IBCS report."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The bold navy heading contrasts with the light gray strip."
-      },
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "The bullets each state a complete sentence beginning with a subject."
@@ -162,10 +94,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The heading about approvals supplies the subject for the list."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The boxed business summary is not a GOV.UK-style list."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -201,38 +129,6 @@
         "answer": "yes",
         "evidence": "The last point spells out the requested two-week trial of one approver per depot."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The slide shows a summary without a statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "There is no finding-led chart in the box."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The heading is outside an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS chart title appears."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No general-audience statistical chart or subtitle appears."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "There is no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The box is a transfer-delay summary without an IBCS exhibit."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The dark bold heading stands out on the beige bar."
-      },
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "All three entries use complete declarative sentences."
@@ -248,10 +144,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The beige heading introduces the points about stock-transfer approvals."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "No GOV.UK-style list is shown in the cream summary."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -287,38 +179,6 @@
         "answer": "yes",
         "evidence": "The audience is asked to approve a two-week trial with one approver per depot."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a text summary without a statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The finding is stated in the heading without a chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No ONS-style chart accompanies the heading."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "There is no ONS chart title in the box."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The bullet statistics are outside a chart and subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "No C4 diagram is shown."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "This is a stock-transfer summary without an IBCS exhibit."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The white heading contrasts strongly with its dark blue strip."
-      },
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "All three bullets are complete subject–verb statements."
@@ -334,10 +194,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The first line explains that approvals delay stock transfers."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The dark summary panel is not a GOV.UK-style list."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -373,38 +229,6 @@
         "answer": "yes",
         "evidence": "The approval requested is for a two-week trial at one approver per depot."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The box has no statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The heading precedes bullets and no finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No ONS-style chart headline appears."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The summary heading is outside an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No statistical chart subtitle is present."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "There is no C4 diagram in the summary."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "There is no titled IBCS reporting exhibit."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The black heading stands out against the light gray header."
-      },
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "Stores now wait, manager sign-off stalled, and we need each start a complete statement."
@@ -420,10 +244,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Approvals delay stock transfers appears in the strip above the list."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The rounded box is a stock-transfer summary without GOV.UK-style treatment."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -459,38 +279,6 @@
         "answer": "yes",
         "evidence": "The last bullet asks for one approver per depot for a two-week trial."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "No statistical chart is shown."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The finding heads a text-only box."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "There is no ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "There is no ONS-style chart title."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The exhibit has no statistical chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "No C4 diagram appears."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The operational summary has no IBCS exhibit title."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The navy heading is distinct on the light blue-gray strip."
-      },
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "All three points use declarative sentence structure."
@@ -507,10 +295,6 @@
         "answer": "yes",
         "evidence": "The box header names the issue covered by the bullets."
       },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "No GOV.UK-style bullet list is shown."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "The three sentences all end in periods."
@@ -524,5 +308,294 @@
         "evidence": "The bullet text is dark navy against pale blue-white."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:d28153f7396437be233da3edd8d0d3dd0b8aa714b1110848179df942b5f5c0f6",
+    "consulting": "sha256:338d377066de46a58e7825c11893ddcb858f975cf9f0813325ffb7b3c536756c",
+    "editorial": "sha256:34f87263542b6b6896f05c9b5dea0a363ef51e5512bc31479c39882e76cafdfe",
+    "midnight": "sha256:4ca27e0f624828f7e3bcce47830ba273545e6d4dfc4284fd6b74e9d7faf28809",
+    "neutral": "sha256:100aaad2453b2176607f65361413360229bbeffd75cca228a63038387237acf3",
+    "technical": "sha256:2ace39753132fe34f095f00d7a3141c5ae3e22d115ffb194c59861abcd2a4a61"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:d28153f7396437be233da3edd8d0d3dd0b8aa714b1110848179df942b5f5c0f6",
+      "freshHash": "sha256:d28153f7396437be233da3edd8d0d3dd0b8aa714b1110848179df942b5f5c0f6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:338d377066de46a58e7825c11893ddcb858f975cf9f0813325ffb7b3c536756c",
+      "freshHash": "sha256:338d377066de46a58e7825c11893ddcb858f975cf9f0813325ffb7b3c536756c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:34f87263542b6b6896f05c9b5dea0a363ef51e5512bc31479c39882e76cafdfe",
+      "freshHash": "sha256:34f87263542b6b6896f05c9b5dea0a363ef51e5512bc31479c39882e76cafdfe",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:4ca27e0f624828f7e3bcce47830ba273545e6d4dfc4284fd6b74e9d7faf28809",
+      "freshHash": "sha256:4ca27e0f624828f7e3bcce47830ba273545e6d4dfc4284fd6b74e9d7faf28809",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:100aaad2453b2176607f65361413360229bbeffd75cca228a63038387237acf3",
+      "freshHash": "sha256:100aaad2453b2176607f65361413360229bbeffd75cca228a63038387237acf3",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:2ace39753132fe34f095f00d7a3141c5ae3e22d115ffb194c59861abcd2a4a61",
+      "freshHash": "sha256:2ace39753132fe34f095f00d7a3141c5ae3e22d115ffb194c59861abcd2a4a61",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:539882557f7fbf908e6910ffe3f6a6633e7d7d767009437814ce2e7e759ee443",
+      "checklist": "sha256:12760be6fb0279cfb13e74f352aff768e968608d3a5cb98c11ff937a896f2ff5",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The summary is a text box without a statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The summary heading has no general-audience finding-led chart beneath it."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The heading belongs to a summary box without an ONS chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "There is no ONS-style chart title."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The figures appear in bullets without a statistical chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The box has no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS exhibit title in this operational summary."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The dark heading is strongly visible on a pale gray strip."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The operational summary is outside a GOV.UK-style exhibit."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The block has no statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The finding leads a summary box without a finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "No ONS-style chart is shown."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The box heading is outside an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "There is no statistical chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The slide contains no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The heading is for an operational summary without an IBCS report."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold navy heading contrasts with the light gray strip."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The boxed business summary is not a GOV.UK-style list."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The slide shows a summary without a statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "There is no finding-led chart in the box."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The heading is outside an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS chart title appears."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No general-audience statistical chart or subtitle appears."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "There is no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The box is a transfer-delay summary without an IBCS exhibit."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The dark bold heading stands out on the beige bar."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "No GOV.UK-style list is shown in the cream summary."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a text summary without a statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The finding is stated in the heading without a chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "No ONS-style chart accompanies the heading."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "There is no ONS chart title in the box."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The bullet statistics are outside a chart and subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "No C4 diagram is shown."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "This is a stock-transfer summary without an IBCS exhibit."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The white heading contrasts strongly with its dark blue strip."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The dark summary panel is not a GOV.UK-style list."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The box has no statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The heading precedes bullets and no finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "No ONS-style chart headline appears."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The summary heading is outside an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No statistical chart subtitle is present."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "There is no C4 diagram in the summary."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "There is no titled IBCS reporting exhibit."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The black heading stands out against the light gray header."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The rounded box is a stock-transfer summary without GOV.UK-style treatment."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "No statistical chart is shown."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The finding heads a text-only box."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "There is no ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "There is no ONS-style chart title."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no statistical chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "No C4 diagram appears."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The operational summary has no IBCS exhibit title."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The navy heading is distinct on the light blue-gray strip."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "No GOV.UK-style bullet list is shown."
+          }
+        }
+      }
+    }
+  ]
 }

@@ -96,6 +96,7 @@
     {
       "id": "bench-reference-row-apart",
       "rule": "When the standard is drawn as its own row, is it set apart from the items, first or last, by a gap, a band or a darker fill, and never ranked among them?",
+      "when": "the standard drawn as its own row",
       "source": {
         "id": "REF-KPMG-TTC-2017",
         "section": "Figure A.1-2, Target State and two KPMG benchmark rows in their own labelled bands. Observed in the 2 of 4 references that draw the standard as a row (KPMG, and BCG Iceland's darker Country average row placed last); the other two draw it only as a line."

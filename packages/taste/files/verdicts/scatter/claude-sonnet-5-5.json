@@ -1,7 +1,7 @@
 {
   "block": "scatter",
   "definition": "sha256:f876f7f1f32992bf3c7adfd89073acda33d83803bf205312bffb0b2d8058be9f",
-  "checklist": "sha256:8dbf11cf4660f18c2110f3695fbc763dfe881893a7b579150c8a3241c5914a90",
+  "checklist": "sha256:9e17f68ca8104845080d957349b2c51ce2ee2ee4f8a18de62d83e0ba894d8953",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -37,30 +37,6 @@
         "answer": "yes",
         "evidence": "Leeds at top left and Bath low are both inside the axes; nothing cut off"
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No IBCS horizontal bars"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No IBCS variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not a line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no negative values"
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart"
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Leeds and Bath labels in dark text on white"
@@ -85,14 +61,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars"
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate ticks and axis titles on white above 4.5:1"
@@ -105,49 +73,17 @@
         "answer": "yes",
         "evidence": "Title states the downward pattern and Bath as the exception, both visible"
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; 9 words anyway"
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style"
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle: sales per square metre against store size, 18 UK stores, FY25"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit"
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark title and slate subtitle on white"
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not Urban Institute-style; source shown anyway"
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "'UK store footprint and sales productivity dataset, FY25' names the dataset"
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style"
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style"
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -183,30 +119,6 @@
         "answer": "yes",
         "evidence": "All 18 points are inside the plot area"
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No IBCS bars"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No IBCS variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not a line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no negatives"
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart"
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy point names on white"
@@ -231,14 +143,6 @@
         "answer": "n/a",
         "evidence": "No bars"
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey ticks and titles on white about 5:1"
@@ -251,49 +155,17 @@
         "answer": "yes",
         "evidence": "Title states pattern and exception visible in the dots"
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; 9 words anyway"
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style"
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, 18 UK stores, FY25"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit"
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Navy title and grey subtitle on white"
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not Urban Institute-style; source shown anyway"
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names the UK store footprint and sales productivity dataset, FY25"
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style"
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style"
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -329,30 +201,6 @@
         "answer": "yes",
         "evidence": "Every dot sits inside the axes"
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No IBCS bars"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No IBCS variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not a line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no negatives"
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart"
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Near-black point names on cream"
@@ -377,14 +225,6 @@
         "answer": "n/a",
         "evidence": "No bars"
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Warm grey ticks on cream, roughly 5:1"
@@ -397,49 +237,17 @@
         "answer": "yes",
         "evidence": "Pattern and Bath exception are visible"
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; 9 words anyway"
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style"
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, 18 UK stores, FY25"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit"
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark title on cream; warm grey subtitle roughly 5:1"
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not Urban Institute-style; source shown anyway"
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names the UK store footprint and sales productivity dataset, FY25"
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style"
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style"
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -475,30 +283,6 @@
         "answer": "yes",
         "evidence": "All dots inside the plot"
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No IBCS bars"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No IBCS variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not a line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no negatives"
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart"
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "White point names on navy"
@@ -523,14 +307,6 @@
         "answer": "n/a",
         "evidence": "No bars"
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light grey-blue ticks and titles on navy above 4.5:1"
@@ -543,49 +319,17 @@
         "answer": "yes",
         "evidence": "Pattern and exception visible"
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; 9 words anyway"
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style"
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, 18 UK stores, FY25"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit"
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White title and light grey subtitle on navy"
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not Urban Institute-style; source shown anyway"
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names the UK store footprint and sales productivity dataset, FY25"
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style"
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style"
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -621,30 +365,6 @@
         "answer": "yes",
         "evidence": "No dot is cut off"
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No IBCS bars"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No IBCS variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not a line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no negatives"
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart"
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Black point names on white"
@@ -669,14 +389,6 @@
         "answer": "n/a",
         "evidence": "No bars"
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey ticks on white about 5:1"
@@ -689,49 +401,17 @@
         "answer": "yes",
         "evidence": "Pattern and Bath exception visible"
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; 9 words anyway"
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style"
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, 18 UK stores, FY25"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit"
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Black title and grey subtitle on white"
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not Urban Institute-style; source shown anyway"
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names the UK store footprint and sales productivity dataset, FY25"
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style"
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style"
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -767,30 +447,6 @@
         "answer": "yes",
         "evidence": "All dots inside the axes"
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No IBCS bars"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No IBCS variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not a line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no negatives"
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart"
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Dark point names on near-white"
@@ -815,14 +471,6 @@
         "answer": "n/a",
         "evidence": "No bars"
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate ticks and titles on near-white above 4.5:1"
@@ -835,54 +483,479 @@
         "answer": "yes",
         "evidence": "Pattern and exception visible"
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; 9 words anyway"
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style"
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, 18 UK stores, FY25"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit"
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark title and slate subtitle on near-white"
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not Urban Institute-style; source shown anyway"
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names the UK store footprint and sales productivity dataset, FY25"
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart"
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style"
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style"
       },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate source text on near-white above 4.5:1"
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:791b7301381780601c90c63ed3eb7306c776c9495414eb84c9cae1785e95c6af",
+    "consulting": "sha256:5bde2e62db5d4f81a7f794883bbe4a8b78efaaa995f5e517afe19fb5c631a03e",
+    "editorial": "sha256:2a78096377437ca21ed6dac214c1b46d06c99eb90d24665b476111429f23f8c2",
+    "midnight": "sha256:3102fd43dc51881fa3edcdc259817107d29ee5715829c8c059cdb8bb9f19b77b",
+    "neutral": "sha256:7226511638cb03652a4e6d6df7cf2c1ba0a90e2b018435259d579b200eecea5a",
+    "technical": "sha256:72254052e682ec9877cdf00af4cafed93a444a7b1cd57a557a409f1ebe6bb696"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:791b7301381780601c90c63ed3eb7306c776c9495414eb84c9cae1785e95c6af",
+      "freshHash": "sha256:791b7301381780601c90c63ed3eb7306c776c9495414eb84c9cae1785e95c6af",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:5bde2e62db5d4f81a7f794883bbe4a8b78efaaa995f5e517afe19fb5c631a03e",
+      "freshHash": "sha256:5bde2e62db5d4f81a7f794883bbe4a8b78efaaa995f5e517afe19fb5c631a03e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:2a78096377437ca21ed6dac214c1b46d06c99eb90d24665b476111429f23f8c2",
+      "freshHash": "sha256:2a78096377437ca21ed6dac214c1b46d06c99eb90d24665b476111429f23f8c2",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:3102fd43dc51881fa3edcdc259817107d29ee5715829c8c059cdb8bb9f19b77b",
+      "freshHash": "sha256:3102fd43dc51881fa3edcdc259817107d29ee5715829c8c059cdb8bb9f19b77b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:7226511638cb03652a4e6d6df7cf2c1ba0a90e2b018435259d579b200eecea5a",
+      "freshHash": "sha256:7226511638cb03652a4e6d6df7cf2c1ba0a90e2b018435259d579b200eecea5a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:72254052e682ec9877cdf00af4cafed93a444a7b1cd57a557a409f1ebe6bb696",
+      "freshHash": "sha256:72254052e682ec9877cdf00af4cafed93a444a7b1cd57a557a409f1ebe6bb696",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:f876f7f1f32992bf3c7adfd89073acda33d83803bf205312bffb0b2d8058be9f",
+      "checklist": "sha256:8dbf11cf4660f18c2110f3695fbc763dfe881893a7b579150c8a3241c5914a90",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No IBCS horizontal bars"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No IBCS variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not a line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no negative values"
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart"
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure"
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style; 9 words anyway"
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit"
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not Urban Institute-style; source shown anyway"
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style"
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style"
+          }
+        },
+        "consulting": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No IBCS bars"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No IBCS variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not a line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no negatives"
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart"
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure"
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style; 9 words anyway"
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit"
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not Urban Institute-style; source shown anyway"
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style"
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style"
+          }
+        },
+        "editorial": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No IBCS bars"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No IBCS variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not a line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no negatives"
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart"
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure"
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style; 9 words anyway"
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit"
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not Urban Institute-style; source shown anyway"
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style"
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style"
+          }
+        },
+        "midnight": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No IBCS bars"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No IBCS variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not a line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no negatives"
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart"
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure"
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style; 9 words anyway"
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit"
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not Urban Institute-style; source shown anyway"
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style"
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style"
+          }
+        },
+        "neutral": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No IBCS bars"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No IBCS variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not a line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no negatives"
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart"
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure"
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style; 9 words anyway"
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit"
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not Urban Institute-style; source shown anyway"
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style"
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style"
+          }
+        },
+        "technical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No IBCS bars"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No IBCS variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not a line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no negatives"
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart"
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure"
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style; 9 words anyway"
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit"
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not Urban Institute-style; source shown anyway"
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart"
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style"
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style"
+          }
+        }
+      }
+    }
+  ]
 }

@@ -2,7 +2,7 @@
   "block": "bar",
   "variant": "stacked",
   "definition": "sha256:cb3286d0e9cf7056c6c3c0a4fd6def616d58e4834c447bc7a171f77f1a04689a",
-  "checklist": "sha256:4852a2b8f442c2d7d430cab274e95d36ae5a0fd822d0d72629649ddfc9bc8f16",
+  "checklist": "sha256:3aa07f7d92d16c07f86f3ee25576329b9253c98e62a7380423b8b7b8287f4722",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -62,14 +62,6 @@
         "answer": "yes",
         "evidence": "The right edges of all four category labels line up just left of the vertical baseline."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The historical chart has no UK government publication framing."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a general-audience historical chart with words written out."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The categories are slate on white and the series names are white on navy or dark on light blue."
@@ -122,10 +114,6 @@
         "answer": "yes",
         "evidence": "The subtitle gives people aboard the Titanic by ticket class or crew status and survival outcome, April 1912."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The title refers to a historical comparison outside C4."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "The title covers historical mortality outside IBCS."
@@ -134,17 +122,9 @@
         "answer": "yes",
         "evidence": "The deep navy title and dark slate subtitle appear on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "No Urban Institute style is identified on this Titanic chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The line names the British Board of Trade inquiry (1912) and the R datasets Titanic table."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The British Board of Trade appears as a cited source in a general historical chart."
       },
       "source-line-below": {
         "answer": "n/a",
@@ -212,14 +192,6 @@
         "answer": "yes",
         "evidence": "The four row names end at a single right-hand alignment just before the bar starts."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The consulting style is outside UK government chart framing."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "This general-audience Titanic chart uses plain spelled-out labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate row names stand on white and segment names use white on deep blue or dark navy on pale periwinkle."
@@ -272,10 +244,6 @@
         "answer": "yes",
         "evidence": "The subtitle gives counts aboard the Titanic by role or class and survival outcome in April 1912."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The headline gives a historical finding outside C4."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "The measure is historical mortality outside IBCS."
@@ -284,17 +252,9 @@
         "answer": "yes",
         "evidence": "The large near-black title and dark gray subtitle sit on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The consulting chart has no Urban Institute style identification."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source names the 1912 British Board of Trade inquiry and the Titanic table in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The footer cites a British inquiry in a general historical chart outside UK government framing."
       },
       "source-line-below": {
         "answer": "n/a",
@@ -362,14 +322,6 @@
         "answer": "yes",
         "evidence": "Each row label ends on the same vertical alignment just left of the origin."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The editorial chart has no UK government identification."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The figure describes a historical topic for general readers."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The category text is dark brown-gray on cream and outcome names contrast with their respective dark brown and salmon segments."
@@ -422,10 +374,6 @@
         "answer": "yes",
         "evidence": "The subtitle supplies people aboard the Titanic by ticket class or crew and survival outcome, April 1912."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The title describes historical population data outside C4."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "The heading describes the Titanic death comparison outside IBCS."
@@ -434,17 +382,9 @@
         "answer": "yes",
         "evidence": "Near-black and dark brown-gray text contrast against the cream header."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The editorial slide has no Urban Institute style identification."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The 1912 British Board of Trade inquiry and Titanic table in R datasets appear in the source line."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The cited British provider supplies evidence for an exhibit outside UK government framing."
       },
       "source-line-below": {
         "answer": "n/a",
@@ -512,14 +452,6 @@
         "answer": "yes",
         "evidence": "Every category name ends on the same edge just left of the axis."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The dark Titanic exhibit is outside identified UK government framing."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "This general historical visualization uses familiar class and outcome names."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light slate row names sit on navy, and outcome names use dark on pale blue or white on dark blue."
@@ -572,10 +504,6 @@
         "answer": "yes",
         "evidence": "The subtitle identifies people aboard the Titanic by survival outcome and class or crew status in April 1912."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The headline concerns a historical event outside C4."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "The comparison measures deaths in people outside IBCS."
@@ -584,17 +512,9 @@
         "answer": "yes",
         "evidence": "White and light slate header text stand out on deep navy."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "This dark historical exhibit has no Urban Institute style identification."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The footer specifies the British Board of Trade inquiry of 1912 and the Titanic table in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The UK inquiry is cited in a historical exhibit with no UK government framing."
       },
       "source-line-below": {
         "answer": "n/a",
@@ -662,14 +582,6 @@
         "answer": "yes",
         "evidence": "First class, Second class, Third class and Crew share a right alignment immediately left of the baseline."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "This historical statistical slide is outside UK government chart framing."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The historical chart is for general readers, with familiar unabbreviated labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark gray category text is on white and white or dark lettering contrasts with the blue segment fills."
@@ -722,10 +634,6 @@
         "answer": "yes",
         "evidence": "The subtitle specifies person counts aboard the Titanic by class or crew status and survival, April 1912."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The title describes a historical finding outside C4 architecture."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "The chart makes a historical death comparison outside IBCS."
@@ -734,17 +642,9 @@
         "answer": "yes",
         "evidence": "The near-black heading and charcoal subtitle use a white background."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The historical slide has no identified Urban Institute framing."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The citation identifies the 1912 British Board of Trade inquiry and the Titanic table in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The footer names a UK historical provider, with no UK government framing for the exhibit itself."
       },
       "source-line-below": {
         "answer": "n/a",
@@ -812,14 +712,6 @@
         "answer": "yes",
         "evidence": "Each left-hand category name ends at the same right alignment before the vertical baseline."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The pale blue-gray exhibit has no UK government identification."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The content is a general-audience historical chart using familiar outcome and class names."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The row names are dark slate on pale blue-gray and outcome names use white on navy or near-black on light blue."
@@ -872,10 +764,6 @@
         "answer": "yes",
         "evidence": "The subtitle identifies people aboard the Titanic by role or class and survival outcome in April 1912."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The title states a historical finding outside C4."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "The exhibit concerns mortality outside IBCS."
@@ -884,17 +772,9 @@
         "answer": "yes",
         "evidence": "Navy and dark slate header text contrast with pale blue-gray."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The citation belongs to a historical exhibit with no Urban Institute style identification."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The footer names the inquiry, its 1912 date and the Titanic table in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The inquiry is cited as a historical data source on a slide outside UK government framing."
       },
       "source-line-below": {
         "answer": "n/a",
@@ -909,5 +789,198 @@
         "evidence": "The footer uses dark slate text on pale blue-gray."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:57042d8bd11fed054001aa56c56ba6c001048a3471ade7b82e246cce38816125",
+    "consulting": "sha256:6789e67a3c62e69ee791c69c06d76e57dddf5abfed018507087e3b96727a5f9e",
+    "editorial": "sha256:98ca9affdda82d922c7e2a222addbad14591610e4eb37ab2f8a23132c68c2b86",
+    "midnight": "sha256:0b4cdd2d7f357180f65849fc7f8e82c22a8552e2751ed697cb9d51cdf71e5d0a",
+    "neutral": "sha256:925a32a070f01b3170a69290529ab1a16392edf60120b8e6b295fad8e416f52e",
+    "technical": "sha256:ff0b1a30d1c7371530fe7e15eabe068aeba6343a61eef52925fb60f75d428df4"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:57042d8bd11fed054001aa56c56ba6c001048a3471ade7b82e246cce38816125",
+      "freshHash": "sha256:57042d8bd11fed054001aa56c56ba6c001048a3471ade7b82e246cce38816125",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:6789e67a3c62e69ee791c69c06d76e57dddf5abfed018507087e3b96727a5f9e",
+      "freshHash": "sha256:6789e67a3c62e69ee791c69c06d76e57dddf5abfed018507087e3b96727a5f9e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:98ca9affdda82d922c7e2a222addbad14591610e4eb37ab2f8a23132c68c2b86",
+      "freshHash": "sha256:98ca9affdda82d922c7e2a222addbad14591610e4eb37ab2f8a23132c68c2b86",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:0b4cdd2d7f357180f65849fc7f8e82c22a8552e2751ed697cb9d51cdf71e5d0a",
+      "freshHash": "sha256:0b4cdd2d7f357180f65849fc7f8e82c22a8552e2751ed697cb9d51cdf71e5d0a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:925a32a070f01b3170a69290529ab1a16392edf60120b8e6b295fad8e416f52e",
+      "freshHash": "sha256:925a32a070f01b3170a69290529ab1a16392edf60120b8e6b295fad8e416f52e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:ff0b1a30d1c7371530fe7e15eabe068aeba6343a61eef52925fb60f75d428df4",
+      "freshHash": "sha256:ff0b1a30d1c7371530fe7e15eabe068aeba6343a61eef52925fb60f75d428df4",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:cb3286d0e9cf7056c6c3c0a4fd6def616d58e4834c447bc7a171f77f1a04689a",
+      "checklist": "sha256:4852a2b8f442c2d7d430cab274e95d36ae5a0fd822d0d72629649ddfc9bc8f16",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The historical chart has no UK government publication framing."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a general-audience historical chart with words written out."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The title refers to a historical comparison outside C4."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "No Urban Institute style is identified on this Titanic chart."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The British Board of Trade appears as a cited source in a general historical chart."
+          }
+        },
+        "consulting": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The consulting style is outside UK government chart framing."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "This general-audience Titanic chart uses plain spelled-out labels."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The headline gives a historical finding outside C4."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The consulting chart has no Urban Institute style identification."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The footer cites a British inquiry in a general historical chart outside UK government framing."
+          }
+        },
+        "editorial": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The editorial chart has no UK government identification."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The figure describes a historical topic for general readers."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The title describes historical population data outside C4."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The editorial slide has no Urban Institute style identification."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The cited British provider supplies evidence for an exhibit outside UK government framing."
+          }
+        },
+        "midnight": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The dark Titanic exhibit is outside identified UK government framing."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "This general historical visualization uses familiar class and outcome names."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The headline concerns a historical event outside C4."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "This dark historical exhibit has no Urban Institute style identification."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The UK inquiry is cited in a historical exhibit with no UK government framing."
+          }
+        },
+        "neutral": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "This historical statistical slide is outside UK government chart framing."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The historical chart is for general readers, with familiar unabbreviated labels."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The title describes a historical finding outside C4 architecture."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The historical slide has no identified Urban Institute framing."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The footer names a UK historical provider, with no UK government framing for the exhibit itself."
+          }
+        },
+        "technical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The pale blue-gray exhibit has no UK government identification."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The content is a general-audience historical chart using familiar outcome and class names."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The title states a historical finding outside C4."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The citation belongs to a historical exhibit with no Urban Institute style identification."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The inquiry is cited as a historical data source on a slide outside UK government framing."
+          }
+        }
+      }
+    }
+  ]
 }

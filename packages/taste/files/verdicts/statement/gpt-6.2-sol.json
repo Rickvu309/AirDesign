@@ -1,7 +1,7 @@
 {
   "block": "statement",
   "definition": "sha256:56876a6dbf408429224bc080c4ce95375c97feb5e1ea7e60ef52b287c3539412",
-  "checklist": "sha256:0a6d6411da7f0fbc47f6fc10f120c4a5037c86610bb8deb3c83fb339f04cf8f6",
+  "checklist": "sha256:491826ab2334fe0841f542c02e6d63f4533e91384cc4b1071a4f64011ec03cd5",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -41,34 +41,6 @@
         "answer": "yes",
         "evidence": "“We” and “Benelux” start at the same left edge."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "There is no statistical chart on the funding statement slide."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The headline is a request, with no finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "There is no ONS chart title."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The statement heads a text slide rather than an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The payback line supports the request and accompanies no chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "There is no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The funding request is prose with no IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The near-black headline and dark blue lead stand out on white."
@@ -106,34 +78,6 @@
       "statement-left-aligned": {
         "answer": "yes",
         "evidence": "Both serif lines start at the common left margin."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The slide consists of a statement and its support, with no statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "There is no general-audience chart displaying a finding."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No ONS exhibit is visible."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The serif funding headline is not an ONS chart title."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No chart subtitle is present."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "No C4 diagram accompanies the request."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "No IBCS exhibit is shown alongside the $14M."
       },
       "header-contrast": {
         "answer": "yes",
@@ -173,34 +117,6 @@
         "answer": "yes",
         "evidence": "The line beginning “Benelux” returns to the headline's common left edge."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The slide contains no statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The funding statement heads no finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The display sentence does not title an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS-style chart is present."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The Nordic margins sentence is support for the claim, with no statistical chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "There is no C4 exhibit to title."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS reporting exhibit on this slide."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The near-black statement and dark rust lead are sharply readable against cream."
@@ -238,34 +154,6 @@
       "statement-left-aligned": {
         "answer": "yes",
         "evidence": "The two bright headline lines start from the same left margin."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "No chart is visible on the dark slide."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "There is no finding-led chart under the request."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The slide has no ONS chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "“The ask” introduces standalone prose rather than an ONS title."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The support sentence accompanies no statistical chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "There is no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The slide has no IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -305,34 +193,6 @@
         "answer": "yes",
         "evidence": "Both lines begin at the same left inset, with unequal right ends."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "No statistical chart appears."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "No chart presents a finding for the headline to state."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No ONS-style chart is visible."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The display sentence belongs to a text-only slide."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The slide has a payback line but no statistical chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The slide has no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS exhibit with a reporting title."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Black headline, blue section lead and dark gray support are well separated from white."
@@ -371,38 +231,251 @@
         "answer": "yes",
         "evidence": "The “We need” and “Benelux” lines align on the left."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "No statistical chart is shown."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The only headline is the funding request, with no finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "There is no ONS-style chart title."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The slide has no ONS chart whose title can be checked."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "There is no statistical chart underneath the text."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "No C4 diagram appears on the pale canvas."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The $14M sentence is not paired with an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The navy statement and dark blue lead and support are readable against the pale blue-gray."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:67a6a29dee35ad8e629beafe1010e4a35f4d1cf82814f0f8a1ce035cd768bc88",
+    "consulting": "sha256:1495458a41813bbbebca569bf4e4f17dd7b427ff5046c833f2a6d99d8d6b4171",
+    "editorial": "sha256:d63a2d67c756585af9867e7f7927a6987973ea2d0bd4a8b6424b75915aa7c299",
+    "midnight": "sha256:004a9821e238d22f03808ce59264af23f050211eb5e70b9204c3c92caba2f95d",
+    "neutral": "sha256:b806bab5502531b63b096d69b62b31103155e28f12f7a822e3fe3fb205cfe056",
+    "technical": "sha256:b52749da5a75de4c7a6884ffe5bff671290f691f4eb79afdee69e6ac82600339"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:489d5ed88e15ee48ee8e446782890edcd18ea5c30a20580e574bd23900de0928",
+      "freshHash": "sha256:67a6a29dee35ad8e629beafe1010e4a35f4d1cf82814f0f8a1ce035cd768bc88",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00014467592592592592,
+      "maxChannelDelta": 13
+    },
+    "consulting": {
+      "judgedHash": "sha256:51a5d0edbaaa8e7c3c00f07ed6a944802b0e21f8b2b23825fca51deb67263d6b",
+      "freshHash": "sha256:1495458a41813bbbebca569bf4e4f17dd7b427ff5046c833f2a6d99d8d6b4171",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00024112654320987653,
+      "maxChannelDelta": 27
+    },
+    "editorial": {
+      "judgedHash": "sha256:78d11db3db589bcbd92b21e430cb74ca5045773fa8f6ef6c9249ed5df696d0ed",
+      "freshHash": "sha256:d63a2d67c756585af9867e7f7927a6987973ea2d0bd4a8b6424b75915aa7c299",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 21
+    },
+    "midnight": {
+      "judgedHash": "sha256:2d0802c8acd081d092c0562c16d6c749accec8ef47d8a1499a05d3bc3d1a38f2",
+      "freshHash": "sha256:004a9821e238d22f03808ce59264af23f050211eb5e70b9204c3c92caba2f95d",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 18
+    },
+    "neutral": {
+      "judgedHash": "sha256:b975b56a191af68821c1f7841cb45d6a4fc02e7f49bbb03490e41bf8f5a5251b",
+      "freshHash": "sha256:b806bab5502531b63b096d69b62b31103155e28f12f7a822e3fe3fb205cfe056",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 19
+    },
+    "technical": {
+      "judgedHash": "sha256:8d7d21217a5e653167ee38b9e2e58a6b06f9f71c3c0161f4d6a4a75ac6b9a6d3",
+      "freshHash": "sha256:b52749da5a75de4c7a6884ffe5bff671290f691f4eb79afdee69e6ac82600339",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:56876a6dbf408429224bc080c4ce95375c97feb5e1ea7e60ef52b287c3539412",
+      "checklist": "sha256:0a6d6411da7f0fbc47f6fc10f120c4a5037c86610bb8deb3c83fb339f04cf8f6",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "There is no statistical chart on the funding statement slide."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The headline is a request, with no finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "There is no ONS chart title."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The statement heads a text slide rather than an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The payback line supports the request and accompanies no chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "There is no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The funding request is prose with no IBCS exhibit."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The slide consists of a statement and its support, with no statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "There is no general-audience chart displaying a finding."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "No ONS exhibit is visible."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The serif funding headline is not an ONS chart title."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No chart subtitle is present."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "No C4 diagram accompanies the request."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "No IBCS exhibit is shown alongside the $14M."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The slide contains no statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The funding statement heads no finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The display sentence does not title an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS-style chart is present."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The Nordic margins sentence is support for the claim, with no statistical chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "There is no C4 exhibit to title."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS reporting exhibit on this slide."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "No chart is visible on the dark slide."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "There is no finding-led chart under the request."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The slide has no ONS chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "“The ask” introduces standalone prose rather than an ONS title."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The support sentence accompanies no statistical chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "There is no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The slide has no IBCS exhibit."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "No statistical chart appears."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "No chart presents a finding for the headline to state."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "No ONS-style chart is visible."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The display sentence belongs to a text-only slide."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The slide has a payback line but no statistical chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The slide has no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS exhibit with a reporting title."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "No statistical chart is shown."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The only headline is the funding request, with no finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "There is no ONS-style chart title."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The slide has no ONS chart whose title can be checked."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "There is no statistical chart underneath the text."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "No C4 diagram appears on the pale canvas."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The $14M sentence is not paired with an IBCS exhibit."
+          }
+        }
+      }
+    }
+  ]
 }

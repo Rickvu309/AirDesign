@@ -76,6 +76,7 @@
     {
       "id": "stack-totals-above",
       "rule": "In the variant with varying totals, is each column’s total printed above it?",
+      "when": "stacks with varying totals",
       "source": {
         "id": "IBCS",
         "section": "EX 1.1 Use appropriate chart types / Stacked column charts"
@@ -94,6 +95,7 @@
     {
       "id": "stack-negative",
       "rule": "If any segment is negative, is it drawn below zero with a point marking the net total?",
+      "when": "negative segments",
       "source": {
         "id": "ONS-STACK-BAR",
         "section": "Displaying positive and negative data"
@@ -104,6 +106,7 @@
       "id": "stack-hundred",
       "variants": ["100%"],
       "rule": "In the 100% variant, does every column reach exactly 100%?",
+      "when": "a 100% stacked chart",
       "source": {
         "id": "ONS-STACK-BAR",
         "section": "Types of stacked bar charts / 100% stacked bar chart"

@@ -96,6 +96,7 @@
     {
       "id": "tc-icons-all-or-none",
       "rule": "If icons are used, does every column have one from one set, and does each column still read without its icon?",
+      "when": "icons",
       "source": {
         "id": "USIL",
         "section": "Icon list: same icon treatment for every item; text carries the meaning"

@@ -1,7 +1,7 @@
 {
   "block": "kpi-with-trend",
   "definition": "sha256:5232d243d01646c3b1c57a46c530dce53982a5f60285a60aae0986a302805f5b",
-  "checklist": "sha256:3b8efa2c4a3a7e43acb91ad6d61c9669fbb03e9b61e909df36a83de5ca23d55d",
+  "checklist": "sha256:adc8287b1826df89ded012f556ade3982a734ad1ac2eb51f1b333982b22ec305",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -49,21 +49,9 @@
         "answer": "yes",
         "evidence": "Headline states the finding: only North America meets target, which matches the +1.1 vs -4.8 and -4.0 shown."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline is 14 words, within the 15-word limit."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Title opens with 'Only North America delivers on target', the key point."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle 'Orders delivered on the promised day, by region, Q1 2023 to Q2 2025, %' gives measure, breakdown, period and unit."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
       },
       "header-financial-subject": {
         "answer": "yes",
@@ -92,14 +80,6 @@
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars, so n/a."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not UK government; labels are sans serif regardless."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'pts' and quarter codes Q1/Q2, which are common; none invented to fit."
       },
       "label-contrast": {
         "answer": "yes",
@@ -147,21 +127,9 @@
         "answer": "yes",
         "evidence": "Headline 'Only North America delivers on target...' is the finding the tiles show."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "14 words in the headline."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key point 'Only North America delivers on target' comes first."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure (orders delivered on the promised day), split by region, period, and unit %."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; n/a."
       },
       "header-financial-subject": {
         "answer": "yes",
@@ -190,14 +158,6 @@
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars on the slide."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not UK government; the labels are sans serif regardless."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "'pts' and Q-codes only, nothing invented."
       },
       "label-contrast": {
         "answer": "yes",
@@ -245,21 +205,9 @@
         "answer": "yes",
         "evidence": "Headline states that only North America meets target, which the deltas confirm."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "14 words, under 15."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with 'Only North America delivers on target'."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle names measure, by region, Q1 2023 to Q2 2025 and unit %."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram present, n/a."
       },
       "header-financial-subject": {
         "answer": "yes",
@@ -288,14 +236,6 @@
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not UK government; labels are sans serif anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'pts' and quarter codes, nothing invented."
       },
       "label-contrast": {
         "answer": "yes",
@@ -343,21 +283,9 @@
         "answer": "yes",
         "evidence": "Headline gives the finding shown by the three tiles."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "14 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "'Only North America delivers on target' is first."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle covers measure, region split, Q1 2023 to Q2 2025 and %."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; n/a."
       },
       "header-financial-subject": {
         "answer": "yes",
@@ -386,14 +314,6 @@
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not UK government; text is sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'pts' and Q codes."
       },
       "label-contrast": {
         "answer": "yes",
@@ -441,21 +361,9 @@
         "answer": "yes",
         "evidence": "Headline states the finding evident in the tiles."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "14 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key claim 'Only North America delivers on target' leads."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle includes measure, by region, period and unit."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; n/a."
       },
       "header-financial-subject": {
         "answer": "yes",
@@ -484,14 +392,6 @@
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not UK government; sans serif used anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'pts' and quarter codes."
       },
       "label-contrast": {
         "answer": "yes",
@@ -539,21 +439,9 @@
         "answer": "yes",
         "evidence": "Headline states the finding the three tiles support."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "14 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Title starts with the key point about North America meeting target."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle names measure, region split, period and unit."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; n/a."
       },
       "header-financial-subject": {
         "answer": "yes",
@@ -583,18 +471,203 @@
         "answer": "yes",
         "evidence": "No bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not UK government; sans serif regardless."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'pts' and quarter codes."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Gray dates and colored deltas on near-white are above 4.5:1."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:2ab3b1c36e2c2505eceb0f8a962715677919561bc08344d77086b934bf59957b",
+    "consulting": "sha256:461fc6267e7b6fa5c3448304ee2b730d529b78baf6891844cdfad8f86a001542",
+    "editorial": "sha256:c42a425f72fcaae5ea2cd8a90f0f23d5f0128d4a014530533945b9d64021dac6",
+    "midnight": "sha256:36c5f35f92c55b57eb0aea931d461188774bc4662dea61b1a4da17a9746b3657",
+    "neutral": "sha256:0ab045a046bdb46290dcf6201589eb64a2f1aa1c128a316ac36a1e82486147a7",
+    "technical": "sha256:66d7bd90332b5e57d5709a6a7ee3f7519a722475a7c2e4e1cff3aad800fc9649"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:2ab3b1c36e2c2505eceb0f8a962715677919561bc08344d77086b934bf59957b",
+      "freshHash": "sha256:2ab3b1c36e2c2505eceb0f8a962715677919561bc08344d77086b934bf59957b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:461fc6267e7b6fa5c3448304ee2b730d529b78baf6891844cdfad8f86a001542",
+      "freshHash": "sha256:461fc6267e7b6fa5c3448304ee2b730d529b78baf6891844cdfad8f86a001542",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:1d6caf0793e1a05d29b3925d0dc5837292c3c7f222de75f2a3e40635d2ccc14f",
+      "freshHash": "sha256:c42a425f72fcaae5ea2cd8a90f0f23d5f0128d4a014530533945b9d64021dac6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "midnight": {
+      "judgedHash": "sha256:ab73089d34cfb38e03e355eaffeb849521c236b9225f967d4339bf8253573fed",
+      "freshHash": "sha256:36c5f35f92c55b57eb0aea931d461188774bc4662dea61b1a4da17a9746b3657",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    },
+    "neutral": {
+      "judgedHash": "sha256:240875d633e415f13f81e090311d35dc587142ec33516742a08c4d3a7632cde5",
+      "freshHash": "sha256:0ab045a046bdb46290dcf6201589eb64a2f1aa1c128a316ac36a1e82486147a7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    },
+    "technical": {
+      "judgedHash": "sha256:90b564d5a8d9135cc9b810112035883af98fad94dce120b220b0972aa9b426ce",
+      "freshHash": "sha256:66d7bd90332b5e57d5709a6a7ee3f7519a722475a7c2e4e1cff3aad800fc9649",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 13
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:5232d243d01646c3b1c57a46c530dce53982a5f60285a60aae0986a302805f5b",
+      "checklist": "sha256:3b8efa2c4a3a7e43acb91ad6d61c9669fbb03e9b61e909df36a83de5ca23d55d",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline is 14 words, within the 15-word limit."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Title opens with 'Only North America delivers on target', the key point."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram, so the rule does not apply."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not UK government; labels are sans serif regardless."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only 'pts' and quarter codes Q1/Q2, which are common; none invented to fit."
+          }
+        },
+        "consulting": {
+          "header-length": {
+            "answer": "yes",
+            "evidence": "14 words in the headline."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Key point 'Only North America delivers on target' comes first."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram; n/a."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not UK government; the labels are sans serif regardless."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "'pts' and Q-codes only, nothing invented."
+          }
+        },
+        "editorial": {
+          "header-length": {
+            "answer": "yes",
+            "evidence": "14 words, under 15."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with 'Only North America delivers on target'."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram present, n/a."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not UK government; labels are sans serif anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only 'pts' and quarter codes, nothing invented."
+          }
+        },
+        "midnight": {
+          "header-length": {
+            "answer": "yes",
+            "evidence": "14 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "'Only North America delivers on target' is first."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram; n/a."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not UK government; text is sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only 'pts' and Q codes."
+          }
+        },
+        "neutral": {
+          "header-length": {
+            "answer": "yes",
+            "evidence": "14 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Key claim 'Only North America delivers on target' leads."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram; n/a."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not UK government; sans serif used anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only 'pts' and quarter codes."
+          }
+        },
+        "technical": {
+          "header-length": {
+            "answer": "yes",
+            "evidence": "14 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Title starts with the key point about North America meeting target."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram; n/a."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not UK government; sans serif regardless."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only 'pts' and quarter codes."
+          }
+        }
+      }
+    }
+  ]
 }

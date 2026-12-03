@@ -1,7 +1,7 @@
 {
   "block": "scorecard",
   "definition": "sha256:41df5601d6b53c51e26b985e29fe31632e568a32b364e9ffd3eb81e79b500699",
-  "checklist": "sha256:80e212c363b770a3da1fd1cd23ce10651f67a30a07e0083979199b9b8f28f1b1",
+  "checklist": "sha256:baea1ef035363bc39fa9644b78cbfbdb75391c9a5aee459ae2eb8a7e3c44d0e5",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -49,25 +49,9 @@
         "answer": "yes",
         "evidence": "Key words Very high to Very low are used plainly and consistently"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal"
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Longest name 'Supplier consolidation' is not shortened and fits"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations"
       },
       "label-contrast": {
         "answer": "yes",
@@ -77,10 +61,6 @@
         "answer": "yes",
         "evidence": "The balls cannot name their own levels, so a key is needed"
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "Not a data-series chart"
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stacks"
@@ -89,10 +69,6 @@
         "answer": "yes",
         "evidence": "Key has no box"
       },
-      "legend-unbroken-entry": {
-        "answer": "yes",
-        "evidence": "Each key entry on one line"
-      },
       "legend-second-cue": {
         "answer": "yes",
         "evidence": "Entries match by fill level of the ball and its word, not colour"
@@ -100,22 +76,6 @@
       "legend-contrast": {
         "answer": "yes",
         "evidence": "Measured: key text 6.4:1"
-      },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "Cells hold marks, no numbers"
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Initiative names are left-aligned at x 120"
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No numbers"
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimals"
       },
       "cell-spacers": {
         "answer": "yes",
@@ -167,25 +127,9 @@
         "answer": "yes",
         "evidence": "Consistent rating words"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal"
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations"
       },
       "label-contrast": {
         "answer": "yes",
@@ -195,10 +139,6 @@
         "answer": "yes",
         "evidence": "Balls need a key to name the levels"
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "Not a data-series chart"
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stacks"
@@ -207,10 +147,6 @@
         "answer": "yes",
         "evidence": "Key has no box"
       },
-      "legend-unbroken-entry": {
-        "answer": "yes",
-        "evidence": "Each entry on one line"
-      },
       "legend-second-cue": {
         "answer": "yes",
         "evidence": "Fill level and word, not colour"
@@ -218,22 +154,6 @@
       "legend-contrast": {
         "answer": "yes",
         "evidence": "Measured: key text 5.8:1"
-      },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "No numbers"
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Names left-aligned"
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No numbers"
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimals"
       },
       "cell-spacers": {
         "answer": "yes",
@@ -285,25 +205,9 @@
         "answer": "yes",
         "evidence": "Consistent rating words"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal"
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations"
       },
       "label-contrast": {
         "answer": "yes",
@@ -313,10 +217,6 @@
         "answer": "yes",
         "evidence": "Balls need a key to name the levels"
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "Not a data-series chart"
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stacks"
@@ -325,10 +225,6 @@
         "answer": "yes",
         "evidence": "Key has no box"
       },
-      "legend-unbroken-entry": {
-        "answer": "yes",
-        "evidence": "Each entry on one line"
-      },
       "legend-second-cue": {
         "answer": "yes",
         "evidence": "Fill level and word, not colour"
@@ -336,22 +232,6 @@
       "legend-contrast": {
         "answer": "yes",
         "evidence": "Measured: key text 6.0:1"
-      },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "No numbers"
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Names left-aligned"
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No numbers"
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimals"
       },
       "cell-spacers": {
         "answer": "yes",
@@ -403,25 +283,9 @@
         "answer": "yes",
         "evidence": "Consistent rating words"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal"
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations"
       },
       "label-contrast": {
         "answer": "yes",
@@ -431,10 +295,6 @@
         "answer": "yes",
         "evidence": "Balls need a key to name the levels"
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "Not a data-series chart"
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stacks"
@@ -443,10 +303,6 @@
         "answer": "yes",
         "evidence": "Key has no box"
       },
-      "legend-unbroken-entry": {
-        "answer": "yes",
-        "evidence": "Each entry on one line"
-      },
       "legend-second-cue": {
         "answer": "yes",
         "evidence": "Fill level and word, not colour"
@@ -454,22 +310,6 @@
       "legend-contrast": {
         "answer": "yes",
         "evidence": "Measured: key text 7.4:1"
-      },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "No numbers"
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Names left-aligned"
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No numbers"
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimals"
       },
       "cell-spacers": {
         "answer": "yes",
@@ -521,25 +361,9 @@
         "answer": "yes",
         "evidence": "Consistent rating words"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal"
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations"
       },
       "label-contrast": {
         "answer": "yes",
@@ -549,10 +373,6 @@
         "answer": "yes",
         "evidence": "Balls need a key to name the levels"
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "Not a data-series chart"
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stacks"
@@ -561,10 +381,6 @@
         "answer": "yes",
         "evidence": "Key has no box"
       },
-      "legend-unbroken-entry": {
-        "answer": "yes",
-        "evidence": "Each entry on one line"
-      },
       "legend-second-cue": {
         "answer": "yes",
         "evidence": "Fill level and word, not colour"
@@ -572,22 +388,6 @@
       "legend-contrast": {
         "answer": "yes",
         "evidence": "Measured: key text 6.0:1"
-      },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "No numbers"
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Names left-aligned"
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No numbers"
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimals"
       },
       "cell-spacers": {
         "answer": "yes",
@@ -639,25 +439,9 @@
         "answer": "yes",
         "evidence": "Consistent rating words"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal"
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations"
       },
       "label-contrast": {
         "answer": "yes",
@@ -667,10 +451,6 @@
         "answer": "yes",
         "evidence": "Balls need a key to name the levels"
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "Not a data-series chart"
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stacks"
@@ -679,10 +459,6 @@
         "answer": "yes",
         "evidence": "Key has no box"
       },
-      "legend-unbroken-entry": {
-        "answer": "yes",
-        "evidence": "Each entry on one line"
-      },
       "legend-second-cue": {
         "answer": "yes",
         "evidence": "Fill level and word, not colour"
@@ -690,22 +466,6 @@
       "legend-contrast": {
         "answer": "yes",
         "evidence": "Measured: key text 7.2:1"
-      },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "No numbers"
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Names left-aligned"
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No numbers"
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimals"
       },
       "cell-spacers": {
         "answer": "yes",
@@ -716,5 +476,318 @@
         "evidence": "Measured: balls 7.5:1, 'Not assessed' 7.2:1"
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:f426efe69ab1893d754835af5406364dd15cdddefa446b54e486c30bb7b5438e",
+    "consulting": "sha256:bb1031165f86a5c889d839ede18f886f601e28ddffe18fcbefb08726442cdeec",
+    "editorial": "sha256:ad4cc63a1d184356b3a8475e6c4ae3eff818dcc3aa0b160156fe2fc3951a000f",
+    "midnight": "sha256:a1e8bbcc200819c1542a959aac28a702e8e76ab23cc8c0412d7351b753fce94d",
+    "neutral": "sha256:7512d65a4936b6eb58de3f2b87eb09c868a0a99929bfd8d6ecb4ec9e71e877aa",
+    "technical": "sha256:9a22ca5cb252aaf962d44033155e556287362272c3c7ef55c3d8477fe107b7a2"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:4948c0cb9a87067a32951cb47a718e6814f43726b86d0e7aaeae3e21764162df",
+      "freshHash": "sha256:f426efe69ab1893d754835af5406364dd15cdddefa446b54e486c30bb7b5438e",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 9
+    },
+    "consulting": {
+      "judgedHash": "sha256:d8e76273529bd140a3d073bf0cac19c58c30ef6bd01da08501c3332efd603d59",
+      "freshHash": "sha256:bb1031165f86a5c889d839ede18f886f601e28ddffe18fcbefb08726442cdeec",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 10
+    },
+    "editorial": {
+      "judgedHash": "sha256:ad4cc63a1d184356b3a8475e6c4ae3eff818dcc3aa0b160156fe2fc3951a000f",
+      "freshHash": "sha256:ad4cc63a1d184356b3a8475e6c4ae3eff818dcc3aa0b160156fe2fc3951a000f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:a1e8bbcc200819c1542a959aac28a702e8e76ab23cc8c0412d7351b753fce94d",
+      "freshHash": "sha256:a1e8bbcc200819c1542a959aac28a702e8e76ab23cc8c0412d7351b753fce94d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:7512d65a4936b6eb58de3f2b87eb09c868a0a99929bfd8d6ecb4ec9e71e877aa",
+      "freshHash": "sha256:7512d65a4936b6eb58de3f2b87eb09c868a0a99929bfd8d6ecb4ec9e71e877aa",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:9a22ca5cb252aaf962d44033155e556287362272c3c7ef55c3d8477fe107b7a2",
+      "freshHash": "sha256:9a22ca5cb252aaf962d44033155e556287362272c3c7ef55c3d8477fe107b7a2",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:41df5601d6b53c51e26b985e29fe31632e568a32b364e9ffd3eb81e79b500699",
+      "checklist": "sha256:80e212c363b770a3da1fd1cd23ce10651f67a30a07e0083979199b9b8f28f1b1",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Longest name 'Supplier consolidation' is not shortened and fits"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif throughout"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations"
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "Not a data-series chart"
+          },
+          "legend-unbroken-entry": {
+            "answer": "yes",
+            "evidence": "Each key entry on one line"
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "Cells hold marks, no numbers"
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Initiative names are left-aligned at x 120"
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No numbers"
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimals"
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif throughout"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations"
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "Not a data-series chart"
+          },
+          "legend-unbroken-entry": {
+            "answer": "yes",
+            "evidence": "Each entry on one line"
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "No numbers"
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Names left-aligned"
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No numbers"
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimals"
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif throughout"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations"
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "Not a data-series chart"
+          },
+          "legend-unbroken-entry": {
+            "answer": "yes",
+            "evidence": "Each entry on one line"
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "No numbers"
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Names left-aligned"
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No numbers"
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimals"
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif throughout"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations"
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "Not a data-series chart"
+          },
+          "legend-unbroken-entry": {
+            "answer": "yes",
+            "evidence": "Each entry on one line"
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "No numbers"
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Names left-aligned"
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No numbers"
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimals"
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif throughout"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations"
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "Not a data-series chart"
+          },
+          "legend-unbroken-entry": {
+            "answer": "yes",
+            "evidence": "Each entry on one line"
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "No numbers"
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Names left-aligned"
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No numbers"
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimals"
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif throughout"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations"
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "Not a data-series chart"
+          },
+          "legend-unbroken-entry": {
+            "answer": "yes",
+            "evidence": "Each entry on one line"
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "No numbers"
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Names left-aligned"
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No numbers"
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimals"
+          }
+        }
+      }
+    }
+  ]
 }

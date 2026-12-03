@@ -69,6 +69,7 @@
     {
       "id": "strip-icons-one-set",
       "rule": "If icons are shown, does every figure have one, all from one set at one size and stroke?",
+      "when": "icons",
       "source": {
         "id": "USIL",
         "section": "Usability guidance / Use similar icons (same icon library, similar look and feel)"
@@ -78,6 +79,7 @@
     {
       "id": "strip-icons-labelled",
       "rule": "Does each icon sit with its label and add meaning a reader can guess in a few seconds, never standing in for the label?",
+      "when": "icons",
       "source": {
         "id": "NNIC",
         "section": "Icons Need a Text Label"

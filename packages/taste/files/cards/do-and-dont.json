@@ -57,6 +57,7 @@
     {
       "id": "do-and-dont-mark-pair",
       "rule": "Where marks rather than headings carry the sides, are the two marks a pair with clear and opposite meaning, one marking approved use and the other unapproved?",
+      "when": "marks carrying the sides",
       "source": {
         "id": "SPECTRUM-USAGE",
         "section": "Single, \"do\" and Single, \"don't\": the check icon signifies an approved usage pattern, the cross icon an unapproved one."

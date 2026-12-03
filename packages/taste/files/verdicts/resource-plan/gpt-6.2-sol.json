@@ -1,7 +1,7 @@
 {
   "block": "resource-plan",
   "definition": "sha256:49a00376ad1f4a40a6ccb8bdc226bb729b554ca969828e9bf57a94629f879f00",
-  "checklist": "sha256:7301f84bbae446d2079a02484ed6eb43881e0d4a5dc6cc94cba99b07afd7a885",
+  "checklist": "sha256:fb9721fc3b7262156c9801a6c601c9dad19819a9f0c197f933d8d5f1258e600b",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -41,81 +41,21 @@
         "answer": "yes",
         "evidence": "Staff hours appears in the headline and unit header."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The exhibit uses a table."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart categories appear."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The slide is a staffing table."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The exhibit uses ordinary month abbreviations and resource names."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate headings and footnote text are dark on white."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "No UK government demonstration is indicated."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The plan is a staffing table without IBCS conventions."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No UK government table is indicated."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "There are no fractional decimals."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Rules and padding space the rows without an empty spacer."
       },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "No Urban Institute style is indicated, and unknowns are shown with dashes."
-      },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Dark values and the blue 216 stand out against white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The table has no horizontal bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical column marks are plotted."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The arrow tags a table status outside IBCS."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The exhibit has no line series."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS treatment or negative amount."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS chart."
       },
       "value-label-contrast": {
         "answer": "n/a",
@@ -155,81 +95,21 @@
         "answer": "yes",
         "evidence": "The headline and left header use the same unit words, staff hours."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The staff plan is tabular."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart is present."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bar category labels appear."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "There is no UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The staffing rows use plain language and standard date abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark gray headers and key wording stand out on white."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The staffing table has no UK government demo context."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "No IBCS convention is shown."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "There is no indicated UK government demonstration."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimals occur."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Rules and row padding provide separation without blank table bands."
       },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "No Urban Institute style is indicated. July unknowns use long dashes."
-      },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Navy entries and blue over-capacity text contrast with white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The columns contain cells rather than plotted marks."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The arrow is an over-capacity flag in a staffing table."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There is no line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The table gives nonnegative hours outside IBCS."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No IBCS chart is present."
       },
       "value-label-contrast": {
         "answer": "n/a",
@@ -269,81 +149,21 @@
         "answer": "yes",
         "evidence": "Staff hours is used in both the title and unit header."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The plan is a table."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "There is no chart category."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a resource table."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The plan uses familiar activity names and month abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark brown-gray headings and key text contrast with cream."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "No UK government demo styling is indicated."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The cream table has no IBCS scenario convention."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "This is a staffing example outside an indicated UK government demonstration."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No amount is a decimal."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Each row is populated and padding and rules separate them."
       },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "The staff plan has no indicated Urban Institute style."
-      },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Dark cells and the rust June total contrast with cream."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars appear."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical column marks appear."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The arrow is a capacity status flag in a data cell."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There is no line series."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "There are no negative IBCS labels."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS chart."
       },
       "value-label-contrast": {
         "answer": "n/a",
@@ -383,81 +203,21 @@
         "answer": "yes",
         "evidence": "Staff hours names the unit consistently in heading and table."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The monthly values are tabular."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "There are no chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The rows have no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The staffing exhibit is a table."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The headings use plain words and familiar dates."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light slate dates and footnote are readable on navy."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The table has no UK government demo identification."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The staffing table uses no indicated IBCS notation."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "There is no UK government demonstration context."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No fractional decimals appear."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Rules and uniform padding separate filled rows."
       },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "No Urban Institute style is indicated for this dark plan."
-      },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "White cell values and bright blue June total contrast on navy."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bar marks are present."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical columns of marks are present."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The arrow flags capacity in a table outside IBCS."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart appears."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Hours are nonnegative with no indicated IBCS conventions."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS chart."
       },
       "value-label-contrast": {
         "answer": "n/a",
@@ -497,81 +257,21 @@
         "answer": "yes",
         "evidence": "Staff hours appears in the title and header."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The exhibit has table headings."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The table contains no chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "There is no UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The plan uses ordinary labels and calendar abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark date and unit labels contrast with white."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "No UK government demonstration is attributed."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "No IBCS treatment is indicated."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "There is no UK government demo context."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "All displayed numbers are whole."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "The table separates rows by rules and space without blank rows or columns."
       },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "No Urban Institute style is indicated. Dashes label unknown cells."
-      },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Black entries and bold blue June cell text contrast on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bar ends exist."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "There are no chart columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The arrow is a table-cell status mark outside IBCS."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There is no line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative IBCS value labels appear."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No IBCS chart appears."
       },
       "value-label-contrast": {
         "answer": "n/a",
@@ -611,86 +311,459 @@
         "answer": "yes",
         "evidence": "The unit wording staff hours matches between headline and header."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The exhibit is tabular."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart category is plotted."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "There is no UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "This staffing table uses standard month names and plain activity words."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark slate labels contrast on pale gray."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "There is no indicated UK government demonstration."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The staffing plan does not use IBCS notation."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No UK government demo table is indicated."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimal numbers appear."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Rules and padding space the occupied rows."
       },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "No Urban Institute style is indicated, although July unknowns have dashes."
-      },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Navy digits and the blue June callout have strong contrast on pale gray."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "There are no vertical column marks."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The arrow is an explained capacity flag outside IBCS."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There are no line points."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative hours or IBCS treatment are shown."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No chart using IBCS is shown."
       },
       "value-label-contrast": {
         "answer": "n/a",
         "evidence": "The numeric text belongs to cells."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:b24331b5a2cd46948a90a6de16e002b8688438981006f7d4ac0981d9e56ac35b",
+    "consulting": "sha256:b0ea28ab05b7649898f41da5edf4430beb3d9a154404422b60c361edf6642dcd",
+    "editorial": "sha256:195912492214ddb0b0aa9e0b51a25ea9a980a3a7e755bab265dfdceec43b36d1",
+    "midnight": "sha256:b936fe9e78f7e7a5f288078fcc974c0c236bf9ef334dd0fdb81393993817d9d2",
+    "neutral": "sha256:6c7ec6fa2c9e185dc6a1095b13e548849f91f35e41d558aa20771b20acbb4f18",
+    "technical": "sha256:b17194737c5eeb1f6068d6ab37e131de1f254afe4a29a5670b74e6b4794444f9"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:b24331b5a2cd46948a90a6de16e002b8688438981006f7d4ac0981d9e56ac35b",
+      "freshHash": "sha256:b24331b5a2cd46948a90a6de16e002b8688438981006f7d4ac0981d9e56ac35b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:b0ea28ab05b7649898f41da5edf4430beb3d9a154404422b60c361edf6642dcd",
+      "freshHash": "sha256:b0ea28ab05b7649898f41da5edf4430beb3d9a154404422b60c361edf6642dcd",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:e47db5b410a3f375b4de66cb1bf2307b55fbf3b1e8fc56e054d7e73afa18470e",
+      "freshHash": "sha256:195912492214ddb0b0aa9e0b51a25ea9a980a3a7e755bab265dfdceec43b36d1",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00033757716049382714,
+      "maxChannelDelta": 75
+    },
+    "midnight": {
+      "judgedHash": "sha256:542b0958d6483780e8299925a1a7e9ef427c2a9e0e8031b9033d7ca540f383ce",
+      "freshHash": "sha256:b936fe9e78f7e7a5f288078fcc974c0c236bf9ef334dd0fdb81393993817d9d2",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00033757716049382714,
+      "maxChannelDelta": 93
+    },
+    "neutral": {
+      "judgedHash": "sha256:da89454ddb4d1904ec922311ffd2c435fc87de47ec9b90eac97af8e9c103e819",
+      "freshHash": "sha256:6c7ec6fa2c9e185dc6a1095b13e548849f91f35e41d558aa20771b20acbb4f18",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00033757716049382714,
+      "maxChannelDelta": 81
+    },
+    "technical": {
+      "judgedHash": "sha256:4d5d348a99fb267faeefa9e08851d4aa124b77487604bfdd3a04059f232ad306",
+      "freshHash": "sha256:b17194737c5eeb1f6068d6ab37e131de1f254afe4a29a5670b74e6b4794444f9",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00014467592592592592,
+      "maxChannelDelta": 23
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:49a00376ad1f4a40a6ccb8bdc226bb729b554ca969828e9bf57a94629f879f00",
+      "checklist": "sha256:7301f84bbae446d2079a02484ed6eb43881e0d4a5dc6cc94cba99b07afd7a885",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The exhibit uses a table."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart categories appear."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The slide is a staffing table."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The exhibit uses ordinary month abbreviations and resource names."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "No UK government demonstration is indicated."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The plan is a staffing table without IBCS conventions."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No UK government table is indicated."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "There are no fractional decimals."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "No Urban Institute style is indicated, and unknowns are shown with dashes."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The table has no horizontal bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical column marks are plotted."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The arrow tags a table status outside IBCS."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no line series."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS treatment or negative amount."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS chart."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The staff plan is tabular."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart is present."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "There is no UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The staffing rows use plain language and standard date abbreviations."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The staffing table has no UK government demo context."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "No IBCS convention is shown."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "There is no indicated UK government demonstration."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimals occur."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "No Urban Institute style is indicated. July unknowns use long dashes."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The columns contain cells rather than plotted marks."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The arrow is an over-capacity flag in a staffing table."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The table gives nonnegative hours outside IBCS."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No IBCS chart is present."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The plan is a table."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There is no chart category."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a resource table."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The plan uses familiar activity names and month abbreviations."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "No UK government demo styling is indicated."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The cream table has no IBCS scenario convention."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "This is a staffing example outside an indicated UK government demonstration."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No amount is a decimal."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "The staff plan has no indicated Urban Institute style."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars appear."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical column marks appear."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The arrow is a capacity status flag in a data cell."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no line series."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "There are no negative IBCS labels."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS chart."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The monthly values are tabular."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There are no chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The staffing exhibit is a table."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The headings use plain words and familiar dates."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The table has no UK government demo identification."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The staffing table uses no indicated IBCS notation."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "There is no UK government demonstration context."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No fractional decimals appear."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "No Urban Institute style is indicated for this dark plan."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bar marks are present."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns of marks are present."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The arrow flags capacity in a table outside IBCS."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart appears."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Hours are nonnegative with no indicated IBCS conventions."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS chart."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The exhibit has table headings."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The table contains no chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "There is no UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The plan uses ordinary labels and calendar abbreviations."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "No UK government demonstration is attributed."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "No IBCS treatment is indicated."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "There is no UK government demo context."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "All displayed numbers are whole."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "No Urban Institute style is indicated. Dashes label unknown cells."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bar ends exist."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "There are no chart columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The arrow is a table-cell status mark outside IBCS."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative IBCS value labels appear."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No IBCS chart appears."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The exhibit is tabular."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart category is plotted."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "There is no UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "This staffing table uses standard month names and plain activity words."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "There is no indicated UK government demonstration."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The staffing plan does not use IBCS notation."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No UK government demo table is indicated."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimal numbers appear."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "No Urban Institute style is indicated, although July unknowns have dashes."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "There are no vertical column marks."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The arrow is an explained capacity flag outside IBCS."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There are no line points."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative hours or IBCS treatment are shown."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No chart using IBCS is shown."
+          }
+        }
+      }
+    }
+  ]
 }

@@ -36,6 +36,7 @@
     {
       "id": "pipeline-parallel",
       "rule": "When parallel lanes serve regions or copies, does the diagram identify the shared input and make each branch’s destination clear?",
+      "when": "parallel lanes for regions or copies",
       "source": {
         "id": "W3-EP-GOOGLE-DATAFLOW-WORKFLOWS",
         "section": "Measured, no published source. High availability figure: two regional pipelines read one global topic through separate subscriptions and write to named US and Europe tables; the page states no drawing rule."

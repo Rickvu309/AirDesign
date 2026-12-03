@@ -1,7 +1,7 @@
 {
   "block": "goal-tree",
   "definition": "sha256:75610edfa1bca51020d2cbd4617604539f0c900efc4c7fb496b59fe9be61749f",
-  "checklist": "sha256:b17f17e73720bbdf2e2bb61834be75b15a85613a389fafa80e4126952ced6c99",
+  "checklist": "sha256:52c23b5c0e535232df5ce550fda5f141870fe88fc988d49e74ecded9dea541d0",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -37,97 +37,9 @@
         "answer": "yes",
         "evidence": "Progress is written as 'target €7M, now €12M' in every node; no node relies on colour to show status."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "This is a goal tree, not an architecture diagram."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram; no containers or components."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram; boxes are all plain rectangles with no shape meaning."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Not a BPMN diagram; no gateways."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram; colour carries no C4 meaning."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Measured pixels: dark text (33,43,50) on pale grey (240,244,245) is about 13:1; slate balancing line on white is about 6.4:1; both above 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each label names its measure and subject plainly: 'Reduce cost of empty return trips', 'Reduce store power use'."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Titles and measure lines use the same words: 'Reduce logistics costs' / 'Annual logistics cost', 'loaded trips' / 'Loaded trips: target'."
-      },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "No chart on the slide; it is a goal tree (all its text happens to be horizontal)."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart with category names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure; only standard units (M, GWh, kWh) appear."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Labels are dark (33,43,50) on (240,244,245), about 13:1; the balancing label about 6.4:1 on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No IBCS bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No IBCS columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No IBCS variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit; no negative values shown."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart (values like €48M, 35 GWh/yr are short anyway)."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Value text such as 'target €7M, now €12M' is dark on pale grey at about 13:1."
       }
     },
     "consulting": {
@@ -159,97 +71,9 @@
         "answer": "yes",
         "evidence": "Status is written as target and current values in each box; no colour-only coding exists."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "Goal tree, not an architecture diagram."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram; all boxes are the same rectangle."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Not a BPMN diagram."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Measured: navy-black (5,28,44) on grey (240,240,240) about 15:1; grey balancing line (101,101,101) on white about 5.8:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Titles like 'Reduce overhead costs' and 'Lower the energy unit price' state clearly what they name."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Title and measure share terms: 'Reduce energy costs' / 'Annual energy cost', 'empty return trips' repeated in its measure line."
-      },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "No chart present; goal tree only."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart category names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure; units M, GWh, kWh are standard."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Label text about 15:1 on box fill; balancing label about 5.8:1 on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No IBCS bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No IBCS columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit; no negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Values such as '€0.20/kWh, now €0.30/kWh' are near-black on grey, about 15:1."
       }
     },
     "editorial": {
@@ -281,97 +105,9 @@
         "answer": "yes",
         "evidence": "Only the root has a rust border (identity, not status); progress is written as target and now in every node."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "Goal tree, not an architecture diagram."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Not a BPMN diagram."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Measured: (35,31,28) on beige (239,232,221) about 13.4:1; balancing line (107,93,82) on cream about 6.0:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each bold title names its subject, e.g. 'Reduce cost of loaded trips'."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Titles match their measure lines: 'Reduce overhead costs' / 'Annual overhead cost', 'loaded trips' / 'Loaded trips: target'."
-      },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "No chart; a goal tree."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart categories."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure; only standard units."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Label text about 13.4:1 on beige; balancing label about 6.0:1 on cream."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No IBCS bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No IBCS columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit; no negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Value text like 'target €7M, now €12M' is dark brown-black on beige, about 13.4:1."
       }
     },
     "midnight": {
@@ -403,97 +139,9 @@
         "answer": "yes",
         "evidence": "Status is in words (target and now) in every node; the blue root border does not carry status."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "Goal tree, not an architecture diagram."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Not a BPMN diagram."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Measured: near-white (244,246,250) on navy (26,36,56) about 14.3:1; balancing line (154,166,186) on (14,22,38) about 7.4:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Titles such as 'Reduce store power use' name what each box is about."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Titles and measure lines share terms: 'Reduce logistics costs' / 'Annual logistics cost'; 'empty return trips' / 'Empty return trips'."
-      },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "No chart present."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart categories."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure; only standard units."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Light text on navy about 14.3:1; muted balancing line about 7.4:1."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No IBCS bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No IBCS columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit; no negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Value lines like 'target €7M, now €12M' are near-white on navy, about 14.3:1."
       }
     },
     "neutral": {
@@ -525,97 +173,9 @@
         "answer": "yes",
         "evidence": "Status is given as written target and now values; no colour-only status marks."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "Goal tree, not an architecture diagram."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Not a BPMN diagram."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Measured: (22,25,29) on (242,244,247) about 16:1; grey balancing line (95,100,107) on white about 6.0:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Bold titles like 'Lower the energy unit price' name their target clearly."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Title and measure use the same words: 'Reduce overhead costs' / 'Annual overhead cost'."
-      },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "No chart; goal tree."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart categories."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure; only standard units."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Labels about 16:1 on box fill; balancing label about 6.0:1 on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No IBCS bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No IBCS columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit; no negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Value text such as 'target €25M, now €28M' is near-black on light grey, about 16:1."
       }
     },
     "technical": {
@@ -647,98 +207,611 @@
         "answer": "yes",
         "evidence": "Status is written as target and now in each node; colour carries no status."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "Goal tree, not an architecture diagram."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Not a BPMN diagram."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Measured: (21,30,50) on (238,242,248) about 14.8:1; balancing line (70,85,110) on (248,250,255) about 7.2:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Titles like 'Reduce cost of loaded trips' name their subject unambiguously."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Titles and measure lines match: 'Reduce energy costs' / 'Annual energy cost', 'empty return trips' / 'Empty return trips'."
-      },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "No chart present; goal tree."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart categories."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure; only standard units (M, GWh, kWh)."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Labels about 14.8:1 on box fill; balancing label about 7.2:1."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No IBCS bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No IBCS columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit; no negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Value lines such as 'target €16M, now €20M' are dark navy on pale fill, about 14.8:1."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:6f33b393bb233ce1f3d46ab0984fb022e6f1ce40068e5966ee11b3d1ceb5d972",
+    "consulting": "sha256:6104a15f05fd7a792073aae15a1b9e24d8ed5ea15a1b69f71181b87d83fed5a5",
+    "editorial": "sha256:8ca5f1367d1b472d6bad5a187812f5f80900d761214d2237468f735f5e715131",
+    "midnight": "sha256:26af6f626ea5a35b9a422f8caec8a85a6beb4bb89b255e53e34a5065e8e3f2e8",
+    "neutral": "sha256:33b2d53ca6a9cac014db21c6d599cf516d114fd2db79114677b473e9ee2e6afc",
+    "technical": "sha256:6eff5bb47f709cd06ff433468b7ea5a942fd7994160a7671a3dd166a6fc74b5b"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:6f33b393bb233ce1f3d46ab0984fb022e6f1ce40068e5966ee11b3d1ceb5d972",
+      "freshHash": "sha256:6f33b393bb233ce1f3d46ab0984fb022e6f1ce40068e5966ee11b3d1ceb5d972",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:6104a15f05fd7a792073aae15a1b9e24d8ed5ea15a1b69f71181b87d83fed5a5",
+      "freshHash": "sha256:6104a15f05fd7a792073aae15a1b9e24d8ed5ea15a1b69f71181b87d83fed5a5",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:8ca5f1367d1b472d6bad5a187812f5f80900d761214d2237468f735f5e715131",
+      "freshHash": "sha256:8ca5f1367d1b472d6bad5a187812f5f80900d761214d2237468f735f5e715131",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:26af6f626ea5a35b9a422f8caec8a85a6beb4bb89b255e53e34a5065e8e3f2e8",
+      "freshHash": "sha256:26af6f626ea5a35b9a422f8caec8a85a6beb4bb89b255e53e34a5065e8e3f2e8",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:33b2d53ca6a9cac014db21c6d599cf516d114fd2db79114677b473e9ee2e6afc",
+      "freshHash": "sha256:33b2d53ca6a9cac014db21c6d599cf516d114fd2db79114677b473e9ee2e6afc",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:6eff5bb47f709cd06ff433468b7ea5a942fd7994160a7671a3dd166a6fc74b5b",
+      "freshHash": "sha256:6eff5bb47f709cd06ff433468b7ea5a942fd7994160a7671a3dd166a6fc74b5b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:75610edfa1bca51020d2cbd4617604539f0c900efc4c7fb496b59fe9be61749f",
+      "checklist": "sha256:b17f17e73720bbdf2e2bb61834be75b15a85613a389fafa80e4126952ced6c99",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "This is a goal tree, not an architecture diagram."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram; no containers or components."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram; boxes are all plain rectangles with no shape meaning."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Not a BPMN diagram; no gateways."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram; colour carries no C4 meaning."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each label names its measure and subject plainly: 'Reduce cost of empty return trips', 'Reduce store power use'."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Titles and measure lines use the same words: 'Reduce logistics costs' / 'Annual logistics cost', 'loaded trips' / 'Loaded trips: target'."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "No chart on the slide; it is a goal tree (all its text happens to be horizontal)."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart with category names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure; only standard units (M, GWh, kWh) appear."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Labels are dark (33,43,50) on (240,244,245), about 13:1; the balancing label about 6.4:1 on white."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No IBCS bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No IBCS columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No IBCS variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit; no negative values shown."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart (values like €48M, 35 GWh/yr are short anyway)."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Value text such as 'target €7M, now €12M' is dark on pale grey at about 13:1."
+          }
+        },
+        "consulting": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "Goal tree, not an architecture diagram."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram; all boxes are the same rectangle."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Not a BPMN diagram."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Titles like 'Reduce overhead costs' and 'Lower the energy unit price' state clearly what they name."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title and measure share terms: 'Reduce energy costs' / 'Annual energy cost', 'empty return trips' repeated in its measure line."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "No chart present; goal tree only."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart category names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure; units M, GWh, kWh are standard."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Label text about 15:1 on box fill; balancing label about 5.8:1 on white."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No IBCS bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No IBCS columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit; no negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Values such as '€0.20/kWh, now €0.30/kWh' are near-black on grey, about 15:1."
+          }
+        },
+        "editorial": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "Goal tree, not an architecture diagram."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Not a BPMN diagram."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each bold title names its subject, e.g. 'Reduce cost of loaded trips'."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Titles match their measure lines: 'Reduce overhead costs' / 'Annual overhead cost', 'loaded trips' / 'Loaded trips: target'."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "No chart; a goal tree."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart categories."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure; only standard units."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Label text about 13.4:1 on beige; balancing label about 6.0:1 on cream."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No IBCS bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No IBCS columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit; no negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Value text like 'target €7M, now €12M' is dark brown-black on beige, about 13.4:1."
+          }
+        },
+        "midnight": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "Goal tree, not an architecture diagram."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Not a BPMN diagram."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Titles such as 'Reduce store power use' name what each box is about."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Titles and measure lines share terms: 'Reduce logistics costs' / 'Annual logistics cost'; 'empty return trips' / 'Empty return trips'."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "No chart present."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart categories."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure; only standard units."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Light text on navy about 14.3:1; muted balancing line about 7.4:1."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No IBCS bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No IBCS columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit; no negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Value lines like 'target €7M, now €12M' are near-white on navy, about 14.3:1."
+          }
+        },
+        "neutral": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "Goal tree, not an architecture diagram."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Not a BPMN diagram."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Bold titles like 'Lower the energy unit price' name their target clearly."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title and measure use the same words: 'Reduce overhead costs' / 'Annual overhead cost'."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "No chart; goal tree."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart categories."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure; only standard units."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Labels about 16:1 on box fill; balancing label about 6.0:1 on white."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No IBCS bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No IBCS columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit; no negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Value text such as 'target €25M, now €28M' is near-black on light grey, about 16:1."
+          }
+        },
+        "technical": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "Goal tree, not an architecture diagram."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Not a BPMN diagram."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Titles like 'Reduce cost of loaded trips' name their subject unambiguously."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Titles and measure lines match: 'Reduce energy costs' / 'Annual energy cost', 'empty return trips' / 'Empty return trips'."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "No chart present; goal tree."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart categories."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure; only standard units (M, GWh, kWh)."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Labels about 14.8:1 on box fill; balancing label about 7.2:1."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No IBCS bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No IBCS columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit; no negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Value lines such as 'target €16M, now €20M' are dark navy on pale fill, about 14.8:1."
+          }
+        }
+      }
+    }
+  ]
 }

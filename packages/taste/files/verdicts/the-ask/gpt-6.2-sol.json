@@ -1,7 +1,7 @@
 {
   "block": "the-ask",
   "definition": "sha256:96aa97eb9f36497f35c53097db8b789a85bbf60e4e9c6aa9c13c9f100c1b5678",
-  "checklist": "sha256:5127da45f955f6d0a69a8ddeb061ffe9f0ed02997002373c712b9616546a6f9c",
+  "checklist": "sha256:0a2ed30ef23de6b036c9e3aa2fcac7237aa84cf02f27ea3becdbdd89cf493a16",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -29,34 +29,6 @@
         "answer": "yes",
         "evidence": "The three uses below the ask are store fit-out, stock and wages, and marketing."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The headline introduces a funding request and three uses. There is no statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The headline states the proposed store opening and its funding, with no chart finding to summarize."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The $14M heading heads an ask block with spending bullets, with no ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "There is no ONS chart title above the three spending columns."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The line naming the three countries and 18 months gives the scope of the request, with no statistical chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The three columns list budget uses and contain no C4 architecture diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The exhibit presents a proposed funding request, with no IBCS reporting exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The $14M and purpose line are very dark slate on a nearly white canvas."
@@ -73,17 +45,9 @@
         "answer": "n/a",
         "evidence": "Each tag labels a dollar allocation. No tag gives a status."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "The chips show currency figures and contain no GOV.UK-style status wording."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The dollar sign, M suffix and adjacent spending descriptions identify each allocation without relying on the gray fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "Each plain amount chip belongs to its own spending column. There is no Carbon-style tag group beside another component."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -108,10 +72,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The $14M store-opening statement introduces the uses, and an amount sits immediately above each bullet."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "These are three budget entries under amount chips, with no GOV.UK-style bullet list."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -147,34 +107,6 @@
         "answer": "yes",
         "evidence": "There are exactly three supporting columns, for outfitting stores, funding stock and wages, and launching marketing."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The slide contains a funding headline and budget bullets without a statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The serif heading presents a proposal to open stores. No finding-led chart is shown."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The heading sits over a three-part budget breakdown, with no ONS chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "There is no ONS-style chart title in this funding layout."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The expansion geography and timeframe belong to the funding statement. No statistical chart carries a subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The allocation columns and bullets show no C4 elements or relationships."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The heading frames a capital request and uses of funds, with no IBCS report."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The very dark blue serif amount and purpose line sit on a nearly white field."
@@ -191,17 +123,9 @@
         "answer": "n/a",
         "evidence": "The tags are dollar labels for three uses, with no status shown."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "The three chips contain numbers and currency notation, with no GOV.UK status label."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Each gray chip spells out a dollar amount over the use it funds. The shared fill carries no distinction."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "The three separate budget headings are amount chips, with no Carbon-style tag group in the block."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -226,10 +150,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The store-opening ask leads into the budget breakdown, and each bullet is introduced by its dollar figure."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The three bullets are embedded in funding columns, without a GOV.UK-style list presentation."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -265,34 +185,6 @@
         "answer": "yes",
         "evidence": "The three rules below the ask separate fit-out, stock and wages, and marketing."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "There is a funding headline on the cream slide, with no statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Opening 40 stores is the proposed use of the ask. There is no chart finding on the slide."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The serif heading introduces a budget request, with no ONS chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "There is no ONS-style title above the three budget cells."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The sentence under $14M describes the project and its period. No statistical chart subtitle appears."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The horizontal lines separate budget cells, with no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title names the proposed funding and expansion. The block has no IBCS reporting exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark brown-black serif amount and purpose line are clear on the pale cream ground."
@@ -309,17 +201,9 @@
         "answer": "n/a",
         "evidence": "The text in each small beige rectangle is an allocation amount. None displays a status."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "There is no GOV.UK status wording in the numeric labels."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The text gives each amount in dollars immediately above the spending description it funds."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "Each beige rectangle is its own column's budget label, with no Carbon-style tag group."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -344,10 +228,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The ask describes the store opening above the three uses, with a beige dollar heading above each use."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The cream editorial slide uses one budget bullet per column and has no GOV.UK-style list."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -383,34 +263,6 @@
         "answer": "yes",
         "evidence": "The three pills and their bullets identify three uses, from the store fit-out on the left to marketing on the right."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "A funding request leads the slide. There is no statistical chart to title."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The white headline states an expansion request and the slide contains no finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The large white text heads the request, with no ONS-style statistical chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The funding layout contains no ONS-style chart title."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The location and 18-month window describe what the requested money buys. No statistical chart subtitle appears."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The content below $14M is a three-column spending breakdown without a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The slide requests project funding and has no IBCS report title."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The large dollar figure and the full purpose line are near-white on deep navy."
@@ -427,17 +279,9 @@
         "answer": "n/a",
         "evidence": "The pills show sums allocated to uses and carry no status text."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "The pills show $8.4M, $3.6M and $2.0M. There are no GOV.UK status phrases."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The amounts are written out in their pills and linked by position to each use, so the shared dark blue fill need convey nothing."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "The individually placed amount pills head three budget columns, with no Carbon-style tag group beside a text or component row."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -462,10 +306,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The $14M opening plan sets up the spending breakdown, with each pill identifying the allocation before its bullet."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The single lines are budget entries under dollar pills, with no GOV.UK-style bullet list in the exhibit."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -501,34 +341,6 @@
         "answer": "yes",
         "evidence": "There are three bullets, one for each of fit-out, stock and wages, and marketing."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The $14M heading introduces a request followed by spending bullets. There is no statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The headline gives a proposed opening plan, with no general-audience chart finding."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The text below the amount leads into budget uses, with no ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "There is no ONS-style chart title anywhere in the ask block."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The three countries and 18 months describe the project, and the slide contains no statistical chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The slide pairs three dollar amounts with three uses and has no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The use-of-funds breakdown is attached to a funding request, with no IBCS reporting exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The $14M heading and store-opening line are near-black on the near-white slide."
@@ -545,17 +357,9 @@
         "answer": "n/a",
         "evidence": "The labels are amounts of spending, with no status indicated."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "The pale chips contain currency amounts and no GOV.UK-style status text."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The currency text and the use below each pill communicate the allocation even though the fills all look alike."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "These are individual budget labels across three use columns, with no Carbon-style tag group."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -580,10 +384,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The main statement introduces the expansion funded by the list, and a dollar label introduces each use."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The bullets are arranged as three allocation labels and descriptions, with no GOV.UK-style list."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -619,34 +419,6 @@
         "answer": "yes",
         "evidence": "There are three entries. The stock-and-wages item wraps without adding another bullet."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The slide presents a funding statement and uses, with no statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The heading states the funding purpose and the block has no chart findings."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The headline is part of an ask block, with no ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The columns under the heading are spending entries. There is no ONS chart title."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The line ending in '18 months' describes the proposed project. There is no statistical chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The horizontal rules mark three spending categories and the slide has no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title introduces funding for a store expansion, with no IBCS exhibit on the slide."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy heading text contrasts strongly with the very light blue-gray canvas."
@@ -663,17 +435,9 @@
         "answer": "n/a",
         "evidence": "The rounded rectangles display allocation amounts, with no descriptive status label."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "There is no written GOV.UK status label in the three dollar chips."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "All three amounts are legible as money from the currency glyph and figures, with the matching use below each one."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "The lightly tinted tags label separate allocation columns. The slide has no Carbon-style tag group."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -699,10 +463,6 @@
         "answer": "yes",
         "evidence": "The expansion statement sets up the funds breakdown and the three rounded amount labels introduce their respective uses."
       },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "These are budget bullets across three amount columns and the slide shows no GOV.UK-style bullet list."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "The center bullet continues to 'three months' and ends cleanly, as do the two single-line bullets."
@@ -716,5 +476,318 @@
         "evidence": "The dark navy bullets and their text are clear on the light blue-gray slide, including the wrapped line."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:3cc1a956177b0e0f26add82401e2b3286b19eab735f789f15312018a038d5870",
+    "consulting": "sha256:d3f12b763b8705d59a46b38f3e4e18c11b5ed90a7df38013ee0a5b1cc653d2b8",
+    "editorial": "sha256:a183aaaa083d6ef255ee534868eb301483ceb1a4f4a49a0a292ea4109ffd223a",
+    "midnight": "sha256:fa51cf7081d3503a72f8936f2ec3325c5209e5bfc5c2424880db120535189958",
+    "neutral": "sha256:d8295bd498794b7dab3feb04b8b75a6477aceade9ba4e2f1875976af573da704",
+    "technical": "sha256:4c62ea900a30261a0f8e889d4f5779ca8a63cd3fd06f4fed4f301e11119b9b0e"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:3cc1a956177b0e0f26add82401e2b3286b19eab735f789f15312018a038d5870",
+      "freshHash": "sha256:3cc1a956177b0e0f26add82401e2b3286b19eab735f789f15312018a038d5870",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:d3f12b763b8705d59a46b38f3e4e18c11b5ed90a7df38013ee0a5b1cc653d2b8",
+      "freshHash": "sha256:d3f12b763b8705d59a46b38f3e4e18c11b5ed90a7df38013ee0a5b1cc653d2b8",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:a183aaaa083d6ef255ee534868eb301483ceb1a4f4a49a0a292ea4109ffd223a",
+      "freshHash": "sha256:a183aaaa083d6ef255ee534868eb301483ceb1a4f4a49a0a292ea4109ffd223a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:fa51cf7081d3503a72f8936f2ec3325c5209e5bfc5c2424880db120535189958",
+      "freshHash": "sha256:fa51cf7081d3503a72f8936f2ec3325c5209e5bfc5c2424880db120535189958",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:d8295bd498794b7dab3feb04b8b75a6477aceade9ba4e2f1875976af573da704",
+      "freshHash": "sha256:d8295bd498794b7dab3feb04b8b75a6477aceade9ba4e2f1875976af573da704",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:4c62ea900a30261a0f8e889d4f5779ca8a63cd3fd06f4fed4f301e11119b9b0e",
+      "freshHash": "sha256:4c62ea900a30261a0f8e889d4f5779ca8a63cd3fd06f4fed4f301e11119b9b0e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:96aa97eb9f36497f35c53097db8b789a85bbf60e4e9c6aa9c13c9f100c1b5678",
+      "checklist": "sha256:5127da45f955f6d0a69a8ddeb061ffe9f0ed02997002373c712b9616546a6f9c",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The headline introduces a funding request and three uses. There is no statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The headline states the proposed store opening and its funding, with no chart finding to summarize."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The $14M heading heads an ask block with spending bullets, with no ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "There is no ONS chart title above the three spending columns."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The line naming the three countries and 18 months gives the scope of the request, with no statistical chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The three columns list budget uses and contain no C4 architecture diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The exhibit presents a proposed funding request, with no IBCS reporting exhibit."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "The chips show currency figures and contain no GOV.UK-style status wording."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "Each plain amount chip belongs to its own spending column. There is no Carbon-style tag group beside another component."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "These are three budget entries under amount chips, with no GOV.UK-style bullet list."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The slide contains a funding headline and budget bullets without a statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The serif heading presents a proposal to open stores. No finding-led chart is shown."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The heading sits over a three-part budget breakdown, with no ONS chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "There is no ONS-style chart title in this funding layout."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The expansion geography and timeframe belong to the funding statement. No statistical chart carries a subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The allocation columns and bullets show no C4 elements or relationships."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The heading frames a capital request and uses of funds, with no IBCS report."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "The three chips contain numbers and currency notation, with no GOV.UK status label."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "The three separate budget headings are amount chips, with no Carbon-style tag group in the block."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The three bullets are embedded in funding columns, without a GOV.UK-style list presentation."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "There is a funding headline on the cream slide, with no statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Opening 40 stores is the proposed use of the ask. There is no chart finding on the slide."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The serif heading introduces a budget request, with no ONS chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "There is no ONS-style title above the three budget cells."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The sentence under $14M describes the project and its period. No statistical chart subtitle appears."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The horizontal lines separate budget cells, with no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title names the proposed funding and expansion. The block has no IBCS reporting exhibit."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "There is no GOV.UK status wording in the numeric labels."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "Each beige rectangle is its own column's budget label, with no Carbon-style tag group."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The cream editorial slide uses one budget bullet per column and has no GOV.UK-style list."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "A funding request leads the slide. There is no statistical chart to title."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The white headline states an expansion request and the slide contains no finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The large white text heads the request, with no ONS-style statistical chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The funding layout contains no ONS-style chart title."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The location and 18-month window describe what the requested money buys. No statistical chart subtitle appears."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The content below $14M is a three-column spending breakdown without a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The slide requests project funding and has no IBCS report title."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "The pills show $8.4M, $3.6M and $2.0M. There are no GOV.UK status phrases."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "The individually placed amount pills head three budget columns, with no Carbon-style tag group beside a text or component row."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The single lines are budget entries under dollar pills, with no GOV.UK-style bullet list in the exhibit."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The $14M heading introduces a request followed by spending bullets. There is no statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The headline gives a proposed opening plan, with no general-audience chart finding."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The text below the amount leads into budget uses, with no ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "There is no ONS-style chart title anywhere in the ask block."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The three countries and 18 months describe the project, and the slide contains no statistical chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The slide pairs three dollar amounts with three uses and has no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The use-of-funds breakdown is attached to a funding request, with no IBCS reporting exhibit."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "The pale chips contain currency amounts and no GOV.UK-style status text."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "These are individual budget labels across three use columns, with no Carbon-style tag group."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The bullets are arranged as three allocation labels and descriptions, with no GOV.UK-style list."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The slide presents a funding statement and uses, with no statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The heading states the funding purpose and the block has no chart findings."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The headline is part of an ask block, with no ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The columns under the heading are spending entries. There is no ONS chart title."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The line ending in '18 months' describes the proposed project. There is no statistical chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The horizontal rules mark three spending categories and the slide has no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title introduces funding for a store expansion, with no IBCS exhibit on the slide."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "There is no written GOV.UK status label in the three dollar chips."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "The lightly tinted tags label separate allocation columns. The slide has no Carbon-style tag group."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "These are budget bullets across three amount columns and the slide shows no GOV.UK-style bullet list."
+          }
+        }
+      }
+    }
+  ]
 }

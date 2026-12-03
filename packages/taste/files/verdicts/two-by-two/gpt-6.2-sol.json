@@ -1,7 +1,7 @@
 {
   "block": "two-by-two",
   "definition": "sha256:a83b044d87c484cb1f4841d27f51c689fc3c5d35b02e1124e7051f3b6701d138",
-  "checklist": "sha256:d45595d4b5c693b596695efe3840ecc96a4d72911e799096b29b723fe959b644",
+  "checklist": "sha256:ce475063078737906538079107f2c6d5949855e374f169ff506a264b02cfa497",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -45,65 +45,17 @@
         "answer": "yes",
         "evidence": "The headline uses Invest, Nordics and Benelux, the same terms used in the outlined quadrant."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The action labels, market names and axis names all read left to right on horizontal baselines."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The market labels are short names such as Poland, Nordics and Benelux."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "Market labels sit inside matrix quadrants. The exhibit contains no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a market investment matrix with no indication that it is a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The matrix presents business actions and market names, outside the technical-figure scope."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark slate market names and near-black action labels have strong contrast against the light blue-gray quadrants."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Invest in the Nordics and Benelux titles a qualitative priority matrix with no statistical scale or values."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The headline states a market investment recommendation above a strategy matrix, outside the general-audience finding-led chart scope."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The recommendation headline sits above a corporate growth-and-share matrix with no ONS-style statistical framing."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The headline introduces a business prioritisation matrix, outside the rule's ONS-style chart scope."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The headline is followed by an axis name and a qualitative grid. There is no subtitle or general-audience statistical chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The four market-action quadrants do not depict a C4 architecture diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The headline identifies markets for investment in a strategy matrix, with no IBCS reporting display."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The large near-black investment headline sits on an almost white background."
-      },
-      "axis-bar-zero": {
-        "answer": "n/a",
-        "evidence": "The arrows frame a quadrant matrix with no bar, column or area marks."
       },
       "axis-same-scale": {
         "answer": "n/a",
@@ -121,37 +73,13 @@
         "answer": "n/a",
         "evidence": "Market growth and Our share today are axis names, and neither axis has tick labels."
       },
-      "axis-units": {
-        "answer": "n/a",
-        "evidence": "The slide is a market prioritisation matrix, outside the Nature-style research figure scope."
-      },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "Both axis names are dark blue-gray on the nearly white slide background."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The quadrants contain action and market text only. There is no UK government demonstration table."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "Poland and the other entries are grouped within matrix quadrants, with no IBCS table columns."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No comparable numbers appear in the qualitative market quadrants or in any table."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimal values or government demonstration table appear."
-      },
       "cell-spacers": {
         "answer": "n/a",
         "evidence": "The pale gaps separate four matrix quadrants. No table is displayed."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Every quadrant contains market text, and there are no Urban Institute-style table values."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -195,65 +123,17 @@
         "answer": "yes",
         "evidence": "The top-right label Invest and the entries Nordics and Benelux repeat the headline's wording."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The chart text reads horizontally, including Market growth above the vertical arrow."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Each geographic label fits on one line in a single short name."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The labels belong to matrix boxes. No horizontal bars are shown."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The invest-or-exit exhibit is a business priority matrix, with no UK government chart identified."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Plain business actions and geographic names are shown in a strategy matrix, outside the technical-figure scope."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Medium-dark gray market labels, including the smaller Nordics and Benelux lines, are visible on light gray cells."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The clear investment headline titles a qualitative matrix. There is no statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The serif headline recommends an action in a business strategy matrix, outside the general-audience finding-led chart scope."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The headline is a market recommendation in a quadrant exhibit, outside the ONS-style chart scope."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The slide is organised as an investment priority grid, with no ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "There is no statistical subtitle below the investment headline. Market growth is attached to the vertical arrow."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Partner, Invest, Exit and Harvest are business quadrants. The slide has no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The headline recommends investment in two regions. The slide has no IBCS reporting exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The large dark serif headline is set against an almost white slide background."
-      },
-      "axis-bar-zero": {
-        "answer": "n/a",
-        "evidence": "The matrix shows market quadrants and arrow axes, with no bar, column or area value marks."
       },
       "axis-same-scale": {
         "answer": "n/a",
@@ -271,37 +151,13 @@
         "answer": "n/a",
         "evidence": "The arrows have criterion names but no labelled ticks."
       },
-      "axis-units": {
-        "answer": "n/a",
-        "evidence": "The market decision matrix is outside the Nature-style research figure scope."
-      },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "The gray text at both arrow tips contrasts strongly with the near-white canvas."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "Cells show names and actions, with no numeric columns or UK government demonstration table."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The text is inside an investment grid, with no IBCS table or ordinary table columns."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No government demonstration table or comparable numbers are displayed."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "The market text contains no decimals, and the slide has no government demonstration table."
-      },
       "cell-spacers": {
         "answer": "n/a",
         "evidence": "White gutters divide the four equal rectangles of a matrix. There is no table."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "The four action boxes group markets and contain no Urban Institute-style table values."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -345,65 +201,17 @@
         "answer": "yes",
         "evidence": "Invest, Nordics and Benelux carry the same wording in the referenced quadrant and the title."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All market names, action names and axis names are set on horizontal lines."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The geographic categories are short, including Germany, Baltics and Poland."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The exhibit groups labels inside four boxes and has no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The editorial treatment is applied to an investment strategy matrix, with no UK government chart identified."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a market strategy grid with action and place names, outside the technical-figure scope."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Deep brown-gray place names and near-black action labels contrast against the light beige quadrant backgrounds."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The investment headline sits above a qualitative strategy matrix without plotted statistics."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The headline recommends an action in a market strategy matrix, outside the general-audience finding-led chart scope."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The serif headline titles a market strategy grid, with no ONS-style chart shown."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a growth-and-share prioritisation matrix, outside the ONS-style title rule."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle or general-audience statistical chart appears below the recommendation."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The figure assigns markets to investment actions and shows no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title calls for investment in two named regions. The slide contains no IBCS reporting exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The headline is large and nearly black on the warm off-white slide."
-      },
-      "axis-bar-zero": {
-        "answer": "n/a",
-        "evidence": "The beige rectangles are four matrix quadrants, and no bar, column or area data marks appear."
       },
       "axis-same-scale": {
         "answer": "n/a",
@@ -421,37 +229,13 @@
         "answer": "n/a",
         "evidence": "The axes are named at the ends and have no tick labels."
       },
-      "axis-units": {
-        "answer": "n/a",
-        "evidence": "Growth and share appear as qualitative business criteria in a matrix outside the Nature-style research scope."
-      },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "The two brown-gray axis names appear directly on the lighter cream slide background."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The beige quadrants contain text only and no UK government numeric table columns."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The layout groups markets by quadrant action and has no IBCS table columns."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "There are no tabulated numbers or government demonstration table."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "The slide displays no decimal values or government demonstration table."
-      },
       "cell-spacers": {
         "answer": "n/a",
         "evidence": "The cream gutters frame quadrants of a prioritisation matrix. No table is displayed."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "The slide shows markets inside action quadrants and no Urban Institute-style table values."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -495,65 +279,17 @@
         "answer": "yes",
         "evidence": "The white headline and the highlighted quadrant use the same action and market names."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The labels in and around the boxes are horizontal, even the name of the upward arrow."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No category is unusually long. The entries use short names such as Baltics and Germany."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "All market entries are inside dark quadrant boxes, and there are no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The midnight exhibit shows a strategy matrix with no UK government chart context."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The boxes use business actions and geographic names. The exhibit is outside the technical-figure scope."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The white action labels and light slate market labels contrast against the dark navy boxes."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The white investment headline titles a qualitative strategy matrix with no plotted statistics."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The headline gives a market investment recommendation in a strategy exhibit, outside the general-audience finding-led chart scope."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The headline belongs to a business priority matrix, with no ONS-style chart shown."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The dark slide presents a growth-and-share matrix outside the ONS-style chart rule."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The headline goes straight into the labelled decision matrix, with no statistical chart or subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The boxes represent investment actions and markets, and there is no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "No IBCS reporting exhibit is shown. The headline recommends where to invest."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The large almost-white headline is on the very dark navy slide canvas."
-      },
-      "axis-bar-zero": {
-        "answer": "n/a",
-        "evidence": "The only marks in the exhibit are the matrix boxes and arrow axes. It has no bars, columns or area series."
       },
       "axis-same-scale": {
         "answer": "n/a",
@@ -571,37 +307,13 @@
         "answer": "n/a",
         "evidence": "The matrix shows names at the arrows without tick labels."
       },
-      "axis-units": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a market decision grid outside the scope of Nature-style research figures."
-      },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "The lighter blue-gray names Market growth and Our share today sit against the nearly black navy canvas."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The dark cells hold action text and market names, with no numeric columns or UK government demonstration table."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The matrix cells group places with actions. The slide has no IBCS table."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No tabulated comparisons of numbers or government demonstration table appear."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "The slide has no decimal entries or government demonstration table."
-      },
       "cell-spacers": {
         "answer": "n/a",
         "evidence": "Dark gutters break up the four quadrant boxes. There are no table rows or columns."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "The boxes give named markets for each action and contain no Urban Institute-style table values."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -645,65 +357,17 @@
         "answer": "yes",
         "evidence": "The title uses the same Invest, Nordics and Benelux wording that appears in the upper-right box."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The bold action labels, gray market names and criterion labels are all horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The categories are short place names that fit unbroken on individual lines."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The entries are in quadrant boxes, and no horizontal bars flank them."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The slide shows an investment priority matrix with no UK government chart identified."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The exhibit uses ordinary market and investment terms in a strategy matrix, outside the technical-figure scope."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The smaller charcoal-gray market labels and bold near-black actions contrast against their pale gray boxes."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Invest in the Nordics and Benelux heads a qualitative decision grid with no statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The headline names a business action in a market matrix, outside the scope of general-audience finding-led charts."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The investment recommendation heads a business matrix, outside the ONS-style chart scope."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The growth-and-share strategy exhibit has no ONS-style statistical presentation."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No statistical chart or subtitle is shown. Market growth belongs to the vertical arrow."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The heading introduces market actions, and the slide has no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a market positioning matrix with no IBCS reporting display."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The bold near-black title is set directly on the almost white canvas."
-      },
-      "axis-bar-zero": {
-        "answer": "n/a",
-        "evidence": "A grid of market categories is visible, with no bar, column or area marks."
       },
       "axis-same-scale": {
         "answer": "n/a",
@@ -721,37 +385,13 @@
         "answer": "n/a",
         "evidence": "There are axis names at the arrowheads but no tick labels."
       },
-      "axis-units": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a business priority matrix without Nature-style research figure context."
-      },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "Both gray axis labels sit in high contrast on the near-white slide field."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "Only market names and actions appear in the boxes. There is no UK government demonstration table."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The text is grouped by market action in quadrants, with no IBCS table columns."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The matrix contains no numbers or government demonstration table."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "There are no displayed decimals or UK government demonstration table."
-      },
       "cell-spacers": {
         "answer": "n/a",
         "evidence": "White gaps separate the matrix quadrants. The slide has no table."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "The exhibit shows named markets in a strategy matrix and no Urban Institute-style table values."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -795,65 +435,17 @@
         "answer": "yes",
         "evidence": "The headline's words Invest, Nordics and Benelux match the visible labels in the top-right quadrant."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The quadrant text and both axis names are horizontal, including the vertical-axis name above its arrow."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The market categories are brief names, and even the two entries in Invest each fit on one line."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The slide has quadrant boxes but no horizontal bars to align labels beside."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The market strategy matrix gives no indication of a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The exhibit contains business actions and unabbreviated criterion labels in a strategy grid, outside the technical-figure scope."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark blue-gray market names and near-black action labels contrast with the pale blue-gray boxes."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The headline names the investment recommendation in a qualitative matrix, with no statistical chart displayed."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The headline recommends action in a market strategy grid, outside the scope of general-audience finding-led charts."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The heading sits above a market strategy matrix with no ONS-style statistical chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The growth-and-share exhibit is a corporate prioritisation matrix, outside the ONS-style chart scope."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No general-audience statistical chart or subtitle appears beneath the headline."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The boxes show decisions by market. They do not depict C4 architecture."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The heading describes an investment decision in a strategy matrix, and no IBCS reporting exhibit appears."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The large dark navy headline has strong contrast against the very pale blue-gray canvas."
-      },
-      "axis-bar-zero": {
-        "answer": "n/a",
-        "evidence": "The four boxes contain qualitative categories, and the exhibit shows no bar, column or area marks."
       },
       "axis-same-scale": {
         "answer": "n/a",
@@ -871,42 +463,523 @@
         "answer": "n/a",
         "evidence": "The horizontal and vertical arrows have names but no tick labels."
       },
-      "axis-units": {
-        "answer": "n/a",
-        "evidence": "The slide depicts qualitative market decisions, outside the Nature-style research figure scope."
-      },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "The dark slate criterion names sit on the very light slide background at the arrow tips."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "No numbers or UK government demonstration table appear in the strategy exhibit."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The blue-gray boxes are action quadrants and there is no IBCS table."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "There are no comparable numeric entries or government demonstration table."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "The action and market text contains no decimal values or UK government demonstration table."
-      },
       "cell-spacers": {
         "answer": "n/a",
         "evidence": "Narrow background gutters separate the four quadrants, and no table is shown."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "The four cells contain market names and there are no Urban Institute-style table values."
       },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "The dark headings and blue-gray market names contrast clearly with the pale cell backgrounds."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:9ee6c4221fc6db8d9882fc8104d5d001f9bf8a9da931ccde59f358341c81bc00",
+    "consulting": "sha256:c05c21ec0b1674e07d75517348428a522e3aa064a04e72cd03323a0345f349e1",
+    "editorial": "sha256:0ed5fc2429da03ebe109142e8832e5d7f2de77607189439656a80e2c571c5909",
+    "midnight": "sha256:08d2e771b071a468a4ff21625a49f09134bd8263629473d178122d25979ea5da",
+    "neutral": "sha256:8cb98d6ca642aad1908a1e17d74b187a22f18e5de3877f054153bd69aa054811",
+    "technical": "sha256:7d6d31a094796b7570243db5e2627b1db5ed135b2a89d0303a1923c440a21a37"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:9ee6c4221fc6db8d9882fc8104d5d001f9bf8a9da931ccde59f358341c81bc00",
+      "freshHash": "sha256:9ee6c4221fc6db8d9882fc8104d5d001f9bf8a9da931ccde59f358341c81bc00",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:c05c21ec0b1674e07d75517348428a522e3aa064a04e72cd03323a0345f349e1",
+      "freshHash": "sha256:c05c21ec0b1674e07d75517348428a522e3aa064a04e72cd03323a0345f349e1",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:0ed5fc2429da03ebe109142e8832e5d7f2de77607189439656a80e2c571c5909",
+      "freshHash": "sha256:0ed5fc2429da03ebe109142e8832e5d7f2de77607189439656a80e2c571c5909",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:08d2e771b071a468a4ff21625a49f09134bd8263629473d178122d25979ea5da",
+      "freshHash": "sha256:08d2e771b071a468a4ff21625a49f09134bd8263629473d178122d25979ea5da",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:8cb98d6ca642aad1908a1e17d74b187a22f18e5de3877f054153bd69aa054811",
+      "freshHash": "sha256:8cb98d6ca642aad1908a1e17d74b187a22f18e5de3877f054153bd69aa054811",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:7d6d31a094796b7570243db5e2627b1db5ed135b2a89d0303a1923c440a21a37",
+      "freshHash": "sha256:7d6d31a094796b7570243db5e2627b1db5ed135b2a89d0303a1923c440a21a37",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:a83b044d87c484cb1f4841d27f51c689fc3c5d35b02e1124e7051f3b6701d138",
+      "checklist": "sha256:d45595d4b5c693b596695efe3840ecc96a4d72911e799096b29b723fe959b644",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The action labels, market names and axis names all read left to right on horizontal baselines."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The market labels are short names such as Poland, Nordics and Benelux."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a market investment matrix with no indication that it is a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The matrix presents business actions and market names, outside the technical-figure scope."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "Invest in the Nordics and Benelux titles a qualitative priority matrix with no statistical scale or values."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The headline states a market investment recommendation above a strategy matrix, outside the general-audience finding-led chart scope."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The recommendation headline sits above a corporate growth-and-share matrix with no ONS-style statistical framing."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The headline introduces a business prioritisation matrix, outside the rule's ONS-style chart scope."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The headline is followed by an axis name and a qualitative grid. There is no subtitle or general-audience statistical chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The four market-action quadrants do not depict a C4 architecture diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The headline identifies markets for investment in a strategy matrix, with no IBCS reporting display."
+          },
+          "axis-bar-zero": {
+            "answer": "n/a",
+            "evidence": "The arrows frame a quadrant matrix with no bar, column or area marks."
+          },
+          "axis-units": {
+            "answer": "n/a",
+            "evidence": "The slide is a market prioritisation matrix, outside the Nature-style research figure scope."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The quadrants contain action and market text only. There is no UK government demonstration table."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "Poland and the other entries are grouped within matrix quadrants, with no IBCS table columns."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No comparable numbers appear in the qualitative market quadrants or in any table."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimal values or government demonstration table appear."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Every quadrant contains market text, and there are no Urban Institute-style table values."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The chart text reads horizontally, including Market growth above the vertical arrow."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Each geographic label fits on one line in a single short name."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The invest-or-exit exhibit is a business priority matrix, with no UK government chart identified."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Plain business actions and geographic names are shown in a strategy matrix, outside the technical-figure scope."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The clear investment headline titles a qualitative matrix. There is no statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The serif headline recommends an action in a business strategy matrix, outside the general-audience finding-led chart scope."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The headline is a market recommendation in a quadrant exhibit, outside the ONS-style chart scope."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The slide is organised as an investment priority grid, with no ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "There is no statistical subtitle below the investment headline. Market growth is attached to the vertical arrow."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Partner, Invest, Exit and Harvest are business quadrants. The slide has no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The headline recommends investment in two regions. The slide has no IBCS reporting exhibit."
+          },
+          "axis-bar-zero": {
+            "answer": "n/a",
+            "evidence": "The matrix shows market quadrants and arrow axes, with no bar, column or area value marks."
+          },
+          "axis-units": {
+            "answer": "n/a",
+            "evidence": "The market decision matrix is outside the Nature-style research figure scope."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "Cells show names and actions, with no numeric columns or UK government demonstration table."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The text is inside an investment grid, with no IBCS table or ordinary table columns."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No government demonstration table or comparable numbers are displayed."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "The market text contains no decimals, and the slide has no government demonstration table."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "The four action boxes group markets and contain no Urban Institute-style table values."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All market names, action names and axis names are set on horizontal lines."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The geographic categories are short, including Germany, Baltics and Poland."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The editorial treatment is applied to an investment strategy matrix, with no UK government chart identified."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a market strategy grid with action and place names, outside the technical-figure scope."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The investment headline sits above a qualitative strategy matrix without plotted statistics."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The headline recommends an action in a market strategy matrix, outside the general-audience finding-led chart scope."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The serif headline titles a market strategy grid, with no ONS-style chart shown."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a growth-and-share prioritisation matrix, outside the ONS-style title rule."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle or general-audience statistical chart appears below the recommendation."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The figure assigns markets to investment actions and shows no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title calls for investment in two named regions. The slide contains no IBCS reporting exhibit."
+          },
+          "axis-bar-zero": {
+            "answer": "n/a",
+            "evidence": "The beige rectangles are four matrix quadrants, and no bar, column or area data marks appear."
+          },
+          "axis-units": {
+            "answer": "n/a",
+            "evidence": "Growth and share appear as qualitative business criteria in a matrix outside the Nature-style research scope."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The beige quadrants contain text only and no UK government numeric table columns."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The layout groups markets by quadrant action and has no IBCS table columns."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "There are no tabulated numbers or government demonstration table."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "The slide displays no decimal values or government demonstration table."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "The slide shows markets inside action quadrants and no Urban Institute-style table values."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The labels in and around the boxes are horizontal, even the name of the upward arrow."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No category is unusually long. The entries use short names such as Baltics and Germany."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The midnight exhibit shows a strategy matrix with no UK government chart context."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The boxes use business actions and geographic names. The exhibit is outside the technical-figure scope."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The white investment headline titles a qualitative strategy matrix with no plotted statistics."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The headline gives a market investment recommendation in a strategy exhibit, outside the general-audience finding-led chart scope."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The headline belongs to a business priority matrix, with no ONS-style chart shown."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The dark slide presents a growth-and-share matrix outside the ONS-style chart rule."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The headline goes straight into the labelled decision matrix, with no statistical chart or subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The boxes represent investment actions and markets, and there is no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "No IBCS reporting exhibit is shown. The headline recommends where to invest."
+          },
+          "axis-bar-zero": {
+            "answer": "n/a",
+            "evidence": "The only marks in the exhibit are the matrix boxes and arrow axes. It has no bars, columns or area series."
+          },
+          "axis-units": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a market decision grid outside the scope of Nature-style research figures."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The dark cells hold action text and market names, with no numeric columns or UK government demonstration table."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The matrix cells group places with actions. The slide has no IBCS table."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No tabulated comparisons of numbers or government demonstration table appear."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "The slide has no decimal entries or government demonstration table."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "The boxes give named markets for each action and contain no Urban Institute-style table values."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The bold action labels, gray market names and criterion labels are all horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The categories are short place names that fit unbroken on individual lines."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The slide shows an investment priority matrix with no UK government chart identified."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The exhibit uses ordinary market and investment terms in a strategy matrix, outside the technical-figure scope."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "Invest in the Nordics and Benelux heads a qualitative decision grid with no statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The headline names a business action in a market matrix, outside the scope of general-audience finding-led charts."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The investment recommendation heads a business matrix, outside the ONS-style chart scope."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The growth-and-share strategy exhibit has no ONS-style statistical presentation."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No statistical chart or subtitle is shown. Market growth belongs to the vertical arrow."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The heading introduces market actions, and the slide has no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a market positioning matrix with no IBCS reporting display."
+          },
+          "axis-bar-zero": {
+            "answer": "n/a",
+            "evidence": "A grid of market categories is visible, with no bar, column or area marks."
+          },
+          "axis-units": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a business priority matrix without Nature-style research figure context."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "Only market names and actions appear in the boxes. There is no UK government demonstration table."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The text is grouped by market action in quadrants, with no IBCS table columns."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The matrix contains no numbers or government demonstration table."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "There are no displayed decimals or UK government demonstration table."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "The exhibit shows named markets in a strategy matrix and no Urban Institute-style table values."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The quadrant text and both axis names are horizontal, including the vertical-axis name above its arrow."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The market categories are brief names, and even the two entries in Invest each fit on one line."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The market strategy matrix gives no indication of a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The exhibit contains business actions and unabbreviated criterion labels in a strategy grid, outside the technical-figure scope."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The headline names the investment recommendation in a qualitative matrix, with no statistical chart displayed."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The headline recommends action in a market strategy grid, outside the scope of general-audience finding-led charts."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The heading sits above a market strategy matrix with no ONS-style statistical chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The growth-and-share exhibit is a corporate prioritisation matrix, outside the ONS-style chart scope."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No general-audience statistical chart or subtitle appears beneath the headline."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The boxes show decisions by market. They do not depict C4 architecture."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The heading describes an investment decision in a strategy matrix, and no IBCS reporting exhibit appears."
+          },
+          "axis-bar-zero": {
+            "answer": "n/a",
+            "evidence": "The four boxes contain qualitative categories, and the exhibit shows no bar, column or area marks."
+          },
+          "axis-units": {
+            "answer": "n/a",
+            "evidence": "The slide depicts qualitative market decisions, outside the Nature-style research figure scope."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "No numbers or UK government demonstration table appear in the strategy exhibit."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The blue-gray boxes are action quadrants and there is no IBCS table."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "There are no comparable numeric entries or government demonstration table."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "The action and market text contains no decimal values or UK government demonstration table."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "The four cells contain market names and there are no Urban Institute-style table values."
+          }
+        }
+      }
+    }
+  ]
 }

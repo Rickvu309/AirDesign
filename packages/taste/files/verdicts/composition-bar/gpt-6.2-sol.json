@@ -1,7 +1,7 @@
 {
   "block": "composition-bar",
   "definition": "sha256:a822cecf36c1b09cec284d8452e4977961163f4376b7286da3fa57ebee799728",
-  "checklist": "sha256:3c3cc9728929ab27d4fcfb5ec00e577ec43dd51aec825a5a3bbbe41a6619fa18",
+  "checklist": "sha256:9516a422e326b19e0a3519129a615615a56595b2ccde0a5f33aee9fa52c6855c",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -89,14 +89,6 @@
         "answer": "yes",
         "evidence": "The category names sit below the segments of a single bar and align to their centres."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The task labels use a sans serif typeface."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "All tasks are written as full words and 1.2M uses a conventional magnitude suffix."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The names beneath the bar use dark ink on white, and the values are legible against their fills."
@@ -109,21 +101,9 @@
         "answer": "yes",
         "evidence": "The headline reports about one third and the Checkout segment is labelled 34%."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline has eight words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline opens with 'Checkout takes a third'."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle specifies store staff hours by task in 2026, as shares of 1.2M hours."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The headline identifies a staff-hours finding above a composition bar."
       },
       "header-financial-subject": {
         "answer": "yes",
@@ -215,14 +195,6 @@
         "answer": "yes",
         "evidence": "The task names form a row centred under the parts of one strip."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The four category names are sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The task names are spelled out and the subtitle uses the familiar notation 1.2M hours."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The task labels are dark navy against white, with contrasting percentages inside the fills."
@@ -235,21 +207,9 @@
         "answer": "yes",
         "evidence": "The large blue 34% section supports the one-third claim in the headline."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline is eight words long."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Checkout and its one-third share are in the opening phrase."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle gives store staff hours by task, 2026 and the denominator of 1.2M hours."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit is a statistical breakdown of hours."
       },
       "header-financial-subject": {
         "answer": "yes",
@@ -341,14 +301,6 @@
         "answer": "yes",
         "evidence": "The task names label individual parts from below a single strip."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The task names are set in sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The categories use full words and 1.2M is conventional notation for the total."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black names sit on cream, and each interior figure contrasts with its segment."
@@ -361,21 +313,9 @@
         "answer": "yes",
         "evidence": "The rust Checkout segment says 34%, consistent with the headline's one third."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline runs to eight words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline starts by stating that Checkout takes a third."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle identifies the measure as store staff hours by task, given as a percent of 1.2M hours in 2026."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The slide depicts a task distribution as a segmented bar."
       },
       "header-financial-subject": {
         "answer": "yes",
@@ -467,14 +407,6 @@
         "answer": "yes",
         "evidence": "The names are centred below parts of the same bar."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The category names use sans serif letterforms."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "All task names are written out and 1.2M is standard magnitude notation."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The bright task labels contrast with navy, and the interior values also contrast with their respective fills."
@@ -487,21 +419,9 @@
         "answer": "yes",
         "evidence": "The blue 34% section shows the roughly one-third share the headline identifies."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "There are eight words in the bold headline."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline names Checkout first and states its share immediately."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle gives the task-based measure, 2026 and the total of 1.2M hours."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The visible exhibit is a statistical bar for store staff hours."
       },
       "header-financial-subject": {
         "answer": "yes",
@@ -593,14 +513,6 @@
         "answer": "yes",
         "evidence": "The names appear below one bar, centred on each section."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Each task name is visibly sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The category names are plain words, with only standard % and M notation for the numbers."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black category names appear against white and the percentages contrast with their fills."
@@ -613,21 +525,9 @@
         "answer": "yes",
         "evidence": "The headline's one-third claim matches the 34% plotted for Checkout."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline contains eight words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The first words give the key task and its share."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle names the 2026 store staff hours measure, the task breakdown and the 1.2M-hour denominator."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The chart divides staff hours among tasks in a single bar."
       },
       "header-financial-subject": {
         "answer": "yes",
@@ -719,14 +619,6 @@
         "answer": "yes",
         "evidence": "The labels are below segments of a single bar."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The four names use a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The four task names are spelled out, and 1.2M is standard notation in the subtitle."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy names stand out on pale blue-grey, and the percentages contrast against their fills."
@@ -739,21 +631,9 @@
         "answer": "yes",
         "evidence": "The 34% printed in the blue segment supports the headline's finding that Checkout takes a third."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The heading contains eight words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title leads with Checkout and its share of about a third."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle specifies the share of store staff hours by task in 2026 and cites 1.2M hours as the whole."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit uses a bar to show shares of total hours by task."
       },
       "header-financial-subject": {
         "answer": "yes",
@@ -764,5 +644,198 @@
         "evidence": "The dark navy headline and slate subtitle are both clearly visible on the pale field."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:424e80390b66b8c72df7247d067af8a5e27b2c034ba5fbbc6b968f93f3a91200",
+    "consulting": "sha256:f82b2a194587bfef3181753aec787efcb0d3bbd70f32b4fa270552a11deb1c70",
+    "editorial": "sha256:f611219bb6abe8e1f7cb458bbcfdce56009ca58e99c72313bad83ba1b5580a49",
+    "midnight": "sha256:9c7a5562e2123917a19b711d1c4b3d86823c6a2473fdeb070ca8894dfcb50c4b",
+    "neutral": "sha256:30fd3e5956e7f585d1bf3fffed0111355868c675f0d31270f775544232820f44",
+    "technical": "sha256:69e8ee12a39274670d8697c54ddbc2c4863c1e0a9e7422211e75579630dbd223"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:424e80390b66b8c72df7247d067af8a5e27b2c034ba5fbbc6b968f93f3a91200",
+      "freshHash": "sha256:424e80390b66b8c72df7247d067af8a5e27b2c034ba5fbbc6b968f93f3a91200",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:f82b2a194587bfef3181753aec787efcb0d3bbd70f32b4fa270552a11deb1c70",
+      "freshHash": "sha256:f82b2a194587bfef3181753aec787efcb0d3bbd70f32b4fa270552a11deb1c70",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:f611219bb6abe8e1f7cb458bbcfdce56009ca58e99c72313bad83ba1b5580a49",
+      "freshHash": "sha256:f611219bb6abe8e1f7cb458bbcfdce56009ca58e99c72313bad83ba1b5580a49",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:9c7a5562e2123917a19b711d1c4b3d86823c6a2473fdeb070ca8894dfcb50c4b",
+      "freshHash": "sha256:9c7a5562e2123917a19b711d1c4b3d86823c6a2473fdeb070ca8894dfcb50c4b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:30fd3e5956e7f585d1bf3fffed0111355868c675f0d31270f775544232820f44",
+      "freshHash": "sha256:30fd3e5956e7f585d1bf3fffed0111355868c675f0d31270f775544232820f44",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:69e8ee12a39274670d8697c54ddbc2c4863c1e0a9e7422211e75579630dbd223",
+      "freshHash": "sha256:69e8ee12a39274670d8697c54ddbc2c4863c1e0a9e7422211e75579630dbd223",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:a822cecf36c1b09cec284d8452e4977961163f4376b7286da3fa57ebee799728",
+      "checklist": "sha256:3c3cc9728929ab27d4fcfb5ec00e577ec43dd51aec825a5a3bbbe41a6619fa18",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The task labels use a sans serif typeface."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "All tasks are written as full words and 1.2M uses a conventional magnitude suffix."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline has eight words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The headline opens with 'Checkout takes a third'."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The headline identifies a staff-hours finding above a composition bar."
+          }
+        },
+        "consulting": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The four category names are sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The task names are spelled out and the subtitle uses the familiar notation 1.2M hours."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline is eight words long."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Checkout and its one-third share are in the opening phrase."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The exhibit is a statistical breakdown of hours."
+          }
+        },
+        "editorial": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The task names are set in sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The categories use full words and 1.2M is conventional notation for the total."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline runs to eight words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The headline starts by stating that Checkout takes a third."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The slide depicts a task distribution as a segmented bar."
+          }
+        },
+        "midnight": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The category names use sans serif letterforms."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "All task names are written out and 1.2M is standard magnitude notation."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "There are eight words in the bold headline."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The headline names Checkout first and states its share immediately."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The visible exhibit is a statistical bar for store staff hours."
+          }
+        },
+        "neutral": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Each task name is visibly sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The category names are plain words, with only standard % and M notation for the numbers."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline contains eight words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The first words give the key task and its share."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The chart divides staff hours among tasks in a single bar."
+          }
+        },
+        "technical": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The four names use a sans serif face."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The four task names are spelled out, and 1.2M is standard notation in the subtitle."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The heading contains eight words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The title leads with Checkout and its share of about a third."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The exhibit uses a bar to show shares of total hours by task."
+          }
+        }
+      }
+    }
+  ]
 }

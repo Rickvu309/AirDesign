@@ -1,7 +1,7 @@
 {
   "block": "bubble",
   "definition": "sha256:231cdaa9710c00374542cd4af092930fe258fc1c0dc5e8f7bc83c9cdccd836c6",
-  "checklist": "sha256:9b23c3d85503959fded9d39f15c2376236d05929a984463c9b6babe7c42c74e8",
+  "checklist": "sha256:6ac385b5c5d9e3a48e6ec0b3de215ca85056e202c0c5870f6ea9af6a1f654196",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -37,30 +37,6 @@
         "answer": "yes",
         "evidence": "Area represents revenue and the two printed revenue values are positive."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The marks are circles."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "There are no vertical columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS variance mark."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line connects the product observations."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "This illustrative bubble exhibit has no IBCS framing or negative labels."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "This is an illustrative bubble plot with no IBCS framing."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "The 420 and 380 annotations are dark on white."
@@ -69,10 +45,6 @@
         "answer": "yes",
         "evidence": "Both focal products are named directly and the remaining note explains the size encoding."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "The explanatory size note belongs to a bubble exhibit with no IBCS presentation."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No data series is stacked."
@@ -80,10 +52,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The area note sits openly above the plot."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "The exhibit is an illustrative AirDesign chart without ONS identification."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -113,14 +81,6 @@
         "answer": "n/a",
         "evidence": "Product names label bubbles."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "AirDesign credits an illustrative product dataset."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The exhibit presents a plain-language business finding."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The dark product labels and blue-grey ticks are on white."
@@ -133,49 +93,17 @@
         "answer": "yes",
         "evidence": "Cloud is the largest bubble and is near 14% growth while Devices is near 2%."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The chart has no ONS identification."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The source identifies this as illustrative AirDesign data."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle gives the product-line measures and FY25."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The plot represents product-line metrics."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The slide is a product bubble comparison with no IBCS framing."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The headline and slate subtitle both stand out on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The source credits an illustrative AirDesign exhibit."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The credit names AirDesign’s FY25 product-line revenue and margins dataset."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The named dataset is illustrative rather than a UK government publication."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "AirDesign is the only organisation identified."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "No ONS standalone chart is identified."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -211,30 +139,6 @@
         "answer": "yes",
         "evidence": "The size key defines revenue and the named examples are 420 and 380."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "There are no column marks."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No IBCS variance annotation appears."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The chart plots circles without a connecting line."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "This product comparison has no IBCS framing."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS title or scenario layout."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Black value text above the blue circles sits on white."
@@ -243,10 +147,6 @@
         "answer": "yes",
         "evidence": "The two focal circles are labelled and the area explanation supplies the otherwise implicit unit."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "The area key is on an illustrative bubble chart without IBCS framing."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "The circles form no stack."
@@ -254,10 +154,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The size explanation is a free line of text."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "There is no ONS identification on the exhibit."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -287,14 +183,6 @@
         "answer": "n/a",
         "evidence": "There are circles only."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The source is illustrative AirDesign data."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "This is a business finding for general readers."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels and mid-dark ticks are drawn on white."
@@ -307,49 +195,17 @@
         "answer": "yes",
         "evidence": "The biggest circle is Cloud, at a much greater x-position than the next-largest Devices."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The exhibit has no ONS framing."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The slide credits an illustrative corporate dataset."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle gives the FY25 timeframe and the three product-line measures."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "There is no architecture diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The slide is an illustrative product bubble chart without IBCS framing."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The large dark finding and grey subtitle contrast with their white background."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "AirDesign is identified as the dataset owner."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source identifies the FY25 illustrative product-line revenue and margins dataset."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "AirDesign’s data are marked illustrative."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "There is no ONS identity on the slide."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "This is an AirDesign illustrative chart."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -385,30 +241,6 @@
         "answer": "yes",
         "evidence": "The area key describes revenue and both printed sizes exceed zero."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The exhibit does not use horizontal bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The data marks are circles instead of columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS variance marker."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There is no connected series."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The product example has no IBCS designation."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The presentation is an illustrative bubble plot without IBCS framing."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Dark 420 and 380 are legible on cream outside the circles."
@@ -417,10 +249,6 @@
         "answer": "yes",
         "evidence": "The two focal products are directly named, and the area note explains the third measure."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "This bubble chart has no IBCS series presentation."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "There is no stack of marks."
@@ -428,10 +256,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The area key is plain text without a frame."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "The editorial design is not identified as ONS."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -461,14 +285,6 @@
         "answer": "n/a",
         "evidence": "The categories appear beside bubbles."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The source names AirDesign’s illustrative dataset."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The slide uses a business finding for general readers."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The rust bubbles’ labels are dark on cream, as are the axis titles and ticks."
@@ -481,49 +297,17 @@
         "answer": "yes",
         "evidence": "Cloud’s rust circle is larger and far right of Devices on the growth scale."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No ONS framing is shown."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "This source names an illustrative AirDesign dataset."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The supporting line gives product lines, the three metrics, and FY25."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "This is a statistical plot."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "No IBCS framing is visible on this finding-led bubble chart."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark headline and brown-grey subtitle are on cream."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The attribution identifies an illustrative AirDesign exhibit."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "AirDesign names the product-line revenue and margins dataset and FY25."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The chart uses illustrative data."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The exhibit is not identified as ONS."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The chart is sourced to AirDesign."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -559,30 +343,6 @@
         "answer": "yes",
         "evidence": "Revenue is the area variable and the labelled amounts are 420 and 380."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The exhibit shows no horizontal bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The exhibit shows no columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "There are no variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The observations are individual bubbles."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No IBCS framing is visible on this bubble plot."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The chart is an illustrative product-line bubble plot."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "The highlighted values are in light text against navy."
@@ -591,10 +351,6 @@
         "answer": "yes",
         "evidence": "The subjects are labelled directly, while the note defines the size measure."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "The chart has no IBCS series framing."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "The bubbles are unstacked."
@@ -602,10 +358,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The size instruction is unframed above the marks."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "The dark chart is not identified as an ONS exhibit."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -635,14 +387,6 @@
         "answer": "n/a",
         "evidence": "Category names belong to circles rather than bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The source is illustrative AirDesign product data."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The finding uses general business language."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The pale product names and axis text are on navy."
@@ -655,49 +399,17 @@
         "answer": "yes",
         "evidence": "Cloud is visually largest and far to the right of the second-largest Devices bubble."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The chart has no visible ONS framing."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The dark exhibit is sourced to AirDesign."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle names the three metrics for product lines and the FY25 period."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a statistical chart."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "No IBCS framing is visible."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The bright title and light slate subtitle sit on navy."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The exhibit credits an illustrative AirDesign dataset."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The footer identifies AirDesign’s FY25 product-line revenue and margins dataset."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The attribution is illustrative rather than a government publication."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "There is no ONS identification."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The source identifies an AirDesign exhibit."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -733,30 +445,6 @@
         "answer": "yes",
         "evidence": "Revenue is used for size and the printed size examples both exceed zero."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The plot contains no horizontal bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The plot contains no columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The marks encode levels rather than IBCS variances."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The exhibit has no line series."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No IBCS identity appears on the product comparison."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "This exhibit has no IBCS title or analytical structure."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "The printed revenue values are dark against white."
@@ -765,10 +453,6 @@
         "answer": "yes",
         "evidence": "The product names are direct and the size annotation explains area in dollars."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "The display is an illustrative bubble plot with no IBCS framing."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "There are no segments in a stack."
@@ -776,10 +460,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The area note appears without a box."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "The chart is not identified as ONS."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -809,14 +489,6 @@
         "answer": "n/a",
         "evidence": "The plot uses circles."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No UK government chart is identified."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "This is a general-audience business comparison."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark annotations and slate axis text appear on white."
@@ -829,49 +501,17 @@
         "answer": "yes",
         "evidence": "The most prominent and largest circle is Cloud, which lies to the right of Devices."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The chart has no ONS designation."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The footer identifies an AirDesign illustration."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The measure group and FY25 period appear in the subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a bubble chart."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title is a product finding with no IBCS identification."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark title and grey subtitle both contrast against white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "There is no Urban Institute style identified on the exhibit."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source provides the named product-line revenue and margins dataset and FY25."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The data credit identifies AirDesign and says illustrative."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "There is no ONS attribution context."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The style is not identified as ONS."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -907,30 +547,6 @@
         "answer": "yes",
         "evidence": "The size encoding is for revenue and both printed sizes are positive."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars are present."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical columns are present."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No IBCS variance marks are present."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The observations are plotted as unjoined circles."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The product-line chart has no explicit IBCS features."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The period is FY25 in an illustrative product comparison without IBCS framing."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "The device and cloud revenue amounts appear in navy text on a pale background."
@@ -939,10 +555,6 @@
         "answer": "yes",
         "evidence": "The product names sit by the bubbles and the open note adds the area unit."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "The product bubble exhibit is not framed as IBCS."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stack appears in the plot."
@@ -950,10 +562,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The size key is an unboxed line of text."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "There is no visible ONS framing."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -983,14 +591,6 @@
         "answer": "n/a",
         "evidence": "These category labels apply to bubbles."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The source is AirDesign’s illustrative company data."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a plain-language product finding."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy labels and slate ticks contrast against pale blue-grey."
@@ -1003,54 +603,527 @@
         "answer": "yes",
         "evidence": "The largest circle is Cloud and it lies well to the right of Devices."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The chart is not presented as ONS."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The chart credits illustrative AirDesign data."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle specifies product lines, all three measures and FY25."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "This is a statistical bubble plot."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "No IBCS framing appears on this illustrative bubble plot."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The bold navy title and slate subtitle stand out on pale blue-grey."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The exhibit is identified as an AirDesign illustration."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source names AirDesign’s FY25 product-line revenue and margins dataset."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The data are credited as illustrative rather than published government data."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "There is no visible ONS identification."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The source identifies this as AirDesign’s illustration."
       },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "The slate source line has clear contrast on pale blue-grey."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:b338963d10dc3a4a1d5843f60eb29c5afc272cd312bf0de4472653661bb41c09",
+    "consulting": "sha256:e9eedc34e86de0149c96c9897259b5c7b4d463fca8cf5fb94698167e7bd8ab30",
+    "editorial": "sha256:0fd516f5c67f6996d3106ca3260dbe654497937b0d7387f5c2b25747d96ecf82",
+    "midnight": "sha256:529657839d258862750b5724a9408cc5e4114681f894845855f3ceaa49253b11",
+    "neutral": "sha256:9927cbea6aa7746919ac823ec9fa5ee313eb3563406ac84c4ff5caf0c6f578dd",
+    "technical": "sha256:5250f0754b2499275b241492389468abbbe54a79680167191b09fedae314f1af"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:fa1bdebe4f233dfc37ad0aee77251135b06b1e02040f04f5709077c28029a073",
+      "freshHash": "sha256:b338963d10dc3a4a1d5843f60eb29c5afc272cd312bf0de4472653661bb41c09",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 9
+    },
+    "consulting": {
+      "judgedHash": "sha256:968e1da8c5fe3e8b5c7876440fea377701314841349bdc9062c4e13249851784",
+      "freshHash": "sha256:e9eedc34e86de0149c96c9897259b5c7b4d463fca8cf5fb94698167e7bd8ab30",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 10
+    },
+    "editorial": {
+      "judgedHash": "sha256:b2aeddb688edadfde09766c7536bbe526a1287b4dac75c4fa09bf86a43ebbe64",
+      "freshHash": "sha256:0fd516f5c67f6996d3106ca3260dbe654497937b0d7387f5c2b25747d96ecf82",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    },
+    "midnight": {
+      "judgedHash": "sha256:6670435f85d869880a651b9e6f9a18863455f3d7519f48c7bdd108d935d3983b",
+      "freshHash": "sha256:529657839d258862750b5724a9408cc5e4114681f894845855f3ceaa49253b11",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 4
+    },
+    "neutral": {
+      "judgedHash": "sha256:9be7154d447da9f70910f2e822360bfa2bf991655c3d8fd82d239b49be4cb82c",
+      "freshHash": "sha256:9927cbea6aa7746919ac823ec9fa5ee313eb3563406ac84c4ff5caf0c6f578dd",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    },
+    "technical": {
+      "judgedHash": "sha256:5250f0754b2499275b241492389468abbbe54a79680167191b09fedae314f1af",
+      "freshHash": "sha256:5250f0754b2499275b241492389468abbbe54a79680167191b09fedae314f1af",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:231cdaa9710c00374542cd4af092930fe258fc1c0dc5e8f7bc83c9cdccd836c6",
+      "checklist": "sha256:9b23c3d85503959fded9d39f15c2376236d05929a984463c9b6babe7c42c74e8",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The marks are circles."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "There are no vertical columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS variance mark."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line connects the product observations."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "This illustrative bubble exhibit has no IBCS framing or negative labels."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "This is an illustrative bubble plot with no IBCS framing."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "The explanatory size note belongs to a bubble exhibit with no IBCS presentation."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "The exhibit is an illustrative AirDesign chart without ONS identification."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "AirDesign credits an illustrative product dataset."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The exhibit presents a plain-language business finding."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The chart has no ONS identification."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The source identifies this as illustrative AirDesign data."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The plot represents product-line metrics."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The slide is a product bubble comparison with no IBCS framing."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The source credits an illustrative AirDesign exhibit."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The named dataset is illustrative rather than a UK government publication."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "AirDesign is the only organisation identified."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "No ONS standalone chart is identified."
+          }
+        },
+        "consulting": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "There are no column marks."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No IBCS variance annotation appears."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The chart plots circles without a connecting line."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "This product comparison has no IBCS framing."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS title or scenario layout."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "The area key is on an illustrative bubble chart without IBCS framing."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "There is no ONS identification on the exhibit."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The source is illustrative AirDesign data."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "This is a business finding for general readers."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no ONS framing."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The slide credits an illustrative corporate dataset."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "There is no architecture diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The slide is an illustrative product bubble chart without IBCS framing."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "AirDesign is identified as the dataset owner."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "AirDesign’s data are marked illustrative."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "There is no ONS identity on the slide."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "This is an AirDesign illustrative chart."
+          }
+        },
+        "editorial": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The exhibit does not use horizontal bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The data marks are circles instead of columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS variance marker."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no connected series."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The product example has no IBCS designation."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The presentation is an illustrative bubble plot without IBCS framing."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "This bubble chart has no IBCS series presentation."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "The editorial design is not identified as ONS."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The source names AirDesign’s illustrative dataset."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The slide uses a business finding for general readers."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "No ONS framing is shown."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "This source names an illustrative AirDesign dataset."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "This is a statistical plot."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "No IBCS framing is visible on this finding-led bubble chart."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The attribution identifies an illustrative AirDesign exhibit."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The chart uses illustrative data."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The exhibit is not identified as ONS."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The chart is sourced to AirDesign."
+          }
+        },
+        "midnight": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The exhibit shows no horizontal bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The exhibit shows no columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "There are no variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The observations are individual bubbles."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No IBCS framing is visible on this bubble plot."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The chart is an illustrative product-line bubble plot."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "The chart has no IBCS series framing."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "The dark chart is not identified as an ONS exhibit."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The source is illustrative AirDesign product data."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The finding uses general business language."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The chart has no visible ONS framing."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The dark exhibit is sourced to AirDesign."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a statistical chart."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "No IBCS framing is visible."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The exhibit credits an illustrative AirDesign dataset."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The attribution is illustrative rather than a government publication."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "There is no ONS identification."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The source identifies an AirDesign exhibit."
+          }
+        },
+        "neutral": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The plot contains no horizontal bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The plot contains no columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The marks encode levels rather than IBCS variances."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no line series."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No IBCS identity appears on the product comparison."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "This exhibit has no IBCS title or analytical structure."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "The display is an illustrative bubble plot with no IBCS framing."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "The chart is not identified as ONS."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No UK government chart is identified."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "This is a general-audience business comparison."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The chart has no ONS designation."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The footer identifies an AirDesign illustration."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a bubble chart."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title is a product finding with no IBCS identification."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "There is no Urban Institute style identified on the exhibit."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The data credit identifies AirDesign and says illustrative."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "There is no ONS attribution context."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The style is not identified as ONS."
+          }
+        },
+        "technical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars are present."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns are present."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No IBCS variance marks are present."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The observations are plotted as unjoined circles."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The product-line chart has no explicit IBCS features."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The period is FY25 in an illustrative product comparison without IBCS framing."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "The product bubble exhibit is not framed as IBCS."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "There is no visible ONS framing."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The source is AirDesign’s illustrative company data."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a plain-language product finding."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The chart is not presented as ONS."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The chart credits illustrative AirDesign data."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "This is a statistical bubble plot."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "No IBCS framing appears on this illustrative bubble plot."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The exhibit is identified as an AirDesign illustration."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The data are credited as illustrative rather than published government data."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "There is no visible ONS identification."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The source identifies this as AirDesign’s illustration."
+          }
+        }
+      }
+    }
+  ]
 }
