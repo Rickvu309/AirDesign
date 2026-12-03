@@ -1,14 +1,14 @@
 import { bytesOf, limits } from "./limits.js"
 import { type NodeId, readNodeId, readRev } from "./ids.js"
 import { type NodeType, type PropName, type WriteKey, accepts, nodeTypes, props } from "./props.js"
-import { Reject, boolean, object, rejected, words, literal } from "./read-kit.js"
+import { Reject, boolean, list, object, reject, rejected, words, literal } from "./read-kit.js"
 import { type Refusal, isRefusal, refuse } from "./refusal.js"
 import type { Author, Edit, Doom, RunUndo, Write } from "./doom.js"
 import { readThemeKey, readThemeValue } from "./theme.js"
 
 export type Lookup = { readonly type: (node: NodeId) => NodeType | undefined }
 
-const writeKeys = new Set(["node", "prop", "value", "base", "blockUndo"])
+const writeKeys = new Set(["node", "prop", "value", "base", "blockUndo", "rebuildDrop"])
 const required: readonly PropName[] = ["type", "theme", "size"]
 
 const plain = (raw: unknown): Record<string, unknown> | undefined =>
@@ -33,6 +33,8 @@ function readValue(key: WriteKey, raw: unknown): unknown | Refusal {
   return props[key as PropName].read(raw)
 }
 
+const readDroppedEdits = list((raw) => readNodeId(raw) ?? reject(), limits.elements)
+
 export function readWriteIn(raw: unknown, lookup: Lookup): Write | Refusal {
   const found = plain(raw)
   if (found === undefined || Object.keys(found).some((key) => !writeKeys.has(key))) return refuse("shape")
@@ -47,7 +49,17 @@ export function readWriteIn(raw: unknown, lookup: Lookup): Write | Refusal {
     const valid = blockUndo === "discard" ? found.value === null : blockUndo === "restore" && found.value !== null
     if (key !== "parent" || !valid) return refuse("shape", node, key)
   }
+  let rebuildDrop: readonly NodeId[] | undefined
+  if (Object.hasOwn(found, "rebuildDrop")) {
+    if (key !== "parent" || found.value !== null || blockUndo !== undefined) return refuse("shape", node, key)
+    try {
+      rebuildDrop = readDroppedEdits(found.rebuildDrop)
+    } catch (thrown) {
+      return refuse(rejected(thrown), node, key)
+    }
+  }
   const made: Omit<Write, "value"> = {
+    ...(rebuildDrop === undefined ? {} : { rebuildDrop }),
     node,
     prop: key,
     ...(base === undefined ? {} : { base }),

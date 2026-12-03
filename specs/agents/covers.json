@@ -16,8 +16,8 @@
     {
       "file": "packages/agent/src/execute-tool.ts",
       "names": ["executeTool"],
-      "digest": "e8dd029267e0",
-      "blob": "802b7d960698d46a7624bbeaaae1210a77476000"
+      "digest": "e38abd9f0e27",
+      "blob": "8cd76a55bc13f4ac8aa0cb4d720500864963d53a"
     },
     {
       "file": "packages/agent/src/stop-tool.ts",
@@ -40,8 +40,8 @@
     {
       "file": "packages/agent/src/land-edit.ts",
       "names": ["landEdit"],
-      "digest": "dbca28f82519",
-      "blob": "c024968d3ea6f5f2735a7d6aaf83f8ba9216c4c3"
+      "digest": "a3d4a61e3296",
+      "blob": "cb1b144edf966dbc24635f4dd592e12dca52f02f"
     },
     {
       "file": "packages/agent/src/execute-ops.ts",
@@ -70,8 +70,8 @@
     {
       "file": "packages/doom/src/intent-edit.ts",
       "names": ["intentSession"],
-      "digest": "2e129d0b27a6",
-      "blob": "1553e1e2059f8e68277173e103a502ba0eeb6558"
+      "digest": "a35b4b682711",
+      "blob": "dafa4db30925db410f7d24cc0f7677609466e396"
     }
   ]
 }

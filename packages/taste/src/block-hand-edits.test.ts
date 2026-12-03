@@ -165,6 +165,28 @@ it.each([
   expect(textsOf(after)).toEqual(textsOf(typedOver(placed("table", { rows }), edited, typedWords)))
 })
 
+it.each(["", "\n! Recurring"] as const)("keeps a hidden options-table entry when its value changes (%j)", (second) => {
+  const rows = [
+    ["Criterion", "Build", "Buy"],
+    ["Cost", `− $6.2M${second}`, "+ $3.9M"],
+    ["Schedule", "− 14 months", "+ 5 months"],
+  ]
+  const before = placed("options-table", { rows, focus: "" })
+  const entry = layersOf(before).find((node) => textOf(node) === "$6.2M")!
+  const hidden = doom.land(before, [{ node: entry.id, prop: "hidden", value: true }], {
+    author: { kind: "person", id: "quan" },
+    once: "hide-option",
+    measure,
+    starts: startRules,
+  })
+  if (doom.isRefusal(hidden)) throw new Error(JSON.stringify(hidden))
+  const after = rebuilt(hidden.after, {
+    rows: [["Criterion", "Build it", "Buy"], ["Cost", `− $7.1M${second}`, "+ $3.9M"], rows[2]!],
+  })
+  expect(doom.propOf(after.nodes.get(entry.id), "hidden")).toBe(true)
+  expect(textOf(after.nodes.get(entry.id)!)).toBe("$7.1M")
+})
+
 it("leaves an edit on its old row when a different row replaces it", () => {
   const header = ["Region", "Stores"]
   const before = placed("table", { rows: [header, ["North", "11"], ["West", "22"]] })
@@ -246,4 +268,79 @@ it("keeps a hand-edited radar name when its profile moves between the key and th
   const keyedAgain = rebuilt(direct, { profiles })
   expect(hasKey(keyedAgain)).toBe(true)
   expect(textsOf(keyedAgain)).toContain("South clinic")
+})
+
+const defaultList = (block: string, property: string): readonly unknown[] => {
+  const value = blocks().find(({ name }) => name === block)?.props[property]?.default
+  if (!Array.isArray(value)) throw new Error(`${block} needs ${property}`)
+  return value
+}
+
+const rowList = (block: string, property = "rows"): readonly (readonly unknown[])[] =>
+  defaultList(block, property).map((row) => {
+    if (!Array.isArray(row)) throw new Error(`${block} needs rows`)
+    return row
+  })
+
+const setCell = (rows: readonly (readonly unknown[])[], row: number, col: number, value: unknown) =>
+  rows.map((cells, at) => (at === row ? cells.map((cell, i) => (i === col ? value : cell)) : cells))
+
+function keepsEdit(name: string, props: object, shown: string) {
+  const before = placed(name, {})
+  const { w, h } = doom.propOf(rootOf(before), "box")!
+  const fresh = typedOver(placed(name, props, { w, h }), shown, typedWords)
+  const after = rebuilt(typedOver(before, shown, typedWords), props)
+  expect(textsOf(after)).toEqual(textsOf(fresh))
+}
+
+it("keeps a table edit when a row label is renamed and a row is appended", () => {
+  const rows = [...setCell(rowList("table"), 2, 0, "Mid-size"), ["Retail", "1.0", "2", "3"]]
+  keepsEdit("table", { rows }, "14.9")
+})
+
+it("keeps a table edit when a header is renamed and a value elsewhere is corrected", () => {
+  const rows = setCell(setCell(rowList("table"), 0, 1, "Revenue FY26, $M"), 7, 3, "14")
+  keepsEdit("table", { rows }, "18.6")
+})
+
+it("keeps a glossary definition with a renamed term when it moves in alphabetical order", () => {
+  const entries = defaultList("glossary", "entries").map((entry, at) =>
+    at === 1 && typeof entry === "object" && entry !== null ? { ...entry, term: "Zone booking" } : entry,
+  )
+  keepsEdit("glossary", { entries }, "The agreed period for a truck to arrive.")
+})
+
+it("keeps a renamed forest-plot study's interval when the pooled rows disappear", () => {
+  const studies = setCell(rowList("forest-plot", "studies"), 1, 0, "Cedar 2022")
+  keepsEdit("forest-plot", { studies }, "0.88 (0.65–1.19)")
+})
+
+it("keeps a ranked-list amount when the city is renamed and another city is appended", () => {
+  const rows = [
+    ...rowList("ranked-list").map((row) => (row[0] === "Paris" ? ["Greater Paris", row[1]] : row)),
+    ["Rome", 40],
+  ]
+  keepsEdit("ranked-list", { rows }, "196")
+})
+
+it("keeps a typed amount when two header labels are swapped over the same data", () => {
+  const original = rowList("table")
+  const header = original[0]!
+  const rows = setCell(setCell(original, 0, 1, header[2]), 0, 2, header[1])
+  keepsEdit("table", { rows }, "18.6")
+})
+
+it("keeps a table edit with its row and column when both are renamed and a row is inserted", () => {
+  const original = rowList("table")
+  const renamed = setCell(setCell(original, 0, 1, "Revenue FY26, $M"), 1, 0, "Enterprise accounts")
+  const rows = [renamed[0]!, ["Retail", "1.0", "2", "3"], ...renamed.slice(1)]
+  keepsEdit("table", { rows }, "18.6")
+})
+
+it.each(["swap", "repeat"] as const)("keeps a weighted score under the right criterion when labels %s", (change) => {
+  const original = rowList("weighted-scoring")
+  const header = original[0]!
+  const repeated = setCell(original, 0, 2, header[1])
+  const rows = change === "swap" ? setCell(repeated, 0, 1, header[2]) : repeated
+  keepsEdit("weighted-scoring", { rows }, "30")
 })

@@ -4,8 +4,8 @@
     {
       "file": "packages/live/src/doom-deck.ts",
       "names": ["connected"],
-      "digest": "d227b89d34f9",
-      "blob": "e928c1ecff280931b050f61861d94bada1b62eda"
+      "digest": "6e1c8be8f0ff",
+      "blob": "037110cb110863c402fff5f8b1c6d3e37dba02b7"
     },
     {
       "file": "packages/doom/src/invert.ts",

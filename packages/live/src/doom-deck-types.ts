@@ -53,6 +53,7 @@ export type DoomView = {
 export type DoomDeck = DoomView & {
   pending(): readonly doom.Edit[]
   notices(): readonly Notice[]
+  rebuildNotice(): string | null
   clearNotices(): void
   status(): DeckStatus
   mint(): doom.NodeId

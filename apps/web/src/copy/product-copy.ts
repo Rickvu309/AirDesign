@@ -98,6 +98,8 @@ export const productCopy = {
   editsTooLarge: "Too large to save. Export to keep a copy.",
   editsSetAside: "Unable to save some edits. Make them again.",
   editSetAside: "Unable to save an edit. Make it again.",
+  blockEditsDropped: "A block update removed layers you edited.",
+  dismiss: "Dismiss",
   textRefused: "Unable to save this text. Copy it or try again.",
   editSetAsideTooLarge: "Edit undone. It was too large to save.",
   trashEmptyBody: "This can't be undone.",

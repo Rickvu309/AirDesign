@@ -16,6 +16,7 @@ const notices = {
   "storage-failed": { text: productCopy.storageFailed },
   "set-aside": { text: productCopy.editsSetAside },
   "set-aside-one": { text: productCopy.editSetAside },
+  "block-edits-dropped": { text: productCopy.blockEditsDropped, action: productCopy.dismiss },
   "text-refused": { text: productCopy.textRefused },
   "set-aside-too-large": { text: productCopy.editSetAsideTooLarge },
 } satisfies Record<string, Shown>

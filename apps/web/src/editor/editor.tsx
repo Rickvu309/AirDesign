@@ -53,6 +53,7 @@ import { addAfterKey, useSlideStrip } from "./use-slide-strip"
 import type { Tool } from "./use-canvas-pointer"
 import { useDoomDeck, useDoomView, type EditorClient, type OpenOptions } from "./use-deck"
 import { noticeShown, useSaveShown, type Saving } from "./use-save-shown"
+import { useRebuildNotice } from "./use-rebuild-notice"
 import { useEditingNow } from "./use-editing-now"
 import { slideNumber } from "@/lib/slide-numbering"
 
@@ -233,8 +234,10 @@ function Editing({
     window.addEventListener("online", again)
     return () => window.removeEventListener("online", again)
   }, [id])
-  const notice = noticeShown(saved.notice, exporting.failed)
+  const rebuild = useRebuildNotice(client)
+  const notice = noticeShown(saved.notice, exporting.failed) ?? rebuild.notice
   const tryAgain = (failed: ThinNotice) => {
+    if (failed === "block-edits-dropped") rebuild.dismiss()
     if (failed === "export-capacity") exporting.control.openDialog()
     if (failed === "export-failed" || failed === "export-fonts") exporting.tryAgain()
   }

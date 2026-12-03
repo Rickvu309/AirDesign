@@ -70,6 +70,10 @@ export function typedOver(fold: doom.Doom, shown: string, typed: string): doom.D
 }
 
 export function rebuilt(fold: doom.Doom, props: object): doom.Doom {
+  return rebuildResult(fold, props).after
+}
+
+function rebuildResult(fold: doom.Doom, props: object) {
   const root = rootOf(fold)
   const { theme, size } = doom.deckOf(fold)
   const { w, h } = doom.propOf(root, "box")!
@@ -81,7 +85,7 @@ export function rebuilt(fold: doom.Doom, props: object): doom.Doom {
     measure,
   })
   if (doom.isRefusal(compiled)) throw new Error(JSON.stringify(compiled))
-  return landed(fold, compiled.writes)
+  return { after: landed(fold, compiled.writes), dropped: compiled.droppedEdits }
 }
 
 function refusedOr<T>(draw: () => T): T | undefined {
@@ -111,6 +115,7 @@ type Move = Change & {
 }
 
 type Rename = Change & {
+  readonly compound?: true
   readonly labels: readonly (readonly [before: string, after: string])[]
 }
 
@@ -129,6 +134,7 @@ function changesOf(list: readonly unknown[], header: number): readonly (Move | R
     { change: "a middle item deleted", base: list, next: without(middle), moved: items.slice(middle + 1) },
     { change: "the items reversed", base: list, next: [...head, ...items.toReversed()], moved: turned },
     ...tableRenames(list, header),
+    ...compoundRenames(list, header),
   ]
 }
 
@@ -174,6 +180,61 @@ function tableRenames(list: readonly unknown[], header: number): readonly Rename
   ]
 }
 
+function itemWith(item: unknown, field: string, value: unknown): unknown {
+  if (isRow(item)) return item.map((cell, at) => (String(at) === field ? value : cell))
+  return typeof item === "object" && item !== null ? { ...item, [field]: value } : value
+}
+
+const itemFields = (item: unknown): readonly (readonly [string, unknown])[] =>
+  typeof item === "object" && item !== null ? Object.entries(item) : [["", item]]
+
+function compoundRenames(list: readonly unknown[], header: number): readonly Rename[] {
+  const items = list.slice(header)
+  return items.slice(0, 3).flatMap((item, index) => {
+    const field = itemFields(item).find(([, value]) => typeof value === "string" && value.trim() !== "")
+    if (field === undefined || typeof field[1] !== "string") return []
+    const [key, was] = field
+    const at = header + index
+    const wanted = "Updated label"
+    const renamed = itemWith(item, key, wanted)
+    const next = list.map((value, i) => (i === at ? renamed : value))
+    const labels = [
+      ...stringsIn(renamed)
+        .filter((label) => label !== wanted)
+        .map((label) => [label, label] as const),
+      [was, wanted] as const,
+    ]
+    const without = (from: readonly unknown[], i: number) => from.filter((_, at) => at !== i)
+    const insert = index > 0 ? header : header + 1
+    const other = itemFields(list[insert])
+      .slice(1)
+      .find(([, value]) => typeof value === "number" || typeof value === "string")
+    const changes: Rename[] = [
+      { change: "insert", base: without(list, insert), next, labels, compound: true },
+      { change: "delete", base: list, next: without(next, insert), labels, compound: true },
+    ]
+    if (index !== items.length - 1)
+      changes.push({ change: "append", base: list.slice(0, -1), next, labels, compound: true })
+    if (other !== undefined) {
+      const [key, value] = other
+      const changed =
+        typeof value === "number"
+          ? value + 1
+          : /^\d+$/u.test(String(value))
+            ? String(Number(value) + 1)
+            : `${String(value)} revised`
+      changes.push({
+        change: "value change",
+        base: list,
+        next: next.map((item, i) => (i === insert ? itemWith(item, key, changed) : item)),
+        labels,
+        compound: true,
+      })
+    }
+    return changes
+  })
+}
+
 function drawnOnceAlone(fold: doom.Doom, words: string, others: ReadonlySet<string>) {
   const holding = holdersOf(fold, words).map((node) => plain(textOf(node)!))
   return (
@@ -206,10 +267,10 @@ function checkHandEdit(
     )
     if (words === undefined) return false
     const [was, wanted] = words
-    const after = rebuilt(typedOver(before, was, typedWords), props(next))
-    expect(textsOf(after), `${name}: ${change.change}, ${JSON.stringify(was)} typed over`).toEqual(
-      textsOf(typedOver(fresh, wanted, typedWords)),
-    )
+    const edited = holdersOf(before, was)[0]!
+    const { after, dropped } = rebuildResult(typedOver(before, was, typedWords), props(next))
+    const expected = change.compound && dropped.includes(edited.id) ? fresh : typedOver(fresh, wanted, typedWords)
+    expect(textsOf(after), `${name}: ${change.change}, ${JSON.stringify(was)} typed over`).toEqual(textsOf(expected))
     return true
   }
   const labelOf = (item: unknown) => {
@@ -345,6 +406,15 @@ export function testHandEdits(need: Need) {
         const fixture = Array.isArray(sampled) && !useSample ? {} : sample
         return items.length - header < 2 ? [] : [{ key, items, header, fixture }]
       })
+      if (lists.length > 0)
+        it(`${name} keeps or reports a hand edit when a rename lands with another change`, () => {
+          for (const { key, items, header, fixture } of lists) {
+            const changes = changesOf(items, header).filter((change) => "compound" in change)
+            for (const kind of ["insert", "delete", "append", "value change"])
+              changes.some((change) => change.change === kind && checkHandEdit(name, key, items, change, fixture))
+          }
+        })
+
       const checksIn = ({ key, items, header, fixture }: (typeof lists)[number]) =>
         changesOf(items, header)
           .filter((change) => "moved" in change)
