@@ -2,6 +2,7 @@ import { createHmac, randomBytes } from "node:crypto"
 
 import { airaTools, countryHeader, signInRoutes } from "@airdesign/catalog"
 import { bytesOf } from "@airdesign/doom"
+import { allowance } from "@airdesign/usage"
 import { Client } from "pg"
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest"
 
@@ -180,7 +181,7 @@ describe("POST /aira/turn settles a model turn once", () => {
         ok: true,
         stop: "end_turn",
         content: [{ type: "text", text: answered }],
-        usage: { used: turnCharge / nano, allowed: 2, resets: "2026-11-16T00:00:00.000Z" },
+        usage: { used: turnCharge / nano, allowed: allowance / nano, resets: "2026-11-16T00:00:00.000Z" },
       },
     ])
     expect(await ledgerOf(account.email)).toMatchObject({ spent: String(turnCharge), hold: "0", turn: null })
@@ -257,7 +258,7 @@ describe("POST /aira/turn answers unavailable and charges nothing", () => {
           type: "end",
           ok: false,
           refusal: name.startsWith("overloaded") ? "overloaded" : "unavailable",
-          usage: { used: 0, allowed: 2, resets: "2026-11-16T00:00:00.000Z" },
+          usage: { used: 0, allowed: allowance / nano, resets: "2026-11-16T00:00:00.000Z" },
         },
       ])
       expect(await ledgerOf(account.email)).toMatchObject({ spent: "0", hold: "0", turn: null })
@@ -343,7 +344,7 @@ describe("POST /aira/turn refuses before it reserves or calls the model", () => 
 
   it("refuses when the reservation does not fit the weekly allowance", async () => {
     const account = await signIn()
-    const spent = 2_000_000_000 - heldCeiling(asked) + 1
+    const spent = allowance - heldCeiling(asked) + 1
     await admin.query(
       "insert into session.aira_ledger (email, spent, monday) values ($1, $2, '2026-11-09T00:00:00Z')",
       [account.email, spent],
@@ -406,7 +407,7 @@ describe("POST /aira/turn meters each turn of a run the browser drives", () => {
   it("refuses the next turn with 402 when its reservation no longer fits, after the turns before it settled", async () => {
     const account = await signIn()
     const next = await toolTurn(account)
-    const spent = 2_000_000_000 - heldCeiling(next) + 1
+    const spent = allowance - heldCeiling(next) + 1
     await admin.query("update session.aira_ledger set spent = $2 where email = $1", [account.email, spent])
     const calls = replay.calls.length
     const second = await turn(account, { deck, messages: next })
@@ -414,7 +415,7 @@ describe("POST /aira/turn meters each turn of a run the browser drives", () => {
     expect(second.json).toEqual({
       ok: false,
       refusal: "allowance",
-      usage: { used: spent / nano, allowed: 2, resets: "2026-11-16T00:00:00.000Z" },
+      usage: { used: spent / nano, allowed: allowance / nano, resets: "2026-11-16T00:00:00.000Z" },
     })
     expect(replay.calls.length).toBe(calls)
     expect(await turnsOf(account.email)).toMatchObject([{ outcome: "settled" }])

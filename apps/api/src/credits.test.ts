@@ -1,5 +1,6 @@
 import { randomBytes } from "node:crypto"
 import { airaRoutes, creditsRoutes, countryHeader, accountRoutes } from "@airdesign/catalog"
+import { allowance } from "@airdesign/usage"
 import { Client } from "pg"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { Replay } from "./testing/aira-replay.js"
@@ -60,7 +61,7 @@ async function account() {
 function call(route: { path: string }, cookie?: string, body: unknown = {}, headers: Record<string, string> = {}) {
   return ask(main, "POST", route.path, body, cookie, headers)
 }
-async function seed(email: string, cents = 1500, spent = 2_000_000_000, autoReset = false) {
+async function seed(email: string, cents = 1500, spent = allowance, autoReset = false) {
   await admin.query("insert into session.credits (email,cents,auto_reset) values ($1,$2,$3)", [email, cents, autoReset])
   await admin.query("insert into session.aira_ledger (email,monday,spent) values ($1,$2,$3)", [
     email,
@@ -147,7 +148,7 @@ describe("credits and usage resets", () => {
   it("does not charge an empty week, insufficient credits, or an open turn", async () => {
     for (const [cents, spent, refusal] of [
       [1500, 0, "empty"],
-      [499, 2_000_000_000, "credits"],
+      [499, allowance, "credits"],
     ] as const) {
       const user = await account()
       await seed(user.email, cents, spent)
@@ -180,7 +181,7 @@ describe("credits and usage resets", () => {
     expect((await call(creditsRoutes.autoReset, user.cookie, { enabled: false })).json).toMatchObject({
       credits: { autoReset: false },
     })
-    await admin.query("update session.aira_ledger set spent = 2000000000 where email=$1", [user.email])
+    await admin.query("update session.aira_ledger set spent = $2 where email=$1", [user.email, allowance])
     expect((await turn(user.cookie)).status).toBe(402)
     expect((await call(creditsRoutes.read, user.cookie)).json).toMatchObject({
       credits: { cents: 1000, autoReset: false, history: [{ cents: -500 }] },
@@ -192,12 +193,12 @@ describe("credits and usage resets", () => {
       [499, true],
     ] as const) {
       const user = await account()
-      await seed(user.email, cents, 2_000_000_000, enabled)
+      await seed(user.email, cents, allowance, enabled)
       expect((await turn(user.cookie)).status).toBe(402)
       expect((await call(creditsRoutes.read, user.cookie)).json).toMatchObject({ credits: { cents, history: [] } })
     }
     const user = await account()
-    await seed(user.email, 1500, 2_000_000_000, true)
+    await seed(user.email, 1500, allowance, true)
     clock = Date.UTC(2026, 10, 16, 1)
     expect((await call(creditsRoutes.reset, user.cookie, { once: "monday" })).json).toEqual({
       ok: false,
