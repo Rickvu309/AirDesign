@@ -6,58 +6,459 @@
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
-  "answers": {},
+  "date": "2026-12-03",
   "images": {
-    "clinical": "sha256:2e90b1598a40457039d29b6c270bb0aa4bbfaf1cfc2b7ad73404d1c320f5aa2f",
-    "consulting": "sha256:b8831e7ab4a885c9e771c9baf27c7a48863c6bf273d91b691ef8d310b0829632",
-    "editorial": "sha256:8349709252c0df168eaae013d1371c208d75fcf7f034a8ba1db0f55b9692384e",
-    "midnight": "sha256:2778a6f484c1fc2ebbbe147b0f41e98d65089c544dff7856d36754a4d5a36d27",
-    "neutral": "sha256:bdf0a02b9966bd4380c09a74f4153d88d89c27696d16826d9e3856615372043e",
-    "technical": "sha256:a9e632291906b1c3f27b288aa4b39c498a8728f3bd1fb3336f76c2e913acf7ed"
+    "clinical": "sha256:4a879b927e2eb81004c066c0244a8b7dc9d54420cf2b6a81f320b3ce1057c7c9",
+    "consulting": "sha256:8fde15bf8f7f1a67cb547991d84b098404da9fe40f4894adc5dd389ec46624b3",
+    "editorial": "sha256:2769fba253adf584706d336d567768f93dc572d76bb1984f03e93ac820cee32f",
+    "midnight": "sha256:9bffd6efab58de6b27f7b9cbf9c7a0440a77dc67a37c725a00f0874ac1af2c13",
+    "neutral": "sha256:183462d66cccebec11c8d7cef2cd3fe88cc9ace03b903fd581844fc300c4262f",
+    "technical": "sha256:ed1a899bfe06b2bba176b199f4eaba7af60c918a17ea9f53b9baa2af3129a3a7"
   },
-  "imageDiffs": {
+  "answers": {
     "clinical": {
-      "judgedHash": "sha256:2e90b1598a40457039d29b6c270bb0aa4bbfaf1cfc2b7ad73404d1c320f5aa2f",
-      "freshHash": "sha256:2e90b1598a40457039d29b6c270bb0aa4bbfaf1cfc2b7ad73404d1c320f5aa2f",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
+      "hy-claim": {
+        "answer": "yes",
+        "evidence": "The bold closing-stores claim predicts a group sales loss below 2%, a figure the following cell puts to the test."
+      },
+      "hy-test": {
+        "answer": "yes",
+        "evidence": "The center column supplies an eight-week pilot against four matched stores, a March trial on 3,000 orders, and group sales after the two Lyon closures."
+      },
+      "hy-threshold": {
+        "answer": "yes",
+        "evidence": "The first and last lines of bold claim text give 10% basket growth and a loss below 2%. The middle test cell caps the acceptable volume drop below 15%."
+      },
+      "hy-discrete": {
+        "answer": "yes",
+        "evidence": "The €4.90 row tests willingness to pay for a specified delivery speed. Speed defines the service being priced."
+      },
+      "hy-status": {
+        "answer": "yes",
+        "evidence": "Plus, equals and minus icons lead the three right-hand badges, which read Supported, Not yet tested and Rejected."
+      },
+      "hy-matters": {
+        "answer": "yes",
+        "evidence": "The city basket test informs same-day delivery rollout, the March order trial informs charging €4.90, and the 3.4% sales loss informs store closures."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The middle heading Test or result sits at the same left edge as Basket size rose 14%, and Status anchors the right-hand badge column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Test or result fits the mix in its column: the March entry opens with Test and the other two report measured sales or basket changes."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars with category labels. The lines beneath the heading and two body rows span the table as dividers."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The small blue-gray Hypothesis and Status headings stand against white, and the status words use dark ink on pale gray."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Fine rules and padding separate the two-line pilot row from the March row and the Lyon row, each of which has content across all three columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The dark heavy 10% claim and the regular-weight 14% pilot sentence both sit on white cells."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The broadest gray badge reads Not yet tested, just three words."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "The words in Not yet tested share the same baseline, centered vertically beside the equals disk."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The minus row spells out Rejected, while the equals row describes a pending test as Not yet tested."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "All three badge fills are pale gray, and the text still distinguishes Supported in the first row from Rejected in the third."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No status tag repeats. The plus, equals and minus each introduce a different wording on their own line."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "The deep navy letterforms in Supported and Rejected sit inside near-white gray rectangles."
+      }
     },
     "consulting": {
-      "judgedHash": "sha256:b8831e7ab4a885c9e771c9baf27c7a48863c6bf273d91b691ef8d310b0829632",
-      "freshHash": "sha256:b8831e7ab4a885c9e771c9baf27c7a48863c6bf273d91b691ef8d310b0829632",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
+      "hy-claim": {
+        "answer": "yes",
+        "evidence": "The first row asserts a basket-size gain of at least 10% from same-day delivery in city stores, which the pilot could fall short of."
+      },
+      "hy-test": {
+        "answer": "yes",
+        "evidence": "Beside the three bold assertions are the pilot and matched-store percentages, a planned March price test on app orders, and the observed sales decline after closing two stores."
+      },
+      "hy-threshold": {
+        "answer": "yes",
+        "evidence": "The 14% pilot result can be read against the first row's at-least-10% claim. The remaining rows specify a volume loss below 15% and a group sales loss below 2%."
+      },
+      "hy-discrete": {
+        "answer": "yes",
+        "evidence": "Closing two Lyon stores names one intervention with one outcome in the final row, group sales loss. The earlier rows each have a single basket-size or price question."
+      },
+      "hy-status": {
+        "answer": "yes",
+        "evidence": "The right column uses a short status vocabulary in text, including a middle gray equals badge for Not yet tested."
+      },
+      "hy-matters": {
+        "answer": "yes",
+        "evidence": "A 14% pilot gain and a rejected claim about Lyon sales would inform separate rollout and footprint decisions, while the untested middle row informs the fee decision."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The dark rule runs beneath three headers that align with the bold predictions, the evidence sentences, and the icon-led badges respectively."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The word Hypothesis introduces the column of predictions, and Status sits over ordinary state words such as Supported."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels sit beside horizontal bars. The right column contains circular plus, equals and minus symbols beside text chips."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The gray Test or result heading is visibly dark on white, and the near-black Not yet tested label sits on soft gray."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The long €4.90 claim fits on one line while its March test takes two. Padding and the thin row rules provide the separation."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Regular dark text remains legible in the second line of the March test and the Lyon sales result, both against white."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The green plus accompanies the nine-letter Supported tag, and the red minus accompanies the single word Rejected."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "The central gray chip extends to the right to fit all of Not yet tested on a single line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The wording moves from Supported on the pilot to Not yet tested on the planned fee test and Rejected on the observed closures."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The March row spells out Not yet tested next to its equals sign, so the neutral gray treatment is unnecessary to decode its state."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "There is no repeated status tag. Each of the three gray chips has distinct text paired with a different circular sign."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black Not yet tested lettering sits on a light gray chip beside the darker equals circle."
+      }
     },
     "editorial": {
-      "judgedHash": "sha256:8349709252c0df168eaae013d1371c208d75fcf7f034a8ba1db0f55b9692384e",
-      "freshHash": "sha256:8349709252c0df168eaae013d1371c208d75fcf7f034a8ba1db0f55b9692384e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
+      "hy-claim": {
+        "answer": "yes",
+        "evidence": "The bold middle row states that customers pay €4.90 for a two-hour service, a claim an actual price trial can disprove."
+      },
+      "hy-test": {
+        "answer": "yes",
+        "evidence": "The central evidence progresses from an eight-week comparison against four matched stores, to the 3,000-order price trial, to a 3.4% drop after the closures."
+      },
+      "hy-threshold": {
+        "answer": "yes",
+        "evidence": "The top-left wrap starts with 10% as the minimum growth. The middle test ends at less than 15%, and the closing claim's last line sets the loss below 2%."
+      },
+      "hy-discrete": {
+        "answer": "yes",
+        "evidence": "The bold left column gives basket size, uptake at a set price, and group sales as the single outcomes of three separate rows."
+      },
+      "hy-status": {
+        "answer": "yes",
+        "evidence": "Square-cornered beige badges assign one named state per row, from Supported at the top to Rejected at the bottom."
+      },
+      "hy-matters": {
+        "answer": "yes",
+        "evidence": "The fee trial's 15% ceiling gives a decision criterion for charging, alongside the basket lift for service expansion and the Lyon loss for closing stores."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Status leads straight down to the olive plus, taupe equals and red minus badges, each centered on its own hypothesis row."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Test or result describes the completed pilot and proposed March trial in the same column. The status chip says Not yet tested for that proposed trial."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars with category labels. Three bold claims align at left and the horizontal rules divide those text rows."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Taupe header type is dark against the warm paper, and the small Rejected label has dark lettering against its beige backing."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The price claim wraps at two hours without needing a separate row. Narrow rules above and below it divide the three populated rows."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The long 3.4% sales sentence and the heavy two-line Lyon claim are dark against the same warm off-white cell field."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Each square-backed badge uses up to three words, with the wider Not yet tested in the middle and one word on either side of it vertically."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "The widest beige strip fits Not yet tested across one line even though the neighboring claim and test each wrap."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The three beige rectangles state the outcomes in words, including Rejected beside the 3.4% sales drop."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The lowest badge reads Rejected outright, even when the red disk with the minus sign is ignored."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No status wording is repeated. The three beige rectangles carry a supported result, a pending test and a rejection in separate rows."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "The heavy dark Supported label has a clear edge against the light tan rectangle beside the olive circle."
+      }
     },
     "midnight": {
-      "judgedHash": "sha256:2778a6f484c1fc2ebbbe147b0f41e98d65089c544dff7856d36754a4d5a36d27",
-      "freshHash": "sha256:2778a6f484c1fc2ebbbe147b0f41e98d65089c544dff7856d36754a4d5a36d27",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
+      "hy-claim": {
+        "answer": "yes",
+        "evidence": "The upper left predicts a 10% or greater basket-size increase, and the bottom left predicts a group sales decline under 2%. Both can be checked against observed numbers."
+      },
+      "hy-test": {
+        "answer": "yes",
+        "evidence": "The white evidence text gives 14% versus 3% over eight weeks, specifies the March app order sample, and shows what happened to group sales after the stores closed."
+      },
+      "hy-threshold": {
+        "answer": "yes",
+        "evidence": "The claim and test cells supply three explicit boundaries: at least 10% for basket size, under 15% for order-volume loss, and under 2% for group sales loss."
+      },
+      "hy-discrete": {
+        "answer": "yes",
+        "evidence": "The first row compares four matched stores to the pilot on basket size, a single measure. The middle and last rows likewise concern fee acceptance and sales respectively."
+      },
+      "hy-status": {
+        "answer": "yes",
+        "evidence": "Each row ends with a named result in a dark rounded pill. The mint plus leads Supported, the gray equals leads Not yet tested, and the coral minus leads Rejected."
+      },
+      "hy-matters": {
+        "answer": "yes",
+        "evidence": "The pilot result guides expanding same-day delivery. The order-volume test guides pricing, and the last row shows a reason to revisit the store closure plan."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The slate-blue headings start above the bold claim, regular-weight evidence and status icon respectively, immediately above the bright top rule."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The middle header calls its entries tests or results, matching the March row's explicit Test wording and the final row's reported sales figure."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars have category labels. The light horizontal stroke under the headings spans the table, with evidence written in a text column."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The blue-gray Status and Test or result labels are light on navy, and the status pill words are near white on dark slate."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Subtle navy-gray rules and vertical padding create gaps between filled cells, with the last row's single evidence line across from a wrapped claim."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The 14% and 3% figures and the bold claims are rendered in near-white text directly against a deep navy field."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The pill beside the coral minus uses one word, Rejected, while the longest pill beside the gray equals still takes only three words."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Even the long middle pill stays level with the equals icon as one line, while the adjacent order-volume test breaks into two."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The pending March test is described in its pill as Not yet tested, using wording that says where the work stands."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The top and bottom pills have similar dark fills but say Supported and Rejected explicitly in white."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag occurs in the dark pills. The top is the pilot outcome, the middle is the price-test state and the bottom is the Lyon outcome."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White Not yet tested lettering sits on a dark slate pill, separate from the gray equals disk."
+      }
     },
     "neutral": {
-      "judgedHash": "sha256:bdf0a02b9966bd4380c09a74f4153d88d89c27696d16826d9e3856615372043e",
-      "freshHash": "sha256:bdf0a02b9966bd4380c09a74f4153d88d89c27696d16826d9e3856615372043e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
+      "hy-claim": {
+        "answer": "yes",
+        "evidence": "The three bold cells state predictions about same-day delivery, payment at €4.90, and the effect of shutting two Lyon stores. The measured 3.4% decline can falsify the last one."
+      },
+      "hy-test": {
+        "answer": "yes",
+        "evidence": "Next to the rounded status badges, the body reports matched-store growth, specifies a 3,000-order March sample, and gives the group sales observation after closure."
+      },
+      "hy-threshold": {
+        "answer": "yes",
+        "evidence": "The first claim sets a minimum of 10%. The middle result explains what must stay below 15%, and the last claim gives the less-than-2% bound for sales."
+      },
+      "hy-discrete": {
+        "answer": "yes",
+        "evidence": "The middle claim's second line completes the delivery window for the €4.90 offer. The middle test then measures order volume for that one offer."
+      },
+      "hy-status": {
+        "answer": "yes",
+        "evidence": "Supported, Not yet tested and Rejected each sit in a small matching pill aligned with their own row."
+      },
+      "hy-matters": {
+        "answer": "yes",
+        "evidence": "The €4.90 result would inform whether to charge that amount. The city basket test and Lyon sales test likewise inform service and location decisions."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Hypothesis lines up with Same-day delivery at the left edge of the table, and the center heading aligns with the first pilot sentence."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Status labels the column of plain outcome words, while Test or result covers both a future app-order test and the reported decline after closure."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no category labels beside horizontal bars. The numerical values are embedded in sentences such as Group sales fell 3.4%."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The smaller charcoal-gray Hypothesis heading stands against near-white, and the status words are dark against very light gray pills."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "A pale horizontal rule runs just above the group-sales row. Each preceding band also holds a claim, evidence and a status in aligned columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The black body text in the right end of the pilot sentence and the bottom claim's less than 2% line sits against a near-white background."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Supported and Rejected are each single-word pills. The fee-test pill uses the short phrase Not yet tested."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "All three rounded chips use one baseline of type, including the longer pill opposite the two-line fee claim."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Supported describes the pilot finding in the top pill, and the last pill names the closure result as Rejected."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "A reader can read the Lyon result as Rejected from the black word alone, independently of the neighboring red circle."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "There is no repeated status tag. The three light-gray pills name different states, with Not yet tested appearing only on the fee test."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "The black type in the bottom Rejected pill is clearly separated from its faint gray interior."
+      }
     },
     "technical": {
-      "judgedHash": "sha256:a9e632291906b1c3f27b288aa4b39c498a8728f3bd1fb3336f76c2e913acf7ed",
-      "freshHash": "sha256:a9e632291906b1c3f27b288aa4b39c498a8728f3bd1fb3336f76c2e913acf7ed",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
+      "hy-claim": {
+        "answer": "yes",
+        "evidence": "The bottom claim finishes with less than 2% and predicts an observable result from closing two Lyon stores. The delivery and price rows also make factual predictions."
+      },
+      "hy-test": {
+        "answer": "yes",
+        "evidence": "The table includes an eight-week matched comparison, a 3,000-order March test, and a post-closure sales result whose final words wrap to a second line."
+      },
+      "hy-threshold": {
+        "answer": "yes",
+        "evidence": "The top threshold wraps onto least 10%, the center trial sets a less-than-15% volume decline, and the sales claim's final line reads less than 2%."
+      },
+      "hy-discrete": {
+        "answer": "yes",
+        "evidence": "The Lyon row measures only group sales after one closure decision. The other rows measure basket size and response to a specified delivery fee individually."
+      },
+      "hy-status": {
+        "answer": "yes",
+        "evidence": "Three slight rectangles mark the rows with a defined outcome or test state: Supported, Not yet tested and Rejected."
+      },
+      "hy-matters": {
+        "answer": "yes",
+        "evidence": "An order-volume decline near the stated cutoff would change the €4.90 decision. The city and Lyon results similarly inform delivery availability and the store footprint."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Test or result identifies the central column that ends in the wrapped stores closed line. Status is placed above the corresponding stack of icons and chips."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The center label accommodates the words Test on 3,000 app orders as well as the measured sales result, and Status matches the three state descriptions beside it."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels accompany horizontal bars. The last result is two lines of text beginning Group sales fell 3.4%, separated from the previous row by a rule."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The slate-blue Hypothesis heading reads clearly on the pale blue-gray field, and the Status column uses near-black text on light chip fills."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Every row uses its own claim, evidence and badge. Fine horizontal dividers separate the evenly spaced bands without a blank track."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The small regular-weight stores closed line and the heavy least 10% line both use dense navy ink on a very light blue-gray ground."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The medium-width top chip holds only Supported, and the widest chip adds just the brief state Not yet tested."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Rejected fits on one line beside the red minus even though both the claim and the result to its left need two lines."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The middle badge names its incomplete test state with the descriptive phrase Not yet tested, and the outer two name completed outcomes."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The pale chips share a fill, but the dark words identify the pilot as Supported and the closure hypothesis as Rejected."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No status tag is repeated. Each of the three icon rows carries a different result word or pending-test phrase."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy Supported and Not yet tested words read against pale blue-gray chips that are slightly darker than the table field."
+      }
     }
   },
   "history": [

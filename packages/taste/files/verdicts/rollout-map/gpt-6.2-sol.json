@@ -53,10 +53,6 @@
         "answer": "yes",
         "evidence": "The key supplies month and year for the phase numbers beside compact region labels."
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "The map has no stack."
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "Launch schedule and its rows sit in open space."
@@ -246,10 +242,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The South East callout repeats the title's region name."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The exhibit has no horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -1001,6 +993,47 @@
           "rule": "legend-stack-order",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:5d18f89165609c88245d3ec4322490cba6eef4be55b38e6399b9cc8e1e9fbbe9",
+      "checklist": "sha256:7a7a8a9bc32ea64631dc630b80cf858af7360b4763e05882ce4fadd5c6cf1b2f",
+      "images": {
+        "clinical": "sha256:4996f9bef9d7ce3dd94e77984ae602f5482738513d46983566c8641f40fd09ca",
+        "consulting": "sha256:26773a2c76813674376658085fa174c1ac5d9cebb316de188caf82578c989e97",
+        "editorial": "sha256:72fb4e65c04b3a0de7eec1f8a1fb8923eb05ba66a8ddf83a77c246c8d0089bbc",
+        "midnight": "sha256:18d046c01efd994ec549404189b821bdf528a519c7c754f14319843cfaa4593c",
+        "neutral": "sha256:71d88fbd96e9d33e5088c6003d7c900e61c5a31c2bcce56a29cdf99ea9285014",
+        "technical": "sha256:3ce17a7cc4afcb200c6edfd35807a7756e88144f4763866de79d013fc9b0dd23"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no horizontal bars."
+          }
+        },
+        "clinical": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "The map has no stack."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

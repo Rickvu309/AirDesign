@@ -8,9 +8,30 @@
   },
   "date": "2026-12-03",
   "images": {
-    "technical": "sha256:27383b97240b7e182c815059e1e0a548f9284ff620ff03ad040a5d308944cce4"
+    "technical": "sha256:27383b97240b7e182c815059e1e0a548f9284ff620ff03ad040a5d308944cce4",
+    "clinical": "sha256:ece2b62b562532e91476973e9f1ac76a847aba20c9d94662aa01032b09876d4e",
+    "editorial": "sha256:6f9ea7c7072f287cd9e993bc6ba6e9b7405cfc0d7dc2122890985c4b8cadceb3",
+    "neutral": "sha256:b9766005da548d65e64ef84bf5f449be9b64516760120370f8ce41d60a6aa716"
   },
   "answers": {
+    "clinical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars or category labels beside horizontal bars: shows a four-step horizontal milestone stepper under 'Step 3 of 4', with two dark checked circles ('Diagnose' and 'Design', both 'Done'), an active blue circle '3' above bold 'Build' ('In progress'), and an outlined '4' circle above 'Roll out' ('Not started') connected by thin hairlines."
+      }
+    },
+    "editorial": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars because no horizontal bars appear: on a warm cream canvas, 'Step 3 of 4' heads four circular stage markers joined by fine rules across the upper left, with terracotta highlighting step 3 and each stage title and status stacked beneath its circle."
+      }
+    },
+    "neutral": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with beside-bar category labels: instead of data bars, this white-background sequence aligns two black check badges, a bright blue '3' circle for the current stage, and an open '4' ring along a broken connector line beneath 'Step 3 of 4', placing stage names and grey status words below each node."
+      }
+    },
     "technical": {
       "label-bar-category-alignment": {
         "answer": "n/a",

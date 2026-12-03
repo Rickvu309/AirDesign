@@ -25,10 +25,6 @@
         "answer": "yes",
         "evidence": "Bold Total row under a heavy rule gives 2,370 / 1,020 / 740e / 4,130e."
       },
-      "budget-table-group-subtotals": {
-        "answer": "n/a",
-        "evidence": "Four cost lines with no groups, so no subtotals are needed."
-      },
       "budget-table-unit": {
         "answer": "yes",
         "evidence": "$ thousand stated once in the top-left header and no cell repeats a currency."
@@ -1110,6 +1106,35 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:b946e546b9d98d44c75f303086149c799309bedf87c5c174c755e5b624e69252",
+      "checklist": "sha256:20bafd73f56309d5bd5c209875227611b2fe723c3d3a23c7c874b5170397f40f",
+      "images": {
+        "clinical": "sha256:b0246a04d529ed55d81e5b9a9241257c78541279f8d64a77ab1cb52f23976269",
+        "consulting": "sha256:637f62675be64bd22a1ef1a0435d86eb1df2247d57fda28c44987dd8da4b8ab7",
+        "editorial": "sha256:ec3dfb7c823e6e816947d57fb8e4c3930a17f006bf7442309bfd2238ab94d2d9",
+        "midnight": "sha256:4632ae44a049c7a7c4cd8e2afc3991e6cef2edc9c990332f5b97224c60e54f5f",
+        "neutral": "sha256:b42a25ae0510b0c4129b1d62e6f7c41e9b4aaa8edeab9a57bc7c3425a13817ae",
+        "technical": "sha256:efb204d818dfe61422d5e85a4543583fcf7070568a60a4993cc06e901fea9758"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "budget-table-group-subtotals": {
+            "answer": "n/a",
+            "evidence": "Four cost lines with no groups, so no subtotals are needed."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "budget-table-group-subtotals",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "gpt-6.2-sol"]
+        }
+      ]
     }
   ],
   "imageDiffs": {

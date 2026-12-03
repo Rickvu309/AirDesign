@@ -57,10 +57,6 @@
         "answer": "yes",
         "evidence": "The heading Five steps set up the Benelux launch by March introduces the list."
       },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "The only bullet ends at basket data without trailing punctuation or a conjunction."
-      },
       "list-item-icon-consistency": {
         "answer": "yes",
         "evidence": "The circle shape repeats for all five numbers and the indented dot denotes supporting detail."
@@ -924,6 +920,35 @@
           "rule": "next-steps-groups",
           "reasons": ["absence-evidence"],
           "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:e5531d649964e21c54b56fb5658e2f86c8b0724cac7a13a48da26572d66bd9c7",
+      "checklist": "sha256:6d4f48483b1800a83a9f53a7f9f6cfd7122e2f3a720a7aae6c315cbd4b6756f7",
+      "images": {
+        "clinical": "sha256:6565a79edea7a74e53bc268bc70a318d9aa0534621f17f3bb5bb2fe8df7656b3",
+        "consulting": "sha256:bd33b4ca786f1fb56e9dc34d5e7414a9ab6b421da2a12b220a7719244dcea544",
+        "editorial": "sha256:f33a0320e697013e320adbb36c8741e25aa79aab0016c972622fc50a4e1970d8",
+        "midnight": "sha256:b652aa50c942bbbb0a7746d70f0e94535f3130a0bb6e89878642f7fe07f73987",
+        "neutral": "sha256:71228928f70a2c0a981e7ad528550b922ce0dadd73abe4dbf551bcaa77f0beac",
+        "technical": "sha256:72a95e9f9a67621063cb41818daa7e5df3ff36498094aa608843fc02b9a3d749"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "The only bullet ends at basket data without trailing punctuation or a conjunction."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "list-item-terminators",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

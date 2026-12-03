@@ -7,7 +7,15 @@
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:9fef37b97cad9d3382767020139c48ea3626ad96acc9b1836b597a136f2f259a",
+    "consulting": "sha256:acea7dce6739abccb4a36d84ac6d3d131cb6f48592079926bd44b30acaf13cb4",
+    "editorial": "sha256:78dedcbd41f94c973f0a4576a180d9a373d2675816bbf4bfd5732017755bb556",
+    "midnight": "sha256:3d1ac2b8b6a6eb243cca971133b6f5b635b480ca1268770abe7df58afc8f6ab0",
+    "neutral": "sha256:16c47f565df01c6f4e0eb6c2d75324d0207b38119ba6544d9ec8eb5d8a89a418",
+    "technical": "sha256:b4e184462c607dc19a7092a93717d639a9eab1920d4fc7e37bbd0f0a94c4a7bc"
+  },
   "answers": {
     "clinical": {
       "bar-category-order": {
@@ -18,17 +26,9 @@
         "answer": "n/a",
         "evidence": "One bar appears per state."
       },
-      "bar-grouped-spacing": {
-        "answer": "n/a",
-        "evidence": "There are separate single-state bars and no pairs or clusters."
-      },
       "bar-stack-meaning": {
         "answer": "n/a",
         "evidence": "Every bar is one solid assault rate."
-      },
-      "bar-stack-shared-edge": {
-        "answer": "n/a",
-        "evidence": "The exhibit has one measure per row and no component segments."
       },
       "bar-stack-normalised-extent": {
         "answer": "n/a",
@@ -53,14 +53,6 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "State names appear in deep navy on white."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The states' rates appear as horizontal bars."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All the assault rates are positive."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -101,6 +93,10 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "The blue-grey credit is on white."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "There are no outside labels on vertical columns. North Carolina's blue bar extends horizontally from the left baseline, with bold 337 just past its right tip."
       }
     },
     "consulting": {
@@ -112,17 +108,9 @@
         "answer": "n/a",
         "evidence": "One bar appears per state."
       },
-      "bar-grouped-spacing": {
-        "answer": "n/a",
-        "evidence": "There are separate single-state bars and no pairs or clusters."
-      },
       "bar-stack-meaning": {
         "answer": "n/a",
         "evidence": "Every bar is one solid assault rate."
-      },
-      "bar-stack-shared-edge": {
-        "answer": "n/a",
-        "evidence": "The exhibit has one measure per row and no component segments."
       },
       "bar-stack-normalised-extent": {
         "answer": "n/a",
@@ -147,14 +135,6 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy state names face the white plot margin."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All the assault rates are positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The public arrest-rate exhibit has no IBCS quantities."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -195,6 +175,10 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "The dataset line sits in dark grey on white."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No plotted value label exceeds three digits. Florida's bar ends at 335 and Maryland's at 300. The 100,000 in the subtitle defines the rate denominator."
       }
     },
     "editorial": {
@@ -206,17 +190,9 @@
         "answer": "n/a",
         "evidence": "One bar appears per state."
       },
-      "bar-grouped-spacing": {
-        "answer": "n/a",
-        "evidence": "There are separate single-state bars and no pairs or clusters."
-      },
       "bar-stack-meaning": {
         "answer": "n/a",
         "evidence": "Every bar is one solid assault rate."
-      },
-      "bar-stack-shared-edge": {
-        "answer": "n/a",
-        "evidence": "The exhibit has one measure per row and no component segments."
       },
       "bar-stack-normalised-extent": {
         "answer": "n/a",
@@ -241,10 +217,6 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black state labels sit on pale cream."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The states' rates appear as horizontal bars."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -285,6 +257,10 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Brown-grey attribution sits against cream."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The exhibit has no vertical columns with outside labels. The Arizona and New Mexico rows run left to right, with 294 and 285 centered vertically beside their respective bar tips."
       }
     },
     "midnight": {
@@ -296,17 +272,9 @@
         "answer": "n/a",
         "evidence": "One bar appears per state."
       },
-      "bar-grouped-spacing": {
-        "answer": "n/a",
-        "evidence": "There are separate single-state bars and no pairs or clusters."
-      },
       "bar-stack-meaning": {
         "answer": "n/a",
         "evidence": "Every bar is one solid assault rate."
-      },
-      "bar-stack-shared-edge": {
-        "answer": "n/a",
-        "evidence": "The exhibit has one measure per row and no component segments."
       },
       "bar-stack-normalised-extent": {
         "answer": "n/a",
@@ -331,10 +299,6 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "White state names show clearly against dark navy."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All the assault rates are positive."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -375,6 +339,10 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "The pale blue-grey USArrests attribution is on dark navy."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The white numbers beside the bar tips are all three digits or fewer. The bottom two rows, New Mexico and South Carolina, read 285 and 279."
       }
     },
     "neutral": {
@@ -386,17 +354,9 @@
         "answer": "n/a",
         "evidence": "One bar appears per state."
       },
-      "bar-grouped-spacing": {
-        "answer": "n/a",
-        "evidence": "There are separate single-state bars and no pairs or clusters."
-      },
       "bar-stack-meaning": {
         "answer": "n/a",
         "evidence": "Every bar is one solid assault rate."
-      },
-      "bar-stack-shared-edge": {
-        "answer": "n/a",
-        "evidence": "The exhibit has one measure per row and no component segments."
       },
       "bar-stack-normalised-extent": {
         "answer": "n/a",
@@ -421,10 +381,6 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "The state names appear nearly black on white."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There are no line points in the assault-rate plot."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -465,6 +421,10 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate source lettering sits on white."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "There is no line chart. Six separate horizontal bars rank the states, with Maryland's 300 on the third bar and South Carolina's 279 on the shortest bar."
       }
     },
     "technical": {
@@ -476,17 +436,9 @@
         "answer": "n/a",
         "evidence": "One bar appears per state."
       },
-      "bar-grouped-spacing": {
-        "answer": "n/a",
-        "evidence": "There are separate single-state bars and no pairs or clusters."
-      },
       "bar-stack-meaning": {
         "answer": "n/a",
         "evidence": "Every bar is one solid assault rate."
-      },
-      "bar-stack-shared-edge": {
-        "answer": "n/a",
-        "evidence": "The exhibit has one measure per row and no component segments."
       },
       "bar-stack-normalised-extent": {
         "answer": "n/a",
@@ -552,58 +504,6 @@
         "answer": "yes",
         "evidence": "The source credit is dark slate on the pale slide."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:9fef37b97cad9d3382767020139c48ea3626ad96acc9b1836b597a136f2f259a",
-    "consulting": "sha256:acea7dce6739abccb4a36d84ac6d3d131cb6f48592079926bd44b30acaf13cb4",
-    "editorial": "sha256:78dedcbd41f94c973f0a4576a180d9a373d2675816bbf4bfd5732017755bb556",
-    "midnight": "sha256:3d1ac2b8b6a6eb243cca971133b6f5b635b480ca1268770abe7df58afc8f6ab0",
-    "neutral": "sha256:16c47f565df01c6f4e0eb6c2d75324d0207b38119ba6544d9ec8eb5d8a89a418",
-    "technical": "sha256:b4e184462c607dc19a7092a93717d639a9eab1920d4fc7e37bbd0f0a94c4a7bc"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:9fef37b97cad9d3382767020139c48ea3626ad96acc9b1836b597a136f2f259a",
-      "freshHash": "sha256:9fef37b97cad9d3382767020139c48ea3626ad96acc9b1836b597a136f2f259a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:acea7dce6739abccb4a36d84ac6d3d131cb6f48592079926bd44b30acaf13cb4",
-      "freshHash": "sha256:acea7dce6739abccb4a36d84ac6d3d131cb6f48592079926bd44b30acaf13cb4",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:78dedcbd41f94c973f0a4576a180d9a373d2675816bbf4bfd5732017755bb556",
-      "freshHash": "sha256:78dedcbd41f94c973f0a4576a180d9a373d2675816bbf4bfd5732017755bb556",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:3d1ac2b8b6a6eb243cca971133b6f5b635b480ca1268770abe7df58afc8f6ab0",
-      "freshHash": "sha256:3d1ac2b8b6a6eb243cca971133b6f5b635b480ca1268770abe7df58afc8f6ab0",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:16c47f565df01c6f4e0eb6c2d75324d0207b38119ba6544d9ec8eb5d8a89a418",
-      "freshHash": "sha256:16c47f565df01c6f4e0eb6c2d75324d0207b38119ba6544d9ec8eb5d8a89a418",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:b4e184462c607dc19a7092a93717d639a9eab1920d4fc7e37bbd0f0a94c4a7bc",
-      "freshHash": "sha256:b4e184462c607dc19a7092a93717d639a9eab1920d4fc7e37bbd0f0a94c4a7bc",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -1491,6 +1391,236 @@
           "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
+    },
+    {
+      "definition": "sha256:4c056ef4468c2ed4a77135e7dbac3fa5912ca5509b174f24aca279f540c85d1a",
+      "checklist": "sha256:ef6b7f32ae93a606de8290eacbe2d4f95c1a266f4553d08bf0af72cbf73b61a4",
+      "images": {
+        "clinical": "sha256:9fef37b97cad9d3382767020139c48ea3626ad96acc9b1836b597a136f2f259a",
+        "consulting": "sha256:acea7dce6739abccb4a36d84ac6d3d131cb6f48592079926bd44b30acaf13cb4",
+        "editorial": "sha256:78dedcbd41f94c973f0a4576a180d9a373d2675816bbf4bfd5732017755bb556",
+        "midnight": "sha256:3d1ac2b8b6a6eb243cca971133b6f5b635b480ca1268770abe7df58afc8f6ab0",
+        "neutral": "sha256:16c47f565df01c6f4e0eb6c2d75324d0207b38119ba6544d9ec8eb5d8a89a418",
+        "technical": "sha256:b4e184462c607dc19a7092a93717d639a9eab1920d4fc7e37bbd0f0a94c4a7bc"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "bar-stack-shared-edge": {
+            "answer": "n/a",
+            "evidence": "The exhibit has one measure per row and no component segments."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All the assault rates are positive."
+          }
+        },
+        "consulting": {
+          "bar-stack-shared-edge": {
+            "answer": "n/a",
+            "evidence": "The exhibit has one measure per row and no component segments."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All the assault rates are positive."
+          }
+        },
+        "editorial": {
+          "bar-stack-shared-edge": {
+            "answer": "n/a",
+            "evidence": "The exhibit has one measure per row and no component segments."
+          }
+        },
+        "midnight": {
+          "bar-stack-shared-edge": {
+            "answer": "n/a",
+            "evidence": "The exhibit has one measure per row and no component segments."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All the assault rates are positive."
+          }
+        },
+        "neutral": {
+          "bar-stack-shared-edge": {
+            "answer": "n/a",
+            "evidence": "The exhibit has one measure per row and no component segments."
+          }
+        },
+        "technical": {
+          "bar-stack-shared-edge": {
+            "answer": "n/a",
+            "evidence": "The exhibit has one measure per row and no component segments."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "bar-stack-shared-edge",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "bar-stack-shared-edge",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "bar-stack-shared-edge",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "bar-stack-shared-edge",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "bar-stack-shared-edge",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "bar-stack-shared-edge",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:4c056ef4468c2ed4a77135e7dbac3fa5912ca5509b174f24aca279f540c85d1a",
+      "checklist": "sha256:ef6b7f32ae93a606de8290eacbe2d4f95c1a266f4553d08bf0af72cbf73b61a4",
+      "images": {
+        "clinical": "sha256:9fef37b97cad9d3382767020139c48ea3626ad96acc9b1836b597a136f2f259a",
+        "consulting": "sha256:acea7dce6739abccb4a36d84ac6d3d131cb6f48592079926bd44b30acaf13cb4",
+        "editorial": "sha256:78dedcbd41f94c973f0a4576a180d9a373d2675816bbf4bfd5732017755bb556",
+        "midnight": "sha256:3d1ac2b8b6a6eb243cca971133b6f5b635b480ca1268770abe7df58afc8f6ab0",
+        "neutral": "sha256:16c47f565df01c6f4e0eb6c2d75324d0207b38119ba6544d9ec8eb5d8a89a418",
+        "technical": "sha256:b4e184462c607dc19a7092a93717d639a9eab1920d4fc7e37bbd0f0a94c4a7bc"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "bar-grouped-spacing": {
+            "answer": "n/a",
+            "evidence": "There are separate single-state bars and no pairs or clusters."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The states' rates appear as horizontal bars."
+          }
+        },
+        "consulting": {
+          "bar-grouped-spacing": {
+            "answer": "n/a",
+            "evidence": "There are separate single-state bars and no pairs or clusters."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The public arrest-rate exhibit has no IBCS quantities."
+          }
+        },
+        "editorial": {
+          "bar-grouped-spacing": {
+            "answer": "n/a",
+            "evidence": "There are separate single-state bars and no pairs or clusters."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The states' rates appear as horizontal bars."
+          }
+        },
+        "midnight": {
+          "bar-grouped-spacing": {
+            "answer": "n/a",
+            "evidence": "There are separate single-state bars and no pairs or clusters."
+          }
+        },
+        "neutral": {
+          "bar-grouped-spacing": {
+            "answer": "n/a",
+            "evidence": "There are separate single-state bars and no pairs or clusters."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There are no line points in the assault-rate plot."
+          }
+        },
+        "technical": {
+          "bar-grouped-spacing": {
+            "answer": "n/a",
+            "evidence": "There are separate single-state bars and no pairs or clusters."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:9fef37b97cad9d3382767020139c48ea3626ad96acc9b1836b597a136f2f259a",
+      "freshHash": "sha256:9fef37b97cad9d3382767020139c48ea3626ad96acc9b1836b597a136f2f259a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:acea7dce6739abccb4a36d84ac6d3d131cb6f48592079926bd44b30acaf13cb4",
+      "freshHash": "sha256:acea7dce6739abccb4a36d84ac6d3d131cb6f48592079926bd44b30acaf13cb4",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:78dedcbd41f94c973f0a4576a180d9a373d2675816bbf4bfd5732017755bb556",
+      "freshHash": "sha256:78dedcbd41f94c973f0a4576a180d9a373d2675816bbf4bfd5732017755bb556",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:3d1ac2b8b6a6eb243cca971133b6f5b635b480ca1268770abe7df58afc8f6ab0",
+      "freshHash": "sha256:3d1ac2b8b6a6eb243cca971133b6f5b635b480ca1268770abe7df58afc8f6ab0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:16c47f565df01c6f4e0eb6c2d75324d0207b38119ba6544d9ec8eb5d8a89a418",
+      "freshHash": "sha256:16c47f565df01c6f4e0eb6c2d75324d0207b38119ba6544d9ec8eb5d8a89a418",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:b4e184462c607dc19a7092a93717d639a9eab1920d4fc7e37bbd0f0a94c4a7bc",
+      "freshHash": "sha256:b4e184462c607dc19a7092a93717d639a9eab1920d4fc7e37bbd0f0a94c4a7bc",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

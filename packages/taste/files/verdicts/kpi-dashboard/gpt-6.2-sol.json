@@ -53,10 +53,6 @@
         "answer": "yes",
         "evidence": "The words ‘vs target’, ‘Misses its target’ and ‘the target in grey’ name the same threshold."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The tiles use sparklines and thin reference rules without horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text contrasts with pale cards. The red target deltas are prominent bold text."
@@ -205,10 +201,6 @@
         "answer": "yes",
         "evidence": "Tile names label their trends in place. Only the alert and reference line get a shared explanation."
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "The tiles contain no stacked marks."
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The symbol key rests on the cream canvas with no frame."
@@ -332,10 +324,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The figure annotations and below-grid explanation use the same word ‘target’."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The charts are line histories without horizontal bar marks."
       },
       "label-contrast": {
         "answer": "yes",
@@ -566,6 +554,59 @@
           "rule": "legend-stack-order",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:ece0567d044da4336e930c519fd8e2215c0d5c060785b5a6ec72969166f3fbb3",
+      "checklist": "sha256:15bac3786ac60528b7a3f14e0e31c549c5cc697bdb032939e957fd49305c4e67",
+      "images": {
+        "clinical": "sha256:085bdd8a995893a9c38fb18bba2b37784ea0109effb6386b85e928a80ca082fe",
+        "consulting": "sha256:901e2d5753e1f4c9097ee866d29a144762b065742cb45e78f8aa013b18a658ce",
+        "editorial": "sha256:0b7a8c08bc6d68dcb69dbdf62460115234d583f4854440bf99b68c95323cebbe",
+        "midnight": "sha256:77d13c7516875d15c8e92b242241d81322b29c3e8ee64ecea2dca35830e18612",
+        "neutral": "sha256:9c38f88778556531a487679ce73c18acca4a52146d330b73e7573d04bbaffa07",
+        "technical": "sha256:2bd62793a78d725198110e991984fd03111147d05cfdcad75ac9b356a0c2052a"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The tiles use sparklines and thin reference rules without horizontal bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The charts are line histories without horizontal bar marks."
+          }
+        },
+        "editorial": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "The tiles contain no stacked marks."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

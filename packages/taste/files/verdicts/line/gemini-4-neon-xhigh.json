@@ -12,9 +12,32 @@
     "editorial": "sha256:ccaea888c9bba451439f0ffc3db3a79d333452efff77b5306de9b6eb475045ab",
     "midnight": "sha256:40a6b3a5d72eac1b150d55489c2147b87877a5f47eb5eb4c5925708416317123",
     "neutral": "sha256:2a72294e1305f07e7fa37b9f1a63e61e855da8dff6870f20ea6af08d1be1c631",
-    "technical": "sha256:c01e4a6e2ad44f2e87d5b5e03c980c6315abeece7bc33e3615f75ffc4357eae5"
+    "technical": "sha256:c01e4a6e2ad44f2e87d5b5e03c980c6315abeece7bc33e3615f75ffc4357eae5",
+    "clinical": "sha256:9f39bbb2ed062c0773cf5d277ef407dfe40114cf7f2ec52ecc50464959e956f0"
   },
   "answers": {
+    "clinical": {
+      "line-gaps": {
+        "answer": "n/a",
+        "evidence": "No missing values: both the blue Pilot stores series and the grey Control stores series report complete weekly conversion rates across every week from W1 through W8."
+      },
+      "line-stepped": {
+        "answer": "n/a",
+        "evidence": "No value that changes at set moments: the blue Pilot stores line climbs gradually from roughly 3.1% at W1 to 4.5% at W8 while the grey Control stores line drifts between 3.0% and 3.3% across all eight weekly measurements."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category names: the horizontal axis uses two-character week codes W1–W8 and the series end labels are brief phrases (\"Pilot stores\" and \"Control stores\")."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: this slide is a two-series line chart comparing weekly conversion rates from W1 to W8 with end-of-line values 4.5 and 3.3 and a +1.2 pts gap marker."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: the vertical axis spans 0 to 6 and every plotted or annotated number is positive (4.5, 3.3, and +1.2 pts)."
+      }
+    },
     "consulting": {
       "value-label-negative-format": {
         "answer": "n/a",
@@ -23,6 +46,10 @@
       "line-dashes": {
         "answer": "n/a",
         "evidence": "No dashed or dotted lines: both conversion-rate series (Pilot stores ending at 4.5 and Control stores at 3.3), the vertical W4 'Pilot starts' divider, the W8 '+1.2 pts' span line, and all horizontal gridlines are rendered as continuous solid strokes."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the chart is a two-line time series over weeks W1–W8 with numeric y-axis ticks (0, 2, 4, 6) on the left and direct series labels at the W8 endpoints."
       }
     },
     "editorial": {
@@ -33,6 +60,14 @@
       "line-dashes": {
         "answer": "n/a",
         "evidence": "No dashed or dotted lines: the cream-background chart draws unbroken solid lines for the rust Pilot stores curve (4.5), the gray Control stores curve (3.3), the W4 vertical launch marker, the W8 gap stem, and the horizontal axis rules."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name is present: each x-axis period is a compact two-character label (W1 through W8) and the two end-of-series callouts hold only two words (\"Pilot stores\", \"Control stores\") with ample breathing room on the cream canvas."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values exist in the exhibit: the conversion scale begins at a baseline of 0, ends at 6, and displays only positive right-edge figures (4.5, 3.3, and a +1.2 pts spread)."
       }
     },
     "midnight": {
@@ -43,6 +78,10 @@
       "line-dashes": {
         "answer": "n/a",
         "evidence": "No dashed or dotted lines: every stroke on the dark-navy plot—the periwinkle Pilot stores trajectory, the slate Control stores trajectory, the vertical W4 'Pilot starts' rule, the W8 +1.2 pts bracket, and the 0–6 gridlines—is completely solid."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars or bar-side category labels: the dark-theme slide plots two continuous conversion lines across weeks W1–W8, with a vertical \"Pilot starts\" divider at W4 and a bracketed +1.2 pts difference callout at the right edge."
       }
     },
     "neutral": {
@@ -53,12 +92,32 @@
       "line-dashes": {
         "answer": "n/a",
         "evidence": "No dashed or dotted lines: the W1–W8 conversion chart uses strictly solid lines throughout, including both store-group curves (4.5 vs 3.3), the vertical W4 intervention rule, the end-of-week-8 difference line, and horizontal gridlines."
+      },
+      "line-gaps": {
+        "answer": "n/a",
+        "evidence": "No missing value occurs in the eight-week series: every weekly tick from W1 to W8 plots a connected point on both trajectories, with a vertical reference rule marking \"Pilot starts\" at W4 and no omitted weeks."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns are drawn: the chart encodes weekly conversion percentages with two continuous lines and prints the final values (4.5, 3.3) to the right of W8."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values appear on the slide: all y-axis ticks (0, 2, 4, 6) are non-negative, the two trajectories stay near 3–4.5%, and the W8 gap annotation reads +1.2 pts."
       }
     },
     "technical": {
       "line-dashes": {
         "answer": "n/a",
         "evidence": "No dashed or dotted lines: all graphical rules across weeks 1 through 8—the navy Pilot stores path, muted gray Control stores path, W4 'Pilot starts' vertical bar, W8 '+1.2 pts' connector, and horizontal scale lines—are drawn solid."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name appears anywhere in the plot: the time dimension is indexed with short week tags W1–W8, the vertical marker says only \"Pilot starts\", and the two direct series labels sit cleanly beside the W8 bracket."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values are plotted or labeled: both conversion curves remain above 3% throughout W1–W8, the y-axis starts at 0, and the endpoint annotations show 4.5, 3.3, and +1.2 pts."
       }
     }
   }

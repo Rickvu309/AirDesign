@@ -49,14 +49,6 @@
         "answer": "yes",
         "evidence": "Charcoal amounts and dark slate headings contrast with white."
       },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The table does not show a variance mark."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The values are in table cells."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Row and year headings identify each cost and its period."
@@ -64,10 +56,6 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "The period labels are dark slate on white."
-      },
-      "budget-table-group-subtotals": {
-        "answer": "yes",
-        "evidence": "Store fit-out through Software licences are four peer rows under the slate year headers. The heavy rule above Total closes the single ungrouped set."
       },
       "cell-text-alignment": {
         "answer": "yes",
@@ -84,6 +72,14 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The footnote quotes the same 'e' shown in the Software licences entry 160e and translates it as 'estimates'."
+      },
+      "value-label-number-precision": {
+        "answer": "no",
+        "evidence": "The Store fit-out line shows 1,200 in 2027 and 1,500 in Total under the $ thousand header. Both are four digits and could be expressed exactly in millions as 1.20 and 1.50."
+      },
+      "budget-table-group-subtotals": {
+        "answer": "n/a",
+        "evidence": "There are no grouped rows. Store fit-out, Crew hiring and training, Delivery vans, and Software licences are aligned at the same level, with one ruled Total row immediately beneath them."
       }
     },
     "consulting": {
@@ -185,17 +181,9 @@
         "answer": "n/a",
         "evidence": "The numeric columns are table cells."
       },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a budget table."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Headings place each amount at a named cost and year or total."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The table has no horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -220,6 +208,10 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The note below the cream table uses 'e' exactly as written after 4,130 in the grand total and spells out its meaning as estimates."
+      },
+      "value-label-number-precision": {
+        "answer": "no",
+        "evidence": "The rightmost Crew hiring and training amount is 1,210 in the $ thousand table. That is four digits even though the same amount fits in three as 1.21 million."
       }
     },
     "midnight": {
@@ -254,10 +246,6 @@
       "cell-contrast": {
         "answer": "yes",
         "evidence": "White cell content and pale slate headers contrast on navy."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The figures are costs without variance marks."
       },
       "label-identifies-target": {
         "answer": "yes",
@@ -321,14 +309,6 @@
         "answer": "yes",
         "evidence": "Dark numbers and headers contrast with white."
       },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The exhibit has no variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The exhibit has no line chart."
-      },
       "value-label-negative-format": {
         "answer": "n/a",
         "evidence": "All shown values are positive and outside indicated IBCS."
@@ -391,10 +371,6 @@
         "answer": "yes",
         "evidence": "Navy and dark slate text stand out on pale gray."
       },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS chart."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Period, total and cost labels anchor the amounts they describe."
@@ -430,6 +406,10 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The slate note identifies the marked amounts as estimates using the literal 'e' seen at the end of the navy grand total 4,130e."
+      },
+      "value-label-number-precision": {
+        "answer": "no",
+        "evidence": "Below the heavy rule, the bold 2027 and 2028 totals are 2,370 and 1,020 in thousands. The exact totals would fit as 2.37 and 1.02 in millions."
       }
     }
   },
@@ -1137,6 +1117,118 @@
           "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
         }
       ]
+    },
+    {
+      "definition": "sha256:b946e546b9d98d44c75f303086149c799309bedf87c5c174c755e5b624e69252",
+      "checklist": "sha256:20bafd73f56309d5bd5c209875227611b2fe723c3d3a23c7c874b5170397f40f",
+      "images": {
+        "clinical": "sha256:b0246a04d529ed55d81e5b9a9241257c78541279f8d64a77ab1cb52f23976269",
+        "consulting": "sha256:637f62675be64bd22a1ef1a0435d86eb1df2247d57fda28c44987dd8da4b8ab7",
+        "editorial": "sha256:ec3dfb7c823e6e816947d57fb8e4c3930a17f006bf7442309bfd2238ab94d2d9",
+        "midnight": "sha256:4632ae44a049c7a7c4cd8e2afc3991e6cef2edc9c990332f5b97224c60e54f5f",
+        "neutral": "sha256:b42a25ae0510b0c4129b1d62e6f7c41e9b4aaa8edeab9a57bc7c3425a13817ae",
+        "technical": "sha256:efb204d818dfe61422d5e85a4543583fcf7070568a60a4993cc06e901fea9758"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The table does not show a variance mark."
+          }
+        },
+        "midnight": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The figures are costs without variance marks."
+          }
+        },
+        "neutral": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no line chart."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The table has no horizontal bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:b946e546b9d98d44c75f303086149c799309bedf87c5c174c755e5b624e69252",
+      "checklist": "sha256:20bafd73f56309d5bd5c209875227611b2fe723c3d3a23c7c874b5170397f40f",
+      "images": {
+        "clinical": "sha256:b0246a04d529ed55d81e5b9a9241257c78541279f8d64a77ab1cb52f23976269",
+        "consulting": "sha256:637f62675be64bd22a1ef1a0435d86eb1df2247d57fda28c44987dd8da4b8ab7",
+        "editorial": "sha256:ec3dfb7c823e6e816947d57fb8e4c3930a17f006bf7442309bfd2238ab94d2d9",
+        "midnight": "sha256:4632ae44a049c7a7c4cd8e2afc3991e6cef2edc9c990332f5b97224c60e54f5f",
+        "neutral": "sha256:b42a25ae0510b0c4129b1d62e6f7c41e9b4aaa8edeab9a57bc7c3425a13817ae",
+        "technical": "sha256:efb204d818dfe61422d5e85a4543583fcf7070568a60a4993cc06e901fea9758"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The values are in table cells."
+          },
+          "budget-table-group-subtotals": {
+            "answer": "yes",
+            "evidence": "Store fit-out through Software licences are four peer rows under the slate year headers. The heavy rule above Total closes the single ungrouped set."
+          }
+        },
+        "editorial": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a budget table."
+          }
+        },
+        "technical": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS chart."
+          }
+        }
+      }
     }
   ],
   "imageDiffs": {

@@ -1,0 +1,21 @@
+{
+  "block": "maturity-ladder",
+  "definition": "sha256:eea910f9f07375eb74152b57291a3832e8679db8b38e195d3513b48e73fa8479",
+  "checklist": "sha256:3a5178756f55e57e5ae71972678ac1d043ee2d05cac3321c6805787d0ddafb20",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:d26df2f167e78f3b790d545cb65512dbda638957c412f82bdb1c25dc29c0e54b"
+  },
+  "answers": {
+    "clinical": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Stage headings (1 Ad hoc, 2 Repeatable, 3 Defined, 4 Automated), status badges (Current, Target), and 'To move up:' prompts reuse the same plain terms as the step bodies—matching 'owner'/'data set' to 'Owners update the key data sets', 'definition' to 'Defined'/'definitions', and 'automate'/'checks' to 'Automated'/'Checks'."
+      }
+    }
+  }
+}

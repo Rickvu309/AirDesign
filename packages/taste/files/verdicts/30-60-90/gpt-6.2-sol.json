@@ -77,10 +77,6 @@
         "answer": "yes",
         "evidence": "The result wording repeats priorities and pilot from the Decide actions and two-day delivery from the headline and Deliver actions."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a row of plan cards with no horizontal data bars or adjacent category labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The smaller blue-gray Result labels on the white card bodies measure 6.37:1."
@@ -295,10 +291,6 @@
         "answer": "yes",
         "evidence": "The results repeat the Decide list’s priorities and pilot wording and the headline’s two-day delivery and three stores."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The cards contain lists and footers with no horizontal bars or bar-category labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The lighter blue-gray Result text against the deep navy card fill measures 7.35:1."
@@ -369,10 +361,6 @@
         "answer": "yes",
         "evidence": "The footer for Decide reuses priorities and pilot from its own list, and the Deliver footer keeps the headline’s two-day delivery wording."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The slide has no horizontal bar exhibit with categories placed alongside bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The gray Result labels against the white card interiors measure 5.96:1."
@@ -442,10 +430,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The middle result repeats priorities and pilot from the action list, and the wrapped right result repeats two-day delivery and three stores from the title."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The slide contains no horizontal data bars beside which category labels could align."
       },
       "label-contrast": {
         "answer": "yes",
@@ -535,6 +519,71 @@
           "rule": "label-bar-category-alignment",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:29780f8298726b3b8687a02e114cd32efcd965f2d85f74a8ce014edf8095d351",
+      "checklist": "sha256:3d1c329323d0e5316147388c316f41deae89d8e77db397d9aefd25061325a8a0",
+      "images": {
+        "clinical": "sha256:4c2813f7826aa075a7257425505412bd06cab0fbc6988ba3420f798e4ef47866",
+        "consulting": "sha256:55a0130a81e8312a6088c9db96437d0c4efd727f4c701f1d5033b4c1c870f107",
+        "editorial": "sha256:2ce8b9783b29f10e55f53fec2c5634df20588343acc7ff799b29a94de228591a",
+        "midnight": "sha256:cb83a16a771198f270e8d364815ab38117bf257bceca8ab983b8fbdb87fa67df",
+        "neutral": "sha256:1cd187a1af9cdc0ba74b5a8a418c481fd76bb7fbfe3980b6e6f85443b928b321",
+        "technical": "sha256:6c28b6d91bdcbca7cf90fd9a0f7cffecc08fe4d59b32c1432a30b5cfd1963ada"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a row of plan cards with no horizontal data bars or adjacent category labels."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The cards contain lists and footers with no horizontal bars or bar-category labels."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The slide has no horizontal bar exhibit with categories placed alongside bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The slide contains no horizontal data bars beside which category labels could align."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

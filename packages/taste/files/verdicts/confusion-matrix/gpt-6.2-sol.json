@@ -37,10 +37,6 @@
         "answer": "yes",
         "evidence": "The headline calls the classes Shipping and Returns, matching the two matrix labels."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The marks are filled matrix squares with no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark axis, category and legend text contrasts with white."
@@ -171,10 +167,6 @@
         "answer": "yes",
         "evidence": "The words Shipping and Returns are used in the chart and in the headline."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The cell grid contains no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White axis wording, category labels and key text contrast with the navy background."
@@ -258,10 +250,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Shipping and Returns in the headline match the two class labels."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "A square matrix shows the values without horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -368,6 +356,59 @@
           "rule": "label-bar-category-alignment",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:2b210571c0e2191c4a80da0b0f00fd57bd9a5041aca2b448c4897b26e821b530",
+      "checklist": "sha256:ffadec9671ccf97be4ca338407c04d0a81ff04ef9a0548b980d49749c799fb16",
+      "images": {
+        "clinical": "sha256:517799e479506805e2b35cba437b378388b6e2bafe3a8d88c2afdbf7da440d08",
+        "consulting": "sha256:082943de5a7da59ebec69ab4de5977523778344e40f6cf5be35babcfb7cd4007",
+        "editorial": "sha256:03867926c8ec8bc8a03bbbe5c219b0c8e3f4b1b4e3f574595f41179ec65d80e3",
+        "midnight": "sha256:07632a6e901a09832597ccff1aa80250c12583300b8c68541f75a493899f0d52",
+        "neutral": "sha256:fe323c7f30ee2a1b7176bc0046567010b34fd192c99d4a745fb4a4bd605b2342",
+        "technical": "sha256:a705e529552300f8c7ad3e87036492464bb050233fffdccead0440a163cd3272"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The marks are filled matrix squares with no horizontal bars."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The cell grid contains no horizontal bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "A square matrix shows the values without horizontal bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

@@ -10,8 +10,9 @@
   "date": "2026-12-03",
   "images": {
     "clinical": "sha256:cdf03a00a0a7a34e829b587f4648ce5c6b3329b25aa05c072e8c55a95ff25ec0",
+    "consulting": "sha256:8bfd50658ce228aa9afcc3df5aa04452ee9d73fd7e57784d850993d2a4d44004",
     "neutral": "sha256:67215ee4ab0d8ffaa0b4c8ba6cd81699fd3ae7c394c26a743ec9edfc32256dc0",
-    "consulting": "sha256:8bfd50658ce228aa9afcc3df5aa04452ee9d73fd7e57784d850993d2a4d44004"
+    "editorial": "sha256:e800c1877e0aba7fd5a1e7f9811bd7686679d54c67a87ebcb6975f79a50b82ff"
   },
   "answers": {
     "clinical": {
@@ -28,6 +29,12 @@
       "list-item-icon-consistency": {
         "answer": "n/a",
         "evidence": "No icons are used on list items: a bold serif headline introduces five sans-serif friction statements (from vague delivery dates to late live chat answers), each preceded solely by a plain round dot bullet."
+      }
+    },
+    "editorial": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not an ordered list: 'Customers named five frictions in 42 interviews' presents five unranked, non-sequential issues on warm cream paper (from 'Delivery dates stay vague until checkout' to 'Live chat answers come too late to save an order') marked by solid round bullets."
       }
     },
     "neutral": {

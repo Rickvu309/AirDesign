@@ -21,10 +21,6 @@
         "answer": "yes",
         "evidence": "The headline locates the concentration at eastern hubs Hull and London."
       },
-      "bubble-map-overlap": {
-        "answer": "n/a",
-        "evidence": "All five bubble outlines are separated."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "The Bristol label leads directly to the Bristol bubble."
@@ -95,10 +91,6 @@
         "answer": "yes",
         "evidence": "The map and title connect the concentration to Hull and London in the east."
       },
-      "bubble-map-secondary": {
-        "answer": "n/a",
-        "evidence": "One hue is shared by all bubbles."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Each name is tied to a mark by a leader."
@@ -110,10 +102,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "City labels and size-key numbers are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All five place labels are short city names."
       },
       "label-contrast": {
         "answer": "yes",
@@ -176,10 +164,6 @@
       "bubble-map-map-job": {
         "answer": "yes",
         "evidence": "The finding concerns how much goes through the two eastern hubs."
-      },
-      "bubble-map-secondary": {
-        "answer": "n/a",
-        "evidence": "Terracotta is used for every circle."
       },
       "label-identifies-target": {
         "answer": "yes",
@@ -255,10 +239,6 @@
         "answer": "n/a",
         "evidence": "The outlined circles are mutually separate."
       },
-      "bubble-map-secondary": {
-        "answer": "n/a",
-        "evidence": "All bubbles share a blue fill."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "The light London line ends at its own marker."
@@ -270,14 +250,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "Both map and key labels read horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The map has only brief city names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The chart has no horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -337,10 +309,6 @@
         "answer": "yes",
         "evidence": "The finding names Hull and London as the eastern concentration."
       },
-      "bubble-map-secondary": {
-        "answer": "n/a",
-        "evidence": "The lavender-blue bubbles differ only in size."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Hull's right-hand leader identifies its circle."
@@ -364,10 +332,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "The separate key is for units and size, with names beside the marks."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "The map has no stack."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -446,10 +410,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "The locations are direct-labeled and the key calibrates bubble area."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "The only key is a bubble size key."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -777,6 +737,135 @@
           "rule": "label-long-category",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:6e8e37b53e43ec5315260f8bb4865178989e2fd63dd0bc4b2847a766ff759365",
+      "checklist": "sha256:cd7ea448541ef8063315485690c5b4c10d80f47d7a46723fe06bcc624d8e2df8",
+      "images": {
+        "clinical": "sha256:6bec4fd894c42e2caff4c373fc0969e1518d1c2adf663dab34cd9097cf024e26",
+        "consulting": "sha256:5917d6e9d0b98a2deff5f13f164f7542a5910154c75748601b7818b46c26f6e8",
+        "editorial": "sha256:e32854fb19ef40ff3078b9d069462344196acdc2b3fbeefb6c37137ce9c025bb",
+        "midnight": "sha256:9902e47909a3d53bac6df2ecc6d6b2f2baa3f1649dc36e35734d023572ea6f55",
+        "neutral": "sha256:b989edcd7183a5b978cda5f490c17d04d2d59575b03201cd3a4a1dff5a77ef25",
+        "technical": "sha256:f468e82d15a7649bb97fc9472778e5db8d953e1d0e061b04a94833e0ad04e255"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "bubble-map-overlap": {
+            "answer": "n/a",
+            "evidence": "All five bubble outlines are separated."
+          }
+        },
+        "consulting": {
+          "bubble-map-secondary": {
+            "answer": "n/a",
+            "evidence": "One hue is shared by all bubbles."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All five place labels are short city names."
+          }
+        },
+        "editorial": {
+          "bubble-map-secondary": {
+            "answer": "n/a",
+            "evidence": "Terracotta is used for every circle."
+          }
+        },
+        "midnight": {
+          "bubble-map-secondary": {
+            "answer": "n/a",
+            "evidence": "All bubbles share a blue fill."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The map has only brief city names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The chart has no horizontal bars."
+          }
+        },
+        "neutral": {
+          "bubble-map-secondary": {
+            "answer": "n/a",
+            "evidence": "The lavender-blue bubbles differ only in size."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "The map has no stack."
+          }
+        },
+        "technical": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "The only key is a bubble size key."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "bubble-map-overlap",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "bubble-map-secondary",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "bubble-map-secondary",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "bubble-map-secondary",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "bubble-map-secondary",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

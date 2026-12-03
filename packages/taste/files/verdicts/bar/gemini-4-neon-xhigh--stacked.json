@@ -74,10 +74,6 @@
         "answer": "n/a",
         "evidence": "No variance marks or change indicators appear on the clinical Titanic slide, which reports absolute survival headcounts."
       },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "This clinical slide is a horizontal stacked bar chart with no line curves or line-point labels."
-      },
       "value-label-negative-format": {
         "answer": "n/a",
         "evidence": "Every count on the clinical Titanic slide (118 to 885) is a positive integer; no negative values appear."
@@ -109,10 +105,6 @@
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The clinical subtitle specifies the population and breakdown ('People aboard the Titanic by ticket class or crew status and survival outcome') plus time period ('April 1912')."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The clinical Titanic slide is a general-audience historical statistics chart rather than an IBCS financial exhibit, with no corporate reporting unit or scenario."
       },
       "header-contrast": {
         "answer": "yes",
@@ -176,10 +168,6 @@
         "answer": "yes",
         "evidence": "Every consulting category name, inside count, exterior total, and Died/Survived series label sits strictly horizontally."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "None of the four consulting labels (First class, Second class, Third class, Crew) is very long, so no label shortening is applicable."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "All four neutral-gray class labels in the consulting stacked chart terminate at the exact shared right edge x=248."
@@ -195,14 +183,6 @@
       "value-label-exterior-column": {
         "answer": "n/a",
         "evidence": "No vertical columns exist on the consulting stacked slide; all marks are horizontal bars."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The consulting Titanic slide shows static April 1912 survival counts with no variance marks or delta labels."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line series or line points are present in this consulting stacked bar chart."
       },
       "value-label-negative-format": {
         "answer": "n/a",
@@ -235,10 +215,6 @@
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The consulting subtitle gives the measure and breakdown ('People aboard the Titanic by ticket class or crew status and survival outcome') and date ('April 1912')."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "This consulting-styled Titanic slide is a general-audience statistical exhibit rather than an IBCS financial exhibit with a reporting unit or scenario."
       },
       "header-contrast": {
         "answer": "yes",
@@ -362,10 +338,6 @@
         "answer": "yes",
         "evidence": "The warm-taupe subtitle identifies the people counted and grouping ('People aboard the Titanic by ticket class or crew status and survival outcome') and date ('April 1912')."
       },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The editorial Titanic exhibit is a general-audience historical chart rather than an IBCS corporate financial chart, with no reporting unit or financial scenario."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "On warm cream #fbf8f3, the #231f1c editorial headline reaches 15.44:1 and the #6b5d52 subtitle reaches 5.98:1, both exceeding 4.5:1."
@@ -444,17 +416,9 @@
         "answer": "yes",
         "evidence": "All four positive exterior totals (325, 285, 706, 885) sit immediately to the right of their midnight stacked bar ends; no negative bars exist."
       },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The midnight Titanic chart uses horizontal stacked bars with no vertical columns present."
-      },
       "value-label-variance": {
         "answer": "n/a",
         "evidence": "No variance marks or deviation pins appear on the midnight Titanic slide, which reports absolute 1912 headcounts."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The midnight Titanic chart is a stacked bar chart with no line curves or line-point labels."
       },
       "value-label-negative-format": {
         "answer": "n/a",
@@ -487,10 +451,6 @@
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The silver-blue subtitle provides the measure, shipboard scope, grouping ('People aboard the Titanic by ticket class or crew status and survival outcome'), and period ('April 1912')."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The midnight Titanic slide is a general-audience historical chart rather than an IBCS financial exhibit, containing no financial reporting unit or scenario."
       },
       "header-contrast": {
         "answer": "yes",
@@ -574,10 +534,6 @@
         "answer": "n/a",
         "evidence": "No vertical columns appear on the neutral Titanic slide, which encodes values exclusively with horizontal stacked bars."
       },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The neutral Titanic slide displays absolute 1912 headcounts with no variance bars or change indicators."
-      },
       "value-label-selective-line": {
         "answer": "n/a",
         "evidence": "This neutral slide is a stacked horizontal bar exhibit and has no line paths or line-point labels."
@@ -613,10 +569,6 @@
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The cool-gray subtitle specifies the population, shipboard scope, breakdown ('People aboard the Titanic by ticket class or crew status and survival outcome'), and date ('April 1912')."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The neutral Titanic slide is a general-audience historical statistics exhibit rather than an IBCS financial chart with a reporting unit or scenario."
       },
       "header-contrast": {
         "answer": "yes",
@@ -740,10 +692,6 @@
         "answer": "yes",
         "evidence": "The slate-blue technical subtitle states the count, scope, breakdown ('People aboard the Titanic by ticket class or crew status and survival outcome'), and time ('April 1912')."
       },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The technical Titanic slide is a general-audience historical statistics exhibit rather than an IBCS financial chart with a reporting unit or scenario."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Against #f8faff, the #151e32 technical title reaches 15.91:1 and the #46556e subtitle reaches 7.22:1, both far exceeding WCAG AA."
@@ -817,5 +765,166 @@
       "percentOverDelta": 0,
       "maxChannelDelta": 0
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:61603885ad76fb169f63ec8ef04e03af09abcd5d8c23e4eaffaef0413a8e4e99",
+      "checklist": "sha256:ef6b7f32ae93a606de8290eacbe2d4f95c1a266f4553d08bf0af72cbf73b61a4",
+      "images": {
+        "clinical": "sha256:eaf105e99d05a141e4a1c16dbd7aebdf22b491756d0e6421dd98dbaf62e9ae2d",
+        "consulting": "sha256:475713cc8613f9c89c7463fe62469333d2fe499a5c651fb5ec0279c78854f9ff",
+        "editorial": "sha256:ae4baffa59a69e254b92b6242cbdca1385367cbaaf8a4a45e3156d800ac572f6",
+        "midnight": "sha256:210fd18c61e65d049ac5be2f7a72d531ccbd204218a21905cc7b320385a26569",
+        "neutral": "sha256:c6160d6ecfa7c5234a7592ba111fabe89db208e16bb40114bcd023ffe07cb897",
+        "technical": "sha256:fd2d876af0980e2a543072ea6305adf25ae0516996012733a19d81980ff14489"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "None of the four consulting labels (First class, Second class, Third class, Crew) is very long, so no label shortening is applicable."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The consulting Titanic slide shows static April 1912 survival counts with no variance marks or delta labels."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line series or line points are present in this consulting stacked bar chart."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "This consulting-styled Titanic slide is a general-audience statistical exhibit rather than an IBCS financial exhibit with a reporting unit or scenario."
+          }
+        },
+        "midnight": {
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The midnight Titanic chart uses horizontal stacked bars with no vertical columns present."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The midnight Titanic chart is a stacked bar chart with no line curves or line-point labels."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The midnight Titanic slide is a general-audience historical chart rather than an IBCS financial exhibit, containing no financial reporting unit or scenario."
+          }
+        },
+        "neutral": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The neutral Titanic slide displays absolute 1912 headcounts with no variance bars or change indicators."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The neutral Titanic slide is a general-audience historical statistics exhibit rather than an IBCS financial chart with a reporting unit or scenario."
+          }
+        },
+        "clinical": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "This clinical slide is a horizontal stacked bar chart with no line curves or line-point labels."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The clinical Titanic slide is a general-audience historical statistics chart rather than an IBCS financial exhibit, with no corporate reporting unit or scenario."
+          }
+        },
+        "editorial": {
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The editorial Titanic exhibit is a general-audience historical chart rather than an IBCS corporate financial chart, with no reporting unit or financial scenario."
+          }
+        },
+        "technical": {
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The technical Titanic slide is a general-audience historical statistics exhibit rather than an IBCS financial chart with a reporting unit or scenario."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "clinical",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "consulting",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "editorial",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "midnight",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "neutral",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "technical",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        }
+      ]
+    }
+  ]
 }

@@ -95,10 +95,6 @@
         "answer": "yes",
         "evidence": "Both occurrences of 70% use the 60–79% blue."
       },
-      "heat-midpoint": {
-        "answer": "n/a",
-        "evidence": "The key moves in one direction from light to dark."
-      },
       "heat-values-readable": {
         "answer": "yes",
         "evidence": "All regions and age bands show exact percentages inside the grid."
@@ -279,10 +275,6 @@
         "answer": "yes",
         "evidence": "Every age and region header is unrotated."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All six region names and the age ranges fit on brief lines."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "Labels identify rows of cells."
@@ -329,10 +321,6 @@
         "answer": "yes",
         "evidence": "55% and 46% share the same 40–59% fill across the grid."
       },
-      "heat-midpoint": {
-        "answer": "n/a",
-        "evidence": "One blue ramp is used from low to high."
-      },
       "heat-values-readable": {
         "answer": "yes",
         "evidence": "All cell values appear as printed percentages."
@@ -344,10 +332,6 @@
       "heat-totals-apart": {
         "answer": "yes",
         "evidence": "The Overall column is outside the blue scale and uses bold text."
-      },
-      "heat-focus": {
-        "answer": "n/a",
-        "evidence": "The headline refers to every region rather than a subset."
       },
       "heat-size-limit": {
         "answer": "yes",
@@ -681,6 +665,69 @@
           "rule": "heat-focus",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:3f812cb260f4100dac5f959ec32e3548b9fe838883f09100b692469892e73082",
+      "checklist": "sha256:30c79ac40552d24c05e195f72c9247f4eb0e802666245ec8b0cf36f288a9d6dd",
+      "images": {
+        "clinical": "sha256:1c7a3fbc4a7eff9155237b927e2e7b288c9e487ab6ee3594ceab9fa6b1e40e89",
+        "consulting": "sha256:01e91cb2d8ae894889b8538b1fb4a653ad6231d436c958fc315158b76fcba05f",
+        "editorial": "sha256:9a6a298986fa6492a101865e78cf85a35eefc7e3b8535faab6ed5f29421d8571",
+        "midnight": "sha256:72b18b1be625eea90ab4a35609452468f248377a4e44e1d46dc6f16a27814746",
+        "neutral": "sha256:079efe0044714af32c4fe3bed81e19d5cf01394e1e350b85a63e154c911fde28",
+        "technical": "sha256:8d536404b53306ebf25164a24bb8797f1c3b452d4301c4e551d7a8d0353c15e0"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "heat-midpoint": {
+            "answer": "n/a",
+            "evidence": "The key moves in one direction from light to dark."
+          }
+        },
+        "neutral": {
+          "heat-midpoint": {
+            "answer": "n/a",
+            "evidence": "One blue ramp is used from low to high."
+          },
+          "heat-focus": {
+            "answer": "n/a",
+            "evidence": "The headline refers to every region rather than a subset."
+          }
+        },
+        "midnight": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All six region names and the age ranges fit on brief lines."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "heat-midpoint",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "heat-midpoint",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "heat-focus",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

@@ -99,10 +99,6 @@
         "answer": "yes",
         "evidence": "Chosen labels Shared service, which leads on 74."
       },
-      "ws-criteria-grouped": {
-        "answer": "n/a",
-        "evidence": "Four criteria need no groups."
-      },
       "ws-baseline-scored": {
         "answer": "yes",
         "evidence": "Current identifies the scored Keep in-house row."
@@ -328,10 +324,6 @@
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Each value has a criterion and option label."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The exhibit has no bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -1192,6 +1184,47 @@
           "rule": "value-label-contrast",
           "reasons": ["applicable-na"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:b31edd813585729bffe1f330031171091f973d946aafc9a8a1708e6e60624c32",
+      "checklist": "sha256:6b944ddff7e3b3147becde2346085c4455d369b728ff75c355bf8e21c77d0b00",
+      "images": {
+        "clinical": "sha256:10f6e415ec4e30653d318334bd12508f9177fa804e9711b6b51965d1f819cdb2",
+        "consulting": "sha256:7beb50dd933276c63c73faed7cafc92204a0cfdd5d1b8964f61e17b1451e89be",
+        "editorial": "sha256:3229dccafc82388945624e08e32d6f9a303dc132fe84ccc2cefb657725cbd581",
+        "midnight": "sha256:95527a1a46792e165b099ebcbfcb02b8e95a849880a3488a047f7be51a509386",
+        "neutral": "sha256:b3a1922456621ddc9d5163e5906472f67e4f0e7764ccb3ac51f166a979eb0689",
+        "technical": "sha256:bc33fb4f4e96df6a0650e59d93c96bb199332e3960882623578b3cf1c4dbf359"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "ws-criteria-grouped": {
+            "answer": "n/a",
+            "evidence": "Four criteria need no groups."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "ws-criteria-grouped",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

@@ -265,10 +265,6 @@
         "answer": "yes",
         "evidence": "The title and boxes use the same customer and order vocabulary."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The drawing contains no horizontal value bars."
-      },
       "label-new-abbreviations": {
         "answer": "yes",
         "evidence": "All three key-role codes are defined beneath the boxes."
@@ -674,6 +670,35 @@
           "rule": "label-bar-category-alignment",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:b74aa883b3acf1df52e81220a5a5c658a065b06d7813580017b69542b2480df5",
+      "checklist": "sha256:009190e8c97a42a31192f9478baece7d653cc5fd3537938f1ff4ebd053e109a6",
+      "images": {
+        "clinical": "sha256:915b35a92b0056aeee80d2a104a73262dc5fe4358612a84101f33f66d34f3fee",
+        "consulting": "sha256:cc928bf1e45e6c8791875f0343cbee8ca8a9d46c6a52af144f9a02c01cd8dbdb",
+        "editorial": "sha256:675a1cb6b12e5d4d3a177de3a66eefd9c51b5f94bb268d906b6604966b928840",
+        "midnight": "sha256:6481c6d486a90cd8e06673ddeef12fdef1406f697cb74e53feb186d6cdaa8239",
+        "neutral": "sha256:2c7ec41c39a258c7a256a849e449f666f8aeb3539c9cf4f15171ab8d9ab31215",
+        "technical": "sha256:b19c628c7d5060e9910a1cae455d2c9c3704e2a1dba724030575332cf9c885b0"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The drawing contains no horizontal value bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

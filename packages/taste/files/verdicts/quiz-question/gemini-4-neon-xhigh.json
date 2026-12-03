@@ -10,10 +10,10 @@
   "images": {
     "clinical": "sha256:cf8c6e7943da75e998887b72d8e8bdca8441bba4cb6765cd08f8a59ef22235f9",
     "consulting": "sha256:ad91752479e05989d228653ecfa8892edebdecaa15bfe8df76f01d9719c75c58",
-    "midnight": "sha256:f6440575cba4fc64322fd87cf4aea854bc2988dcf43f3071319fa31ae1d8ba14",
-    "technical": "sha256:8f96ddb8dd3f3dacfcd270d20246c06abb329a8a3a5b590e7f15736fa020930f",
     "editorial": "sha256:1258083f5e54cabb66c85d31581006adb681e35a44a2ea71115300b07441d207",
-    "neutral": "sha256:6612d72cc3cf593212b0f240dcb1053a747981b95ce7666103e936c6dcae934c"
+    "midnight": "sha256:f6440575cba4fc64322fd87cf4aea854bc2988dcf43f3071319fa31ae1d8ba14",
+    "neutral": "sha256:6612d72cc3cf593212b0f240dcb1053a747981b95ce7666103e936c6dcae934c",
+    "technical": "sha256:8f96ddb8dd3f3dacfcd270d20246c06abb329a8a3a5b590e7f15736fa020930f"
   },
   "answers": {
     "clinical": {
@@ -28,6 +28,10 @@
       "list-item-icon-consistency": {
         "answer": "n/a",
         "evidence": "No icons appear on the list items; plain muted uppercase letters A. through D. prefix the four dollar choices ($64, $96, $100, $120) directly on an unboxed white canvas."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not an ordered list: cool slate-grey letters A., B., C., and D. act as keyed multiple-choice tags next to $64, $96, $100, and $120 under the dark charcoal humanist-sans jacket question, naming choices rather than ranking them."
       }
     },
     "consulting": {
@@ -56,6 +60,14 @@
       "list-item-icon-consistency": {
         "answer": "n/a",
         "evidence": "No icons appear beside any option; on the warm cream background under a high-contrast serif question, sans-serif choices rely strictly on warm-grey letters A. through D."
+      },
+      "quiz-question-negative": {
+        "answer": "n/a",
+        "evidence": "No negative word such as NOT or EXCEPT in the stem: the bold serif prompt on warm ivory paper asks affirmatively 'After a 20% discount, a jacket costs $80. What was its original price?'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not an ordered list (markers are keyed answer identifiers, not a sequence or ranking): muted brown sans letters A. through D. label the four price options ($64, $96, $100, $120) below the bold serif stem."
       }
     },
     "midnight": {
@@ -84,6 +96,14 @@
       "list-item-icon-consistency": {
         "answer": "n/a",
         "evidence": "No icons mark the list items; heavy neo-grotesque pricing choices ($64, $96, $100, $120) are introduced purely by neutral grey uppercase letters A. through D. surrounded by ample white margin."
+      },
+      "quiz-question-negative": {
+        "answer": "n/a",
+        "evidence": "No negative wording appears in the question: the black sans-serif two-line prompt asks straight out for the pre-discount price of an $80 jacket marked down by 20%, with no NOT or EXCEPT qualifier."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not an ordered list: on a plain white slide beneath the bold black sans-serif jacket-discount question, keyed mid-grey letter prefixes A., B., C., and D. identify four standalone price choices ($64, $96, $100, $120) so a reader can answer by letter."
       }
     },
     "technical": {

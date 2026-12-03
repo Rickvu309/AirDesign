@@ -1,0 +1,46 @@
+{
+  "block": "share-box",
+  "definition": "sha256:8f55ae55a33140125ea5690ccfa8e315cf4de27f4aea4e3394f0cee0a2e94b38",
+  "checklist": "sha256:06423548cab91639a0e2b6a18144a4e8401c8a86460a9a0167f218ef69fa1e1c",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "editorial": "sha256:e97b5a67f223c4ecda8e5409de53ea7e90b435d7d8ca9bb7b7f786d82df5b97a",
+    "technical": "sha256:dfee0d5086e012883f0dd334e506cd022bb947dca335928f783ac3b95b11219e",
+    "neutral": "sha256:6eacb6901dfbc98928c8c46e24c6b1dbf3591e615b3c2552974d3d56c6ffc7b4",
+    "consulting": "sha256:4b91d45f3dae22daeda7aa1f8981ee418ab9480eca1d29e10a22735add8ff9b8"
+  },
+  "answers": {
+    "consulting": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the graphic is a single full-width proportional share strip (25% blue, 75% light grey) whose two captions (\"Our share: 25%, $5M\" and \"Addressable market: $20M\") sit underneath the bar rather than to the left of multiple bars."
+      }
+    },
+    "editorial": {
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle is present: the slide places only a single-line serif headline (\"We serve a quarter of the $20M addressable market\") directly above the 25% rust-brown share bar, with bottom captions \"Our share: 25%, $5M\" and \"Addressable market: $20M\"."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name appears: the two bottom captions (\"Our share: 25%, $5M\" on the left and \"Addressable market: $20M\" on the right) are short phrases separated by broad whitespace under the single share bar."
+      }
+    },
+    "neutral": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name occurs on this share box: only two compact labels—\"Our share\" and \"Addressable market\"—sit at opposite corners beneath the horizontal bar, with more than half the bar width empty between them."
+      }
+    },
+    "technical": {
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle exists beneath the headline: the technical sans title sits directly atop the proportional blue-and-grey bar with no secondary context line above the graphic, leaving only the two foot captions ($5M share and $20M market)."
+      }
+    }
+  }
+}

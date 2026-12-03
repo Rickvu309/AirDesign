@@ -8,13 +8,35 @@
   },
   "date": "2026-12-03",
   "images": {
-    "editorial": "sha256:cfca782a33ea6e695fd3c6e333b7a087bed8ea19415207dbaa2485cfee57e47d"
+    "editorial": "sha256:cfca782a33ea6e695fd3c6e333b7a087bed8ea19415207dbaa2485cfee57e47d",
+    "technical": "sha256:cf8760bf16254bcfc6ec0835b26614c0f5b8be7870f86059f86b187d0acd49a0",
+    "neutral": "sha256:f42ef7706d84df69935b90a628114afaa040c90802dcdd792604d1b8a8388392"
   },
   "answers": {
     "editorial": {
       "plan-status-defined": {
         "answer": "n/a",
         "evidence": "No status column: the cream editorial table contains only three columns (Action, Owner, and Due, 2027) for four Benelux launch tasks."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: this warm-cream slide renders a three-column text action table ('Action', 'Owner', 'Due, 2027') with four bold Benelux launch tasks assigned to Jonas, Ana, and Lea across January–February."
+      }
+    },
+    "neutral": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars or adjacent bar category labels: on a crisp white ground, a ruled three-column schedule lists four bold Inter-set actions ('Sign the two Benelux staffing agencies' through 'Bring the launch plan to the board') beside owner names and due dates."
+      }
+    },
+    "technical": {
+      "plan-status-defined": {
+        "answer": "n/a",
+        "evidence": "No status column is shown: the pale cool-tinted table contains only three columns—'Action', 'Owner', and 'Due, 2027'—covering four Benelux launch actions with no status tags, colors, or progress labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: there are no bars or chart graphics on the slide, only a three-column geometric-sans action table pairing four bold tasks with Jonas, Ana, and Lea and 15 Jan–26 Feb deadlines."
       }
     }
   }

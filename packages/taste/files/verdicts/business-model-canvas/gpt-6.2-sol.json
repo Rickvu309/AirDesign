@@ -49,10 +49,6 @@
         "answer": "yes",
         "evidence": "Entries within cells use noun phrases, as in Repairs and Inspections."
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "The bullet entries name options and resources without a ranking or sequence."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "All cell entries, including Mechanics and Vans, have dot bullets."
@@ -799,6 +795,35 @@
           "rule": "list-item-numbering",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:040670ecf2a54a446f1efd68d326e0cf653a91ffc3a6ee7efd8436fd7eddebb5",
+      "checklist": "sha256:71ff2e011fd0854ffc6a9026b79f8dc287f26b5e7b0b0a3d4f818dd9c6506eb6",
+      "images": {
+        "clinical": "sha256:b26835a5cbab75f07432c6118042d8c441b7d19566e2cd4efefe8c8e53e827b4",
+        "consulting": "sha256:acb8aa73ba50e898240672adea5017802dd39cde210b2fb4507e6f5e20daf8a0",
+        "editorial": "sha256:01f19c361a4c5c31d529d19b9d2716f7433cd1494459e5a0e37c197867f417de",
+        "midnight": "sha256:bfd346e290971b55af79fe6cf54f111c494e88557ab530db612523f05e0e8604",
+        "neutral": "sha256:968048ef17034f55d9160dabcd0fba53787fe2a6990faad06911de302313852f",
+        "technical": "sha256:3fc2004321f7fda44d5eda918bc77e896870430ce21a73c55935700e3d853ea2"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "The bullet entries name options and resources without a ranking or sequence."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

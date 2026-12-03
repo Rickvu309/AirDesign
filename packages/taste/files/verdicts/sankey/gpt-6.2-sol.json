@@ -49,10 +49,6 @@
         "answer": "yes",
         "evidence": "The stage titles and endpoint labels read left to right on horizontal baselines."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The longest endpoint name, Passengers who survived, fits on one line without compression."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The labels sit over Sankey endpoints and there is no horizontal bar chart."
@@ -127,10 +123,6 @@
         "answer": "yes",
         "evidence": "Origin, outcome and stage text all read horizontally."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All four outcome names fit on single lines with their counts."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The rectangular ends are parts of the Sankey, with no standalone horizontal bars."
@@ -204,14 +196,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "Both stage labels and all six endpoint labels are set horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Even Passengers who survived fits comfortably in one line with its count."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "This is a ribbon diagram without horizontal bar categories."
       },
       "label-contrast": {
         "answer": "yes",
@@ -360,14 +344,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "The stage headings and the six endpoint labels lie on horizontal baselines."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The endpoint labels use short phrases that each fit on one line."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The exhibit labels two Sankey stages without a horizontal bar chart."
       },
       "label-contrast": {
         "answer": "yes",
@@ -1100,6 +1076,91 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:68ea1af81eef0a501170cbecfe6daa4415ff823d4250a1b13f4fde2804498f37",
+      "checklist": "sha256:bfe856f9c96b354bfdd787a1f43a0a47d949510905784ba4237268e31cffee03",
+      "images": {
+        "clinical": "sha256:151d400b661a92d800be2401b71fe3328b0b41dbec00bad009166a2726102393",
+        "consulting": "sha256:adb9f561cc6613742115f20d765db110295518942322093ad8f53256ba53b3b8",
+        "editorial": "sha256:63ee477202c9831675df01e34b982bb675757c80a263b182bacea1f9ce90c0c7",
+        "midnight": "sha256:844641ef656c6be85246c72ab63bb8a709ea9654f54d61b205e4921209de416b",
+        "neutral": "sha256:125a3bca829c2b00d3d49d2314ecbe0c7d7a27b6cdcc189a0f48dd05fd03e8e0",
+        "technical": "sha256:da97f06818d1e711e4d038967b85f5a476a17c0692348c36bdaeac68fc08cec5"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The longest endpoint name, Passengers who survived, fits on one line without compression."
+          }
+        },
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All four outcome names fit on single lines with their counts."
+          }
+        },
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Even Passengers who survived fits comfortably in one line with its count."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "This is a ribbon diagram without horizontal bar categories."
+          }
+        },
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The endpoint labels use short phrases that each fit on one line."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The exhibit labels two Sankey stages without a horizontal bar chart."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
     }
   ]
 }

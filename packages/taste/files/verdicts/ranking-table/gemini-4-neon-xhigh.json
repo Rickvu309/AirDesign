@@ -1,0 +1,50 @@
+{
+  "block": "ranking-table",
+  "definition": "sha256:43de92829828f4e00d4b5c4bbff05530e39bb53904c9045af5d3267ad81e889d",
+  "checklist": "sha256:a33e7d2dcf7ae63526b4c01ab5d4ad4a6d2fd29bcbae0ef3ea8c4d24184d5e5f",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:3415bb8b8f500a9c5d53ad61977c0ba30be79bcb7042326a4d774361f5bc56e7",
+    "consulting": "sha256:a0629f06844c867db5a20286f58e1ee0ac348cc906096cf187629fa323dde84f",
+    "midnight": "sha256:ad4ef98641bc62ee9b4453c94d0b5f5e0383e59af1b8acf44fe0118edc200cfb",
+    "editorial": "sha256:948ca3719466d612b16ae8903051e19ce9adf69dd8992020a9ae5b3804fca73e"
+  },
+  "answers": {
+    "clinical": {
+      "rt-uncertainty": {
+        "answer": "n/a",
+        "evidence": "No estimated measure in the header: the ranking metric is reported accounting revenue ('Net sales 2025, £M', ranging from 48.2 for Leeds Briggate to 27.1 for Edinburgh Princes) alongside 'Places since 2024', not a survey score, rate, or index."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the block renders a plain four-column ranking table (Rank, Store, Net sales 2025, £M, Places since 2024) for eight UK stores with right-aligned figures and triangle rank-change markers."
+      }
+    },
+    "consulting": {
+      "rt-uncertainty": {
+        "answer": "n/a",
+        "evidence": "Absent estimated measure in the header: stores are ordered by recorded 2025 net sales in £M (48.2 at rank 1 down to 27.1 at rank 8) with year-over-year place changes such as New for Bristol Cabot and ▼ 2 for Birmingham Bullring and Liverpool One, rather than a statistical estimate."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Absent horizontal bars: store names including Manchester Arndale, Glasgow Buchanan, and Bristol Cabot sit in a text table column separated by thin horizontal rules from numeric sales totals and directional rank indicators."
+      }
+    },
+    "editorial": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars appear in this block: values for the eight ranked stores (from 48.2 £M at rank 1 to 27.1 £M at rank 8, with Bristol Cabot marked New) are shown strictly as tabular numbers and movement glyphs without embedded bar graphics."
+      }
+    },
+    "midnight": {
+      "rt-uncertainty": {
+        "answer": "n/a",
+        "evidence": "No estimated measure appears in the column headers: the leaderboard ranks eight retail stores by actual financial totals ('Net sales 2025, £M', spanning 48.2 down to 27.1 with Cardiff Queen Street at 29.8) plus rank movement since 2024, not a sampled score or index."
+      }
+    }
+  }
+}

@@ -241,10 +241,6 @@
         "answer": "yes",
         "evidence": "Line identities are explicit in the rows. The small aside explains the unfamiliar status icon."
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "The trends are lines in separate rows with no stack."
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The alert key appears as a standalone icon and words without an enclosing border."
@@ -306,10 +302,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The key explains misses using the same ‘target’ term as the heading."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The visuals are line charts without horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -412,10 +404,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "The lines are identified by their measure rows and the status alone receives a key."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "The table has no stacked marks."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -670,6 +658,59 @@
           "rule": "legend-stack-order",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:214143dfe291d7ecef96d8e620073dd619ce126d58265969d7385aed2ac6bf0c",
+      "checklist": "sha256:cbee8802bc6bd92278b03dde5949af1bfc3502655601e3a4affdafcd1773446c",
+      "images": {
+        "clinical": "sha256:e79362088c3cdd41811c613ee514932b23797eb13832eaec228382c01174b754",
+        "consulting": "sha256:c7cfbee7fe29f848eb5f03e15657d0654958af321e04bf438edd6b563fe1276a",
+        "editorial": "sha256:4d4c3d0dd1111de23913039936ad5a164067ac843bf27a5b2f2cd075260c0258",
+        "midnight": "sha256:66d73b669b06eb1b4d00edcea856388f76ff8a71938960a7561b1ac73579fb79",
+        "neutral": "sha256:22971e15773e5c02bcf7d520b7b88eceb7b3b46f2b58a4fa356f542b5eb7dacb",
+        "technical": "sha256:5cb608389ac13ec85f2f5809000a8baccecdc97e2566f18d602400b36268912a"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The visuals are line charts without horizontal bars."
+          }
+        },
+        "editorial": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "The trends are lines in separate rows with no stack."
+          }
+        },
+        "neutral": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "The table has no stacked marks."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

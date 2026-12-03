@@ -1,0 +1,50 @@
+{
+  "block": "gauge",
+  "definition": "sha256:4b0dafea04e82c3fa151285faaea7dc0b05fa59efb5d6ff813c5f3588b620646",
+  "checklist": "sha256:16124244e85ed21beff1d8000c9ff2354287ec2be7a9ce40abbf0c5a30811d6e",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "midnight": "sha256:d09bb6af523f6ffb1858a9e44eedbfc585c072031a6822e27f3f8cfdd5b2a801",
+    "technical": "sha256:4fc3151e3df0bece28cf82626e246cfba5948c46e13591903009031caacd79b3",
+    "consulting": "sha256:690a6270f1455d0ab6211f411e6428b4d44f3912fe49b55ef453a787bdbd534f",
+    "editorial": "sha256:063232409b709a893083b7ebf82a8de85f121119d064389d2af81a7ad4a2fa24"
+  },
+  "answers": {
+    "consulting": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the dial contains no category axis at all, showing only '48.2%', 'Target 50.9%', '0.0%', and '100.0%' below the Buckinghamshire recycling title."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the slide holds one half-circle dial with a serif '48.2%' central readout for Buckinghamshire recycling rather than a horizontal bar series."
+      }
+    },
+    "editorial": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: instead of bars with side labels, this layout plots a 180-degree progress arc ending 2.7 points shy of its top-center target tick."
+      }
+    },
+    "midnight": {
+      "gauge-bands": {
+        "answer": "n/a",
+        "evidence": "No poor, fair and good bands: the semicircular arc pairs one uniform empty track with a single value fill to 48.2% and a thin radial tick at the 50.9% target between 0.0% and 100.0%."
+      }
+    },
+    "technical": {
+      "gauge-bands": {
+        "answer": "n/a",
+        "evidence": "No poor, fair and good bands: the recycling-rate dial shows only a solid progress arc up to 48.2% inside an undivided track plus a vertical target needle at 50.9%, with no qualitative performance zones."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the graphic is a single semicircular gauge displaying a centered '48.2%' figure, 'Target 50.9%' beneath it, and '0.0%' / '100.0%' at the arc tips."
+      }
+    }
+  }
+}

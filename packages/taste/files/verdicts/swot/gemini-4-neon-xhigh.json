@@ -10,8 +10,10 @@
   "images": {
     "clinical": "sha256:5beaee3fd864a004420bea4c110689a25187c74d1fa3b6016a0b812027cecc5d",
     "editorial": "sha256:a39b047cd0cb621c446716a2e4611a7e685151f9f9fec7612c428ace1ba55845",
+    "neutral": "sha256:171df94653c2f484bf9c3361f1ec22a482e739973de07a899661424a0f91fab0",
     "technical": "sha256:5bf76de4696e484931fc1b3e10901aec3b56f6bd62d74a4d3155ca924427f3eb",
-    "neutral": "sha256:171df94653c2f484bf9c3361f1ec22a482e739973de07a899661424a0f91fab0"
+    "consulting": "sha256:35f418cf2f78b57f052935377d57407be700f97c52bc284cdf9897b0160a8479",
+    "midnight": "sha256:5198add8d3d27e0fe878d414f06d7d4bd7e41bed23f1db514bc0f54f773c1d4a"
   },
   "answers": {
     "clinical": {
@@ -24,10 +26,26 @@
         "evidence": "No icon-led list is used: every entry inside Strengths, Weaknesses, Opportunities and Threats (for example 'Own fleet of 240 trucks' and 'Diesel up 18% this year') starts with a plain solid dot bullet rather than an icon."
       }
     },
+    "consulting": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered items: the 'Westport Haulage, FY26' 2x2 matrix groups independent, unranked SWOT factors using plain bullets, such as 'Lowest cost per mile', 'Own fleet of 240 trucks', and 'On-time delivery at 92%' under Strengths."
+      }
+    },
     "editorial": {
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "On the warm cream editorial SWOT grid with burnt-orange kicker and sand-shaded quadrant headers, every one of the 12 bulleted points across Strengths, Weaknesses, Opportunities, and Threats terminates cleanly without trailing semicolons, commas, or conjunctions."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered items: each of the four sharp-cornered SWOT cards lists three parallel bulleted observations with no ranking or sequence, for instance Weaknesses ('One client, 34% of sales', 'No tracking after pickup', 'Driver turnover at 28%')."
+      }
+    },
+    "midnight": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered items: the four rounded dark-mode SWOT panels collect non-sequential strategic facts—such as Opportunities ('Port volume up 6% a year', 'Two rivals up for sale', 'Grants for new trucks')—as unordered bullet points."
       }
     },
     "neutral": {
@@ -44,6 +62,10 @@
       "list-item-icon-consistency": {
         "answer": "n/a",
         "evidence": "No icons appear on list items: the four SWOT cards under 'Westport Haulage, FY26' prefix all twelve entries (such as 'Lowest cost per mile' and 'A 7,000-driver shortage') with standard plain circular bullet dots."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered items: all four quadrants ('Strengths', 'Weaknesses', 'Opportunities', 'Threats') present unordered sets of three standalone haulage indicators, including Threats ('Diesel up 18% this year', 'A national rival nearby', 'A 7,000-driver shortage'), with no numbered sequence or priority rank."
       }
     }
   }

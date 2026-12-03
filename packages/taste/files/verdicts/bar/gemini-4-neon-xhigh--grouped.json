@@ -54,10 +54,6 @@
         "answer": "n/a",
         "evidence": "No variance bars, pins, or delta marks appear on the clinical slide, which presents absolute 1973 arrest rates per 100,000 residents."
       },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The clinical exhibit is a horizontal grouped bar chart with no line paths or plotted line data points."
-      },
       "value-label-negative-format": {
         "answer": "n/a",
         "evidence": "All eight arrest rates shown on the clinical slide range from 9.0 to 46.0 and are positive, so no negative values are present to check formatting."
@@ -113,10 +109,6 @@
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The clinical subtitle 'Murder and rape arrests in four US states, 1973, per 100,000 residents' states the measure and rate unit, geographic scope, and year."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The clinical slide is a general-audience ONS-style public crime chart rather than an IBCS financial exhibit, with no corporate reporting unit or budget/actual scenario."
       },
       "header-contrast": {
         "answer": "yes",
@@ -244,10 +236,6 @@
         "answer": "yes",
         "evidence": "Directly under the title, the consulting subtitle specifies the measure and unit ('Murder and rape arrests ... per 100,000 residents'), coverage ('four US states'), and period ('1973')."
       },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Despite the consulting typography, the exhibit is a general-audience statistical crime chart rather than an IBCS financial statement with a reporting entity or scenario."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The #051c2c consulting headline (17.37:1) and #656565 subtitle (5.83:1) against white #ffffff both exceed the 4.5:1 WCAG AA requirement."
@@ -290,10 +278,6 @@
         "answer": "yes",
         "evidence": "Between adjacent editorial state clusters the gaps measure 43-44 px, visibly wider than a single 37-38 px bar."
       },
-      "bar-stack-meaning": {
-        "answer": "n/a",
-        "evidence": "No part-to-whole stacked bars or row sums exist on the editorial slide, which pairs separate Rape and Murder bars per state."
-      },
       "bar-stack-shared-edge": {
         "answer": "n/a",
         "evidence": "Because the editorial slide uses grouped horizontal bars rather than stacks, there is no stacked component edge to position."
@@ -314,17 +298,9 @@
         "answer": "n/a",
         "evidence": "No variance markers or change pins are present on the editorial slide, which plots level arrest rates for 1973."
       },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line series or line-chart point labels appear in this editorial grouped bar chart."
-      },
       "value-label-negative-format": {
         "answer": "n/a",
         "evidence": "Every value displayed on the warm-cream editorial slide is positive (9.0 to 46.0), so no negative number formatting can be assessed."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The editorial slide is a general-audience ONS-style chart rather than an IBCS exhibit, and none of its eight small rate values (9.0-46.0) is a long number needing scaling."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -373,10 +349,6 @@
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The warm-taupe subtitle identifies arrests per 100,000 residents (measure and unit), four US states (geography), and 1973 (time period)."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The editorial exhibit is a public statistical chart about 1973 state crime rates rather than an IBCS business report with a financial reporting unit or scenario."
       },
       "header-contrast": {
         "answer": "yes",
@@ -444,10 +416,6 @@
         "answer": "n/a",
         "evidence": "No variance pins or deviation bars are drawn on the midnight slide, which depicts absolute 1973 arrest rates."
       },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The midnight chart is a grouped bar exhibit with no line series or line points."
-      },
       "value-label-negative-format": {
         "answer": "n/a",
         "evidence": "Every displayed rate on the midnight slide (9.0 to 46.0) is positive; no negative values appear to evaluate sign formatting."
@@ -503,10 +471,6 @@
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The silver-blue subtitle identifies the measure and rate unit ('Murder and rape arrests ... per 100,000 residents'), geography ('four US states'), and year ('1973')."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The midnight slide is a general-audience statistical crime chart rather than an IBCS financial exhibit, lacking any corporate reporting unit or scenario."
       },
       "header-contrast": {
         "answer": "yes",
@@ -574,10 +538,6 @@
         "answer": "n/a",
         "evidence": "There are no variance bars or delta markers on the neutral slide, which displays standalone 1973 arrest rates."
       },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The neutral exhibit is a grouped horizontal bar chart with no lines or line data points."
-      },
       "value-label-negative-format": {
         "answer": "n/a",
         "evidence": "All eight values on the neutral slide are positive rates from 9.0 to 46.0, so no negative values exist to test formatting consistency."
@@ -601,10 +561,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "Every state label, series tag, and numeric value on the neutral slide is strictly horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All four state names in the neutral layout (Nevada, California, Florida, North Carolina) are short and fit cleanly on one line without needing shortening."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
@@ -633,10 +589,6 @@
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The neutral subtitle clearly states the measure and rate unit ('Murder and rape arrests ... per 100,000 residents'), geography ('four US states'), and time period ('1973')."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The neutral slide is a general-audience statistical crime chart rather than an IBCS financial exhibit, with no financial reporting unit or scenario."
       },
       "header-contrast": {
         "answer": "yes",
@@ -704,10 +656,6 @@
         "answer": "n/a",
         "evidence": "No variance bars or deviation markers appear on the technical slide, which displays 1973 absolute arrest rates."
       },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "This technical slide is a grouped horizontal bar chart without any line marks or plotted line points."
-      },
       "value-label-negative-format": {
         "answer": "n/a",
         "evidence": "All eight rates shown on the technical slide are positive (9.0 to 46.0); no negative values exist to check formatting."
@@ -763,10 +711,6 @@
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The slate-blue technical subtitle specifies the measure and rate unit ('Murder and rape arrests ... per 100,000 residents'), coverage ('four US states'), and year ('1973')."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The technical slide is a general-audience crime statistics chart rather than an IBCS financial report with a reporting unit or scenario."
       },
       "header-contrast": {
         "answer": "yes",
@@ -841,5 +785,176 @@
       "percentOverDelta": 0,
       "maxChannelDelta": 0
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:b98ec67a7b8f705ad1e8cfabfc97c39cbe16e100929e0d8657b4ab644b6e8a28",
+      "checklist": "sha256:44d885ef2ad6a38fb7e7eee0617bee61f71a40ad2eb1f2366270e067c37ee5d9",
+      "images": {
+        "clinical": "sha256:1db78f0f1b5cabe55833f6e78f007ae110329ca050ebded92331275193971fc1",
+        "consulting": "sha256:8217fd147f23f504704f44a7bd8229fdb1f84d8050f04fae71fc5b225b6ff5e3",
+        "editorial": "sha256:311ae5c6ee68a961bbe514a244df4384c6f4126a5f92afbabf3d3e7aa925a18d",
+        "midnight": "sha256:8a3ae5c630fa1ed42ef6504190535af54ba74811dd2e468608f3fa7e4441e5cb",
+        "neutral": "sha256:461e1f2bc05fa62ca982f756c999b6737ff4dc8494b5432e798b12eaa7c34294",
+        "technical": "sha256:58cbfc1af283eadebc09af7a1abe5fc012b9d0d0dae83f7f40bcb16d517c5731"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "bar-stack-meaning": {
+            "answer": "n/a",
+            "evidence": "No part-to-whole stacked bars or row sums exist on the editorial slide, which pairs separate Rape and Murder bars per state."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line series or line-chart point labels appear in this editorial grouped bar chart."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The editorial slide is a general-audience ONS-style chart rather than an IBCS exhibit, and none of its eight small rate values (9.0-46.0) is a long number needing scaling."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The editorial exhibit is a public statistical chart about 1973 state crime rates rather than an IBCS business report with a financial reporting unit or scenario."
+          }
+        },
+        "clinical": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The clinical exhibit is a horizontal grouped bar chart with no line paths or plotted line data points."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The clinical slide is a general-audience ONS-style public crime chart rather than an IBCS financial exhibit, with no corporate reporting unit or budget/actual scenario."
+          }
+        },
+        "midnight": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The midnight chart is a grouped bar exhibit with no line series or line points."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The midnight slide is a general-audience statistical crime chart rather than an IBCS financial exhibit, lacking any corporate reporting unit or scenario."
+          }
+        },
+        "neutral": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The neutral exhibit is a grouped horizontal bar chart with no lines or line data points."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All four state names in the neutral layout (Nevada, California, Florida, North Carolina) are short and fit cleanly on one line without needing shortening."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The neutral slide is a general-audience statistical crime chart rather than an IBCS financial exhibit, with no financial reporting unit or scenario."
+          }
+        },
+        "technical": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "This technical slide is a grouped horizontal bar chart without any line marks or plotted line points."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The technical slide is a general-audience crime statistics chart rather than an IBCS financial report with a reporting unit or scenario."
+          }
+        },
+        "consulting": {
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Despite the consulting typography, the exhibit is a general-audience statistical crime chart rather than an IBCS financial statement with a reporting entity or scenario."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "bar-stack-meaning",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "clinical",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "consulting",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "editorial",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "midnight",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "neutral",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "technical",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        }
+      ]
+    }
+  ]
 }

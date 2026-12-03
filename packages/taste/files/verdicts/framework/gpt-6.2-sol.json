@@ -261,10 +261,6 @@
         "answer": "yes",
         "evidence": "The category findings address heat pump demand directly, including installation cost and homeowners’ concerns."
       },
-      "framework-cross-cutting-apart": {
-        "answer": "n/a",
-        "evidence": "None of the six PESTLE factors is shown as a foundation for the others."
-      },
       "framework-parallel-content": {
         "answer": "yes",
         "evidence": "The same sequence of category title and two findings repeats across the six cards."
@@ -276,10 +272,6 @@
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "All the entries are statements, such as the two Technological bullets about units and home radiators."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "These pairs read as independent observations without a stated process or ranking."
       },
       "list-item-unordered": {
         "answer": "yes",
@@ -561,6 +553,45 @@
           "rule": "list-item-numbering",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:5a60f94af9314fcf684e7759f98e5b363f17f7b6e884421c0dc2a97eb1f0de86",
+      "checklist": "sha256:2ceccc54701de8f0c2267e3ec16c94f4ad1f4b1c73af7782112239f5555516b8",
+      "images": {
+        "clinical": "sha256:a9166a0fd3fe46bacf0202233188bb870402d4d70535abaa365f3644b7b72b87",
+        "consulting": "sha256:78b98c516a16c382e721982e3334d586433da28c46bdb6e91a65c45f7eaba40e",
+        "editorial": "sha256:c4d3ecee5a8587c4a8d802b75235961285944808e2096378f33cb4831e459df3",
+        "midnight": "sha256:38ad0e5982e826206018957e918452129063edc2acf674c4917b6ef3e3e5f6b6",
+        "neutral": "sha256:8e5b1c8105b26133d4d7938c6827c42600b3dcd574a312471b4cbb29dfa24ef5",
+        "technical": "sha256:576bb12e9462bff90735960df129f7227bbafdd8afa4c9fe6e3b7dfe80f70c7f"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "neutral": {
+          "framework-cross-cutting-apart": {
+            "answer": "n/a",
+            "evidence": "None of the six PESTLE factors is shown as a foundation for the others."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "These pairs read as independent observations without a stated process or ranking."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "neutral",
+          "rule": "framework-cross-cutting-apart",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

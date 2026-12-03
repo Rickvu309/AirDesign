@@ -111,10 +111,6 @@
         "answer": "yes",
         "evidence": "The key spells out the four states in everyday words."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The marks are circles with no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Gray headers and navy names contrast on white or gray."
@@ -888,6 +884,35 @@
           "rule": "legend-stack-order",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:d696a35165fc17aacbbf53def4aa9ba22ab8d05db3155036205bef8d7353bd03",
+      "checklist": "sha256:eeb09c245a593acd9253c44d11431bf3669b5b74eb88c184273fcc69c0a2c2d0",
+      "images": {
+        "clinical": "sha256:01b1024e2fb9bd39b02c8f1ae08f69dfca311a6c8ae2a20d17f9d775671f4a58",
+        "consulting": "sha256:6d1f3b990c610f40859b946448d73c3b17fc7c1faae0ceab2abd745ce463b3d2",
+        "editorial": "sha256:b00d715a30afc0e47fe5cb4c55f70a1585f4326c506486b673027f099e48a2c5",
+        "midnight": "sha256:525cac58fee79b1967dac09b6be8c2a3220a82b6b2976a4d47dd962903593296",
+        "neutral": "sha256:008e1404943feab6aaf68584676775fd7e8374f897dad9649529e9348b0b1735",
+        "technical": "sha256:4b48aea093ccf27eab1d9c021da0c98bb28226f9afaa76e590c8e02cdbcdf9cf"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The marks are circles with no horizontal bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

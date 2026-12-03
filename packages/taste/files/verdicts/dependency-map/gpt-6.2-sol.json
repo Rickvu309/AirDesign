@@ -159,10 +159,6 @@
         "answer": "yes",
         "evidence": "A light arrowhead points at Identity service and the other points at Key store on the lower connector."
       },
-      "dependency-map-boundaries": {
-        "answer": "yes",
-        "evidence": "Only item boxes are drawn and there is no layer enclosure."
-      },
       "dependency-map-transitive": {
         "answer": "yes",
         "evidence": "The index is reached by both the outer direct line and the path through Booking service."
@@ -194,6 +190,10 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "The white names and light slate direction note contrast with their dark backgrounds."
+      },
+      "dependency-map-boundaries": {
+        "answer": "n/a",
+        "evidence": "There are no group boundaries or layers. Booking service branches by arrow to the separate Identity service and Availability index boxes on the open canvas."
       }
     },
     "neutral": {
@@ -878,6 +878,27 @@
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
         }
       ]
+    },
+    {
+      "definition": "sha256:cecdf617eb647b544b45f55334e1df7a06231394f041589400274f4e9850d4aa",
+      "checklist": "sha256:be35484df107b305cef7b31c37232aedf18914d56239690ca52e3c9b8a95ad19",
+      "images": {
+        "clinical": "sha256:28b9b71c4d3748e03fc6401288e7e5722cf77e64552b14c34f54279abf6f1243",
+        "consulting": "sha256:6cb727695f8cd2c561d4d42ff59f1eaa0a4bbc7aabe3b07185ce8bf5488a9409",
+        "editorial": "sha256:d1d5b37691431f3ab1e98ce417bcf28750fc2dee2921f58d9331ddba8a4e3a06",
+        "midnight": "sha256:d4245cb8f1e6a173fdf0aab38448d177c37da01675d3af19511afda6e774b6b6",
+        "neutral": "sha256:aff9fbc6f04fb2aea1624cd59a5a9d588bf9a60c273ce5050565587e680cf801",
+        "technical": "sha256:d500e0a037a2653d87f0e167f45d9cdad94b6129abc934363f6014b55a325969"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "dependency-map-boundaries": {
+            "answer": "yes",
+            "evidence": "Only item boxes are drawn and there is no layer enclosure."
+          }
+        }
+      }
     }
   ],
   "imageDiffs": {

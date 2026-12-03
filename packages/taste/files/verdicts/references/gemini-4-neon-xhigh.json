@@ -24,6 +24,18 @@
       "list-item-unordered": {
         "answer": "n/a",
         "evidence": "The list is not unordered; under the bold dark slate-navy sans heading \"References\" on white, the seven two-line citations are prefixed by muted slate-blue Vancouver citation keys 1. through 7. for in-text lookup rather than forming an unkeyed unordered list."
+      },
+      "references-02": {
+        "answer": "n/a",
+        "evidence": "No inline citations appear on the slide: the white clinical canvas displays only the standalone 'References' block (seven entries from 1. Knuth DE 1984 to 7. Hoare CAR 1971) with no citing body copy or chart."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars or beside-bar labels: the left side of the slide shows seven two-line Vancouver-style academic citations numbered 1. through 7. beneath the bold heading 'References'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: the seven bibliographic entries under 'References' (starting with 1. Knuth DE 'Literate programming' and ending with 7. Hoare CAR 'Proof of a program: FIND') use plain slate-grey numerals 1.–7. as markers."
       }
     },
     "consulting": {
@@ -38,6 +50,10 @@
       "references-02": {
         "answer": "n/a",
         "evidence": "No citations on the slide: consulting slide shows only a standalone References list of seven numbered papers (1. Knuth through 7. Hoare) in navy ink with muted gray numerals."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons appear on the list entries: this navy-ink 'References' block prefixes seven two-line journal citations (including 3. Tukey JW 1962, 4. Lamport L 2001, and 5. Harel D 1988) with plain medium-grey numbers instead of graphical icons."
       }
     },
     "editorial": {

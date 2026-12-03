@@ -1,0 +1,21 @@
+{
+  "block": "treemap",
+  "definition": "sha256:4cc57a9ffaf8f0eab8e6f256fbf54e3caf78a52f6e3bbefe182c95cbfa29e868",
+  "checklist": "sha256:aa6375b42f7a6d5bdcc0eac847aebed06d9987448d7ef2be8f01f1cfaaabb5d0",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "technical": "sha256:6c02880cab3e877711aeab9a13e14c2dd871dece548ed49c264c2c2624f283cf"
+  },
+  "answers": {
+    "technical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the exhibit is a seven-tile rectangular area treemap of the largest US states (steel-blue Alaska at 566 beside pale-grey tiles for Texas 262, California 156, Montana 146, New Mexico 121, Arizona 113, and Nevada 110) with labels inside each tile's top-left corner."
+      }
+    }
+  }
+}

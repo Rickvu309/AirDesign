@@ -21,10 +21,6 @@
         "answer": "yes",
         "evidence": "Five discrete ranges ascend from 15.0 to 19.9% up to 35.0 to 40.0%, with a separate missing marker."
       },
-      "value-map-midpoint": {
-        "answer": "n/a",
-        "evidence": "The key orders shades of one blue from low to high."
-      },
       "header-present": {
         "answer": "yes",
         "evidence": "‘Working from home peaks in South East England’ sits above the map."
@@ -60,10 +56,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "Key heading and range labels read horizontally."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The marks are geographic regions without bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -177,10 +169,6 @@
         "answer": "yes",
         "evidence": "Five labelled peach-to-brown ranges rise from 15.0–19.9% to 35.0–40.0%, plus a separate no-data entry."
       },
-      "value-map-one-period-change": {
-        "answer": "n/a",
-        "evidence": "The map displays the single reference year 2025."
-      },
       "header-present": {
         "answer": "yes",
         "evidence": "The bold ‘Working from home peaks in South East England’ heads the exhibit."
@@ -254,10 +242,6 @@
       "value-map-bands": {
         "answer": "yes",
         "evidence": "Five ordered ranges run through the key from 15.0–19.9% to 35.0–40.0%, followed by no data."
-      },
-      "value-map-midpoint": {
-        "answer": "n/a",
-        "evidence": "The blue shades progress from dark to light along one sequence."
       },
       "header-present": {
         "answer": "yes",
@@ -337,10 +321,6 @@
         "answer": "n/a",
         "evidence": "The colours are a single light-to-dark blue ramp."
       },
-      "value-map-one-period-change": {
-        "answer": "n/a",
-        "evidence": "The only reference year in the subtitle is 2025."
-      },
       "header-present": {
         "answer": "yes",
         "evidence": "The bold title identifies the regional work-from-home finding."
@@ -365,10 +345,6 @@
         "answer": "yes",
         "evidence": "Dark heading and subtitle stand out on white."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each interval is aligned with its swatch, and the no-data text labels the dashed symbol."
-      },
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The legend uses the same employees and percentage terminology as the subtitle."
@@ -376,14 +352,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All key lettering is horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The only key categories are brief percentage intervals and a short no-data label."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a geographic map without horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -422,10 +390,6 @@
       "value-map-midpoint": {
         "answer": "n/a",
         "evidence": "A continuous direction of darkening across five discrete blues indicates a sequential scale."
-      },
-      "value-map-one-period-change": {
-        "answer": "n/a",
-        "evidence": "The map shows a single 2025 snapshot."
       },
       "header-present": {
         "answer": "yes",
@@ -700,6 +664,123 @@
           "rule": "value-map-midpoint",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:361a47d6ace266db7572c8522650d9c549ffa239da52e0670bbd3af6b9b3c9fa",
+      "checklist": "sha256:3c5621aafa6577eac606739cc93e273d201a837ba8e08e493cc59c89c8fccab4",
+      "images": {
+        "clinical": "sha256:c7e0180dee6a368d067fc814ef4495ddba8ed9481252aa84c9a4724a5f9914c8",
+        "consulting": "sha256:d87202e078f65f7acbe5248f0dfbb8b2c09bf817b6ec0578c53fd8d0904e39cc",
+        "editorial": "sha256:06fc892e978fc5f57e5af023889e3933cb6cb0caf4efd79ed9c9e634b022a1a2",
+        "midnight": "sha256:d246d8ef0444cda778550fc469777090ee370050978e8c3f1c3ede393751c065",
+        "neutral": "sha256:8a33083a5ad55dc459d3055ed5c8f69dafc0a69be3d4e608b11964625ac53e06",
+        "technical": "sha256:b3acaa0fa05a9770cbaff52cc90d29ce82619fe80035e8b03d0bbe24f3e56f5f"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-map-midpoint": {
+            "answer": "n/a",
+            "evidence": "The key orders shades of one blue from low to high."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The marks are geographic regions without bars."
+          }
+        },
+        "midnight": {
+          "value-map-midpoint": {
+            "answer": "n/a",
+            "evidence": "The blue shades progress from dark to light along one sequence."
+          }
+        },
+        "editorial": {
+          "value-map-one-period-change": {
+            "answer": "n/a",
+            "evidence": "The map displays the single reference year 2025."
+          }
+        },
+        "neutral": {
+          "value-map-one-period-change": {
+            "answer": "n/a",
+            "evidence": "The only reference year in the subtitle is 2025."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each interval is aligned with its swatch, and the no-data text labels the dashed symbol."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The only key categories are brief percentage intervals and a short no-data label."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a geographic map without horizontal bars."
+          }
+        },
+        "technical": {
+          "value-map-one-period-change": {
+            "answer": "n/a",
+            "evidence": "The map shows a single 2025 snapshot."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "value-map-midpoint",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-map-midpoint",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-map-one-period-change",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-map-one-period-change",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-map-one-period-change",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

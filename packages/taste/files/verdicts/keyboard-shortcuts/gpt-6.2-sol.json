@@ -1,0 +1,56 @@
+{
+  "block": "keyboard-shortcuts",
+  "definition": "sha256:8e99429cc24d1dc2189302b9df9f91bc0cb30321d76d616c99854f8e5068bdd7",
+  "checklist": "sha256:403ae07773ef60c94e849fbc4d2d6b7a91ae285df72e1913eeb2f1619aed20e5",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:8ea4d99b136bf06a3dfd9eba3a7005366bb411024de3fc3de53c2af5708c52a0",
+    "consulting": "sha256:76ba67fea58b4145632e2a0a214b1b6cea15f9c42b0a50fdaad32890ea3d7f57",
+    "editorial": "sha256:24488c0356c06fc5c69b1dbed32806acf4a8e61e3018551c493d684da2a63f68",
+    "midnight": "sha256:e006ca4a5effc28ca888d748b1cc70ac889a75b2f95834f1082eadc4a6aad6d6",
+    "neutral": "sha256:8b047a635c95e609623a3e6938020091c1ca82c438e2bc7a267a4c9cae7eac78",
+    "technical": "sha256:7aa5c49c0fa98dcfd19044d0c24bb325d306820be9c02e6187b6763389947ad7"
+  },
+  "answers": {
+    "clinical": {
+      "keycap-square": {
+        "answer": "yes",
+        "evidence": "In Edit, the D cap at the end of Fill down and the V cap at the end of Open Paste Special each have a square outline with rounded corners."
+      }
+    },
+    "consulting": {
+      "keycap-square": {
+        "answer": "yes",
+        "evidence": "In Format, the 1 after Ctrl and the exclamation mark after Shift sit inside equally tall and wide gray-outlined caps despite their narrow glyphs."
+      }
+    },
+    "editorial": {
+      "keycap-square": {
+        "answer": "yes",
+        "evidence": "The Center the contents sequence puts H, A and C in three individual square caps, with each instance of then printed in the gap outside the caps."
+      }
+    },
+    "midnight": {
+      "keycap-square": {
+        "answer": "yes",
+        "evidence": "On the right under Formulas, the equals sign in Insert a sum is centered in a square cap whose light outline is the same height as the wider Alt cap next to it."
+      }
+    },
+    "neutral": {
+      "keycap-square": {
+        "answer": "yes",
+        "evidence": "The square caps for D, V, 1 and ! form a vertical line at the right edge of the left column. Their outlines are as wide as they are high across both Edit and Format."
+      }
+    },
+    "technical": {
+      "keycap-square": {
+        "answer": "yes",
+        "evidence": "Open Paste Special ends with a square V cap after the two wider Ctrl and Alt caps, all three sharing the same top and bottom edges."
+      }
+    }
+  }
+}

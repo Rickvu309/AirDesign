@@ -1,0 +1,56 @@
+{
+  "block": "box-plot",
+  "definition": "sha256:299c2435fa6ba5d573bc499c4e3442b18ddc8e0c46f20c7b47b876d17e740d95",
+  "checklist": "sha256:bb568124e53971177f7f47080fc5077b902618d1fa2ce9fa9855f06f451d7022",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:1a16095c07e2e4490f5da353662077d0f7198795ed21c01cb108c374aab71562",
+    "consulting": "sha256:9996013a23691197ab014b2fb8685256e4733ee315778090a4a670e9091c8699",
+    "editorial": "sha256:9c7c9dbb90475e76996dcc99476ded1e5f3b29089255008fd4c5f24b5cc79a09",
+    "midnight": "sha256:c76f7da99c2d8964a18061be00a70ad4d62927dcc8126edf7efbf41501ad46e8",
+    "neutral": "sha256:0ebc2a217246e183da528ee278879ed9a023c583827703f617d3adf114b04722",
+    "technical": "sha256:f0f6da46c9ab747613a090ffa90bdf04aa4f58c26dafb7990a9e5ae076fe15a8"
+  },
+  "answers": {
+    "clinical": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No category name is very long. Tungsten arc fits on one line under the fourth box, the one with an outlier above the 40 gridline."
+      }
+    },
+    "consulting": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "There are no very long category names. The short Laser label sits under the narrowest box and Ultrasonic fits beneath the next box."
+      }
+    },
+    "editorial": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The axis has no very long category name. The single word Resistance is centered under the third box, with ample space before Tungsten arc."
+      }
+    },
+    "midnight": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No category has a very long name. All four labels from Laser through Tungsten arc fit across a single row below the zero line."
+      }
+    },
+    "neutral": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long process label is shown. Ultrasonic and Resistance each fit beneath their own box and the two labels are well separated."
+      }
+    },
+    "technical": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "There is no very long category name. The rightmost label, Tungsten arc, takes two short words below the box with a median just above 20 seconds."
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "block": "milestones",
+  "definition": "sha256:58d2960d9e17ec6d5bddcdad04497dd04b8a7c8837767aab63c10112a2a34fc0",
+  "checklist": "sha256:b09380781f84a532a2caf2442febd401c66826d6e7a70863888e66b9e561a4dd",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:24edd1a7f1fe30b56192317ed568e62854d6e73054a7ec34945df843fff956d0",
+    "midnight": "sha256:f3dd29490c4970ba8c6888386287dabe0c62babaad1cd8f1d4b095c482f35c3d"
+  },
+  "answers": {
+    "clinical": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "All six alternating labels along the grey timeline—from 'Plan approved' (Nov 2026) and 'First Nordic store opens' (Mar 2027) through 'Pilot review', '40 stores open in Benelux', and 'Board decides on Germany' to 'First German store opens' (Jun 2028)—use plain, consistent terms and uniform 'Mon YYYY' dates."
+      }
+    },
+    "midnight": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "On the dark navy track with one filled white starting dot and five open dots, each event title and its paired muted date uses everyday language with consistent naming ('store opens'/'stores open', 'Germany'/'German', 'Nov 2026' through 'Jun 2028') and zero internal codes."
+      }
+    }
+  }
+}

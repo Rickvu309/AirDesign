@@ -10,13 +10,20 @@
   "images": {
     "consulting": "sha256:0cbf8ea87ffd37984a8362613bcdc1df9a92cdd64736079d1aa7b59d7c0aa9d5",
     "midnight": "sha256:ea71522989114acfadf046b403a7ca0581baf4fb3c5be459aa0a08c30f868ddf",
-    "neutral": "sha256:2dccfd515c6f8ab60c9b7bc1dd422f67b721e591afbf39e309ce91b27476c1ac"
+    "neutral": "sha256:2dccfd515c6f8ab60c9b7bc1dd422f67b721e591afbf39e309ce91b27476c1ac",
+    "editorial": "sha256:c67a8d8b52cb264e30209d1efac08de2eddb597953caf6053db5e0b8edbf29e3"
   },
   "answers": {
     "consulting": {
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No category labels beside horizontal bars: two vertical checklist groups (Before opening and During opening week) pair seven action items with checked, empty, and minus square checkboxes."
+      }
+    },
+    "editorial": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered, sequential, or ranked list: the cream slide is an unordered launch-readiness checklist grouped under 'Before opening' and 'During opening week', using status checkboxes (two checked, four open, and one minus-marked 'Not applicable' box for 'Book the regional TV spots') for parallel tasks."
       }
     },
     "midnight": {

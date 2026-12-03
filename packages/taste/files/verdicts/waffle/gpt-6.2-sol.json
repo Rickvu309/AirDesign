@@ -279,10 +279,6 @@
         "answer": "n/a",
         "evidence": "The three category names are short."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The labels caption waffles without horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The area names are white against navy."
@@ -353,10 +349,6 @@
         "answer": "yes",
         "evidence": "All names and percentages are horizontally typeset."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The category labels belong to grids without bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "All three labels use dark text on white."
@@ -426,10 +418,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "Cities, Towns and Rural areas read horizontally."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Area labels appear under cell grids without bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -916,6 +904,59 @@
           "rule": "label-bar-category-alignment",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:5dd7c69049f40e917b7df445e27bb6ef0da3daa767130a400953467aa6892cf2",
+      "checklist": "sha256:d105f7d079d132d3df18ca274a12ce151a25add69d2eca18193e5c68e4801e3f",
+      "images": {
+        "clinical": "sha256:ad8aae8fc6afc76cf55622903e2005ef60d22632900da108ce4c49fdce63be12",
+        "consulting": "sha256:4efce82b8ae13fda8fce976f08fad65367e563e123433c84125914decbceb138",
+        "editorial": "sha256:605ed85a475493cfd66f573772d3978f948f08cad8c782fffba30df7e4115b45",
+        "midnight": "sha256:cb76cb1fdca824ddd6383c994ddb2666ca42e610b11135011c418dc5f239bd19",
+        "neutral": "sha256:d4e4ac7f49adffe25547fd43739a47d0118ea8e5004453d6a9e780d80cda8eb0",
+        "technical": "sha256:921ad3dd29ce7c62b847db3cc873b8ca976f77996869ab730ad50378c83e63cb"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The labels caption waffles without horizontal bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The category labels belong to grids without bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Area labels appear under cell grids without bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

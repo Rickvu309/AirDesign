@@ -1,0 +1,21 @@
+{
+  "block": "entity-relationship",
+  "definition": "sha256:b74aa883b3acf1df52e81220a5a5c658a065b06d7813580017b69542b2480df5",
+  "checklist": "sha256:009190e8c97a42a31192f9478baece7d653cc5fd3537938f1ff4ebd053e109a6",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "neutral": "sha256:2c7ec41c39a258c7a256a849e449f666f8aeb3539c9cf4f15171ab8d9ab31215"
+  },
+  "answers": {
+    "neutral": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: three rounded schema tables (Customer, Order, Order line) list PK/FK/UK attributes connected horizontally by dashed 'places' and solid 'contains' crow's-foot lines above a two-line notation key."
+      }
+    }
+  }
+}

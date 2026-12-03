@@ -9,11 +9,11 @@
   "date": "2026-12-03",
   "images": {
     "clinical": "sha256:9ee6c4221fc6db8d9882fc8104d5d001f9bf8a9da931ccde59f358341c81bc00",
-    "editorial": "sha256:0ed5fc2429da03ebe109142e8832e5d7f2de77607189439656a80e2c571c5909",
-    "technical": "sha256:7d6d31a094796b7570243db5e2627b1db5ed135b2a89d0303a1923c440a21a37",
-    "midnight": "sha256:08d2e771b071a468a4ff21625a49f09134bd8263629473d178122d25979ea5da",
     "consulting": "sha256:c05c21ec0b1674e07d75517348428a522e3aa064a04e72cd03323a0345f349e1",
-    "neutral": "sha256:8cb98d6ca642aad1908a1e17d74b187a22f18e5de3877f054153bd69aa054811"
+    "editorial": "sha256:0ed5fc2429da03ebe109142e8832e5d7f2de77607189439656a80e2c571c5909",
+    "midnight": "sha256:08d2e771b071a468a4ff21625a49f09134bd8263629473d178122d25979ea5da",
+    "neutral": "sha256:8cb98d6ca642aad1908a1e17d74b187a22f18e5de3877f054153bd69aa054811",
+    "technical": "sha256:7d6d31a094796b7570243db5e2627b1db5ed135b2a89d0303a1923c440a21a37"
   },
   "answers": {
     "clinical": {
@@ -32,6 +32,10 @@
       "axis-horizontal": {
         "answer": "n/a",
         "evidence": "No tick labels: the slate L-shaped arrows omit tick marks, numeric intervals, and Low/High markers altogether, displaying only the axis titles 'Market growth' above the vertical tip and 'Our share today' beneath the horizontal tip."
+      },
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "No linear numeric scale is present: the 2x2 matrix uses unnumbered directional arrows labelled Market growth and Our share today to organize Partner (Poland), Invest (Nordics, Benelux, blue-outlined), Exit (Baltics), and Harvest (Germany)."
       }
     },
     "consulting": {
@@ -60,6 +64,10 @@
       "axis-horizontal": {
         "answer": "n/a",
         "evidence": "No tick labels: neither the vertical nor the horizontal brown axis line carries ticks, numbers, or qualitative scale text; only the dimension headings sit beyond the arrowheads."
+      },
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "No numeric axis ticks or scale numbers exist: serif-titled quadrants (including the rust-bordered Invest box for Nordics and Benelux) sit inside plain L-shaped arrows carrying only qualitative axis titles."
       }
     },
     "midnight": {
@@ -70,6 +78,10 @@
       "axis-horizontal": {
         "answer": "n/a",
         "evidence": "No tick labels: the thin silver L-axes run cleanly from corner to arrowhead without tick marks, numerical stops, or category tick text—only the muted labels 'Market growth' and 'Our share today' sit at the ends."
+      },
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "No quantitative linear scale appears on either axis: the four dark strategic quadrants separate regional markets along bare arrowheads labelled Market growth and Our share today with zero tick marks or values."
       }
     },
     "neutral": {

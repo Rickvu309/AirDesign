@@ -45,10 +45,6 @@
         "answer": "yes",
         "evidence": "State names and signed values read horizontally."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Full state names fit on one line."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "All state names end on one right edge."
@@ -60,10 +56,6 @@
       "value-label-variance": {
         "answer": "n/a",
         "evidence": "The variance compares public statistics against a median, with no IBCS report identified."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The plot contains no line series."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -135,10 +127,6 @@
         "answer": "yes",
         "evidence": "The plot's state and number labels are horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Even North Carolina comfortably fits one line."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The state name column has a flush right edge."
@@ -146,10 +134,6 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black state labels are on white."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "A reference baseline appears without a line series."
       },
       "value-label-negative-format": {
         "answer": "n/a",
@@ -311,10 +295,6 @@
         "answer": "n/a",
         "evidence": "The horizontal bars are a public statistics exhibit."
       },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "One common reference line appears without a line series."
-      },
       "value-label-negative-format": {
         "answer": "n/a",
         "evidence": "The negative gaps belong to a public statistics exhibit."
@@ -463,10 +443,6 @@
         "answer": "yes",
         "evidence": "State names and values are horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All seven state names fit without abbreviation."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The right ends of all seven state labels line up."
@@ -474,10 +450,6 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy names sit on pale grey."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The plot has no vertical columns."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -1298,6 +1270,101 @@
           "rule": "value-label-number-precision",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:40a60b79537ec6709926d649cf2153dfafcb4116c4751d0963af17687e18fc8e",
+      "checklist": "sha256:d7a5f020f620f0bccc168d4b8485b7d34e26d8fa2c902ce288489cd3a4dfc304",
+      "images": {
+        "clinical": "sha256:19c04b2debdacc610a65bab012cb0f2e4ee9f8014abb8c153df450b7893d57b3",
+        "consulting": "sha256:84aeab3670d6af42164b3ce5a6816c55f247ca4afd89615b844baf476a0242b9",
+        "editorial": "sha256:c3ebd77c622d0a6e967f26306b4270c7bde39e9d015b3e3cbd46433dd2711478",
+        "midnight": "sha256:bff076add3fa1d43d431460c20577f1d3b4ecc667b087a67961ef3a7e7bb928b",
+        "neutral": "sha256:98f1bbcd8b2a0f6dd86103954d10c408b0131a59ed5203899af21c05b851a3a6",
+        "technical": "sha256:bd5fdb4d43185b5b0d95445f4b4d3c8b7dffcad4b682bedb1b46ac1c12995635"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Full state names fit on one line."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The plot contains no line series."
+          }
+        },
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Even North Carolina comfortably fits one line."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "A reference baseline appears without a line series."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All seven state names fit without abbreviation."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The plot has no vertical columns."
+          }
+        },
+        "midnight": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "One common reference line appears without a line series."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

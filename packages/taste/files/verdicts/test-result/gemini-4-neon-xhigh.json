@@ -27,6 +27,10 @@
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars: two dark-slate KPI cards ('Two-step checkout' 61.2% and 'One-step checkout' 63.8%) sit over a single 95% confidence-interval whisker (+1.2 to +4.0 with a periwinkle dot) beside a vertical 'No difference' rule."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Every label maps clearly to its target: Control (Two-step checkout, 61.2%) and Treatment (One-step checkout, 63.8%) sit inside their cards, 'No difference' sits centered under the vertical zero line, '+1.2' and '+4.0' flank the left and right ends of the 95% confidence interval whisker, and 'Treatment vs control / +2.6 percentage points' sits immediately beside the interval."
       }
     },
     "neutral": {

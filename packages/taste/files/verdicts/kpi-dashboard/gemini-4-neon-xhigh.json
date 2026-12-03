@@ -1,0 +1,35 @@
+{
+  "block": "kpi-dashboard",
+  "definition": "sha256:ece0567d044da4336e930c519fd8e2215c0d5c060785b5a6ec72969166f3fbb3",
+  "checklist": "sha256:15bac3786ac60528b7a3f14e0e31c549c5cc697bdb032939e957fd49305c4e67",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:085bdd8a995893a9c38fb18bba2b37784ea0109effb6386b85e928a80ca082fe",
+    "neutral": "sha256:9c38f88778556531a487679ce73c18acca4a52146d330b73e7573d04bbaffa07",
+    "editorial": "sha256:0b7a8c08bc6d68dcb69dbdf62460115234d583f4854440bf99b68c95323cebbe"
+  },
+  "answers": {
+    "clinical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: this 2x3 dashboard arranges six housing-repair cards (e.g., 87.1%, 214, 8.5 days), each pairing a metric and target variance with a trend sparkline."
+      }
+    },
+    "editorial": {
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the dashboard contains six KPI cards with single-series rust-brown sparklines over grey target hairlines, and the footer legend only explains the amber exclamation badge ('Misses its target')."
+      }
+    },
+    "neutral": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: six sparkline KPI tiles ('Emergencies made safe in a day' 99.2%, 'Tenants satisfied with their repair' 87.4%, 'Calls answered within two minutes' 83.6%, plus three top-row repair metrics) use terminal-dot line graphs instead of bars."
+      }
+    }
+  }
+}

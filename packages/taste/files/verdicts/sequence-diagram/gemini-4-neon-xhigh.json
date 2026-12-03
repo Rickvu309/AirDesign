@@ -8,13 +8,38 @@
   },
   "date": "2026-12-03",
   "images": {
-    "midnight": "sha256:15541e885b575511fe21fd78d3aea932742ff94de663c4d043d2a35a3f9dcabe"
+    "midnight": "sha256:15541e885b575511fe21fd78d3aea932742ff94de663c4d043d2a35a3f9dcabe",
+    "consulting": "sha256:10c45154bee75119642b12d9e4b85fdb0cc14b703ae8424af6a444381f2ec292",
+    "neutral": "sha256:f9a35f35477a9cf51c8af8b76d199b6386b483817819bfc3626ef7d41edb2d52",
+    "technical": "sha256:1e41becef2a39a0a0a322f57b3f27f1862f4c88d01f1128b89d78a134d517138"
   },
   "answers": {
+    "consulting": {
+      "sequence-diagram-fragments": {
+        "answer": "n/a",
+        "evidence": "No alt, opt, or loop frames: the permit-payment diagram traces one unconditional four-message sequence ('Pay permit fee', 'Charge card', 'Payment cleared', 'Email receipt') across Resident, Portal, and Card service lifelines with an arrow-type legend below."
+      }
+    },
     "midnight": {
       "sequence-diagram-fragments": {
         "answer": "n/a",
         "evidence": "No alt, opt or loop interaction frames are drawn: three lifelines (Resident, Portal, Card service) exchange four straight messages ('Pay permit fee', 'Charge card', 'Payment cleared', 'Email receipt') above a three-arrow legend."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: this exhibit is a sequence diagram ('The portal emails the receipt once payment clears') whose message texts ('Pay permit fee', 'Charge card', 'Payment cleared', 'Email receipt') sit centered above horizontal arrows between three vertical dashed lifelines."
+      }
+    },
+    "neutral": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: instead of a bar chart, the slide renders an 'Online permit payment' interaction across three rounded participant boxes ('Resident', 'Portal', 'Card service') and a three-item arrow key ('Synchronous call', 'Asynchronous message', 'Reply') at bottom left."
+      }
+    },
+    "technical": {
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the diagram depicts a linear three-actor sequence ('Resident', 'Portal', 'Card service') where the bottom legend keys three arrow styles ('Synchronous call', 'Asynchronous message', 'Reply') rather than stacked chart segments."
       }
     }
   }

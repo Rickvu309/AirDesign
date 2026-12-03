@@ -6,58 +6,267 @@
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
-  "answers": {},
+  "date": "2026-12-03",
   "images": {
-    "clinical": "sha256:6fb9e3452584b3a9809baac4072cbee7423ccd18e42fde6d8f8a8d6adcd4a07a",
-    "consulting": "sha256:e97291086717e4cf8210e408242dbefd2cf2e8005ac6d0b883f2cc39c2c47427",
-    "editorial": "sha256:7f7918d8951f10e325b18a2dfce8e3e34de35ec7325bf8c234adefb4bae87534",
-    "midnight": "sha256:660352be5c14e0650697c24b36d1045001d751ae3a619de560aff32a08462cb6",
-    "neutral": "sha256:0afda0558acbc43ccb64d223056d3db103a13c4f0817edb53f3040b1ccac6a3b",
-    "technical": "sha256:078a357a8f3f469c2756855d116e22925b63367736b9dc9102d3ac93f3916466"
+    "clinical": "sha256:757dc4c4a55217f2d409e0068b2ea92e9b4301ef255fe46709d07e60fb2940cb",
+    "consulting": "sha256:a414c8288eca265e3ee302a781cbc5a24f21d497be0f8e3305c5fa6f7b5adf78",
+    "editorial": "sha256:cb35a2d318bf5d94e1c80a6abf14323ecc2113fedc317067ea3feb05116fec81",
+    "midnight": "sha256:e18766a2f9a91e67763fbabb2e3af6a5d29471ae97f97ee1546daf8e69225b4e",
+    "neutral": "sha256:915c7627df9df7619d2905b6ceffe726534418b4fe4ae909037e3297f2ea5b9f",
+    "technical": "sha256:7719052e33dacc05f119d66fc038e45b2be57ea2f2347c3ad0ca3675187d62ce"
   },
-  "imageDiffs": {
+  "answers": {
     "clinical": {
-      "judgedHash": "sha256:6fb9e3452584b3a9809baac4072cbee7423ccd18e42fde6d8f8a8d6adcd4a07a",
-      "freshHash": "sha256:6fb9e3452584b3a9809baac4072cbee7423ccd18e42fde6d8f8a8d6adcd4a07a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
+      "location-map-labels": {
+        "answer": "yes",
+        "evidence": "Birmingham and Norwich are printed immediately to the left of their blue pins. Newport and Plymouth are named on the right of theirs."
+      },
+      "location-map-not-colour-only": {
+        "answer": "n/a",
+        "evidence": "There are no separate marker types. The Birmingham and Norwich sites use the same filled teardrop as Newport and Plymouth, each with a depot name."
+      },
+      "location-map-simple-base": {
+        "answer": "yes",
+        "evidence": "The pale map panel shows a subdued coast and fine regional lines around the Birmingham marker. The saturated pins carry the emphasis across the otherwise spare base."
+      },
+      "location-map-legend-order": {
+        "answer": "n/a",
+        "evidence": "There are no multiple marker types to order. Four matching pins sit beside full names on the map, with Newport’s name extending east from its pin."
+      },
+      "location-map-inset": {
+        "answer": "n/a",
+        "evidence": "There are no crowded or outlying sites. Plymouth has clear space in the southwest corner of the same view that contains Norwich in the east."
+      },
+      "location-map-traceable-label": {
+        "answer": "n/a",
+        "evidence": "No label has been moved away from its marker. ‘Birmingham depot’ ends just before the pin at the same height."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Deep navy site names are clear on the light gray land and the even lighter background, including ‘Plymouth depot’ where the name runs off the coast."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark bold heading and dark blue-gray subtitle sit on white. ‘Illustrative sites’ has the same clear contrast as the date beside it."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The two-line footer names the Office for National Statistics UK ITL1 boundaries from Jan 2025 and separately acknowledges OS data."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate lettering on white keeps the long first source line legible as it extends well to the right of the map."
+      }
     },
     "consulting": {
-      "judgedHash": "sha256:e97291086717e4cf8210e408242dbefd2cf2e8005ac6d0b883f2cc39c2c47427",
-      "freshHash": "sha256:e97291086717e4cf8210e408242dbefd2cf2e8005ac6d0b883f2cc39c2c47427",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
+      "location-map-labels": {
+        "answer": "yes",
+        "evidence": "Each vivid pin has its full name on the map. Norwich sits just after its text, while the Plymouth name starts a few pixels after its pin near the bottom."
+      },
+      "location-map-not-colour-only": {
+        "answer": "n/a",
+        "evidence": "Several marker types are absent. The bright blue symbol with a thin light rim represents the same depot category in the Midlands, east, west and southwest."
+      },
+      "location-map-simple-base": {
+        "answer": "yes",
+        "evidence": "A flat gray coastline and thin pale borders provide context behind the vivid pins. The broad land area around Norwich is free of road and town clutter."
+      },
+      "location-map-legend-order": {
+        "answer": "n/a",
+        "evidence": "The map shows only one marker type. ‘Norwich depot’ is a direct label across from the similarly marked Birmingham depot, with no separate categories to rank."
+      },
+      "location-map-inset": {
+        "answer": "n/a",
+        "evidence": "No crowded or outlying sites appear. Newport sits by itself below Birmingham, and Plymouth’s marker and text have their own row further southwest."
+      },
+      "location-map-traceable-label": {
+        "answer": "n/a",
+        "evidence": "No label is displaced from its marker. The Newport text begins directly beside the blue pin on the west side of the map."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black Norwich and Newport names read against the mid-light land. Birmingham also retains contrast where its first letters extend over the lighter water."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black one-line title and gray subtitle read against a bright white background above the map, including the final ‘Illustrative sites’."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer identifies the map layer as the Office for National Statistics’ January 2025 UK ITL1 boundaries and follows it with the licence and OS attribution."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The medium-dark gray source has a white background, including the second line beginning ‘Government Licence v.3.0.’"
+      }
     },
     "editorial": {
-      "judgedHash": "sha256:7f7918d8951f10e325b18a2dfce8e3e34de35ec7325bf8c234adefb4bae87534",
-      "freshHash": "sha256:7f7918d8951f10e325b18a2dfce8e3e34de35ec7325bf8c234adefb4bae87534",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
+      "location-map-labels": {
+        "answer": "yes",
+        "evidence": "The names are attached by proximity to all four rust-colored drops. Newport follows its pin on the right, whereas the Norwich name ends before the eastern pin."
+      },
+      "location-map-not-colour-only": {
+        "answer": "n/a",
+        "evidence": "No alternate marker type appears. The Newport and Plymouth symbols have the same rust teardrop silhouette as the eastern and central depot symbols."
+      },
+      "location-map-simple-base": {
+        "answer": "yes",
+        "evidence": "Quiet gray land, beige water and delicate regional outlines set the coast. The solid rust drops stand out as the only point symbols."
+      },
+      "location-map-legend-order": {
+        "answer": "n/a",
+        "evidence": "Several marker types are absent. All four named sites use one pin treatment, with Birmingham written along the upper-left side of its own pin."
+      },
+      "location-map-inset": {
+        "answer": "n/a",
+        "evidence": "No site crowds another or falls outside the map. Birmingham and Norwich fit on neighboring upper rows with a clear gap between the central marker and eastern label."
+      },
+      "location-map-traceable-label": {
+        "answer": "n/a",
+        "evidence": "There is no label moved off its site. The Plymouth name starts at the right edge of its rust-colored pin and extends toward the coast."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black depot names stand out on the gray land and beige water. ‘Birmingham depot’ crosses the shoreline with clear contrast on both surfaces."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold near-black heading and brown-gray ‘Southern Britain, November 2026’ subtitle both sit on light ivory."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source below the beige map identifies the ONS product as ‘UK ITL1 boundaries, Jan 2025’ before continuing into the licence and Crown notice."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The brown-gray footer is clear on cream, including its short third line ‘right 2025.’"
+      }
     },
     "midnight": {
-      "judgedHash": "sha256:660352be5c14e0650697c24b36d1045001d751ae3a619de560aff32a08462cb6",
-      "freshHash": "sha256:660352be5c14e0650697c24b36d1045001d751ae3a619de560aff32a08462cb6",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
+      "location-map-labels": {
+        "answer": "yes",
+        "evidence": "The white names sit alongside the light-blue pins. Birmingham and Norwich read right up to their pins, and Newport and Plymouth read out to the right."
+      },
+      "location-map-not-colour-only": {
+        "answer": "n/a",
+        "evidence": "There are no distinct marker categories. Every depot, from Norwich to Plymouth, uses the same pale blue drop with a dark edge."
+      },
+      "location-map-simple-base": {
+        "answer": "yes",
+        "evidence": "Charcoal land against navy water and fine dark boundaries mark the geography. The lighter blue pins and white names sit in the foreground."
+      },
+      "location-map-legend-order": {
+        "answer": "n/a",
+        "evidence": "No multiple marker types are shown. The same symbol is directly labeled at each site, including the blue drop immediately left of the white Newport name."
+      },
+      "location-map-inset": {
+        "answer": "n/a",
+        "evidence": "There are no crowded or outlying sites. The white Plymouth label has a clear lane across the southwest edge, well below the next site, Newport."
+      },
+      "location-map-traceable-label": {
+        "answer": "n/a",
+        "evidence": "No name has been shifted away from its pin. Birmingham extends left across the shore but ends immediately before the marker."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bright white names contrast with both the charcoal land and dark navy water. Plymouth’s lettering stays clear over the two fills."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The white headline and the paler blue-gray geography and date line stand out against the very dark navy slide."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer gives the Office for National Statistics, the UK ITL1 boundaries series, and the Jan 2025 vintage, then credits the accompanying OS data."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light slate-blue credit text is distinct on the dark navy canvas through the licence line and the short copyright ending."
+      }
     },
     "neutral": {
-      "judgedHash": "sha256:0afda0558acbc43ccb64d223056d3db103a13c4f0817edb53f3040b1ccac6a3b",
-      "freshHash": "sha256:0afda0558acbc43ccb64d223056d3db103a13c4f0817edb53f3040b1ccac6a3b",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
+      "location-map-labels": {
+        "answer": "yes",
+        "evidence": "All four names sit on the same row as their markers. Plymouth reads outward just east of the southwest pin, and Birmingham reads inward toward its pin."
+      },
+      "location-map-not-colour-only": {
+        "answer": "n/a",
+        "evidence": "Only one marker type appears. Birmingham and Newport use the same cobalt drop shape even though their names sit on opposite sides of their pins."
+      },
+      "location-map-simple-base": {
+        "answer": "yes",
+        "evidence": "Muted gray land and thin regional outlines leave the southeast mostly empty. The four cobalt pins are much more prominent than the base details."
+      },
+      "location-map-legend-order": {
+        "answer": "n/a",
+        "evidence": "There is only one marker type to rank. The cobalt pin by the southwest coast is identified directly as Plymouth depot, using the same symbol as the other named depots."
+      },
+      "location-map-inset": {
+        "answer": "n/a",
+        "evidence": "No sites are crowded or outlying. The shape of the main map accommodates the two upper labels and leaves open space around Newport and Plymouth below."
+      },
+      "location-map-traceable-label": {
+        "answer": "n/a",
+        "evidence": "There is no displaced label. Norwich ends just left of the eastern pin, in the same horizontal band."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black site names have clear contrast on the pale land and blue-white water. Newport’s entire name is readable across the gray interior."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black headline and darker gray subtitle are distinct on white, including the date and ‘Illustrative sites’ after the dot."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The first credit line spells out the Office for National Statistics and identifies ‘UK ITL1 boundaries, Jan 2025’ in parentheses."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate-gray text is readily legible on white below the map, down to ‘right 2025.’ at the left margin."
+      }
     },
     "technical": {
-      "judgedHash": "sha256:078a357a8f3f469c2756855d116e22925b63367736b9dc9102d3ac93f3916466",
-      "freshHash": "sha256:078a357a8f3f469c2756855d116e22925b63367736b9dc9102d3ac93f3916466",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
+      "location-map-labels": {
+        "answer": "yes",
+        "evidence": "‘Birmingham depot’ ends next to its inland pin, ‘Norwich depot’ ends at the eastern one, and the two lower labels start just after their pins."
+      },
+      "location-map-not-colour-only": {
+        "answer": "n/a",
+        "evidence": "The map does not show multiple marker types. The four deep blue drop pins all label depots, with Newport in the west and Norwich at the east edge."
+      },
+      "location-map-simple-base": {
+        "answer": "yes",
+        "evidence": "The steel-gray land silhouette and nearly hairline regional borders sit against pale blue water. Site pins are the darkest blue features, and the intervening regions are left quiet."
+      },
+      "location-map-legend-order": {
+        "answer": "n/a",
+        "evidence": "No separate marker types require a key. Birmingham and Norwich are both mapped as depots with matching pins and their names printed to the left."
+      },
+      "location-map-inset": {
+        "answer": "n/a",
+        "evidence": "There are no crowded or outlying sites. The southwest pin fits above the bottom edge, and the eastern pin and its name both fit well within the panel."
+      },
+      "location-map-traceable-label": {
+        "answer": "n/a",
+        "evidence": "No label is moved off its site. ‘Plymouth depot’ is immediately right of the southwest pin, with a small uniform gap."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy site names are distinct from the muted steel-gray land, including the long Newport label centered over the interior."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy title and slate subtitle are set on the pale blue-gray slide above the map. The date and illustration note remain easy to read."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The credit specifies the January 2025 ONS UK ITL1 boundaries and lists the Open Government Licence v.3.0 before the OS credit."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate-blue source text stands out from the pale cool canvas, including the two long rows leading to the final ‘right 2025.’"
+      }
     }
   },
   "history": [

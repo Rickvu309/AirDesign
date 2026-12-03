@@ -7,58 +7,795 @@
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
-  "answers": {},
+  "date": "2026-12-03",
   "images": {
-    "clinical": "sha256:4a07622924d631c44eed9eb280be531f7eebdd00992c6a476bccd9e914fbc74a",
-    "consulting": "sha256:45f105323343b99fa7b4902981bbb11ac500fbc60940bf57600b63a473aa7cfb",
-    "editorial": "sha256:10307826fe78f197883d71a5c6cbb6000622c79e05a3656d36ac36d03bebec51",
-    "midnight": "sha256:a73783b7c6e3d1a7fd0a5b807abdaad57f09862bcf99c3e70a990a4591800be6",
-    "neutral": "sha256:699e6c7be84d88ebf6e64e3dd3524b95abcb2313715dde59671908d609e752b9",
-    "technical": "sha256:f8bdfc91631ed99c8f93c70e6506f8722b70aa5d3e48462abaea357c1b507c14"
+    "clinical": "sha256:423aa7937efcba01f2806f3ba9fc03682d568e2446f4e68fa968afe1f5a98a6e",
+    "consulting": "sha256:199e6da22102caf5a496342658568a77277d15c0ef8816a299448ae99a5b6b0b",
+    "editorial": "sha256:77bcbe91dcf82638fbb7187f7e56b03fc70f32609ef3c394b6cd7759a4548e92",
+    "midnight": "sha256:a5294bfd787dd36619b0466a89863df5600659ce150ca4581f9462084d879814",
+    "neutral": "sha256:775d5c71d5701c7f2232a9e19be29cea1e4e8e200daf4507f118796b7ee96077",
+    "technical": "sha256:1dee21a56ee75a046f203b28062de3361f4d06cfb9b1e589f3950fbe2b01f782"
   },
-  "imageDiffs": {
+  "answers": {
     "clinical": {
-      "judgedHash": "sha256:6f630185ea734420faf7789d694245fea497d1b1c6b8df64f3030088661baf98",
-      "freshHash": "sha256:4a07622924d631c44eed9eb280be531f7eebdd00992c6a476bccd9e914fbc74a",
-      "channelDelta": 8,
-      "percentOverDelta": 4.8225308641975306e-5,
-      "maxChannelDelta": 33
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "A's 64% admitted and 36% rejected divide its applicants into two exclusive groups that exhaust the column."
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "Six departments are plotted separately, from A at the far left through F at the far right."
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "Each stack contains only the two admission outcomes. F's thin blue base is the focal Admitted outcome and stays identifiable by its direct label."
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "The blue Admitted segment touches the common baseline in every department. The gray Rejected segment is always above it, including in the near-even A and B stacks."
+      },
+      "stack-totals-above": {
+        "answer": "n/a",
+        "evidence": "No stacks with varying totals. A and F reach the same top edge and both have 100% printed over them."
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "Rejected sits beside the center of F's 94% upper segment, and bold Admitted sits beside the narrow blue strip at its foot."
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "No negative segments. Even F's narrow blue Admitted strip rises above the horizontal zero baseline."
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "The six stacks extend from one gray baseline to a level top edge under six 100% labels."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The A–F labels center below their columns, and E's 25% sits inside E's blue Admitted segment."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The bold chart label Admitted uses the headline's own term for the applicants the departments admitted."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The two outcome names at the right read horizontally, as do the centered percentages and department letters."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name. The department beneath the last column is shown as the single letter F."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars. C is centered below its upright stack on the same row as B and D."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The blue-gray department lettering on white measures about 6.37:1, and the dark outcome lettering at F's right measures about 14.42:1 on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No outside labels on horizontal bars. The 100% at the left is above an upright column."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Every positive 100% label is centered above its own column end with a narrow white gap to the stack."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks. The 35% and 65% printed in C identify shares inside the two colored rectangles."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart. B's 63% is a label inside a stacked column segment."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values. The rightmost gray region displays a positive 94% share."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value labels longer than three digits. The 100% totals use three digits, and the visible segment values such as 34% use two."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "A's white 64% on blue measures about 6.38:1, its dark 36% on gray about 6.09:1, and the dark outer totals have over 14:1 on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold sentence about only two departments admitting a majority starts the chart text above the Berkeley subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline says just two departments admitted a majority, matching the 64% and 63% at A and B and the shorter blue shares at C through F."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is a single eight-word sentence, starting with Only and ending with applicants."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title opens with Only two departments, placing the finding's count before the description of the admission outcome."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies UC Berkeley, graduate admissions by department as a percent of applicants, and autumn 1973."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The header identifies the reporting institution as UC Berkeley and states that the measure is graduate admissions by department in percent of applicants for autumn 1973."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark bold majority headline on white measures about 14.42:1, and the blue-gray Berkeley subtitle about 6.37:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The Source line names Bickel, Hammel and O’Connell (1975) and cites the UCBAdmissions data in R."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The attribution begins on the first text line below the department letters, above the separate rounding note."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Source starts at the same left inset as the subtitle and the left tip of the plot baseline."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The blue-gray authors and dataset credit on the white canvas measures about 6.37:1."
+      }
     },
     "consulting": {
-      "judgedHash": "sha256:45b458f07c2f453a463e69cea027afd3440967d2e2a605ab323137f5fa29f353",
-      "freshHash": "sha256:45f105323343b99fa7b4902981bbb11ac500fbc60940bf57600b63a473aa7cfb",
-      "channelDelta": 8,
-      "percentOverDelta": 4.8225308641975306e-5,
-      "maxChannelDelta": 33
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "B divides its applicant pool into 63% Admitted and 37% Rejected, with each outcome occupying its own rectangle."
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "The reader can compare the near-matching A and B columns with the smaller admitted shares in the four columns to their right."
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "One thin white divider per column separates the two outcomes. The 25% share at E remains one solid section."
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "The bright blue admission share is anchored at zero even in E and F, where the slate rejection share takes up most of the height."
+      },
+      "stack-totals-above": {
+        "answer": "n/a",
+        "evidence": "No stacks with varying totals. D and E have visibly different splits while their column ends line up at 100%."
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "At the right edge, Rejected lines up with the 94% label in F, while Admitted lines up with the center of the short blue strip below it."
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "No negative segments. The 25% in E is in the blue block immediately above the baseline."
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "The tops are flush across all six departments, and the 100% directly above E matches the totals printed above the other five."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "D centers below the fourth column, where 34% is printed in blue and 66% inside the section immediately above it."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The large finding headline uses admitted as its verb. The same word is the bold name for the blue outcome next to F."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The percentages inside D and E and the two right-side outcome names all have level text baselines."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name. The fourth department appears as D below the plot."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars. E is centered under the fifth of six vertical columns."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The department row uses gray on white at about 5.83:1. The ink used for the direct labels to the right of F exceeds 17:1 there."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No outside labels on horizontal bars. E's exterior total sits over the top of the fifth vertical stack."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The rightmost 100% is outside and directly above F, level with the similarly placed totals above A through E."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks. The 66% printed inside D's upper block is the rejected share for D."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart. The two near-equal 64% and 63% values are placed inside separate blue rectangles."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values. The B stack prints the positive 63% and 37% shares."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value labels longer than three digits. The 75% at E and the 100% over it fit within that limit."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "In E, the white 25% on bright blue is about 5.69:1 and the dark 75% on slate is about 6.78:1. The exterior totals have over 17:1 on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The biggest type on the slide is the bold finding above the Berkeley context line."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Only A and B have a larger blue section than gray, supporting the title's claim that two departments admitted a majority."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The one-line title has eight words, with a majority of applicants completing the claim."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline begins with the count of departments that met the majority threshold. The institution and season follow in the smaller line."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The context line gives the location as UC Berkeley, names graduate admissions broken out by department, and specifies autumn 1973 and % of applicants."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The line under the finding answers whose figures they are with UC Berkeley, what they measure with graduate admissions in % of applicants, and when with autumn 1973."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The largest dark headline on white is about 17.37:1. The smaller gray line ending in % of applicants is about 5.83:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The credit beneath A–F identifies the UCBAdmissions dataset in R and gives the three authors and 1975 date."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The authors and dataset appear immediately under the row of six department letters in the chart footer."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The credit is flush with the headline's starting edge and begins slightly to the left of the first column."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The gray line containing UCBAdmissions (R datasets) contrasts with the white footer at about 5.83:1."
+      }
     },
     "editorial": {
-      "judgedHash": "sha256:d1a643f8d58fb78ef139a0494444ce0a23a88efff67d521fb72f11ee73f02399",
-      "freshHash": "sha256:10307826fe78f197883d71a5c6cbb6000622c79e05a3656d36ac36d03bebec51",
-      "channelDelta": 8,
-      "percentOverDelta": 4.8225308641975306e-5,
-      "maxChannelDelta": 14
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "C shows 35% admitted and 65% rejected as complementary outcomes from one department's pool of applicants."
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "There are six separate columns. The C–D pair has nearly the same split, and both can be compared with F at the other end."
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "From B to D, each interior divider separates exactly one admitted block and one rejected block. The same two outcomes account for A, E and F."
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "The rust Admitted region rests on the thin baseline throughout, stepping down from 64% at A to a sliver at F. Rejected remains above it."
+      },
+      "stack-totals-above": {
+        "answer": "n/a",
+        "evidence": "No stacks with varying totals. The divisions at B and C have different heights, but both full stacks end at the same printed 100%."
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "On the cream field beyond the plot, Rejected sits level with F's 94% and Admitted is level with F's rust strip near the baseline."
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "No negative segments. The rust base of C extends upward to the boundary with its 65% Rejected segment."
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "Each stack starts on the thin rule and ends at the same elevation, with six 100% labels running across the top."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The C below the third column identifies the stack with 35% centered in the rust fill and 65% centered in the upper fill."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title describes who was admitted. In the plot, the bold Admitted names the rust portion that represents those applicants."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The single-letter department names stay on one horizontal row, and both 35% inside C and Admitted beside F are upright."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name. All six department labels fit in a single letter, including C under the 35% base."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars. The rightmost F sits centered beneath an upright column."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "C's brown-gray letter reads at about 5.98:1 on cream, and the near-black Admitted at the right reads above 15:1 on the same field."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No outside labels on horizontal bars. The 100% associated with D is above its vertical stack."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "A row of six positive 100% values runs just above the cream gaps at the top of the upright stacks, each centered on its own column."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks. A's 64% and B's 63% are separate share labels centered in rust blocks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart. The 94% at F is printed inside a filled rectangular segment."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values. The leftmost stack shows positive percentages of 64% and 36%."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value labels longer than three digits. Even the largest displayed values, the 100% labels at the top, occupy three digits apiece."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The cream 35% in C has about 5.31:1 on rust and its near-black 65% about 6.30:1 on gray. The totals above the stacks exceed 15:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A heavy headline about the two majority-admit departments anchors the upper left of the cream chart field."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The first two rust bases occupy 64% and 63%, while the remaining four are each below half. This is the majority pattern stated by the heading."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The eight-word phrase Only two departments admitted a majority of applicants fits on one line."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Only two leads the headline, putting the limited number of departments ahead of the larger Berkeley admissions context in the subtitle."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle specifies a Berkeley graduate admissions breakdown by department, identifies the term as autumn 1973, and gives % of applicants as the measure."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The subtitle starts with UC Berkeley as the reporting unit and ends with both the period, autumn 1973, and the denominator, applicants expressed as percentages."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black title and brown-gray subtitle measure about 15.44:1 and 5.98:1 against the cream background."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The line starting Source attributes the data to Bickel, Hammel and O’Connell (1975) and explicitly names UCBAdmissions in R."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Below the A–F row, the source is the upper of the two footer lines. The lower line explains rounding."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The first letter of Source aligns with the left edge of the rounding note and the start of the baseline above both."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The brown-gray credit, including the 1975 date and R dataset name, measures about 5.98:1 against cream."
+      }
     },
     "midnight": {
-      "judgedHash": "sha256:e51db500fa931e6357d4f721767452d8d09c02c9d9d44f190b99f1f1ffa1dc4b",
-      "freshHash": "sha256:a73783b7c6e3d1a7fd0a5b807abdaad57f09862bcf99c3e70a990a4591800be6",
-      "channelDelta": 8,
-      "percentOverDelta": 4.8225308641975306e-5,
-      "maxChannelDelta": 19
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "D partitions the department's applicants into two exclusive outcomes, the light-blue 34% admitted and the gray 66% rejected."
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "Six lettered columns share the dark field. E and F are separate columns, so their 75% and 94% rejection shares can be directly compared."
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "There is a single dark seam in each stack, with the outcomes represented by two solid regions. At F the small admission share still represents the named focal outcome."
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "The pale blue admission section always starts at the gray baseline. Dark separators mark the top of that section before the rejected share in A through F."
+      },
+      "stack-totals-above": {
+        "answer": "n/a",
+        "evidence": "No stacks with varying totals. E's 75% rejected and F's 94% rejected produce different seam heights while both are topped by the same 100%."
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "The two light labels outside F track the centers of its dark gray rectangle and its short blue base. Admitted is bold at the base."
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "No negative segments. The 64% light-blue block in A rises from the baseline, with its 36% complement stacked upward."
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "A and F have the largest difference in division height, yet their top edges line up with each other and the other four below identical 100% totals."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The 94% is centered inside F's upper rectangle, and the nearby Rejected label shares its height just outside the column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The header's admitted outcome is called Admitted next to the blue section, matching the finding about the share of applicants the two departments admitted."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The six light totals can be scanned left to right on a single line, and the labels inside the two regions of D are horizontal too."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name. The two mostly gray columns on the right are labeled E and F."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars. A and B appear beneath their columns, centered under the light-blue bases."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The E below the baseline has about 7.35:1 contrast on the dark background, and the Rejected label to the right of F has about 16.71:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No outside labels on horizontal bars. The 100% over B sits clear of the upper edge of a vertical rectangle."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The light 100% values sit above the column tops, with a strip of navy between each numeral and the gray end beneath it."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks. The printed 34% and 66% in D are shares attached to the lower and upper fills of the same stack."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart. E's 25% is centered in the lower blue segment of a rectangular stack."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values. C displays positive shares of 35% and 65% within its column."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value labels longer than three digits. The far-right 94% and the 100% above it use two and three digits respectively."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "D's dark 34% on pale blue is about 6.68:1. Its light 66% on gray is about 4.60:1, and the pale totals on navy are about 16.71:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The large light line beginning Only two departments is clearly set above the smaller blue-gray line and the plot."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The heading's two-department majority is visible in the first two stacks, where the light-blue portions exceed the gray portions. The gray portions dominate C through F."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The light headline is eight words long, from Only through applicants, and stays on one line."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Only two departments admitted a majority is the opening claim in the largest type, before the date and unit appear below it."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The blue-gray line below the finding locates the data at UC Berkeley, covers its graduate admissions in autumn 1973, and specifies shares of applicants by department."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The header names UC Berkeley, gives the unit as % of applicants for graduate admissions by department, and states the autumn 1973 period in the same line."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "On navy, the light finding headline measures about 16.71:1 while the blue-gray subtitle measures about 7.35:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source text credits the 1975 work of Bickel, Hammel and O’Connell and specifies UCBAdmissions (R datasets)."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The source is directly below the bottom category row, with its own line above the rounding explanation on the dark canvas."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The left edge of the credit matches the left edge of the navy chart's main heading and the rounding note."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The blue-gray credit below the plot uses about 7.35:1 contrast against the navy canvas."
+      }
     },
     "neutral": {
-      "judgedHash": "sha256:c38b43a114951c260cfd1c3256a944406e1c3afd8e794eda43f54cae641bd2c3",
-      "freshHash": "sha256:699e6c7be84d88ebf6e64e3dd3524b95abcb2313715dde59671908d609e752b9",
-      "channelDelta": 8,
-      "percentOverDelta": 4.8225308641975306e-5,
-      "maxChannelDelta": 15
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "E separates its applicants into 25% Admitted and 75% Rejected. Those two outcomes account for the full 100% shown above E."
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "The plot compares A through F side by side. E's quarter-height blue base is visible between the larger one in D and the thinner one in F."
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "E has two blocks, a 25% blue base and a 75% gray top. The other columns use the same two-outcome structure without extra slices."
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "At C and D the almost one-third Admitted blocks are directly comparable because both rise from zero, and the same order holds to either side."
+      },
+      "stack-totals-above": {
+        "answer": "n/a",
+        "evidence": "No stacks with varying totals. A's larger blue share and E's smaller share are drawn in equal-height stacks, each labeled 100% at the top."
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "The bold Admitted text aligns with the thin blue bottom of F, while the regular Rejected text is aligned with the upper block's 94%."
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "No negative segments. The space below the baseline holds department letters, while the 34% admitted share for D is entirely above it."
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "Even F's large gray section and thin blue strip reach exactly the same labeled 100% height as the other five completed stacks."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "At E, the letter is centered under one column and its 25% and 75% values are positioned inside distinct fills within that same column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline talks about departments that admitted applicants, and the label at the bottom right uses Admitted for that outcome."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The F below the plot, the 94% inside its top block, and the adjacent Rejected name all read along horizontal baselines."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name. A and B are the short single-letter labels under the first two blue bases."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars. D sits below the fourth vertical stack at the middle of its width."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The gray F under the last column has about 5.96:1 on white, and the bold Admitted label to its right has about 17.63:1 on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No outside labels on horizontal bars. The 100% paired with F is outside the top edge of the final vertical stack."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The positive totals sit in the white strip above the vertical stacks, with the 100% over C aligned to that column's center."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks. At E the 25% and 75% are inside the blue and gray shares of one total."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart. The 37% above B's blue base is centered in a gray column segment."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values. F's 94% is a positive rejection share and the label above the stack is 100%."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value labels longer than three digits. For example B has two digits in 63% and 37%, with three in the 100% overhead."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "B's white 63% on royal blue measures about 5.90:1 and F's dark 94% on gray about 6.90:1. The black-toned totals measure about 17.63:1 on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The prominent dark heading beginning Only two departments is set apart from the subtitle in the white space above the columns."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The finding matches the bars: the blue bases stop below halfway from C to F, so A and B are the only majority-admitted departments."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline uses eight words to give the count and the admission threshold on one line."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title starts with the count, Only two departments, and immediately states that they admitted a majority."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle provides UC Berkeley for coverage, autumn 1973 for timing, and graduate admissions by department measured as % of applicants."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The header supplies the subject through the UC Berkeley subtitle, which also specifies the admission measure, its % of applicants unit, and the 1973 autumn term."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title measures about 17.63:1 on the white background. The smaller gray autumn 1973 context line is about 5.96:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer identifies UCBAdmissions by name, puts it in R datasets, and gives Bickel, Hammel and O’Connell with the 1975 date."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Immediately after the department letters, the next line of text contains Source and the dataset attribution. The rounding note follows lower down."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The credit starts flush with the left edge of the white chart's subtitle, beneath the baseline that extends left of the A column."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The gray author and dataset attribution under the departments measures about 5.96:1 against white."
+      }
     },
     "technical": {
-      "judgedHash": "sha256:43e8f615bdaa7f19cd487e193d8278b9292a5a59515b6ef968aabfcf8cb9fce8",
-      "freshHash": "sha256:f8bdfc91631ed99c8f93c70e6506f8722b70aa5d3e48462abaea357c1b507c14",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00014467592592592592,
-      "maxChannelDelta": 19
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "The horizontal seam in A divides that department's applicants into complementary outcomes, with 64% in Admitted and 36% in Rejected."
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "Six columns are laid out left to right. The increase in rejection share from C's 65% to F's 94% is visible across the last four stacks."
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "At F there is one gray section and a single narrow navy admission section. Each of the six columns uses just this pair of outcomes."
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "All six navy Admitted blocks touch the rule immediately above the A–F row, with the gray Rejected sections stacked atop them."
+      },
+      "stack-totals-above": {
+        "answer": "n/a",
+        "evidence": "No stacks with varying totals. The divider at F is almost at the baseline and the divider at C is higher, yet both completed columns are labeled 100%."
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "The outcome text sits in the margin just beyond F, with Rejected even with the 94% and Admitted even with the small navy block near the rule."
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "No negative segments. F's navy sliver sits between the labeled gray share and the baseline, above the F category letter."
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "The technical chart's six stacks share both the 100% top line and the baseline. The same 100% appears above every stack from A to F."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "B's 63% appears in the lower navy rectangle and its 37% in the gray rectangle above. The department letter B aligns with the center of that stack."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Admitted at the foot of the right-hand label pair uses the same wording as the main finding about departments that admitted applicants."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The 100% values in the top row and the outcome names to the side are read left to right without rotation, as are the letters below the rule."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name. The middle columns are named with the characters C and D."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars. B occupies the centered position beneath the second tall stack."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "D below the baseline is about 7.22:1 on the pale background, and the Rejected text lined up with F's 94% is about 15.91:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No outside labels on horizontal bars. The exterior 100% at C is suspended above the gray cap of a vertical stack."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Each positive 100% appears centered in the band over the top of its column, including A's total above the 36% block."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks. The 75% in E denotes the upper gray share of that department's applicants."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart. The 65% and 66% are inside separate gray column blocks in the middle of the plot."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values. The lower navy blocks display positive shares such as 35% in C and 34% in D."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value labels longer than three digits. At A, the 100% total and the 36% and 64% components are whole percentages that fit."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The 37% in B has about 6.42:1 against the gray fill, and E's light 25% has about 7.46:1 against navy. The totals contrast with the page at about 15.91:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The admissions finding at upper left is the boldest and largest text, sitting above the longer line identifying the dataset's setting."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "C and D both show roughly a third admitted, and E and F show still less. Only the first two navy bases occupy more than half, just as the title says."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The full finding-led title fits in eight words on a single line above the context."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The first words, Only two departments, give the quantity immediately. The rest of the title supplies the majority threshold."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The longer line under the finding specifies UC Berkeley, the autumn 1973 period, and the graduate admissions breakdown as % of applicants by department."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The title area gives the campus as UC Berkeley and reports graduate admissions as percentages of applicants by department for the autumn 1973 term."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The navy headline contrasts with the pale blue-white canvas at about 15.91:1. The slate subtitle is about 7.22:1 on that canvas."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The credit line names the UCBAdmissions dataset in R and gives Bickel, Hammel and O’Connell (1975) as the study attribution."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The source starts just below the A–F labels, between the plot and the separate statement about whole percentage points."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The source starts on the same left edge as the title block and the thin rule under the columns, before the horizontal center of A."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The slate text naming the authors and UCBAdmissions measures about 7.22:1 on the pale blue-white footer."
+      }
     }
   },
   "history": [

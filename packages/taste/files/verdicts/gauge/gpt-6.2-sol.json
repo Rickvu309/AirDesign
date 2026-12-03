@@ -127,14 +127,6 @@
         "answer": "yes",
         "evidence": "The serif reading, sans-serif caption and endpoints all sit on horizontal baselines."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The only labels inside or beside the gauge are compact numeric readings and the word Target."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The exhibit has a semicircular track with no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The dark-gray limit labels and deep-navy target label are all on white."
@@ -201,10 +193,6 @@
         "answer": "n/a",
         "evidence": "The gauge uses numeric endpoint labels and a short target caption, with no long categories."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The labelled exhibit is a circular arc with no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The warm dark-gray endpoints and darker target caption stand against the cream background."
@@ -242,10 +230,6 @@
       "gauge-context": {
         "answer": "yes",
         "evidence": "A bright tick lies just ahead of the blue fill, with Target 50.9% beneath the reading and the shortfall in the title."
-      },
-      "gauge-bands": {
-        "answer": "n/a",
-        "evidence": "The blue filled arc, dark remainder and target tick show progress with no named or shaded performance bands."
       },
       "gauge-flat": {
         "answer": "yes",
@@ -391,10 +375,6 @@
         "answer": "yes",
         "evidence": "A vertical-looking dark tick marks the 50.9% target after the fill ends, and the headline states the 2.7-point miss."
       },
-      "gauge-bands": {
-        "answer": "n/a",
-        "evidence": "The navy fill stops at the current value on a gray track, and the only benchmark encoding is a tick."
-      },
       "gauge-flat": {
         "answer": "yes",
         "evidence": "The navy fill and cool-gray track are solid shapes with a simple target stroke and no dimensional ornament."
@@ -422,10 +402,6 @@
       "label-long-category": {
         "answer": "n/a",
         "evidence": "The dial has short numeric labels and a target caption, with no long category name."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "This chart uses a semicircular arc with no horizontal bars to align labels against."
       },
       "label-contrast": {
         "answer": "yes",
@@ -528,6 +504,91 @@
           "rule": "gauge-bands",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:4b0dafea04e82c3fa151285faaea7dc0b05fa59efb5d6ff813c5f3588b620646",
+      "checklist": "sha256:16124244e85ed21beff1d8000c9ff2354287ec2be7a9ce40abbf0c5a30811d6e",
+      "images": {
+        "clinical": "sha256:ddd1e41781c451612a6eee7a2d6c655ba21d6a110939aec5dd65b536c948f696",
+        "consulting": "sha256:690a6270f1455d0ab6211f411e6428b4d44f3912fe49b55ef453a787bdbd534f",
+        "editorial": "sha256:063232409b709a893083b7ebf82a8de85f121119d064389d2af81a7ad4a2fa24",
+        "midnight": "sha256:d09bb6af523f6ffb1858a9e44eedbfc585c072031a6822e27f3f8cfdd5b2a801",
+        "neutral": "sha256:12a8620adc07bdfc3e33dbb79d03d6c0a7c86f7d18b98c5af049626905e3cf12",
+        "technical": "sha256:4fc3151e3df0bece28cf82626e246cfba5948c46e13591903009031caacd79b3"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "gauge-bands": {
+            "answer": "n/a",
+            "evidence": "The blue filled arc, dark remainder and target tick show progress with no named or shaded performance bands."
+          }
+        },
+        "technical": {
+          "gauge-bands": {
+            "answer": "n/a",
+            "evidence": "The navy fill stops at the current value on a gray track, and the only benchmark encoding is a tick."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "This chart uses a semicircular arc with no horizontal bars to align labels against."
+          }
+        },
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The only labels inside or beside the gauge are compact numeric readings and the word Target."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The exhibit has a semicircular track with no horizontal bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The labelled exhibit is a circular arc with no horizontal bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
+          "rule": "gauge-bands",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "gauge-bands",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

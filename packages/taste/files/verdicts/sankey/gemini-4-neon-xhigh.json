@@ -1,0 +1,50 @@
+{
+  "block": "sankey",
+  "definition": "sha256:68ea1af81eef0a501170cbecfe6daa4415ff823d4250a1b13f4fde2804498f37",
+  "checklist": "sha256:bfe856f9c96b354bfdd787a1f43a0a47d949510905784ba4237268e31cffee03",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:151d400b661a92d800be2401b71fe3328b0b41dbec00bad009166a2726102393",
+    "consulting": "sha256:adb9f561cc6613742115f20d765db110295518942322093ad8f53256ba53b3b8",
+    "editorial": "sha256:63ee477202c9831675df01e34b982bb675757c80a263b182bacea1f9ce90c0c7",
+    "neutral": "sha256:125a3bca829c2b00d3d49d2314ecbe0c7d7a27b6cdcc189a0f48dd05fd03e8e0"
+  },
+  "answers": {
+    "clinical": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name appears: left nodes use one-word labels (\"Passengers\", \"Crew\") and right nodes use concise three-word phrases (\"Passengers who survived\", \"Passengers who died\", \"Crew who survived\", \"Crew who died\") sitting cleanly on single lines above the blue and green flows."
+      }
+    },
+    "consulting": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name occurs: the widest node label (\"Passengers who survived 499\") fits easily above the upper flow band on one short line, with more than half the diagram width clear to its left."
+      }
+    },
+    "editorial": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name is present: the six Sankey node captions range from a single word (\"Crew 885\") to three short words (\"Passengers who survived 499\"), requiring no wrapping or abbreviation."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: this is a two-stage Sankey flow diagram where the terracotta and olive bands connect vertical node bars and every category label is positioned directly above its flow end."
+      }
+    },
+    "neutral": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name exists in the Titanic flow: \"Passengers\", \"Crew\", and the four outcome captions (\"Passengers who survived\", \"Passengers who died\", \"Crew who survived\", \"Crew who died\") are brief enough to remain untruncated on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with side category labels: the exhibit renders proportional Sankey ribbons spanning between two vertical node columns (\"People aboard\" to \"Survival outcome\"), with text placed above each node rather than beside bars."
+      }
+    }
+  }
+}

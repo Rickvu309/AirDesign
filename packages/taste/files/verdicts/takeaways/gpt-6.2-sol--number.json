@@ -50,10 +50,6 @@
         "answer": "yes",
         "evidence": "Circles numbered 1, 2, 3 and 4 mark the payback ranks from Antwerp to Utrecht."
       },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "The heading explicitly ranks the markets fastest first, so sequence matters."
-      },
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The heading above rank 1 announces that four Benelux markets beat the payback target."
@@ -170,10 +166,6 @@
         "answer": "yes",
         "evidence": "The bold heading names the Benelux markets’ shared result and tells the reader to expect the fastest first."
       },
-      "list-item-terminators": {
-        "answer": "n/a",
-        "evidence": "Ranks 1–4 form a numbered list without any bullet items."
-      },
       "list-item-icon-consistency": {
         "answer": "n/a",
         "evidence": "The row markers are typographic rank digits in circles, and no row uses a pictorial icon."
@@ -223,10 +215,6 @@
       "list-item-numbering": {
         "answer": "yes",
         "evidence": "Dark digits 1 through 4 inside light circles label the payback ranks."
-      },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "The heading specifies fastest first, and each rank corresponds to a different payback time."
       },
       "list-item-lead-in": {
         "answer": "yes",
@@ -506,6 +494,59 @@
           "rule": "list-item-unordered",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:35b3eaa757ba76606e2aa56505b9d8a672bf7f1dd47a994ed0fbc3a41364b5a8",
+      "checklist": "sha256:ff30bfefff71fb28a519f1ed0a105e8a49c7808575f408d67506629bbacb0901",
+      "images": {
+        "clinical": "sha256:adc6efaa4f1ae172122dbe9b1b35758d0742db903f67c299f948fc18575867f6",
+        "consulting": "sha256:68e136216bea75e25d43fce2c393ec814c2e9620aff12205cc8aa65cdd309aa9",
+        "editorial": "sha256:3447ba9bec499e05b812a2863f78aea98aa7d90fa63d7b28b852fdd48dfcc360",
+        "midnight": "sha256:613d9d3079db3917e734340aceff3b67190d7438e5d978585a75bfa2b2da3f25",
+        "neutral": "sha256:a370b6467cbf8a969e383fea23075d879f66e7d08de5f618394172ffbea9dd62",
+        "technical": "sha256:2944b0dd7639e27926a96dd76e645282c293b83567a55dc0e1f13a4b8d6e97ad"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "The heading explicitly ranks the markets fastest first, so sequence matters."
+          }
+        },
+        "midnight": {
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "The heading specifies fastest first, and each rank corresponds to a different payback time."
+          }
+        },
+        "editorial": {
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "Ranks 1–4 form a numbered list without any bullet items."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "list-item-unordered",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-unordered",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-terminators",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

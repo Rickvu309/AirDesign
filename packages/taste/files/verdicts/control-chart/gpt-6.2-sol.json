@@ -6,7 +6,15 @@
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:a8bc0216312c39610bcc5c2aef190bdca10819f6af45b63fc2ac76a026f4b1a8",
+    "consulting": "sha256:779c31e3d099aa42bcd33f99f5bc420179cc2e90a6b89929b563e33174f0b5a6",
+    "editorial": "sha256:0235c9aa014d6bad9c25d71664b1f268069ddfee2db9ab79e5a56b1fe536cb93",
+    "midnight": "sha256:6d039ecb78d32675cc6f05efc77f66471730b64414adea3cd90f42ecd82d7807",
+    "neutral": "sha256:3bf6219162968e6bfe0dc96393d4e342d9188bd4c5d662440dfea56bb4186c3e",
+    "technical": "sha256:e45babc9d5c0149ac66f63fd0dec09e9bb85aae494d7bdea2a9cb378cad7d58c"
+  },
   "answers": {
     "clinical": {
       "control-chart-time": {
@@ -153,10 +161,6 @@
         "answer": "yes",
         "evidence": "The upper and lower limits are labelled next to their solid lines, and the dotted centre is named."
       },
-      "control-chart-limits": {
-        "answer": "n/a",
-        "evidence": "There are no warning lines in addition to the limits."
-      },
       "control-chart-signal": {
         "answer": "yes",
         "evidence": "W4 is red and larger than the others, with an above-limit callout matching the large-dot rule."
@@ -212,6 +216,10 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "The brown-grey source text is on cream."
+      },
+      "control-chart-limits": {
+        "answer": "n/a",
+        "evidence": "No warning limits are drawn. The named upper and lower control limits and dotted centre line step down at the W8 divider. The W4 dot is called out at 45 min above the control limit."
       }
     },
     "midnight": {
@@ -415,58 +423,6 @@
         "answer": "yes",
         "evidence": "The slate source note stands out on pale blue-grey."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:a8bc0216312c39610bcc5c2aef190bdca10819f6af45b63fc2ac76a026f4b1a8",
-    "consulting": "sha256:779c31e3d099aa42bcd33f99f5bc420179cc2e90a6b89929b563e33174f0b5a6",
-    "editorial": "sha256:0235c9aa014d6bad9c25d71664b1f268069ddfee2db9ab79e5a56b1fe536cb93",
-    "midnight": "sha256:6d039ecb78d32675cc6f05efc77f66471730b64414adea3cd90f42ecd82d7807",
-    "neutral": "sha256:3bf6219162968e6bfe0dc96393d4e342d9188bd4c5d662440dfea56bb4186c3e",
-    "technical": "sha256:e45babc9d5c0149ac66f63fd0dec09e9bb85aae494d7bdea2a9cb378cad7d58c"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:a8bc0216312c39610bcc5c2aef190bdca10819f6af45b63fc2ac76a026f4b1a8",
-      "freshHash": "sha256:a8bc0216312c39610bcc5c2aef190bdca10819f6af45b63fc2ac76a026f4b1a8",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:779c31e3d099aa42bcd33f99f5bc420179cc2e90a6b89929b563e33174f0b5a6",
-      "freshHash": "sha256:779c31e3d099aa42bcd33f99f5bc420179cc2e90a6b89929b563e33174f0b5a6",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:0235c9aa014d6bad9c25d71664b1f268069ddfee2db9ab79e5a56b1fe536cb93",
-      "freshHash": "sha256:0235c9aa014d6bad9c25d71664b1f268069ddfee2db9ab79e5a56b1fe536cb93",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:6d039ecb78d32675cc6f05efc77f66471730b64414adea3cd90f42ecd82d7807",
-      "freshHash": "sha256:6d039ecb78d32675cc6f05efc77f66471730b64414adea3cd90f42ecd82d7807",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:3bf6219162968e6bfe0dc96393d4e342d9188bd4c5d662440dfea56bb4186c3e",
-      "freshHash": "sha256:3bf6219162968e6bfe0dc96393d4e342d9188bd4c5d662440dfea56bb4186c3e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:e45babc9d5c0149ac66f63fd0dec09e9bb85aae494d7bdea2a9cb378cad7d58c",
-      "freshHash": "sha256:e45babc9d5c0149ac66f63fd0dec09e9bb85aae494d7bdea2a9cb378cad7d58c",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -1056,6 +1012,71 @@
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
         }
       ]
+    },
+    {
+      "definition": "sha256:2237028abdeaef11f96a89dc3d8abbf7578ebe7122418556ee2c6df02911f819",
+      "checklist": "sha256:f8ffd2ba8e64d61b8ca3e73409fcb298cadae4b2f47221394f6e34e35df9764a",
+      "images": {
+        "clinical": "sha256:a8bc0216312c39610bcc5c2aef190bdca10819f6af45b63fc2ac76a026f4b1a8",
+        "consulting": "sha256:779c31e3d099aa42bcd33f99f5bc420179cc2e90a6b89929b563e33174f0b5a6",
+        "editorial": "sha256:0235c9aa014d6bad9c25d71664b1f268069ddfee2db9ab79e5a56b1fe536cb93",
+        "midnight": "sha256:6d039ecb78d32675cc6f05efc77f66471730b64414adea3cd90f42ecd82d7807",
+        "neutral": "sha256:3bf6219162968e6bfe0dc96393d4e342d9188bd4c5d662440dfea56bb4186c3e",
+        "technical": "sha256:e45babc9d5c0149ac66f63fd0dec09e9bb85aae494d7bdea2a9cb378cad7d58c"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "editorial": {
+          "control-chart-limits": {
+            "answer": "n/a",
+            "evidence": "There are no warning lines in addition to the limits."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:a8bc0216312c39610bcc5c2aef190bdca10819f6af45b63fc2ac76a026f4b1a8",
+      "freshHash": "sha256:a8bc0216312c39610bcc5c2aef190bdca10819f6af45b63fc2ac76a026f4b1a8",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:779c31e3d099aa42bcd33f99f5bc420179cc2e90a6b89929b563e33174f0b5a6",
+      "freshHash": "sha256:779c31e3d099aa42bcd33f99f5bc420179cc2e90a6b89929b563e33174f0b5a6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:0235c9aa014d6bad9c25d71664b1f268069ddfee2db9ab79e5a56b1fe536cb93",
+      "freshHash": "sha256:0235c9aa014d6bad9c25d71664b1f268069ddfee2db9ab79e5a56b1fe536cb93",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:6d039ecb78d32675cc6f05efc77f66471730b64414adea3cd90f42ecd82d7807",
+      "freshHash": "sha256:6d039ecb78d32675cc6f05efc77f66471730b64414adea3cd90f42ecd82d7807",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:3bf6219162968e6bfe0dc96393d4e342d9188bd4c5d662440dfea56bb4186c3e",
+      "freshHash": "sha256:3bf6219162968e6bfe0dc96393d4e342d9188bd4c5d662440dfea56bb4186c3e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:e45babc9d5c0149ac66f63fd0dec09e9bb85aae494d7bdea2a9cb378cad7d58c",
+      "freshHash": "sha256:e45babc9d5c0149ac66f63fd0dec09e9bb85aae494d7bdea2a9cb378cad7d58c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

@@ -157,10 +157,6 @@
         "answer": "yes",
         "evidence": "Steps are numbered 1., 2., 3. under each phase, showing their order."
       },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "The items are sequential steps, so numbering is right and no unordered list is wrongly numbered."
-      },
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Every list follows a chevron title and a 'Done/Now/Later · dates' line."
@@ -706,6 +702,35 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:a9063ac462bb4e21e63bb7bb5bb054ae8a8c3461ebb733c850752126830bdc1c",
+      "checklist": "sha256:6a18d9c4f065d1f5e65747e759d2210564582e26c8f16914a583adc61f20fa58",
+      "images": {
+        "clinical": "sha256:16ed4f1967a2041cd8fb46880fb67e803baa21aac3e573ea1e87104595d5a94c",
+        "consulting": "sha256:711c40e90264c73c4df9585c319b804e530cb26fdce18a4f81bfb56262d499b5",
+        "editorial": "sha256:0b025dfabc2bfdc70c920e8e9c63bacbe3e6206a0bcff734fe45d50d74b2c4f0",
+        "midnight": "sha256:31bc4c173b6cc7618abc86d407ad278f9fd98d881bb1603c191d0f6fdfe364a7",
+        "neutral": "sha256:d4e3eae3d22e8bb3c17d297a85b28133423333e25fea3651ab1234fc85855ca6",
+        "technical": "sha256:58f600f85ddbffb26a6ffaa4ce3d06ea120e7e90d4e9e2443e06fe4e8aa7d651"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "The items are sequential steps, so numbering is right and no unordered list is wrongly numbered."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "list-item-unordered",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "gpt-6.2-sol"]
+        }
+      ]
     }
   ],
   "imageDiffs": {

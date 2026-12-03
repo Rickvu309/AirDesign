@@ -1,0 +1,65 @@
+{
+  "block": "value-map",
+  "definition": "sha256:361a47d6ace266db7572c8522650d9c549ffa239da52e0670bbd3af6b9b3c9fa",
+  "checklist": "sha256:3c5621aafa6577eac606739cc93e273d201a837ba8e08e493cc59c89c8fccab4",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:c7e0180dee6a368d067fc814ef4495ddba8ed9481252aa84c9a4724a5f9914c8",
+    "midnight": "sha256:d246d8ef0444cda778550fc469777090ee370050978e8c3f1c3ede393751c065",
+    "editorial": "sha256:06fc892e978fc5f57e5af023889e3933cb6cb0caf4efd79ed9c9e634b022a1a2",
+    "neutral": "sha256:8a33083a5ad55dc459d3055ed5c8f69dafc0a69be3d4e608b11964625ac53e06",
+    "technical": "sha256:b3acaa0fa05a9770cbaff52cc90d29ce82619fe80035e8b03d0bbe24f3e56f5f"
+  },
+  "answers": {
+    "clinical": {
+      "value-map-midpoint": {
+        "answer": "n/a",
+        "evidence": "No diverging colour scale: the UK regional choropleth uses a sequential single-hue blue ramp running upward from pale sky-blue (15.0 to 19.9%) to deep navy (35.0 to 40.0%), plus a dashed white No data swatch for Northern Ireland."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the white slide shows a geographic choropleth map of UK regions paired with a six-item vertical Employees, % swatch key on the right and no bar chart."
+      }
+    },
+    "editorial": {
+      "value-map-one-period-change": {
+        "answer": "n/a",
+        "evidence": "No two periods compared: the subtitle names a single year ('Employees mainly working from home by United Kingdom region, 2025, %') and shades static 2025 regional percentages in five terracotta-brown steps from 15.0 to 19.9% up to 35.0 to 40.0%."
+      }
+    },
+    "midnight": {
+      "value-map-midpoint": {
+        "answer": "n/a",
+        "evidence": "No diverging colour scale: on the dark-navy theme, five monotonic steps brighten continuously from dark muted slate-blue (15.0 to 19.9%) to pale ice-blue (35.0 to 40.0% in South East England) across strictly positive percentages, without two opposing hues around a neutral midpoint."
+      }
+    },
+    "neutral": {
+      "value-map-one-period-change": {
+        "answer": "n/a",
+        "evidence": "No two periods compared: the UK regional choropleth maps a single year (2025) under the 'Employees, %' key, shading Great Britain in five indigo tiers from 15.0 to 19.9% to 35.0 to 40.0% with Northern Ireland outlined in dashes as No data."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each of the six legend labels under 'Employees, %' ('15.0 to 19.9%' through '35.0 to 40.0%' and 'No data') sits directly beside its own distinct indigo or dashed square swatch on an evenly spaced row, so a reader can immediately tell which swatch and map shading class every label names."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the UK map polygons carry no regional text labels, and the Employees, % legend consists solely of compact numeric intervals (15.0 to 19.9% through 35.0 to 40.0%) and the two-word label 'No data'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the graphic is a UK regional choropleth in five indigo shades with a dashed Northern Ireland polygon, accompanied by a right-hand Employees, % legend and three-line ONS/OS source note."
+      }
+    },
+    "technical": {
+      "value-map-one-period-change": {
+        "answer": "n/a",
+        "evidence": "No two periods compared: the cool-tinted choropleth displays cross-sectional 2025 employee shares (2025, % in the subtitle) across five steel-blue bands and an unshaded dashed Northern Ireland outline, with no prior comparison year."
+      }
+    }
+  }
+}

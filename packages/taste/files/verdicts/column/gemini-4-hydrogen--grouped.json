@@ -26,10 +26,6 @@
         "answer": "yes",
         "evidence": "The white baseline gap separating adjacent month clusters (Jun to Jul, Jul to Aug) is slightly wider than one column width."
       },
-      "column-missing": {
-        "answer": "n/a",
-        "evidence": "All three months in the June to August 1960 range are plotted with no missing time periods."
-      },
       "column-focus": {
         "answer": "n/a",
         "evidence": "No individual column receives a unique highlight colour; solid dark navy marks 1960 actuals and hollow outline marks 1959 prior-year values across all three months."
@@ -49,10 +45,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All month labels, year-and-value headers, titles, and source attribution on the clinical slide are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The three-letter month labels Jun, Jul, and Aug are already concise and fit without truncation."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -77,10 +69,6 @@
       "value-label-selective-line": {
         "answer": "n/a",
         "evidence": "This is a vertical grouped column chart rather than a line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All passenger values range from 472 to 622 with no negative numbers present."
       },
       "value-label-number-precision": {
         "answer": "yes",
@@ -140,10 +128,6 @@
         "answer": "yes",
         "evidence": "In the consulting style, the chart plots three concise consecutive month periods: Jun, Jul, and Aug."
       },
-      "column-ranked": {
-        "answer": "n/a",
-        "evidence": "Categories are sequential calendar months (Jun, Jul, Aug) rather than non-temporal items to rank."
-      },
       "column-grouped-time": {
         "answer": "yes",
         "evidence": "Solid royal-blue 1960 actual columns pair with outlined hollow 1959 prior-year columns, fulfilling the IBCS primary-versus-reference scenario exception."
@@ -151,18 +135,6 @@
       "column-cluster-spacing": {
         "answer": "yes",
         "evidence": "The empty baseline space separating Jun from Jul and Jul from Aug is wider than a single column."
-      },
-      "column-missing": {
-        "answer": "n/a",
-        "evidence": "All three consecutive summer months from June to August 1960 are shown with no missing slot."
-      },
-      "column-focus": {
-        "answer": "n/a",
-        "evidence": "Solid royal-blue and outlined white fills encode the two scenario years across all clusters without singling out one column."
-      },
-      "column-context": {
-        "answer": "n/a",
-        "evidence": "The exhibit compares 1960 actuals directly against 1959 prior-year bars without needing a separate target or average line."
       },
       "label-identifies-target": {
         "answer": "yes",
@@ -175,10 +147,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All x-axis month tags, above-bar numbers, title lines, and attribution on the consulting slide are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Jun, Jul, and Aug are three-letter abbreviations needing no further shortening."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -203,10 +171,6 @@
       "value-label-selective-line": {
         "answer": "n/a",
         "evidence": "The consulting slide shows vertical grouped columns, not a line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All passenger numbers are positive (472 to 622) with no negative values present."
       },
       "value-label-number-precision": {
         "answer": "yes",
@@ -266,10 +230,6 @@
         "answer": "yes",
         "evidence": "On the warm cream editorial slide, categories are three short summer months: Jun, Jul, and Aug."
       },
-      "column-ranked": {
-        "answer": "n/a",
-        "evidence": "Jun, Jul, and Aug follow natural chronological order rather than value ranking."
-      },
       "column-grouped-time": {
         "answer": "yes",
         "evidence": "Solid espresso-brown 1960 actual columns paired with hollow cream-filled 1959 prior-year columns represent an IBCS primary-versus-reference scenario pair."
@@ -277,10 +237,6 @@
       "column-cluster-spacing": {
         "answer": "yes",
         "evidence": "The warm cream spacing between adjacent month clusters exceeds the width of one column."
-      },
-      "column-missing": {
-        "answer": "n/a",
-        "evidence": "June, July, and August are all present with no missing month in the June to August 1960 window."
       },
       "column-focus": {
         "answer": "n/a",
@@ -301,10 +257,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "Every month tag, value label, scenario label, title, and source line on the editorial slide runs horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The three-letter month labels Jun, Jul, and Aug are brief and require no shortening."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -329,10 +281,6 @@
       "value-label-selective-line": {
         "answer": "n/a",
         "evidence": "This is a grouped column exhibit rather than a line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All six passenger counts (472 to 622) are positive with no negative values present."
       },
       "value-label-number-precision": {
         "answer": "yes",
@@ -392,10 +340,6 @@
         "answer": "yes",
         "evidence": "On the dark-navy midnight slide, the categories are three concise consecutive months: Jun, Jul, and Aug."
       },
-      "column-ranked": {
-        "answer": "n/a",
-        "evidence": "The x-axis presents chronological months (Jun, Jul, Aug) rather than unranked categorical items."
-      },
       "column-grouped-time": {
         "answer": "yes",
         "evidence": "Solid light-periwinkle 1960 actual columns pair with white-outlined hollow 1959 prior-year columns as an IBCS primary-versus-reference scenario pair."
@@ -403,14 +347,6 @@
       "column-cluster-spacing": {
         "answer": "yes",
         "evidence": "The dark-navy gap between adjacent month clusters is noticeably wider than a single column."
-      },
-      "column-missing": {
-        "answer": "n/a",
-        "evidence": "All three months from June to August 1960 are plotted with no missing period."
-      },
-      "column-focus": {
-        "answer": "n/a",
-        "evidence": "Solid periwinkle and white-outlined fills encode 1960 actual vs 1959 prior year uniformly without singling out one column."
       },
       "column-context": {
         "answer": "n/a",
@@ -427,10 +363,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All month tags, value labels, year tags, title lines, and source text on the midnight slide are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The short three-letter month names fit cleanly on one line without abbreviation beyond standard months."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -455,10 +387,6 @@
       "value-label-selective-line": {
         "answer": "n/a",
         "evidence": "The chart uses vertical grouped columns rather than a line."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All six counts are positive integers with no negative values present."
       },
       "value-label-number-precision": {
         "answer": "yes",
@@ -518,10 +446,6 @@
         "answer": "yes",
         "evidence": "In the neutral style, the three categories are concise sequential summer months: Jun, Jul, and Aug."
       },
-      "column-ranked": {
-        "answer": "n/a",
-        "evidence": "Jun, Jul, and Aug follow chronological order rather than value-based ranking."
-      },
       "column-grouped-time": {
         "answer": "yes",
         "evidence": "Solid dark-indigo 1960 actual columns pair with black-outlined hollow 1959 prior-year columns as an IBCS primary-versus-reference scenario pair."
@@ -530,17 +454,9 @@
         "answer": "yes",
         "evidence": "The white baseline space between Jun and Jul and between Jul and Aug is wider than one column."
       },
-      "column-missing": {
-        "answer": "n/a",
-        "evidence": "All three months in June to August 1960 are rendered with no missing time period."
-      },
       "column-focus": {
         "answer": "n/a",
         "evidence": "Solid dark indigo and hollow black outline encode the two scenarios consistently rather than accenting a single column."
-      },
-      "column-context": {
-        "answer": "n/a",
-        "evidence": "The visual compares 1960 directly against 1959 within each month without invoking a target or average line."
       },
       "label-identifies-target": {
         "answer": "yes",
@@ -553,10 +469,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All month labels, column totals, year tags, title lines, and source text are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Three-letter month labels Jun, Jul, and Aug are concise and untruncated."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -581,10 +493,6 @@
       "value-label-selective-line": {
         "answer": "n/a",
         "evidence": "This is a vertical grouped column chart, not a line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All counts (472 to 622) are positive with no negative values present."
       },
       "value-label-number-precision": {
         "answer": "yes",
@@ -644,10 +552,6 @@
         "answer": "yes",
         "evidence": "On the pale cool-tinted technical slide, categories are three brief consecutive months: Jun, Jul, and Aug."
       },
-      "column-ranked": {
-        "answer": "n/a",
-        "evidence": "Categories represent sequential summer months rather than comparable items requiring value ranking."
-      },
       "column-grouped-time": {
         "answer": "yes",
         "evidence": "Solid deep-navy 1960 actual columns paired with dark-outlined hollow 1959 prior-year columns follow the IBCS primary-versus-reference scenario pair exception."
@@ -655,10 +559,6 @@
       "column-cluster-spacing": {
         "answer": "yes",
         "evidence": "The pale ice-tinted gap between adjacent month clusters is wider than a single column."
-      },
-      "column-missing": {
-        "answer": "n/a",
-        "evidence": "June, July, and August 1960 are all plotted continuously with no missing period."
       },
       "column-focus": {
         "answer": "n/a",
@@ -679,10 +579,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All month labels, counts, year labels, headers, and source text on the technical slide are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The short labels Jun, Jul, and Aug fit cleanly on one line without shortening."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -707,10 +603,6 @@
       "value-label-selective-line": {
         "answer": "n/a",
         "evidence": "The technical exhibit is a grouped column chart rather than a line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All passenger values are positive (472 to 622) with no negative numbers shown."
       },
       "value-label-number-precision": {
         "answer": "yes",
@@ -817,5 +709,306 @@
       "percentOverDelta": 0,
       "maxChannelDelta": 0
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:e43b2799dc8bdcd21ada79a798273f9c2e50a69442392ce28059839fb0b67478",
+      "checklist": "sha256:e588447fe2df5d5af99bea6445e8f9ab456a9e374835ce3f6c74281718a702c3",
+      "images": {
+        "clinical": "sha256:874a2c22ff9231526b22dd876619593960d54c93a26f3ccfd1b5c878bc76ee73",
+        "consulting": "sha256:9bdba311c90c9b9950446d64a583c6b1ca92918fe09814f9a00cfe54b4c2addc",
+        "editorial": "sha256:9f14777b4523d9bfad6d3f4a5aa0a737123bc0bf845af16156b33ec0701f1ca9",
+        "midnight": "sha256:8980a2f4ba776c8ef73aa33634cb54b50814a503fe39fe4eaea8708d94f17222",
+        "neutral": "sha256:e2cb0e1cee9b30a111097511116838f2ec58c39d3f3b97651ae72e9f5b82432d",
+        "technical": "sha256:dc6f4a91106f859481abdb1ecb7a32299d364fdb184eae07ac63b19b802df200"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "column-ranked": {
+            "answer": "n/a",
+            "evidence": "Categories are sequential calendar months (Jun, Jul, Aug) rather than non-temporal items to rank."
+          },
+          "column-missing": {
+            "answer": "n/a",
+            "evidence": "All three consecutive summer months from June to August 1960 are shown with no missing slot."
+          },
+          "column-focus": {
+            "answer": "n/a",
+            "evidence": "Solid royal-blue and outlined white fills encode the two scenario years across all clusters without singling out one column."
+          },
+          "column-context": {
+            "answer": "n/a",
+            "evidence": "The exhibit compares 1960 actuals directly against 1959 prior-year bars without needing a separate target or average line."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Jun, Jul, and Aug are three-letter abbreviations needing no further shortening."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All passenger numbers are positive (472 to 622) with no negative values present."
+          }
+        },
+        "editorial": {
+          "column-ranked": {
+            "answer": "n/a",
+            "evidence": "Jun, Jul, and Aug follow natural chronological order rather than value ranking."
+          },
+          "column-missing": {
+            "answer": "n/a",
+            "evidence": "June, July, and August are all present with no missing month in the June to August 1960 window."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The three-letter month labels Jun, Jul, and Aug are brief and require no shortening."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All six passenger counts (472 to 622) are positive with no negative values present."
+          }
+        },
+        "midnight": {
+          "column-ranked": {
+            "answer": "n/a",
+            "evidence": "The x-axis presents chronological months (Jun, Jul, Aug) rather than unranked categorical items."
+          },
+          "column-missing": {
+            "answer": "n/a",
+            "evidence": "All three months from June to August 1960 are plotted with no missing period."
+          },
+          "column-focus": {
+            "answer": "n/a",
+            "evidence": "Solid periwinkle and white-outlined fills encode 1960 actual vs 1959 prior year uniformly without singling out one column."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The short three-letter month names fit cleanly on one line without abbreviation beyond standard months."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All six counts are positive integers with no negative values present."
+          }
+        },
+        "neutral": {
+          "column-ranked": {
+            "answer": "n/a",
+            "evidence": "Jun, Jul, and Aug follow chronological order rather than value-based ranking."
+          },
+          "column-missing": {
+            "answer": "n/a",
+            "evidence": "All three months in June to August 1960 are rendered with no missing time period."
+          },
+          "column-context": {
+            "answer": "n/a",
+            "evidence": "The visual compares 1960 directly against 1959 within each month without invoking a target or average line."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Three-letter month labels Jun, Jul, and Aug are concise and untruncated."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All counts (472 to 622) are positive with no negative values present."
+          }
+        },
+        "technical": {
+          "column-ranked": {
+            "answer": "n/a",
+            "evidence": "Categories represent sequential summer months rather than comparable items requiring value ranking."
+          },
+          "column-missing": {
+            "answer": "n/a",
+            "evidence": "June, July, and August 1960 are all plotted continuously with no missing period."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The short labels Jun, Jul, and Aug fit cleanly on one line without shortening."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All passenger values are positive (472 to 622) with no negative numbers shown."
+          }
+        },
+        "clinical": {
+          "column-missing": {
+            "answer": "n/a",
+            "evidence": "All three months in the June to August 1960 range are plotted with no missing time periods."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The three-letter month labels Jun, Jul, and Aug are already concise and fit without truncation."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All passenger values range from 472 to 622 with no negative numbers present."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "column-ranked",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "editorial",
+          "rule": "column-ranked",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "midnight",
+          "rule": "column-ranked",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "neutral",
+          "rule": "column-ranked",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "technical",
+          "rule": "column-ranked",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "clinical",
+          "rule": "column-missing",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "consulting",
+          "rule": "column-missing",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "editorial",
+          "rule": "column-missing",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "midnight",
+          "rule": "column-missing",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "neutral",
+          "rule": "column-missing",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "technical",
+          "rule": "column-missing",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "consulting",
+          "rule": "column-focus",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "midnight",
+          "rule": "column-focus",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "consulting",
+          "rule": "column-context",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "neutral",
+          "rule": "column-context",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"]
+        }
+      ]
+    }
+  ]
 }

@@ -87,10 +87,6 @@
         "answer": "yes",
         "evidence": "The fee and charge tips are filled, the email tip open, and clearance dashed."
       },
-      "sequence-diagram-fragments": {
-        "answer": "n/a",
-        "evidence": "Four messages form one path without fragment conditions."
-      },
       "sequence-diagram-scope": {
         "answer": "yes",
         "evidence": "One permit-payment interaction has three parties and four arrows."
@@ -235,10 +231,6 @@
         "answer": "yes",
         "evidence": "The headings and messages use the same receipt and payment clearance terms."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The light lines depict messages without bar marks."
-      },
       "label-new-abbreviations": {
         "answer": "yes",
         "evidence": "The technical labels and legend are spelled out."
@@ -304,10 +296,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The Email receipt and Payment cleared labels repeat headline concepts."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The horizontal marks are arrows with no bar plot."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -390,10 +378,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "Message labels name events and the key explains the reused arrow styles."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "The sequence has no stacked categories."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -1143,6 +1127,71 @@
           "rule": "sequence-diagram-fragments",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:8cdc6480ecf5b577a589317a81899c301ed7820250661539934cd85e83bff949",
+      "checklist": "sha256:313c562c91a5022e30d77ffeebee5e1f39373a41692ef85b5cdebf31dc27f3e0",
+      "images": {
+        "clinical": "sha256:c5203c40d1a8e98e2f82043b89544bd85614f387abd14827873580a894ca1862",
+        "consulting": "sha256:10c45154bee75119642b12d9e4b85fdb0cc14b703ae8424af6a444381f2ec292",
+        "editorial": "sha256:5a5b87696f01d9bd041f8962764f18cd1fb20cc3745fbf3f44ba494b5ae1b96c",
+        "midnight": "sha256:15541e885b575511fe21fd78d3aea932742ff94de663c4d043d2a35a3f9dcabe",
+        "neutral": "sha256:f9a35f35477a9cf51c8af8b76d199b6386b483817819bfc3626ef7d41edb2d52",
+        "technical": "sha256:1e41becef2a39a0a0a322f57b3f27f1862f4c88d01f1128b89d78a134d517138"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "sequence-diagram-fragments": {
+            "answer": "n/a",
+            "evidence": "Four messages form one path without fragment conditions."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The light lines depict messages without bar marks."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The horizontal marks are arrows with no bar plot."
+          }
+        },
+        "technical": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "The sequence has no stacked categories."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "sequence-diagram-fragments",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

@@ -6,58 +6,363 @@
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
-  "answers": {},
+  "date": "2026-12-03",
   "images": {
-    "clinical": "sha256:3cc1a956177b0e0f26add82401e2b3286b19eab735f789f15312018a038d5870",
-    "consulting": "sha256:d3f12b763b8705d59a46b38f3e4e18c11b5ed90a7df38013ee0a5b1cc653d2b8",
-    "editorial": "sha256:a183aaaa083d6ef255ee534868eb301483ceb1a4f4a49a0a292ea4109ffd223a",
-    "midnight": "sha256:fa51cf7081d3503a72f8936f2ec3325c5209e5bfc5c2424880db120535189958",
-    "neutral": "sha256:d8295bd498794b7dab3feb04b8b75a6477aceade9ba4e2f1875976af573da704",
-    "technical": "sha256:4c62ea900a30261a0f8e889d4f5779ca8a63cd3fd06f4fed4f301e11119b9b0e"
+    "clinical": "sha256:c09287ed580d43d0bd19b09a85c1a2d2ebd1fbd2c1bba8a5983a34f06f71e755",
+    "consulting": "sha256:90a9ac3543a94661baa7b005f2290552d5cab307827a4ac444290972060b029a",
+    "editorial": "sha256:165db859b8b673cc41008f4ce470fc3b83843e55e13b6a2114a2f6bde9ca2d11",
+    "midnight": "sha256:ad960a59530bd2f08e2afb0497992a80b9b090ae3b45d3fff609b1d5701db86c",
+    "neutral": "sha256:8ac9b6728f73e3b0a9f5ccf17ec532c03dafd940ce44cf90d6e27be5188e41e6",
+    "technical": "sha256:df7b611a3ed4e0e75b44a473fd8b2ec22d3cd0c412d7080b087bd9641d473d61"
   },
-  "imageDiffs": {
+  "answers": {
     "clinical": {
-      "judgedHash": "sha256:3cc1a956177b0e0f26add82401e2b3286b19eab735f789f15312018a038d5870",
-      "freshHash": "sha256:3cc1a956177b0e0f26add82401e2b3286b19eab735f789f15312018a038d5870",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
+      "ask-amount-and-use": {
+        "answer": "yes",
+        "evidence": "$14M sits over the goal of opening 40 stores in Belgium, the Netherlands and Luxembourg over 18 months."
+      },
+      "ask-no-terms": {
+        "answer": "yes",
+        "evidence": "The figures beneath $14M are budget allocations for fit-out, stock and wages, and marketing. The $210K figure is the cost per store."
+      },
+      "ask-one": {
+        "answer": "yes",
+        "evidence": "One prominent $14M figure goes with the line about opening 40 stores. The smaller dollar figures below divide that request into uses."
+      },
+      "ask-set-apart": {
+        "answer": "yes",
+        "evidence": "The $14M is in the largest type at upper left, with the smaller $8.4M, $3.6M and $2.0M headings beneath the goal sentence."
+      },
+      "ask-few-items": {
+        "answer": "yes",
+        "evidence": "Three rule-topped columns cover fit-out, stock and wages, and launch marketing, with one bullet in each."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The heavy funding figure and the full 18-month opening line are dark charcoal on white."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The $3.6M and other allocation figures use dense dark ink on white, as does the opening-goal line beneath the main value."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Fit out 40 stores, Fund stock and wages, and Launch marketing each start with an action verb followed by its object."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered sequence or ranking is indicated. The three columns show separately priced uses, including $8.4M for fit-out and $2.0M for marketing."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "A round dot marks each of the three spending descriptions below its amount, including the stock-and-wages entry in the middle."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The line about opening 40 stores over 18 months introduces the three funding uses, and each smaller amount heads its own bullet."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The bullets end cleanly on each, months and countries, with no punctuation or dangling conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "The spending entries have no list-item icons. Plain round bullets introduce Fit out, Fund and Launch."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The $210K-per-store bullet and the other spending descriptions are set in dark regular-weight type against white."
+      }
     },
     "consulting": {
-      "judgedHash": "sha256:d3f12b763b8705d59a46b38f3e4e18c11b5ed90a7df38013ee0a5b1cc653d2b8",
-      "freshHash": "sha256:d3f12b763b8705d59a46b38f3e4e18c11b5ed90a7df38013ee0a5b1cc653d2b8",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
+      "ask-amount-and-use": {
+        "answer": "yes",
+        "evidence": "The serif ask names $14M to open 40 stores in three named countries over 18 months, followed by the budget breakdown."
+      },
+      "ask-no-terms": {
+        "answer": "yes",
+        "evidence": "Below the ask, $8.4M is for fit-out, $3.6M covers stock and wages, and $2.0M is for marketing. The slide's figures describe spending."
+      },
+      "ask-one": {
+        "answer": "yes",
+        "evidence": "One large serif $14M leads into a single sentence fragment about the expansion. The amounts in the three separate columns are components of that total."
+      },
+      "ask-set-apart": {
+        "answer": "yes",
+        "evidence": "The large dark serif $14M leads the slide. Smaller sans-serif figures and bullets sit below three thin gray rules."
+      },
+      "ask-few-items": {
+        "answer": "yes",
+        "evidence": "A fit-out bullet, a stock-and-wages bullet, and a launch marketing bullet are the only uses shown in the three columns."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Both lines of the serif heading are deep navy against white, including the smaller line ending over 18 months."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The boldly weighted $8.4M, $3.6M and $2.0M labels sit on bare white beneath their gray rules."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Fit out, Fund and Launch are parallel verb openings for the lines below the three bold headings."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "The exhibit shows no ordered list. The center stock-and-wages allocation and right marketing allocation are separate parts of one budget."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Each spending line begins with a dot on the same baseline as its first words, including Launch marketing on the right."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The serif expansion goal introduces what the money is for before the three ruled columns, each headed by its allocated amount."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Reading across the three columns under the serif heading, the bullets stop at each, months and countries respectively."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No list-item icons appear. The three serif-headline budget columns each use a single plain dot before their spending line."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy Launch marketing line and its dot appear on white beneath the $2.0M heading."
+      }
     },
     "editorial": {
-      "judgedHash": "sha256:a183aaaa083d6ef255ee534868eb301483ceb1a4f4a49a0a292ea4109ffd223a",
-      "freshHash": "sha256:a183aaaa083d6ef255ee534868eb301483ceb1a4f4a49a0a292ea4109ffd223a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
+      "ask-amount-and-use": {
+        "answer": "yes",
+        "evidence": "On the cream slide, the large $14M is qualified by a line giving 40 store openings across Belgium, the Netherlands and Luxembourg in 18 months."
+      },
+      "ask-no-terms": {
+        "answer": "yes",
+        "evidence": "The ask is followed by dollar amounts for fitting out stores, financing inventory and wages, and launching marketing. Each currency figure describes the operating budget."
+      },
+      "ask-one": {
+        "answer": "yes",
+        "evidence": "A single serif $14M sits over one expansion objective. The three smaller amounts beneath the dividers are allocations under that objective."
+      },
+      "ask-set-apart": {
+        "answer": "yes",
+        "evidence": "The $14M uses oversize serif digits on cream. Even the bold $8.4M support amount below is substantially smaller."
+      },
+      "ask-few-items": {
+        "answer": "yes",
+        "evidence": "The budget fits into three columns: one each for store fit-out, three months of stock and wages, and marketing across the three countries."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark serif subtitle and oversized amount both use nearly black ink on warm off-white."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The $2.0M label and the other two bold allocation amounts have dark strokes against beige-white, below lightly drawn dividers."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All three bullets use imperative verb phrases, starting with Fit out, Fund and Launch in the sans-serif body."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "There is no ordered list. The side-by-side columns show budget categories, with three months describing the middle category's coverage."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The three allocation descriptions use matching dots, including the bullet below $8.4M for the per-store fit-out cost."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The large serif line about 40 stores and 18 months provides the common purpose above the three smaller budget headings and their bullets."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The right bullet ends at countries, and the other two end at each and months, all as unpunctuated phrases."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons are attached to the spending items. Three solid round marks next to the text serve as bullets on the cream background."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The bullet about three months of stock and wages uses dark body text directly on the warm off-white field."
+      }
     },
     "midnight": {
-      "judgedHash": "sha256:fa51cf7081d3503a72f8936f2ec3325c5209e5bfc5c2424880db120535189958",
-      "freshHash": "sha256:fa51cf7081d3503a72f8936f2ec3325c5209e5bfc5c2424880db120535189958",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
+      "ask-amount-and-use": {
+        "answer": "yes",
+        "evidence": "The large white $14M is immediately followed by the goal of 40 store openings across Belgium, the Netherlands and Luxembourg over 18 months."
+      },
+      "ask-no-terms": {
+        "answer": "yes",
+        "evidence": "The bottom white dollar figures are each tied to a concrete expense: $210K fit-outs per store, stock and wages for three months, and launch marketing."
+      },
+      "ask-one": {
+        "answer": "yes",
+        "evidence": "A single $14M ask sits on the top line, unified with the geographic expansion objective on the next line."
+      },
+      "ask-set-apart": {
+        "answer": "yes",
+        "evidence": "The bright $14M is far larger than the rest of the text, and the budget figures and bullets are grouped below three subtle gray dividers."
+      },
+      "ask-few-items": {
+        "answer": "yes",
+        "evidence": "Only the three columns under the rules have spending items: fit out the stores, fund stock and wages, and launch marketing."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The headline and the opening goal are both near white against the deep navy slide."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The $8.4M label is bright white just under the first gray divider, and the other allocation labels share its contrast on navy."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The three bright bullets begin with action phrases: Fit out 40 stores, Fund stock and wages, and Launch marketing."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered sequence is shown. The three bullets are cost allocations, with $3.6M covering operating needs and $2.0M covering launch marketing."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "A white dot appears below each of the three allocation headings and before its spending phrase."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The white line giving the 18-month store-opening plan sets up the bullet row, with dollar headings introducing individual uses below it."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Each bright bullet stops directly after its detail, including the center line ending in three months and the right line ending in three countries."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "There are no icons on the list items. Small white circles mark the three spending phrases as ordinary bullets."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The white regular-weight Fit out 40 stores line and its bullet are clear against the dark navy under $8.4M."
+      }
     },
     "neutral": {
-      "judgedHash": "sha256:d8295bd498794b7dab3feb04b8b75a6477aceade9ba4e2f1875976af573da704",
-      "freshHash": "sha256:d8295bd498794b7dab3feb04b8b75a6477aceade9ba4e2f1875976af573da704",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
+      "ask-amount-and-use": {
+        "answer": "yes",
+        "evidence": "The $14M figure on white fronts a line specifying 40 stores in Belgium, the Netherlands and Luxembourg with an 18-month timeline."
+      },
+      "ask-no-terms": {
+        "answer": "yes",
+        "evidence": "The body gives three expense lines, including the $3.6M for three months of stock and wages. The amounts are presented as costs of expansion."
+      },
+      "ask-one": {
+        "answer": "yes",
+        "evidence": "The large $14M and the line about opening stores read as one request. The three smaller figures below are its spending breakdown."
+      },
+      "ask-set-apart": {
+        "answer": "yes",
+        "evidence": "A broad black $14M dominates the top left. The brief supporting figures and lighter-weight bullet text sit well below it."
+      },
+      "ask-few-items": {
+        "answer": "yes",
+        "evidence": "The three horizontal rules each sit above one amount and one use, covering fit-out, inventory and payroll, and launch marketing."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark sans-serif line naming all three countries remains clear against the plain white background."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Each amount below the gray rules is bold black on white, including the middle $3.6M figure."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The first line uses Fit out followed by 40 stores. The other two match it grammatically with Fund stock and wages and Launch marketing."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "There is no ordered list. The $8.4M label above the left bullet and the $210K inside it are each monetary figures for store fit-out."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Matching round bullets mark every use, with the left dot inset from the amount and separated from Fit out by a small gap."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The 40-store goal above all three dividers introduces the spending. The bold subtotal above each bullet anchors the breakdown."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The first bullet stops at each after its per-store cost, and the two other phrases similarly stop at months and countries without trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No list-item icons accompany the allocations. Each amount tops a plain black dot and a line of spending text."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark sans-serif type keeps the $210K each text and the full marketing line readable on white."
+      }
     },
     "technical": {
-      "judgedHash": "sha256:4c62ea900a30261a0f8e889d4f5779ca8a63cd3fd06f4fed4f301e11119b9b0e",
-      "freshHash": "sha256:4c62ea900a30261a0f8e889d4f5779ca8a63cd3fd06f4fed4f301e11119b9b0e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
+      "ask-amount-and-use": {
+        "answer": "yes",
+        "evidence": "The navy $14M headline and line below specify opening 40 stores in the three named markets over 18 months."
+      },
+      "ask-no-terms": {
+        "answer": "yes",
+        "evidence": "Every smaller dollar figure is assigned to an operating use, including the center $3.6M for stock and wages, which wraps at three months."
+      },
+      "ask-one": {
+        "answer": "yes",
+        "evidence": "The top of the block presents one $14M figure and one opening plan, with three cost components positioned below."
+      },
+      "ask-set-apart": {
+        "answer": "yes",
+        "evidence": "The heavy $14M dominates in size on the pale blue-gray slide. The support items use restrained dark type below the rules."
+      },
+      "ask-few-items": {
+        "answer": "yes",
+        "evidence": "The layout shows three uses. The extra line under $3.6M completes the stock-and-wages bullet and leaves one use in each column."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy headline and the bold 18-month plan line both stand out on the pale blue-gray ground."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The $2.0M and other short allocation labels are heavy navy text placed on the light field just below the rules."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Fit out, Fund and Launch all introduce parallel action phrases. The wrapped three months completes the middle phrase."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered sequence is shown. Under $3.6M, the wrapped words three months are the coverage period for the stock-and-wages allocation."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Three dot bullets mark the spending lines. The middle item's second line is indented under Fund, preserving one bullet for that use."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The bold text specifying the 40-store plan introduces the three spending columns. The $3.6M heading then leads into the wrapped stock-and-wages line."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The left bullet ends at each and the right at countries. The middle item's final words three months sit on their own continuation line."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "There are no icons on the list items. A plain dark dot starts the $3.6M description, with no second marker on its wrapped continuation."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The dark text on both lines of the middle bullet has strong contrast against the pale blue-gray slide."
+      }
     }
   },
   "history": [

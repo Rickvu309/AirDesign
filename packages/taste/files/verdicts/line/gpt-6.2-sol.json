@@ -21,10 +21,6 @@
         "answer": "yes",
         "evidence": "Each group name sits level with its W8 endpoint."
       },
-      "line-gaps": {
-        "answer": "n/a",
-        "evidence": "Both series show all eight weeks."
-      },
       "line-markers": {
         "answer": "yes",
         "evidence": "The blue and gray traces lack point dots."
@@ -32,10 +28,6 @@
       "line-dashes": {
         "answer": "yes",
         "evidence": "The historical strokes are solid."
-      },
-      "line-stepped": {
-        "answer": "n/a",
-        "evidence": "The series show observed conversion each week."
       },
       "label-identifies-target": {
         "answer": "yes",
@@ -49,10 +41,6 @@
         "answer": "yes",
         "evidence": "The ticks, start note and two group labels are horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The two group names each have two words."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The group names sit beside line ends."
@@ -60,14 +48,6 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark endpoint names and slate ticks stand against white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The plot contains curves without bars."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The chart labels no negative values."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -130,10 +110,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "The ticks and in-plot annotations read horizontally."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The exhibit uses time-series strokes without horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -201,10 +177,6 @@
         "answer": "yes",
         "evidence": "Every tick and annotation reads horizontally."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Each store group is named with two words."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The store names label line endpoints."
@@ -212,10 +184,6 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black group names and brown-gray week labels stand out on cream."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All printed rates and the annotated gap are positive."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -279,10 +247,6 @@
         "answer": "yes",
         "evidence": "The week ticks, group names and notes are horizontal."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The plot has lines without bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White names and pale blue-gray ticks stand apart from navy."
@@ -329,10 +293,6 @@
         "answer": "yes",
         "evidence": "Each right-side group name lines up with its end."
       },
-      "line-gaps": {
-        "answer": "n/a",
-        "evidence": "All W1–W8 periods appear in both histories."
-      },
       "line-markers": {
         "answer": "yes",
         "evidence": "Neither weekly stroke carries dots."
@@ -356,14 +316,6 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "The dark group names and gray ticks contrast with white."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The plot uses no columns."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The rates and gap carry no negative values."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -427,17 +379,9 @@
         "answer": "yes",
         "evidence": "Chart ticks and direct labels all read left to right."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The two group names each fit as two words."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark endpoint labels and slate ticks contrast with the pale blue field."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The figure displays no negative values."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -1400,6 +1344,175 @@
           "rule": "value-label-number-precision",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:ba07df0a51e0a1787afdfc69cf6774725988f01d81d1d69d9e1bf6f5ce167fb3",
+      "checklist": "sha256:1760833484860d04357133c6bd95a583011c3556fd9dd903a509692c9ab7e032",
+      "images": {
+        "clinical": "sha256:9f39bbb2ed062c0773cf5d277ef407dfe40114cf7f2ec52ecc50464959e956f0",
+        "consulting": "sha256:30a4565a72717ae681efdd15c3af95896008092b76a7a1499e6e910f41a2e4de",
+        "editorial": "sha256:ccaea888c9bba451439f0ffc3db3a79d333452efff77b5306de9b6eb475045ab",
+        "midnight": "sha256:40a6b3a5d72eac1b150d55489c2147b87877a5f47eb5eb4c5925708416317123",
+        "neutral": "sha256:2a72294e1305f07e7fa37b9f1a63e61e855da8dff6870f20ea6af08d1be1c631",
+        "technical": "sha256:c01e4a6e2ad44f2e87d5b5e03c980c6315abeece7bc33e3615f75ffc4357eae5"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "line-gaps": {
+            "answer": "n/a",
+            "evidence": "Both series show all eight weeks."
+          },
+          "line-stepped": {
+            "answer": "n/a",
+            "evidence": "The series show observed conversion each week."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The two group names each have two words."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The plot contains curves without bars."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The chart labels no negative values."
+          }
+        },
+        "neutral": {
+          "line-gaps": {
+            "answer": "n/a",
+            "evidence": "All W1–W8 periods appear in both histories."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The plot uses no columns."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The rates and gap carry no negative values."
+          }
+        },
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Each store group is named with two words."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All printed rates and the annotated gap are positive."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The two group names each fit as two words."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The figure displays no negative values."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The exhibit uses time-series strokes without horizontal bars."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The plot has lines without bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "line-gaps",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "line-gaps",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "clinical",
+          "rule": "line-stepped",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

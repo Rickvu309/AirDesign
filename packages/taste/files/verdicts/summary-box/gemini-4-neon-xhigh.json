@@ -55,6 +55,10 @@
       "list-item-icon-consistency": {
         "answer": "n/a",
         "evidence": "No icons precede the list entries; the subtly rounded card on a cool ice-grey canvas uses plain circular bullet dots for all three statements, with the first item wrapping after 'stock'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not an ordered or ranked list: the bordered technical card headed 'Approvals delay stock transfers' groups three unordered bullet sentences covering five-day depot waits, 18 of 25 stalled late transfers, and a two-week single-approver trial ask."
       }
     }
   }

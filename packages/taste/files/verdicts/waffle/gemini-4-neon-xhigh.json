@@ -1,0 +1,35 @@
+{
+  "block": "waffle",
+  "definition": "sha256:5dd7c69049f40e917b7df445e27bb6ef0da3daa767130a400953467aa6892cf2",
+  "checklist": "sha256:d105f7d079d132d3df18ca274a12ce151a25add69d2eca18193e5c68e4801e3f",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "midnight": "sha256:cb76cb1fdca824ddd6383c994ddb2666ca42e610b11135011c418dc5f239bd19",
+    "neutral": "sha256:d4e4ac7f49adffe25547fd43739a47d0118ea8e5004453d6a9e780d80cda8eb0",
+    "technical": "sha256:921ad3dd29ce7c62b847db3cc873b8ca976f77996869ab730ad50378c83e63cb"
+  },
+  "answers": {
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: dark navy canvas shows three 10x10 waffle grids filled top-down in light blue over dark outlined squares, with stacked percentage and area captions (72% Cities, 58% Towns, and blue 31% over bold Rural areas) flush-left underneath each grid."
+      }
+    },
+    "neutral": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars or beside-bar category labels: pure white slide uses three 100-cell unit matrices whose cobalt filled tiles sit above white gray-bordered empty tiles, putting each numeric callout and label below the bottom-left corner of its square grid."
+      }
+    },
+    "technical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Lacks category labels beside horizontal bars: cool tinted slide plots UK 2026 full-fibre coverage across three deep-blue 10-by-10 grids (7 rows plus 2 squares, 5 rows plus 8, and 3 rows plus 1) with slate-outlined empty cells, anchoring Cities, Towns, and Rural areas beneath their grids."
+      }
+    }
+  }
+}

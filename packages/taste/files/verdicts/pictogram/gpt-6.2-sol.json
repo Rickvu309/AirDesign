@@ -181,10 +181,6 @@
         "answer": "yes",
         "evidence": "Both clinics, outcomes and footer have horizontal baselines."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The names sit below pictograms without any horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The very dark captions and deep brown-grey footer sit on cream."
@@ -876,6 +872,35 @@
           "rule": "label-bar-category-alignment",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:2000785ce14409e17161b2758a71cc025be1c611a9bcaf136ef5b6034c654b06",
+      "checklist": "sha256:2829adcc8a69a3681945687ca4d6d8f0a31f55628f629be0a73947561eca6281",
+      "images": {
+        "clinical": "sha256:83a3b465b8993a30d30c8a846e7a3aa64afc562662ae5c2ce93111fcba08f1e5",
+        "consulting": "sha256:f0eca07c541155559e3bfb53834097d774950d65cb2ab0393572bec489fd7a3f",
+        "editorial": "sha256:e600e0344ed2036212efe96e858c7701d73ef3ef4469788d0bd588240786eb56",
+        "midnight": "sha256:fecd51f3d6ff5772187e327d53cd6cc21717dc29fc96e273550ec9975b8b567c",
+        "neutral": "sha256:54d92713626ff29bb0c2bdbd4846a2d4dc4bdaa81881c00bb37a2af3bb955680",
+        "technical": "sha256:7b5cc146768aff058dc23d66b8df4ef30b369cbaf40ba5a68b2451fe92be8a12"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The names sit below pictograms without any horizontal bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

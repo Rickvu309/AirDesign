@@ -25,10 +25,6 @@
         "answer": "yes",
         "evidence": "Cloud 420 and Devices 380 sit above their respective circles."
       },
-      "bubble-colour-groups": {
-        "answer": "n/a",
-        "evidence": "Blue emphasizes Cloud and Devices without encoding a fourth measure."
-      },
       "bubble-positive-size": {
         "answer": "yes",
         "evidence": "Area represents revenue and the two printed revenue values are positive."
@@ -107,10 +103,6 @@
         "answer": "yes",
         "evidence": "The upper note specifies revenue in $M and gives Cloud at 420."
       },
-      "bubble-overlap-visible": {
-        "answer": "n/a",
-        "evidence": "Every circle has clear space around its perimeter."
-      },
       "bubble-labels": {
         "answer": "yes",
         "evidence": "Cloud and Devices each have a name above their blue circle."
@@ -130,10 +122,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "The two focal circles are labelled and the area explanation supplies the otherwise implicit unit."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "The circles form no stack."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -158,10 +146,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "Both axis titles and both annotations are level."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The focal names are one word each."
       },
       "label-contrast": {
         "answer": "yes",
@@ -204,10 +188,6 @@
       "bubble-size-key": {
         "answer": "yes",
         "evidence": "The area note gives revenue in $M with Cloud’s 420 as a reference."
-      },
-      "bubble-overlap-visible": {
-        "answer": "n/a",
-        "evidence": "All nine circles have distinct, separated perimeters."
       },
       "bubble-labels": {
         "answer": "yes",
@@ -470,10 +450,6 @@
       "bubble-labels": {
         "answer": "yes",
         "evidence": "Devices 380 and Cloud 420 are printed above their dark blue circles."
-      },
-      "bubble-colour-groups": {
-        "answer": "n/a",
-        "evidence": "Blue emphasizes the directly named bubbles without representing a fourth variable."
       },
       "bubble-positive-size": {
         "answer": "yes",
@@ -1326,6 +1302,91 @@
           "rule": "bubble-colour-groups",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:231cdaa9710c00374542cd4af092930fe258fc1c0dc5e8f7bc83c9cdccd836c6",
+      "checklist": "sha256:6ac385b5c5d9e3a48e6ec0b3de215ca85056e202c0c5870f6ea9af6a1f654196",
+      "images": {
+        "clinical": "sha256:b338963d10dc3a4a1d5843f60eb29c5afc272cd312bf0de4472653661bb41c09",
+        "consulting": "sha256:e9eedc34e86de0149c96c9897259b5c7b4d463fca8cf5fb94698167e7bd8ab30",
+        "editorial": "sha256:0fd516f5c67f6996d3106ca3260dbe654497937b0d7387f5c2b25747d96ecf82",
+        "midnight": "sha256:529657839d258862750b5724a9408cc5e4114681f894845855f3ceaa49253b11",
+        "neutral": "sha256:9927cbea6aa7746919ac823ec9fa5ee313eb3563406ac84c4ff5caf0c6f578dd",
+        "technical": "sha256:5250f0754b2499275b241492389468abbbe54a79680167191b09fedae314f1af"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "bubble-overlap-visible": {
+            "answer": "n/a",
+            "evidence": "Every circle has clear space around its perimeter."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "The circles form no stack."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The focal names are one word each."
+          }
+        },
+        "editorial": {
+          "bubble-overlap-visible": {
+            "answer": "n/a",
+            "evidence": "All nine circles have distinct, separated perimeters."
+          }
+        },
+        "clinical": {
+          "bubble-colour-groups": {
+            "answer": "n/a",
+            "evidence": "Blue emphasizes Cloud and Devices without encoding a fourth measure."
+          }
+        },
+        "technical": {
+          "bubble-colour-groups": {
+            "answer": "n/a",
+            "evidence": "Blue emphasizes the directly named bubbles without representing a fourth variable."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "bubble-overlap-visible",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "bubble-overlap-visible",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "clinical",
+          "rule": "bubble-colour-groups",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "bubble-colour-groups",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

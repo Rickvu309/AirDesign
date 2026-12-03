@@ -8,13 +8,34 @@
   },
   "date": "2026-12-03",
   "images": {
-    "consulting": "sha256:72bc317bfeec1ea8a746dc90d7cefded09650da50a2495445cf2623d9030ea25"
+    "consulting": "sha256:72bc317bfeec1ea8a746dc90d7cefded09650da50a2495445cf2623d9030ea25",
+    "clinical": "sha256:adc63e364ad00b6fb4867d620f642adb7a3560026b8745579cca227160456697",
+    "midnight": "sha256:953fbbc393e90f16b1386a68d49d656760133178b3d2c3864c8bdb4e554005e2",
+    "technical": "sha256:10cf41ee69f405dd2e0ccd85cffcfa6da5ce422359b2ce72acf0eccd5747e2ed"
   },
   "answers": {
+    "clinical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the exhibit renders a multiplication equation of three rectangular driver boxes (Stores, Visits framed in a crisp border, Spend) separated by × signs and an = sign leading to unboxed Revenue ($96M, up 15%)."
+      }
+    },
     "consulting": {
       "de-rounding-stated": {
         "answer": "n/a",
         "evidence": "No rounded inputs miss the shown result: multiplying the displayed drivers gives 120 stores × 40K visits (blue-outlined middle box) × $20 spend = $96M Revenue exactly, and the growth notes (120/111 stores × flat visits × 1.06 spend ≈ +14.6%) round to the shown 'up 15%'."
+      }
+    },
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with side category labels: three equal-width factor tiles hold paired titles and subtitles ('120, nine opened this year', '40K a store each year, flat', '$20 a visit, up 6%') linked inline by arithmetic operators to the Revenue readout on the right."
+      }
+    },
+    "technical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars or beside-bar labels: this driver formula places Stores, a highlighted Visits tile, and Spend side by side in a single row connected by × and = symbols to Revenue, with each metric description tucked directly inside its factor box."
       }
     }
   }

@@ -38,10 +38,6 @@
         "answer": "yes",
         "evidence": "The label assigns 41% to Nordic gross margin."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "This number tile has no horizontal data bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The slate number and benchmark and the darker label all stand out against white."
@@ -125,10 +121,6 @@
       "label-plain-terms": {
         "answer": "n/a",
         "evidence": "Only the central label names the measure, and the line below gives benchmarks."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The tile shows no horizontal bar chart."
       },
       "label-contrast": {
         "answer": "yes",
@@ -607,6 +599,47 @@
           "rule": "kpi-consistent",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:c9165d3bc7f4d96c0ce05d756f24626ed43c59fb2b828f63dbb4e9c049e6275d",
+      "checklist": "sha256:9e6938a23d51612289c3f55dcc992aa9c6735b8effdfc4e628c222eec29d97d5",
+      "images": {
+        "clinical": "sha256:673722f499ad83b6fc544cc45cf9b541a3c2cfcd7e5e1a8c5c498311ee9f2dd2",
+        "consulting": "sha256:9a15763b2235f663a3bab1ce70fe998910b0707d07879ae239b8ec4fa1ba24b1",
+        "editorial": "sha256:3079ab03fb3aa15760c76cef5d3cba19a83370509b1cc417ba16103d5fd0390c",
+        "midnight": "sha256:16170e47dbe497d7d65dddcdbb239669df26425b6ae79e7fddc246dd21ee89e6",
+        "neutral": "sha256:20da42aeee6b2719a859bf66946f9d69157066a20d99aad1995b2ca3eb89768c",
+        "technical": "sha256:453fb3f607470793e6d09c5fe665d87c36db97143a98f3ff06218496d3311a2e"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "This number tile has no horizontal data bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The tile shows no horizontal bar chart."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

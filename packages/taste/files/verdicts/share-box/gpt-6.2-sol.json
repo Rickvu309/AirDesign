@@ -135,10 +135,6 @@
         "answer": "yes",
         "evidence": "The share and total labels read left to right."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The text is below a single share track."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The two labels use dark text on white."
@@ -181,10 +177,6 @@
         "answer": "yes",
         "evidence": "The headline says a quarter of the addressable market, matching the filled fraction."
       },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The only header text is the headline."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The black-brown headline stands out on cream."
@@ -204,10 +196,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "Both labels are unrotated under the bar."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "There are only two short direct labels."
       },
       "label-contrast": {
         "answer": "yes",
@@ -341,10 +329,6 @@
         "answer": "yes",
         "evidence": "The two bar labels use horizontal text."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The labels have no lengthy category names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are only two direct labels below the track."
@@ -390,10 +374,6 @@
       "header-finding": {
         "answer": "yes",
         "evidence": "The title's quarter is the 25% of the $20M track shown."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The exhibit has a single header line."
       },
       "header-contrast": {
         "answer": "yes",
@@ -572,6 +552,81 @@
           "rule": "label-bar-category-alignment",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:8f55ae55a33140125ea5690ccfa8e315cf4de27f4aea4e3394f0cee0a2e94b38",
+      "checklist": "sha256:06423548cab91639a0e2b6a18144a4e8401c8a86460a9a0167f218ef69fa1e1c",
+      "images": {
+        "clinical": "sha256:de8a1e67ed90ace5914f712dd2b2355409a6284168d99500706e8fe7b87abe75",
+        "consulting": "sha256:4b91d45f3dae22daeda7aa1f8981ee418ab9480eca1d29e10a22735add8ff9b8",
+        "editorial": "sha256:e97b5a67f223c4ecda8e5409de53ea7e90b435d7d8ca9bb7b7f786d82df5b97a",
+        "midnight": "sha256:92804bc48027212088bbb1ca3bd3b71cd5a7fb0dfb28e90768fe9e6adc2ef8ce",
+        "neutral": "sha256:6eacb6901dfbc98928c8c46e24c6b1dbf3591e615b3c2552974d3d56c6ffc7b4",
+        "technical": "sha256:dfee0d5086e012883f0dd334e506cd022bb947dca335928f783ac3b95b11219e"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The only header text is the headline."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There are only two short direct labels."
+          }
+        },
+        "technical": {
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The exhibit has a single header line."
+          }
+        },
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The labels have no lengthy category names."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The text is below a single share track."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "header-statistical-context",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "header-statistical-context",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

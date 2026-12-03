@@ -205,10 +205,6 @@
         "answer": "yes",
         "evidence": "Depot names and value labels read horizontally."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All four labels are short."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Names share the same right edge just before zero."
@@ -224,10 +220,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "The key supplies Current and Target once for the numeric labels."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "Bars are adjacent without a stack."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -450,10 +442,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All chart labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All depot names fit unshortened."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
@@ -1004,6 +992,57 @@
           "rule": "label-long-category",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:cff9f86000d496a9d4af31a15fd1eeff0cee77fa94240142041588907ac8a379",
+      "checklist": "sha256:16335a6fa73366e29b86f72b92f5d5b1910d3edcbac5e2e577d18655f8f76dea",
+      "images": {
+        "clinical": "sha256:2278eb5f488abd188222c2752da5e64ec5415ad24cceaba737fab5103b237891",
+        "consulting": "sha256:d92254bf60af57f11394d7c37082f4fa5f73c8273881cc4eb6c5104474b37e6e",
+        "editorial": "sha256:b86fbaa93e1e5fe8ffb6a75913c7995bacfe942dea1c944ddad5fff223bed318",
+        "midnight": "sha256:d5fad49d1b31b49b52b03e8730e59e433e724515bee93c9a074b04738d938e8b",
+        "neutral": "sha256:5dcb3f954d9d521bb4389b840296c4f02d50a3feae4e7d997d0ce1824d829095",
+        "technical": "sha256:148ad240580f4eb500f90c81c0f61aa3a66906736c9bc6064a5a90b3e359c851"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All four labels are short."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "Bars are adjacent without a stack."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All depot names fit unshortened."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

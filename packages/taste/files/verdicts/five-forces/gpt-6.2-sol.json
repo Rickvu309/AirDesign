@@ -111,10 +111,6 @@
         "answer": "yes",
         "evidence": "The bullets match in form as rating followed by driver, as in Strong: Overlapping routes."
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "The individual card bullets do not form a numbered series or a ranking."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "A dot marks the evidence under each heading."
@@ -231,10 +227,6 @@
         "answer": "yes",
         "evidence": "Each bullet has the same rating-and-driver form, including Strong: Two aircraft makers."
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "There is one evidence bullet per force without a list order."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "A white dot marks each independent driver entry."
@@ -346,10 +338,6 @@
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "The five bullets use a rating followed by a short driver, including Weak: Scarce airport slots."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Each card has an individual evidence bullet without sequence."
       },
       "list-item-unordered": {
         "answer": "yes",
@@ -1092,6 +1080,59 @@
           "rule": "list-item-numbering",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:74ff17f0ba52a29740111b80c9202360bda69f82b29b9212e36364b6a8e14570",
+      "checklist": "sha256:7764b41b7bbd65b27dd8535b16b177b57a9c4982be808c01a73c212ea5467fdb",
+      "images": {
+        "clinical": "sha256:9e8a8b5bc8d6716e4dff2c7cffa9324d5697b4520f07c3c8de0abe3cd03e99de",
+        "consulting": "sha256:2b6f89f0d3d27e69c84cb077caaf27f9900301dc696c175d6d80161a7ca213c3",
+        "editorial": "sha256:a076a4f1845882cd28b8bf71fadb4d8bf90b57ebf96339c37d7117ee92022266",
+        "midnight": "sha256:5f96b5a18d1c26e90a61c78fc829d4ca1efb450db62957c9f30596486b247a38",
+        "neutral": "sha256:97456b7b6b30bbc86f25d6bccd1e0b2706f14746af2bf34892c10cae8a9e5d87",
+        "technical": "sha256:7901951cfb752297393a51d671e71d76214f5414799ac8632521e317f942a170"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "The individual card bullets do not form a numbered series or a ranking."
+          }
+        },
+        "midnight": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "There is one evidence bullet per force without a list order."
+          }
+        },
+        "technical": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Each card has an individual evidence bullet without sequence."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }
