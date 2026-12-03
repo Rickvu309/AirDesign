@@ -17,6 +17,18 @@ describe("source requirements for statistical charts", () => {
     expect(failures).toEqual([])
   })
 
+  it.each(["grouped", "stacked"])("names each series on %s bars instead of in a key", (variant) => {
+    const keyed = styles.flatMap(({ id, theme }) =>
+      formats.flatMap((format) => {
+        const names = layersOf("bar", theme, format, variant)
+          .filter(({ name }) => name === "Key" || name.startsWith("Series: "))
+          .map(({ name }) => name)
+        return names.includes("Key") || names.length !== 2 ? [{ style: id, format: format.name, names }] : []
+      }),
+    )
+    expect(keyed).toEqual([])
+  })
+
   it("requires a box plot caption to disclose the whisker method under the journal standard", () => {
     expect(
       cards()

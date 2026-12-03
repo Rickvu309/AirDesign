@@ -74,7 +74,8 @@ export function seriesBars(
     maxNameWidth === undefined
       ? 0
       : Math.min(kit.number(maxNameWidth), Math.max(...categories.map(labelWidth)) + kit.number("{part.label.gap}"))
-  const valuesWidth = vertical
+  const named = (at: number, value: number) => `${series[at]![0]}  ${shown(value, digits, suffix)}`
+  const shownValuesWidth = vertical
     ? 0
     : Math.max(
         ...rows.flatMap(({ values, total }) => {
@@ -82,39 +83,103 @@ export function seriesBars(
           return values.map((value) => labelWidth(value === null ? "No data" : shown(value, digits, suffix)))
         }),
       ) + kit.number("{part.value-label.gap}")
+  const firstNamesWidth =
+    vertical || stacked
+      ? 0
+      : Math.max(
+          0,
+          ...rows[0]!.values.map((value, at) =>
+            value === null || value <= 0 ? 0 : kit.directNameWidth(named(at, value)),
+          ),
+        )
+  const namesRoom = Math.max(0, firstNamesWidth - shownValuesWidth)
+  const valuesWidth = shownValuesWidth + namesRoom
   const plotWidth =
     preferredPlot === undefined
       ? bodyW
-      : Math.min(bodyW, Math.max(preferredPlot.width, namesWidth + valuesWidth + preferredPlot.minMarkWidth))
+      : Math.min(
+          bodyW,
+          Math.max(preferredPlot.width + namesRoom, namesWidth + valuesWidth + preferredPlot.minMarkWidth),
+        )
   const plotW = Math.max(0, plotWidth - namesWidth - valuesWidth)
-  const seriesHeight = (plotLabelHeight(kit) * groupShare) / rows.length / (stacked ? 1 : series.length)
+  const unit = plotW / (scale.max - scale.min)
+  const slot = plotLabelHeight(kit) / rows.length
+  const seriesHeight = (slot * groupShare) / (stacked ? 1 : series.length)
   const segments = series.map(([words], at) => ({
     part: "segment" as const,
     words,
     props: { ramp: ramps[at]!, fill: comparison && at === 1 ? "outline" : "solid" },
   }))
+  const inside = rows.map(({ values }, i) => {
+    let start = 0
+    return values.flatMap((value, at): LegendAnchor[] => {
+      if (value === null || (!vertical && value === 0)) return []
+      const from = stacked ? start : 0
+      start = from + value
+      const centre = centreOf(i, at)
+      return [
+        {
+          place: { plot: vertical ? { x: centre, y: value } : { x: (from + start) * half, y: centre } },
+          w: vertical ? (plotW * width) / rows.length : Math.abs(value) * unit,
+          h: vertical ? bodyH / rows.length : seriesHeight,
+          ...(vertical || stacked ? { text: named(at, value) } : {}),
+          side: vertical ? "above" : "inside",
+          on: vertical || !isStrong(ramps[at]!) ? "page" : "accent",
+        },
+      ]
+    })
+  })
+  const besideEnds = rows.map(({ values }, i) =>
+    values.flatMap((value, at): LegendAnchor[] =>
+      value === null || value === 0
+        ? []
+        : [
+            {
+              place: { plot: { x: value, y: centreOf(i, at) } },
+              part: "value-label",
+              text: named(at, value),
+              w: value < 0 ? (value - scale.min) * unit : (scale.max - value) * unit + valuesWidth,
+              h: (width + gapShare) * slot,
+              side: value < 0 ? "left" : "right",
+            },
+          ],
+    ),
+  )
+  const outsideStack = (i: number, side: "above" | "below") => {
+    const spans = rows[i]!.values.reduce<{ from: number; to: number }[]>((placed, value) => {
+      const from = placed.at(-1)?.to ?? 0
+      return value === null || value === 0 ? placed : [...placed, { from, to: from + value }]
+    }, [])
+    if (spans.length !== series.length) return []
+    const centres = spans.map(({ from, to }) => (from + to) * half)
+    return centres.map((centre, at): LegendAnchor => {
+      const before = at === 0 ? centre : (centre - centres[at - 1]!) * half
+      const after =
+        at === centres.length - 1 ? scale.max - centre + valuesWidth / unit : (centres[at + 1]! - centre) * half
+      return {
+        place: { plot: { x: centre, y: i + (side === "above" ? -groupShare : groupShare) * half } },
+        w: 2 * Math.min(before, after) * unit,
+        h: (1 - groupShare) * slot,
+        side,
+      }
+    })
+  }
+  const candidates = [
+    ...inside.map((anchors, row) => ({ row, merged: vertical || stacked, anchors })),
+    ...(vertical
+      ? []
+      : stacked
+        ? [
+            { row: 0, merged: false, anchors: outsideStack(0, "above") },
+            { row: rows.length - 1, merged: false, anchors: outsideStack(rows.length - 1, "below") },
+          ]
+        : besideEnds.map((anchors, row) => ({ row, merged: true, anchors }))),
+  ]
   const { group, key, labels } = kit.legendNames(
     segments,
-    rows.map(({ values }, i): LegendAnchor[] => {
-      let start = 0
-      return values.flatMap((value, at): LegendAnchor[] => {
-        if (value === null || (!vertical && value === 0)) return []
-        const from = stacked ? start : 0
-        start = from + value
-        const centre = centreOf(i, at)
-        return [
-          {
-            place: { plot: vertical ? { x: centre, y: value } : { x: (from + start) * half, y: centre } },
-            w: vertical ? (plotW * width) / rows.length : (Math.abs(value) * plotW) / (scale.max - scale.min),
-            h: vertical ? bodyH / rows.length : seriesHeight,
-            ...(vertical || stacked ? { text: `${series[at]![0]}  ${shown(value, digits, suffix)}` } : {}),
-            side: vertical ? "above" : "inside",
-            on: vertical || !isStrong(ramps[at]!) ? "page" : "accent",
-          },
-        ]
-      })
-    }),
+    candidates.map(({ anchors }) => anchors),
   )
+  const namedRow = group === undefined || !candidates[group]!.merged ? undefined : candidates[group]!.row
   const children = rows.flatMap(({ name, values, total }, i): readonly PartNode[] => {
     const key = groupKeys[i]!
     const groupSpan = [i - half, i + half] as const
@@ -130,8 +195,8 @@ export function seriesBars(
         const categorySpan = [centre - width * half, centre + width * half] as const
         const ramp = ramps[at]!
         const mark = `${seriesKeys[at]!} in ${key}`
-        const inside = stacked && value !== null && value > 0 && value >= scale.max * labelledShare
-        const side = inside ? "inside" : vertical ? (end < 0 ? "below" : "above") : end < 0 ? "left" : "right"
+        const labelledInside = stacked && value !== null && value > 0 && value >= scale.max * labelledShare
+        const side = labelledInside ? "inside" : vertical ? (end < 0 ? "below" : "above") : end < 0 ? "left" : "right"
         return [
           ...(value === null || value === 0
             ? []
@@ -147,7 +212,7 @@ export function seriesBars(
                   { plot: placed(categorySpan, [from, end]) },
                 ),
               ]),
-          ...((inside || !stacked) && (!(vertical || stacked) || group !== i)
+          ...((labelledInside || !stacked) && namedRow !== i
             ? [
                 kit.part(
                   "value-label",
@@ -155,10 +220,10 @@ export function seriesBars(
                     name: `Value: ${mark}`,
                     text: value === null ? "No data" : shown(value, digits, suffix),
                     side,
-                    on: inside && isStrong(ramp) ? "accent" : "page",
+                    on: labelledInside && isStrong(ramp) ? "accent" : "page",
                     emphasis: value === null ? "muted" : "default",
                   },
-                  { plot: placed(centre, inside ? (from + end) * half : end) },
+                  { plot: placed(centre, labelledInside ? (from + end) * half : end) },
                 ),
               ]
             : []),

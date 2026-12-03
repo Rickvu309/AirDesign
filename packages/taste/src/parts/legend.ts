@@ -470,6 +470,8 @@ export type LegendPlacement = {
 
 export type LegendSampleSize = typeof legend.props.sampleSize.default
 
+export const directNameWidth = (kit: Kit, text: string) => kit.labelSize(text).w + 2 * kit.number("{part.legend.near}")
+
 export function legendNames(
   kit: Kit,
   entries: readonly LegendEntry[],
@@ -482,8 +484,8 @@ export function legendNames(
     (anchors) =>
       anchors.length === entries.length &&
       anchors.every(({ text, w, h }, i) => {
-        const size = kit.labelSize(text ?? entries[i]!.words)
-        return size.w + 2 * clearance <= w && size.h + clearance <= h
+        const words = text ?? entries[i]!.words
+        return kit.directNameWidth(words) <= w && kit.labelSize(words).h + clearance <= h
       }),
   )
   if (group < 0)

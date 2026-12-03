@@ -1,61 +1,57 @@
 {
   "block": "box-plot",
   "definition": "sha256:299c2435fa6ba5d573bc499c4e3442b18ddc8e0c46f20c7b47b876d17e740d95",
-  "checklist": "sha256:635a13d54fc48a7e5248a246b108737f6d53ed2957f161032008f7128d214a0a",
+  "checklist": "sha256:863e3ec4bc1a8e240a254c51bf99285adbd0e264d52c821515bc5e298eef4f55",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
   "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:1a16095c07e2e4490f5da353662077d0f7198795ed21c01cb108c374aab71562",
-    "consulting": "sha256:9996013a23691197ab014b2fb8685256e4733ee315778090a4a670e9091c8699",
-    "editorial": "sha256:9c7c9dbb90475e76996dcc99476ded1e5f3b29089255008fd4c5f24b5cc79a09",
-    "midnight": "sha256:c76f7da99c2d8964a18061be00a70ad4d62927dcc8126edf7efbf41501ad46e8",
-    "neutral": "sha256:0ebc2a217246e183da528ee278879ed9a023c583827703f617d3adf114b04722",
-    "technical": "sha256:f0f6da46c9ab747613a090ffa90bdf04aa4f58c26dafb7990a9e5ae076fe15a8"
-  },
   "answers": {
     "clinical": {
       "box-plot-quartiles": {
         "answer": "yes",
-        "evidence": "Note says 'Boxes show the middle half and lines mark medians'; each box has a white median line (thin Laser box still shows one)."
+        "evidence": "Solid blue boxes span the middle half and a white line inside each marks the median; the Laser box is thin but its white median line is still visible."
       },
       "box-plot-shared-scale": {
         "answer": "yes",
-        "evidence": "Four groups share one 0-60 seconds axis with gridlines."
+        "evidence": "One y-axis 0 to 60 s with gridlines at 20 and 40 runs under all four groups, so every spread reads against the same scale."
       },
       "box-plot-whisker": {
         "answer": "yes",
-        "evidence": "Note states whiskers reach the farthest values within 1.5 box heights of the box edges."
+        "evidence": "Caption under the chart says 'Whiskers reach the farthest values within 1.5 box heights of the box edges'."
       },
       "box-plot-outliers": {
         "answer": "yes",
-        "evidence": "Open dots for Ultrasonic (35), Resistance (35), Tungsten arc (46) sit apart from whisker caps."
+        "evidence": "Hollow blue dots at about 35, 35 and 46 s float above the Ultrasonic, Resistance and Tungsten arc whisker caps, separate from them; Laser has none."
       },
       "box-plot-width": {
         "answer": "yes",
-        "evidence": "All four boxes are the same width."
+        "evidence": "All four boxes are about 241 px wide, equal for equal groups."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Laser, Ultrasonic, Resistance, Tungsten arc name each weld process under its box."
+        "evidence": "Laser, Ultrasonic, Resistance and Tungsten arc sit centred under their boxes, with 0 to 60 tick labels on the axis."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Category names match 'weld cycle time by process' in the subtitle."
+        "evidence": "Process names match the subtitle's 'Weld cycle time by process', and the caption's 'medians' and 'outliers' match the marks."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels horizontal."
+        "evidence": "Group names and axis ticks are horizontal."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "Longest name 'Tungsten arc' is short."
+        "evidence": "Longest group name 'Tungsten arc' is short and complete."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Boxes are vertical with labels centred below; there are no labels beside horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark category names and slate axis numbers on white pass."
+        "evidence": "Near-black group names and grey tick numbers on white."
       },
       "header-present": {
         "answer": "yes",
@@ -63,786 +59,374 @@
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Laser box and whiskers are visibly the narrowest."
+        "evidence": "Laser box and whiskers are visibly the shortest, spanning about 13 to 19 s versus 5 to 35 s elsewhere."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives measure, process, Dayton plant, April to June 2025, seconds."
+        "evidence": "Subtitle gives 'Weld cycle time by process, Dayton plant, April to June 2025, seconds': measure, place, period and unit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black title, slate subtitle on white pass."
+        "evidence": "Laser title in near-black and slate subtitle on white pass contrast."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "Names 'Dayton weld cycle-time summaries, April-June 2025'."
+        "evidence": "'AirDesign, Dayton weld cycle-time summaries, April-June 2025 (illustrative)' names the dataset."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "Slate on white passes."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: four vertical blue boxes with whiskers and outlier dots, labelled below on the x axis."
+        "evidence": "Slate source text on white, above 4.5:1."
       }
     },
     "consulting": {
       "box-plot-quartiles": {
         "answer": "yes",
-        "evidence": "Note explains middle-half boxes and median lines; white median visible in each blue box."
+        "evidence": "Bright blue boxes carry a white median line; the Laser box is very thin yet shows its median line."
       },
       "box-plot-shared-scale": {
         "answer": "yes",
-        "evidence": "One 0-60 seconds axis."
+        "evidence": "Single 0 to 60 axis with gridlines at 20 and 40 spans all four groups."
       },
       "box-plot-whisker": {
         "answer": "yes",
-        "evidence": "Note states 1.5 box-height whisker rule."
+        "evidence": "Caption states whiskers reach the farthest values within 1.5 box heights of the box edges."
       },
       "box-plot-outliers": {
         "answer": "yes",
-        "evidence": "Open dots separate from whiskers for three processes."
+        "evidence": "Open blue circles near 35, 35 and 46 s sit above the whisker ends, apart from them; Laser shows none."
       },
       "box-plot-width": {
         "answer": "yes",
-        "evidence": "Equal box widths."
+        "evidence": "The four boxes share one width of about 241 px."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Process names under boxes."
+        "evidence": "Process names under each box and 0, 20, 40, 60 on the axis."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Names match subtitle 'by process'."
+        "evidence": "Process labels agree with 'by process' in the subtitle; caption terms medians and outliers match the marks."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark names, grey axis numbers on white pass."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Laser spread is narrowest."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, process, plant, dates, seconds."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark title, grey subtitle on white pass."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names Dayton weld cycle-time summaries."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Grey on white passes."
+        "evidence": "Group names and axis numbers under the bright-blue boxes are flat."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category name: the four process labels Laser, Ultrasonic, Resistance and Tungsten arc are short single or two-word names under the cobalt boxes."
+        "evidence": "No long names; 'Tungsten arc' is the longest and is whole."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: the boxes are vertical and the process names sit centred below them along the x axis."
+        "evidence": "Vertical boxes with centred labels, no horizontal-bar labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels and grey ticks on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold near-black title at upper left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Laser's box is a thin sliver near 16 s while others are far taller, matching 'vary the least'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names weld cycle time by process, Dayton plant, April to June 2025, seconds."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title over a mid-grey subtitle on the white slide, both clear beside the bright-blue boxes."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Cites AirDesign Dayton weld cycle-time summaries, April-June 2025 (illustrative)."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey weld source line on white is readable."
       }
     },
     "editorial": {
       "box-plot-quartiles": {
         "answer": "yes",
-        "evidence": "Note explains middle-half boxes and medians; cream-white median line in each rust box."
+        "evidence": "Rust-brown boxes have a pale median line across each, visible even in the thin Laser box."
       },
       "box-plot-shared-scale": {
         "answer": "yes",
-        "evidence": "One 0-60 seconds axis."
+        "evidence": "One 0 to 60 axis with light gridlines serves all four groups on the cream slide."
       },
       "box-plot-whisker": {
         "answer": "yes",
-        "evidence": "Note states 1.5 box-height whisker rule."
+        "evidence": "Caption explains whiskers reach the farthest values within 1.5 box heights of the box edges."
       },
       "box-plot-outliers": {
         "answer": "yes",
-        "evidence": "Open rust dots apart from whiskers."
+        "evidence": "Hollow rust dots above the three taller groups lie clear of the whisker caps; Laser has no outlier."
       },
       "box-plot-width": {
         "answer": "yes",
-        "evidence": "Equal box widths."
+        "evidence": "All four boxes about 240 px wide."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Process names under boxes."
+        "evidence": "Group names centred under boxes, y-axis ticks at 0, 20, 40, 60."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Names match subtitle 'by process'."
+        "evidence": "Names echo 'by process' in the subtitle; caption words median and outliers match the marks."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark names, warm grey axis numbers on cream pass."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Laser spread is narrowest."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, process, plant, dates, seconds."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title, warm grey subtitle on cream pass."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names Dayton weld cycle-time summaries."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Warm grey on cream about 5:1."
+        "evidence": "Process names under the rust boxes and axis numbers are set flat."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "Category labels Laser, Ultrasonic, Resistance and Tungsten arc are all short single or two-word names."
+        "evidence": "Names are short; 'Tungsten arc' shown in full."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "Vertical boxes with categories below the axis; there are no horizontal bars with labels beside them."
+        "evidence": "Vertical boxes; no labels beside horizontal bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black names and warm grey ticks on cream."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold black title 'Laser weld cycle times vary the least' heads the rust box chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Laser box is much smaller than the others, which supports 'vary the least'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives process, Dayton plant, April to June 2025 and seconds."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Rust-chart title in black with a warm grey subtitle on cream reads cleanly."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names AirDesign Dayton weld cycle-time summaries, April-June 2025 (illustrative)."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Warm grey on cream above 4.5:1."
       }
     },
     "midnight": {
       "box-plot-quartiles": {
         "answer": "yes",
-        "evidence": "Note explains middle-half boxes and medians; dark median line visible in each light-blue box."
+        "evidence": "Light-blue boxes on navy have a dark median line through each; Laser's thin box still shows the line."
       },
       "box-plot-shared-scale": {
         "answer": "yes",
-        "evidence": "One 0-60 seconds axis."
+        "evidence": "One 0 to 60 axis with faint gridlines is shared by all groups."
       },
       "box-plot-whisker": {
         "answer": "yes",
-        "evidence": "Note states 1.5 box-height whisker rule."
+        "evidence": "Caption in light grey says whiskers reach the farthest values within 1.5 box heights of the box edges."
       },
       "box-plot-outliers": {
         "answer": "yes",
-        "evidence": "Open blue dots apart from white whisker caps."
+        "evidence": "Open blue dots well above the upper whisker caps for three groups; Laser none."
       },
       "box-plot-width": {
         "answer": "yes",
-        "evidence": "Equal box widths."
+        "evidence": "Four boxes are the same width, about 240 px."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Process names under boxes."
+        "evidence": "White group names under boxes and light-grey 0 to 60 ticks."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Names match subtitle 'by process'."
+        "evidence": "Process names agree with the subtitle; caption terms match the marks."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White names, light grey axis numbers on navy pass."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "White bold title at top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Laser spread is narrowest."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, process, plant, dates, seconds."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White title, light grey-blue subtitle on navy pass."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names Dayton weld cycle-time summaries."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Light grey on navy passes."
+        "evidence": "White process names and grey-blue ticks are unrotated on navy."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category name: Laser, Ultrasonic, Resistance and Tungsten arc are short labels beneath the light-blue boxes on the navy slide."
+        "evidence": "All group names are short."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: the light-blue boxes are vertical and labels are centred underneath each one."
+        "evidence": "No horizontal bars with side labels; labels sit below vertical boxes."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White names and light grey-blue ticks on dark navy."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold white headline on navy at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Laser box is the thinnest with the shortest whiskers, as the title says."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle has weld cycle time, process, Dayton plant, April to June 2025, seconds."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Weld headline in white with a pale blue-grey subtitle on dark navy."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "AirDesign Dayton weld cycle-time summaries, April-June 2025 (illustrative)."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Pale grey-blue source credit on navy is clearly readable."
       }
     },
     "neutral": {
       "box-plot-quartiles": {
         "answer": "yes",
-        "evidence": "Note explains middle-half boxes and medians; white median line in each blue box."
+        "evidence": "Medium-blue boxes with a white median line each; Laser's thin box shows it as well."
       },
       "box-plot-shared-scale": {
         "answer": "yes",
-        "evidence": "One 0-60 seconds axis."
+        "evidence": "Single 0 to 60 axis and gridlines under all groups."
       },
       "box-plot-whisker": {
         "answer": "yes",
-        "evidence": "Note states 1.5 box-height whisker rule."
+        "evidence": "Caption states what whiskers reach (1.5 box heights from the box edges)."
       },
       "box-plot-outliers": {
         "answer": "yes",
-        "evidence": "Open blue dots apart from whiskers."
+        "evidence": "Hollow blue dots above the whiskers of Ultrasonic, Resistance and Tungsten arc, apart from the caps."
       },
       "box-plot-width": {
         "answer": "yes",
-        "evidence": "Equal box widths."
+        "evidence": "All four boxes same width, about 240 px."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Process names under boxes."
+        "evidence": "Group names under each box; value ticks on the left."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Names match subtitle 'by process'."
+        "evidence": "Names fit 'by process' in subtitle; caption speaks of medians and outliers as drawn."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark names, grey axis numbers on white pass."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Laser spread is narrowest."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, process, plant, dates, seconds."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Black title, grey subtitle on white pass."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names Dayton weld cycle-time summaries."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Grey on white passes."
+        "evidence": "Group names and 0 to 60 ticks are unrotated on the white slide."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category name: the four weld process names are short and centred beneath the royal-blue boxes."
+        "evidence": "No long names to shorten."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: the box plots are vertical with labels placed below on the baseline."
+        "evidence": "Vertical boxes; labels centred beneath, not beside bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black names and grey ticks on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Black bold title 'Laser weld cycle times vary the least' sits at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Laser box is a sliver compared with the other three, backing the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure, process, plant, period and unit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Weld title in black and subtitle in grey on white are easy to read."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Credits AirDesign's Dayton weld cycle-time summaries for April to June 2025, flagged illustrative."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey credit under the neutral box chart has sufficient contrast on white."
       }
     },
     "technical": {
       "box-plot-quartiles": {
         "answer": "yes",
-        "evidence": "Note explains middle-half boxes and medians; white median line in each navy box."
+        "evidence": "Steel-blue boxes with a white median line; Laser's thin box still shows it."
       },
       "box-plot-shared-scale": {
         "answer": "yes",
-        "evidence": "One 0-60 seconds axis."
+        "evidence": "One 0 to 60 axis with pale gridlines runs under all four groups on the near-white slide."
       },
       "box-plot-whisker": {
         "answer": "yes",
-        "evidence": "Note states 1.5 box-height whisker rule."
+        "evidence": "Caption below the chart explains whiskers reach the farthest values within 1.5 box heights."
       },
       "box-plot-outliers": {
         "answer": "yes",
-        "evidence": "Open navy dots apart from whiskers."
+        "evidence": "Hollow blue dots above the upper whiskers of three groups, with clear gap from the caps; Laser has none."
       },
       "box-plot-width": {
         "answer": "yes",
-        "evidence": "Equal box widths."
+        "evidence": "All boxes about 240 px wide."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Process names under boxes."
+        "evidence": "Names Laser to Tungsten arc below boxes; axis ticks 0 to 60."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Names match subtitle 'by process'."
+        "evidence": "Process names agree with the subtitle; caption terms match marks."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark names, slate axis numbers on near-white pass."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Laser spread is narrowest."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, process, plant, dates, seconds."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark title, slate subtitle on near-white pass."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names Dayton weld cycle-time summaries."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Slate on near-white passes."
+        "evidence": "Process names and the 0 to 60 ticks are set flat on the pale slide."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category name: Laser, Ultrasonic, Resistance and Tungsten arc appear in small dark text under the dark-blue boxes."
+        "evidence": "Names short; nothing to shorten."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars with side labels: vertical box plots for Laser, Ultrasonic, Resistance and Tungsten arc with labels centred beneath each box."
-      }
-    }
-  },
-  "history": [
-    {
-      "definition": "sha256:299c2435fa6ba5d573bc499c4e3442b18ddc8e0c46f20c7b47b876d17e740d95",
-      "checklist": "sha256:49d0f1bbbd207eab5069048b4a8183c5378f5e154d2ee72df1d59fe94b93fc7c",
-      "date": "2026-12-02",
-      "answers": {
-        "clinical": {
-          "label-sans-serif": {
-            "answer": "yes",
-            "evidence": "Sans serif labels."
-          },
-          "label-new-abbreviations": {
-            "answer": "yes",
-            "evidence": "No abbreviations."
-          },
-          "header-length": {
-            "answer": "yes",
-            "evidence": "7 words."
-          },
-          "header-front-loaded": {
-            "answer": "yes",
-            "evidence": "Opens with subject 'Laser weld cycle times'."
-          },
-          "header-scope": {
-            "answer": "n/a",
-            "evidence": "Not a C4 diagram."
-          },
-          "header-financial-subject": {
-            "answer": "yes",
-            "evidence": "Dayton plant, weld cycle time in seconds, April to June 2025."
-          },
-          "source-line-present": {
-            "answer": "yes",
-            "evidence": "Source line at bottom."
-          },
-          "source-line-organisation": {
-            "answer": "yes",
-            "evidence": "AirDesign named."
-          },
-          "source-line-below": {
-            "answer": "yes",
-            "evidence": "Sits below the chart and its reading note."
-          },
-          "source-line-left-aligned": {
-            "answer": "yes",
-            "evidence": "Starts at x=120."
-          }
-        },
-        "consulting": {
-          "label-sans-serif": {
-            "answer": "yes",
-            "evidence": "Sans serif."
-          },
-          "label-new-abbreviations": {
-            "answer": "yes",
-            "evidence": "No abbreviations."
-          },
-          "header-length": {
-            "answer": "yes",
-            "evidence": "7 words."
-          },
-          "header-front-loaded": {
-            "answer": "yes",
-            "evidence": "Opens with 'Laser weld cycle times'."
-          },
-          "header-scope": {
-            "answer": "n/a",
-            "evidence": "Not a C4 diagram."
-          },
-          "header-financial-subject": {
-            "answer": "yes",
-            "evidence": "Dayton plant, seconds, April to June 2025."
-          },
-          "source-line-present": {
-            "answer": "yes",
-            "evidence": "Source line at bottom."
-          },
-          "source-line-organisation": {
-            "answer": "yes",
-            "evidence": "AirDesign named."
-          },
-          "source-line-below": {
-            "answer": "yes",
-            "evidence": "Below chart and note."
-          },
-          "source-line-left-aligned": {
-            "answer": "yes",
-            "evidence": "Starts at x=120."
-          }
-        },
-        "editorial": {
-          "label-sans-serif": {
-            "answer": "yes",
-            "evidence": "Sans serif."
-          },
-          "label-new-abbreviations": {
-            "answer": "yes",
-            "evidence": "No abbreviations."
-          },
-          "header-length": {
-            "answer": "yes",
-            "evidence": "7 words."
-          },
-          "header-front-loaded": {
-            "answer": "yes",
-            "evidence": "Opens with 'Laser weld cycle times'."
-          },
-          "header-scope": {
-            "answer": "n/a",
-            "evidence": "Not a C4 diagram."
-          },
-          "header-financial-subject": {
-            "answer": "yes",
-            "evidence": "Dayton plant, seconds, April to June 2025."
-          },
-          "source-line-present": {
-            "answer": "yes",
-            "evidence": "Source line at bottom."
-          },
-          "source-line-organisation": {
-            "answer": "yes",
-            "evidence": "AirDesign named."
-          },
-          "source-line-below": {
-            "answer": "yes",
-            "evidence": "Below chart and note."
-          },
-          "source-line-left-aligned": {
-            "answer": "yes",
-            "evidence": "Starts at x=120."
-          }
-        },
-        "midnight": {
-          "label-sans-serif": {
-            "answer": "yes",
-            "evidence": "Sans serif."
-          },
-          "label-new-abbreviations": {
-            "answer": "yes",
-            "evidence": "No abbreviations."
-          },
-          "header-length": {
-            "answer": "yes",
-            "evidence": "7 words."
-          },
-          "header-front-loaded": {
-            "answer": "yes",
-            "evidence": "Opens with 'Laser weld cycle times'."
-          },
-          "header-scope": {
-            "answer": "n/a",
-            "evidence": "Not a C4 diagram."
-          },
-          "header-financial-subject": {
-            "answer": "yes",
-            "evidence": "Dayton plant, seconds, April to June 2025."
-          },
-          "source-line-present": {
-            "answer": "yes",
-            "evidence": "Source line at bottom."
-          },
-          "source-line-organisation": {
-            "answer": "yes",
-            "evidence": "AirDesign named."
-          },
-          "source-line-below": {
-            "answer": "yes",
-            "evidence": "Below chart and note."
-          },
-          "source-line-left-aligned": {
-            "answer": "yes",
-            "evidence": "Starts at x=120."
-          }
-        },
-        "neutral": {
-          "label-sans-serif": {
-            "answer": "yes",
-            "evidence": "Sans serif."
-          },
-          "label-new-abbreviations": {
-            "answer": "yes",
-            "evidence": "No abbreviations."
-          },
-          "header-length": {
-            "answer": "yes",
-            "evidence": "7 words."
-          },
-          "header-front-loaded": {
-            "answer": "yes",
-            "evidence": "Opens with 'Laser weld cycle times'."
-          },
-          "header-scope": {
-            "answer": "n/a",
-            "evidence": "Not a C4 diagram."
-          },
-          "header-financial-subject": {
-            "answer": "yes",
-            "evidence": "Dayton plant, seconds, April to June 2025."
-          },
-          "source-line-present": {
-            "answer": "yes",
-            "evidence": "Source line at bottom."
-          },
-          "source-line-organisation": {
-            "answer": "yes",
-            "evidence": "AirDesign named."
-          },
-          "source-line-below": {
-            "answer": "yes",
-            "evidence": "Below chart and note."
-          },
-          "source-line-left-aligned": {
-            "answer": "yes",
-            "evidence": "Starts at x=120."
-          }
-        },
-        "technical": {
-          "label-sans-serif": {
-            "answer": "yes",
-            "evidence": "Sans serif."
-          },
-          "label-new-abbreviations": {
-            "answer": "yes",
-            "evidence": "No abbreviations."
-          },
-          "header-length": {
-            "answer": "yes",
-            "evidence": "7 words."
-          },
-          "header-front-loaded": {
-            "answer": "yes",
-            "evidence": "Opens with 'Laser weld cycle times'."
-          },
-          "header-scope": {
-            "answer": "n/a",
-            "evidence": "Not a C4 diagram."
-          },
-          "header-financial-subject": {
-            "answer": "yes",
-            "evidence": "Dayton plant, seconds, April to June 2025."
-          },
-          "source-line-present": {
-            "answer": "yes",
-            "evidence": "Source line at bottom."
-          },
-          "source-line-organisation": {
-            "answer": "yes",
-            "evidence": "AirDesign named."
-          },
-          "source-line-below": {
-            "answer": "yes",
-            "evidence": "Below chart and note."
-          },
-          "source-line-left-aligned": {
-            "answer": "yes",
-            "evidence": "Starts at x=120."
-          }
-        }
-      }
-    },
-    {
-      "definition": "sha256:299c2435fa6ba5d573bc499c4e3442b18ddc8e0c46f20c7b47b876d17e740d95",
-      "checklist": "sha256:635a13d54fc48a7e5248a246b108737f6d53ed2957f161032008f7128d214a0a",
-      "images": {
-        "clinical": "sha256:1a16095c07e2e4490f5da353662077d0f7198795ed21c01cb108c374aab71562",
-        "consulting": "sha256:9996013a23691197ab014b2fb8685256e4733ee315778090a4a670e9091c8699",
-        "editorial": "sha256:9c7c9dbb90475e76996dcc99476ded1e5f3b29089255008fd4c5f24b5cc79a09",
-        "midnight": "sha256:c76f7da99c2d8964a18061be00a70ad4d62927dcc8126edf7efbf41501ad46e8",
-        "neutral": "sha256:0ebc2a217246e183da528ee278879ed9a023c583827703f617d3adf114b04722",
-        "technical": "sha256:f0f6da46c9ab747613a090ffa90bdf04aa4f58c26dafb7990a9e5ae076fe15a8"
+        "evidence": "Vertical boxes, no horizontal bar labels."
       },
-      "date": "2026-12-02",
-      "answers": {
-        "editorial": {
-          "label-long-category": {
-            "answer": "n/a",
-            "evidence": "No long names."
-          },
-          "label-bar-category-alignment": {
-            "answer": "n/a",
-            "evidence": "No horizontal bars."
-          }
-        }
-      }
-    },
-    {
-      "definition": "sha256:299c2435fa6ba5d573bc499c4e3442b18ddc8e0c46f20c7b47b876d17e740d95",
-      "checklist": "sha256:635a13d54fc48a7e5248a246b108737f6d53ed2957f161032008f7128d214a0a",
-      "images": {
-        "clinical": "sha256:1a16095c07e2e4490f5da353662077d0f7198795ed21c01cb108c374aab71562",
-        "consulting": "sha256:9996013a23691197ab014b2fb8685256e4733ee315778090a4a670e9091c8699",
-        "editorial": "sha256:9c7c9dbb90475e76996dcc99476ded1e5f3b29089255008fd4c5f24b5cc79a09",
-        "midnight": "sha256:c76f7da99c2d8964a18061be00a70ad4d62927dcc8126edf7efbf41501ad46e8",
-        "neutral": "sha256:0ebc2a217246e183da528ee278879ed9a023c583827703f617d3adf114b04722",
-        "technical": "sha256:f0f6da46c9ab747613a090ffa90bdf04aa4f58c26dafb7990a9e5ae076fe15a8"
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black names and slate ticks on near-white."
       },
-      "date": "2026-12-03",
-      "answers": {
-        "clinical": {
-          "label-bar-category-alignment": {
-            "answer": "n/a",
-            "evidence": "Boxes are vertical; no labels beside horizontal bars."
-          }
-        },
-        "consulting": {
-          "label-long-category": {
-            "answer": "n/a",
-            "evidence": "No long names."
-          },
-          "label-bar-category-alignment": {
-            "answer": "n/a",
-            "evidence": "No horizontal bars."
-          }
-        },
-        "midnight": {
-          "label-long-category": {
-            "answer": "n/a",
-            "evidence": "No long names."
-          },
-          "label-bar-category-alignment": {
-            "answer": "n/a",
-            "evidence": "No horizontal bars."
-          }
-        },
-        "neutral": {
-          "label-long-category": {
-            "answer": "n/a",
-            "evidence": "No long names."
-          },
-          "label-bar-category-alignment": {
-            "answer": "n/a",
-            "evidence": "No horizontal bars."
-          }
-        },
-        "technical": {
-          "label-long-category": {
-            "answer": "n/a",
-            "evidence": "No long names."
-          }
-        }
-      }
-    },
-    {
-      "definition": "sha256:299c2435fa6ba5d573bc499c4e3442b18ddc8e0c46f20c7b47b876d17e740d95",
-      "checklist": "sha256:635a13d54fc48a7e5248a246b108737f6d53ed2957f161032008f7128d214a0a",
-      "images": {
-        "clinical": "sha256:1a16095c07e2e4490f5da353662077d0f7198795ed21c01cb108c374aab71562",
-        "consulting": "sha256:9996013a23691197ab014b2fb8685256e4733ee315778090a4a670e9091c8699",
-        "editorial": "sha256:9c7c9dbb90475e76996dcc99476ded1e5f3b29089255008fd4c5f24b5cc79a09",
-        "midnight": "sha256:c76f7da99c2d8964a18061be00a70ad4d62927dcc8126edf7efbf41501ad46e8",
-        "neutral": "sha256:0ebc2a217246e183da528ee278879ed9a023c583827703f617d3adf114b04722",
-        "technical": "sha256:f0f6da46c9ab747613a090ffa90bdf04aa4f58c26dafb7990a9e5ae076fe15a8"
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Weld title in bold dark navy at top left."
       },
-      "date": "2026-12-03",
-      "answers": {
-        "technical": {
-          "label-bar-category-alignment": {
-            "answer": "n/a",
-            "evidence": "No horizontal bars."
-          }
-        }
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Laser's box and whiskers are the narrowest range, supporting 'vary the least'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives weld cycle time by process, Dayton plant, April to June 2025, seconds."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Weld title dark navy with slate subtitle on near-white, above 4.5:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source line points to AirDesign Dayton cycle-time summaries (April-June 2025) marked as illustrative."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate on near-white."
       }
-    }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:1a16095c07e2e4490f5da353662077d0f7198795ed21c01cb108c374aab71562",
-      "freshHash": "sha256:1a16095c07e2e4490f5da353662077d0f7198795ed21c01cb108c374aab71562",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:9996013a23691197ab014b2fb8685256e4733ee315778090a4a670e9091c8699",
-      "freshHash": "sha256:9996013a23691197ab014b2fb8685256e4733ee315778090a4a670e9091c8699",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:f0ab1a1bca159c45739880883f04534595282e1421a34a33a386edcfbb295229",
-      "freshHash": "sha256:9c7c9dbb90475e76996dcc99476ded1e5f3b29089255008fd4c5f24b5cc79a09",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 6
-    },
-    "midnight": {
-      "judgedHash": "sha256:b875662f71d395a7627478cb7d27b87b9af7a508fc4b0df9a603504b98c0ad1d",
-      "freshHash": "sha256:c76f7da99c2d8964a18061be00a70ad4d62927dcc8126edf7efbf41501ad46e8",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 4
-    },
-    "neutral": {
-      "judgedHash": "sha256:77054049f4ae5d7466beb062480682cca2e0e4130154cecf9cbe455c9f8fb968",
-      "freshHash": "sha256:0ebc2a217246e183da528ee278879ed9a023c583827703f617d3adf114b04722",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 5
-    },
-    "technical": {
-      "judgedHash": "sha256:f0f6da46c9ab747613a090ffa90bdf04aa4f58c26dafb7990a9e5ae076fe15a8",
-      "freshHash": "sha256:f0f6da46c9ab747613a090ffa90bdf04aa4f58c26dafb7990a9e5ae076fe15a8",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   }
 }

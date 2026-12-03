@@ -1,94 +1,94 @@
 {
   "block": "column",
   "variant": "grouped",
-  "definition": "sha256:dcabc5e49908e65994c87c4f1b2d4a3378bfb436cce53cf5aeb47f10eae679a4",
-  "checklist": "sha256:d0fbaeb3e5d5038dc3a53ffb06f806e76b08e320121baa783f93b2265b94da41",
+  "definition": "sha256:e43b2799dc8bdcd21ada79a798273f9c2e50a69442392ce28059839fb0b67478",
+  "checklist": "sha256:910e815db9225808bada4617148e1356e8c67d1aece677f32fa50a59dd3f467b",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "answers": {
     "clinical": {
       "column-time-or-few": {
         "answer": "yes",
-        "evidence": "Categories are three months, Jun, Jul and Aug."
+        "evidence": "Categories are three months, Jun, Jul and Aug, with short names."
       },
       "column-ranked": {
         "answer": "n/a",
-        "evidence": "Categories are time periods in calendar order, so ranking does not apply."
+        "evidence": "Columns are periods in calendar order Jun, Jul, Aug, so natural time order applies rather than ranking."
       },
       "column-grouped-time": {
         "answer": "yes",
-        "evidence": "Two series per month but they are the IBCS actual (solid 1960) versus prior-year reference (outlined 1959) pair, the stated exception."
+        "evidence": "Grouped columns pair a solid navy 1960 column with a hollow outlined 1959 column, an actual versus prior-year scenario pair, the stated exception."
       },
-      "column-gap": {
+      "column-cluster-spacing": {
         "answer": "yes",
-        "evidence": "Columns are about 208 px wide; gap between month groups is about 135 px and within a pair about 10 px, both narrower than a column."
+        "evidence": "Columns are about 174 px wide; space between the Jun and Jul clusters (x 579 to 781) is about 202 px, wider than one column, while the two columns in a cluster nearly touch."
       },
       "column-missing": {
         "answer": "n/a",
-        "evidence": "Jun, Jul and Aug all have values; no period is missing."
+        "evidence": "Jun, Jul and Aug all have both columns; no period is absent."
       },
       "column-focus": {
         "answer": "n/a",
-        "evidence": "Colour encodes the series (solid 1960 versus outline 1959), not one singled-out column."
+        "evidence": "Colour (solid navy versus hollow) marks the 1960 and 1959 series in all clusters; no single column has its own colour."
       },
       "column-context": {
         "answer": "n/a",
-        "evidence": "No target or average matters to the message; the comparison is the prior-year column."
+        "evidence": "The message is year-on-year, with the prior-year columns drawn as the reference; no target or average is needed."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Months sit under the groups and the first pair is tagged 1960 and 1959 so solid and outline are identified; units in the subtitle."
+        "evidence": "Month names under each cluster and the tags '1960' and '1959' ahead of 535 and 472 in the Jun cluster name the two series."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Years 1960 and 1959 in the labels match the title's 1959 to 1960 and subtitle's June to August 1960 and prior year."
+        "evidence": "Column tags use the years 1960 and 1959, which the title ('from 1959 to 1960') and subtitle ('June to August 1960') also use."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Month and series labels are horizontal."
+        "evidence": "Month names and value labels are all horizontal."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "Category names are three-letter months."
+        "evidence": "Category names are three letters (Jun, Jul, Aug), nothing long to shorten."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "Vertical columns, no horizontal bars."
+        "evidence": "Columns are vertical, with month names centred below; no labels beside horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black and slate labels on white, above 4.5:1."
+        "evidence": "Dark month names on white."
       },
       "value-label-exterior-bar": {
         "answer": "n/a",
-        "evidence": "No horizontal bars."
+        "evidence": "No horizontal bars; values sit above vertical columns."
       },
       "value-label-exterior-column": {
         "answer": "yes",
-        "evidence": "All values (535, 472, 622, 548, 606, 559) are positive and sit above their column tops."
+        "evidence": "All values (535, 472, 622, 548, 606, 559) float above their column tops; none are negative."
       },
       "value-label-variance": {
         "answer": "n/a",
-        "evidence": "No variance mark drawn."
+        "evidence": "No variance or difference marks."
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "No line chart."
+        "evidence": "No line chart present."
       },
       "value-label-negative-format": {
         "answer": "n/a",
-        "evidence": "No negative values."
+        "evidence": "All six values are positive."
       },
       "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "Values are three digits, scaled to thousands in the subtitle."
+        "evidence": "Values are three-digit integers in thousands."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black value labels on white."
+        "evidence": "Dark numerals on white."
       },
       "header-present": {
         "answer": "yes",
@@ -96,867 +96,674 @@
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Every solid 1960 column is taller than its 1959 outline column (535>472, 622>548, 606>559)."
+        "evidence": "Solid 1960 column exceeds the hollow 1959 column in Jun (535 v 472), Jul (622 v 548) and Aug (606 v 559)."
       },
       "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; the headline is eleven words anyway."
+        "answer": "yes",
+        "evidence": "Title has 11 words."
       },
       "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; the key fact is up front anyway."
+        "answer": "yes",
+        "evidence": "Starts with the subject and result 'Summer air travel rose'."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives measure (international airline passengers), period (June to August 1960), scenario and unit (thousands)."
+        "evidence": "Subtitle states airline passengers, International, June to August 1960, actual versus prior year, thousands."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Title and subtitle give the measure (airline passengers), unit (thousands), period and scenario (actual versus prior year)."
+        "evidence": "Subtitle gives measure (passengers), unit (thousands), period (June to August 1960) and scenario (actual versus prior year)."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black title and slate subtitle on white."
+        "evidence": "Clinical title is near-black and subtitle slate on white; both readable."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "Names the AirPassengers series by Box, Jenkins and Reinsel (R datasets)."
+        "evidence": "'Box, Jenkins and Reinsel, AirPassengers series (R datasets)' names the series."
       },
       "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; it is below the chart anyway."
+        "answer": "yes",
+        "evidence": "Source line at y 944 sits below the month labels at y 890."
       },
       "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; left-aligned anyway."
+        "answer": "yes",
+        "evidence": "Source is set flush left at x 120 under the clinical chart, level with the title."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "Slate source text on white, about 7:1."
+        "evidence": "Slate source line under the clinical chart on white is legible."
       }
     },
     "consulting": {
       "column-time-or-few": {
         "answer": "yes",
-        "evidence": "Three month categories, Jun, Jul, Aug."
+        "evidence": "Only three short categories, Jun, Jul, Aug, all months."
       },
       "column-ranked": {
         "answer": "n/a",
-        "evidence": "Time periods in calendar order."
+        "evidence": "Months in calendar order; a time axis, so ranking is not needed."
       },
       "column-grouped-time": {
         "answer": "yes",
-        "evidence": "Two series but they are the actual (solid blue) versus prior-year (outline) IBCS scenario pair, the stated exception."
+        "evidence": "Two series are grouped columns but as solid royal-blue current year 1960 versus outlined prior year 1959, the scenario-pair exception."
       },
-      "column-gap": {
+      "column-cluster-spacing": {
         "answer": "yes",
-        "evidence": "Columns about 208 px wide with gaps of about 135 px between groups and 10 px within, all narrower than a column."
+        "evidence": "Column width about 174 px; clusters are separated by about 202 px (x 579 to 781), more than one column."
       },
       "column-missing": {
         "answer": "n/a",
-        "evidence": "No missing months."
+        "evidence": "All three months have data for both years."
       },
       "column-focus": {
         "answer": "n/a",
-        "evidence": "Colour encodes series, not one highlighted column."
+        "evidence": "No single column is coloured differently; fill versus outline is the series key throughout."
       },
       "column-context": {
         "answer": "n/a",
-        "evidence": "No target or average in the message."
+        "evidence": "The prior-year column is the comparison itself; no separate target or average to draw."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Month names under groups and 1960 and 1959 tags on the first pair identify solid and outline."
+        "evidence": "Month labels below and '1960' and '1959' tags on the Jun values identify column meaning."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Years in labels match the title and subtitle years."
+        "evidence": "Year tags 1960 and 1959 match the years in the title and subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels horizontal."
+        "evidence": "Month names and year tags are set flat on the white slide."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "Short month names."
+        "evidence": "Names are three-letter months."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "Vertical columns."
+        "evidence": "Vertical columns; no horizontal-bar labels."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark labels on white."
+        "evidence": "Month labels in dark grey are crisp on white."
       },
       "value-label-exterior-bar": {
         "answer": "n/a",
-        "evidence": "No horizontal bars."
+        "evidence": "Only vertical columns are drawn, so the right-of-bar rule has nothing to judge here."
       },
       "value-label-exterior-column": {
         "answer": "yes",
-        "evidence": "Positive values sit above every column top."
+        "evidence": "Every positive value sits above its column end (606 over the Aug solid column, 559 over the outlined one)."
       },
       "value-label-variance": {
         "answer": "n/a",
-        "evidence": "No variance mark."
+        "evidence": "Solid and outlined columns are not linked by a variance bar."
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "No line chart."
+        "evidence": "Royal-blue and outlined columns are the only marks; no line is drawn to label."
       },
       "value-label-negative-format": {
         "answer": "n/a",
-        "evidence": "No negative values."
+        "evidence": "Values 472 to 622 are all positive, so negative formatting is never exercised."
       },
       "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "Three-digit values in thousands."
+        "evidence": "Labels are integers of at most three digits."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black value labels on white."
+        "evidence": "Black numerals 535 and 472 above the royal-blue and outlined columns sit on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title at top of the slide."
+        "evidence": "Bold dark title at top."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Each 1960 column is taller than its 1959 column, matching 'rose in every month'."
+        "evidence": "Every month's royal-blue 1960 column is taller than its outlined 1959 column."
       },
       "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; eleven words anyway."
+        "answer": "yes",
+        "evidence": "Title 'Summer air travel rose in every month from 1959 to 1960' counts 11 words."
       },
       "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; key fact first anyway."
+        "answer": "yes",
+        "evidence": "Key point 'Summer air travel rose' leads."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives measure, period, scenario and unit."
+        "evidence": "Subtitle has measure, International scope, June to August 1960, thousands, actual versus prior year."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Measure (airline passengers), unit (thousands), period (June to August 1960) and scenario (actual versus prior year) are named."
+        "evidence": "Subtitle names passengers, thousands, period and actual-versus-prior-year scenario."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black title and grey subtitle (about 5.7:1) on white."
+        "evidence": "Very dark navy title over a mid-grey subtitle on white, both readable."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "Names the AirPassengers series by Box, Jenkins and Reinsel (R datasets)."
+        "evidence": "Names 'Box, Jenkins and Reinsel, AirPassengers series (R datasets)'."
       },
       "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; below the chart anyway."
+        "answer": "yes",
+        "evidence": "Source at y 944 under the chart and month labels."
       },
       "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; left-aligned anyway."
+        "answer": "yes",
+        "evidence": "Source begins at the left margin x 120, lined up with the title and the baseline start."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "Mid-grey on white, about 5.7:1."
+        "evidence": "Grey Box, Jenkins and Reinsel credit is readable on the white slide."
       }
     },
     "editorial": {
       "column-time-or-few": {
         "answer": "yes",
-        "evidence": "Three month categories."
+        "evidence": "Three month categories with short names on a cream slide."
       },
       "column-ranked": {
         "answer": "n/a",
-        "evidence": "Months in calendar order."
+        "evidence": "Jun, Jul, Aug follow the calendar; periods need no ranking."
       },
       "column-grouped-time": {
         "answer": "yes",
-        "evidence": "Solid brown 1960 against outlined 1959 is the IBCS actual versus prior-year pair, the stated exception."
+        "evidence": "Solid brown 1960 columns paired with hollow outlined 1959 columns are an actual versus prior-year pair, the allowed exception."
       },
-      "column-gap": {
+      "column-cluster-spacing": {
         "answer": "yes",
-        "evidence": "Columns about 208 px wide; group gaps about 135 px and within-pair about 10 px, narrower than a column."
+        "evidence": "Columns about 174 px; the gap between clusters (x 579 to 781) is about 202 px, wider than a column."
       },
       "column-missing": {
         "answer": "n/a",
-        "evidence": "All three months present."
+        "evidence": "No month is absent; all six columns exist."
       },
       "column-focus": {
         "answer": "n/a",
-        "evidence": "Colour encodes series, not a single highlighted column."
+        "evidence": "Brown versus hollow marks series, not a single highlighted column."
       },
       "column-context": {
         "answer": "n/a",
-        "evidence": "No target or average relevant."
+        "evidence": "Comparison is to prior year in paired columns; no target or average line needed."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Month labels under groups and 1960 and 1959 tags on the Jun pair identify the series."
+        "evidence": "Months below, and '1960' and '1959' tags with the Jun values, say what each column is."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Years in labels agree with title and subtitle."
+        "evidence": "Tags 1960 and 1959 reuse years from the title and subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Horizontal labels."
+        "evidence": "Month names and year tags are flat under the brown columns."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "Short month names."
+        "evidence": "Only three-letter months."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "Vertical columns."
+        "evidence": "Vertical columns, so no side-by-side bar labels."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on cream, well above 4.5:1."
+        "evidence": "Dark grey month names on cream."
       },
       "value-label-exterior-bar": {
         "answer": "n/a",
-        "evidence": "No horizontal bars."
+        "evidence": "Values sit over vertical brown columns; no horizontal bars exist."
       },
       "value-label-exterior-column": {
         "answer": "yes",
-        "evidence": "Positive values above each column."
+        "evidence": "Values 535, 622, 606 and the prior-year ones all sit above their column tops."
       },
       "value-label-variance": {
         "answer": "n/a",
-        "evidence": "No variance mark."
+        "evidence": "The 1960 versus 1959 gap is not drawn as a variance bar; only the two columns are shown."
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "No line chart."
+        "evidence": "Brown solid and outlined hollow columns only; no line plotted on the cream slide."
       },
       "value-label-negative-format": {
         "answer": "n/a",
-        "evidence": "No negatives."
+        "evidence": "Only positive values."
       },
       "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "Three-digit values in thousands."
+        "evidence": "Integers up to three digits, scaled in thousands."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black values on cream."
+        "evidence": "Near-black 535 and 622 labels above brown and hollow columns on the cream page are easy to read."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title at top."
+        "evidence": "Black bold headline above the brown-and-hollow columns."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Brown 1960 columns are all taller than outlined 1959 columns."
+        "evidence": "Brown 1960 column tops the hollow 1959 column in each of the three months."
       },
       "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; eleven words anyway."
+        "answer": "yes",
+        "evidence": "Eleven words in the cream-page title, well under 15."
       },
       "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; key fact first anyway."
+        "answer": "yes",
+        "evidence": "Result 'Summer air travel rose' comes first."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives measure, period, scenario and unit."
+        "evidence": "Subtitle gives passengers, June to August 1960, thousands, actual versus prior year."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Measure, unit (thousands), period and scenario (actual versus prior year) are identifiable."
+        "evidence": "Subtitle gives measure, unit (thousands), period and scenario."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black title and warm grey subtitle (about 5.4:1) on cream."
+        "evidence": "Black title and warm grey subtitle on the cream page remain legible."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "Names AirPassengers series, Box, Jenkins and Reinsel (R datasets)."
+        "evidence": "Cites 'Box, Jenkins and Reinsel, AirPassengers series (R datasets)'."
       },
       "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; below the chart anyway."
+        "answer": "yes",
+        "evidence": "Source at y 943 below the month labels at y 887."
       },
       "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; left-aligned anyway."
+        "answer": "yes",
+        "evidence": "Flush left at x 120."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "Warm grey on cream, about 5.4:1."
+        "evidence": "Warm grey credit line on cream is comfortably readable."
       }
     },
     "midnight": {
       "column-time-or-few": {
         "answer": "yes",
-        "evidence": "Three month categories."
+        "evidence": "Three month categories (Jun, Jul, Aug) on navy."
       },
       "column-ranked": {
         "answer": "n/a",
-        "evidence": "Months in calendar order."
+        "evidence": "Time periods in calendar order; ranking is not applicable."
       },
       "column-grouped-time": {
         "answer": "yes",
-        "evidence": "Pale blue solid 1960 versus white outline 1959 is the IBCS actual versus prior-year pair, the stated exception."
+        "evidence": "Pale-blue solid 1960 columns paired with white-outlined hollow 1959 columns form the actual versus prior-year pair, the exception."
       },
-      "column-gap": {
+      "column-cluster-spacing": {
         "answer": "yes",
-        "evidence": "Columns about 208 px wide; gaps about 135 px between groups and 10 px within, narrower than a column."
+        "evidence": "Column width about 174 px; clusters sit about 202 px apart (x 579 to 781), wider than one column."
       },
       "column-missing": {
         "answer": "n/a",
-        "evidence": "No missing months."
+        "evidence": "No missing period; each month has two columns."
       },
       "column-focus": {
         "answer": "n/a",
-        "evidence": "Colour encodes series, not one highlighted column."
+        "evidence": "Pale fill versus outline is the series encoding throughout; no one column is singled out."
       },
       "column-context": {
         "answer": "n/a",
-        "evidence": "No target or average relevant."
+        "evidence": "The prior year columns serve as the comparison; no extra target or average."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Month labels plus 1960 and 1959 tags on the Jun pair identify the solid and outline series."
+        "evidence": "White month labels and '1960' and '1959' tags beside the Jun values identify the columns."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Years match title and subtitle."
+        "evidence": "Tags 1960 and 1959 echo the years in the title and subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Horizontal labels."
+        "evidence": "Jun, Jul, Aug and the 1960 and 1959 tags are set flat with no rotation on the navy slide."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "Short month names."
+        "evidence": "Category names are three-letter months."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "Vertical columns."
+        "evidence": "Vertical columns, no horizontal bar labels."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Light grey-blue month labels on near-black navy, well above 4.5:1."
+        "evidence": "Light grey-blue month names on dark navy."
       },
       "value-label-exterior-bar": {
         "answer": "n/a",
-        "evidence": "No horizontal bars."
+        "evidence": "Not a horizontal bar chart."
       },
       "value-label-exterior-column": {
         "answer": "yes",
-        "evidence": "Positive values above each column top."
+        "evidence": "White values sit over the top of each column; all values positive."
       },
       "value-label-variance": {
         "answer": "n/a",
-        "evidence": "No variance mark."
+        "evidence": "No delta marker joins the pale and outlined columns."
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "No line chart."
+        "evidence": "Pale columns and white-outlined columns only; no line on the navy slide."
       },
       "value-label-negative-format": {
         "answer": "n/a",
-        "evidence": "No negatives."
+        "evidence": "All numbers positive."
       },
       "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "Three-digit values in thousands."
+        "evidence": "Three-digit whole numbers."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "White values on near-black navy."
+        "evidence": "White 535, 622 and 606 labels above pale and outlined columns on navy stay crisp."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold white title on the dark slide."
+        "evidence": "White bold title."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Every pale blue 1960 column is taller than its outlined 1959 column."
+        "evidence": "In every month the pale solid column is taller than the outlined one, as the title says."
       },
       "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; eleven words anyway."
+        "answer": "yes",
+        "evidence": "White title on navy runs eleven words, within the 15-word cap."
       },
       "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; key fact first anyway."
+        "answer": "yes",
+        "evidence": "'Summer air travel rose' opens the title."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives measure, period, scenario and unit."
+        "evidence": "Subtitle names passengers, international, June to August 1960, thousands, actual versus prior year."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Measure, unit, period and scenario named in title and subtitle."
+        "evidence": "Subtitle fixes measure, thousands, period and the actual-versus-prior-year scenario."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White title and light grey-blue subtitle on near-black navy."
+        "evidence": "White headline and pale blue-grey subtitle on navy are strongly legible."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "Names AirPassengers series, Box, Jenkins and Reinsel (R datasets)."
+        "evidence": "Names Box, Jenkins and Reinsel AirPassengers series (R datasets)."
       },
       "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; below the chart anyway."
+        "answer": "yes",
+        "evidence": "Source at y 943 beneath the axis labels."
       },
       "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; left-aligned anyway."
+        "answer": "yes",
+        "evidence": "Source text on navy begins at x 120, the same left edge as the heading and the baseline."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "Light grey-blue on near-black navy, well above 4.5:1."
+        "evidence": "Light grey-blue on dark navy."
       }
     },
     "neutral": {
       "column-time-or-few": {
         "answer": "yes",
-        "evidence": "Three month categories."
+        "evidence": "Just three months, Jun, Jul, Aug."
       },
       "column-ranked": {
         "answer": "n/a",
-        "evidence": "Months in calendar order."
+        "evidence": "Columns follow calendar order as periods."
       },
       "column-grouped-time": {
         "answer": "yes",
-        "evidence": "Navy solid 1960 against outlined 1959 is the IBCS actual versus prior-year pair, the stated exception."
+        "evidence": "Solid indigo 1960 columns next to hollow outlined 1959 columns: IBCS-style actual versus prior-year scenario pair."
       },
-      "column-gap": {
+      "column-cluster-spacing": {
         "answer": "yes",
-        "evidence": "Columns about 208 px wide; gaps about 135 px between groups and 10 px within, narrower than a column."
+        "evidence": "Column width 174 px; between-cluster gap about 202 px (x 579 to 781)."
       },
       "column-missing": {
         "answer": "n/a",
-        "evidence": "No missing months."
+        "evidence": "All months are present for both years."
       },
       "column-focus": {
         "answer": "n/a",
-        "evidence": "Colour encodes series, not a single highlighted column."
+        "evidence": "No single column has its own colour; solid versus hollow only separates series."
       },
       "column-context": {
         "answer": "n/a",
-        "evidence": "No target or average relevant."
+        "evidence": "Prior-year columns serve as the reference; no separate target or average."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Month labels plus 1960 and 1959 tags on the Jun pair identify the series."
+        "evidence": "Month names beneath and year tags 1960 and 1959 over the Jun pair."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Years match title and subtitle."
+        "evidence": "Year tags match the years named in title and subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Horizontal labels."
+        "evidence": "Jun, Jul, Aug and numeric tags are unrotated."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "Short month names."
+        "evidence": "Three-letter months only."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "Vertical columns."
+        "evidence": "Vertical columns; labels are centred below, not beside horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark and grey labels on white, above 4.5:1."
+        "evidence": "Dark grey month names on white."
       },
       "value-label-exterior-bar": {
         "answer": "n/a",
-        "evidence": "No horizontal bars."
+        "evidence": "There are no horizontal bars."
       },
       "value-label-exterior-column": {
         "answer": "yes",
-        "evidence": "Positive values above each column."
+        "evidence": "Every positive value is above its column end."
       },
       "value-label-variance": {
         "answer": "n/a",
-        "evidence": "No variance mark."
+        "evidence": "No variance mark: the hollow and solid columns are not joined by a difference bar."
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "No line chart."
+        "evidence": "Indigo and hollow columns are the only marks; no line series exists."
       },
       "value-label-negative-format": {
         "answer": "n/a",
-        "evidence": "No negatives."
+        "evidence": "Only positive numbers."
       },
       "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "Three-digit values in thousands."
+        "evidence": "Whole numbers up to three digits."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black values on white."
+        "evidence": "Dark numerals above the indigo and hollow columns have strong contrast against the white page."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title at top."
+        "evidence": "Title 'Summer air travel rose in every month from 1959 to 1960' in bold black above the chart."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Each navy 1960 column exceeds its outlined 1959 partner."
+        "evidence": "Each month shows the solid 1960 column above the hollow 1959 one."
       },
       "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; eleven words anyway."
+        "answer": "yes",
+        "evidence": "Title is eleven words, inside the limit."
       },
       "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; key fact first anyway."
+        "answer": "yes",
+        "evidence": "Starts with 'Summer air travel rose'."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives measure, period, scenario and unit."
+        "evidence": "Subtitle gives measure, scope, period, unit and scenario."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Measure, unit (thousands), period and scenario identifiable."
+        "evidence": "Subtitle says passengers in thousands, June to August 1960, actual versus prior year."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black title and grey subtitle on white."
+        "evidence": "Title is near-black on white and subtitle mid-grey, both above 4.5:1."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "Names AirPassengers series, Box, Jenkins and Reinsel (R datasets)."
+        "evidence": "Cites AirPassengers series from Box, Jenkins and Reinsel (R datasets)."
       },
       "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; below the chart anyway."
+        "answer": "yes",
+        "evidence": "Source at y 944 under the month labels."
       },
       "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; left-aligned anyway."
+        "answer": "yes",
+        "evidence": "Left-aligned at x 120 under the axis line, same edge as the title."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "Mid-grey on white, about 5.7:1."
+        "evidence": "Mid-grey text under the chart is readable on white."
       }
     },
     "technical": {
       "column-time-or-few": {
         "answer": "yes",
-        "evidence": "Three month categories."
+        "evidence": "Categories Jun, Jul, Aug are months."
       },
       "column-ranked": {
         "answer": "n/a",
-        "evidence": "Months in calendar order."
+        "evidence": "Time periods in calendar order, not ranked by value."
       },
       "column-grouped-time": {
         "answer": "yes",
-        "evidence": "Dark navy solid 1960 versus outlined 1959 is the IBCS actual versus prior-year pair, the stated exception."
+        "evidence": "Dark-navy solid 1960 column beside hollow outlined 1959 column: an actual versus prior-year scenario pair, the exception."
       },
-      "column-gap": {
+      "column-cluster-spacing": {
         "answer": "yes",
-        "evidence": "Columns about 208 px wide; gaps about 135 px between groups and 10 px within, narrower than a column."
+        "evidence": "Column width 174 px; cluster gap about 202 px (x 579 to 781), wider than one column."
       },
       "column-missing": {
         "answer": "n/a",
-        "evidence": "No missing months."
+        "evidence": "No absent month."
       },
       "column-focus": {
         "answer": "n/a",
-        "evidence": "Colour encodes series, not a single highlighted column."
+        "evidence": "No lone column in a distinct colour; fill versus outline is the series cue."
       },
       "column-context": {
         "answer": "n/a",
-        "evidence": "No target or average relevant."
+        "evidence": "Prior-year columns are the reference; no target or average needed."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Month labels plus 1960 and 1959 tags on the Jun pair identify the series."
+        "evidence": "Month labels below and the 1960 and 1959 tags with the Jun values identify the columns."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Years match title and subtitle."
+        "evidence": "Year tags reuse the years in the title and subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Horizontal labels."
+        "evidence": "Month labels and values on the near-white slide are set flat."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "Short month names."
+        "evidence": "Names are three letters."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "Vertical columns."
+        "evidence": "Vertical columns, not horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark and slate labels on near-white, above 4.5:1."
+        "evidence": "Dark month labels on near-white."
       },
       "value-label-exterior-bar": {
         "answer": "n/a",
-        "evidence": "No horizontal bars."
+        "evidence": "The columns are vertical, so the horizontal-bar label rule has nothing to judge."
       },
       "value-label-exterior-column": {
         "answer": "yes",
-        "evidence": "Positive values above each column."
+        "evidence": "All values (535, 472, 622, 548, 606, 559) float above their column tops."
       },
       "value-label-variance": {
         "answer": "n/a",
-        "evidence": "No variance mark."
+        "evidence": "No variance mark drawn."
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "No line chart."
+        "evidence": "Dark navy and outlined columns only; no line is plotted."
       },
       "value-label-negative-format": {
         "answer": "n/a",
-        "evidence": "No negatives."
+        "evidence": "All six passenger values are positive thousands; no negative to check."
       },
       "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "Three-digit values in thousands."
+        "evidence": "Three-digit integers."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black values on near-white."
+        "evidence": "Near-black numbers above the navy and hollow columns read crisply on the pale slide."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold navy title at top."
+        "evidence": "Dark navy bold title leads the chart on near-white."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Each dark navy 1960 column is taller than its outlined 1959 partner."
+        "evidence": "In each month the dark 1960 column is taller than the hollow 1959 column."
       },
       "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; eleven words anyway."
+        "answer": "yes",
+        "evidence": "Title has 11 words in dark navy, short of 15."
       },
       "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; key fact first anyway."
+        "answer": "yes",
+        "evidence": "The result 'Summer air travel rose' leads."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives measure, period, scenario and unit."
+        "evidence": "Subtitle states passengers, June to August 1960, thousands, actual versus prior year."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Measure, unit (thousands), period and scenario identifiable."
+        "evidence": "Subtitle gives measure and unit (thousands), the period and the scenario pair."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy title and slate subtitle on near-white."
+        "evidence": "Title in dark navy bold and subtitle in slate sit on near-white with ample contrast."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "Names AirPassengers series, Box, Jenkins and Reinsel (R datasets)."
+        "evidence": "Names Box, Jenkins and Reinsel, AirPassengers series (R datasets)."
       },
       "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; below the chart anyway."
+        "answer": "yes",
+        "evidence": "Source at y 943 under the month labels."
       },
       "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style; left-aligned anyway."
+        "answer": "yes",
+        "evidence": "Source credit sits against the left margin x 120 beneath the Jun label row."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "Slate on near-white, about 7:1."
+        "evidence": "Slate credit line is readable on near-white under the columns."
       }
     }
-  },
-  "images": {
-    "clinical": "sha256:00e4e07c0ea4512850633d3264ccc4f525c96d544f409e8521349071e2c83e08",
-    "consulting": "sha256:478faddcd3b88efa787f904a937e653f1463d42db901d1be0cb3ca1428bbb4b4",
-    "editorial": "sha256:a8560539e2058900fa3969dc4f1f43445033b0d91b1e353145cffc2fc2ece7e4",
-    "midnight": "sha256:5763928946dc52964443388da0cee71fd40d46076930a2a717ad5996f3cbe33a",
-    "neutral": "sha256:b81d954f4c348d75d901a66feb4985af18bce6818e65bb878e8a3796ca7fc4e1",
-    "technical": "sha256:ea1bae573011b60c7205fd8b81553dc1afd16a7b370789876b139b1591f21ba6"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:00e4e07c0ea4512850633d3264ccc4f525c96d544f409e8521349071e2c83e08",
-      "freshHash": "sha256:00e4e07c0ea4512850633d3264ccc4f525c96d544f409e8521349071e2c83e08",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:478faddcd3b88efa787f904a937e653f1463d42db901d1be0cb3ca1428bbb4b4",
-      "freshHash": "sha256:478faddcd3b88efa787f904a937e653f1463d42db901d1be0cb3ca1428bbb4b4",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:a8560539e2058900fa3969dc4f1f43445033b0d91b1e353145cffc2fc2ece7e4",
-      "freshHash": "sha256:a8560539e2058900fa3969dc4f1f43445033b0d91b1e353145cffc2fc2ece7e4",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:5763928946dc52964443388da0cee71fd40d46076930a2a717ad5996f3cbe33a",
-      "freshHash": "sha256:5763928946dc52964443388da0cee71fd40d46076930a2a717ad5996f3cbe33a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:b81d954f4c348d75d901a66feb4985af18bce6818e65bb878e8a3796ca7fc4e1",
-      "freshHash": "sha256:b81d954f4c348d75d901a66feb4985af18bce6818e65bb878e8a3796ca7fc4e1",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:ea1bae573011b60c7205fd8b81553dc1afd16a7b370789876b139b1591f21ba6",
-      "freshHash": "sha256:ea1bae573011b60c7205fd8b81553dc1afd16a7b370789876b139b1591f21ba6",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  },
-  "history": [
-    {
-      "definition": "sha256:dcabc5e49908e65994c87c4f1b2d4a3378bfb436cce53cf5aeb47f10eae679a4",
-      "checklist": "sha256:6920d6cd94a5e56e2d4c983b69deac0308e99a1b91352af49e95dcdcc8c11795",
-      "date": "2026-12-02",
-      "answers": {
-        "clinical": {
-          "label-sans-serif": {
-            "answer": "n/a",
-            "evidence": "Not a UK government chart; type is sans serif anyway."
-          },
-          "label-new-abbreviations": {
-            "answer": "n/a",
-            "evidence": "Not a technical figure; Jun, Jul and Aug are standard month abbreviations, nothing invented."
-          },
-          "header-scope": {
-            "answer": "n/a",
-            "evidence": "Not a C4 diagram."
-          },
-          "source-line-present": {
-            "answer": "yes",
-            "evidence": "Source line below the axis."
-          },
-          "source-line-organisation": {
-            "answer": "n/a",
-            "evidence": "Not a UK government chart."
-          }
-        },
-        "consulting": {
-          "label-sans-serif": {
-            "answer": "n/a",
-            "evidence": "Not UK government; sans serif anyway."
-          },
-          "label-new-abbreviations": {
-            "answer": "n/a",
-            "evidence": "Not a technical figure; only standard month abbreviations."
-          },
-          "header-scope": {
-            "answer": "n/a",
-            "evidence": "Not a C4 diagram."
-          },
-          "source-line-present": {
-            "answer": "yes",
-            "evidence": "Source line under the chart."
-          },
-          "source-line-organisation": {
-            "answer": "n/a",
-            "evidence": "Not a UK government chart."
-          }
-        },
-        "editorial": {
-          "label-sans-serif": {
-            "answer": "n/a",
-            "evidence": "Not UK government; sans serif anyway."
-          },
-          "label-new-abbreviations": {
-            "answer": "n/a",
-            "evidence": "Not a technical figure; standard month abbreviations only."
-          },
-          "header-scope": {
-            "answer": "n/a",
-            "evidence": "Not a C4 diagram."
-          },
-          "source-line-present": {
-            "answer": "yes",
-            "evidence": "Source line under the axis."
-          },
-          "source-line-organisation": {
-            "answer": "n/a",
-            "evidence": "Not a UK government chart."
-          }
-        },
-        "midnight": {
-          "label-sans-serif": {
-            "answer": "n/a",
-            "evidence": "Not UK government; sans serif anyway."
-          },
-          "label-new-abbreviations": {
-            "answer": "n/a",
-            "evidence": "Not a technical figure; standard month abbreviations only."
-          },
-          "header-scope": {
-            "answer": "n/a",
-            "evidence": "Not a C4 diagram."
-          },
-          "source-line-present": {
-            "answer": "yes",
-            "evidence": "Source line under the axis."
-          },
-          "source-line-organisation": {
-            "answer": "n/a",
-            "evidence": "Not a UK government chart."
-          }
-        },
-        "neutral": {
-          "label-sans-serif": {
-            "answer": "n/a",
-            "evidence": "Not UK government; sans serif anyway."
-          },
-          "label-new-abbreviations": {
-            "answer": "n/a",
-            "evidence": "Not a technical figure; standard month abbreviations only."
-          },
-          "header-scope": {
-            "answer": "n/a",
-            "evidence": "Not a C4 diagram."
-          },
-          "source-line-present": {
-            "answer": "yes",
-            "evidence": "Source line below the axis."
-          },
-          "source-line-organisation": {
-            "answer": "n/a",
-            "evidence": "Not a UK government chart."
-          }
-        },
-        "technical": {
-          "label-sans-serif": {
-            "answer": "n/a",
-            "evidence": "Not UK government; sans serif anyway."
-          },
-          "label-new-abbreviations": {
-            "answer": "n/a",
-            "evidence": "Not a technical figure by content; only standard month abbreviations appear, nothing invented."
-          },
-          "header-scope": {
-            "answer": "n/a",
-            "evidence": "Not a C4 diagram."
-          },
-          "source-line-present": {
-            "answer": "yes",
-            "evidence": "Source line below the axis."
-          },
-          "source-line-organisation": {
-            "answer": "n/a",
-            "evidence": "Not a UK government chart."
-          }
-        }
-      }
-    }
-  ]
+  }
 }
