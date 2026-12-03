@@ -1,0 +1,393 @@
+{
+  "block": "radar",
+  "variant": "legend",
+  "definition": "sha256:c1a28082ce72a3527f351f6acdd9c1285cee204b2213db3cc2d94f91ade070d9",
+  "checklist": "sha256:0d1b1a98bb7957ba2c58fcadcf2fb297656cb36b45cd87c74ff9633317cd097d",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:009c2f9e4060a71fe93264b89d2dc432ce36a58e8b290ce108736fb88d198dc2",
+    "consulting": "sha256:d5948e18ccb0a289fa4bb3f95a934db12f738306eb5a32f7795608357687fbac",
+    "editorial": "sha256:f9fe02793f70c83e00846ea7164d678f043152aee3d29816ca68b09569165d72",
+    "midnight": "sha256:15ed11bd24215aa30c4f6bd51b440ac6c2986f7c16c26f7c7a131186bc7c5e42",
+    "neutral": "sha256:5c50e0fcf98bca287c16aad9bb36315a23c89c4d8ad62d8db91a50aa8e4738c7",
+    "technical": "sha256:5760582e28af177668aa0c5a601478c27d01cc3654fee8fbb8895f7e1ba1894f"
+  },
+  "answers": {
+    "clinical": {
+      "radar-common-scale": {
+        "answer": "yes",
+        "evidence": "The subtitle specifies a common 0 to 100 scale, and the six equal spokes reach the same set of concentric hexagons."
+      },
+      "radar-order": {
+        "answer": "yes",
+        "evidence": "Both profiles use the same clockwise grouping, with Appointment access, Intake and Assessment adjacent along the right and bottom."
+      },
+      "radar-few-spokes": {
+        "answer": "yes",
+        "evidence": "Six names ring the plot. The long Appointment access text has clear space to the right, well apart from Intake below and Discharge above."
+      },
+      "radar-overlay-readable": {
+        "answer": "yes",
+        "evidence": "The two outlines leave the grid visible through the middle. Along the upper side the short charcoal dashes remain readable next to the blue stroke."
+      },
+      "radar-line-key": {
+        "answer": "yes",
+        "evidence": "The North key sample is solid blue and South is dashed charcoal, a separation also visible along the tight Discharge-to-Appointment access side."
+      },
+      "radar-no-area": {
+        "answer": "yes",
+        "evidence": "The headline gives a four-point score difference on every measure, which matches the close paired vertices at the named criteria."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Near Referral closure and Discharge, the two lines are only a few pixels apart and the nearby text is already reserved for criterion names. The separate line samples identify the pair clearly."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key. The North and South samples identify two outlines on a shared six-spoke grid."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The two line samples and names sit directly on the white in a single open row above and to the left of the radar."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "North's continuous swatch matches the continuous outline and South's sequence of short dashes repeats on its inner outline."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "North and South are both printed in near-black alongside their swatches on plain white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The first bold line names North and South and their closeness, above the grey audit description."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The first line gives the four-point comparison. At both ends of the horizontal axis, each pair of dots is closely spaced on the shared scale."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Care pathway audit scores are identified for East Wharf clinics in 2025, with a common scale of 0 to 100."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black finding and blue-grey scale subtitle both stand out over the blank white heading area."
+      }
+    },
+    "consulting": {
+      "radar-common-scale": {
+        "answer": "yes",
+        "evidence": "The 0 to 100 range is stated above the exhibit, and the grid rings meet both the Follow-up and Appointment access spokes at equal steps from the center."
+      },
+      "radar-order": {
+        "answer": "yes",
+        "evidence": "The shared grid puts the two entry steps Appointment access and Intake together, followed by Assessment. The remaining care and closure criteria occupy the other half."
+      },
+      "radar-few-spokes": {
+        "answer": "yes",
+        "evidence": "The six labels occupy distinct slots. Referral closure and Discharge fit above adjacent corners with ample white space between their words."
+      },
+      "radar-overlay-readable": {
+        "answer": "yes",
+        "evidence": "Both profiles are open outlines over the grey grid, with clear separation between the bright solid line and dark dashes along the slope from Assessment to Intake."
+      },
+      "radar-line-key": {
+        "answer": "yes",
+        "evidence": "The key names both profiles, and the solid North and dashed South edge patterns are discernible even near the neighboring upper vertices."
+      },
+      "radar-no-area": {
+        "answer": "yes",
+        "evidence": "The bold title compares the two clinics' scores by measure. The closeness is seen at each point along a spoke, including the pair at Intake."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The almost parallel outlines come very close at the right and the existing Appointment access text occupies that edge. The open key above the plot has clear space for both series names."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key. The two clinic swatches map to concentric outlines with vertices nearly touching at Follow-up."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The blue and dashed samples begin at the slide's left content margin, with white space around both entries and no frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The uninterrupted line beside North matches its plot stroke and the dashed swatch beside South matches the dashed circuit inside it."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy words North and South each land directly on white beside the lined samples."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A large dark bold score statement heads the slide before the smaller care pathway audit line."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states that every score pair is within four points. Across the hexagon there is only a slim gap between the traces on each of its six spokes."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The smaller line identifies the care pathway audit, the East Wharf clinics, the year 2025 and the 0 to 100 range."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Strong dark navy headline type and distinctly darker-than-white grey subtitle type occupy the clear heading field."
+      }
+    },
+    "editorial": {
+      "radar-common-scale": {
+        "answer": "yes",
+        "evidence": "The common 0 to 100 figure is printed in the subtitle, and the diagonal Intake and Assessment spokes use the same nested ring spacing as Follow-up."
+      },
+      "radar-order": {
+        "answer": "yes",
+        "evidence": "The outlines share one order on the grid. Appointment access is adjacent to Intake, and the two closing-stage criteria Referral closure and Discharge are adjacent at the top."
+      },
+      "radar-few-spokes": {
+        "answer": "yes",
+        "evidence": "Six spokes leave room for the wide Follow-up and Appointment access labels on opposite sides and for two short names under the bottom corners."
+      },
+      "radar-overlay-readable": {
+        "answer": "yes",
+        "evidence": "Cream and the grey grid show through the entire shared interior. The rust solid and charcoal dashed edges remain visible beside each other from Follow-up to Assessment."
+      },
+      "radar-line-key": {
+        "answer": "yes",
+        "evidence": "The named North sample is a solid rust stroke and South a dark dashed stroke. The two treatments can still be distinguished beside the close markers at Follow-up."
+      },
+      "radar-no-area": {
+        "answer": "yes",
+        "evidence": "The wording scored within four points on every measure sets the comparison at the spokes, including the small radial difference at Referral closure."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The lower edge has two almost touching strokes from Assessment to Intake and both corner labels are already below it. The left key gives North and South independent space."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key. The swatches identify one solid and one dashed profile around the same central grid."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "North and South sit directly on the cream field between the subtitle and the plot's top labels, with no line running around them."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "South's broken swatch repeats as short dashes on the graph, distinctly different from North's continuous swatch and graph edge."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Both legend names use dark ink on the pale warm canvas. The South word continues clearly past the dashed sample."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The dark bold comparison spans the first text line, paired with a separate lighter line about the audit."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The heading describes a gap of four points or less per measure. The plotted traces stay closely nested even where they turn at Intake and Assessment."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The warm grey subtitle supplies the audit score measure, East Wharf clinics as the coverage, 2025 and the shared numerical range."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "A dark headline above a warm dark-grey subtitle gives both type sizes strong contrast against the cream slide."
+      }
+    },
+    "midnight": {
+      "radar-common-scale": {
+        "answer": "yes",
+        "evidence": "One common scale of 0 to 100 is stated in the grey subtitle, and the faint rings are centered on the same origin as all the lighter spokes."
+      },
+      "radar-order": {
+        "answer": "yes",
+        "evidence": "The blue and white profiles both trace the shared sequence along the right and bottom from Appointment access through Intake to Assessment, with the closure criteria together above."
+      },
+      "radar-few-spokes": {
+        "answer": "yes",
+        "evidence": "Only six spokes are shown. The white labels remain outside the grid, including the separate Assessment and Intake labels below it."
+      },
+      "radar-overlay-readable": {
+        "answer": "yes",
+        "evidence": "The grid stays visible inside both shapes. The blue edge and the bright dashed edge remain distinct down the right-hand side into Intake."
+      },
+      "radar-line-key": {
+        "answer": "yes",
+        "evidence": "The key's blue solid North and white dashed South patterns match the profiles at the tight top edge, and the white hollow markers are visible against the blue dots."
+      },
+      "radar-no-area": {
+        "answer": "yes",
+        "evidence": "The bright headline expressly compares points on every measure. The paired dots near Follow-up illustrate the small score gap on an individual spoke."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The nearly coincident Follow-up dots and the short space to that criterion label leave little room for two names at the mark. The key gives both strokes a distinct sample."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key. A bright solid ring and white dashed ring are overlaid on the radar grid."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The light swatches and labels sit on the same unbroken navy as the rest of the slide, open on every side."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The North sample is unbroken, and the sequences of white dashes in the South sample and plot line share the same distinctive pattern."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Both series names are off-white and appear on the dark navy canvas beside, rather than inside, their samples."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The prominent white line naming North and South at upper left serves as the title over a grey context line."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The two profiles have closely spaced marks on all six radii, supporting the bold statement that the clinic scores stayed within four points."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The lighter grey subtitle names East Wharf clinics and the care pathway audit, specifies 2025, and provides the shared 0 to 100 scale."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title is bright white on deep navy, and the subtitle's lighter slate text remains clear at its smaller size."
+      }
+    },
+    "neutral": {
+      "radar-common-scale": {
+        "answer": "yes",
+        "evidence": "The grey subtitle says common scale 0 to 100, and both clinic vertices are measured from the same center on every axis of the hexagon."
+      },
+      "radar-order": {
+        "answer": "yes",
+        "evidence": "The two traces follow the same clockwise layout, with Intake beside Assessment at the bottom and Referral closure beside Discharge at the top."
+      },
+      "radar-few-spokes": {
+        "answer": "yes",
+        "evidence": "Only six vertices carry criterion names. Even the long Referral closure and Appointment access labels have their own clear spaces outside the plot."
+      },
+      "radar-overlay-readable": {
+        "answer": "yes",
+        "evidence": "The white interior and pale rings stay visible inside the profiles, while the dark dashes can be followed from Intake up toward Appointment access just inside the blue edge."
+      },
+      "radar-line-key": {
+        "answer": "yes",
+        "evidence": "The left key assigns the solid blue sample to North and the near-black dashes to South. Those strokes stay recognizable where they draw close between Referral closure and Discharge."
+      },
+      "radar-no-area": {
+        "answer": "yes",
+        "evidence": "The title states the maximum gap point by point. The closely paired markers on the Assessment radius show the kind of score comparison it makes."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Both traces turn within a few pixels of each other at Intake, and there is already a criterion name at each corner. The separate swatches can name the two lines without crowding the hexagon."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key. Each legend entry maps to a profile that closes around the six radii rather than to part of a stacked mark."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key sits in an open white band left of the chart, with only two samples and their words occupying the area."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The key uses a continuous line for North and rounded dashes for South, which repeat in the two edges on either side of Follow-up."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black legend words remain clear against white, including the thinner strokes in South."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold title starts at the left margin above the lighter East Wharf clinic description."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The main line identifies the clinics and how little their scores diverge. The lines show a narrow separation even on the leftmost and rightmost criteria."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle describes care pathway audit scores for the East Wharf clinics in 2025 and identifies the common scale."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The heavier title is nearly black and the supporting text dark grey, both above the plot on white."
+      }
+    },
+    "technical": {
+      "radar-common-scale": {
+        "answer": "yes",
+        "evidence": "The subtitle gives both profiles a shared 0 to 100 range, and the hexagonal guides reach equal distances along the horizontal and diagonal spokes."
+      },
+      "radar-order": {
+        "answer": "yes",
+        "evidence": "Appointment access leads clockwise into Intake and Assessment on the joint grid. Follow-up and the closing criteria sit together on the remaining arc."
+      },
+      "radar-few-spokes": {
+        "answer": "yes",
+        "evidence": "The six criteria fit without collisions. Discharge has a clear gap from Referral closure above the top edge, and the two lower names also remain separate."
+      },
+      "radar-overlay-readable": {
+        "answer": "yes",
+        "evidence": "The strokes have transparent interiors, leaving the axes clear at the center and the solid outer line visible next to the dashed one across the upper edge."
+      },
+      "radar-line-key": {
+        "answer": "yes",
+        "evidence": "North's solid stroke and South's dark dashes on the key match the outline styles. Near Appointment access, the solid dot and open dark marker also remain identifiable."
+      },
+      "radar-no-area": {
+        "answer": "yes",
+        "evidence": "Within four points on every measure describes criterion scores, reflected by pairs of marks at nearly the same positions along each radius."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Along the short top edge the two lines are separated by only a narrow sliver, with Referral closure and Discharge already occupying the corners. The line key keeps the names apart."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key. The legend refers to two six-vertex outlines whose marks are paired on the same spokes."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The solid and dashed samples are laid on an uninterrupted pale background beside their names, with no surrounding border."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The solid swatch for North and broken swatch for South repeat along the lower Assessment-to-Intake edge of their profiles."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The two dark navy legend names are set against a very pale blue-grey field, with a clear gap from each swatch."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The large bold North and South comparison is set over the smaller single-line description of the audit."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The score-gap claim matches the slight inward offset of South from North on all six spokes, including the rightmost Appointment access axis."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives what was scored, care pathway audits, where, East Wharf clinics, and when, 2025, with 0 to 100 at the end."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy headline text and a dark slate subtitle are both pronounced on the cool light background."
+      }
+    }
+  }
+}

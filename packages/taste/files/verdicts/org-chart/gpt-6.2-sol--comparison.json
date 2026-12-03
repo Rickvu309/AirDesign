@@ -1,0 +1,297 @@
+{
+  "block": "org-chart",
+  "variant": "comparison",
+  "definition": "sha256:a5a71516cb265f8e49845a248fcc511ee6e97c744a76d16de35d43a350c2262d",
+  "checklist": "sha256:672ec0ac6cbc069d8cfedbd2310d3e8696f083b61a6291f51b410bee7b19f55a",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:922c3525660ed46075e58c31976671d98a1e3700b10f81419bea2702f555dc8e",
+    "consulting": "sha256:f69423e2a42d001576754c3438926d6b65b66ab4c02ca314f43c4c7a41941122",
+    "editorial": "sha256:8144157612e45dda658e4cfe7f0b3708163249dc0505c4c4bbfcc30652f166eb",
+    "midnight": "sha256:737110c55a5c1852d46fe1eab1c5fe26fe5a4acc2ac649019f1d23127023bb73",
+    "neutral": "sha256:01efc9e40e675578887ed6b14e51e88f529bd501adabdf0e503c5b663459a17f",
+    "technical": "sha256:e3a6fc52e96c3197ad52144ad2a90da65fc3cc551c9a302290389e278688e985"
+  },
+  "answers": {
+    "clinical": {
+      "org-one-head": {
+        "answer": "yes",
+        "evidence": "Each titled structure has its own single Finance head. Current reaches Budget and Forecast through Planning, while Proposed reaches both directly."
+      },
+      "org-rank-by-level": {
+        "answer": "yes",
+        "evidence": "The proposed Budget and Forecast share Planning's horizontal rank across the two panels, while the current sibling pair sits level one row below."
+      },
+      "org-single-reporting-line": {
+        "answer": "yes",
+        "evidence": "The solid connector from current Budget joins Planning's branch, which joins Finance by its own vertical line. Proposed Budget has only the direct route to Finance."
+      },
+      "org-vacant-marked": {
+        "answer": "n/a",
+        "evidence": "No vacant or new planned post is shown. The proposed panel branches Finance to the same Budget and Forecast units already present in Current."
+      },
+      "org-consistent-box-content": {
+        "answer": "yes",
+        "evidence": "Every pale rectangle carries one bold unit name, including Planning, Budget and Forecast, with no extra field appearing on a peer."
+      },
+      "org-staff-to-the-side": {
+        "answer": "n/a",
+        "evidence": "No staff or advisory post is shown. Planning is a line unit with Budget and Forecast explicitly attached beneath it."
+      },
+      "org-dated-and-sourced": {
+        "answer": "yes",
+        "evidence": "The title identifies Halden Foods finance and dates the proposal to January 2027. The source underneath identifies the November 2026 restructure proposal."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black Halden Foods headline and both dark structure headings sit on white with clear contrast."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Planning and the other bold navy-black node names sit on very pale grey rectangles."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The citation names a particular internal document, the Halden Foods finance restructure proposal, and gives November 2026."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The dark blue-grey source lettering sits on the unshaded white region below the Current tree."
+      }
+    },
+    "consulting": {
+      "org-one-head": {
+        "answer": "yes",
+        "evidence": "The Current and Proposed headings divide two separate trees, and each has one Finance box centered above all of its other boxes."
+      },
+      "org-rank-by-level": {
+        "answer": "yes",
+        "evidence": "The two Finance boxes have matching top edges. On the next rank, current Planning aligns with the two proposed direct reports."
+      },
+      "org-single-reporting-line": {
+        "answer": "yes",
+        "evidence": "The current Forecast box joins a solid branch under Planning and goes straight up again to Finance. Proposed Forecast is wired once into the fork under its Finance box."
+      },
+      "org-vacant-marked": {
+        "answer": "n/a",
+        "evidence": "No vacant post appears. The lower right boxes are Budget and Forecast, repositioned versions of the two existing lowest boxes in Current."
+      },
+      "org-consistent-box-content": {
+        "answer": "yes",
+        "evidence": "Finance, Planning, Budget and Forecast are all presented as a single centered bold name, including the repeated Budget and Forecast entries."
+      },
+      "org-staff-to-the-side": {
+        "answer": "n/a",
+        "evidence": "No staff or advisory post appears. The right-hand pair are drawn as Finance's line branches under the common solid connector."
+      },
+      "org-dated-and-sourced": {
+        "answer": "yes",
+        "evidence": "The large headline sets Halden Foods finance and the proposed January 2027 date, with a named November 2026 proposal in the footer."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The heavy near-black lettering for the title and the centered Current and Proposed headings reads strongly on white."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The darkest text is inside the pale neutral boxes, including both Finance headers and the two Forecast boxes."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Under the left tree, the footnote identifies the Halden Foods finance restructure proposal by name and month."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey footer is distinctly darker than the white band beneath the bottom Budget and Forecast row."
+      }
+    },
+    "editorial": {
+      "org-one-head": {
+        "answer": "yes",
+        "evidence": "The left Finance box heads the Y-shaped Planning branch, and the right Finance box is the single top of the shallower alternative."
+      },
+      "org-rank-by-level": {
+        "answer": "yes",
+        "evidence": "On the left, Budget and Forecast have level top and bottom edges. The right-hand pair is likewise level, one step below its Finance node."
+      },
+      "org-single-reporting-line": {
+        "answer": "yes",
+        "evidence": "Both lower left boxes have one upward route through the solid Planning junction, and the right tree forks once from one solid Finance stem."
+      },
+      "org-vacant-marked": {
+        "answer": "n/a",
+        "evidence": "No vacant posts. Budget and Forecast have solid beige boxes in both panels, with a change in reporting line from Planning to Finance."
+      },
+      "org-consistent-box-content": {
+        "answer": "yes",
+        "evidence": "The beige cards each carry exactly one centered department name. Both nodes on the bottom left match each other in what they show."
+      },
+      "org-staff-to-the-side": {
+        "answer": "n/a",
+        "evidence": "No advisory or staff post is depicted. The one intermediate unit, Planning, heads two child boxes on the left."
+      },
+      "org-dated-and-sourced": {
+        "answer": "yes",
+        "evidence": "Halden Foods and the January 2027 effective proposal date appear together above the trees. A November 2026 finance restructure proposal is credited below."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark bold text on cream makes both the date in the headline and the two panel names legible."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Nearly black labels such as Planning and Forecast sit on light warm beige, with the same clear separation at every depth."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The bottom line gives the issuer Halden Foods, the finance restructure proposal, and the document date of November 2026."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The warm grey citation, including the final November 2026, remains darker than the cream ground across the bottom."
+      }
+    },
+    "midnight": {
+      "org-one-head": {
+        "answer": "yes",
+        "evidence": "The dark node above Planning is Finance, and the second Finance node sits over the Proposed fork. Each is the only head in its panel."
+      },
+      "org-rank-by-level": {
+        "answer": "yes",
+        "evidence": "The pair of Finance boxes starts at one height, and the right-hand Budget and Forecast sit level with Planning in the next band."
+      },
+      "org-single-reporting-line": {
+        "answer": "yes",
+        "evidence": "The light solid line down from left Finance lands on Planning, whose next connector splits once to the two lowest boxes. The right Finance splits directly to its two boxes."
+      },
+      "org-vacant-marked": {
+        "answer": "n/a",
+        "evidence": "No vacant post is present. The Proposed tree's Budget and Forecast replace the hierarchy level occupied by Planning but retain the names from the Current tree."
+      },
+      "org-consistent-box-content": {
+        "answer": "yes",
+        "evidence": "The dark rectangles all contain a single bold white unit name, from the two Finance heads down to the left pair of leaves."
+      },
+      "org-staff-to-the-side": {
+        "answer": "n/a",
+        "evidence": "No advisory or staff role is shown. The visible connectors to Budget and Forecast descend from Planning on the left and from Finance on the right."
+      },
+      "org-dated-and-sourced": {
+        "answer": "yes",
+        "evidence": "The white heading states Halden Foods finance and proposed January 2027, and the citation gives the company proposal dated November 2026."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Both panel headings and the January 2027 headline are bright against the dark navy slide."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The white Planning and Forecast letterforms remain bright on the slate fill inside the boxes."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The subdued line at lower left credits Halden Foods' finance restructure proposal and ends with its November 2026 date."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The small source line uses light blue-grey on the plain navy ground, clearly distinguishable down to the month and year."
+      }
+    },
+    "neutral": {
+      "org-one-head": {
+        "answer": "yes",
+        "evidence": "The two named panels each start from one centered Finance card. Planning descends from the Current head, and the two operating functions descend from the Proposed head."
+      },
+      "org-rank-by-level": {
+        "answer": "yes",
+        "evidence": "There are three distinct levels on the left, with both leaves on the lowest line. On the right, both leaves rise to the shared level of their new direct-report relationship."
+      },
+      "org-single-reporting-line": {
+        "answer": "yes",
+        "evidence": "The Budget and Forecast boxes at bottom left each follow one charcoal connector up to Planning and then Finance, and the right pair follows one direct fork."
+      },
+      "org-vacant-marked": {
+        "answer": "n/a",
+        "evidence": "No vacant post is depicted. Every box names an organisational unit, and the right tree includes only units already named in the left tree."
+      },
+      "org-consistent-box-content": {
+        "answer": "yes",
+        "evidence": "Each node uses one centered unit label in bold, including Finance at the top and the neighboring Budget and Forecast nodes below."
+      },
+      "org-staff-to-the-side": {
+        "answer": "n/a",
+        "evidence": "No staff or advisory post is depicted. Forecast sits on the same solid branch as its sibling Budget below a line manager in both configurations."
+      },
+      "org-dated-and-sourced": {
+        "answer": "yes",
+        "evidence": "The slide title identifies the Halden Foods function and the proposed date, and the source below the left boxes names the dated restructure proposal."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title and panel labels are bold black across an unbroken white area above the light node fills."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Both Forecast labels and both Finance labels appear as dark bold text on cool near-white boxes."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer follows Halden Foods finance restructure proposal with a month and year, November 2026."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The smaller slate source line is legible across the plain white below the current Budget and Forecast cards."
+      }
+    },
+    "technical": {
+      "org-one-head": {
+        "answer": "yes",
+        "evidence": "Finance is centered at the top of the three-tier Current tree and is also the only box above the two Proposed units."
+      },
+      "org-rank-by-level": {
+        "answer": "yes",
+        "evidence": "Both Budget and Forecast boxes align within each scenario. Their Proposed row is exactly one rank below Finance, at Planning's height in the Current tree."
+      },
+      "org-single-reporting-line": {
+        "answer": "yes",
+        "evidence": "The solid stem from current Planning enters the middle of the lower connector, while the Finance stem above it is vertical. On the right each leaf joins the Finance stem by one branch."
+      },
+      "org-vacant-marked": {
+        "answer": "n/a",
+        "evidence": "No vacant or new planned post appears. The proposed boxes carry the existing unit names Finance, Budget and Forecast."
+      },
+      "org-consistent-box-content": {
+        "answer": "yes",
+        "evidence": "There is one bold field per blue-grey rectangle. Planning on the left has the same unit-name treatment as the two proposed direct reports."
+      },
+      "org-staff-to-the-side": {
+        "answer": "n/a",
+        "evidence": "No staff or advisory post appears. The only boxes below Finance are line units, with Planning visibly commanding the left pair."
+      },
+      "org-dated-and-sourced": {
+        "answer": "yes",
+        "evidence": "Halden Foods finance function is named at the top with proposed timing of January 2027. The footer credits the November 2026 company proposal."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Heavy navy type for the slide title and both structure labels stands out on the very pale cool canvas."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The proposed Budget and Forecast use dark navy letters on light blue-grey fills, as do the boxes in the taller tree."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The line below the left tree credits the Halden Foods finance restructure proposal, with November 2026 attached to the document name."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The blue-grey citation is dark against the light cool field, with the far-right 2026 as clear as the opening Source."
+      }
+    }
+  }
+}
