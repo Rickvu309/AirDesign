@@ -111,20 +111,14 @@ export function UsagePage({
                 style={{ width: `${String(percent)}%` }}
               />
             </div>
-            <div
-              data-loading-label={usageCopy.loading}
-              data-full-label={usageUsedOf(100)}
+            <span
               className={cn(
-                "grid text-[length:var(--type-dense)] leading-ui-tight whitespace-nowrap text-muted-foreground tabular-nums",
-                "before:invisible before:col-start-1 before:row-start-1 before:content-[attr(data-loading-label)]",
-                "after:invisible after:col-start-1 after:row-start-1 after:content-[attr(data-full-label)]",
+                "text-[length:var(--type-dense)] leading-ui-tight text-muted-foreground",
                 week === null && "motion-safe:animate-pulse",
               )}
             >
-              <span className="col-start-1 row-start-1">
-                {week === null ? usageCopy.loading : usageUsedOf(percent)}
-              </span>
-            </div>
+              {week === null ? usageCopy.loading : usageUsedOf(percent)}
+            </span>
           </div>
         )}
       </Card>

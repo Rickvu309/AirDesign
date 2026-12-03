@@ -1,5 +1,6 @@
 import { expect } from "@playwright/test"
 import { productCopy, usageResetsOn } from "../../apps/web/src/copy/product-copy.ts"
+import { creditsCopy } from "../../apps/web/src/copy/credits-copy.ts"
 import { usageCopy, usageUsedOf } from "../../apps/web/src/copy/usage-copy.ts"
 import { settingsCopy } from "../../apps/web/src/settings/settings-sample.ts"
 import { forward, signInBrowser, test } from "./api-stack"
@@ -152,9 +153,14 @@ test("the Usage page shows a loading label while usage is loading and respects r
   await expect(label).toBeVisible()
   await expect(label).toHaveCSS("animation-name", "none")
   await page.evaluate(() => document.fonts.ready)
-  const pending = await meter.boundingBox()
   resolveRoute?.()
   await expect(page.getByText(usageUsedOf(38), { exact: true })).toBeVisible()
   await expect(page.getByText(usageCopy.loading)).toHaveCount(0)
-  expect(await meter.boundingBox()).toEqual(pending)
+  const usedTextRight = await page.getByText(usageUsedOf(38), { exact: true }).evaluate((element) => {
+    const range = document.createRange()
+    range.selectNodeContents(element)
+    return range.getBoundingClientRect().right
+  })
+  const reset = await page.getByRole("button", { name: creditsCopy.reset, exact: true }).boundingBox()
+  expect(usedTextRight).toBeCloseTo(reset!.x + reset!.width, 0)
 })
