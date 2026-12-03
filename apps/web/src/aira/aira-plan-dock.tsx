@@ -2,17 +2,14 @@ import type { Run } from "@airdesign/catalog"
 import { Button } from "@/components/ui/button"
 import { airaCopy } from "@/copy/aira-copy"
 import { checkedCount } from "@/aira/aira-run"
-import { RunThumbnails, type RunSlides } from "@/aira/aira-run-views"
 import "./aira-plan-dock.css"
 
 export function AiraPlanDock({
   run,
-  slides,
   checking,
   onNotify,
 }: {
   readonly run: Run
-  readonly slides?: RunSlides | undefined
   readonly checking?: string | undefined
   readonly onNotify?: (() => void) | undefined
 }) {
@@ -35,11 +32,6 @@ export function AiraPlanDock({
         aria-label={airaCopy.checkedProgress}
         value={done}
         max={total}
-      />
-      <RunThumbnails
-        slides={slides}
-        current={run.rows[current]?.slide}
-        items={run.rows.flatMap(({ slide, state, looked }) => (slide === undefined ? [] : [{ slide, state, looked }]))}
       />
       {onNotify === undefined ? null : (
         <div className="border-t border-line px-2 py-1">

@@ -1,6 +1,6 @@
-import { servedFontAlias } from "@airdesign/fonts"
+import { fontFamily, servedFontAlias } from "@airdesign/fonts"
 import { fontsFor } from "@airdesign/render"
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react"
 import { flushSync } from "react-dom"
 import {
   ChainOfThought,
@@ -10,9 +10,9 @@ import {
   ChainOfThoughtStep,
 } from "@/components/ai-elements/chain-of-thought"
 import { airaCopy } from "@/copy/aira-copy"
-import type { LineEnd } from "@/aira/aira-run-views"
+import type { LineEnd, LineFace } from "@/aira/aira-run-views"
 import type { ReplyPiece } from "@/aira/aira-steps"
-import { hoppedWord, type HoppedWord, type WordFix } from "@/aira/aira-word-hops"
+import { cutMark, hoppedWord, type WordFix } from "@/aira/aira-word-hops"
 import { cn } from "@/lib/class-names"
 import "./aira-steps-row.css"
 
@@ -67,26 +67,34 @@ function RollingNumber({ value }: { readonly value: number }) {
   )
 }
 
-type FixLine = WordFix & { readonly text: string; readonly hop?: HoppedWord }
+type FixLine = WordFix & { readonly text: string; readonly line?: string; readonly face?: LineFace }
 
 const hopWait = 300
 const hopLength = 460
 const hopHold = 900
 const hopArc = 14
 const hopEasing = "cubic-bezier(0.77, 0, 0.175, 1)"
+const foldLength = 220
+const foldEasing = "cubic-bezier(0.23, 1, 0.32, 1)"
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
 function fixLines(fixes: readonly WordFix[], lineEnd: ((node: string) => LineEnd) | undefined): readonly FixLine[] {
   return fixes.map((fix) => {
-    const { slide, text } = lineEnd?.(fix.node) ?? {}
+    const { slide, text, face } = lineEnd?.(fix.node) ?? {}
     const hop = hoppedWord(text)
-    return { ...fix, text: airaCopy.wordKept(hop?.word, slide), ...(hop === undefined ? {} : { hop }) }
+    return {
+      ...fix,
+      text: airaCopy.wordKept(hop?.word, slide),
+      ...(hop === undefined || text === undefined ? {} : { line: text }),
+      ...(face === undefined ? {} : { face }),
+    }
   })
 }
 
-function hopHome(word: HTMLElement, home: () => void) {
+function hopHome(word: HTMLElement, box: HTMLElement, home: () => void) {
   const first = word.getBoundingClientRect()
+  const tall = box.offsetHeight
   flushSync(home)
   if (reducedMotion()) {
     word.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: "ease" })
@@ -103,42 +111,99 @@ function hopHome(word: HTMLElement, home: () => void) {
     ],
     { duration: hopLength, easing: hopEasing },
   )
+  box.animate([{ height: `${String(tall)}px` }, { height: `${String(box.offsetHeight)}px` }], {
+    duration: hopLength,
+    easing: hopEasing,
+  })
+}
+
+function foldAway(block: HTMLElement): Promise<unknown> {
+  if (reducedMotion())
+    return block.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, fill: "forwards" }).finished
+  const gap =
+    block.nextElementSibling === null ? 0 : parseFloat(getComputedStyle(block.parentElement ?? block).rowGap) || 0
+  block.style.overflow = "hidden"
+  return block.animate(
+    [
+      {
+        height: `${String(block.offsetHeight)}px`,
+        marginBottom: "0px",
+        opacity: 1,
+        filter: "blur(0)",
+        transform: "none",
+      },
+      {
+        height: "0px",
+        marginBottom: `${String(-gap)}px`,
+        opacity: 0,
+        filter: "blur(4px)",
+        transform: "translateY(-12px)",
+      },
+    ],
+    { duration: foldLength, easing: foldEasing, fill: "forwards" },
+  ).finished
 }
 
 function WordHop({ fix, onFolded }: { readonly fix: FixLine; readonly onFolded: () => void }) {
+  const block = useRef<HTMLDivElement>(null)
+  const box = useRef<HTMLParagraphElement>(null)
+  const twin = useRef<HTMLSpanElement>(null)
   const word = useRef<HTMLSpanElement>(null)
+  const [hop, setHop] = useState(() => hoppedWord(fix.line))
   const [home, setHome] = useState(false)
-  const [folding, setFolding] = useState(false)
+  useLayoutEffect(() => {
+    const fitted = () => {
+      const room = box.current?.parentElement?.clientWidth
+      const measure = twin.current
+      if (room === undefined || measure === null || box.current === null) return
+      const chrome = box.current.offsetWidth - box.current.clientWidth + 20
+      setHop(
+        hoppedWord(fix.line, (line) => {
+          measure.textContent = line
+          return measure.offsetWidth + chrome <= room
+        }),
+      )
+    }
+    fitted()
+    if (fix.face !== undefined) void fontsFor(document)?.load(fix.face.family).then(fitted)
+  }, [fix.line, fix.face])
   useEffect(() => {
-    const hop =
-      fix.hop === undefined
-        ? undefined
-        : window.setTimeout(() => {
-            if (word.current !== null) hopHome(word.current, () => setHome(true))
-          }, hopWait)
-    const fold = window.setTimeout(() => setFolding(true), hopWait + hopLength + hopHold)
+    const hopping = window.setTimeout(() => {
+      if (word.current !== null && box.current !== null) hopHome(word.current, box.current, () => setHome(true))
+    }, hopWait)
+    const folding = window.setTimeout(
+      () => {
+        if (block.current !== null) void foldAway(block.current).then(onFolded)
+      },
+      hopWait + hopLength + hopHold,
+    )
     return () => {
-      window.clearTimeout(hop)
-      window.clearTimeout(fold)
+      window.clearTimeout(hopping)
+      window.clearTimeout(folding)
     }
   }, [])
+  const face: CSSProperties =
+    fix.face === undefined ? {} : { fontFamily: fontFamily(fix.face.family), fontWeight: fix.face.weight }
   return (
     <div
+      ref={block}
       data-aira-word-hop={home ? "home" : "alone"}
-      className={cn("flex w-full min-w-0 flex-col gap-1", folding ? "aira-hop-fold" : "aira-step-enter")}
-      onAnimationEnd={(event) => {
-        if (folding && event.target === event.currentTarget) onFolded()
-      }}
+      className="aira-step-enter relative flex w-full min-w-0 flex-col items-start gap-1.5"
     >
-      <ChainOfThoughtLine>{fix.text}</ChainOfThoughtLine>
-      {fix.hop === undefined ? null : (
-        <p aria-hidden="true" className="aira-hop-text ml-4.5">
-          {fix.hop.cut ? "… " : null}
-          {fix.hop.before}{" "}
-          <span ref={word} className={home ? "inline-block" : "block"}>
-            {fix.hop.word}
-          </span>
-        </p>
+      <p className="text-[length:var(--type-caption)] text-muted-foreground">{fix.text}</p>
+      {hop === undefined ? null : (
+        <>
+          <span ref={twin} aria-hidden="true" className="aira-hop-text aira-hop-twin" style={face} />
+          <p ref={box} aria-hidden="true" className="aira-hop-text" style={face}>
+            <span className="whitespace-nowrap">
+              {hop.cut ? cutMark : null}
+              {hop.before}
+            </span>{" "}
+            <span ref={word} className={home ? "inline-block" : "block"}>
+              {hop.word}
+            </span>
+          </p>
+        </>
       )}
     </div>
   )

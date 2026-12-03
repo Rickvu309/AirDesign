@@ -29,15 +29,15 @@ describe("Aira's reply activity", () => {
     expect(view(exchange([], "working"))).not.toContain(`>${productCopy.agentName}</span>`)
   })
 
-  it("keeps tool activity through trailing text and waits for the next reply after the result", () => {
+  it("leaves writing and running to the nib and the step, and thinks again after a result", () => {
     const delta = { type: "text", text: text.text } as const
     const writing = airaActivityAfter({ phase: "waiting" }, delta)
-    expect(view(exchange([text], "working"), writing?.phase)).toContain(airaCopy.writing)
+    expect(view(exchange([text], "working"), writing?.phase)).not.toContain("data-aira-activity")
     const announced = { type: "tool", id: tool.id, name: tool.name } as const
     expect(airaActivityAfter(writing, announced)).toBe(writing)
     const running = airaActivityAfter(writing, { ...announced, type: "running" })
     expect(airaActivityAfter(running, delta)).toEqual({ phase: "tool", tool: tool.id })
-    expect(view(exchange([tool, text], "working"), running?.phase)).toContain(airaCopy.runningStep)
+    expect(view(exchange([tool, text], "working"), running?.phase)).not.toContain("data-aira-activity")
     const finished = { ...tool, state: "done" } satisfies AiraStep
     const next = airaActivityAfter(running, {
       type: "answered",
@@ -45,7 +45,7 @@ describe("Aira's reply activity", () => {
       state: "done",
       run: undefined,
     })
-    expect(view(exchange([finished, text], "working"), next?.phase)).toContain(airaCopy.waitingForNext)
+    expect(view(exchange([finished, text], "working"), next?.phase)).toContain(airaCopy.thinking)
     expect(airaActivityAfter(next, delta)).toEqual({ phase: "writing" })
   })
 
