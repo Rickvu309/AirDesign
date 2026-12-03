@@ -49,10 +49,6 @@
         "answer": "yes",
         "evidence": "Clinic names, outcomes and mark note all read horizontally."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Clinic and attendance labels are already short."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "Clinic captions sit under circles rather than beside bars."
@@ -118,10 +114,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "Both clinic captions and the unit note are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The clinic names fit on a compact single line."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -189,10 +181,6 @@
         "answer": "yes",
         "evidence": "Both clinics, outcomes and footer have horizontal baselines."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All clinic and outcome names are brief."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The names sit below pictograms without any horizontal bars."
@@ -258,10 +246,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "Clinic names and attendance labels are all horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "‘Riverside Clinic’ and ‘Hilltop Clinic’ are short."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -329,14 +313,6 @@
         "answer": "yes",
         "evidence": "The array captions and mark note read left to right on horizontal lines."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Both clinic names are two short words."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars accompany the clinic labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Outcome labels are dark on white and the footer is medium-dark grey on white."
@@ -398,10 +374,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "The labels below both grids have horizontal baselines."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The clinic and outcome names fit in one line."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -788,6 +760,124 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:2000785ce14409e17161b2758a71cc025be1c611a9bcaf136ef5b6034c654b06",
+      "checklist": "sha256:2829adcc8a69a3681945687ca4d6d8f0a31f55628f629be0a73947561eca6281",
+      "images": {
+        "clinical": "sha256:83a3b465b8993a30d30c8a846e7a3aa64afc562662ae5c2ce93111fcba08f1e5",
+        "consulting": "sha256:f0eca07c541155559e3bfb53834097d774950d65cb2ab0393572bec489fd7a3f",
+        "editorial": "sha256:e600e0344ed2036212efe96e858c7701d73ef3ef4469788d0bd588240786eb56",
+        "midnight": "sha256:fecd51f3d6ff5772187e327d53cd6cc21717dc29fc96e273550ec9975b8b567c",
+        "neutral": "sha256:54d92713626ff29bb0c2bdbd4846a2d4dc4bdaa81881c00bb37a2af3bb955680",
+        "technical": "sha256:7b5cc146768aff058dc23d66b8df4ef30b369cbaf40ba5a68b2451fe92be8a12"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Clinic and attendance labels are already short."
+          }
+        },
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The clinic names fit on a compact single line."
+          }
+        },
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All clinic and outcome names are brief."
+          }
+        },
+        "midnight": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "‘Riverside Clinic’ and ‘Hilltop Clinic’ are short."
+          }
+        },
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Both clinic names are two short words."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The clinic and outcome names fit in one line."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:2000785ce14409e17161b2758a71cc025be1c611a9bcaf136ef5b6034c654b06",
+      "checklist": "sha256:2829adcc8a69a3681945687ca4d6d8f0a31f55628f629be0a73947561eca6281",
+      "images": {
+        "clinical": "sha256:83a3b465b8993a30d30c8a846e7a3aa64afc562662ae5c2ce93111fcba08f1e5",
+        "consulting": "sha256:f0eca07c541155559e3bfb53834097d774950d65cb2ab0393572bec489fd7a3f",
+        "editorial": "sha256:e600e0344ed2036212efe96e858c7701d73ef3ef4469788d0bd588240786eb56",
+        "midnight": "sha256:fecd51f3d6ff5772187e327d53cd6cc21717dc29fc96e273550ec9975b8b567c",
+        "neutral": "sha256:54d92713626ff29bb0c2bdbd4846a2d4dc4bdaa81881c00bb37a2af3bb955680",
+        "technical": "sha256:7b5cc146768aff058dc23d66b8df4ef30b369cbaf40ba5a68b2451fe92be8a12"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars accompany the clinic labels."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

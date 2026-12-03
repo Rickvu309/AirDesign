@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:fc7e18bc9efea8265bfb4003989c20b637101dd47005f3ee31d23cc31286e906",
+    "consulting": "sha256:542de1dc525cb7f0048aafd5785851621c547187a4b24c4d67c089a4a90cb676",
+    "editorial": "sha256:49213f082a1cb2ed3401a3cc4abafcf6f03302ff272b11501423c9dd1c130ff7",
+    "midnight": "sha256:5b375b5d937b6adc0bd1c93ffc996ecc62edf5f92229048681641d9150525b66",
+    "neutral": "sha256:1c9963b6ceb77c03a2023c007eb225776df3307ec8c4ccbc9b2bfc5b92fb6c08",
+    "technical": "sha256:fd0cf978558fb0b8f2c5864db8b360b7dd2fc73bd51d4f8a7e699d1cd60d7d98"
+  },
   "answers": {
     "clinical": {
       "scenario-one-plan": {
@@ -77,10 +85,6 @@
         "answer": "yes",
         "evidence": "Title says 'operating profit' and the card labels use the same term."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate-grey labels on pale grey cards read clearly."
@@ -88,10 +92,6 @@
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "Items are all subject plus verb: 'Volume falls 3% a year', 'Prices stay flat', 'Steel costs rise 5% a year'."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Items are not sequential or ranked."
       },
       "list-item-unordered": {
         "answer": "yes",
@@ -101,17 +101,25 @@
         "answer": "yes",
         "evidence": "The word 'Assumes' introduces each list."
       },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "Bullets end with no semicolon, comma or conjunction."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Plain dot bullets, not an icon-led list."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark text on pale grey card."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Three grey scenario cards (Downside $31m, Base case $48m, Upside $62m) with big figures and assumption bullets; no horizontal bars."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Assumption bullets like 'Volume falls 3% a year', 'Prices stay flat' and 'Steel costs rise 5% a year' end without semicolons, commas or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Assumption bullets in the three grey cards all use the same plain dot; no icons lead them."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered: the cool-grey cards list bulleted assumptions such as 'Steel costs rise 5% a year', each a parallel input to its own scenario with no rank implied."
       }
     },
     "consulting": {
@@ -183,10 +191,6 @@
         "answer": "yes",
         "evidence": "Title and card labels both say 'operating profit'."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey labels on light grey cards are legible."
@@ -194,10 +198,6 @@
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "All items are subject plus verb phrases."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Items are not ordered."
       },
       "list-item-unordered": {
         "answer": "yes",
@@ -207,17 +207,25 @@
         "answer": "yes",
         "evidence": "'Assumes' introduces each list."
       },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No trailing punctuation on bullets."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Dot bullets, not icon-led."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark text on light grey."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Three grey scenario cards with serif figures $31m, $48m and $62m and bullets; no horizontal bars."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Bullets like 'Volume falls 3% a year', 'Prices stay flat' and 'Steel costs stay flat' end with no semicolon, comma or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "All nine bullets use identical round dots; there are no icons."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered: three grey cards Downside, Base case and Upside each hold bulleted assumptions in serif type, and the cards are probability cases rather than steps or a ranking."
       }
     },
     "editorial": {
@@ -289,10 +297,6 @@
         "answer": "yes",
         "evidence": "Title and labels use 'operating profit'."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Brown-grey labels on beige remain legible."
@@ -300,10 +304,6 @@
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "All items are subject plus verb phrases."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Items are not ordered."
       },
       "list-item-unordered": {
         "answer": "yes",
@@ -317,13 +317,21 @@
         "answer": "yes",
         "evidence": "No trailing punctuation."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Dot bullets, not icon-led."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on beige."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Beige scenario cards with serif figures and bullets; no bars."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Bullets are the same black dots throughout; no icons."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered: on the cream slide the beige cards carry bulleted 'Assumes' lines like 'Prices stay flat', which are parallel assumptions rather than a numbered sequence."
       }
     },
     "midnight": {
@@ -395,10 +403,6 @@
         "answer": "yes",
         "evidence": "Title and labels use 'operating profit'."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey-blue labels on dark navy are legible."
@@ -406,10 +410,6 @@
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "All items are subject plus verb phrases."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Items are not ordered."
       },
       "list-item-unordered": {
         "answer": "yes",
@@ -423,13 +423,21 @@
         "answer": "yes",
         "evidence": "No trailing punctuation."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Dot bullets, not icon-led."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "White text on dark navy."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Three dark navy cards with large profit figures and bullets; there are no bars."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Plain white bullet dots only; no icons."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered items: three cards Downside, Base case and Upside each hold bulleted assumptions like Prices stay flat that are parallel, not sequential or ranked."
       }
     },
     "neutral": {
@@ -501,10 +509,6 @@
         "answer": "yes",
         "evidence": "Title and labels use 'operating profit'."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey labels on pale grey cards are legible."
@@ -512,10 +516,6 @@
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "All items are subject plus verb phrases."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Items are not ordered."
       },
       "list-item-unordered": {
         "answer": "yes",
@@ -529,13 +529,21 @@
         "answer": "yes",
         "evidence": "No trailing punctuation."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Dot bullets, not icon-led."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on pale grey."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Three light-grey cards holding a figure and bullets; no horizontal bars."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "The assumption lists use the same round bullet in all three cards; no icons."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered: the light-grey sans-serif cards show round-bulleted lines such as 'Volume grows 5% a year', which are side-by-side scenario inputs and not a sequence."
       }
     },
     "technical": {
@@ -607,10 +615,6 @@
         "answer": "yes",
         "evidence": "Title and labels use 'operating profit'."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate labels on pale blue-grey cards are legible."
@@ -618,10 +622,6 @@
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "All items are subject plus verb phrases."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Items are not ordered."
       },
       "list-item-unordered": {
         "answer": "yes",
@@ -635,66 +635,22 @@
         "answer": "yes",
         "evidence": "No trailing punctuation."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Dot bullets, not icon-led."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark text on pale card."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Pale cards with navy figures and bullets; no horizontal bars."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Bullets are identical small dots; no icons."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered: the pale-blue-grey cards use tiny dot bullets for volume, price and steel assumptions, and the bold $31m, $48m and $62m figures are the only emphasis, not numbered steps."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:fc7e18bc9efea8265bfb4003989c20b637101dd47005f3ee31d23cc31286e906",
-    "consulting": "sha256:542de1dc525cb7f0048aafd5785851621c547187a4b24c4d67c089a4a90cb676",
-    "editorial": "sha256:49213f082a1cb2ed3401a3cc4abafcf6f03302ff272b11501423c9dd1c130ff7",
-    "midnight": "sha256:5b375b5d937b6adc0bd1c93ffc996ecc62edf5f92229048681641d9150525b66",
-    "neutral": "sha256:1c9963b6ceb77c03a2023c007eb225776df3307ec8c4ccbc9b2bfc5b92fb6c08",
-    "technical": "sha256:fd0cf978558fb0b8f2c5864db8b360b7dd2fc73bd51d4f8a7e699d1cd60d7d98"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:b05133a9b5ccda1b1f74490e8ab02a647cab574908ea8972e96cfc06394de94a",
-      "freshHash": "sha256:fc7e18bc9efea8265bfb4003989c20b637101dd47005f3ee31d23cc31286e906",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
-    },
-    "consulting": {
-      "judgedHash": "sha256:2ad514014d5f9882e5d03879f5bc2f40576138e3f77ba0bcd4be954055bbdf6e",
-      "freshHash": "sha256:542de1dc525cb7f0048aafd5785851621c547187a4b24c4d67c089a4a90cb676",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
-    },
-    "editorial": {
-      "judgedHash": "sha256:2e45e7255d07f54bb1e2dfaaa5f6573086ea2f3ad161786a83270dcb137a1760",
-      "freshHash": "sha256:49213f082a1cb2ed3401a3cc4abafcf6f03302ff272b11501423c9dd1c130ff7",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
-    },
-    "midnight": {
-      "judgedHash": "sha256:956b40ecd18abff26934b8006d87b8ab5cbda37ab5d2fe92cb3cbd0a73b3bbf9",
-      "freshHash": "sha256:5b375b5d937b6adc0bd1c93ffc996ecc62edf5f92229048681641d9150525b66",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00014467592592592592,
-      "maxChannelDelta": 13
-    },
-    "neutral": {
-      "judgedHash": "sha256:da10f83a91e4869145c41c0cbfbf50d8b51bc3989d1ac7233ef7b9ba1ab7f7ed",
-      "freshHash": "sha256:1c9963b6ceb77c03a2023c007eb225776df3307ec8c4ccbc9b2bfc5b92fb6c08",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 8
-    },
-    "technical": {
-      "judgedHash": "sha256:fd0cf978558fb0b8f2c5864db8b360b7dd2fc73bd51d4f8a7e699d1cd60d7d98",
-      "freshHash": "sha256:fd0cf978558fb0b8f2c5864db8b360b7dd2fc73bd51d4f8a7e699d1cd60d7d98",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -1052,6 +1008,220 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:b7d397b4f46187ff2571a5486c5a0a0d70052b7b9d466428fa1430b25cc62202",
+      "checklist": "sha256:6bc69b92461b9a597307d7701dfe0938935309f52f4ebf3c890551a5e0962f0a",
+      "images": {
+        "clinical": "sha256:fc7e18bc9efea8265bfb4003989c20b637101dd47005f3ee31d23cc31286e906",
+        "consulting": "sha256:542de1dc525cb7f0048aafd5785851621c547187a4b24c4d67c089a4a90cb676",
+        "editorial": "sha256:49213f082a1cb2ed3401a3cc4abafcf6f03302ff272b11501423c9dd1c130ff7",
+        "midnight": "sha256:5b375b5d937b6adc0bd1c93ffc996ecc62edf5f92229048681641d9150525b66",
+        "neutral": "sha256:1c9963b6ceb77c03a2023c007eb225776df3307ec8c4ccbc9b2bfc5b92fb6c08",
+        "technical": "sha256:fd0cf978558fb0b8f2c5864db8b360b7dd2fc73bd51d4f8a7e699d1cd60d7d98"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Bullets end with no semicolon, comma or conjunction."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:b7d397b4f46187ff2571a5486c5a0a0d70052b7b9d466428fa1430b25cc62202",
+      "checklist": "sha256:6bc69b92461b9a597307d7701dfe0938935309f52f4ebf3c890551a5e0962f0a",
+      "images": {
+        "clinical": "sha256:fc7e18bc9efea8265bfb4003989c20b637101dd47005f3ee31d23cc31286e906",
+        "consulting": "sha256:542de1dc525cb7f0048aafd5785851621c547187a4b24c4d67c089a4a90cb676",
+        "editorial": "sha256:49213f082a1cb2ed3401a3cc4abafcf6f03302ff272b11501423c9dd1c130ff7",
+        "midnight": "sha256:5b375b5d937b6adc0bd1c93ffc996ecc62edf5f92229048681641d9150525b66",
+        "neutral": "sha256:1c9963b6ceb77c03a2023c007eb225776df3307ec8c4ccbc9b2bfc5b92fb6c08",
+        "technical": "sha256:fd0cf978558fb0b8f2c5864db8b360b7dd2fc73bd51d4f8a7e699d1cd60d7d98"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Plain dot bullets, not an icon-led list."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No trailing punctuation on bullets."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Dot bullets, not icon-led."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Dot bullets, not icon-led."
+          }
+        },
+        "midnight": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Dot bullets, not icon-led."
+          }
+        },
+        "neutral": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Dot bullets, not icon-led."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Dot bullets, not icon-led."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:b7d397b4f46187ff2571a5486c5a0a0d70052b7b9d466428fa1430b25cc62202",
+      "checklist": "sha256:6bc69b92461b9a597307d7701dfe0938935309f52f4ebf3c890551a5e0962f0a",
+      "images": {
+        "clinical": "sha256:fc7e18bc9efea8265bfb4003989c20b637101dd47005f3ee31d23cc31286e906",
+        "consulting": "sha256:542de1dc525cb7f0048aafd5785851621c547187a4b24c4d67c089a4a90cb676",
+        "editorial": "sha256:49213f082a1cb2ed3401a3cc4abafcf6f03302ff272b11501423c9dd1c130ff7",
+        "midnight": "sha256:5b375b5d937b6adc0bd1c93ffc996ecc62edf5f92229048681641d9150525b66",
+        "neutral": "sha256:1c9963b6ceb77c03a2023c007eb225776df3307ec8c4ccbc9b2bfc5b92fb6c08",
+        "technical": "sha256:fd0cf978558fb0b8f2c5864db8b360b7dd2fc73bd51d4f8a7e699d1cd60d7d98"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Items are not ordered."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:b7d397b4f46187ff2571a5486c5a0a0d70052b7b9d466428fa1430b25cc62202",
+      "checklist": "sha256:6bc69b92461b9a597307d7701dfe0938935309f52f4ebf3c890551a5e0962f0a",
+      "images": {
+        "clinical": "sha256:fc7e18bc9efea8265bfb4003989c20b637101dd47005f3ee31d23cc31286e906",
+        "consulting": "sha256:542de1dc525cb7f0048aafd5785851621c547187a4b24c4d67c089a4a90cb676",
+        "editorial": "sha256:49213f082a1cb2ed3401a3cc4abafcf6f03302ff272b11501423c9dd1c130ff7",
+        "midnight": "sha256:5b375b5d937b6adc0bd1c93ffc996ecc62edf5f92229048681641d9150525b66",
+        "neutral": "sha256:1c9963b6ceb77c03a2023c007eb225776df3307ec8c4ccbc9b2bfc5b92fb6c08",
+        "technical": "sha256:fd0cf978558fb0b8f2c5864db8b360b7dd2fc73bd51d4f8a7e699d1cd60d7d98"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Items are not sequential or ranked."
+          }
+        },
+        "consulting": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Items are not ordered."
+          }
+        },
+        "editorial": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Items are not ordered."
+          }
+        },
+        "neutral": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Items are not ordered."
+          }
+        },
+        "technical": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Items are not ordered."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:b05133a9b5ccda1b1f74490e8ab02a647cab574908ea8972e96cfc06394de94a",
+      "freshHash": "sha256:fc7e18bc9efea8265bfb4003989c20b637101dd47005f3ee31d23cc31286e906",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "consulting": {
+      "judgedHash": "sha256:2ad514014d5f9882e5d03879f5bc2f40576138e3f77ba0bcd4be954055bbdf6e",
+      "freshHash": "sha256:542de1dc525cb7f0048aafd5785851621c547187a4b24c4d67c089a4a90cb676",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "editorial": {
+      "judgedHash": "sha256:2e45e7255d07f54bb1e2dfaaa5f6573086ea2f3ad161786a83270dcb137a1760",
+      "freshHash": "sha256:49213f082a1cb2ed3401a3cc4abafcf6f03302ff272b11501423c9dd1c130ff7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "midnight": {
+      "judgedHash": "sha256:956b40ecd18abff26934b8006d87b8ab5cbda37ab5d2fe92cb3cbd0a73b3bbf9",
+      "freshHash": "sha256:5b375b5d937b6adc0bd1c93ffc996ecc62edf5f92229048681641d9150525b66",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00014467592592592592,
+      "maxChannelDelta": 13
+    },
+    "neutral": {
+      "judgedHash": "sha256:da10f83a91e4869145c41c0cbfbf50d8b51bc3989d1ac7233ef7b9ba1ab7f7ed",
+      "freshHash": "sha256:1c9963b6ceb77c03a2023c007eb225776df3307ec8c4ccbc9b2bfc5b92fb6c08",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    },
+    "technical": {
+      "judgedHash": "sha256:fd0cf978558fb0b8f2c5864db8b360b7dd2fc73bd51d4f8a7e699d1cd60d7d98",
+      "freshHash": "sha256:fd0cf978558fb0b8f2c5864db8b360b7dd2fc73bd51d4f8a7e699d1cd60d7d98",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

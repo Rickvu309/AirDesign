@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:adc63e364ad00b6fb4867d620f642adb7a3560026b8745579cca227160456697",
+    "consulting": "sha256:72bc317bfeec1ea8a746dc90d7cefded09650da50a2495445cf2623d9030ea25",
+    "editorial": "sha256:f612c35862805a755690ee8ab939db5d60ee54bdfade1d4b20882453b7cc03dc",
+    "midnight": "sha256:953fbbc393e90f16b1386a68d49d656760133178b3d2c3864c8bdb4e554005e2",
+    "neutral": "sha256:9ce29801b595a2514723a683ad85289fd31dc87c1abff17959948934d8d0985d",
+    "technical": "sha256:10cf41ee69f405dd2e0ccd85cffcfa6da5ce422359b2ce72acf0eccd5747e2ed"
+  },
   "answers": {
     "clinical": {
       "de-single-result": {
@@ -49,10 +57,6 @@
         "answer": "yes",
         "evidence": "Plain terms Stores, Visits, Spend, Revenue"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on pale grey boxes; slate sub-text on pale grey"
@@ -60,6 +64,10 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark text on pale fill, well above 4.5:1"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Stores x Visits x Spend = Revenue tiles with an outlined Visits box; no bars."
       }
     },
     "consulting": {
@@ -87,10 +95,6 @@
         "answer": "yes",
         "evidence": "Each box names its driver: 120 stores, 40K a store, $20 a visit"
       },
-      "de-rounding-stated": {
-        "answer": "n/a",
-        "evidence": "Product is exact, no rounding"
-      },
       "de-computes": {
         "answer": "yes",
         "evidence": "120 × 40K × $20 = $96M"
@@ -103,10 +107,6 @@
         "answer": "yes",
         "evidence": "Plain terms Stores, Visits, Spend, Revenue"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black names and mid-grey sub-text on light grey, above 4.5:1"
@@ -114,6 +114,14 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark text on light grey fill"
+      },
+      "de-rounding-stated": {
+        "answer": "n/a",
+        "evidence": "Stores 120 x visits 40K x spend $20 gives exactly $96M, so the inputs reproduce the result and no rounding note is needed."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Row of four tiles joined by multiplication and equals signs; no horizontal bars with category labels."
       }
     },
     "editorial": {
@@ -141,10 +149,6 @@
         "answer": "yes",
         "evidence": "Each box names its driver beside its number"
       },
-      "de-rounding-stated": {
-        "answer": "n/a",
-        "evidence": "Exact product, no rounding"
-      },
       "de-computes": {
         "answer": "yes",
         "evidence": "120 × 40K × $20 = $96M"
@@ -157,10 +161,6 @@
         "answer": "yes",
         "evidence": "Plain terms"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark names and warm grey sub-text on beige, above 4.5:1"
@@ -168,6 +168,10 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on beige fill"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Row of tiles Stores x Visits x Spend = Revenue; tiles hold text, no horizontal bars with category labels."
       }
     },
     "midnight": {
@@ -195,10 +199,6 @@
         "answer": "yes",
         "evidence": "Each box names its driver beside its value"
       },
-      "de-rounding-stated": {
-        "answer": "n/a",
-        "evidence": "Exact product"
-      },
       "de-computes": {
         "answer": "yes",
         "evidence": "120 × 40K × $20 = $96M"
@@ -211,10 +211,6 @@
         "answer": "yes",
         "evidence": "Plain terms"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White names and light grey-blue sub-text on dark navy"
@@ -222,6 +218,10 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "White text on dark navy boxes"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark equation row with a blue-outlined Visits tile; tiles, not bars with labels."
       }
     },
     "neutral": {
@@ -249,10 +249,6 @@
         "answer": "yes",
         "evidence": "Each box names its driver beside its value"
       },
-      "de-rounding-stated": {
-        "answer": "n/a",
-        "evidence": "Exact product"
-      },
       "de-computes": {
         "answer": "yes",
         "evidence": "120 × 40K × $20 = $96M"
@@ -265,10 +261,6 @@
         "answer": "yes",
         "evidence": "Plain terms"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black names and grey sub-text on pale grey"
@@ -276,6 +268,14 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on pale grey fill"
+      },
+      "de-rounding-stated": {
+        "answer": "yes",
+        "evidence": "The three inputs 120, 40K and $20 reproduce the $96M Revenue exactly, so no note is needed and none appears."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Equation of four text tiles on white with symbols between them; no horizontal bars."
       }
     },
     "technical": {
@@ -303,10 +303,6 @@
         "answer": "yes",
         "evidence": "Each box names its driver beside its value"
       },
-      "de-rounding-stated": {
-        "answer": "n/a",
-        "evidence": "Exact product"
-      },
       "de-computes": {
         "answer": "yes",
         "evidence": "120 × 40K × $20 = $96M"
@@ -319,10 +315,6 @@
         "answer": "yes",
         "evidence": "Plain terms"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black names and slate sub-text on pale blue-grey"
@@ -330,59 +322,11 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on pale fill"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Pale slide with equation tiles and heavy operator signs; no bars with category labels."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:adc63e364ad00b6fb4867d620f642adb7a3560026b8745579cca227160456697",
-    "consulting": "sha256:72bc317bfeec1ea8a746dc90d7cefded09650da50a2495445cf2623d9030ea25",
-    "editorial": "sha256:f612c35862805a755690ee8ab939db5d60ee54bdfade1d4b20882453b7cc03dc",
-    "midnight": "sha256:953fbbc393e90f16b1386a68d49d656760133178b3d2c3864c8bdb4e554005e2",
-    "neutral": "sha256:9ce29801b595a2514723a683ad85289fd31dc87c1abff17959948934d8d0985d",
-    "technical": "sha256:10cf41ee69f405dd2e0ccd85cffcfa6da5ce422359b2ce72acf0eccd5747e2ed"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:adc63e364ad00b6fb4867d620f642adb7a3560026b8745579cca227160456697",
-      "freshHash": "sha256:adc63e364ad00b6fb4867d620f642adb7a3560026b8745579cca227160456697",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:72bc317bfeec1ea8a746dc90d7cefded09650da50a2495445cf2623d9030ea25",
-      "freshHash": "sha256:72bc317bfeec1ea8a746dc90d7cefded09650da50a2495445cf2623d9030ea25",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:f612c35862805a755690ee8ab939db5d60ee54bdfade1d4b20882453b7cc03dc",
-      "freshHash": "sha256:f612c35862805a755690ee8ab939db5d60ee54bdfade1d4b20882453b7cc03dc",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:953fbbc393e90f16b1386a68d49d656760133178b3d2c3864c8bdb4e554005e2",
-      "freshHash": "sha256:953fbbc393e90f16b1386a68d49d656760133178b3d2c3864c8bdb4e554005e2",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:9ce29801b595a2514723a683ad85289fd31dc87c1abff17959948934d8d0985d",
-      "freshHash": "sha256:9ce29801b595a2514723a683ad85289fd31dc87c1abff17959948934d8d0985d",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:10cf41ee69f405dd2e0ccd85cffcfa6da5ce422359b2ce72acf0eccd5747e2ed",
-      "freshHash": "sha256:10cf41ee69f405dd2e0ccd85cffcfa6da5ce422359b2ce72acf0eccd5747e2ed",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -668,6 +612,185 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:87cda10a886f46c294a8dc3d24d1d6ef7983c8edaca27942341cc268e547cdce",
+      "checklist": "sha256:05b6d1bc6125ceb6d3e29fb1863a32fd7ff4bb41151453ecd28c022d80b3d09d",
+      "images": {
+        "clinical": "sha256:adc63e364ad00b6fb4867d620f642adb7a3560026b8745579cca227160456697",
+        "consulting": "sha256:72bc317bfeec1ea8a746dc90d7cefded09650da50a2495445cf2623d9030ea25",
+        "editorial": "sha256:f612c35862805a755690ee8ab939db5d60ee54bdfade1d4b20882453b7cc03dc",
+        "midnight": "sha256:953fbbc393e90f16b1386a68d49d656760133178b3d2c3864c8bdb4e554005e2",
+        "neutral": "sha256:9ce29801b595a2514723a683ad85289fd31dc87c1abff17959948934d8d0985d",
+        "technical": "sha256:10cf41ee69f405dd2e0ccd85cffcfa6da5ce422359b2ce72acf0eccd5747e2ed"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "de-rounding-stated": {
+            "answer": "n/a",
+            "evidence": "Exact product, no rounding"
+          }
+        },
+        "midnight": {
+          "de-rounding-stated": {
+            "answer": "n/a",
+            "evidence": "Exact product"
+          }
+        },
+        "neutral": {
+          "de-rounding-stated": {
+            "answer": "n/a",
+            "evidence": "Exact product"
+          }
+        },
+        "technical": {
+          "de-rounding-stated": {
+            "answer": "n/a",
+            "evidence": "Exact product"
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "de-rounding-stated",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        },
+        {
+          "style": "midnight",
+          "rule": "de-rounding-stated",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        },
+        {
+          "style": "neutral",
+          "rule": "de-rounding-stated",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        },
+        {
+          "style": "technical",
+          "rule": "de-rounding-stated",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:87cda10a886f46c294a8dc3d24d1d6ef7983c8edaca27942341cc268e547cdce",
+      "checklist": "sha256:05b6d1bc6125ceb6d3e29fb1863a32fd7ff4bb41151453ecd28c022d80b3d09d",
+      "images": {
+        "clinical": "sha256:adc63e364ad00b6fb4867d620f642adb7a3560026b8745579cca227160456697",
+        "consulting": "sha256:72bc317bfeec1ea8a746dc90d7cefded09650da50a2495445cf2623d9030ea25",
+        "editorial": "sha256:f612c35862805a755690ee8ab939db5d60ee54bdfade1d4b20882453b7cc03dc",
+        "midnight": "sha256:953fbbc393e90f16b1386a68d49d656760133178b3d2c3864c8bdb4e554005e2",
+        "neutral": "sha256:9ce29801b595a2514723a683ad85289fd31dc87c1abff17959948934d8d0985d",
+        "technical": "sha256:10cf41ee69f405dd2e0ccd85cffcfa6da5ce422359b2ce72acf0eccd5747e2ed"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:87cda10a886f46c294a8dc3d24d1d6ef7983c8edaca27942341cc268e547cdce",
+      "checklist": "sha256:05b6d1bc6125ceb6d3e29fb1863a32fd7ff4bb41151453ecd28c022d80b3d09d",
+      "images": {
+        "clinical": "sha256:adc63e364ad00b6fb4867d620f642adb7a3560026b8745579cca227160456697",
+        "consulting": "sha256:72bc317bfeec1ea8a746dc90d7cefded09650da50a2495445cf2623d9030ea25",
+        "editorial": "sha256:f612c35862805a755690ee8ab939db5d60ee54bdfade1d4b20882453b7cc03dc",
+        "midnight": "sha256:953fbbc393e90f16b1386a68d49d656760133178b3d2c3864c8bdb4e554005e2",
+        "neutral": "sha256:9ce29801b595a2514723a683ad85289fd31dc87c1abff17959948934d8d0985d",
+        "technical": "sha256:10cf41ee69f405dd2e0ccd85cffcfa6da5ce422359b2ce72acf0eccd5747e2ed"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          }
+        },
+        "consulting": {
+          "de-rounding-stated": {
+            "answer": "n/a",
+            "evidence": "Product is exact, no rounding"
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:adc63e364ad00b6fb4867d620f642adb7a3560026b8745579cca227160456697",
+      "freshHash": "sha256:adc63e364ad00b6fb4867d620f642adb7a3560026b8745579cca227160456697",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:72bc317bfeec1ea8a746dc90d7cefded09650da50a2495445cf2623d9030ea25",
+      "freshHash": "sha256:72bc317bfeec1ea8a746dc90d7cefded09650da50a2495445cf2623d9030ea25",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:f612c35862805a755690ee8ab939db5d60ee54bdfade1d4b20882453b7cc03dc",
+      "freshHash": "sha256:f612c35862805a755690ee8ab939db5d60ee54bdfade1d4b20882453b7cc03dc",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:953fbbc393e90f16b1386a68d49d656760133178b3d2c3864c8bdb4e554005e2",
+      "freshHash": "sha256:953fbbc393e90f16b1386a68d49d656760133178b3d2c3864c8bdb4e554005e2",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:9ce29801b595a2514723a683ad85289fd31dc87c1abff17959948934d8d0985d",
+      "freshHash": "sha256:9ce29801b595a2514723a683ad85289fd31dc87c1abff17959948934d8d0985d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:10cf41ee69f405dd2e0ccd85cffcfa6da5ce422359b2ce72acf0eccd5747e2ed",
+      "freshHash": "sha256:10cf41ee69f405dd2e0ccd85cffcfa6da5ce422359b2ce72acf0eccd5747e2ed",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

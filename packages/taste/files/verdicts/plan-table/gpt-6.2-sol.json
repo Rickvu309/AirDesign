@@ -29,10 +29,6 @@
         "answer": "yes",
         "evidence": "The dates progress from 15 Jan to 29 Jan, 12 Feb and 26 Feb."
       },
-      "plan-status-defined": {
-        "answer": "n/a",
-        "evidence": "The table has Action, Owner and Due columns only."
-      },
       "plan-action-widest": {
         "answer": "yes",
         "evidence": "Action extends over well over half the table, wider than Owner or Due."
@@ -48,14 +44,6 @@
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "The three headings sit immediately above tasks, names and due dates respectively."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "There is no accompanying prose repeating the action, owner or due labels."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -83,10 +71,6 @@
         "answer": "yes",
         "evidence": "The January dates come first and the February dates follow in ascending order."
       },
-      "plan-status-defined": {
-        "answer": "n/a",
-        "evidence": "No status field is displayed."
-      },
       "plan-action-widest": {
         "answer": "yes",
         "evidence": "The space for the action text is roughly three times the width of the owner field."
@@ -102,14 +86,6 @@
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Owner is just above the names and Due, 2027 just above the dates."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "The table is shown without prose restating the field names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bar marks."
       },
       "label-contrast": {
         "answer": "yes",
@@ -137,10 +113,6 @@
         "answer": "yes",
         "evidence": "The due dates ascend through January and February 2027."
       },
-      "plan-status-defined": {
-        "answer": "n/a",
-        "evidence": "Only the action, responsible owner and due date appear."
-      },
       "plan-action-widest": {
         "answer": "yes",
         "evidence": "The first column takes most of the table width and exceeds the other columns individually."
@@ -156,10 +128,6 @@
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Each brown-gray heading aligns with its field below."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "The slide contains no separate narrative that refers to these field labels."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -191,10 +159,6 @@
         "answer": "yes",
         "evidence": "Dates are arranged earliest to latest, ending 26 Feb."
       },
-      "plan-status-defined": {
-        "answer": "n/a",
-        "evidence": "No status column follows the dates or occurs elsewhere in the table."
-      },
       "plan-action-widest": {
         "answer": "yes",
         "evidence": "The Action field occupies the broad left side while Owner and Due are narrower fields."
@@ -210,14 +174,6 @@
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "The three headings align directly with the task, name and date entries."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "The labels have no separate accompanying text that names those fields again."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category text accompanies bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -264,10 +220,6 @@
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "The headings line up with their particular data fields."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "There is no prose alongside the table using the same field names."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -318,10 +270,6 @@
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "The labels point to the text beneath, including Due, 2027 over January and February dates."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "The slide contains no second reference to these columns in accompanying prose."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -620,6 +568,230 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:e10ddb71cc074cf7d994baaab6c4ee96587355867687ae1589c37f71716bcd59",
+      "checklist": "sha256:0e2fdba011e27108f467b9a965ac3a685a33ba5820eaee6e141c902a9a91c277",
+      "images": {
+        "clinical": "sha256:29c4eadbae81050715b256a93dd3006b535f182e17804798d5cd8e1b82385f28",
+        "consulting": "sha256:7a1ea4aa76e7439cdcb72f8dacf70487df0a29064562c859c545cc32001f8775",
+        "editorial": "sha256:cfca782a33ea6e695fd3c6e333b7a087bed8ea19415207dbaa2485cfee57e47d",
+        "midnight": "sha256:5f19b51f5b0801d33f7c974e1e2c96093cba9944c9a183d26f265a85973a64db",
+        "neutral": "sha256:f42ef7706d84df69935b90a628114afaa040c90802dcdd792604d1b8a8388392",
+        "technical": "sha256:cf8760bf16254bcfc6ec0835b26614c0f5b8be7870f86059f86b187d0acd49a0"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "There is no accompanying prose repeating the action, owner or due labels."
+          }
+        },
+        "consulting": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "The table is shown without prose restating the field names."
+          }
+        },
+        "editorial": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "The slide contains no separate narrative that refers to these field labels."
+          }
+        },
+        "midnight": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "The labels have no separate accompanying text that names those fields again."
+          }
+        },
+        "neutral": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "There is no prose alongside the table using the same field names."
+          }
+        },
+        "technical": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "The slide contains no second reference to these columns in accompanying prose."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:e10ddb71cc074cf7d994baaab6c4ee96587355867687ae1589c37f71716bcd59",
+      "checklist": "sha256:0e2fdba011e27108f467b9a965ac3a685a33ba5820eaee6e141c902a9a91c277",
+      "images": {
+        "clinical": "sha256:29c4eadbae81050715b256a93dd3006b535f182e17804798d5cd8e1b82385f28",
+        "consulting": "sha256:7a1ea4aa76e7439cdcb72f8dacf70487df0a29064562c859c545cc32001f8775",
+        "editorial": "sha256:cfca782a33ea6e695fd3c6e333b7a087bed8ea19415207dbaa2485cfee57e47d",
+        "midnight": "sha256:5f19b51f5b0801d33f7c974e1e2c96093cba9944c9a183d26f265a85973a64db",
+        "neutral": "sha256:f42ef7706d84df69935b90a628114afaa040c90802dcdd792604d1b8a8388392",
+        "technical": "sha256:cf8760bf16254bcfc6ec0835b26614c0f5b8be7870f86059f86b187d0acd49a0"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bar marks."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category text accompanies bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:e10ddb71cc074cf7d994baaab6c4ee96587355867687ae1589c37f71716bcd59",
+      "checklist": "sha256:0e2fdba011e27108f467b9a965ac3a685a33ba5820eaee6e141c902a9a91c277",
+      "images": {
+        "clinical": "sha256:29c4eadbae81050715b256a93dd3006b535f182e17804798d5cd8e1b82385f28",
+        "consulting": "sha256:7a1ea4aa76e7439cdcb72f8dacf70487df0a29064562c859c545cc32001f8775",
+        "editorial": "sha256:cfca782a33ea6e695fd3c6e333b7a087bed8ea19415207dbaa2485cfee57e47d",
+        "midnight": "sha256:5f19b51f5b0801d33f7c974e1e2c96093cba9944c9a183d26f265a85973a64db",
+        "neutral": "sha256:f42ef7706d84df69935b90a628114afaa040c90802dcdd792604d1b8a8388392",
+        "technical": "sha256:cf8760bf16254bcfc6ec0835b26614c0f5b8be7870f86059f86b187d0acd49a0"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "plan-status-defined": {
+            "answer": "n/a",
+            "evidence": "The table has Action, Owner and Due columns only."
+          }
+        },
+        "consulting": {
+          "plan-status-defined": {
+            "answer": "n/a",
+            "evidence": "No status field is displayed."
+          }
+        },
+        "midnight": {
+          "plan-status-defined": {
+            "answer": "n/a",
+            "evidence": "No status column follows the dates or occurs elsewhere in the table."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "plan-status-defined",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "plan-status-defined",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "plan-status-defined",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:e10ddb71cc074cf7d994baaab6c4ee96587355867687ae1589c37f71716bcd59",
+      "checklist": "sha256:0e2fdba011e27108f467b9a965ac3a685a33ba5820eaee6e141c902a9a91c277",
+      "images": {
+        "clinical": "sha256:29c4eadbae81050715b256a93dd3006b535f182e17804798d5cd8e1b82385f28",
+        "consulting": "sha256:7a1ea4aa76e7439cdcb72f8dacf70487df0a29064562c859c545cc32001f8775",
+        "editorial": "sha256:cfca782a33ea6e695fd3c6e333b7a087bed8ea19415207dbaa2485cfee57e47d",
+        "midnight": "sha256:5f19b51f5b0801d33f7c974e1e2c96093cba9944c9a183d26f265a85973a64db",
+        "neutral": "sha256:f42ef7706d84df69935b90a628114afaa040c90802dcdd792604d1b8a8388392",
+        "technical": "sha256:cf8760bf16254bcfc6ec0835b26614c0f5b8be7870f86059f86b187d0acd49a0"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "plan-status-defined": {
+            "answer": "n/a",
+            "evidence": "Only the action, responsible owner and due date appear."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "plan-status-defined",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
     }
   ]
 }

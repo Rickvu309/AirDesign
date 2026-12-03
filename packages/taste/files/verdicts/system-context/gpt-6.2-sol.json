@@ -6,7 +6,15 @@
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:86bdc592d4d58e54ce2f291c53b77e95ba8498e6e56adc8ed7a59514478df928",
+    "consulting": "sha256:e48e2890e0a288626c77c35f9080b7a6e37cbcc0ba2ed0723295387bc2f963cf",
+    "editorial": "sha256:8c4763b15a7ae704b643b9d9f067f6098193163d23c6677d27c59ef84364161d",
+    "midnight": "sha256:d486a666d273a7a5bf222c2b91c1a5ded6d6145cf4b0136649d3c74ead0c145e",
+    "neutral": "sha256:8426e16c365be1e7a2ad7d0dd57873f102449683caa95bce8eaf7370842c46d7",
+    "technical": "sha256:92f5da5dff0fefb75923c48812b94d0d06b17d340af4a32a2ce72a50014f8dea"
+  },
   "answers": {
     "clinical": {
       "system-context-one-system": {
@@ -48,10 +56,6 @@
       "node-responsibility": {
         "answer": "yes",
         "evidence": "The third line in each box states a duty, including Tracks book loans in the centre and Sends notices below."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "The central box is a Software System at context level and exposes no containers or components."
       },
       "node-shape": {
         "answer": "yes",
@@ -167,10 +171,6 @@
         "answer": "yes",
         "evidence": "Renews books in and Records returns in use the same library vocabulary as the adjacent node descriptions."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The lateral lines are arrow connectors between people and Library Loans, with no horizontal bars."
-      },
       "label-new-abbreviations": {
         "answer": "yes",
         "evidence": "Neither the key nor the connector labels introduce abbreviations, and Software System is spelled out."
@@ -221,10 +221,6 @@
         "answer": "yes",
         "evidence": "All five boxes give a short responsibility, with Lists books above and Sends notices below the central node."
       },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "The diagram's software nodes are whole systems, and no container or component nodes appear."
-      },
       "node-shape": {
         "answer": "yes",
         "evidence": "The key identifies the person icon and explains the highlighted and plain rectangular treatments."
@@ -253,10 +249,6 @@
         "answer": "yes",
         "evidence": "Books, returns and due dates are expressed in ordinary library terms across the boxes and links."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The only horizontal strokes are node outlines and relationship arrows, with no horizontal chart bars."
-      },
       "label-new-abbreviations": {
         "answer": "yes",
         "evidence": "The diagram spells out Person, Software System and each relationship without shortened technical terms."
@@ -264,6 +256,10 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "Connector phrases and the key use near-black text against ivory."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Inside the terracotta outline, Library Loans is a single [Software System] rectangle with a purpose statement. Its brown connectors lead out to people and other systems."
       }
     },
     "midnight": {
@@ -307,10 +303,6 @@
         "answer": "yes",
         "evidence": "Each box ends with an action statement, including Helps borrowers on the right and Tracks book loans in the centre."
       },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "All three software nodes carry system-level types, with no C4 container or component visible."
-      },
       "node-shape": {
         "answer": "yes",
         "evidence": "The reader can decode the white silhouettes and the focal versus plain box treatments from the key."
@@ -338,10 +330,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The node duties and arrow labels use consistent words for books, loans and returns, and the key uses person and system."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The horizontal lines terminate in arrowheads at Library Loans, with no bars or bar labels."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -393,10 +381,6 @@
         "answer": "yes",
         "evidence": "The last line of every node gives its purpose, such as Lists books under Library catalogue."
       },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "The three software elements are whole systems and there is no container or component in the diagram."
-      },
       "node-shape": {
         "answer": "yes",
         "evidence": "The key explains the focal and neutral box treatments and gives the silhouette its Person meaning."
@@ -425,10 +409,6 @@
         "answer": "yes",
         "evidence": "Types use the person and system terms defined in the key, and the links use familiar words such as books and returns."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Side-to-side marks terminate in arrowheads, and the diagram contains no horizontal chart bars."
-      },
       "label-new-abbreviations": {
         "answer": "yes",
         "evidence": "All labels spell out their terms, including Software System and Library catalogue."
@@ -436,6 +416,10 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "The arrow phrases and key use dark text on white throughout."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The tinted, indigo-bordered Library Loans box is marked [Software System] with no internal breakdown. The adjacent member and librarian carry [Person] labels."
       }
     },
     "technical": {
@@ -479,10 +463,6 @@
         "answer": "yes",
         "evidence": "All boxes have a bottom description, including Sends notices, Lists books and Tracks book loans for the three systems."
       },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "The software nodes are labelled Software System and show no container or component."
-      },
       "node-shape": {
         "answer": "yes",
         "evidence": "The key identifies the silhouette as a person and the highlighted rectangle as the system in scope."
@@ -511,10 +491,6 @@
         "answer": "yes",
         "evidence": "The person and system labels match the words in the key, and the actions use familiar terms such as returns and due dates."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The diagram has arrowed connectors and no horizontal bars with category labels."
-      },
       "label-new-abbreviations": {
         "answer": "yes",
         "evidence": "The diagram uses full words throughout its key, types and connector labels."
@@ -523,58 +499,6 @@
         "answer": "yes",
         "evidence": "The navy relationship phrases and key sit on the very light cool-gray slide."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:86bdc592d4d58e54ce2f291c53b77e95ba8498e6e56adc8ed7a59514478df928",
-    "consulting": "sha256:e48e2890e0a288626c77c35f9080b7a6e37cbcc0ba2ed0723295387bc2f963cf",
-    "editorial": "sha256:8c4763b15a7ae704b643b9d9f067f6098193163d23c6677d27c59ef84364161d",
-    "midnight": "sha256:d486a666d273a7a5bf222c2b91c1a5ded6d6145cf4b0136649d3c74ead0c145e",
-    "neutral": "sha256:8426e16c365be1e7a2ad7d0dd57873f102449683caa95bce8eaf7370842c46d7",
-    "technical": "sha256:92f5da5dff0fefb75923c48812b94d0d06b17d340af4a32a2ce72a50014f8dea"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:86bdc592d4d58e54ce2f291c53b77e95ba8498e6e56adc8ed7a59514478df928",
-      "freshHash": "sha256:86bdc592d4d58e54ce2f291c53b77e95ba8498e6e56adc8ed7a59514478df928",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:e48e2890e0a288626c77c35f9080b7a6e37cbcc0ba2ed0723295387bc2f963cf",
-      "freshHash": "sha256:e48e2890e0a288626c77c35f9080b7a6e37cbcc0ba2ed0723295387bc2f963cf",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:8c4763b15a7ae704b643b9d9f067f6098193163d23c6677d27c59ef84364161d",
-      "freshHash": "sha256:8c4763b15a7ae704b643b9d9f067f6098193163d23c6677d27c59ef84364161d",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:d486a666d273a7a5bf222c2b91c1a5ded6d6145cf4b0136649d3c74ead0c145e",
-      "freshHash": "sha256:d486a666d273a7a5bf222c2b91c1a5ded6d6145cf4b0136649d3c74ead0c145e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:8426e16c365be1e7a2ad7d0dd57873f102449683caa95bce8eaf7370842c46d7",
-      "freshHash": "sha256:8426e16c365be1e7a2ad7d0dd57873f102449683caa95bce8eaf7370842c46d7",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:92f5da5dff0fefb75923c48812b94d0d06b17d340af4a32a2ce72a50014f8dea",
-      "freshHash": "sha256:92f5da5dff0fefb75923c48812b94d0d06b17d340af4a32a2ce72a50014f8dea",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -836,6 +760,203 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:c43fafd516e6a431dda4b153e65617b84d73900979bee5e2271e2a98df19f81c",
+      "checklist": "sha256:2b9bdfdc7bde7ff5d85cb813d68a5a0229a8a40ad07a19e2f472985bc0d556d9",
+      "images": {
+        "clinical": "sha256:86bdc592d4d58e54ce2f291c53b77e95ba8498e6e56adc8ed7a59514478df928",
+        "consulting": "sha256:e48e2890e0a288626c77c35f9080b7a6e37cbcc0ba2ed0723295387bc2f963cf",
+        "editorial": "sha256:8c4763b15a7ae704b643b9d9f067f6098193163d23c6677d27c59ef84364161d",
+        "midnight": "sha256:d486a666d273a7a5bf222c2b91c1a5ded6d6145cf4b0136649d3c74ead0c145e",
+        "neutral": "sha256:8426e16c365be1e7a2ad7d0dd57873f102449683caa95bce8eaf7370842c46d7",
+        "technical": "sha256:92f5da5dff0fefb75923c48812b94d0d06b17d340af4a32a2ce72a50014f8dea"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "editorial": {
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "The diagram's software nodes are whole systems, and no container or component nodes appear."
+          }
+        },
+        "neutral": {
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "The three software elements are whole systems and there is no container or component in the diagram."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:c43fafd516e6a431dda4b153e65617b84d73900979bee5e2271e2a98df19f81c",
+      "checklist": "sha256:2b9bdfdc7bde7ff5d85cb813d68a5a0229a8a40ad07a19e2f472985bc0d556d9",
+      "images": {
+        "clinical": "sha256:86bdc592d4d58e54ce2f291c53b77e95ba8498e6e56adc8ed7a59514478df928",
+        "consulting": "sha256:e48e2890e0a288626c77c35f9080b7a6e37cbcc0ba2ed0723295387bc2f963cf",
+        "editorial": "sha256:8c4763b15a7ae704b643b9d9f067f6098193163d23c6677d27c59ef84364161d",
+        "midnight": "sha256:d486a666d273a7a5bf222c2b91c1a5ded6d6145cf4b0136649d3c74ead0c145e",
+        "neutral": "sha256:8426e16c365be1e7a2ad7d0dd57873f102449683caa95bce8eaf7370842c46d7",
+        "technical": "sha256:92f5da5dff0fefb75923c48812b94d0d06b17d340af4a32a2ce72a50014f8dea"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "All three software nodes carry system-level types, with no C4 container or component visible."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The horizontal lines terminate in arrowheads at Library Loans, with no bars or bar labels."
+          }
+        },
+        "technical": {
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "The software nodes are labelled Software System and show no container or component."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The diagram has arrowed connectors and no horizontal bars with category labels."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The lateral lines are arrow connectors between people and Library Loans, with no horizontal bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The only horizontal strokes are node outlines and relationship arrows, with no horizontal chart bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "Side-to-side marks terminate in arrowheads, and the diagram contains no horizontal chart bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
+          "rule": "node-technology",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "node-technology",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:c43fafd516e6a431dda4b153e65617b84d73900979bee5e2271e2a98df19f81c",
+      "checklist": "sha256:2b9bdfdc7bde7ff5d85cb813d68a5a0229a8a40ad07a19e2f472985bc0d556d9",
+      "images": {
+        "clinical": "sha256:86bdc592d4d58e54ce2f291c53b77e95ba8498e6e56adc8ed7a59514478df928",
+        "consulting": "sha256:e48e2890e0a288626c77c35f9080b7a6e37cbcc0ba2ed0723295387bc2f963cf",
+        "editorial": "sha256:8c4763b15a7ae704b643b9d9f067f6098193163d23c6677d27c59ef84364161d",
+        "midnight": "sha256:d486a666d273a7a5bf222c2b91c1a5ded6d6145cf4b0136649d3c74ead0c145e",
+        "neutral": "sha256:8426e16c365be1e7a2ad7d0dd57873f102449683caa95bce8eaf7370842c46d7",
+        "technical": "sha256:92f5da5dff0fefb75923c48812b94d0d06b17d340af4a32a2ce72a50014f8dea"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "The central box is a Software System at context level and exposes no containers or components."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "node-technology",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high", "hy4-flash-free"]
+        }
+      ]
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:86bdc592d4d58e54ce2f291c53b77e95ba8498e6e56adc8ed7a59514478df928",
+      "freshHash": "sha256:86bdc592d4d58e54ce2f291c53b77e95ba8498e6e56adc8ed7a59514478df928",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:e48e2890e0a288626c77c35f9080b7a6e37cbcc0ba2ed0723295387bc2f963cf",
+      "freshHash": "sha256:e48e2890e0a288626c77c35f9080b7a6e37cbcc0ba2ed0723295387bc2f963cf",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:8c4763b15a7ae704b643b9d9f067f6098193163d23c6677d27c59ef84364161d",
+      "freshHash": "sha256:8c4763b15a7ae704b643b9d9f067f6098193163d23c6677d27c59ef84364161d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:d486a666d273a7a5bf222c2b91c1a5ded6d6145cf4b0136649d3c74ead0c145e",
+      "freshHash": "sha256:d486a666d273a7a5bf222c2b91c1a5ded6d6145cf4b0136649d3c74ead0c145e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:8426e16c365be1e7a2ad7d0dd57873f102449683caa95bce8eaf7370842c46d7",
+      "freshHash": "sha256:8426e16c365be1e7a2ad7d0dd57873f102449683caa95bce8eaf7370842c46d7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:92f5da5dff0fefb75923c48812b94d0d06b17d340af4a32a2ce72a50014f8dea",
+      "freshHash": "sha256:92f5da5dff0fefb75923c48812b94d0d06b17d340af4a32a2ce72a50014f8dea",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

@@ -165,10 +165,6 @@
         "answer": "yes",
         "evidence": "The identities in the cards use the same familiar names heard in Wiseman's reference to Christina, Victor and Jeremy."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars appear among the four beige quote panels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black speaker names and dark brown role labels remain distinct on the light beige panels."
@@ -788,6 +784,35 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:2d1316cd00936051d8e396a7f71ae8f959d12e9566e6f1cb0488a8d01cffa9ca",
+      "checklist": "sha256:0b3870aaca8df6910216b929979cc5683417b960663378321150e1edcbd2fb53",
+      "images": {
+        "clinical": "sha256:044e8597f8a98d0457eea8ae23f9325fb4fee1323ab9c6c78ab3570d9a87e215",
+        "consulting": "sha256:1fd52e80fe2ed50c37dabaa71ed71bbb9c07c0104f6014d4366f356bd3de070c",
+        "editorial": "sha256:ca515a7ce12dc14dede1408d3c1676b7c021acc52c05fe58ec2e7c075859f902",
+        "midnight": "sha256:0cd9e5cc7523eb773af93db8d0771bb12e426f63c4880fc84c9d68bed9016a73",
+        "neutral": "sha256:398c85cefb4524656b6adbb64f7d0a74f23943610271ca14422a7b019014319a",
+        "technical": "sha256:9972c01e2dbd81902644cc4a46b79907bef6967e0934d1a0b114fdad2cc10de9"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars appear among the four beige quote panels."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

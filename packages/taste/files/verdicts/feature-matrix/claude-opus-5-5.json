@@ -1,0 +1,35 @@
+{
+  "block": "feature-matrix",
+  "definition": "sha256:f22f5a8b2e6be707b9878d54d6f795c88a670739de9e678aa205737195ff0b5a",
+  "checklist": "sha256:77450be4ca64bfdaa00f91831ed927f840e976abe2423d6bf2302831ab720a46",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "consulting": "sha256:20bddccbd909d60e8e8efd4ead5bbd4088b0cdc40bf1595d34ec60bc747450af",
+    "neutral": "sha256:1f28e3b0ae2b7825f62d4ab0cb5968e97d15b32490558e85fccb82c42ac3c4c1",
+    "technical": "sha256:7cef1ef87f545ae947444b097a46734a2d68c48552a853be07941f058df08d6d"
+  },
+  "answers": {
+    "consulting": {
+      "fm-feature-groups": {
+        "answer": "n/a",
+        "evidence": "Not more than ten features: only eight rows (Offline editing through Public API) are rated across Ledger, Atlas, Beacon, Corvus and Meridian with blue Has/Partly/Lacks circles."
+      }
+    },
+    "neutral": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a dot matrix with left-aligned feature names and filled, half or empty blue circles per vendor column. The Ledger column is shaded light grey with rounded corners."
+      }
+    },
+    "technical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: dark-blue Harvey balls fill a grid on an off-white page. Corvus has a dash for 'Data residency in the EU', and the legend reads Has / Partly / Lacks / Not known."
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "block": "bar",
+  "variant": "single",
+  "definition": "sha256:4c056ef4468c2ed4a77135e7dbac3fa5912ca5509b174f24aca279f540c85d1a",
+  "checklist": "sha256:3aa07f7d92d16c07f86f3ee25576329b9253c98e62a7380423b8b7b8287f4722",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:9fef37b97cad9d3382767020139c48ea3626ad96acc9b1836b597a136f2f259a",
+    "consulting": "sha256:acea7dce6739abccb4a36d84ac6d3d131cb6f48592079926bd44b30acaf13cb4",
+    "midnight": "sha256:3d1ac2b8b6a6eb243cca971133b6f5b635b480ca1268770abe7df58afc8f6ab0",
+    "neutral": "sha256:16c47f565df01c6f4e0eb6c2d75324d0207b38119ba6544d9ec8eb5d8a89a418"
+  },
+  "answers": {
+    "clinical": {
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: six horizontal bars on white show 1973 state assault arrest rates, with North Carolina in bright blue (337) and five light gray bars down to South Carolina (279)."
+      }
+    },
+    "consulting": {
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: consulting-style horizontal bar chart displays one vivid royal-blue bar for North Carolina (337) above five silver-gray bars for Florida (335) through South Carolina (279)."
+      }
+    },
+    "midnight": {
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: on a dark midnight-navy canvas, one light periwinkle bar for North Carolina (337) and five muted slate-gray bars plot absolute state arrest rates."
+      }
+    },
+    "neutral": {
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: neutral sans-serif horizontal bars on white pair one medium-blue North Carolina bar (337) with five neutral light-gray state bars from 335 down to 279."
+      }
+    }
+  }
+}

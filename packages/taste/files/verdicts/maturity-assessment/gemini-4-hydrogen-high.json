@@ -1,0 +1,35 @@
+{
+  "block": "maturity-assessment",
+  "definition": "sha256:f8fbd255d02c5623abab1a9e9ad93f67ccd8155a197894b1ff25b963d8c1f136",
+  "checklist": "sha256:e1a50b03fb23ebad6564e28b076d7d08b5b0660c68d12910e6370af106a83801",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:768e636281b5e9b90746468ddf8b06cfc7138c198a0003867a8ab65fbf66402a",
+    "editorial": "sha256:324f28eeeb82247a13baa3e9bfbea6cec4ca2f3241ee399ee11d7dfd1e0f758f",
+    "neutral": "sha256:e59acca26695ccbe65592112de43793c740b01396bd734231a236df27c331025"
+  },
+  "answers": {
+    "clinical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the clinical slide presents a seven-row maturity matrix with 'Current', 'Target', and 'Both' badges across columns 1–5."
+      }
+    },
+    "editorial": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the editorial cream slide shows a maturity grid table with warm grey 'Current' and terracotta 'Target'/'Both' badges."
+      }
+    },
+    "neutral": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the neutral slide shows a seven-row maturity matrix with rounded pill badges ('Current', 'Target', 'Both') and no bars."
+      }
+    }
+  }
+}

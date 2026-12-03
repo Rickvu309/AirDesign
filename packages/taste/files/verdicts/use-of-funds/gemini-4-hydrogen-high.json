@@ -1,0 +1,72 @@
+{
+  "block": "use-of-funds",
+  "definition": "sha256:1de64b37559aa2a1b10487f1a47bf61d8a07bd56888d7bd9ff2f3b318cdb8f27",
+  "checklist": "sha256:2874855e2dc8a579965dfe4347c0a3db4fa31c9f1b01dcca3a6c0fa3cd9ceee3",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:c7fa83b284f997b01743449b1b99f03ef98a482b6d7f2a414d1a5ad8da742587",
+    "consulting": "sha256:0cab29644261af4a3321f164a21473e52e58c985d7d8a2f5cb9c2b4cc531b0ac",
+    "editorial": "sha256:91f773f6f7025a2083383acf17d05a7acc6dda87559216a56a6df6e7ce87c90f",
+    "midnight": "sha256:11ed43828b4f7cbd52033de47d7212eeb8ef419d90e24f4999a6ecd26da8a816",
+    "neutral": "sha256:cb9273655cb2bc94b942b19e06489d5920d4aca5eb0d00b2d8f3313b2d218318",
+    "technical": "sha256:9b0437cfaebf6f3ec02463e72105b29ed712e13215ac0451da0a1f8d7ecf3005"
+  },
+  "answers": {
+    "clinical": {
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "On white, the four fund uses beside the blue/purple/teal donut use dark numbered badges 1–4 rather than bullet items."
+      }
+    },
+    "consulting": {
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "The consulting breakdown uses numbered circular badges 1–4 keyed to the donut chart on white, with no bullet items."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "Only the serif headline (Pilot plants and water testing take 75% of the raise) appears above the donut chart on white, with no subtitle."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a four-slice donut chart keyed 1–4 to an adjacent allocation list, with no stacked bar or column chart."
+      }
+    },
+    "editorial": {
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "On warm cream, four numbered circles 1–4 align with the terracotta-and-plum donut ring, with no bullet items."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "On warm cream, only the single-line serif title sits above the terracotta-and-plum donut chart, with no subtitle."
+      }
+    },
+    "midnight": {
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "On dark navy, white numbered badges 1–4 label the four uses alongside the donut chart, with no bullet items."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "On dark navy, the bright-blue, lavender, coral, and cyan ring represents a donut chart rather than a stacked bar or column chart."
+      }
+    },
+    "neutral": {
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "On white, four numbered circles 1–4 list the allocations next to the blue/violet/red/magenta donut, with no bullet items."
+      }
+    },
+    "technical": {
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "On cool off-white, allocations are marked with dark numbered badges 1–4 matching the donut segments, with no bullet items."
+      }
+    }
+  }
+}

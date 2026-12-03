@@ -1,0 +1,88 @@
+{
+  "block": "tiers",
+  "definition": "sha256:99bcd71d92bdf15e4eb47ed98d62eba664a7670936fd4ee19792f842a14f3390",
+  "checklist": "sha256:c9c108ad6c7ee099f7bf8f84f304d6147943d2a6154a9d02619d7ed59267e59a",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:11538a0c9be374ca6642f30c8468b6861006aedfd6b35ced2a4294f22addda5f",
+    "consulting": "sha256:5162de1239ae665c70da7391f2dcee64eacb95418e58cb51806742be9197baa4",
+    "editorial": "sha256:0d0a2537acb7fd0e56014d9ebca322981df24e0c93dcf241a78e65c5db45bb1b",
+    "midnight": "sha256:e34b2559720ca9595b8c53b8e2c05a2f3784a12f7bf927bc2ca99b7106b0092b",
+    "neutral": "sha256:022612c92f0c228bbdfb79e6e9041864462aa590ad845794e20be3ad0673d0fe",
+    "technical": "sha256:5d7d06262986ef41fcd60af58a47c3f79d0b232c98a95409567e3bbc0c1c1c9d"
+  },
+  "answers": {
+    "clinical": {
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The blue Recommended badge sits directly above Team inside the only blue-outlined card, which also holds the $8 price."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The center card's Everything in Starter, plus line uses the same Starter name shown on the left gray card."
+      }
+    },
+    "consulting": {
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The bright blue status rectangle is within the center card above Team, and each large serif price has its own heading and billing line inside the same card."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Below the serif $16, Everything in Team, plus reuses the center card's Team heading verbatim."
+      }
+    },
+    "editorial": {
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The rust Recommended rectangle and rust outline enclose the same Team offer, alongside two beige cards headed Starter and Enterprise."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "In the beige cards, the inclusion headings explicitly carry over Starter from the left card and Team from the rust-framed center card."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The black circle beside Timeline view in the rust-framed card matches the circles beside Boards and lists and Single sign-on, and the remaining features use the same marker."
+      }
+    },
+    "midnight": {
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The light-blue Recommended pill is above the white Team heading within the slate center card's light-blue outline."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The white inclusion text in the Enterprise card reads Everything in Team, plus, matching the white Team label in the center card."
+      }
+    },
+    "neutral": {
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The blue pill sits in the same pale gray card as Team, its description and $8 price, with a blue border tracing that card."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Above the center card's round bullets, Everything in Starter, plus uses exactly the name from the left card's bold heading."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "All nine feature lines have solid black dots, including Community support, Email support on working days and Phone support around the clock."
+      }
+    },
+    "technical": {
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The compact dark-blue Recommended tag sits over the Team heading inside the same narrow blue border, distinct from the unbordered $0 and $16 offers."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The two inheritance lines immediately above the bullet lists reuse the Starter and Team names printed atop the first and second blue-gray cards."
+      }
+    }
+  }
+}

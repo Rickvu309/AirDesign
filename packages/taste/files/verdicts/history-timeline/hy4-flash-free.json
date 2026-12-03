@@ -45,10 +45,6 @@
         "answer": "yes",
         "evidence": "Plain wording such as 'Store count reaches 40' matches the 'Swedish stores open' heading."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars with side labels in a timeline."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark headings and the muted blue-grey subtitles are both legible on white."
@@ -94,10 +90,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Headings and sublines use the same plain terms, e.g. 'Home delivery starts in 20 cities' with its online-share line."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars and side labels are present in this timeline."
       },
       "label-contrast": {
         "answer": "yes",
@@ -145,10 +137,6 @@
         "answer": "yes",
         "evidence": "Plain wording in the sublines, like 'Store count reaches 40', matches the Swedish stores heading."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no bar labels to align on this timeline."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black headings and brown-grey sublines read clearly on the cream background."
@@ -194,10 +182,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Sublines such as 'Members reach 1.2 million' use plain terms matching the Loyalty app heading."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "This timeline has no horizontal bars or side labels."
       },
       "label-contrast": {
         "answer": "yes",
@@ -245,10 +229,6 @@
         "answer": "yes",
         "evidence": "Headings and sublines use consistent plain language, e.g. 'Swedish stores open' with 'Store count reaches 40'."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars with side labels in the timeline."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark headings and grey-blue sublines are legible on white."
@@ -294,10 +274,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Plain wording such as 'Online orders launch' matches 'Online share reaches 6%' beneath it."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The timeline contains no side-labelled horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -644,6 +620,95 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:8e932bef6abd6df01fbfa1faae848fe944576c075e495b827468d2473d2c6517",
+      "checklist": "sha256:3e6d8d920aec679ad94994e7566522936394ce88d2135838c16dfaa4b048feaf",
+      "images": {
+        "clinical": "sha256:698e35c524b70d43c450eff79abf6eca3f83eaa4e66e932d3c3680fb5abc8a54",
+        "consulting": "sha256:9a7227ae0cb23a404851be34bfbf939ecad92079921ebd10f8acbe553414b015",
+        "editorial": "sha256:3e583703cc86b81b3234c0d6c9a8c3eae3534feb61b65cd99585ef442ea579a6",
+        "midnight": "sha256:d5fdf1c41c60a69c1b0a4c9da9b09651565c0675a6d266e565af0bc019579d43",
+        "neutral": "sha256:3f66fa98fe88e7c9fbdea389c0f030c651061813515555a3674515a31f11738f",
+        "technical": "sha256:d0ff19c1a07c163b656199982aab55c361fd163f549fcea7e9cf705484627f18"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars with side labels in a timeline."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars and side labels are present in this timeline."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no bar labels to align on this timeline."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "This timeline has no horizontal bars or side labels."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars with side labels in the timeline."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The timeline contains no side-labelled horizontal bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

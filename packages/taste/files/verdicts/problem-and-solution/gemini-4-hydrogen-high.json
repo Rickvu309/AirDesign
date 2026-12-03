@@ -1,0 +1,56 @@
+{
+  "block": "problem-and-solution",
+  "definition": "sha256:316423a675bfcf0c06707ad9ce3e3df2ba5b959c3a1d92f7e6ca23f160dc2ea4",
+  "checklist": "sha256:aa9279062669ed5f9dfb066f4bd610a283cd23377347a8d0ce536791b767bc62",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:bf135d63e504840af4f704a267cd1ba11a35de6cbd6b5b6447d67774cff46103",
+    "consulting": "sha256:d3ced59942ed657d056c42d6664e2e6753e207215e2e84074c5dc5c258f92555",
+    "editorial": "sha256:1e6ea61a2dcf9057c9a98e9754084c337651d87807a95b862d3e56a445c9c618",
+    "midnight": "sha256:528010af7fe3573b8729b0d9455468908322be15d9b7d79118173ffb1dce87c1",
+    "neutral": "sha256:59af72922862439aa30d6853c92a8a055b270dc7bd8991acf629c081c138a13f",
+    "technical": "sha256:8ac93708fe9ca023edc76e29b709d88f18eed7d43ff98d951028b8c001d08db3"
+  },
+  "answers": {
+    "clinical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Condition absent (category labels beside horizontal bars): the slide shows two columns ('The problem' and 'Our solution') of three mint-grey text boxes linked by arrows, with blue borders on the right, and no horizontal bars."
+      }
+    },
+    "consulting": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Condition absent (category labels beside horizontal bars): the slide pairs three light-grey problem boxes with three bright-blue-outlined solution boxes connected by arrows under serif headers, with no horizontal bars."
+      }
+    },
+    "editorial": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Condition absent (category labels beside horizontal bars): on the cream slide, three beige problem boxes point via arrows to three terracotta-bordered solution boxes, with no horizontal bars."
+      }
+    },
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Condition absent (category labels beside horizontal bars): on the dark navy slide, three dark-slate problem cards link by arrows to three periwinkle-bordered solution cards, with no horizontal bars."
+      }
+    },
+    "neutral": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Condition absent (category labels beside horizontal bars): on the white slide, three light-grey problem boxes link by arrows to three cobalt-blue-bordered solution boxes, with no horizontal bars."
+      }
+    },
+    "technical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Condition absent (category labels beside horizontal bars): on the off-white slide, three pale slate problem boxes link by arrows to three deep-blue-bordered solution boxes, with no horizontal bars."
+      }
+    }
+  }
+}

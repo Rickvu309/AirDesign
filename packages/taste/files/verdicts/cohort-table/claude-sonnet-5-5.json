@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:460a77b42301967d3da735b6bc70b19979594992fbe34be64c0724467d2fc7f9",
+    "consulting": "sha256:f0acbfe205dab4c65651fc85983504646727ed7bc7da168446fc44c14591c96f",
+    "editorial": "sha256:53eb0adfa62cb6d144990a34ed71b8d7466ada4fd3ebf86179425188d60d05b3",
+    "midnight": "sha256:80efd1560f65a49d168cc4e2e5409313242f077f34448a60fb585ece21ea579c",
+    "neutral": "sha256:77c09cb18f85ed99ec00480cd54e61ee6f73e9d9fc9780861e162313064e354a",
+    "technical": "sha256:6aee886c5e893c8bca244af8863b026e41939c3823400bd4ddaf072e93ad9079"
+  },
   "answers": {
     "clinical": {
       "cohort-table-start": {
@@ -41,10 +49,6 @@
         "answer": "yes",
         "evidence": "Title, subtitle and key all say 'subscribers still active'."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate headers and dark row labels on white."
@@ -56,6 +60,10 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title and slate subtitle on white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a heat-shaded retention table in blues with cohort rows 2025-01 to 2025-06 as left-aligned text and percentage cells."
       }
     },
     "consulting": {
@@ -91,10 +99,6 @@
         "answer": "yes",
         "evidence": "Consistent 'still active' wording."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey headers about 5.7:1 on white."
@@ -106,6 +110,10 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark title and grey subtitle on white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a triangular cohort grid in bright blue shades, row labels 2025-01 to 2025-06 are table text beside colour cells, not bars."
       }
     },
     "editorial": {
@@ -141,10 +149,6 @@
         "answer": "yes",
         "evidence": "Consistent wording."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Warm grey headers on cream above 4.5:1."
@@ -156,6 +160,10 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title, warm grey subtitle on cream."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a terracotta-brown cohort retention grid of percentage cells, with cohort month and count columns on the left."
       }
     },
     "midnight": {
@@ -191,10 +199,6 @@
         "answer": "yes",
         "evidence": "Consistent wording."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light grey-blue headers on dark navy."
@@ -206,6 +210,10 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "White title and grey-blue subtitle on dark navy."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Cohort table of first-paid months (2025-01 to 2025-06) with shaded percentage cells; no horizontal bars."
       }
     },
     "neutral": {
@@ -241,10 +249,6 @@
         "answer": "yes",
         "evidence": "Consistent wording."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey headers on white about 5.7:1."
@@ -256,6 +260,10 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Black title and grey subtitle on white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Cohort retention table with M1-M8 cells; the row labels are table rows, not bars."
       }
     },
     "technical": {
@@ -291,10 +299,6 @@
         "answer": "yes",
         "evidence": "Consistent wording."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate headers on off-white above 4.5:1."
@@ -306,17 +310,81 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark title and slate subtitle on off-white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a navy-blue shaded cohort table whose first column is cohort months, with a 0% to 100% colour key beneath."
       }
     }
   },
-  "images": {
-    "clinical": "sha256:460a77b42301967d3da735b6bc70b19979594992fbe34be64c0724467d2fc7f9",
-    "consulting": "sha256:f0acbfe205dab4c65651fc85983504646727ed7bc7da168446fc44c14591c96f",
-    "editorial": "sha256:53eb0adfa62cb6d144990a34ed71b8d7466ada4fd3ebf86179425188d60d05b3",
-    "midnight": "sha256:80efd1560f65a49d168cc4e2e5409313242f077f34448a60fb585ece21ea579c",
-    "neutral": "sha256:77c09cb18f85ed99ec00480cd54e61ee6f73e9d9fc9780861e162313064e354a",
-    "technical": "sha256:6aee886c5e893c8bca244af8863b026e41939c3823400bd4ddaf072e93ad9079"
-  },
+  "history": [
+    {
+      "definition": "sha256:55d6632ed4b4372f0810ea960164b92182b42dfadc41e83d050ee280b293e3fd",
+      "checklist": "sha256:cd942c82f732f5a90284e0eb50738180d08864b9b2f08041ff1b7af27dba41db",
+      "images": {
+        "clinical": "sha256:460a77b42301967d3da735b6bc70b19979594992fbe34be64c0724467d2fc7f9",
+        "consulting": "sha256:f0acbfe205dab4c65651fc85983504646727ed7bc7da168446fc44c14591c96f",
+        "editorial": "sha256:53eb0adfa62cb6d144990a34ed71b8d7466ada4fd3ebf86179425188d60d05b3",
+        "midnight": "sha256:80efd1560f65a49d168cc4e2e5409313242f077f34448a60fb585ece21ea579c",
+        "neutral": "sha256:77c09cb18f85ed99ec00480cd54e61ee6f73e9d9fc9780861e162313064e354a",
+        "technical": "sha256:6aee886c5e893c8bca244af8863b026e41939c3823400bd4ddaf072e93ad9079"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:55d6632ed4b4372f0810ea960164b92182b42dfadc41e83d050ee280b293e3fd",
+      "checklist": "sha256:cd942c82f732f5a90284e0eb50738180d08864b9b2f08041ff1b7af27dba41db",
+      "images": {
+        "clinical": "sha256:460a77b42301967d3da735b6bc70b19979594992fbe34be64c0724467d2fc7f9",
+        "consulting": "sha256:f0acbfe205dab4c65651fc85983504646727ed7bc7da168446fc44c14591c96f",
+        "editorial": "sha256:53eb0adfa62cb6d144990a34ed71b8d7466ada4fd3ebf86179425188d60d05b3",
+        "midnight": "sha256:80efd1560f65a49d168cc4e2e5409313242f077f34448a60fb585ece21ea579c",
+        "neutral": "sha256:77c09cb18f85ed99ec00480cd54e61ee6f73e9d9fc9780861e162313064e354a",
+        "technical": "sha256:6aee886c5e893c8bca244af8863b026e41939c3823400bd4ddaf072e93ad9079"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        }
+      }
+    }
+  ],
   "imageDiffs": {
     "clinical": {
       "judgedHash": "sha256:460a77b42301967d3da735b6bc70b19979594992fbe34be64c0724467d2fc7f9",

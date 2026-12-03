@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:a9166a0fd3fe46bacf0202233188bb870402d4d70535abaa365f3644b7b72b87",
+    "consulting": "sha256:78b98c516a16c382e721982e3334d586433da28c46bdb6e91a65c45f7eaba40e",
+    "editorial": "sha256:c4d3ecee5a8587c4a8d802b75235961285944808e2096378f33cb4831e459df3",
+    "midnight": "sha256:38ad0e5982e826206018957e918452129063edc2acf674c4917b6ef3e3e5f6b6",
+    "neutral": "sha256:8e5b1c8105b26133d4d7938c6827c42600b3dcd574a312471b4cbb29dfa24ef5",
+    "technical": "sha256:576bb12e9462bff90735960df129f7227bbafdd8afa4c9fe6e3b7dfe80f70c7f"
+  },
   "answers": {
     "clinical": {
       "framework-named": {
@@ -28,10 +36,6 @@
       "framework-applied": {
         "answer": "yes",
         "evidence": "Bullets are about heat pumps, e.g. 'A £7,500 grant covers each install until 2028'."
-      },
-      "framework-cross-cutting-apart": {
-        "answer": "n/a",
-        "evidence": "PESTLE has no element that spans the others."
       },
       "framework-parallel-content": {
         "answer": "yes",
@@ -57,17 +61,17 @@
         "answer": "yes",
         "evidence": "Each list sits under its box heading (Political, Economic and so on)."
       },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No trailing commas, semicolons or conjunctions on any bullet."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Plain bullets only, no icon-led list."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark text on white card bodies."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Bullets like 'A £7,500 grant covers each install until 2028' and 'Most homes keep their radiators' end with no semicolon, comma or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icon-led list: the two bullets in each of six cards are identical small dots under grey-teal header strips, with no pictograms."
       }
     },
     "consulting": {
@@ -91,10 +95,6 @@
         "answer": "yes",
         "evidence": "Bullets are specific to UK heat pumps (grant, gas boiler ban, 70°C units)."
       },
-      "framework-cross-cutting-apart": {
-        "answer": "n/a",
-        "evidence": "No spanning element in PESTLE."
-      },
       "framework-parallel-content": {
         "answer": "yes",
         "evidence": "Each box has two fact bullets under a header strip."
@@ -106,10 +106,6 @@
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "All bullets are full clauses with subject and verb."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "No sequence or ranking among items."
       },
       "list-item-unordered": {
         "answer": "yes",
@@ -123,13 +119,21 @@
         "answer": "yes",
         "evidence": "No trailing punctuation or conjunctions."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No icons, only bullets."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on white."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Every PESTLE card in this style (grey header strips with a royal-blue title) uses plain round bullets only; no icons appear on list items."
+      },
+      "framework-cross-cutting-apart": {
+        "answer": "n/a",
+        "evidence": "No spanning element: the PESTLE slide shows six equal cards (Political, Economic, Social, Technological, Legal, Environmental) in a 3x2 grid with grey header strips, and no full-width band."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered or ranked items: six PESTLE factor cards (Political to Environmental) each hold two plain round-bulleted facts under a grey header, in no sequence."
       }
     },
     "editorial": {
@@ -152,10 +156,6 @@
       "framework-applied": {
         "answer": "yes",
         "evidence": "Each box says what the factor means for heat pump demand, e.g. 'Installers are booked eight weeks ahead'."
-      },
-      "framework-cross-cutting-apart": {
-        "answer": "n/a",
-        "evidence": "No element spans all others in PESTLE."
       },
       "framework-parallel-content": {
         "answer": "yes",
@@ -185,13 +185,17 @@
         "answer": "yes",
         "evidence": "No trailing punctuation."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Plain bullets only."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark text on white box bodies."
+      },
+      "framework-cross-cutting-apart": {
+        "answer": "yes",
+        "evidence": "Six beige-headed peer cards in two rows of three with no full-width enabler or foundation, so nothing spans the others."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: every row is led by a small round bullet dot, and the cards carry only text headers on tan strips."
       }
     },
     "midnight": {
@@ -215,10 +219,6 @@
         "answer": "yes",
         "evidence": "Content is specific, e.g. 'Sales of new gas boilers end in 2035'."
       },
-      "framework-cross-cutting-apart": {
-        "answer": "n/a",
-        "evidence": "No spanning element in this model."
-      },
       "framework-parallel-content": {
         "answer": "yes",
         "evidence": "Each card has two fact bullets under a heading strip."
@@ -230,10 +230,6 @@
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "All bullets are subject-verb clauses."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "No ranked or sequential items."
       },
       "list-item-unordered": {
         "answer": "yes",
@@ -247,13 +243,17 @@
         "answer": "yes",
         "evidence": "No trailing punctuation."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No icons, plain bullets."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "White text on dark navy card bodies."
+      },
+      "framework-cross-cutting-apart": {
+        "answer": "n/a",
+        "evidence": "Dark PESTLE grid of six equal cards (Political, Economic, Social, Technological, Legal, Environmental); none is an enabler or foundation spanning the others, and no full-width band appears."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: six rounded dark-navy PESTLE cards hold bullet facts, with the Political card wrapping its first bullet onto a second line."
       }
     },
     "neutral": {
@@ -277,10 +277,6 @@
         "answer": "yes",
         "evidence": "Bullets are about UK heat pumps, e.g. 'Most homes keep their radiators'."
       },
-      "framework-cross-cutting-apart": {
-        "answer": "n/a",
-        "evidence": "No spanning element."
-      },
       "framework-parallel-content": {
         "answer": "yes",
         "evidence": "Each card has two bullets of facts."
@@ -292,10 +288,6 @@
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "Bullets are parallel clauses."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Not a sequence."
       },
       "list-item-unordered": {
         "answer": "yes",
@@ -309,13 +301,21 @@
         "answer": "yes",
         "evidence": "No trailing punctuation."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No icons."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Black text on white."
+      },
+      "framework-cross-cutting-apart": {
+        "answer": "n/a",
+        "evidence": "No spanning element: six equal rounded cards sit in a 3x2 grid under a blue PESTLE heading, each with a light header and two bullets, and nothing runs across all of them."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icon-led list: all twelve rows start with the same small black bullet dot, and there are no pictograms anywhere on the cards."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Items are not ordered: six rounded cards with light grey headers hold bullets such as Most homes keep their radiators, and the blue PESTLE heading above is just a title."
       }
     },
     "technical": {
@@ -339,10 +339,6 @@
         "answer": "yes",
         "evidence": "Facts are specific to UK heat pumps, such as '£10k-£14k before the grant'."
       },
-      "framework-cross-cutting-apart": {
-        "answer": "n/a",
-        "evidence": "PESTLE has no spanning element."
-      },
       "framework-parallel-content": {
         "answer": "yes",
         "evidence": "Every card has two bullet facts."
@@ -354,10 +350,6 @@
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "Bullets are subject-verb clauses."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Items are not ranked or sequential."
       },
       "list-item-unordered": {
         "answer": "yes",
@@ -371,24 +363,236 @@
         "answer": "yes",
         "evidence": "No trailing punctuation."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Plain bullets, no icons."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark text on white."
+      },
+      "framework-cross-cutting-apart": {
+        "answer": "n/a",
+        "evidence": "No spanning element: six equal cards in a 3x2 grid on a pale background, the Political card wrapping its first bullet to two lines, and no enabler band crosses the grid."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not an ordered list: six PESTLE cards with pale blue-grey header bands use small dot bullets, and the Political card wraps its first bullet to two lines."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: each fact is led by a tiny dot bullet, and card headers are plain bold words with no pictograms."
       }
     }
   },
-  "images": {
-    "clinical": "sha256:a9166a0fd3fe46bacf0202233188bb870402d4d70535abaa365f3644b7b72b87",
-    "consulting": "sha256:78b98c516a16c382e721982e3334d586433da28c46bdb6e91a65c45f7eaba40e",
-    "editorial": "sha256:c4d3ecee5a8587c4a8d802b75235961285944808e2096378f33cb4831e459df3",
-    "midnight": "sha256:38ad0e5982e826206018957e918452129063edc2acf674c4917b6ef3e3e5f6b6",
-    "neutral": "sha256:8e5b1c8105b26133d4d7938c6827c42600b3dcd574a312471b4cbb29dfa24ef5",
-    "technical": "sha256:576bb12e9462bff90735960df129f7227bbafdd8afa4c9fe6e3b7dfe80f70c7f"
-  },
+  "history": [
+    {
+      "definition": "sha256:5a60f94af9314fcf684e7759f98e5b363f17f7b6e884421c0dc2a97eb1f0de86",
+      "checklist": "sha256:2ceccc54701de8f0c2267e3ec16c94f4ad1f4b1c73af7782112239f5555516b8",
+      "images": {
+        "clinical": "sha256:a9166a0fd3fe46bacf0202233188bb870402d4d70535abaa365f3644b7b72b87",
+        "consulting": "sha256:78b98c516a16c382e721982e3334d586433da28c46bdb6e91a65c45f7eaba40e",
+        "editorial": "sha256:c4d3ecee5a8587c4a8d802b75235961285944808e2096378f33cb4831e459df3",
+        "midnight": "sha256:38ad0e5982e826206018957e918452129063edc2acf674c4917b6ef3e3e5f6b6",
+        "neutral": "sha256:8e5b1c8105b26133d4d7938c6827c42600b3dcd574a312471b4cbb29dfa24ef5",
+        "technical": "sha256:576bb12e9462bff90735960df129f7227bbafdd8afa4c9fe6e3b7dfe80f70c7f"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "framework-cross-cutting-apart": {
+            "answer": "n/a",
+            "evidence": "PESTLE has no element that spans the others."
+          }
+        },
+        "editorial": {
+          "framework-cross-cutting-apart": {
+            "answer": "n/a",
+            "evidence": "No element spans all others in PESTLE."
+          }
+        },
+        "midnight": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons, plain bullets."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "framework-cross-cutting-apart",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        },
+        {
+          "style": "editorial",
+          "rule": "framework-cross-cutting-apart",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:5a60f94af9314fcf684e7759f98e5b363f17f7b6e884421c0dc2a97eb1f0de86",
+      "checklist": "sha256:2ceccc54701de8f0c2267e3ec16c94f4ad1f4b1c73af7782112239f5555516b8",
+      "images": {
+        "clinical": "sha256:a9166a0fd3fe46bacf0202233188bb870402d4d70535abaa365f3644b7b72b87",
+        "consulting": "sha256:78b98c516a16c382e721982e3334d586433da28c46bdb6e91a65c45f7eaba40e",
+        "editorial": "sha256:c4d3ecee5a8587c4a8d802b75235961285944808e2096378f33cb4831e459df3",
+        "midnight": "sha256:38ad0e5982e826206018957e918452129063edc2acf674c4917b6ef3e3e5f6b6",
+        "neutral": "sha256:8e5b1c8105b26133d4d7938c6827c42600b3dcd574a312471b4cbb29dfa24ef5",
+        "technical": "sha256:576bb12e9462bff90735960df129f7227bbafdd8afa4c9fe6e3b7dfe80f70c7f"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "framework-cross-cutting-apart": {
+            "answer": "n/a",
+            "evidence": "No spanning element in this model."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:5a60f94af9314fcf684e7759f98e5b363f17f7b6e884421c0dc2a97eb1f0de86",
+      "checklist": "sha256:2ceccc54701de8f0c2267e3ec16c94f4ad1f4b1c73af7782112239f5555516b8",
+      "images": {
+        "clinical": "sha256:a9166a0fd3fe46bacf0202233188bb870402d4d70535abaa365f3644b7b72b87",
+        "consulting": "sha256:78b98c516a16c382e721982e3334d586433da28c46bdb6e91a65c45f7eaba40e",
+        "editorial": "sha256:c4d3ecee5a8587c4a8d802b75235961285944808e2096378f33cb4831e459df3",
+        "midnight": "sha256:38ad0e5982e826206018957e918452129063edc2acf674c4917b6ef3e3e5f6b6",
+        "neutral": "sha256:8e5b1c8105b26133d4d7938c6827c42600b3dcd574a312471b4cbb29dfa24ef5",
+        "technical": "sha256:576bb12e9462bff90735960df129f7227bbafdd8afa4c9fe6e3b7dfe80f70c7f"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No trailing commas, semicolons or conjunctions on any bullet."
+          }
+        },
+        "consulting": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons, only bullets."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:5a60f94af9314fcf684e7759f98e5b363f17f7b6e884421c0dc2a97eb1f0de86",
+      "checklist": "sha256:2ceccc54701de8f0c2267e3ec16c94f4ad1f4b1c73af7782112239f5555516b8",
+      "images": {
+        "clinical": "sha256:a9166a0fd3fe46bacf0202233188bb870402d4d70535abaa365f3644b7b72b87",
+        "consulting": "sha256:78b98c516a16c382e721982e3334d586433da28c46bdb6e91a65c45f7eaba40e",
+        "editorial": "sha256:c4d3ecee5a8587c4a8d802b75235961285944808e2096378f33cb4831e459df3",
+        "midnight": "sha256:38ad0e5982e826206018957e918452129063edc2acf674c4917b6ef3e3e5f6b6",
+        "neutral": "sha256:8e5b1c8105b26133d4d7938c6827c42600b3dcd574a312471b4cbb29dfa24ef5",
+        "technical": "sha256:576bb12e9462bff90735960df129f7227bbafdd8afa4c9fe6e3b7dfe80f70c7f"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "framework-cross-cutting-apart": {
+            "answer": "n/a",
+            "evidence": "No spanning element in PESTLE."
+          }
+        },
+        "neutral": {
+          "framework-cross-cutting-apart": {
+            "answer": "n/a",
+            "evidence": "No spanning element."
+          }
+        },
+        "technical": {
+          "framework-cross-cutting-apart": {
+            "answer": "n/a",
+            "evidence": "PESTLE has no spanning element."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:5a60f94af9314fcf684e7759f98e5b363f17f7b6e884421c0dc2a97eb1f0de86",
+      "checklist": "sha256:2ceccc54701de8f0c2267e3ec16c94f4ad1f4b1c73af7782112239f5555516b8",
+      "images": {
+        "clinical": "sha256:a9166a0fd3fe46bacf0202233188bb870402d4d70535abaa365f3644b7b72b87",
+        "consulting": "sha256:78b98c516a16c382e721982e3334d586433da28c46bdb6e91a65c45f7eaba40e",
+        "editorial": "sha256:c4d3ecee5a8587c4a8d802b75235961285944808e2096378f33cb4831e459df3",
+        "midnight": "sha256:38ad0e5982e826206018957e918452129063edc2acf674c4917b6ef3e3e5f6b6",
+        "neutral": "sha256:8e5b1c8105b26133d4d7938c6827c42600b3dcd574a312471b4cbb29dfa24ef5",
+        "technical": "sha256:576bb12e9462bff90735960df129f7227bbafdd8afa4c9fe6e3b7dfe80f70c7f"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Plain bullets only, no icon-led list."
+          }
+        },
+        "consulting": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No sequence or ranking among items."
+          }
+        },
+        "editorial": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Plain bullets only."
+          }
+        },
+        "midnight": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No ranked or sequential items."
+          }
+        },
+        "neutral": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons."
+          }
+        },
+        "technical": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Items are not ranked or sequential."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Plain bullets, no icons."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:5a60f94af9314fcf684e7759f98e5b363f17f7b6e884421c0dc2a97eb1f0de86",
+      "checklist": "sha256:2ceccc54701de8f0c2267e3ec16c94f4ad1f4b1c73af7782112239f5555516b8",
+      "images": {
+        "clinical": "sha256:a9166a0fd3fe46bacf0202233188bb870402d4d70535abaa365f3644b7b72b87",
+        "consulting": "sha256:78b98c516a16c382e721982e3334d586433da28c46bdb6e91a65c45f7eaba40e",
+        "editorial": "sha256:c4d3ecee5a8587c4a8d802b75235961285944808e2096378f33cb4831e459df3",
+        "midnight": "sha256:38ad0e5982e826206018957e918452129063edc2acf674c4917b6ef3e3e5f6b6",
+        "neutral": "sha256:8e5b1c8105b26133d4d7938c6827c42600b3dcd574a312471b4cbb29dfa24ef5",
+        "technical": "sha256:576bb12e9462bff90735960df129f7227bbafdd8afa4c9fe6e3b7dfe80f70c7f"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "neutral": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Not a sequence."
+          }
+        }
+      }
+    }
+  ],
   "imageDiffs": {
     "clinical": {
       "judgedHash": "sha256:a9166a0fd3fe46bacf0202233188bb870402d4d70535abaa365f3644b7b72b87",

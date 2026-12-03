@@ -170,7 +170,7 @@ export function recordAnswers({
     const bound = boundImages(verdictsDir, sheet)
     const narrowed =
       !acceptsFrozen(frozen, sheet) &&
-      rules.length < frozen.rules.length &&
+      rules.length <= frozen.rules.length &&
       rules.every(({ card, id, rule }) =>
         frozen.rules.some((each) => each.id === id && each.card === card && each.rule === rule),
       )
@@ -189,6 +189,7 @@ export function recordAnswers({
         .filter(([, ids]) => ids.length > 0),
     )
     const diffs = {}
+    if (Object.keys(keptAsks).length === 0) continue
     const asked = requested(sheet, keptAsks)
       .map(([style, checks]) => [style, checks.filter(({ id }) => decides === undefined || id === decides.rule)])
       .filter(([, checks]) => checks.length > 0)

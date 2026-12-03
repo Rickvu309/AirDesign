@@ -1,0 +1,36 @@
+{
+  "block": "list",
+  "variant": "bullet",
+  "definition": "sha256:f3c6771ad83c2576d5167e82c6acb9fd177729919ba69fececb12add0ccd2640",
+  "checklist": "sha256:3e3410561c39d28c7f32ada91aad322a236d5f5fca2cdd0a1d39173949820836",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "editorial": "sha256:e800c1877e0aba7fd5a1e7f9811bd7686679d54c67a87ebcb6975f79a50b82ff",
+    "clinical": "sha256:cdf03a00a0a7a34e829b587f4648ce5c6b3329b25aa05c072e8c55a95ff25ec0",
+    "consulting": "sha256:8bfd50658ce228aa9afcc3df5aa04452ee9d73fd7e57784d850993d2a4d44004"
+  },
+  "answers": {
+    "clinical": {
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: the five frictions use small plain round bullets in a sans font, starting 'Delivery dates stay vague until checkout'."
+      }
+    },
+    "consulting": {
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: serif title over five sans entries marked with identical small dot bullets, the longest being 'Returns by post take longer than returns in a store'."
+      }
+    },
+    "editorial": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered: 'Customers named five frictions in 42 interviews' lists five unranked frictions with no shares or sequence, shown with round bullets on the cream slide."
+      }
+    }
+  }
+}

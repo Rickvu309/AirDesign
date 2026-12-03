@@ -1,360 +1,605 @@
 {
   "block": "findings-and-implications",
   "definition": "sha256:b0f9ca07d4877e605b1d7203dbd5c5468184c68c3178b52c54ddc458144d55a0",
-  "checklist": "sha256:7a750f604f39562c65e1d595bb7e0fefc0c1129cb440d0b9dd77dcb54ab013a1",
+  "checklist": "sha256:58313436892e7312a3922bb9d8c1beef718da5f87f8809eca01ae90bae70de26",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:c0bdb48f936fd48acf1e252845789b96d7faba8a1fa7884c47898ad64909eebd",
+    "consulting": "sha256:5d1921831dee3a578a7d60ceaa80039557f971460d247fecb0e9d8304488d871",
+    "editorial": "sha256:24e59b322ecf5ec707f427cfe063bfd2cbce2cda0e527d289bc5decae615cfe3",
+    "midnight": "sha256:093306facb81a712c4e33c5c3496b883a6b4429ee5c98312121f337d39ab0228",
+    "neutral": "sha256:c52c757d7cab5bcd652a0efc3125dd6b1b6e4a005518d7d1b434ed0856e2e724",
+    "technical": "sha256:8f2d329f7d5f542f9a0fc30b3f2263e71b537ab178341d75c4d5b22ac867f79c"
+  },
   "answers": {
     "clinical": {
       "fi-columns-named": {
         "answer": "yes",
-        "evidence": "Findings are on the left under 'What we found' and implications on the right under 'What it means for us', each with a bold heading above a rule."
+        "evidence": "Left column headed 'What we found' at x=136, right column headed 'What it means for us' at x=1023, both bold dark text above one thin rule on white."
       },
       "fi-level": {
         "answer": "yes",
-        "evidence": "Each finding row lines up with the shaded implication box to its right, three rows in the same order."
+        "evidence": "Each arrow sits at y=399, 518 and 638, centred on its pale grey-blue implication box and on its two-line finding, so the three pairs read in the same order."
       },
       "fi-so-what": {
         "answer": "yes",
-        "evidence": "Implications give actions, e.g. 'Send live tracking by text' and 'Move routine questions to chat', not restatements of the finding."
+        "evidence": "The 'Two in three calls ask where an order is' finding leads to 'Send live tracking by text', an action with a 40% payoff, not a restatement."
       },
       "fi-specific": {
         "answer": "yes",
-        "evidence": "Findings carry facts: 'Two in three support calls', 'three times as likely to cancel', 'Chat closes 82%... against 61%'."
+        "evidence": "Findings carry observed figures: two in three calls, three times as likely to cancel after 4 minutes, chat 82% against phone 61%."
       },
       "fi-parallel": {
         "answer": "yes",
-        "evidence": "All three implications are imperative actions: Send, Staff, Move."
+        "evidence": "The three implications open with the imperative verbs Send, Staff and Move, so all are actions."
       },
       "fi-direction": {
         "answer": "yes",
-        "evidence": "Findings column is left, implications right, and arrows between the columns point right."
+        "evidence": "Findings sit left, implications right, and three slate arrows between the columns point right with filled heads."
       },
       "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The two column headings 'What we found' and 'What it means for us' make clear which column each label names."
+        "answer": "n/a",
+        "evidence": "No exhibit with labels: the slide is two text columns with headings only, no chart or diagram annotations."
       },
       "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Headings use plain everyday words consistent with the body text; no jargon term differs from the exhibit text."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All headings and text are set horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names; the two headings are short."
+        "answer": "n/a",
+        "evidence": "No exhibit labels are shown; the slide holds paired sentences in a findings column and a shaded implications column."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars, so the rule cannot apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Headings are set in a sans serif typeface."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations appear in the labels."
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; there are no bars, only three rows of sentences joined by arrows."
       },
       "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark slate text on white and on the pale grey-blue implication boxes, far above 4.5:1."
+        "answer": "n/a",
+        "evidence": "No exhibit labels are present; the text here is column headings and sentences, with dark slate text on white and on pale grey-blue."
       }
     },
     "consulting": {
       "fi-columns-named": {
         "answer": "yes",
-        "evidence": "Left column headed 'What we found', right column headed 'What it means for us', with a dark rule beneath both."
+        "evidence": "'What we found' heads the left column and 'What it means for us' the right, both bold near-black above a full-width black rule, neutral grey implication panels below."
       },
       "fi-level": {
         "answer": "yes",
-        "evidence": "Each finding sits level with its grey implication box and arrow, three rows in order."
+        "evidence": "Grey arrows at y=399, 521 and 642 line up with the vertical middle of each grey panel, and row three's finding is level with the 'Move routine questions' panel."
       },
       "fi-so-what": {
         "answer": "yes",
-        "evidence": "Implications say what to do: 'Send live tracking by text', 'Staff the Monday morning peak first', 'Move routine questions to chat'."
+        "evidence": "'Customers who wait over 4 minutes are three times as likely to cancel' is followed by 'Staff the Monday morning peak first', a decision rather than a repeat."
       },
       "fi-specific": {
         "answer": "yes",
-        "evidence": "Findings are concrete facts with numbers such as 'Two in three', '4 minutes', '82%... against 61%'."
+        "evidence": "Each left sentence is a measured fact, for example 'Chat closes 82% of questions in one contact, against 61% by phone'."
       },
       "fi-parallel": {
         "answer": "yes",
-        "evidence": "All three implications begin with an imperative verb."
+        "evidence": "Right-hand panels all start with a base-form verb: Send, Staff, Move, each an instruction."
       },
       "fi-direction": {
         "answer": "yes",
-        "evidence": "Findings are left, implications right, and the grey arrows between them point right."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Column headings clearly name what each column holds."
+        "evidence": "Reading goes left finding, grey arrow pointing right, then right-hand grey panel, consistently across all three rows."
       },
       "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms used for the headings, no differing jargon from the body text."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All label text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names; headings are short."
+        "answer": "n/a",
+        "evidence": "No exhibit labels exist here; the content is plain sentences in grey-shaded panels beside arrows."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars on this slide, so the rule cannot apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Headings are set in a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations are used in labels."
+        "answer": "n/a",
+        "evidence": "No horizontal bars or category labels; three sentence pairs joined by arrows fill the slide."
       },
       "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black text on white and on light grey boxes, well above 4.5:1."
+        "answer": "n/a",
+        "evidence": "No exhibit labels to judge; only headings and sentences appear, in near-black on white and light grey."
       }
     },
     "editorial": {
       "fi-columns-named": {
         "answer": "yes",
-        "evidence": "'What we found' heads the left column and 'What it means for us' heads the right, above a dark rule."
+        "evidence": "On the warm cream page, 'What we found' sits left and 'What it means for us' right, bold sans headings above a thin dark rule."
       },
       "fi-level": {
         "answer": "yes",
-        "evidence": "Each finding aligns with the beige implication box and arrow on its row, same order."
+        "evidence": "The brown-grey arrows at y=400, 522 and 645 sit in line with each beige panel, so finding two ('over 4 minutes on hold') aligns with the 'Staff the Monday morning peak' panel."
       },
       "fi-so-what": {
         "answer": "yes",
-        "evidence": "Implications are actions such as 'Move routine questions to chat and keep the phone lines for complaints and large orders'."
+        "evidence": "The finding that chat closes 82% against 61% leads to 'Move routine questions to chat and keep the phone lines for complaints', a stated course of action."
       },
       "fi-specific": {
         "answer": "yes",
-        "evidence": "Findings contain numbers and observed cases: 'Two in three', 'over 4 minutes', '82%... 61%'."
+        "evidence": "Findings are facts with numbers: 'three times as likely to cancel' and 'Two in three support calls' are observed rates."
       },
       "fi-parallel": {
         "answer": "yes",
-        "evidence": "Implications all start with an imperative verb: Send, Staff, Move."
+        "evidence": "Beige panels begin Send, Staff, Move, so every implication is an imperative action."
       },
       "fi-direction": {
         "answer": "yes",
-        "evidence": "Left-to-right columns with brown arrows pointing right between them."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Column headings make it clear which thing each names."
+        "evidence": "Findings left, implications right, with a thin warm-brown arrow in each row whose head points right."
       },
       "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Headings use ordinary words, consistent with the body text."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names exist; headings are short."
+        "answer": "n/a",
+        "evidence": "No exhibit labels appear; only column headings and sentences sit on the cream page and beige blocks."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars, so the rule cannot apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Headings are set in a sans serif typeface."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations in labels."
+        "answer": "n/a",
+        "evidence": "No bars or category labels; the slide shows three text rows linked by arrows on cream."
       },
       "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark brown-black text on cream and on beige boxes, comfortably above 4.5:1."
+        "answer": "n/a",
+        "evidence": "No exhibit labels are present; text is dark charcoal on cream and on beige, belonging to headings and sentences."
       }
     },
     "midnight": {
       "fi-columns-named": {
         "answer": "yes",
-        "evidence": "White bold headings 'What we found' (left) and 'What it means for us' (right) over a thin light rule."
+        "evidence": "On the dark navy slide, white bold headings 'What we found' (left) and 'What it means for us' (right) sit above a thin white rule."
       },
       "fi-level": {
         "answer": "yes",
-        "evidence": "Each finding row is level with its navy implication box and arrow, three rows in order."
+        "evidence": "Light grey arrows at y=400, 522 and 645 match the centres of the three slightly lighter navy panels, and each finding shares its row with its panel."
       },
       "fi-so-what": {
         "answer": "yes",
-        "evidence": "Implications say what to do, e.g. 'Staff the Monday morning peak first, when 70% of the long waits happen'."
+        "evidence": "'Two in three support calls ask where an order is' is answered by 'Send live tracking by text, which should remove about 40% of calls', a consequence-bearing action."
       },
       "fi-specific": {
         "answer": "yes",
-        "evidence": "Findings are specific facts: 'Two in three support calls', 'three times as likely to cancel', '82%... 61%'."
+        "evidence": "White left-column sentences give counted facts such as 'Customers who wait over 4 minutes on hold are three times as likely to cancel'."
       },
       "fi-parallel": {
         "answer": "yes",
-        "evidence": "All implications are imperative actions: Send, Staff, Move."
+        "evidence": "Right panels open Send, Staff, Move, one imperative form throughout."
       },
       "fi-direction": {
         "answer": "yes",
-        "evidence": "Findings left, implications right, light grey arrows between them point right."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The two column headings clearly name their columns."
+        "evidence": "Left to right order is shown with pale arrows pointing right between the white findings and the navy implication panels."
       },
       "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain everyday terms in the headings, matching the body text."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is set horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names are present."
+        "answer": "n/a",
+        "evidence": "No exhibit labels are shown; sentences and two headings are all that appear on the navy background."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars exist on this slide, so the rule cannot apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Headings are in a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations appear in the labels."
+        "answer": "n/a",
+        "evidence": "No horizontal bars or category labels; three light-on-dark sentence pairs join through arrows."
       },
       "label-contrast": {
-        "answer": "yes",
-        "evidence": "White text on very dark navy and on the slightly lighter navy boxes, far above 4.5:1."
+        "answer": "n/a",
+        "evidence": "No exhibit labels are present; the white text on navy here belongs to headings and sentences only."
       }
     },
     "neutral": {
       "fi-columns-named": {
         "answer": "yes",
-        "evidence": "Left column 'What we found', right column 'What it means for us', each with a bold heading above a dark rule."
+        "evidence": "White slide with bold headings 'What we found' on the left and 'What it means for us' on the right, separated from the rows by one thin black rule."
       },
       "fi-level": {
         "answer": "yes",
-        "evidence": "Each finding is level with its light grey implication box and arrow, in the same order."
+        "evidence": "Arrows at y=399, 518 and 638 are centred on the very light grey panels, and each finding's first line is level with its panel's first line."
       },
       "fi-so-what": {
         "answer": "yes",
-        "evidence": "Implications state actions, e.g. 'Send live tracking by text, which should remove about 40% of calls before they reach an agent'."
+        "evidence": "The row about hold waits over 4 minutes is followed by 'Staff the Monday morning peak first, when 70% of the long waits happen', which tells the team where to act."
       },
       "fi-specific": {
         "answer": "yes",
-        "evidence": "Findings give numbers: 'Two in three', 'over 4 minutes', '82%... against 61%'."
+        "evidence": "Each finding is a concrete statistic, such as 'Chat closes 82% of questions in one contact, against 61% by phone'."
       },
       "fi-parallel": {
         "answer": "yes",
-        "evidence": "All three implications are imperative actions."
+        "evidence": "Implications Send, Staff and Move all begin with an action verb and end in a clause on volume or place."
       },
       "fi-direction": {
         "answer": "yes",
-        "evidence": "Column order left to right with grey arrows pointing right between them."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Headings make plain which thing each column names."
+        "evidence": "Grey right-pointing arrows with solid heads sit in the gutter between the left findings and the right panels."
       },
       "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms used; no differing jargon between labels and exhibit text."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text runs horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names to shorten."
+        "answer": "n/a",
+        "evidence": "No exhibit labels exist; the content is headings and sentences in light grey panels."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars, so the rule cannot apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Headings are set in a sans serif typeface."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations in labels."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black text on white and on pale grey boxes, well above 4.5:1."
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the slide shows no bars, just three arrowed sentence rows."
       }
     },
     "technical": {
       "fi-columns-named": {
         "answer": "yes",
-        "evidence": "'What we found' on the left and 'What it means for us' on the right, bold headings over a dark rule."
+        "evidence": "Pale blue-white slide with bold navy headings 'What we found' and 'What it means for us' at the top of left and right columns, over a thin navy rule."
       },
       "fi-level": {
         "answer": "yes",
-        "evidence": "Each finding is level with its pale-blue implication box and arrow, three rows in matching order."
+        "evidence": "Navy arrows at y=395, 509 and 623 sit mid-height of each bluish panel, and the second finding, wrapped to 'times as likely to cancel', shares its row with the 'Staff the Monday morning peak' panel."
       },
       "fi-so-what": {
         "answer": "yes",
-        "evidence": "Implications are actions: 'Send live tracking by text', 'Staff the Monday morning peak first', 'Move routine questions to chat'."
+        "evidence": "'Two in three support calls ask where an order is' maps to 'Send live tracking by text', and the 40% reduction states the benefit."
       },
       "fi-specific": {
         "answer": "yes",
-        "evidence": "Findings are concrete: 'Two in three support calls', 'three times as likely to cancel', '82%... against 61%'."
+        "evidence": "Findings are measured: two in three calls, three times as likely after 4 minutes, 82% versus 61%."
       },
       "fi-parallel": {
         "answer": "yes",
-        "evidence": "All implications open with an imperative verb."
+        "evidence": "Three implications start Send, Staff, Move, a run of imperatives."
       },
       "fi-direction": {
         "answer": "yes",
-        "evidence": "Findings column left, implications right, navy arrows pointing right between them."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Column headings clearly say what each column holds."
+        "evidence": "Findings column on the left, implications on the right, with slate-navy arrows pointing right in the gap between them."
       },
       "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Headings use plain words consistent with the body text."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names present."
+        "answer": "n/a",
+        "evidence": "No exhibit labels are shown; only two headings and three sentence pairs occupy the slide."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars, so the rule cannot apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Headings use a sans serif typeface."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations in labels."
+        "answer": "n/a",
+        "evidence": "No horizontal bars or category labels; the slide shows three rows of arrowed sentences."
       },
       "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy text on near-white and on pale blue boxes, comfortably above 4.5:1."
+        "answer": "n/a",
+        "evidence": "No exhibit labels exist; the dark navy text here sits on pale blue panels as headings and sentences."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:b0f9ca07d4877e605b1d7203dbd5c5468184c68c3178b52c54ddc458144d55a0",
+      "checklist": "sha256:7a750f604f39562c65e1d595bb7e0fefc0c1129cb440d0b9dd77dcb54ab013a1",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "fi-columns-named": {
+            "answer": "yes",
+            "evidence": "Findings are on the left under 'What we found' and implications on the right under 'What it means for us', each with a bold heading above a rule."
+          },
+          "fi-level": {
+            "answer": "yes",
+            "evidence": "Each finding row lines up with the shaded implication box to its right, three rows in the same order."
+          },
+          "fi-so-what": {
+            "answer": "yes",
+            "evidence": "Implications give actions, e.g. 'Send live tracking by text' and 'Move routine questions to chat', not restatements of the finding."
+          },
+          "fi-specific": {
+            "answer": "yes",
+            "evidence": "Findings carry facts: 'Two in three support calls', 'three times as likely to cancel', 'Chat closes 82%... against 61%'."
+          },
+          "fi-parallel": {
+            "answer": "yes",
+            "evidence": "All three implications are imperative actions: Send, Staff, Move."
+          },
+          "fi-direction": {
+            "answer": "yes",
+            "evidence": "Findings column is left, implications right, and arrows between the columns point right."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The two column headings 'What we found' and 'What it means for us' make clear which column each label names."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Headings use plain everyday words consistent with the body text; no jargon term differs from the exhibit text."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All headings and text are set horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names; the two headings are short."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars, so the rule cannot apply."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Headings are set in a sans serif typeface."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations appear in the labels."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate text on white and on the pale grey-blue implication boxes, far above 4.5:1."
+          }
+        },
+        "consulting": {
+          "fi-columns-named": {
+            "answer": "yes",
+            "evidence": "Left column headed 'What we found', right column headed 'What it means for us', with a dark rule beneath both."
+          },
+          "fi-level": {
+            "answer": "yes",
+            "evidence": "Each finding sits level with its grey implication box and arrow, three rows in order."
+          },
+          "fi-so-what": {
+            "answer": "yes",
+            "evidence": "Implications say what to do: 'Send live tracking by text', 'Staff the Monday morning peak first', 'Move routine questions to chat'."
+          },
+          "fi-specific": {
+            "answer": "yes",
+            "evidence": "Findings are concrete facts with numbers such as 'Two in three', '4 minutes', '82%... against 61%'."
+          },
+          "fi-parallel": {
+            "answer": "yes",
+            "evidence": "All three implications begin with an imperative verb."
+          },
+          "fi-direction": {
+            "answer": "yes",
+            "evidence": "Findings are left, implications right, and the grey arrows between them point right."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Column headings clearly name what each column holds."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain terms used for the headings, no differing jargon from the body text."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All label text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names; headings are short."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars on this slide, so the rule cannot apply."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Headings are set in a sans serif face."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations are used in labels."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text on white and on light grey boxes, well above 4.5:1."
+          }
+        },
+        "editorial": {
+          "fi-columns-named": {
+            "answer": "yes",
+            "evidence": "'What we found' heads the left column and 'What it means for us' heads the right, above a dark rule."
+          },
+          "fi-level": {
+            "answer": "yes",
+            "evidence": "Each finding aligns with the beige implication box and arrow on its row, same order."
+          },
+          "fi-so-what": {
+            "answer": "yes",
+            "evidence": "Implications are actions such as 'Move routine questions to chat and keep the phone lines for complaints and large orders'."
+          },
+          "fi-specific": {
+            "answer": "yes",
+            "evidence": "Findings contain numbers and observed cases: 'Two in three', 'over 4 minutes', '82%... 61%'."
+          },
+          "fi-parallel": {
+            "answer": "yes",
+            "evidence": "Implications all start with an imperative verb: Send, Staff, Move."
+          },
+          "fi-direction": {
+            "answer": "yes",
+            "evidence": "Left-to-right columns with brown arrows pointing right between them."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Column headings make it clear which thing each names."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Headings use ordinary words, consistent with the body text."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names exist; headings are short."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars, so the rule cannot apply."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Headings are set in a sans serif typeface."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations in labels."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark brown-black text on cream and on beige boxes, comfortably above 4.5:1."
+          }
+        },
+        "midnight": {
+          "fi-columns-named": {
+            "answer": "yes",
+            "evidence": "White bold headings 'What we found' (left) and 'What it means for us' (right) over a thin light rule."
+          },
+          "fi-level": {
+            "answer": "yes",
+            "evidence": "Each finding row is level with its navy implication box and arrow, three rows in order."
+          },
+          "fi-so-what": {
+            "answer": "yes",
+            "evidence": "Implications say what to do, e.g. 'Staff the Monday morning peak first, when 70% of the long waits happen'."
+          },
+          "fi-specific": {
+            "answer": "yes",
+            "evidence": "Findings are specific facts: 'Two in three support calls', 'three times as likely to cancel', '82%... 61%'."
+          },
+          "fi-parallel": {
+            "answer": "yes",
+            "evidence": "All implications are imperative actions: Send, Staff, Move."
+          },
+          "fi-direction": {
+            "answer": "yes",
+            "evidence": "Findings left, implications right, light grey arrows between them point right."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The two column headings clearly name their columns."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain everyday terms in the headings, matching the body text."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is set horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names are present."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars exist on this slide, so the rule cannot apply."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Headings are in a sans serif face."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations appear in the labels."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White text on very dark navy and on the slightly lighter navy boxes, far above 4.5:1."
+          }
+        },
+        "neutral": {
+          "fi-columns-named": {
+            "answer": "yes",
+            "evidence": "Left column 'What we found', right column 'What it means for us', each with a bold heading above a dark rule."
+          },
+          "fi-level": {
+            "answer": "yes",
+            "evidence": "Each finding is level with its light grey implication box and arrow, in the same order."
+          },
+          "fi-so-what": {
+            "answer": "yes",
+            "evidence": "Implications state actions, e.g. 'Send live tracking by text, which should remove about 40% of calls before they reach an agent'."
+          },
+          "fi-specific": {
+            "answer": "yes",
+            "evidence": "Findings give numbers: 'Two in three', 'over 4 minutes', '82%... against 61%'."
+          },
+          "fi-parallel": {
+            "answer": "yes",
+            "evidence": "All three implications are imperative actions."
+          },
+          "fi-direction": {
+            "answer": "yes",
+            "evidence": "Column order left to right with grey arrows pointing right between them."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Headings make plain which thing each column names."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain terms used; no differing jargon between labels and exhibit text."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text runs horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names to shorten."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars, so the rule cannot apply."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Headings are set in a sans serif typeface."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations in labels."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text on white and on pale grey boxes, well above 4.5:1."
+          }
+        },
+        "technical": {
+          "fi-columns-named": {
+            "answer": "yes",
+            "evidence": "'What we found' on the left and 'What it means for us' on the right, bold headings over a dark rule."
+          },
+          "fi-level": {
+            "answer": "yes",
+            "evidence": "Each finding is level with its pale-blue implication box and arrow, three rows in matching order."
+          },
+          "fi-so-what": {
+            "answer": "yes",
+            "evidence": "Implications are actions: 'Send live tracking by text', 'Staff the Monday morning peak first', 'Move routine questions to chat'."
+          },
+          "fi-specific": {
+            "answer": "yes",
+            "evidence": "Findings are concrete: 'Two in three support calls', 'three times as likely to cancel', '82%... against 61%'."
+          },
+          "fi-parallel": {
+            "answer": "yes",
+            "evidence": "All implications open with an imperative verb."
+          },
+          "fi-direction": {
+            "answer": "yes",
+            "evidence": "Findings column left, implications right, navy arrows pointing right between them."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Column headings clearly say what each column holds."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Headings use plain words consistent with the body text."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names present."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars, so the rule cannot apply."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Headings use a sans serif typeface."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations in labels."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on near-white and on pale blue boxes, comfortably above 4.5:1."
+          }
+        }
+      }
+    }
+  ]
 }

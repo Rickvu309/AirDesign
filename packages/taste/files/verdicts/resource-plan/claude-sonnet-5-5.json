@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:b24331b5a2cd46948a90a6de16e002b8688438981006f7d4ac0981d9e56ac35b",
+    "consulting": "sha256:b0ea28ab05b7649898f41da5edf4430beb3d9a154404422b60c361edf6642dcd",
+    "editorial": "sha256:195912492214ddb0b0aa9e0b51a25ea9a980a3a7e755bab265dfdceec43b36d1",
+    "midnight": "sha256:b936fe9e78f7e7a5f288078fcc974c0c236bf9ef334dd0fdb81393993817d9d2",
+    "neutral": "sha256:6c7ec6fa2c9e185dc6a1095b13e548849f91f35e41d558aa20771b20acbb4f18",
+    "technical": "sha256:b17194737c5eeb1f6068d6ab37e131de1f254afe4a29a5670b74e6b4794444f9"
+  },
   "answers": {
     "clinical": {
       "resource-plan-periods": {
@@ -41,10 +49,6 @@
         "answer": "yes",
         "evidence": "Staff hours used in title and header; plain row names."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels and slate header on white."
@@ -60,6 +64,10 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Figures dark on white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Staff-hours table by month (Apr-Jul 27) with Total demand and Capacity rows and a blue up-arrow on 216; no horizontal bars."
       }
     },
     "consulting": {
@@ -95,10 +103,6 @@
         "answer": "yes",
         "evidence": "Staff hours consistent."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels, grey header about 5.7:1."
@@ -114,6 +118,10 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Figures dark on white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Numeric table with Site surveys, Installation, Training rows and a bright blue 216 flag; no bars."
       }
     },
     "editorial": {
@@ -149,10 +157,6 @@
         "answer": "yes",
         "evidence": "Staff hours consistent."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels on cream, brown-grey header above 4.5:1."
@@ -168,6 +172,10 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Figures dark on cream."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Cream table of staff hours with a terracotta up-arrow 216; no horizontal bars beside labels."
       }
     },
     "midnight": {
@@ -202,10 +210,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Staff hours consistent."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -222,6 +226,10 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "White figures on navy."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark staff-hours table with a light-blue arrow on 216 in June; no horizontal bars."
       }
     },
     "neutral": {
@@ -256,10 +264,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Staff hours consistent."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -276,6 +280,10 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Figures dark on white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "White table of monthly staff hours with a blue arrow on 216; text cells only, no bars."
       }
     },
     "technical": {
@@ -311,10 +319,6 @@
         "answer": "yes",
         "evidence": "Staff hours consistent."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels on near-white; slate header above 4.5:1."
@@ -330,59 +334,11 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Figures dark on near-white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Pale table with demand and capacity rows and a navy up-arrow on 216; no horizontal bars."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:b24331b5a2cd46948a90a6de16e002b8688438981006f7d4ac0981d9e56ac35b",
-    "consulting": "sha256:b0ea28ab05b7649898f41da5edf4430beb3d9a154404422b60c361edf6642dcd",
-    "editorial": "sha256:195912492214ddb0b0aa9e0b51a25ea9a980a3a7e755bab265dfdceec43b36d1",
-    "midnight": "sha256:b936fe9e78f7e7a5f288078fcc974c0c236bf9ef334dd0fdb81393993817d9d2",
-    "neutral": "sha256:6c7ec6fa2c9e185dc6a1095b13e548849f91f35e41d558aa20771b20acbb4f18",
-    "technical": "sha256:b17194737c5eeb1f6068d6ab37e131de1f254afe4a29a5670b74e6b4794444f9"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:b24331b5a2cd46948a90a6de16e002b8688438981006f7d4ac0981d9e56ac35b",
-      "freshHash": "sha256:b24331b5a2cd46948a90a6de16e002b8688438981006f7d4ac0981d9e56ac35b",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:b0ea28ab05b7649898f41da5edf4430beb3d9a154404422b60c361edf6642dcd",
-      "freshHash": "sha256:b0ea28ab05b7649898f41da5edf4430beb3d9a154404422b60c361edf6642dcd",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:e47db5b410a3f375b4de66cb1bf2307b55fbf3b1e8fc56e054d7e73afa18470e",
-      "freshHash": "sha256:195912492214ddb0b0aa9e0b51a25ea9a980a3a7e755bab265dfdceec43b36d1",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00033757716049382714,
-      "maxChannelDelta": 75
-    },
-    "midnight": {
-      "judgedHash": "sha256:542b0958d6483780e8299925a1a7e9ef427c2a9e0e8031b9033d7ca540f383ce",
-      "freshHash": "sha256:b936fe9e78f7e7a5f288078fcc974c0c236bf9ef334dd0fdb81393993817d9d2",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00033757716049382714,
-      "maxChannelDelta": 93
-    },
-    "neutral": {
-      "judgedHash": "sha256:da89454ddb4d1904ec922311ffd2c435fc87de47ec9b90eac97af8e9c103e819",
-      "freshHash": "sha256:6c7ec6fa2c9e185dc6a1095b13e548849f91f35e41d558aa20771b20acbb4f18",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00033757716049382714,
-      "maxChannelDelta": 81
-    },
-    "technical": {
-      "judgedHash": "sha256:4d5d348a99fb267faeefa9e08851d4aa124b77487604bfdd3a04059f232ad306",
-      "freshHash": "sha256:b17194737c5eeb1f6068d6ab37e131de1f254afe4a29a5670b74e6b4794444f9",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00014467592592592592,
-      "maxChannelDelta": 23
     }
   },
   "history": [
@@ -764,6 +720,116 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:49a00376ad1f4a40a6ccb8bdc226bb729b554ca969828e9bf57a94629f879f00",
+      "checklist": "sha256:fb9721fc3b7262156c9801a6c601c9dad19819a9f0c197f933d8d5f1258e600b",
+      "images": {
+        "clinical": "sha256:b24331b5a2cd46948a90a6de16e002b8688438981006f7d4ac0981d9e56ac35b",
+        "consulting": "sha256:b0ea28ab05b7649898f41da5edf4430beb3d9a154404422b60c361edf6642dcd",
+        "editorial": "sha256:195912492214ddb0b0aa9e0b51a25ea9a980a3a7e755bab265dfdceec43b36d1",
+        "midnight": "sha256:b936fe9e78f7e7a5f288078fcc974c0c236bf9ef334dd0fdb81393993817d9d2",
+        "neutral": "sha256:6c7ec6fa2c9e185dc6a1095b13e548849f91f35e41d558aa20771b20acbb4f18",
+        "technical": "sha256:b17194737c5eeb1f6068d6ab37e131de1f254afe4a29a5670b74e6b4794444f9"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:49a00376ad1f4a40a6ccb8bdc226bb729b554ca969828e9bf57a94629f879f00",
+      "checklist": "sha256:fb9721fc3b7262156c9801a6c601c9dad19819a9f0c197f933d8d5f1258e600b",
+      "images": {
+        "clinical": "sha256:b24331b5a2cd46948a90a6de16e002b8688438981006f7d4ac0981d9e56ac35b",
+        "consulting": "sha256:b0ea28ab05b7649898f41da5edf4430beb3d9a154404422b60c361edf6642dcd",
+        "editorial": "sha256:195912492214ddb0b0aa9e0b51a25ea9a980a3a7e755bab265dfdceec43b36d1",
+        "midnight": "sha256:b936fe9e78f7e7a5f288078fcc974c0c236bf9ef334dd0fdb81393993817d9d2",
+        "neutral": "sha256:6c7ec6fa2c9e185dc6a1095b13e548849f91f35e41d558aa20771b20acbb4f18",
+        "technical": "sha256:b17194737c5eeb1f6068d6ab37e131de1f254afe4a29a5670b74e6b4794444f9"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:b24331b5a2cd46948a90a6de16e002b8688438981006f7d4ac0981d9e56ac35b",
+      "freshHash": "sha256:b24331b5a2cd46948a90a6de16e002b8688438981006f7d4ac0981d9e56ac35b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:b0ea28ab05b7649898f41da5edf4430beb3d9a154404422b60c361edf6642dcd",
+      "freshHash": "sha256:b0ea28ab05b7649898f41da5edf4430beb3d9a154404422b60c361edf6642dcd",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:e47db5b410a3f375b4de66cb1bf2307b55fbf3b1e8fc56e054d7e73afa18470e",
+      "freshHash": "sha256:195912492214ddb0b0aa9e0b51a25ea9a980a3a7e755bab265dfdceec43b36d1",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00033757716049382714,
+      "maxChannelDelta": 75
+    },
+    "midnight": {
+      "judgedHash": "sha256:542b0958d6483780e8299925a1a7e9ef427c2a9e0e8031b9033d7ca540f383ce",
+      "freshHash": "sha256:b936fe9e78f7e7a5f288078fcc974c0c236bf9ef334dd0fdb81393993817d9d2",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00033757716049382714,
+      "maxChannelDelta": 93
+    },
+    "neutral": {
+      "judgedHash": "sha256:da89454ddb4d1904ec922311ffd2c435fc87de47ec9b90eac97af8e9c103e819",
+      "freshHash": "sha256:6c7ec6fa2c9e185dc6a1095b13e548849f91f35e41d558aa20771b20acbb4f18",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00033757716049382714,
+      "maxChannelDelta": 81
+    },
+    "technical": {
+      "judgedHash": "sha256:4d5d348a99fb267faeefa9e08851d4aa124b77487604bfdd3a04059f232ad306",
+      "freshHash": "sha256:b17194737c5eeb1f6068d6ab37e131de1f254afe4a29a5670b74e6b4794444f9",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00014467592592592592,
+      "maxChannelDelta": 23
+    }
+  }
 }

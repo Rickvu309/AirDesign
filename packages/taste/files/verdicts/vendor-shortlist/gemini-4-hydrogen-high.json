@@ -1,0 +1,80 @@
+{
+  "block": "vendor-shortlist",
+  "definition": "sha256:9b127fc70d8cfdeffd49a901b49ac14292fd31537e4134eca59f6d703e6ef916",
+  "checklist": "sha256:c8667eeb684d990fcfd5dc5cfdcd53aaa5fa1e25cdb1f69927083529eab5d268",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "editorial": "sha256:b6f0bc7083a1bbdfc2822ae7c8f8d7aea1b42dd8cd92a232c1c9d184e0c132f6",
+    "midnight": "sha256:3bf639db7720be5e75bdde9666be368603bc5fa07878d48b50273a90da69f778",
+    "consulting": "sha256:8b18fe8e524e302be8e6c3280de60c83e02c46ac4463f3f05367325aa574abfc",
+    "neutral": "sha256:344ec5d13195801034e264af3f7ec1fc6519787bd0e07b1dd788fb445b05c162",
+    "clinical": "sha256:e6b7c124dcefa5b8f8443ac516ab9f450e9eb3b12f195400c6bb2c75f798f6fa",
+    "technical": "sha256:0ad3f044580bb2cda01a608db244f855d9ba286d23cb178266df3f5e11c8d3a4"
+  },
+  "answers": {
+    "clinical": {
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag; the clinical vendor cards show plain bold footer text ('Preferred for pilot', 'Reserve finalist') and no status tag pills."
+      }
+    },
+    "consulting": {
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "All eight bullet items under 'Strengths' and 'Concerns' for Fenwick Payroll and Marsh Payroll end cleanly without trailing semicolons, commas, or conjunctions."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag; the consulting cards have plain bold footer labels ('Preferred for pilot' and 'Reserve finalist') and +/-/! section icons, with no status tags."
+      }
+    },
+    "editorial": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the editorial slide displays two side-by-side vendor shortlist cards ('Fenwick Payroll' and 'Marsh Payroll') with circle score icons and bullets."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No items in a sequence or rank order; each vendor card lists unranked bullet points under 'Strengths' and 'Concerns'."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "All eight bullet items under 'Strengths' and 'Concerns' in the editorial cream vendor cards end cleanly without trailing semicolons, commas, or conjunctions."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag; the editorial vendor cards use plain bold footer text ('Preferred for pilot' and 'Reserve finalist') and +/-/! section icons with no status tags."
+      }
+    },
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the dark navy midnight slide presents two vendor shortlist cards with periwinkle score circles and bulleted strengths/concerns."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag; the midnight vendor cards display plain footer labels ('Preferred for pilot', 'Reserve finalist') and no status pill tags."
+      }
+    },
+    "neutral": {
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "All eight bullet items across Fenwick Payroll and Marsh Payroll in the neutral cards end cleanly without trailing semicolons, commas, or conjunctions."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag; the neutral vendor cards contain plain bold verdicts at the bottom and +/-/! icons rather than status tags."
+      }
+    },
+    "technical": {
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag; the technical vendor cards have plain footer verdicts and circular score/section icons with no status tags."
+      }
+    }
+  }
+}

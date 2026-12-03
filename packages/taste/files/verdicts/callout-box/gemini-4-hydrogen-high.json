@@ -1,0 +1,60 @@
+{
+  "block": "callout-box",
+  "definition": "sha256:395ff09406856478e021b6cc2fb805c6f68011d35eb777d91a8615a088d88ea5",
+  "checklist": "sha256:2f7f52cdf5a028d14ef46a9d0fa01249b207fc9e5a1371be1a43523811281c7a",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:1481cc8ce380f429a0e628e358f0f6774ed1f22452c980f849821f10eae6a4b0",
+    "technical": "sha256:f83a066f50aa3329d3b15374ac1ad4cfd6d9db6d7efd6e55a4ecb464a053f2a0",
+    "consulting": "sha256:fee7aef31f39ad09af5e6c1c68948e048e91f3f93bea242c155d1b914bf52f0d",
+    "editorial": "sha256:89debcd62a46e937999578611980c737a3a1b64e573d00e919b422574260148d",
+    "midnight": "sha256:0d7091cdbb47ec04225f989160c11545b9f7460b680faab83f3b971ae011cb7f",
+    "neutral": "sha256:40442372d3e1617ab15ccc9d9449ee7e1ac7000f3cbe32fa5b14c999a0a9825d"
+  },
+  "answers": {
+    "clinical": {
+      "cb-icon-with-words": {
+        "answer": "n/a",
+        "evidence": "Condition absent (an icon): the pale mint-grey Caveat callout box at the bottom contains only the bold heading 'Caveat' and two sentences of body text, with no icon."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Condition absent (category labels beside horizontal bars): the chart above the mint-grey Caveat box uses vertical columns for Q1 25-Q4 26 (blue Q4 26 bar) with labels centered underneath, not horizontal bars."
+      }
+    },
+    "consulting": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Condition absent (category labels beside horizontal bars): above the light-grey Caveat box is a vertical column chart (Q1 25-Q4 26 with a bright cobalt Q4 26 bar) whose labels sit below the x-axis, not beside horizontal bars."
+      }
+    },
+    "editorial": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Condition absent (category labels beside horizontal bars): on the cream slide, the chart above the beige Caveat box uses vertical bars with a terracotta Q4 26 bar and quarter labels along the bottom axis, not horizontal bars."
+      }
+    },
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Condition absent (category labels beside horizontal bars): on the dark navy slide, the chart above the dark-slate Caveat box shows vertical columns with a periwinkle Q4 26 bar and labels beneath the baseline, not horizontal bars."
+      }
+    },
+    "neutral": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Condition absent (category labels beside horizontal bars): on the white slide, the chart above the neutral-grey Caveat box shows vertical bars with a royal-blue Q4 26 bar and quarter labels under the x-axis, not horizontal bars."
+      }
+    },
+    "technical": {
+      "cb-icon-with-words": {
+        "answer": "n/a",
+        "evidence": "Condition absent (an icon): the pale slate-tinted Caveat callout box on the cool off-white slide displays only text ('Caveat' and the Lyon store note), with no icon."
+      }
+    }
+  }
+}

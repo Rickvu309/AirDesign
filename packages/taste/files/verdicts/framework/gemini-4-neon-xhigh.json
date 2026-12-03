@@ -1,0 +1,21 @@
+{
+  "block": "framework",
+  "definition": "sha256:5a60f94af9314fcf684e7759f98e5b363f17f7b6e884421c0dc2a97eb1f0de86",
+  "checklist": "sha256:2ceccc54701de8f0c2267e3ec16c94f4ad1f4b1c73af7782112239f5555516b8",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "midnight": "sha256:38ad0e5982e826206018957e918452129063edc2acf674c4917b6ef3e3e5f6b6"
+  },
+  "answers": {
+    "midnight": {
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Inside the six rounded dark-slate PESTLE cards beneath the periwinkle title on a dark-navy slide, all 12 white-text bullet items (including the two-line wrapped Political bullet ending in '2028') avoid trailing semicolons, commas, and conjunctions."
+      }
+    }
+  }
+}

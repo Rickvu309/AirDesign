@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:85fefae13d06be9945bc5f72f287eaca3646cfdfe74b1fe38e7d929673625e5b",
+    "consulting": "sha256:c8ce09cbf9227b1841343f268c187630c448df364f4bb8dac269819b48bddd81",
+    "editorial": "sha256:ca6ad9fe1978fa1b9ea489988b6e66f2acf315c249a49be89653aa4d1f4e2cd1",
+    "midnight": "sha256:4c5745ed641679a5e27421857cec7ab278c3ad25239b1c62ce481b44c2b1cee9",
+    "neutral": "sha256:d35d533c24c4088c96e2bc75b5cc533407d2dfae4b69e8cf6b25239cba59004d",
+    "technical": "sha256:ba87cb2dbf30ab312edd568bf17fadd797938a18609adb2a08e29252bff038fc"
+  },
   "answers": {
     "clinical": {
       "risk-matrix-01": {
@@ -45,17 +53,9 @@
         "answer": "yes",
         "evidence": "Measured: R4/R5 dark text on mid blue 4.5:1, white on dark blue 11.7:1; grey axis labels on white clear 4.5:1"
       },
-      "axis-same-scale": {
-        "answer": "n/a",
-        "evidence": "Single grid, no comparable panels"
-      },
       "axis-round-ticks": {
         "answer": "yes",
         "evidence": "Likelihood ticks 1,2,3,4,5 evenly spaced"
-      },
-      "axis-time-direction": {
-        "answer": "n/a",
-        "evidence": "No time axis"
       },
       "axis-horizontal": {
         "answer": "yes",
@@ -77,10 +77,6 @@
         "answer": "yes",
         "evidence": "Key needed: cells carry only IDs R1-R6 and zone colours cannot be named in the cells"
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacks"
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "Keys sit free with no enclosing box"
@@ -96,6 +92,18 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title and mid-grey subtitle on white"
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "The matrix axes are Likelihood and Impact on 1 to 5 scales; there is no time axis."
+      },
+      "axis-same-scale": {
+        "answer": "n/a",
+        "evidence": "One single 5x5 heat grid in light-to-dark blue; there are no side-by-side panels to compare."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The Monitor, Review, Act key maps to cell shading in a heatmap, with no stacked bar."
       }
     },
     "consulting": {
@@ -127,25 +135,13 @@
         "answer": "yes",
         "evidence": "Axis words 'Likelihood' and 'Impact' reappear in the key title"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Measured: R4/R5 5.66:1, white on dark blue 10.9:1, R6 10.5:1; axis grey on white passes"
       },
-      "axis-same-scale": {
-        "answer": "n/a",
-        "evidence": "One grid only"
-      },
       "axis-round-ticks": {
         "answer": "yes",
         "evidence": "Ticks 1 to 5 evenly spaced"
-      },
-      "axis-time-direction": {
-        "answer": "n/a",
-        "evidence": "No time axis"
       },
       "axis-horizontal": {
         "answer": "yes",
@@ -167,10 +163,6 @@
         "answer": "yes",
         "evidence": "IDs in cells need the Risks key; zones need the priority key"
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacks"
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "No box around either key"
@@ -186,6 +178,22 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy title and grey subtitle on white"
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "Blue matrix with Likelihood along the bottom and Impact down the side; no time axis."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The key lists Monitor, Review, Act for cell colour bands of the grid; there is no stacked bar."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The impact labels (Catastrophic 5 down to Minor 1) sit left of heat-grid rows made of cells, not bars."
+      },
+      "axis-same-scale": {
+        "answer": "n/a",
+        "evidence": "A single matrix is shown, so no comparable panels share an axis."
       }
     },
     "editorial": {
@@ -217,25 +225,13 @@
         "answer": "yes",
         "evidence": "Likelihood and Impact match the priority key title"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Measured: R4/R5 dark text on terracotta 5.18:1, cream on dark brown 10.2:1, R6 9.8:1"
       },
-      "axis-same-scale": {
-        "answer": "n/a",
-        "evidence": "One grid"
-      },
       "axis-round-ticks": {
         "answer": "yes",
         "evidence": "Ticks 1-5 evenly spaced"
-      },
-      "axis-time-direction": {
-        "answer": "n/a",
-        "evidence": "No time axis"
       },
       "axis-horizontal": {
         "answer": "yes",
@@ -257,10 +253,6 @@
         "answer": "yes",
         "evidence": "Cells hold only IDs and zone colours, so keys are needed"
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacks"
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "Keys unboxed"
@@ -276,6 +268,22 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title, grey subtitle on cream"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "A 5x5 heat grid in brown shades; the impact labels (Catastrophic 5 to Minor 1) sit left of grid rows, which are coloured cells, not bars."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The Monitor/Review/Act key explains cell shading of a heatmap; there is no stacked bar whose segments it would follow."
+      },
+      "axis-same-scale": {
+        "answer": "n/a",
+        "evidence": "One brown-toned grid only; there are no multiple panels."
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "The axes are Likelihood 1 to 5 and Impact 1 to 5, not time."
       }
     },
     "midnight": {
@@ -307,25 +315,13 @@
         "answer": "yes",
         "evidence": "Likelihood and Impact match the key title"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Measured: R4/R5 light text on mid blue 5.2:1, dark on light-blue Act cells 10.8:1, R6 10.7:1"
       },
-      "axis-same-scale": {
-        "answer": "n/a",
-        "evidence": "One grid"
-      },
       "axis-round-ticks": {
         "answer": "yes",
         "evidence": "Ticks 1-5 evenly spaced"
-      },
-      "axis-time-direction": {
-        "answer": "n/a",
-        "evidence": "No time axis"
       },
       "axis-horizontal": {
         "answer": "yes",
@@ -347,10 +343,6 @@
         "answer": "yes",
         "evidence": "Cells hold only IDs and zone shades, so keys are needed"
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacks"
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "Keys unboxed"
@@ -366,6 +358,22 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "White title and light grey subtitle on dark navy"
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "Dark heat grid with Likelihood 1 to 5 across and Impact 1 to 5 down; no time axis."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark heat grid with row labels beside cells, not horizontal bars."
+      },
+      "axis-same-scale": {
+        "answer": "n/a",
+        "evidence": "Only one grid appears on the slide, so no comparable panels exist."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The key explains three cell shades (dark Monitor, mid Review, light Act) of a heatmap, not stacked segments."
       }
     },
     "neutral": {
@@ -397,25 +405,13 @@
         "answer": "yes",
         "evidence": "Likelihood and Impact match the key title"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Measured: R4/R5 5.91:1 on mid blue, white on dark blue 11:1, R6 10.9:1"
       },
-      "axis-same-scale": {
-        "answer": "n/a",
-        "evidence": "One grid"
-      },
       "axis-round-ticks": {
         "answer": "yes",
         "evidence": "Ticks 1-5 evenly spaced"
-      },
-      "axis-time-direction": {
-        "answer": "n/a",
-        "evidence": "No time axis"
       },
       "axis-horizontal": {
         "answer": "yes",
@@ -437,10 +433,6 @@
         "answer": "yes",
         "evidence": "Cells hold only IDs and zone shades, so keys are needed"
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacks"
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "Keys unboxed"
@@ -456,6 +448,22 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Black title, grey subtitle on white"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Blue 5x5 matrix with impact labels beside grid rows; the rows are cells, not horizontal bars."
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "Axes are Likelihood 1 to 5 and Impact 1 to 5; neither is a time axis."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The three-step Monitor, Review, Act key maps to cell shades in the heatmap, not to stacked segments."
+      },
+      "axis-same-scale": {
+        "answer": "n/a",
+        "evidence": "A single blue-violet 5x5 matrix with one pair of axes; no panels to compare."
       }
     },
     "technical": {
@@ -487,25 +495,13 @@
         "answer": "yes",
         "evidence": "Likelihood and Impact match the key title"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Measured: R4/R5 4.84:1 on mid blue, light on dark navy 12.5:1, R6 9.7:1"
       },
-      "axis-same-scale": {
-        "answer": "n/a",
-        "evidence": "One grid"
-      },
       "axis-round-ticks": {
         "answer": "yes",
         "evidence": "Ticks 1-5 evenly spaced"
-      },
-      "axis-time-direction": {
-        "answer": "n/a",
-        "evidence": "No time axis"
       },
       "axis-horizontal": {
         "answer": "yes",
@@ -527,10 +523,6 @@
         "answer": "yes",
         "evidence": "Cells hold only IDs and zone shades, so keys are needed"
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacks"
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "Keys unboxed"
@@ -546,59 +538,23 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy title and slate subtitle on near-white"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Navy heat grid with row labels beside coloured cells; no horizontal bars."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The shading key (Monitor <8, Review 8-14, Act >=15) belongs to a heatmap and not a stack."
+      },
+      "axis-same-scale": {
+        "answer": "n/a",
+        "evidence": "One navy-shaded grid with a single set of axes; no panels."
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "Likelihood and Impact are rating scales from 1 to 5, not a time axis."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:85fefae13d06be9945bc5f72f287eaca3646cfdfe74b1fe38e7d929673625e5b",
-    "consulting": "sha256:c8ce09cbf9227b1841343f268c187630c448df364f4bb8dac269819b48bddd81",
-    "editorial": "sha256:ca6ad9fe1978fa1b9ea489988b6e66f2acf315c249a49be89653aa4d1f4e2cd1",
-    "midnight": "sha256:4c5745ed641679a5e27421857cec7ab278c3ad25239b1c62ce481b44c2b1cee9",
-    "neutral": "sha256:d35d533c24c4088c96e2bc75b5cc533407d2dfae4b69e8cf6b25239cba59004d",
-    "technical": "sha256:ba87cb2dbf30ab312edd568bf17fadd797938a18609adb2a08e29252bff038fc"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:146554f2bedb17584f4b76ccced14c42d05cc2d0ca37f1b6ae008374ebe1d384",
-      "freshHash": "sha256:85fefae13d06be9945bc5f72f287eaca3646cfdfe74b1fe38e7d929673625e5b",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00009645061728395061,
-      "maxChannelDelta": 9
-    },
-    "consulting": {
-      "judgedHash": "sha256:85a7055fdc6584b89001b378b99359ebd9db972d5df457c4f83b92e47d1f60e3",
-      "freshHash": "sha256:c8ce09cbf9227b1841343f268c187630c448df364f4bb8dac269819b48bddd81",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00009645061728395061,
-      "maxChannelDelta": 10
-    },
-    "editorial": {
-      "judgedHash": "sha256:ca6ad9fe1978fa1b9ea489988b6e66f2acf315c249a49be89653aa4d1f4e2cd1",
-      "freshHash": "sha256:ca6ad9fe1978fa1b9ea489988b6e66f2acf315c249a49be89653aa4d1f4e2cd1",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:401d0d8713903fe01e5b067028a9d7c4c281d758e91751d4250d0b1051a14d74",
-      "freshHash": "sha256:4c5745ed641679a5e27421857cec7ab278c3ad25239b1c62ce481b44c2b1cee9",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 6
-    },
-    "neutral": {
-      "judgedHash": "sha256:d35d533c24c4088c96e2bc75b5cc533407d2dfae4b69e8cf6b25239cba59004d",
-      "freshHash": "sha256:d35d533c24c4088c96e2bc75b5cc533407d2dfae4b69e8cf6b25239cba59004d",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:fb26c21637d9e16be433cbd1c6e86fbb1ea6bd218ff43b9b76e7885441bae072",
-      "freshHash": "sha256:ba87cb2dbf30ab312edd568bf17fadd797938a18609adb2a08e29252bff038fc",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00024112654320987653,
-      "maxChannelDelta": 26
     }
   },
   "history": [
@@ -1100,6 +1056,196 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:1b1b6df465f2a76fb1e078f2478aa83314b5e3a7d6f6c9ac02fc8e127331a7bc",
+      "checklist": "sha256:de90ddb1d1e0607e2451299b882f92b0a3ad04a625c771044da9165ff8ec0b87",
+      "images": {
+        "clinical": "sha256:85fefae13d06be9945bc5f72f287eaca3646cfdfe74b1fe38e7d929673625e5b",
+        "consulting": "sha256:c8ce09cbf9227b1841343f268c187630c448df364f4bb8dac269819b48bddd81",
+        "editorial": "sha256:ca6ad9fe1978fa1b9ea489988b6e66f2acf315c249a49be89653aa4d1f4e2cd1",
+        "midnight": "sha256:4c5745ed641679a5e27421857cec7ab278c3ad25239b1c62ce481b44c2b1cee9",
+        "neutral": "sha256:d35d533c24c4088c96e2bc75b5cc533407d2dfae4b69e8cf6b25239cba59004d",
+        "technical": "sha256:ba87cb2dbf30ab312edd568bf17fadd797938a18609adb2a08e29252bff038fc"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "axis-time-direction": {
+            "answer": "n/a",
+            "evidence": "No time axis"
+          }
+        },
+        "consulting": {
+          "axis-time-direction": {
+            "answer": "n/a",
+            "evidence": "No time axis"
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacks"
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars"
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacks"
+          }
+        },
+        "midnight": {
+          "axis-time-direction": {
+            "answer": "n/a",
+            "evidence": "No time axis"
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars"
+          },
+          "axis-time-direction": {
+            "answer": "n/a",
+            "evidence": "No time axis"
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacks"
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars"
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacks"
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:1b1b6df465f2a76fb1e078f2478aa83314b5e3a7d6f6c9ac02fc8e127331a7bc",
+      "checklist": "sha256:de90ddb1d1e0607e2451299b882f92b0a3ad04a625c771044da9165ff8ec0b87",
+      "images": {
+        "clinical": "sha256:85fefae13d06be9945bc5f72f287eaca3646cfdfe74b1fe38e7d929673625e5b",
+        "consulting": "sha256:c8ce09cbf9227b1841343f268c187630c448df364f4bb8dac269819b48bddd81",
+        "editorial": "sha256:ca6ad9fe1978fa1b9ea489988b6e66f2acf315c249a49be89653aa4d1f4e2cd1",
+        "midnight": "sha256:4c5745ed641679a5e27421857cec7ab278c3ad25239b1c62ce481b44c2b1cee9",
+        "neutral": "sha256:d35d533c24c4088c96e2bc75b5cc533407d2dfae4b69e8cf6b25239cba59004d",
+        "technical": "sha256:ba87cb2dbf30ab312edd568bf17fadd797938a18609adb2a08e29252bff038fc"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "axis-same-scale": {
+            "answer": "n/a",
+            "evidence": "Single grid, no comparable panels"
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacks"
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars"
+          },
+          "axis-same-scale": {
+            "answer": "n/a",
+            "evidence": "One grid only"
+          }
+        },
+        "editorial": {
+          "axis-same-scale": {
+            "answer": "n/a",
+            "evidence": "One grid"
+          },
+          "axis-time-direction": {
+            "answer": "n/a",
+            "evidence": "No time axis"
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars"
+          },
+          "axis-same-scale": {
+            "answer": "n/a",
+            "evidence": "One grid"
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacks"
+          }
+        },
+        "neutral": {
+          "axis-same-scale": {
+            "answer": "n/a",
+            "evidence": "One grid"
+          }
+        },
+        "technical": {
+          "axis-same-scale": {
+            "answer": "n/a",
+            "evidence": "One grid"
+          },
+          "axis-time-direction": {
+            "answer": "n/a",
+            "evidence": "No time axis"
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:146554f2bedb17584f4b76ccced14c42d05cc2d0ca37f1b6ae008374ebe1d384",
+      "freshHash": "sha256:85fefae13d06be9945bc5f72f287eaca3646cfdfe74b1fe38e7d929673625e5b",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 9
+    },
+    "consulting": {
+      "judgedHash": "sha256:85a7055fdc6584b89001b378b99359ebd9db972d5df457c4f83b92e47d1f60e3",
+      "freshHash": "sha256:c8ce09cbf9227b1841343f268c187630c448df364f4bb8dac269819b48bddd81",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 10
+    },
+    "editorial": {
+      "judgedHash": "sha256:ca6ad9fe1978fa1b9ea489988b6e66f2acf315c249a49be89653aa4d1f4e2cd1",
+      "freshHash": "sha256:ca6ad9fe1978fa1b9ea489988b6e66f2acf315c249a49be89653aa4d1f4e2cd1",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:401d0d8713903fe01e5b067028a9d7c4c281d758e91751d4250d0b1051a14d74",
+      "freshHash": "sha256:4c5745ed641679a5e27421857cec7ab278c3ad25239b1c62ce481b44c2b1cee9",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    },
+    "neutral": {
+      "judgedHash": "sha256:d35d533c24c4088c96e2bc75b5cc533407d2dfae4b69e8cf6b25239cba59004d",
+      "freshHash": "sha256:d35d533c24c4088c96e2bc75b5cc533407d2dfae4b69e8cf6b25239cba59004d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:fb26c21637d9e16be433cbd1c6e86fbb1ea6bd218ff43b9b76e7885441bae072",
+      "freshHash": "sha256:ba87cb2dbf30ab312edd568bf17fadd797938a18609adb2a08e29252bff038fc",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00024112654320987653,
+      "maxChannelDelta": 26
+    }
+  }
 }

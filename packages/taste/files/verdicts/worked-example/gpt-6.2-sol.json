@@ -41,10 +41,6 @@
         "answer": "yes",
         "evidence": "The operation notes repeat the title's language of both sides as they specify subtraction and division."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The only markers are numbered circles beside equations, with no bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark blue-gray notes sit on near-white, and the final circle's white numeral has 6.38:1 contrast against blue."
@@ -86,10 +82,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The notes use plain verbs such as expand and subtract and repeat both sides from the heading."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The example uses step circles and an equation column without horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -133,10 +125,6 @@
         "answer": "yes",
         "evidence": "The plain-language notes say both sides just as the title does."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The rows use round step markers and no data bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The notes are dark brown-gray on cream and the light 5 has 5.31:1 contrast on rust."
@@ -179,10 +167,6 @@
         "answer": "yes",
         "evidence": "The instructions retain the title's both sides wording when stating the balancing operations."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The exhibit has numbered dots and no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Blue-gray notes are light on dark navy, and the dark numeral 5 has 6.68:1 contrast on light blue."
@@ -224,10 +208,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The notes use the heading's both sides language in full and identify the quantities to add, subtract or divide."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The slide shows circles and equations but no horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -620,6 +600,83 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:80020da85a4a76567abb369883adee65d60e78b9647b46816abc0ef819db6464",
+      "checklist": "sha256:cc8ce0bacb5522b4f86f5ddd713e74a4ce522661f27e0725cc78ab8a471d56ab",
+      "images": {
+        "clinical": "sha256:83af3f3b25f85f4c82e4883e1317d75c0b5ae36dc6b5089d4e09ad4f26eafc4b",
+        "consulting": "sha256:889bca928f19c4109e506e250beecba193e3e68de8d8028284ad315427f135f0",
+        "editorial": "sha256:b5b67eb961ac085cf75791326d48d58f4bb354acf5c6cf18513b124bfc337b3b",
+        "midnight": "sha256:a5c0bebe18e80c40dd46a2611b92d7402f3e3538581f353eeb71e7d62c7f4595",
+        "neutral": "sha256:fa86784851f4eb2ddb2c0791e6ec4b91ca29ffbeabb3c3a60a43be4adde78801",
+        "technical": "sha256:22504ed28e106773ce323ff530dd534097d284c467d498004fd7f245b53616f3"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The only markers are numbered circles beside equations, with no bars."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The example uses step circles and an equation column without horizontal bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The rows use round step markers and no data bars."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The exhibit has numbered dots and no horizontal bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The slide shows circles and equations but no horizontal bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

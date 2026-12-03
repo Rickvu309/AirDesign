@@ -59,10 +59,6 @@
         "answer": "yes",
         "evidence": "The six columns are equal in width, with the badge, label and two-line description block aligned across one grid."
       },
-      "icon-grid-short": {
-        "answer": "yes",
-        "evidence": "No label exceeds five words, and every description under it is one sentence."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Although the serif body copy looks pale, its colour is mid grey (#656565 on white, about 5.8:1) and the dark navy heading is about 17:1, both above 4.5:1."
@@ -148,10 +144,6 @@
       "icon-grid-equal-items": {
         "answer": "yes",
         "evidence": "Six evenly spaced equal-width columns repeat badge, label and description at identical heights."
-      },
-      "icon-grid-short": {
-        "answer": "yes",
-        "evidence": "No label is longer than five words and every description is one sentence."
       },
       "header-contrast": {
         "answer": "yes",
@@ -428,6 +420,47 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:210559a723ee709c12ed91ac6d2faa37740c98179808cb2d37c00d968699b28e",
+      "checklist": "sha256:aeb2019a7ef277f1a38e8e27a515364e43480a0134521d24d96523c71ea1f897",
+      "images": {
+        "clinical": "sha256:28c3765829bb5cb561533b044a09f9bc8ac3de40336d221c7d4bd881c0f11794",
+        "consulting": "sha256:f0e123c9b98f8c9d6e41292bee9a37c2e84f61a5adeb93dc17c0d71c6d36e505",
+        "editorial": "sha256:8bb68592c13f035b4b50c61653d39b5252d6ba9e249217ff2699f670553a4f3b",
+        "midnight": "sha256:7d783ca35ce60b4748dec5fbca849e66e72a298d7faa938ebbe34d3d0d88cf20",
+        "neutral": "sha256:599d527a282a5c4bb5d6ac36abd756855994a4ec178987b87ca58865d95d7809",
+        "technical": "sha256:b631f22c51bd31a5c2a7ed16f8d0b2fcb432269207d2d609421dacbaf51accb6"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "icon-grid-short": {
+            "answer": "yes",
+            "evidence": "No label exceeds five words, and every description under it is one sentence."
+          }
+        },
+        "neutral": {
+          "icon-grid-short": {
+            "answer": "yes",
+            "evidence": "No label is longer than five words and every description is one sentence."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "icon-grid-short",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "neutral",
+          "rule": "icon-grid-short",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        }
+      ]
     }
   ]
 }

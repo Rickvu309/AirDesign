@@ -1,0 +1,21 @@
+{
+  "block": "lesson-plan",
+  "definition": "sha256:d077321e567e9a51430f75c141a8abe3366213ff8b508da4909cfd2a2a7232e3",
+  "checklist": "sha256:35520e5468aee64b9c664cd5b618cf9cf1c608cde7696bd0089dedbfd254e0ce",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "technical": "sha256:e353d81bcc14297e65009dc9a90116b6985aa12c6dc36b2210ea8f02279e2864"
+  },
+  "answers": {
+    "technical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: a two-column workshop schedule table lists five Learning activity rows beside right-aligned minute durations summing to 45 min total."
+      }
+    }
+  }
+}

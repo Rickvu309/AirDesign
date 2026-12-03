@@ -1,0 +1,46 @@
+{
+  "block": "framework",
+  "definition": "sha256:5a60f94af9314fcf684e7759f98e5b363f17f7b6e884421c0dc2a97eb1f0de86",
+  "checklist": "sha256:2ceccc54701de8f0c2267e3ec16c94f4ad1f4b1c73af7782112239f5555516b8",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:a9166a0fd3fe46bacf0202233188bb870402d4d70535abaa365f3644b7b72b87",
+    "editorial": "sha256:c4d3ecee5a8587c4a8d802b75235961285944808e2096378f33cb4831e459df3",
+    "midnight": "sha256:38ad0e5982e826206018957e918452129063edc2acf674c4917b6ef3e3e5f6b6",
+    "consulting": "sha256:78b98c516a16c382e721982e3334d586433da28c46bdb6e91a65c45f7eaba40e"
+  },
+  "answers": {
+    "clinical": {
+      "framework-cross-cutting-apart": {
+        "answer": "yes",
+        "evidence": "Rendered as a 3x2 grid of pale-blue-headed cards under a sky-blue PESTLE title, the six domains are peer categories with no cross-cutting enabler or foundation."
+      }
+    },
+    "consulting": {
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Under the blue PESTLE title on white, all 12 circular bullet items across the six light-gray-headed cards (`Political` through `Environmental`) omit trailing semicolons, commas, and conjunctions."
+      }
+    },
+    "editorial": {
+      "framework-cross-cutting-apart": {
+        "answer": "yes",
+        "evidence": "On the cream canvas with beige-headed cards and a rust-brown PESTLE heading, the six PESTLE factors are peer tiles with no overarching band needed."
+      }
+    },
+    "midnight": {
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "In the midnight PESTLE grid, every bullet across all six dark cards uses the exact same plain white circle bullet."
+      },
+      "framework-cross-cutting-apart": {
+        "answer": "n/a",
+        "evidence": "No element spans all the others as an enabler or foundation; the deep-navy slide shows six peer PESTLE cards (`Political`, `Economic`, `Social`, `Technological`, `Legal`, `Environmental`) in a uniform 2×3 grid."
+      }
+    }
+  }
+}

@@ -7,7 +7,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:a2acb166baef247d4f39fb6f7ef091e821263c63b8c9dc3a4003d9c07d4f04af",
+    "consulting": "sha256:a9d82da2f9008db2f9d8468d9fb60526c6728abc9e73c5be279a15b53a22ac34",
+    "editorial": "sha256:cdf74214b4e4ac3e0796b7e443c34c5803a2942fbd9d316df255f0409a1f3c8e",
+    "midnight": "sha256:47a5bb12201b8165c587777eada039ce69abb81534ec1bd44881e4e83b237626",
+    "neutral": "sha256:6db8187bbe1b43315517fd506cc99a7f19dc7ffe22d2951bd3bbb3b934ab7835",
+    "technical": "sha256:dd8f64bc740481583bd160a4f649f7a2413f752c6fc821f5f55c7e369628b349"
+  },
   "answers": {
     "clinical": {
       "pie-one-total": {
@@ -25,10 +33,6 @@
       "pie-order": {
         "answer": "yes",
         "evidence": "The larger Died slice starts at 12 o'clock and runs clockwise, then the smaller Survived slice, no Other needed"
-      },
-      "pie-direct-names": {
-        "answer": "yes",
-        "evidence": "Each slice named by a leader-line label (67.7% Died, 32.3% Survived), no key"
       },
       "pie-values": {
         "answer": "yes",
@@ -54,14 +58,6 @@
         "answer": "yes",
         "evidence": "67.7% died, which is about two in three, as the title says"
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart (title is 10 words)"
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle names the measure (survival outcomes), the population (all 2,201 people aboard the Titanic) and the period (April 1912)"
@@ -74,17 +70,29 @@
         "answer": "yes",
         "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
       },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate grey on white about 7:1"
+      },
+      "pie-direct-names": {
+        "answer": "yes",
+        "evidence": "Each slice is named by a leader-line label outside it, '32.3% Survived' for the grey wedge and '67.7% Died' for the cobalt wedge, with no colour key."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Headline 'About two in three people aboard the Titanic died' is 9 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title opens with the finding 'About two in three people', then says they died."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The grey source line sits directly under the pie at the foot of the chart area."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The source text begins at the left margin like the headline."
       }
     },
     "consulting": {
@@ -103,10 +111,6 @@
       "pie-order": {
         "answer": "yes",
         "evidence": "Larger Died slice from 12 o'clock clockwise, then Survived"
-      },
-      "pie-direct-names": {
-        "answer": "yes",
-        "evidence": "Leader-line labels name both slices"
       },
       "pie-values": {
         "answer": "yes",
@@ -132,14 +136,6 @@
         "answer": "yes",
         "evidence": "67.7% died, about two in three"
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, population of 2,201 and April 1912"
@@ -152,17 +148,29 @@
         "answer": "yes",
         "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
       },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey on white about 5.7:1"
+      },
+      "pie-direct-names": {
+        "answer": "yes",
+        "evidence": "The bright-blue wedge is labelled '67.7% Died' and the grey wedge '32.3% Survived' with leader lines, no legend."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The dark bold headline has 9 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with 'About two in three people aboard the Titanic', the key finding up front."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The source line is placed immediately beneath the pie."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Source starts at x about 120 in line with the title."
       }
     },
     "editorial": {
@@ -181,10 +189,6 @@
       "pie-order": {
         "answer": "yes",
         "evidence": "Larger Died slice from 12 o'clock clockwise, then Survived"
-      },
-      "pie-direct-names": {
-        "answer": "yes",
-        "evidence": "Leader-line labels name both slices"
       },
       "pie-values": {
         "answer": "yes",
@@ -210,14 +214,6 @@
         "answer": "yes",
         "evidence": "67.7% died, about two in three"
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, population of 2,201 and April 1912"
@@ -230,17 +226,29 @@
         "answer": "yes",
         "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
       },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Warm grey on cream about 5.5:1"
+      },
+      "pie-direct-names": {
+        "answer": "yes",
+        "evidence": "On cream, the rust wedge carries '67.7% Died' and the warm-grey wedge '32.3% Survived' via leader lines; no colour key is used."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is 9 words long."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "'About two in three' leads the headline before the subject and verb."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Warm grey source line is directly below the pie."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Source text is left-aligned with the title block."
       }
     },
     "midnight": {
@@ -259,10 +267,6 @@
       "pie-order": {
         "answer": "yes",
         "evidence": "Larger Died slice from 12 o'clock clockwise, then Survived"
-      },
-      "pie-direct-names": {
-        "answer": "yes",
-        "evidence": "Leader-line labels name both slices"
       },
       "pie-values": {
         "answer": "yes",
@@ -288,14 +292,6 @@
         "answer": "yes",
         "evidence": "67.7% died, about two in three"
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, population of 2,201 and April 1912"
@@ -308,17 +304,29 @@
         "answer": "yes",
         "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
       },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Light grey-blue on dark navy about 8:1"
+      },
+      "pie-direct-names": {
+        "answer": "yes",
+        "evidence": "On navy, the light-blue wedge is labelled '67.7% Died' and the slate wedge '32.3% Survived' in white with leader lines; no key."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "White headline has 9 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline starts with 'About two in three people', the main takeaway."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Muted grey-blue source line is directly under the pie."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Source is flush left with the headline."
       }
     },
     "neutral": {
@@ -337,10 +345,6 @@
       "pie-order": {
         "answer": "yes",
         "evidence": "Larger Died slice from 12 o'clock clockwise, then Survived"
-      },
-      "pie-direct-names": {
-        "answer": "yes",
-        "evidence": "Leader-line labels name both slices"
       },
       "pie-values": {
         "answer": "yes",
@@ -366,14 +370,6 @@
         "answer": "yes",
         "evidence": "67.7% died, about two in three"
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, population of 2,201 and April 1912"
@@ -386,17 +382,29 @@
         "answer": "yes",
         "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
       },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey on white about 5.7:1"
+      },
+      "pie-direct-names": {
+        "answer": "yes",
+        "evidence": "The mid-blue wedge reads '67.7% Died' and the grey wedge '32.3% Survived', each by a leader line, without a legend."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The black headline is 9 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key information 'About two in three people' comes first."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Source line appears right below the pie, above the empty bottom margin."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The source line starts at the same left margin as the title."
       }
     },
     "technical": {
@@ -415,10 +423,6 @@
       "pie-order": {
         "answer": "yes",
         "evidence": "Larger Died slice from 12 o'clock clockwise, then Survived"
-      },
-      "pie-direct-names": {
-        "answer": "yes",
-        "evidence": "Leader-line labels name both slices"
       },
       "pie-values": {
         "answer": "yes",
@@ -444,14 +448,6 @@
         "answer": "yes",
         "evidence": "67.7% died, about two in three"
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, population of 2,201 and April 1912"
@@ -464,70 +460,30 @@
         "answer": "yes",
         "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
       },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart"
-      },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate on near-white above 7:1"
+      },
+      "pie-direct-names": {
+        "answer": "yes",
+        "evidence": "On pale lavender the deep-blue wedge is labelled '67.7% Died' and the grey wedge '32.3% Survived' with leader lines, no colour key."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The navy headline contains 9 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline leads with 'About two in three people' and the outcome follows."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The slate source line is placed directly below the pie."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Source text begins at the left margin matching the headline."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:a2acb166baef247d4f39fb6f7ef091e821263c63b8c9dc3a4003d9c07d4f04af",
-    "consulting": "sha256:a9d82da2f9008db2f9d8468d9fb60526c6728abc9e73c5be279a15b53a22ac34",
-    "editorial": "sha256:cdf74214b4e4ac3e0796b7e443c34c5803a2942fbd9d316df255f0409a1f3c8e",
-    "midnight": "sha256:47a5bb12201b8165c587777eada039ce69abb81534ec1bd44881e4e83b237626",
-    "neutral": "sha256:6db8187bbe1b43315517fd506cc99a7f19dc7ffe22d2951bd3bbb3b934ab7835",
-    "technical": "sha256:dd8f64bc740481583bd160a4f649f7a2413f752c6fc821f5f55c7e369628b349"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:a2acb166baef247d4f39fb6f7ef091e821263c63b8c9dc3a4003d9c07d4f04af",
-      "freshHash": "sha256:a2acb166baef247d4f39fb6f7ef091e821263c63b8c9dc3a4003d9c07d4f04af",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:a9d82da2f9008db2f9d8468d9fb60526c6728abc9e73c5be279a15b53a22ac34",
-      "freshHash": "sha256:a9d82da2f9008db2f9d8468d9fb60526c6728abc9e73c5be279a15b53a22ac34",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:cdf74214b4e4ac3e0796b7e443c34c5803a2942fbd9d316df255f0409a1f3c8e",
-      "freshHash": "sha256:cdf74214b4e4ac3e0796b7e443c34c5803a2942fbd9d316df255f0409a1f3c8e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:47a5bb12201b8165c587777eada039ce69abb81534ec1bd44881e4e83b237626",
-      "freshHash": "sha256:47a5bb12201b8165c587777eada039ce69abb81534ec1bd44881e4e83b237626",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:6db8187bbe1b43315517fd506cc99a7f19dc7ffe22d2951bd3bbb3b934ab7835",
-      "freshHash": "sha256:6db8187bbe1b43315517fd506cc99a7f19dc7ffe22d2951bd3bbb3b934ab7835",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:dd8f64bc740481583bd160a4f649f7a2413f752c6fc821f5f55c7e369628b349",
-      "freshHash": "sha256:dd8f64bc740481583bd160a4f649f7a2413f752c6fc821f5f55c7e369628b349",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -789,6 +745,197 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:e8accce50399faf58b17e806a27182bdc3d4c20a8aedfd611f71f44e31bbfd55",
+      "checklist": "sha256:8a985cd41d698336cefdf95671fca73a82178ab4d797dd3ffec6bf27d79e44c2",
+      "images": {
+        "clinical": "sha256:a2acb166baef247d4f39fb6f7ef091e821263c63b8c9dc3a4003d9c07d4f04af",
+        "consulting": "sha256:a9d82da2f9008db2f9d8468d9fb60526c6728abc9e73c5be279a15b53a22ac34",
+        "editorial": "sha256:cdf74214b4e4ac3e0796b7e443c34c5803a2942fbd9d316df255f0409a1f3c8e",
+        "midnight": "sha256:47a5bb12201b8165c587777eada039ce69abb81534ec1bd44881e4e83b237626",
+        "neutral": "sha256:6db8187bbe1b43315517fd506cc99a7f19dc7ffe22d2951bd3bbb3b934ab7835",
+        "technical": "sha256:dd8f64bc740481583bd160a4f649f7a2413f752c6fc821f5f55c7e369628b349"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "pie-direct-names": {
+            "answer": "yes",
+            "evidence": "Each slice named by a leader-line label (67.7% Died, 32.3% Survived), no key"
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart (title is 10 words)"
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          }
+        },
+        "consulting": {
+          "pie-direct-names": {
+            "answer": "yes",
+            "evidence": "Leader-line labels name both slices"
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          }
+        },
+        "editorial": {
+          "pie-direct-names": {
+            "answer": "yes",
+            "evidence": "Leader-line labels name both slices"
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          }
+        },
+        "midnight": {
+          "pie-direct-names": {
+            "answer": "yes",
+            "evidence": "Leader-line labels name both slices"
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          }
+        },
+        "neutral": {
+          "pie-direct-names": {
+            "answer": "yes",
+            "evidence": "Leader-line labels name both slices"
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          }
+        },
+        "technical": {
+          "pie-direct-names": {
+            "answer": "yes",
+            "evidence": "Leader-line labels name both slices"
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart"
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:a2acb166baef247d4f39fb6f7ef091e821263c63b8c9dc3a4003d9c07d4f04af",
+      "freshHash": "sha256:a2acb166baef247d4f39fb6f7ef091e821263c63b8c9dc3a4003d9c07d4f04af",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:a9d82da2f9008db2f9d8468d9fb60526c6728abc9e73c5be279a15b53a22ac34",
+      "freshHash": "sha256:a9d82da2f9008db2f9d8468d9fb60526c6728abc9e73c5be279a15b53a22ac34",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:cdf74214b4e4ac3e0796b7e443c34c5803a2942fbd9d316df255f0409a1f3c8e",
+      "freshHash": "sha256:cdf74214b4e4ac3e0796b7e443c34c5803a2942fbd9d316df255f0409a1f3c8e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:47a5bb12201b8165c587777eada039ce69abb81534ec1bd44881e4e83b237626",
+      "freshHash": "sha256:47a5bb12201b8165c587777eada039ce69abb81534ec1bd44881e4e83b237626",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:6db8187bbe1b43315517fd506cc99a7f19dc7ffe22d2951bd3bbb3b934ab7835",
+      "freshHash": "sha256:6db8187bbe1b43315517fd506cc99a7f19dc7ffe22d2951bd3bbb3b934ab7835",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:dd8f64bc740481583bd160a4f649f7a2413f752c6fc821f5f55c7e369628b349",
+      "freshHash": "sha256:dd8f64bc740481583bd160a4f649f7a2413f752c6fc821f5f55c7e369628b349",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

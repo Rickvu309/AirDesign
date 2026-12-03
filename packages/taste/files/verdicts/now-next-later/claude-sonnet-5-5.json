@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:d6e2ed3c3a6f3a6e7f12b38ac9d2b6aa90563376e4608dee1eee1e4591016ee4",
+    "consulting": "sha256:f86cf855b336d3997fc1f2d1fb7112648e82038fd3f1c0b910da345f632ddfc6",
+    "editorial": "sha256:8a47921916c8596ea96889c26dad6f85ef592e99192476d97d3ea3c54bb813e2",
+    "midnight": "sha256:844c058abeee0449309684609ff7b44a656d80e169396ea537c0cbb49ba985c0",
+    "neutral": "sha256:f20ac75788d9f09f0c5683eda241b7822c7e553d0bdb65ce534b00abf728a3c2",
+    "technical": "sha256:b172791f894f60db94ef434a6b3b27a6ecd944b4561a799b9597ee5b86d103ec"
+  },
   "answers": {
     "clinical": {
       "nnl-horizons": {
@@ -57,10 +65,6 @@
         "answer": "yes",
         "evidence": "No trailing commas, semicolons or conjunctions."
       },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "No icons; only numerals and tags."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark text on white card is well above 4.5:1."
@@ -88,6 +92,10 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "Dark bold text on a light grey tag is far above 4.5:1."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Items in the Now, Next and Later cards are numbered 1-6 with small text tags (Stores, Commercial, People, Digital); there are no icons."
       }
     },
     "consulting": {
@@ -139,10 +147,6 @@
         "answer": "yes",
         "evidence": "No trailing punctuation or conjunctions."
       },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "No icons used."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on white."
@@ -170,6 +174,10 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "Dark navy bold text on light grey is well above 4.5:1."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Items use sequential numerals 1-6 across the three grey-headed cards, and tag chips share one neutral style; no pictograms vary."
       }
     },
     "editorial": {
@@ -221,10 +229,6 @@
         "answer": "yes",
         "evidence": "No trailing commas, semicolons or conjunctions."
       },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "No icons are used."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on the light card."
@@ -252,6 +256,10 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "Near-black bold text on pale beige is above 4.5:1."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Beige cards list numbered items with rectangular text tags; no icons on the items."
       }
     },
     "midnight": {
@@ -303,10 +311,6 @@
         "answer": "yes",
         "evidence": "No trailing punctuation."
       },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "No icons."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-white text on dark navy is far above 4.5:1."
@@ -334,6 +338,10 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "White bold text on a dark blue pill is well above 4.5:1."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Dark rounded cards with numerals 1-6 and pill chips in one consistent navy style; the only variation is the chip's text word."
       }
     },
     "neutral": {
@@ -385,10 +393,6 @@
         "answer": "yes",
         "evidence": "No trailing commas, semicolons or conjunctions."
       },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "No icons."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on white."
@@ -416,6 +420,10 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "Dark bold text on pale grey is well above 4.5:1."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Rounded cards list numbered items with pill tags; no icons are used."
       }
     },
     "technical": {
@@ -467,10 +475,6 @@
         "answer": "yes",
         "evidence": "No trailing punctuation."
       },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "No icons."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark navy text on near-white card."
@@ -498,59 +502,11 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "Dark bold text on pale grey is above 4.5:1."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Pale blue slide, numerals 1-6 run through all three columns and every tag chip has the same square-cornered look; item 6 wraps onto two lines but markers stay the same."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:d6e2ed3c3a6f3a6e7f12b38ac9d2b6aa90563376e4608dee1eee1e4591016ee4",
-    "consulting": "sha256:f86cf855b336d3997fc1f2d1fb7112648e82038fd3f1c0b910da345f632ddfc6",
-    "editorial": "sha256:8a47921916c8596ea96889c26dad6f85ef592e99192476d97d3ea3c54bb813e2",
-    "midnight": "sha256:844c058abeee0449309684609ff7b44a656d80e169396ea537c0cbb49ba985c0",
-    "neutral": "sha256:f20ac75788d9f09f0c5683eda241b7822c7e553d0bdb65ce534b00abf728a3c2",
-    "technical": "sha256:b172791f894f60db94ef434a6b3b27a6ecd944b4561a799b9597ee5b86d103ec"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:d6e2ed3c3a6f3a6e7f12b38ac9d2b6aa90563376e4608dee1eee1e4591016ee4",
-      "freshHash": "sha256:d6e2ed3c3a6f3a6e7f12b38ac9d2b6aa90563376e4608dee1eee1e4591016ee4",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:f86cf855b336d3997fc1f2d1fb7112648e82038fd3f1c0b910da345f632ddfc6",
-      "freshHash": "sha256:f86cf855b336d3997fc1f2d1fb7112648e82038fd3f1c0b910da345f632ddfc6",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:8a47921916c8596ea96889c26dad6f85ef592e99192476d97d3ea3c54bb813e2",
-      "freshHash": "sha256:8a47921916c8596ea96889c26dad6f85ef592e99192476d97d3ea3c54bb813e2",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:844c058abeee0449309684609ff7b44a656d80e169396ea537c0cbb49ba985c0",
-      "freshHash": "sha256:844c058abeee0449309684609ff7b44a656d80e169396ea537c0cbb49ba985c0",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:f20ac75788d9f09f0c5683eda241b7822c7e553d0bdb65ce534b00abf728a3c2",
-      "freshHash": "sha256:f20ac75788d9f09f0c5683eda241b7822c7e553d0bdb65ce534b00abf728a3c2",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:b172791f894f60db94ef434a6b3b27a6ecd944b4561a799b9597ee5b86d103ec",
-      "freshHash": "sha256:b172791f894f60db94ef434a6b3b27a6ecd944b4561a799b9597ee5b86d103ec",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -644,6 +600,116 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:9294412bf112c471c8ef21f6f53169a49d7ddaef1c81b234d06fa3bffc3a6f63",
+      "checklist": "sha256:540d608d8291f6efd4c4790ea5aeeb20f24632b5326118d39b6823a43b888e20",
+      "images": {
+        "clinical": "sha256:d6e2ed3c3a6f3a6e7f12b38ac9d2b6aa90563376e4608dee1eee1e4591016ee4",
+        "consulting": "sha256:f86cf855b336d3997fc1f2d1fb7112648e82038fd3f1c0b910da345f632ddfc6",
+        "editorial": "sha256:8a47921916c8596ea96889c26dad6f85ef592e99192476d97d3ea3c54bb813e2",
+        "midnight": "sha256:844c058abeee0449309684609ff7b44a656d80e169396ea537c0cbb49ba985c0",
+        "neutral": "sha256:f20ac75788d9f09f0c5683eda241b7822c7e553d0bdb65ce534b00abf728a3c2",
+        "technical": "sha256:b172791f894f60db94ef434a6b3b27a6ecd944b4561a799b9597ee5b86d103ec"
+      },
+      "date": "2026-11-30",
+      "answers": {
+        "consulting": {
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "No icons used."
+          }
+        },
+        "midnight": {
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "No icons."
+          }
+        },
+        "technical": {
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "No icons."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:9294412bf112c471c8ef21f6f53169a49d7ddaef1c81b234d06fa3bffc3a6f63",
+      "checklist": "sha256:540d608d8291f6efd4c4790ea5aeeb20f24632b5326118d39b6823a43b888e20",
+      "images": {
+        "clinical": "sha256:d6e2ed3c3a6f3a6e7f12b38ac9d2b6aa90563376e4608dee1eee1e4591016ee4",
+        "consulting": "sha256:f86cf855b336d3997fc1f2d1fb7112648e82038fd3f1c0b910da345f632ddfc6",
+        "editorial": "sha256:8a47921916c8596ea96889c26dad6f85ef592e99192476d97d3ea3c54bb813e2",
+        "midnight": "sha256:844c058abeee0449309684609ff7b44a656d80e169396ea537c0cbb49ba985c0",
+        "neutral": "sha256:f20ac75788d9f09f0c5683eda241b7822c7e553d0bdb65ce534b00abf728a3c2",
+        "technical": "sha256:b172791f894f60db94ef434a6b3b27a6ecd944b4561a799b9597ee5b86d103ec"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "No icons; only numerals and tags."
+          }
+        },
+        "editorial": {
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "No icons are used."
+          }
+        },
+        "neutral": {
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "No icons."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:d6e2ed3c3a6f3a6e7f12b38ac9d2b6aa90563376e4608dee1eee1e4591016ee4",
+      "freshHash": "sha256:d6e2ed3c3a6f3a6e7f12b38ac9d2b6aa90563376e4608dee1eee1e4591016ee4",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:f86cf855b336d3997fc1f2d1fb7112648e82038fd3f1c0b910da345f632ddfc6",
+      "freshHash": "sha256:f86cf855b336d3997fc1f2d1fb7112648e82038fd3f1c0b910da345f632ddfc6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:8a47921916c8596ea96889c26dad6f85ef592e99192476d97d3ea3c54bb813e2",
+      "freshHash": "sha256:8a47921916c8596ea96889c26dad6f85ef592e99192476d97d3ea3c54bb813e2",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:844c058abeee0449309684609ff7b44a656d80e169396ea537c0cbb49ba985c0",
+      "freshHash": "sha256:844c058abeee0449309684609ff7b44a656d80e169396ea537c0cbb49ba985c0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:f20ac75788d9f09f0c5683eda241b7822c7e553d0bdb65ce534b00abf728a3c2",
+      "freshHash": "sha256:f20ac75788d9f09f0c5683eda241b7822c7e553d0bdb65ce534b00abf728a3c2",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:b172791f894f60db94ef434a6b3b27a6ecd944b4561a799b9597ee5b86d103ec",
+      "freshHash": "sha256:b172791f894f60db94ef434a6b3b27a6ecd944b4561a799b9597ee5b86d103ec",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

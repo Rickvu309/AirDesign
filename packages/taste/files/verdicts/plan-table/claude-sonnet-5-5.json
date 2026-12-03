@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:29c4eadbae81050715b256a93dd3006b535f182e17804798d5cd8e1b82385f28",
+    "consulting": "sha256:7a1ea4aa76e7439cdcb72f8dacf70487df0a29064562c859c545cc32001f8775",
+    "editorial": "sha256:cfca782a33ea6e695fd3c6e333b7a087bed8ea19415207dbaa2485cfee57e47d",
+    "midnight": "sha256:5f19b51f5b0801d33f7c974e1e2c96093cba9944c9a183d26f265a85973a64db",
+    "neutral": "sha256:f42ef7706d84df69935b90a628114afaa040c90802dcdd792604d1b8a8388392",
+    "technical": "sha256:cf8760bf16254bcfc6ec0835b26614c0f5b8be7870f86059f86b187d0acd49a0"
+  },
   "answers": {
     "clinical": {
       "plan-row-per-action": {
@@ -29,10 +37,6 @@
         "answer": "yes",
         "evidence": "Rows run in date order 15 Jan, 29 Jan, 12 Feb, 26 Feb."
       },
-      "plan-status-defined": {
-        "answer": "n/a",
-        "evidence": "There is no status column."
-      },
       "plan-action-widest": {
         "answer": "yes",
         "evidence": "The Action column spans roughly 120-1100 px, far wider than Owner and Due."
@@ -53,13 +57,17 @@
         "answer": "yes",
         "evidence": "Plain terms used consistently."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate headings on white above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Four action rows as plain table text with owner and date; no horizontal bars."
+      },
+      "plan-status-defined": {
+        "answer": "n/a",
+        "evidence": "No status column: the white table has only Action, Owner (Jonas, Ana, Lea) and Due 2027 date columns for four actions."
       }
     },
     "consulting": {
@@ -83,10 +91,6 @@
         "answer": "yes",
         "evidence": "Ordered by due date, 15 Jan to 26 Feb."
       },
-      "plan-status-defined": {
-        "answer": "n/a",
-        "evidence": "No status column."
-      },
       "plan-action-widest": {
         "answer": "yes",
         "evidence": "Action column is much wider than Owner and Due."
@@ -107,13 +111,17 @@
         "answer": "yes",
         "evidence": "Plain consistent terms."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey headings on white above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Bold action names in a table with hairline rules; no bars drawn."
+      },
+      "plan-status-defined": {
+        "answer": "n/a",
+        "evidence": "No status column: the table lists bold actions with only Owner (Jonas, Ana, Lea) and a Due 2027 column of dates from 15 Jan to 26 Feb."
       }
     },
     "editorial": {
@@ -137,10 +145,6 @@
         "answer": "yes",
         "evidence": "Date order 15 Jan to 26 Feb."
       },
-      "plan-status-defined": {
-        "answer": "n/a",
-        "evidence": "No status column."
-      },
       "plan-action-widest": {
         "answer": "yes",
         "evidence": "Action column is widest by far."
@@ -161,13 +165,17 @@
         "answer": "yes",
         "evidence": "Plain consistent terms."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Brown-grey headings on cream above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Cream table of four actions with owner and due date; no horizontal bars with labels."
+      },
+      "plan-status-defined": {
+        "answer": "n/a",
+        "evidence": "No status column: the cream-background table shows only Action, Owner and Due 2027 columns, with no status words or marks on any of the four rows."
       }
     },
     "midnight": {
@@ -190,10 +198,6 @@
       "plan-row-order": {
         "answer": "yes",
         "evidence": "Date order."
-      },
-      "plan-status-defined": {
-        "answer": "n/a",
-        "evidence": "No status column."
       },
       "plan-action-widest": {
         "answer": "yes",
@@ -215,13 +219,17 @@
         "answer": "yes",
         "evidence": "Plain consistent terms."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey-blue headings on dark navy above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Rows are white text on navy with hairline dividers; no horizontal bars."
+      },
+      "plan-status-defined": {
+        "answer": "n/a",
+        "evidence": "No status column: the dark navy table carries just Action, Owner and Due 2027 columns, with white bold actions and no status labels on any row."
       }
     },
     "neutral": {
@@ -244,10 +252,6 @@
       "plan-row-order": {
         "answer": "yes",
         "evidence": "Date order."
-      },
-      "plan-status-defined": {
-        "answer": "n/a",
-        "evidence": "No status column."
       },
       "plan-action-widest": {
         "answer": "yes",
@@ -269,13 +273,17 @@
         "answer": "yes",
         "evidence": "Plain consistent terms."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey headings on white above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Four bold action rows with owner and date text; no horizontal bars."
+      },
+      "plan-status-defined": {
+        "answer": "n/a",
+        "evidence": "No status column: the white monochrome table has only Action, Owner and Due 2027 columns, with Ana owning two of the four rows."
       }
     },
     "technical": {
@@ -299,10 +307,6 @@
         "answer": "yes",
         "evidence": "Date order."
       },
-      "plan-status-defined": {
-        "answer": "n/a",
-        "evidence": "No status column."
-      },
       "plan-action-widest": {
         "answer": "yes",
         "evidence": "Action column widest."
@@ -323,66 +327,18 @@
         "answer": "yes",
         "evidence": "Plain consistent terms."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate headings on near-white above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Rows are action text with owner and due date; no bars."
+      },
+      "plan-status-defined": {
+        "answer": "n/a",
+        "evidence": "No status column: the pale blue-white table has only Action, Owner and Due 2027 columns, with tighter row spacing than the other styles."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:29c4eadbae81050715b256a93dd3006b535f182e17804798d5cd8e1b82385f28",
-    "consulting": "sha256:7a1ea4aa76e7439cdcb72f8dacf70487df0a29064562c859c545cc32001f8775",
-    "editorial": "sha256:cfca782a33ea6e695fd3c6e333b7a087bed8ea19415207dbaa2485cfee57e47d",
-    "midnight": "sha256:5f19b51f5b0801d33f7c974e1e2c96093cba9944c9a183d26f265a85973a64db",
-    "neutral": "sha256:f42ef7706d84df69935b90a628114afaa040c90802dcdd792604d1b8a8388392",
-    "technical": "sha256:cf8760bf16254bcfc6ec0835b26614c0f5b8be7870f86059f86b187d0acd49a0"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:29c4eadbae81050715b256a93dd3006b535f182e17804798d5cd8e1b82385f28",
-      "freshHash": "sha256:29c4eadbae81050715b256a93dd3006b535f182e17804798d5cd8e1b82385f28",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:7a1ea4aa76e7439cdcb72f8dacf70487df0a29064562c859c545cc32001f8775",
-      "freshHash": "sha256:7a1ea4aa76e7439cdcb72f8dacf70487df0a29064562c859c545cc32001f8775",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:ed0a534ce5955f8c9269ec272907aadc6e81d52737f5f5caaa3d10088a5730c8",
-      "freshHash": "sha256:cfca782a33ea6e695fd3c6e333b7a087bed8ea19415207dbaa2485cfee57e47d",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 6
-    },
-    "midnight": {
-      "judgedHash": "sha256:af5973a3b3ccc3373af9557d14b84fbcd7d5f317fc455edd1432662c7c40f635",
-      "freshHash": "sha256:5f19b51f5b0801d33f7c974e1e2c96093cba9944c9a183d26f265a85973a64db",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 4
-    },
-    "neutral": {
-      "judgedHash": "sha256:fa65d5151892566cd9b7352e1361bb8ecde3980b22e75bc456c5dab89bc8e7e5",
-      "freshHash": "sha256:f42ef7706d84df69935b90a628114afaa040c90802dcdd792604d1b8a8388392",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 5
-    },
-    "technical": {
-      "judgedHash": "sha256:b41b31126457393e12ce504a09b4ab77a935c5bea74ea8aa99ca4c009856ee4f",
-      "freshHash": "sha256:cf8760bf16254bcfc6ec0835b26614c0f5b8be7870f86059f86b187d0acd49a0",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00014467592592592592,
-      "maxChannelDelta": 23
     }
   },
   "history": [
@@ -620,6 +576,167 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:e10ddb71cc074cf7d994baaab6c4ee96587355867687ae1589c37f71716bcd59",
+      "checklist": "sha256:0e2fdba011e27108f467b9a965ac3a685a33ba5820eaee6e141c902a9a91c277",
+      "images": {
+        "clinical": "sha256:29c4eadbae81050715b256a93dd3006b535f182e17804798d5cd8e1b82385f28",
+        "consulting": "sha256:7a1ea4aa76e7439cdcb72f8dacf70487df0a29064562c859c545cc32001f8775",
+        "editorial": "sha256:cfca782a33ea6e695fd3c6e333b7a087bed8ea19415207dbaa2485cfee57e47d",
+        "midnight": "sha256:5f19b51f5b0801d33f7c974e1e2c96093cba9944c9a183d26f265a85973a64db",
+        "neutral": "sha256:f42ef7706d84df69935b90a628114afaa040c90802dcdd792604d1b8a8388392",
+        "technical": "sha256:cf8760bf16254bcfc6ec0835b26614c0f5b8be7870f86059f86b187d0acd49a0"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:e10ddb71cc074cf7d994baaab6c4ee96587355867687ae1589c37f71716bcd59",
+      "checklist": "sha256:0e2fdba011e27108f467b9a965ac3a685a33ba5820eaee6e141c902a9a91c277",
+      "images": {
+        "clinical": "sha256:29c4eadbae81050715b256a93dd3006b535f182e17804798d5cd8e1b82385f28",
+        "consulting": "sha256:7a1ea4aa76e7439cdcb72f8dacf70487df0a29064562c859c545cc32001f8775",
+        "editorial": "sha256:cfca782a33ea6e695fd3c6e333b7a087bed8ea19415207dbaa2485cfee57e47d",
+        "midnight": "sha256:5f19b51f5b0801d33f7c974e1e2c96093cba9944c9a183d26f265a85973a64db",
+        "neutral": "sha256:f42ef7706d84df69935b90a628114afaa040c90802dcdd792604d1b8a8388392",
+        "technical": "sha256:cf8760bf16254bcfc6ec0835b26614c0f5b8be7870f86059f86b187d0acd49a0"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:e10ddb71cc074cf7d994baaab6c4ee96587355867687ae1589c37f71716bcd59",
+      "checklist": "sha256:0e2fdba011e27108f467b9a965ac3a685a33ba5820eaee6e141c902a9a91c277",
+      "images": {
+        "clinical": "sha256:29c4eadbae81050715b256a93dd3006b535f182e17804798d5cd8e1b82385f28",
+        "consulting": "sha256:7a1ea4aa76e7439cdcb72f8dacf70487df0a29064562c859c545cc32001f8775",
+        "editorial": "sha256:cfca782a33ea6e695fd3c6e333b7a087bed8ea19415207dbaa2485cfee57e47d",
+        "midnight": "sha256:5f19b51f5b0801d33f7c974e1e2c96093cba9944c9a183d26f265a85973a64db",
+        "neutral": "sha256:f42ef7706d84df69935b90a628114afaa040c90802dcdd792604d1b8a8388392",
+        "technical": "sha256:cf8760bf16254bcfc6ec0835b26614c0f5b8be7870f86059f86b187d0acd49a0"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "plan-status-defined": {
+            "answer": "n/a",
+            "evidence": "There is no status column."
+          }
+        },
+        "consulting": {
+          "plan-status-defined": {
+            "answer": "n/a",
+            "evidence": "No status column."
+          }
+        },
+        "editorial": {
+          "plan-status-defined": {
+            "answer": "n/a",
+            "evidence": "No status column."
+          }
+        },
+        "midnight": {
+          "plan-status-defined": {
+            "answer": "n/a",
+            "evidence": "No status column."
+          }
+        },
+        "neutral": {
+          "plan-status-defined": {
+            "answer": "n/a",
+            "evidence": "No status column."
+          }
+        },
+        "technical": {
+          "plan-status-defined": {
+            "answer": "n/a",
+            "evidence": "No status column."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:29c4eadbae81050715b256a93dd3006b535f182e17804798d5cd8e1b82385f28",
+      "freshHash": "sha256:29c4eadbae81050715b256a93dd3006b535f182e17804798d5cd8e1b82385f28",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:7a1ea4aa76e7439cdcb72f8dacf70487df0a29064562c859c545cc32001f8775",
+      "freshHash": "sha256:7a1ea4aa76e7439cdcb72f8dacf70487df0a29064562c859c545cc32001f8775",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:ed0a534ce5955f8c9269ec272907aadc6e81d52737f5f5caaa3d10088a5730c8",
+      "freshHash": "sha256:cfca782a33ea6e695fd3c6e333b7a087bed8ea19415207dbaa2485cfee57e47d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    },
+    "midnight": {
+      "judgedHash": "sha256:af5973a3b3ccc3373af9557d14b84fbcd7d5f317fc455edd1432662c7c40f635",
+      "freshHash": "sha256:5f19b51f5b0801d33f7c974e1e2c96093cba9944c9a183d26f265a85973a64db",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 4
+    },
+    "neutral": {
+      "judgedHash": "sha256:fa65d5151892566cd9b7352e1361bb8ecde3980b22e75bc456c5dab89bc8e7e5",
+      "freshHash": "sha256:f42ef7706d84df69935b90a628114afaa040c90802dcdd792604d1b8a8388392",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    },
+    "technical": {
+      "judgedHash": "sha256:b41b31126457393e12ce504a09b4ab77a935c5bea74ea8aa99ca4c009856ee4f",
+      "freshHash": "sha256:cf8760bf16254bcfc6ec0835b26614c0f5b8be7870f86059f86b187d0acd49a0",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00014467592592592592,
+      "maxChannelDelta": 23
+    }
+  }
 }

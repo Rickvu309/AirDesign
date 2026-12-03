@@ -1,0 +1,35 @@
+{
+  "block": "logo-wall",
+  "definition": "sha256:be7b11f23d38492bf720dad68c31ccafdc55315037462c74d4f7595ca9876d91",
+  "checklist": "sha256:2fd74c4bff94ae5ab13a8de199980e066ed69de84b4b83f83f26f315c9b22e7e",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "consulting": "sha256:cd82e1d0e4b8312464167d155ceb6c420400e8f745c2d91da40d8356460a9981",
+    "technical": "sha256:29c7bd93f284c4994cc938d58ee51fb548b0c89d49e88f308f17eac46e8c956e",
+    "neutral": "sha256:3f3823d56dfc96c623c6ad3e13890f1610591f6a90fe10770d0ea770758050e8"
+  },
+  "answers": {
+    "consulting": {
+      "logo-wall-row-limit": {
+        "answer": "yes",
+        "evidence": "On white, the thirteen tool and standard logos are arranged in rows of 5, 5, and 3, each within the six-logo limit."
+      }
+    },
+    "neutral": {
+      "logo-wall-unaltered": {
+        "answer": "yes",
+        "evidence": "On white, all thirteen marks (React through JSON Schema) appear whole, crisp, and uncropped with undistorted aspect ratios."
+      }
+    },
+    "technical": {
+      "logo-wall-row-limit": {
+        "answer": "yes",
+        "evidence": "On cool off-white, the three rows contain 5, 5, and 3 logos respectively, never exceeding six logos per row."
+      }
+    }
+  }
+}

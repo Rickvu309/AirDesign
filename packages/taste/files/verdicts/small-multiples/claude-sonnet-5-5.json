@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:538487cb715e915cb9e0ada083c9e716366be1ae159b1f5ba88fff4d8ca8eaa5",
+    "consulting": "sha256:7dae7f4de928646867cc796ed0c97fa7c3c31312a3633cdc25740efbac2fa4a3",
+    "editorial": "sha256:1c735c4f4ef9ba3b15e03143574b565a13c88bcccbffcb6eff68c5f87d15029d",
+    "midnight": "sha256:939aec48d0402fe6216ed6533d6b7e18903d601c7bd04fccb2eaf24ff81434d7",
+    "neutral": "sha256:fa572bd8ee72a67b268313350c2c857b86107cfe56fed8eca9068413f8a0894d",
+    "technical": "sha256:62eb8d1bcf6aa029f8b881524b6ab348996c3afa4d1274dba0ee0e634e57e447"
+  },
   "answers": {
     "clinical": {
       "sm-same-chart": {
@@ -61,14 +69,6 @@
         "answer": "yes",
         "evidence": "Panel titles, ticks and years are all horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Region names are short."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate ticks and near-black panel titles on white above 4.5:1."
@@ -96,6 +96,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate source on white about 6:1."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Six panel titles London, South East, Midlands, Wales, Scotland, North are short bold labels above each cobalt-highlighted panel, none truncated."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: a 3 by 2 grid of line panels (London, South East, Midlands, Wales, Scotland, North) with the focus line in medical blue."
       }
     },
     "consulting": {
@@ -151,14 +159,6 @@
         "answer": "yes",
         "evidence": "All text horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short region names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey ticks and near-black panel titles on white."
@@ -186,6 +186,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey on white about 5.7:1."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The panel titles (longest 'South East') are short and complete above the bright-blue highlighted lines."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: six line panels with bright blue highlighted series over grey comparison lines, region names above each panel."
       }
     },
     "editorial": {
@@ -241,14 +249,6 @@
         "answer": "yes",
         "evidence": "All text horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey ticks on cream about 5:1, titles near-black."
@@ -276,6 +276,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey on cream about 5:1."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "On cream with rust highlight lines, region names such as South East and Midlands appear in full above each panel."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Six small line panels (London ... North) with panel titles above; no horizontal bars."
       }
     },
     "midnight": {
@@ -331,14 +339,6 @@
         "answer": "yes",
         "evidence": "All text horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light grey ticks and white titles on dark navy."
@@ -366,6 +366,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Light grey-blue on navy above 7:1."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "On navy, the white bold titles London through North are short and fully displayed."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark grid of six line panels with blue highlight lines and titles above each; no horizontal bars."
       }
     },
     "neutral": {
@@ -421,14 +429,6 @@
         "answer": "yes",
         "evidence": "All text horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey ticks on white about 5.5:1, titles near-black."
@@ -456,6 +456,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey on white about 5.5:1."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Six region titles over blue highlighted lines are short, with South East as the longest, all unclipped."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: six small line charts on white with royal blue focus lines, the region title sits above each panel."
       }
     },
     "technical": {
@@ -511,14 +519,6 @@
         "answer": "yes",
         "evidence": "All text horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate ticks and near-black titles on near-white."
@@ -546,59 +546,15 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate on near-white above 7:1."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "On pale lavender with navy lines, panel names London, South East, Midlands, Wales, Scotland, North are short and complete."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: off-white slide with six line panels, dark navy focus lines against grey, 0 to 60% axes."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:538487cb715e915cb9e0ada083c9e716366be1ae159b1f5ba88fff4d8ca8eaa5",
-    "consulting": "sha256:7dae7f4de928646867cc796ed0c97fa7c3c31312a3633cdc25740efbac2fa4a3",
-    "editorial": "sha256:1c735c4f4ef9ba3b15e03143574b565a13c88bcccbffcb6eff68c5f87d15029d",
-    "midnight": "sha256:939aec48d0402fe6216ed6533d6b7e18903d601c7bd04fccb2eaf24ff81434d7",
-    "neutral": "sha256:fa572bd8ee72a67b268313350c2c857b86107cfe56fed8eca9068413f8a0894d",
-    "technical": "sha256:62eb8d1bcf6aa029f8b881524b6ab348996c3afa4d1274dba0ee0e634e57e447"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:538487cb715e915cb9e0ada083c9e716366be1ae159b1f5ba88fff4d8ca8eaa5",
-      "freshHash": "sha256:538487cb715e915cb9e0ada083c9e716366be1ae159b1f5ba88fff4d8ca8eaa5",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:7dae7f4de928646867cc796ed0c97fa7c3c31312a3633cdc25740efbac2fa4a3",
-      "freshHash": "sha256:7dae7f4de928646867cc796ed0c97fa7c3c31312a3633cdc25740efbac2fa4a3",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:1c735c4f4ef9ba3b15e03143574b565a13c88bcccbffcb6eff68c5f87d15029d",
-      "freshHash": "sha256:1c735c4f4ef9ba3b15e03143574b565a13c88bcccbffcb6eff68c5f87d15029d",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:939aec48d0402fe6216ed6533d6b7e18903d601c7bd04fccb2eaf24ff81434d7",
-      "freshHash": "sha256:939aec48d0402fe6216ed6533d6b7e18903d601c7bd04fccb2eaf24ff81434d7",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:fa572bd8ee72a67b268313350c2c857b86107cfe56fed8eca9068413f8a0894d",
-      "freshHash": "sha256:fa572bd8ee72a67b268313350c2c857b86107cfe56fed8eca9068413f8a0894d",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:62eb8d1bcf6aa029f8b881524b6ab348996c3afa4d1274dba0ee0e634e57e447",
-      "freshHash": "sha256:62eb8d1bcf6aa029f8b881524b6ab348996c3afa4d1274dba0ee0e634e57e447",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -860,6 +816,167 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:1c2afe503f490d5643f0d857ecf443189b6d2ca01cb28165627e5572a0422eb2",
+      "checklist": "sha256:1dc10a14192989a55411e3e8aaab34bec2524439d084fc427e39931e3379c26b",
+      "images": {
+        "clinical": "sha256:538487cb715e915cb9e0ada083c9e716366be1ae159b1f5ba88fff4d8ca8eaa5",
+        "consulting": "sha256:7dae7f4de928646867cc796ed0c97fa7c3c31312a3633cdc25740efbac2fa4a3",
+        "editorial": "sha256:1c735c4f4ef9ba3b15e03143574b565a13c88bcccbffcb6eff68c5f87d15029d",
+        "midnight": "sha256:939aec48d0402fe6216ed6533d6b7e18903d601c7bd04fccb2eaf24ff81434d7",
+        "neutral": "sha256:fa572bd8ee72a67b268313350c2c857b86107cfe56fed8eca9068413f8a0894d",
+        "technical": "sha256:62eb8d1bcf6aa029f8b881524b6ab348996c3afa4d1274dba0ee0e634e57e447"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Region names are short."
+          }
+        },
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short region names."
+          }
+        },
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short names."
+          }
+        },
+        "midnight": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short names."
+          }
+        },
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short names."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short names."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:1c2afe503f490d5643f0d857ecf443189b6d2ca01cb28165627e5572a0422eb2",
+      "checklist": "sha256:1dc10a14192989a55411e3e8aaab34bec2524439d084fc427e39931e3379c26b",
+      "images": {
+        "clinical": "sha256:538487cb715e915cb9e0ada083c9e716366be1ae159b1f5ba88fff4d8ca8eaa5",
+        "consulting": "sha256:7dae7f4de928646867cc796ed0c97fa7c3c31312a3633cdc25740efbac2fa4a3",
+        "editorial": "sha256:1c735c4f4ef9ba3b15e03143574b565a13c88bcccbffcb6eff68c5f87d15029d",
+        "midnight": "sha256:939aec48d0402fe6216ed6533d6b7e18903d601c7bd04fccb2eaf24ff81434d7",
+        "neutral": "sha256:fa572bd8ee72a67b268313350c2c857b86107cfe56fed8eca9068413f8a0894d",
+        "technical": "sha256:62eb8d1bcf6aa029f8b881524b6ab348996c3afa4d1274dba0ee0e634e57e447"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:1c2afe503f490d5643f0d857ecf443189b6d2ca01cb28165627e5572a0422eb2",
+      "checklist": "sha256:1dc10a14192989a55411e3e8aaab34bec2524439d084fc427e39931e3379c26b",
+      "images": {
+        "clinical": "sha256:538487cb715e915cb9e0ada083c9e716366be1ae159b1f5ba88fff4d8ca8eaa5",
+        "consulting": "sha256:7dae7f4de928646867cc796ed0c97fa7c3c31312a3633cdc25740efbac2fa4a3",
+        "editorial": "sha256:1c735c4f4ef9ba3b15e03143574b565a13c88bcccbffcb6eff68c5f87d15029d",
+        "midnight": "sha256:939aec48d0402fe6216ed6533d6b7e18903d601c7bd04fccb2eaf24ff81434d7",
+        "neutral": "sha256:fa572bd8ee72a67b268313350c2c857b86107cfe56fed8eca9068413f8a0894d",
+        "technical": "sha256:62eb8d1bcf6aa029f8b881524b6ab348996c3afa4d1274dba0ee0e634e57e447"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:538487cb715e915cb9e0ada083c9e716366be1ae159b1f5ba88fff4d8ca8eaa5",
+      "freshHash": "sha256:538487cb715e915cb9e0ada083c9e716366be1ae159b1f5ba88fff4d8ca8eaa5",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:7dae7f4de928646867cc796ed0c97fa7c3c31312a3633cdc25740efbac2fa4a3",
+      "freshHash": "sha256:7dae7f4de928646867cc796ed0c97fa7c3c31312a3633cdc25740efbac2fa4a3",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:1c735c4f4ef9ba3b15e03143574b565a13c88bcccbffcb6eff68c5f87d15029d",
+      "freshHash": "sha256:1c735c4f4ef9ba3b15e03143574b565a13c88bcccbffcb6eff68c5f87d15029d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:939aec48d0402fe6216ed6533d6b7e18903d601c7bd04fccb2eaf24ff81434d7",
+      "freshHash": "sha256:939aec48d0402fe6216ed6533d6b7e18903d601c7bd04fccb2eaf24ff81434d7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:fa572bd8ee72a67b268313350c2c857b86107cfe56fed8eca9068413f8a0894d",
+      "freshHash": "sha256:fa572bd8ee72a67b268313350c2c857b86107cfe56fed8eca9068413f8a0894d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:62eb8d1bcf6aa029f8b881524b6ab348996c3afa4d1274dba0ee0e634e57e447",
+      "freshHash": "sha256:62eb8d1bcf6aa029f8b881524b6ab348996c3afa4d1274dba0ee0e634e57e447",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

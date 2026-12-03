@@ -45,10 +45,6 @@
         "answer": "n/a",
         "evidence": "The questions and answers form the whole exhibit and there are no separate labels to reconcile with accompanying exhibit text."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars or bar labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The dark bold question text stands out from white."
@@ -94,10 +90,6 @@
       "label-plain-terms": {
         "answer": "n/a",
         "evidence": "There is no additional exhibit prose accompanying the Q&A's question–answer pairs."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars appear beside the questions."
       },
       "label-contrast": {
         "answer": "yes",
@@ -244,10 +236,6 @@
       "label-plain-terms": {
         "answer": "n/a",
         "evidence": "The image has just the paired Q&A and no separate exhibit terminology to match."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no bars on this slide."
       },
       "label-contrast": {
         "answer": "yes",
@@ -644,6 +632,76 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:f7847c3fceb0e8d006415d60e0dc6724a804dd71c53e4fc697de6be9704e112a",
+      "checklist": "sha256:146d32e1b8c706059ac27f4b63af3a19b1e76cd941fe3782559aa7d8d03483bc",
+      "images": {
+        "clinical": "sha256:568f68d2c6d2ea5fe9a886220e1f66bc610b60b2f53413a6d61b40e8f694af43",
+        "consulting": "sha256:0f4d87b831216c0972fe4dfb3b13df0cec782fea9838712ab3db43b396982444",
+        "editorial": "sha256:60ee10f8933f1ec24e28a7f4843bd9555e4d91f8b86b5f4639584f328fa313e5",
+        "midnight": "sha256:eacf96913b2d4c20dce67ac30b27ce5ea552c070809ba8bc33360a872305e90b",
+        "neutral": "sha256:79688b318293d4b95ff19540f42199c7427f88c21a32a0f3da6ec866907fb4a0",
+        "technical": "sha256:1814cb9f24d72031e1b83844322f5a23e5da6481bb0bc332ee383bf0be816c76"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no bars on this slide."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:f7847c3fceb0e8d006415d60e0dc6724a804dd71c53e4fc697de6be9704e112a",
+      "checklist": "sha256:146d32e1b8c706059ac27f4b63af3a19b1e76cd941fe3782559aa7d8d03483bc",
+      "images": {
+        "clinical": "sha256:568f68d2c6d2ea5fe9a886220e1f66bc610b60b2f53413a6d61b40e8f694af43",
+        "consulting": "sha256:0f4d87b831216c0972fe4dfb3b13df0cec782fea9838712ab3db43b396982444",
+        "editorial": "sha256:60ee10f8933f1ec24e28a7f4843bd9555e4d91f8b86b5f4639584f328fa313e5",
+        "midnight": "sha256:eacf96913b2d4c20dce67ac30b27ce5ea552c070809ba8bc33360a872305e90b",
+        "neutral": "sha256:79688b318293d4b95ff19540f42199c7427f88c21a32a0f3da6ec866907fb4a0",
+        "technical": "sha256:1814cb9f24d72031e1b83844322f5a23e5da6481bb0bc332ee383bf0be816c76"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars or bar labels."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars appear beside the questions."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
     }
   ]
 }

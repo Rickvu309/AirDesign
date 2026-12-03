@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:326b8abddd47a412f3a41149306565a57589d91e038e99a61816900863d34a49",
+    "consulting": "sha256:ed13425502a4a846128986f139892396f63c6bdda91f746b2545d680993ed97c",
+    "editorial": "sha256:1f8c8ca0f52ceea17bcac6c6a73357037e895b666b4004343a4cc2d55671626a",
+    "midnight": "sha256:d0cce5f69559efbef6bf8872fb81af2c74c99f913fcdcde8319c18303eaa542d",
+    "neutral": "sha256:96c4d8a9fdf774b746576a119856a7870efa0ed1b1980e38f2a8d5ec49324d14",
+    "technical": "sha256:32775645184ed9c1af8aa178e56495e49dc79459a9a7f39ab6ead3ae2a8f02bd"
+  },
   "answers": {
     "clinical": {
       "owners-table-one-accountable": {
@@ -57,13 +65,13 @@
         "answer": "yes",
         "evidence": "Key words Responsible, Accountable, Consulted, Informed and role names are plain and consistent with the table."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars in this block, so the rule does not apply."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Header labels are grey-blue on white at about 6.4:1 and task labels are near-black, both above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "RACI matrix of five tasks by Operations, Finance, People, Technology with R/A/C/I letters; no horizontal bars."
       }
     },
     "consulting": {
@@ -115,13 +123,13 @@
         "answer": "yes",
         "evidence": "Plain words Responsible, Accountable, Consulted, Informed in the key match the letters in the grid."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars appear in this table, so nothing to align."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey header labels reach about 5.8:1 on white and the dark task labels are well above that."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "RACI grid with bright blue A and R/A letters; row labels are table row headers, no bars."
       }
     },
     "editorial": {
@@ -173,13 +181,13 @@
         "answer": "yes",
         "evidence": "The key uses plain Responsible, Accountable, Consulted, Informed, matching the letters used."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The table has no horizontal bars, so the rule is not in play."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Header labels sit near 6.0:1 on cream and task labels are near-black, so both pass 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Cream RACI table with terracotta A and R/A letters; no horizontal bars beside labels."
       }
     },
     "midnight": {
@@ -231,13 +239,13 @@
         "answer": "yes",
         "evidence": "Key terms Responsible, Accountable, Consulted, Informed are plain and match the cell letters."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars are drawn here, so no label boxes to align."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Header labels reach about 7.4:1 on the navy background and task labels are near white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark RACI matrix with light-blue A and R/A letters; no bars."
       }
     },
     "neutral": {
@@ -289,13 +297,13 @@
         "answer": "yes",
         "evidence": "Responsible, Accountable, Consulted, Informed in the key use the same plain terms as the grid."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars in this block."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Header grey on white measures about 6.0:1 and task text is near-black."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "White RACI table with blue accountable letters; row labels are plain text in a table, no bars."
       }
     },
     "technical": {
@@ -347,66 +355,14 @@
         "answer": "yes",
         "evidence": "The key words are plain and match the letters in the grid."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars exist in this block."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate header text is about 7.2:1 on the pale ground and task text is darker."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "RACI table where the Hire and train store crews label wraps to two lines; letters only, no horizontal bars."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:326b8abddd47a412f3a41149306565a57589d91e038e99a61816900863d34a49",
-    "consulting": "sha256:ed13425502a4a846128986f139892396f63c6bdda91f746b2545d680993ed97c",
-    "editorial": "sha256:1f8c8ca0f52ceea17bcac6c6a73357037e895b666b4004343a4cc2d55671626a",
-    "midnight": "sha256:d0cce5f69559efbef6bf8872fb81af2c74c99f913fcdcde8319c18303eaa542d",
-    "neutral": "sha256:96c4d8a9fdf774b746576a119856a7870efa0ed1b1980e38f2a8d5ec49324d14",
-    "technical": "sha256:32775645184ed9c1af8aa178e56495e49dc79459a9a7f39ab6ead3ae2a8f02bd"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:326b8abddd47a412f3a41149306565a57589d91e038e99a61816900863d34a49",
-      "freshHash": "sha256:326b8abddd47a412f3a41149306565a57589d91e038e99a61816900863d34a49",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:ed13425502a4a846128986f139892396f63c6bdda91f746b2545d680993ed97c",
-      "freshHash": "sha256:ed13425502a4a846128986f139892396f63c6bdda91f746b2545d680993ed97c",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:1f8c8ca0f52ceea17bcac6c6a73357037e895b666b4004343a4cc2d55671626a",
-      "freshHash": "sha256:1f8c8ca0f52ceea17bcac6c6a73357037e895b666b4004343a4cc2d55671626a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:d0cce5f69559efbef6bf8872fb81af2c74c99f913fcdcde8319c18303eaa542d",
-      "freshHash": "sha256:d0cce5f69559efbef6bf8872fb81af2c74c99f913fcdcde8319c18303eaa542d",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:96c4d8a9fdf774b746576a119856a7870efa0ed1b1980e38f2a8d5ec49324d14",
-      "freshHash": "sha256:96c4d8a9fdf774b746576a119856a7870efa0ed1b1980e38f2a8d5ec49324d14",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:32775645184ed9c1af8aa178e56495e49dc79459a9a7f39ab6ead3ae2a8f02bd",
-      "freshHash": "sha256:32775645184ed9c1af8aa178e56495e49dc79459a9a7f39ab6ead3ae2a8f02bd",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -620,6 +576,101 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:2a64e96cb3636b4e34285164f0a589837b5907a903f680937fdc8aa82ae9545c",
+      "checklist": "sha256:1b018d906e582c2a21649660d06b30496cd363133335ec80322995698c15690f",
+      "images": {
+        "clinical": "sha256:326b8abddd47a412f3a41149306565a57589d91e038e99a61816900863d34a49",
+        "consulting": "sha256:ed13425502a4a846128986f139892396f63c6bdda91f746b2545d680993ed97c",
+        "editorial": "sha256:1f8c8ca0f52ceea17bcac6c6a73357037e895b666b4004343a4cc2d55671626a",
+        "midnight": "sha256:d0cce5f69559efbef6bf8872fb81af2c74c99f913fcdcde8319c18303eaa542d",
+        "neutral": "sha256:96c4d8a9fdf774b746576a119856a7870efa0ed1b1980e38f2a8d5ec49324d14",
+        "technical": "sha256:32775645184ed9c1af8aa178e56495e49dc79459a9a7f39ab6ead3ae2a8f02bd"
+      },
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars in this block, so the rule does not apply."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars appear in this table, so nothing to align."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The table has no horizontal bars, so the rule is not in play."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars are drawn here, so no label boxes to align."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars in this block."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars exist in this block."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:326b8abddd47a412f3a41149306565a57589d91e038e99a61816900863d34a49",
+      "freshHash": "sha256:326b8abddd47a412f3a41149306565a57589d91e038e99a61816900863d34a49",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:ed13425502a4a846128986f139892396f63c6bdda91f746b2545d680993ed97c",
+      "freshHash": "sha256:ed13425502a4a846128986f139892396f63c6bdda91f746b2545d680993ed97c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:1f8c8ca0f52ceea17bcac6c6a73357037e895b666b4004343a4cc2d55671626a",
+      "freshHash": "sha256:1f8c8ca0f52ceea17bcac6c6a73357037e895b666b4004343a4cc2d55671626a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:d0cce5f69559efbef6bf8872fb81af2c74c99f913fcdcde8319c18303eaa542d",
+      "freshHash": "sha256:d0cce5f69559efbef6bf8872fb81af2c74c99f913fcdcde8319c18303eaa542d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:96c4d8a9fdf774b746576a119856a7870efa0ed1b1980e38f2a8d5ec49324d14",
+      "freshHash": "sha256:96c4d8a9fdf774b746576a119856a7870efa0ed1b1980e38f2a8d5ec49324d14",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:32775645184ed9c1af8aa178e56495e49dc79459a9a7f39ab6ead3ae2a8f02bd",
+      "freshHash": "sha256:32775645184ed9c1af8aa178e56495e49dc79459a9a7f39ab6ead3ae2a8f02bd",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

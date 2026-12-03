@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:6565a79edea7a74e53bc268bc70a318d9aa0534621f17f3bb5bb2fe8df7656b3",
+    "consulting": "sha256:bd33b4ca786f1fb56e9dc34d5e7414a9ab6b421da2a12b220a7719244dcea544",
+    "editorial": "sha256:f33a0320e697013e320adbb36c8741e25aa79aab0016c972622fc50a4e1970d8",
+    "midnight": "sha256:b652aa50c942bbbb0a7746d70f0e94535f3130a0bb6e89878642f7fe07f73987",
+    "neutral": "sha256:71228928f70a2c0a981e7ad528550b922ce0dadd73abe4dbf551bcaa77f0beac",
+    "technical": "sha256:72a95e9f9a67621063cb41818daa7e5df3ff36498094aa608843fc02b9a3d749"
+  },
   "answers": {
     "clinical": {
       "next-steps-verb-first": {
@@ -40,10 +48,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Plain terms such as staffing agencies and country manager; no conflicting wording."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars here; owner names are right-aligned in a tidy column."
       },
       "label-contrast": {
         "answer": "yes",
@@ -80,6 +84,10 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black bold title on white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Numbered one-to-five step list with owner and date columns and a sub-bullet under step 2; no horizontal bars."
       }
     },
     "consulting": {
@@ -114,10 +122,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Wording is plain and consistent across steps."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars; owner names are right-aligned in a clean column."
       },
       "label-contrast": {
         "answer": "yes",
@@ -154,6 +158,10 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy serif title on white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Serif-headed numbered step list with circled numbers, owner names and dates; no bars drawn."
       }
     },
     "editorial": {
@@ -188,10 +196,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Plain terms throughout, no conflicting names for the same thing."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars; owner names share a right edge anyway."
       },
       "label-contrast": {
         "answer": "yes",
@@ -228,6 +232,10 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title on cream."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Cream slide listing five numbered steps with owners and dates; no bars beside labels."
       }
     },
     "midnight": {
@@ -262,10 +270,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Wording is plain and consistent."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars; owner column is right-aligned."
       },
       "label-contrast": {
         "answer": "yes",
@@ -302,6 +306,10 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "White title on dark navy."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark numbered step list with white number discs and grey dates; no horizontal bars."
       }
     },
     "neutral": {
@@ -325,10 +333,6 @@
         "answer": "yes",
         "evidence": "Just one bulleted sub-point under step 2."
       },
-      "next-steps-groups": {
-        "answer": "yes",
-        "evidence": "Owners are named people, so no organisation groups apply."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Owner names and dates sit on the row of the step they belong to."
@@ -336,10 +340,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Plain wording that matches across rows."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars; owner labels end on a shared right edge."
       },
       "label-contrast": {
         "answer": "yes",
@@ -376,6 +376,14 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title on white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "White numbered list with black number discs, owner and date text; no bar graphics."
+      },
+      "next-steps-groups": {
+        "answer": "n/a",
+        "evidence": "Five numbered steps are owned by individuals (Jonas, Ana, Lea and Owner to be agreed), not by different organisations such as a client and a project team, and there are no party groups."
       }
     },
     "technical": {
@@ -410,10 +418,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Plain, consistent terms."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars; owners are right-aligned together."
       },
       "label-contrast": {
         "answer": "yes",
@@ -450,59 +454,11 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy title on a near-white background."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Navy-disc numbered step list with owner and date columns; no horizontal bars."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:6565a79edea7a74e53bc268bc70a318d9aa0534621f17f3bb5bb2fe8df7656b3",
-    "consulting": "sha256:bd33b4ca786f1fb56e9dc34d5e7414a9ab6b421da2a12b220a7719244dcea544",
-    "editorial": "sha256:f33a0320e697013e320adbb36c8741e25aa79aab0016c972622fc50a4e1970d8",
-    "midnight": "sha256:b652aa50c942bbbb0a7746d70f0e94535f3130a0bb6e89878642f7fe07f73987",
-    "neutral": "sha256:71228928f70a2c0a981e7ad528550b922ce0dadd73abe4dbf551bcaa77f0beac",
-    "technical": "sha256:72a95e9f9a67621063cb41818daa7e5df3ff36498094aa608843fc02b9a3d749"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:87ec01940ada787909104a1d85c7735fe975ae7b80ab6996c9c9e5856ddbc172",
-      "freshHash": "sha256:6565a79edea7a74e53bc268bc70a318d9aa0534621f17f3bb5bb2fe8df7656b3",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
-    },
-    "consulting": {
-      "judgedHash": "sha256:98a5d1fa99cd2d9183b1fd23fe3c49c0f884ae8fede287f5f1ecc1ead4891c4f",
-      "freshHash": "sha256:bd33b4ca786f1fb56e9dc34d5e7414a9ab6b421da2a12b220a7719244dcea544",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 8
-    },
-    "editorial": {
-      "judgedHash": "sha256:87318a1278017de0d497ccaf8bbc64ac6bc5622713bac9145427d02951254967",
-      "freshHash": "sha256:f33a0320e697013e320adbb36c8741e25aa79aab0016c972622fc50a4e1970d8",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
-    },
-    "midnight": {
-      "judgedHash": "sha256:97b7ed26d9b42b313effd5c60930babda2c76a7103b19f37de7e634043f361bf",
-      "freshHash": "sha256:b652aa50c942bbbb0a7746d70f0e94535f3130a0bb6e89878642f7fe07f73987",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 8
-    },
-    "neutral": {
-      "judgedHash": "sha256:1eefb919a360b1b5b750f0e2b7d4f3a2e9534f8701a19ead060dea4ee3a8d676",
-      "freshHash": "sha256:71228928f70a2c0a981e7ad528550b922ce0dadd73abe4dbf551bcaa77f0beac",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
-    },
-    "technical": {
-      "judgedHash": "sha256:d2cd6f7280c17d79f64c198f9e8873cdfc93a4592b002df96b36259a7a4ab77e",
-      "freshHash": "sha256:72a95e9f9a67621063cb41818daa7e5df3ff36498094aa608843fc02b9a3d749",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
     }
   },
   "history": [
@@ -812,6 +768,122 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:e5531d649964e21c54b56fb5658e2f86c8b0724cac7a13a48da26572d66bd9c7",
+      "checklist": "sha256:6d4f48483b1800a83a9f53a7f9f6cfd7122e2f3a720a7aae6c315cbd4b6756f7",
+      "images": {
+        "clinical": "sha256:6565a79edea7a74e53bc268bc70a318d9aa0534621f17f3bb5bb2fe8df7656b3",
+        "consulting": "sha256:bd33b4ca786f1fb56e9dc34d5e7414a9ab6b421da2a12b220a7719244dcea544",
+        "editorial": "sha256:f33a0320e697013e320adbb36c8741e25aa79aab0016c972622fc50a4e1970d8",
+        "midnight": "sha256:b652aa50c942bbbb0a7746d70f0e94535f3130a0bb6e89878642f7fe07f73987",
+        "neutral": "sha256:71228928f70a2c0a981e7ad528550b922ce0dadd73abe4dbf551bcaa77f0beac",
+        "technical": "sha256:72a95e9f9a67621063cb41818daa7e5df3ff36498094aa608843fc02b9a3d749"
+      },
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars here; owner names are right-aligned in a tidy column."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars; owner names are right-aligned in a clean column."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars; owner names share a right edge anyway."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars; owner column is right-aligned."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars; owner labels end on a shared right edge."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars; owners are right-aligned together."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:e5531d649964e21c54b56fb5658e2f86c8b0724cac7a13a48da26572d66bd9c7",
+      "checklist": "sha256:6d4f48483b1800a83a9f53a7f9f6cfd7122e2f3a720a7aae6c315cbd4b6756f7",
+      "images": {
+        "clinical": "sha256:6565a79edea7a74e53bc268bc70a318d9aa0534621f17f3bb5bb2fe8df7656b3",
+        "consulting": "sha256:bd33b4ca786f1fb56e9dc34d5e7414a9ab6b421da2a12b220a7719244dcea544",
+        "editorial": "sha256:f33a0320e697013e320adbb36c8741e25aa79aab0016c972622fc50a4e1970d8",
+        "midnight": "sha256:b652aa50c942bbbb0a7746d70f0e94535f3130a0bb6e89878642f7fe07f73987",
+        "neutral": "sha256:71228928f70a2c0a981e7ad528550b922ce0dadd73abe4dbf551bcaa77f0beac",
+        "technical": "sha256:72a95e9f9a67621063cb41818daa7e5df3ff36498094aa608843fc02b9a3d749"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "neutral": {
+          "next-steps-groups": {
+            "answer": "yes",
+            "evidence": "Owners are named people, so no organisation groups apply."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:c26096120f5cce7dfc04595fa2712e27000a43981bcb8ea155944db9c0954a8d",
+      "freshHash": "sha256:6565a79edea7a74e53bc268bc70a318d9aa0534621f17f3bb5bb2fe8df7656b3",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "consulting": {
+      "judgedHash": "sha256:98a5d1fa99cd2d9183b1fd23fe3c49c0f884ae8fede287f5f1ecc1ead4891c4f",
+      "freshHash": "sha256:bd33b4ca786f1fb56e9dc34d5e7414a9ab6b421da2a12b220a7719244dcea544",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    },
+    "editorial": {
+      "judgedHash": "sha256:87318a1278017de0d497ccaf8bbc64ac6bc5622713bac9145427d02951254967",
+      "freshHash": "sha256:f33a0320e697013e320adbb36c8741e25aa79aab0016c972622fc50a4e1970d8",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "midnight": {
+      "judgedHash": "sha256:97b7ed26d9b42b313effd5c60930babda2c76a7103b19f37de7e634043f361bf",
+      "freshHash": "sha256:b652aa50c942bbbb0a7746d70f0e94535f3130a0bb6e89878642f7fe07f73987",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    },
+    "neutral": {
+      "judgedHash": "sha256:1eefb919a360b1b5b750f0e2b7d4f3a2e9534f8701a19ead060dea4ee3a8d676",
+      "freshHash": "sha256:71228928f70a2c0a981e7ad528550b922ce0dadd73abe4dbf551bcaa77f0beac",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "technical": {
+      "judgedHash": "sha256:d2cd6f7280c17d79f64c198f9e8873cdfc93a4592b002df96b36259a7a4ab77e",
+      "freshHash": "sha256:72a95e9f9a67621063cb41818daa7e5df3ff36498094aa608843fc02b9a3d749",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    }
+  }
 }

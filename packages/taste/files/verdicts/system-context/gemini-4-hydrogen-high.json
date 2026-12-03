@@ -1,0 +1,76 @@
+{
+  "block": "system-context",
+  "definition": "sha256:c43fafd516e6a431dda4b153e65617b84d73900979bee5e2271e2a98df19f81c",
+  "checklist": "sha256:2b9bdfdc7bde7ff5d85cb813d68a5a0229a8a40ad07a19e2f472985bc0d556d9",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "consulting": "sha256:e48e2890e0a288626c77c35f9080b7a6e37cbcc0ba2ed0723295387bc2f963cf",
+    "editorial": "sha256:8c4763b15a7ae704b643b9d9f067f6098193163d23c6677d27c59ef84364161d",
+    "midnight": "sha256:d486a666d273a7a5bf222c2b91c1a5ded6d6145cf4b0136649d3c74ead0c145e",
+    "neutral": "sha256:8426e16c365be1e7a2ad7d0dd57873f102449683caa95bce8eaf7370842c46d7",
+    "technical": "sha256:92f5da5dff0fefb75923c48812b94d0d06b17d340af4a32a2ce72a50014f8dea",
+    "clinical": "sha256:86bdc592d4d58e54ce2f291c53b77e95ba8498e6e56adc8ed7a59514478df928"
+  },
+  "answers": {
+    "clinical": {
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "No containers or components are shown; all five nodes in the System Context diagram are `[Person]` (`Library member`, `Librarian`) or `[Software System]` (`Library Loans`, `Library catalogue`, `Email service`) elements."
+      }
+    },
+    "consulting": {
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "With a royal-blue-outlined periwinkle Library Loans box and light-grey neighbours, every node is typed as [Person] or [Software System] in a System Context diagram."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels exist; the consulting white slide shows a periwinkle `Library Loans` box surrounded by four light-gray C4 boxes and person icons."
+      }
+    },
+    "editorial": {
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "On the cream slide with a rust-bordered dusty-tan Library Loans center box, all five nodes are [Person] or [Software System] rather than C4 containers or components."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels appear; the warm-cream slide links a muted-terracotta `Library Loans` box to four warm-tan `[Person]` and `[Software System]` boxes."
+      }
+    },
+    "midnight": {
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "No containers or components are shown; on the deep-navy slide, all five nodes are C4 `[Person]` (`Library member`, `Librarian`) or `[Software System]` (`Library Loans`, `Library catalogue`, `Email service`) elements."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels exist; the deep-navy slide shows five dark-slate C4 boxes around `Library Loans` with a bottom key."
+      }
+    },
+    "neutral": {
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "With a blue-bordered soft-periwinkle Library Loans center box on white, all five entities are [Person] or [Software System] at the System Context level."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels are drawn; the neutral white slide renders five C4 System Context boxes with a bright-blue border on `Library Loans` above a bottom key."
+      }
+    },
+    "technical": {
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "No containers or components exist; on the pale cool-gray slide, the five nodes represent only `[Person]` and `[Software System]` elements in a System Context diagram."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels appear; the pale cool-gray slide arranges five C4 System Context boxes with interaction arrows and a two-line key."
+      }
+    }
+  }
+}

@@ -95,10 +95,6 @@
         "answer": "yes",
         "evidence": "The names sit alongside the bars they describe and the two date notes sit at the diamonds they date."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "All wording on the slide is the plain task and group vocabulary itself, with no separate exhibit text using different terms."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The right ends of all the task labels form a single vertical line before the bar area in both groups."
@@ -145,10 +141,6 @@
         "answer": "yes",
         "evidence": "Labels are adjacent to the bar or diamond they name, and the two dates sit at the milestones."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "There is no exhibit text alongside the chart using other terms, so the task labels are the only wording to match."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The label blocks in both groups finish at the same right edge before the bars begin."
@@ -194,10 +186,6 @@
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "White task labels run beside their own bars and the date notes sit at the two diamonds."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Only the chart's own labels appear, with no separate exhibit copy using different plain-language terms."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
@@ -294,10 +282,6 @@
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Task names sit beside their corresponding bars and the date text identifies the two diamond milestones."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No accompanying exhibit text is shown that could use a different term for the same item."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
@@ -476,6 +460,88 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:0d2458c575f4e611e9112d8a170e52696f294ee155e6ef98a8d67426e26cc8e8",
+      "checklist": "sha256:52593acabbcdfdec703babe4f3d6e9d5ab616c4552d87fc3b0a195a40d5d5e14",
+      "images": {
+        "clinical": "sha256:05122cee40159a0d798ce1c0252a74a3dac401e0b861bff079cdb5402fb48030",
+        "consulting": "sha256:259e36d0089d36f0110b759f9dd2195ad8ee52ef92dfa8fa25a83ee830ddc696",
+        "editorial": "sha256:f9923bf7517cad255ba7744c3345187ae1a506e227f56407f29876ff316b3ffd",
+        "midnight": "sha256:ff53bc68cd3e9662339fc9f3c7ae0896610a601efcc3720602eaa381c08c415b",
+        "neutral": "sha256:68504c3b25297703029f8696fe17b6de04e6c8827177bb3e908a3dd0e9ba4049",
+        "technical": "sha256:f7d235d849ea0528d33d5f7bec2a9d03463e4766e9af1cb468146113a36db815"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "There is no exhibit text alongside the chart using other terms, so the task labels are the only wording to match."
+          }
+        },
+        "technical": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "No accompanying exhibit text is shown that could use a different term for the same item."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:0d2458c575f4e611e9112d8a170e52696f294ee155e6ef98a8d67426e26cc8e8",
+      "checklist": "sha256:52593acabbcdfdec703babe4f3d6e9d5ab616c4552d87fc3b0a195a40d5d5e14",
+      "images": {
+        "clinical": "sha256:05122cee40159a0d798ce1c0252a74a3dac401e0b861bff079cdb5402fb48030",
+        "consulting": "sha256:259e36d0089d36f0110b759f9dd2195ad8ee52ef92dfa8fa25a83ee830ddc696",
+        "editorial": "sha256:f9923bf7517cad255ba7744c3345187ae1a506e227f56407f29876ff316b3ffd",
+        "midnight": "sha256:ff53bc68cd3e9662339fc9f3c7ae0896610a601efcc3720602eaa381c08c415b",
+        "neutral": "sha256:68504c3b25297703029f8696fe17b6de04e6c8827177bb3e908a3dd0e9ba4049",
+        "technical": "sha256:f7d235d849ea0528d33d5f7bec2a9d03463e4766e9af1cb468146113a36db815"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "All wording on the slide is the plain task and group vocabulary itself, with no separate exhibit text using different terms."
+          }
+        },
+        "midnight": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Only the chart's own labels appear, with no separate exhibit copy using different plain-language terms."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        }
+      ]
     }
   ]
 }

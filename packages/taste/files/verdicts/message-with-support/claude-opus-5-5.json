@@ -1,0 +1,35 @@
+{
+  "block": "message-with-support",
+  "definition": "sha256:07d1f13c22c388e4801d8b47d5e989141a760b1cfbf08865b05ed5b633c7c216",
+  "checklist": "sha256:96d28ea5acdd87ff3e770f1d799108dcfa7286051a3646b46dcd23af8e1170d7",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "editorial": "sha256:80ead461f6bdba91d6b8edbd329822cfe699e383092f3ff553abe71468d00b8d",
+    "neutral": "sha256:a542fddb588f6ede9d364f5a47d54df6912e8dbe511321f68568deec1fd33c88",
+    "technical": "sha256:6e0852196d90729920a41960d913e21f40b6400e0caf705342d7e04738b19ede"
+  },
+  "answers": {
+    "editorial": {
+      "message-support-icons-all": {
+        "answer": "n/a",
+        "evidence": "No icons: three square-cornered beige cards on cream, each with a bold sans label (Strong demand, Similar costs, Ready supply) over grey body text, under a serif headline."
+      }
+    },
+    "neutral": {
+      "message-support-icons-all": {
+        "answer": "n/a",
+        "evidence": "No icons: three rounded light-grey cards on white carry only a bold label and two lines of body copy, e.g. 'Similar costs' over 'Rents and wages come within 5% of what our Nordic stores pay'."
+      }
+    },
+    "technical": {
+      "message-support-icons-all": {
+        "answer": "n/a",
+        "evidence": "No icons: three pale blue-grey panels with compact bold labels and body text wrapped after '18%' and 'what'; the left corner of each card holds only the label text."
+      }
+    }
+  }
+}

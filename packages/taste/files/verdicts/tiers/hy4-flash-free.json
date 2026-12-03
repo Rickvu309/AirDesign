@@ -69,18 +69,6 @@
         "answer": "yes",
         "evidence": "Dark slate text on the pale grey cards measures about 5.8 to 1."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "There are no chart labels; the card names Starter, Team and Enterprise identify their own targets."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No chart labels exist to compare against exhibit text, so the rule does not apply."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars or bar-side labels in this pricing block."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Visible text on the cards is dark on pale grey and well above 4.5 to 1."
@@ -100,14 +88,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Includes and Everything in Starter, plus / Everything in Team, plus introduce each bullet list."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No bullet ends with a semicolon, comma or trailing conjunction."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "The bullets are plain text with no icons, so no icon change can mislead."
       },
       "list-item-contrast": {
         "answer": "yes",
@@ -163,10 +143,6 @@
         "answer": "yes",
         "evidence": "The word Recommended names the status clearly; the bright blue fill is only decoration."
       },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "There is a single Recommended badge, so no repeated tag colour to check."
-      },
       "tag-contrast": {
         "answer": "yes",
         "evidence": "White text on the bright blue Recommended badge measures about 5 to 1."
@@ -174,18 +150,6 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Grey secondary text on the light grey cards measures about 5.1 to 1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "No chart labels are used; the card headings name each tier."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "There are no chart labels to match against exhibit wording, so the rule does not apply."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars or bar labels are present in this pricing layout."
       },
       "label-contrast": {
         "answer": "yes",
@@ -210,10 +174,6 @@
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "Bullets have no semicolon, comma or conjunction after them."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "The lists have no icons, so icon consistency is not at issue."
       },
       "list-item-contrast": {
         "answer": "yes",
@@ -281,18 +241,6 @@
         "answer": "yes",
         "evidence": "Brown-grey text on the warm beige cards measures about 5.2 to 1."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "There are no chart labels; the named cards identify themselves."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No chart labels exist to compare with the exhibit text."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars or bar labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Text on the beige cards measures above 4.5 to 1."
@@ -312,14 +260,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Includes and the Everything in tier, plus lines lead the lists."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No bullet carries a trailing semicolon, comma or conjunction."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "No icons are used in the lists."
       },
       "list-item-contrast": {
         "answer": "yes",
@@ -387,18 +327,6 @@
         "answer": "yes",
         "evidence": "Light grey text on the dark navy cards measures about 6.3 to 1."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "No chart labels exist; the card headings identify the tiers."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "There are no chart labels to compare with the exhibit wording."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars or bar labels appear in the block."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Pale text on the dark cards measures about 6.3 to 1."
@@ -418,14 +346,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Includes and Everything in the lower tier, plus introduce the lists."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No bullet ends with a semicolon, comma or conjunction."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "The lists contain no icons."
       },
       "list-item-contrast": {
         "answer": "yes",
@@ -493,18 +413,6 @@
         "answer": "yes",
         "evidence": "Grey text on the pale grey cards measures about 5.4 to 1."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "No chart labels appear; the tier headings identify the cards."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No chart labels are present to compare with exhibit text."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars or bar labels appear."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Text on the pale cards measures about 5.4 to 1."
@@ -524,14 +432,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Includes and the plus lines introduce each list."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No bullet ends with a semicolon, comma or conjunction."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "There are no icons in the bullet lists."
       },
       "list-item-contrast": {
         "answer": "yes",
@@ -599,18 +499,6 @@
         "answer": "yes",
         "evidence": "Slate text on the cool grey cards measures about 6.7 to 1."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "No chart labels exist; the tier titles identify the cards."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "There are no chart labels to set against exhibit text."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars or bar labels appear."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Text on the cool grey cards measures about 6.7 to 1."
@@ -630,14 +518,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Includes and the plus lines introduce the bullets."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No bullet has a trailing semicolon, comma or conjunction."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "The lists have no icons."
       },
       "list-item-contrast": {
         "answer": "yes",
@@ -1052,6 +932,473 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:99bcd71d92bdf15e4eb47ed98d62eba664a7670936fd4ee19792f842a14f3390",
+      "checklist": "sha256:c9c108ad6c7ee099f7bf8f84f304d6147943d2a6154a9d02619d7ed59267e59a",
+      "images": {
+        "clinical": "sha256:11538a0c9be374ca6642f30c8468b6861006aedfd6b35ced2a4294f22addda5f",
+        "consulting": "sha256:5162de1239ae665c70da7391f2dcee64eacb95418e58cb51806742be9197baa4",
+        "editorial": "sha256:0d0a2537acb7fd0e56014d9ebca322981df24e0c93dcf241a78e65c5db45bb1b",
+        "midnight": "sha256:e34b2559720ca9595b8c53b8e2c05a2f3784a12f7bf927bc2ca99b7106b0092b",
+        "neutral": "sha256:022612c92f0c228bbdfb79e6e9041864462aa590ad845794e20be3ad0673d0fe",
+        "technical": "sha256:5d7d06262986ef41fcd60af58a47c3f79d0b232c98a95409567e3bbc0c1c1c9d"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "There are no chart labels to match against exhibit wording, so the rule does not apply."
+          }
+        },
+        "editorial": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "No chart labels exist to compare with the exhibit text."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "No icons are used in the lists."
+          }
+        },
+        "midnight": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "There are no chart labels to compare with the exhibit wording."
+          }
+        },
+        "neutral": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "No chart labels are present to compare with exhibit text."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "There are no icons in the bullet lists."
+          }
+        },
+        "technical": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "There are no chart labels to set against exhibit text."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:99bcd71d92bdf15e4eb47ed98d62eba664a7670936fd4ee19792f842a14f3390",
+      "checklist": "sha256:c9c108ad6c7ee099f7bf8f84f304d6147943d2a6154a9d02619d7ed59267e59a",
+      "images": {
+        "clinical": "sha256:11538a0c9be374ca6642f30c8468b6861006aedfd6b35ced2a4294f22addda5f",
+        "consulting": "sha256:5162de1239ae665c70da7391f2dcee64eacb95418e58cb51806742be9197baa4",
+        "editorial": "sha256:0d0a2537acb7fd0e56014d9ebca322981df24e0c93dcf241a78e65c5db45bb1b",
+        "midnight": "sha256:e34b2559720ca9595b8c53b8e2c05a2f3784a12f7bf927bc2ca99b7106b0092b",
+        "neutral": "sha256:022612c92f0c228bbdfb79e6e9041864462aa590ad845794e20be3ad0673d0fe",
+        "technical": "sha256:5d7d06262986ef41fcd60af58a47c3f79d0b232c98a95409567e3bbc0c1c1c9d"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "There are no chart labels; the card names Starter, Team and Enterprise identify their own targets."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "No chart labels exist to compare against exhibit text, so the rule does not apply."
+          }
+        },
+        "consulting": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "No chart labels are used; the card headings name each tier."
+          }
+        },
+        "editorial": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "There are no chart labels; the named cards identify themselves."
+          }
+        },
+        "midnight": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "No chart labels exist; the card headings identify the tiers."
+          }
+        },
+        "neutral": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "No chart labels appear; the tier headings identify the cards."
+          }
+        },
+        "technical": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "No chart labels exist; the tier titles identify the cards."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:99bcd71d92bdf15e4eb47ed98d62eba664a7670936fd4ee19792f842a14f3390",
+      "checklist": "sha256:c9c108ad6c7ee099f7bf8f84f304d6147943d2a6154a9d02619d7ed59267e59a",
+      "images": {
+        "clinical": "sha256:11538a0c9be374ca6642f30c8468b6861006aedfd6b35ced2a4294f22addda5f",
+        "consulting": "sha256:5162de1239ae665c70da7391f2dcee64eacb95418e58cb51806742be9197baa4",
+        "editorial": "sha256:0d0a2537acb7fd0e56014d9ebca322981df24e0c93dcf241a78e65c5db45bb1b",
+        "midnight": "sha256:e34b2559720ca9595b8c53b8e2c05a2f3784a12f7bf927bc2ca99b7106b0092b",
+        "neutral": "sha256:022612c92f0c228bbdfb79e6e9041864462aa590ad845794e20be3ad0673d0fe",
+        "technical": "sha256:5d7d06262986ef41fcd60af58a47c3f79d0b232c98a95409567e3bbc0c1c1c9d"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars or bar-side labels in this pricing block."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No bullet ends with a semicolon, comma or trailing conjunction."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "The bullets are plain text with no icons, so no icon change can mislead."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars or bar labels are present in this pricing layout."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars or bar labels."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars or bar labels appear in the block."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars or bar labels appear."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-terminators",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:99bcd71d92bdf15e4eb47ed98d62eba664a7670936fd4ee19792f842a14f3390",
+      "checklist": "sha256:c9c108ad6c7ee099f7bf8f84f304d6147943d2a6154a9d02619d7ed59267e59a",
+      "images": {
+        "clinical": "sha256:11538a0c9be374ca6642f30c8468b6861006aedfd6b35ced2a4294f22addda5f",
+        "consulting": "sha256:5162de1239ae665c70da7391f2dcee64eacb95418e58cb51806742be9197baa4",
+        "editorial": "sha256:0d0a2537acb7fd0e56014d9ebca322981df24e0c93dcf241a78e65c5db45bb1b",
+        "midnight": "sha256:e34b2559720ca9595b8c53b8e2c05a2f3784a12f7bf927bc2ca99b7106b0092b",
+        "neutral": "sha256:022612c92f0c228bbdfb79e6e9041864462aa590ad845794e20be3ad0673d0fe",
+        "technical": "sha256:5d7d06262986ef41fcd60af58a47c3f79d0b232c98a95409567e3bbc0c1c1c9d"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No bullet carries a trailing semicolon, comma or conjunction."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "list-item-terminators",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:99bcd71d92bdf15e4eb47ed98d62eba664a7670936fd4ee19792f842a14f3390",
+      "checklist": "sha256:c9c108ad6c7ee099f7bf8f84f304d6147943d2a6154a9d02619d7ed59267e59a",
+      "images": {
+        "clinical": "sha256:11538a0c9be374ca6642f30c8468b6861006aedfd6b35ced2a4294f22addda5f",
+        "consulting": "sha256:5162de1239ae665c70da7391f2dcee64eacb95418e58cb51806742be9197baa4",
+        "editorial": "sha256:0d0a2537acb7fd0e56014d9ebca322981df24e0c93dcf241a78e65c5db45bb1b",
+        "midnight": "sha256:e34b2559720ca9595b8c53b8e2c05a2f3784a12f7bf927bc2ca99b7106b0092b",
+        "neutral": "sha256:022612c92f0c228bbdfb79e6e9041864462aa590ad845794e20be3ad0673d0fe",
+        "technical": "sha256:5d7d06262986ef41fcd60af58a47c3f79d0b232c98a95409567e3bbc0c1c1c9d"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars or bar labels appear."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:99bcd71d92bdf15e4eb47ed98d62eba664a7670936fd4ee19792f842a14f3390",
+      "checklist": "sha256:c9c108ad6c7ee099f7bf8f84f304d6147943d2a6154a9d02619d7ed59267e59a",
+      "images": {
+        "clinical": "sha256:11538a0c9be374ca6642f30c8468b6861006aedfd6b35ced2a4294f22addda5f",
+        "consulting": "sha256:5162de1239ae665c70da7391f2dcee64eacb95418e58cb51806742be9197baa4",
+        "editorial": "sha256:0d0a2537acb7fd0e56014d9ebca322981df24e0c93dcf241a78e65c5db45bb1b",
+        "midnight": "sha256:e34b2559720ca9595b8c53b8e2c05a2f3784a12f7bf927bc2ca99b7106b0092b",
+        "neutral": "sha256:022612c92f0c228bbdfb79e6e9041864462aa590ad845794e20be3ad0673d0fe",
+        "technical": "sha256:5d7d06262986ef41fcd60af58a47c3f79d0b232c98a95409567e3bbc0c1c1c9d"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No bullet ends with a semicolon, comma or conjunction."
+          }
+        },
+        "neutral": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No bullet ends with a semicolon, comma or conjunction."
+          }
+        },
+        "technical": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No bullet has a trailing semicolon, comma or conjunction."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
+          "rule": "list-item-terminators",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-terminators",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-terminators",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:99bcd71d92bdf15e4eb47ed98d62eba664a7670936fd4ee19792f842a14f3390",
+      "checklist": "sha256:c9c108ad6c7ee099f7bf8f84f304d6147943d2a6154a9d02619d7ed59267e59a",
+      "images": {
+        "clinical": "sha256:11538a0c9be374ca6642f30c8468b6861006aedfd6b35ced2a4294f22addda5f",
+        "consulting": "sha256:5162de1239ae665c70da7391f2dcee64eacb95418e58cb51806742be9197baa4",
+        "editorial": "sha256:0d0a2537acb7fd0e56014d9ebca322981df24e0c93dcf241a78e65c5db45bb1b",
+        "midnight": "sha256:e34b2559720ca9595b8c53b8e2c05a2f3784a12f7bf927bc2ca99b7106b0092b",
+        "neutral": "sha256:022612c92f0c228bbdfb79e6e9041864462aa590ad845794e20be3ad0673d0fe",
+        "technical": "sha256:5d7d06262986ef41fcd60af58a47c3f79d0b232c98a95409567e3bbc0c1c1c9d"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "tag-consistent-colour": {
+            "answer": "yes",
+            "evidence": "There is a single Recommended badge, so no repeated tag colour to check."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "The lists have no icons, so icon consistency is not at issue."
+          }
+        },
+        "midnight": {
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "The lists contain no icons."
+          }
+        },
+        "technical": {
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "The lists have no icons."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "tag-consistent-colour",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

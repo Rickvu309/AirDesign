@@ -45,10 +45,6 @@
         "answer": "yes",
         "evidence": "The key uses plain terms Yes, Partly, No and Not known."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars appear."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark company names and blue-gray headings contrast against pale backgrounds."
@@ -64,10 +60,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "The circles and unknown dash require decoding by the key."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No mark is part of a stack."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -193,10 +185,6 @@
         "answer": "yes",
         "evidence": "Yes, Partly, No and Not known use plain descriptions."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bar marks."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Brown headings and near-black company names contrast with cream."
@@ -212,10 +200,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "The key gives meanings for four repeated marks that are not directly labelled."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "The circles are individual status marks."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -267,10 +251,6 @@
         "answer": "yes",
         "evidence": "The key expressly names Yes, Partly, No and Not known."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars accompany the labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White company names and light blue-gray headings contrast on navy."
@@ -286,10 +266,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "The key explains status patterns not spelled out inside cells."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack is drawn."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -340,10 +316,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The key uses ordinary status words, including Not known."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars are visible."
       },
       "label-contrast": {
         "answer": "yes",
@@ -415,10 +387,6 @@
         "answer": "yes",
         "evidence": "The key defines the statuses using familiar words."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars are shown."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate headers and dark names stand out on light blue-gray."
@@ -434,10 +402,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "The repeated patterns and dash need the concise key to name their status."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No segments form a stack."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -788,6 +752,144 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:d696a35165fc17aacbbf53def4aa9ba22ab8d05db3155036205bef8d7353bd03",
+      "checklist": "sha256:eeb09c245a593acd9253c44d11431bf3669b5b74eb88c184273fcc69c0a2c2d0",
+      "images": {
+        "clinical": "sha256:01b1024e2fb9bd39b02c8f1ae08f69dfca311a6c8ae2a20d17f9d775671f4a58",
+        "consulting": "sha256:6d1f3b990c610f40859b946448d73c3b17fc7c1faae0ceab2abd745ce463b3d2",
+        "editorial": "sha256:b00d715a30afc0e47fe5cb4c55f70a1585f4326c506486b673027f099e48a2c5",
+        "midnight": "sha256:525cac58fee79b1967dac09b6be8c2a3220a82b6b2976a4d47dd962903593296",
+        "neutral": "sha256:008e1404943feab6aaf68584676775fd7e8374f897dad9649529e9348b0b1735",
+        "technical": "sha256:4b48aea093ccf27eab1d9c021da0c98bb28226f9afaa76e590c8e02cdbcdf9cf"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars appear."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No mark is part of a stack."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bar marks."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars accompany the labels."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars are visible."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars are shown."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No segments form a stack."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:d696a35165fc17aacbbf53def4aa9ba22ab8d05db3155036205bef8d7353bd03",
+      "checklist": "sha256:eeb09c245a593acd9253c44d11431bf3669b5b74eb88c184273fcc69c0a2c2d0",
+      "images": {
+        "clinical": "sha256:01b1024e2fb9bd39b02c8f1ae08f69dfca311a6c8ae2a20d17f9d775671f4a58",
+        "consulting": "sha256:6d1f3b990c610f40859b946448d73c3b17fc7c1faae0ceab2abd745ce463b3d2",
+        "editorial": "sha256:b00d715a30afc0e47fe5cb4c55f70a1585f4326c506486b673027f099e48a2c5",
+        "midnight": "sha256:525cac58fee79b1967dac09b6be8c2a3220a82b6b2976a4d47dd962903593296",
+        "neutral": "sha256:008e1404943feab6aaf68584676775fd7e8374f897dad9649529e9348b0b1735",
+        "technical": "sha256:4b48aea093ccf27eab1d9c021da0c98bb28226f9afaa76e590c8e02cdbcdf9cf"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "The circles are individual status marks."
+          }
+        },
+        "midnight": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack is drawn."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

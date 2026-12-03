@@ -1,0 +1,46 @@
+{
+  "block": "share-box",
+  "definition": "sha256:8f55ae55a33140125ea5690ccfa8e315cf4de27f4aea4e3394f0cee0a2e94b38",
+  "checklist": "sha256:06423548cab91639a0e2b6a18144a4e8401c8a86460a9a0167f218ef69fa1e1c",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "editorial": "sha256:e97b5a67f223c4ecda8e5409de53ea7e90b435d7d8ca9bb7b7f786d82df5b97a",
+    "technical": "sha256:dfee0d5086e012883f0dd334e506cd022bb947dca335928f783ac3b95b11219e",
+    "neutral": "sha256:6eacb6901dfbc98928c8c46e24c6b1dbf3591e615b3c2552974d3d56c6ffc7b4",
+    "consulting": "sha256:4b91d45f3dae22daeda7aa1f8981ee418ab9480eca1d29e10a22735add8ff9b8"
+  },
+  "answers": {
+    "consulting": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: a single bright blue share bar on a light grey track, with its two labels set below it at the left and right ends."
+      }
+    },
+    "editorial": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the only labels are 'Our share: 25%, $5M' under the rust segment and 'Addressable market: $20M' at the right end."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle: only the serif title 'We serve a quarter of the $20M addressable market' sits directly above the rust and beige bar."
+      }
+    },
+    "neutral": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: two short labels, 'Our share' left under the blue fill and 'Addressable market' right-aligned at the track end."
+      }
+    },
+    "technical": {
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle: the bold sans title is followed immediately by the navy 25% segment on a pale blue-grey track, with no second header line."
+      }
+    }
+  }
+}

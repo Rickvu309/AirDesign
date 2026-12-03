@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:14ca9d845ff99ca2cf3f8a92eca6c98a77714bbd1c38c9afa76ad61cd86cd1df",
+    "consulting": "sha256:7114ec90020a7e1540b2fe4df79ed92d9d4c47e6edc391cb724583fb55d75842",
+    "editorial": "sha256:a6878f5c9c77e6a3110ec5481b582093ed0b4295eea9d15bea704db419dcd93c",
+    "midnight": "sha256:b1a97a2ebecc4c39b3825077c0f62bc9b9b6e65835fd03b395dbdf3a0c244019",
+    "neutral": "sha256:1c30e6cb101d986baa5701f02234c8e8a347c822514779b0e77f95b451fc8908",
+    "technical": "sha256:60fe297bb415b2b34d82feb94dd1a0f3d131f7c76a04d2332ab24bb38af4cc5d"
+  },
   "answers": {
     "clinical": {
       "disclaimer-01": {
@@ -33,25 +41,25 @@
         "answer": "yes",
         "evidence": "Notice body is full-size dark text on white, not shrunk or tinted."
       },
-      "disclaimer-proximity": {
-        "answer": "n/a",
-        "evidence": "No single claim on the slide for the notice to sit beside."
-      },
-      "label-identifies-target": {
-        "answer": "n/a",
-        "evidence": "No chart or labels, only notice headings and text."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No exhibit labels."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black headings and body on white."
+      },
+      "disclaimer-proximity": {
+        "answer": "n/a",
+        "evidence": "Only two blue-ruled notices fill the slide; they qualify the whole presentation rather than one claim shown beside them."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bold labels 'Forward-looking statements' and 'Scope of operating-cost estimates' each tell the reader which statements or estimates the notice covers."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The label 'Forward-looking statements' reappears in the paragraph as 'forward-looking statements', and 'operating-cost estimates' matches its body text."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Two notices under thin blue rules, wrapped text only; no bars."
       }
     },
     "consulting": {
@@ -79,25 +87,25 @@
         "answer": "yes",
         "evidence": "Body text is full size and near-black on white."
       },
-      "disclaimer-proximity": {
-        "answer": "n/a",
-        "evidence": "No single claim on the slide."
-      },
-      "label-identifies-target": {
-        "answer": "n/a",
-        "evidence": "No chart or labels."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No exhibit labels."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Blue-ruled headings 'Forward-looking statements' and 'Scope of operating-cost estimates' name what each notice is about."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Heading wording is repeated in the body text, for example 'forward-looking statements' and 'operating-cost estimates'."
+      },
+      "disclaimer-proximity": {
+        "answer": "n/a",
+        "evidence": "The slide holds only two blue-ruled notices (Forward-looking statements, Scope of operating-cost estimates); no separate claim sits on the slide for a notice to qualify."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: two blue-ruled disclaimer paragraphs with bold headings sit stacked at the left."
       }
     },
     "editorial": {
@@ -125,25 +133,25 @@
         "answer": "yes",
         "evidence": "Full-size near-black text on cream."
       },
-      "disclaimer-proximity": {
-        "answer": "n/a",
-        "evidence": "No single claim on the slide."
-      },
-      "label-identifies-target": {
-        "answer": "n/a",
-        "evidence": "No chart or labels."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No exhibit labels."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on cream."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Rust-ruled bold labels on cream name the covered subjects, forward-looking statements and operating-cost scope."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The same phrases 'forward-looking statements' and 'operating-cost estimates' appear in label and body."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Text notices under rust rules; no horizontal bars."
+      },
+      "disclaimer-proximity": {
+        "answer": "n/a",
+        "evidence": "Cream slide with two rust-ruled notices only; they qualify the whole presentation, not a specific claim shown on the slide."
       }
     },
     "midnight": {
@@ -171,25 +179,25 @@
         "answer": "yes",
         "evidence": "Body text is large and white on navy, not dimmed."
       },
-      "disclaimer-proximity": {
-        "answer": "n/a",
-        "evidence": "No single claim on the slide."
-      },
-      "label-identifies-target": {
-        "answer": "n/a",
-        "evidence": "No chart or labels."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No exhibit labels."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White text on near-black navy."
+      },
+      "disclaimer-proximity": {
+        "answer": "n/a",
+        "evidence": "Dark slide with two light-blue-ruled notices only; no claim sits on the slide for either notice to qualify."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "White bold labels name the forward-looking 2027 openings and the operating-cost estimates that each paragraph covers."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Both labels reuse the exact terms of their paragraphs, 'forward-looking statements' and 'operating-cost estimates'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark slide with two light-blue-ruled notices in white text; no bars."
       }
     },
     "neutral": {
@@ -217,25 +225,25 @@
         "answer": "yes",
         "evidence": "Full-size dark text on white."
       },
-      "disclaimer-proximity": {
-        "answer": "n/a",
-        "evidence": "No single claim on the slide."
-      },
-      "label-identifies-target": {
-        "answer": "n/a",
-        "evidence": "No chart or labels."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No exhibit labels."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black text on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bold labels under blue rules say which statements and estimates the notices concern."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Each label's wording is echoed in its paragraph, so one plain term is used for each subject."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only two text notices on white; no bars."
+      },
+      "disclaimer-proximity": {
+        "answer": "n/a",
+        "evidence": "Two blue-ruled notice blocks fill the slide; there is no accompanying claim or figure for them to sit beside."
       }
     },
     "technical": {
@@ -263,78 +271,26 @@
         "answer": "yes",
         "evidence": "Body is full-size dark navy on near-white."
       },
-      "disclaimer-proximity": {
-        "answer": "n/a",
-        "evidence": "No single claim on the slide."
-      },
-      "label-identifies-target": {
-        "answer": "n/a",
-        "evidence": "No chart or labels."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No exhibit labels."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy on near-white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Navy-ruled bold labels on a pale blue slide name forward-looking statements and operating-cost scope."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The labels and paragraphs share the terms 'forward-looking statements' and 'operating-cost estimates'."
+      },
+      "disclaimer-proximity": {
+        "answer": "n/a",
+        "evidence": "Two navy-ruled notices (forward-looking statements and operating-cost scope) with no other claim on the slide."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Text-only notices in a blue-white slide; no horizontal bars."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:14ca9d845ff99ca2cf3f8a92eca6c98a77714bbd1c38c9afa76ad61cd86cd1df",
-    "consulting": "sha256:7114ec90020a7e1540b2fe4df79ed92d9d4c47e6edc391cb724583fb55d75842",
-    "editorial": "sha256:a6878f5c9c77e6a3110ec5481b582093ed0b4295eea9d15bea704db419dcd93c",
-    "midnight": "sha256:b1a97a2ebecc4c39b3825077c0f62bc9b9b6e65835fd03b395dbdf3a0c244019",
-    "neutral": "sha256:1c30e6cb101d986baa5701f02234c8e8a347c822514779b0e77f95b451fc8908",
-    "technical": "sha256:60fe297bb415b2b34d82feb94dd1a0f3d131f7c76a04d2332ab24bb38af4cc5d"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:14ca9d845ff99ca2cf3f8a92eca6c98a77714bbd1c38c9afa76ad61cd86cd1df",
-      "freshHash": "sha256:14ca9d845ff99ca2cf3f8a92eca6c98a77714bbd1c38c9afa76ad61cd86cd1df",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:7114ec90020a7e1540b2fe4df79ed92d9d4c47e6edc391cb724583fb55d75842",
-      "freshHash": "sha256:7114ec90020a7e1540b2fe4df79ed92d9d4c47e6edc391cb724583fb55d75842",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:7f9c1ad7c1d0fefd19067e63ab4d5339705fbb370a708d66d7f721caf430edb4",
-      "freshHash": "sha256:a6878f5c9c77e6a3110ec5481b582093ed0b4295eea9d15bea704db419dcd93c",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 21
-    },
-    "midnight": {
-      "judgedHash": "sha256:f17aacb826175d1195bae426b0d142050825928becc5b257f6fa4b7c0b133b4e",
-      "freshHash": "sha256:b1a97a2ebecc4c39b3825077c0f62bc9b9b6e65835fd03b395dbdf3a0c244019",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 18
-    },
-    "neutral": {
-      "judgedHash": "sha256:7d579dd4c75297f2bebbc13039348269930ee112b5e5e177cc696b1fca0b8bd6",
-      "freshHash": "sha256:1c30e6cb101d986baa5701f02234c8e8a347c822514779b0e77f95b451fc8908",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 19
-    },
-    "technical": {
-      "judgedHash": "sha256:a47d578c52efd35b577878530404317598c47ad467e839656a1e3c8f082ac76b",
-      "freshHash": "sha256:60fe297bb415b2b34d82feb94dd1a0f3d131f7c76a04d2332ab24bb38af4cc5d",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 5
     }
   },
   "history": [
@@ -452,6 +408,217 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:da6521eaff59c018d30b969bb4968ea83623d3f75cef767816dbe3323145ee4a",
+      "checklist": "sha256:8b7225de1d73454a908864c75832e869fa74f8a330a270d30bd3c7ab53943e50",
+      "images": {
+        "clinical": "sha256:14ca9d845ff99ca2cf3f8a92eca6c98a77714bbd1c38c9afa76ad61cd86cd1df",
+        "consulting": "sha256:7114ec90020a7e1540b2fe4df79ed92d9d4c47e6edc391cb724583fb55d75842",
+        "editorial": "sha256:a6878f5c9c77e6a3110ec5481b582093ed0b4295eea9d15bea704db419dcd93c",
+        "midnight": "sha256:b1a97a2ebecc4c39b3825077c0f62bc9b9b6e65835fd03b395dbdf3a0c244019",
+        "neutral": "sha256:1c30e6cb101d986baa5701f02234c8e8a347c822514779b0e77f95b451fc8908",
+        "technical": "sha256:60fe297bb415b2b34d82feb94dd1a0f3d131f7c76a04d2332ab24bb38af4cc5d"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "disclaimer-proximity": {
+            "answer": "n/a",
+            "evidence": "No single claim on the slide for the notice to sit beside."
+          },
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No chart or labels, only notice headings and text."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels."
+          }
+        },
+        "consulting": {
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No chart or labels."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels."
+          }
+        },
+        "editorial": {
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No chart or labels."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "midnight": {
+          "disclaimer-proximity": {
+            "answer": "n/a",
+            "evidence": "No single claim on the slide."
+          },
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No chart or labels."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels."
+          }
+        },
+        "neutral": {
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No chart or labels."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "technical": {
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No chart or labels."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:da6521eaff59c018d30b969bb4968ea83623d3f75cef767816dbe3323145ee4a",
+      "checklist": "sha256:8b7225de1d73454a908864c75832e869fa74f8a330a270d30bd3c7ab53943e50",
+      "images": {
+        "clinical": "sha256:14ca9d845ff99ca2cf3f8a92eca6c98a77714bbd1c38c9afa76ad61cd86cd1df",
+        "consulting": "sha256:7114ec90020a7e1540b2fe4df79ed92d9d4c47e6edc391cb724583fb55d75842",
+        "editorial": "sha256:a6878f5c9c77e6a3110ec5481b582093ed0b4295eea9d15bea704db419dcd93c",
+        "midnight": "sha256:b1a97a2ebecc4c39b3825077c0f62bc9b9b6e65835fd03b395dbdf3a0c244019",
+        "neutral": "sha256:1c30e6cb101d986baa5701f02234c8e8a347c822514779b0e77f95b451fc8908",
+        "technical": "sha256:60fe297bb415b2b34d82feb94dd1a0f3d131f7c76a04d2332ab24bb38af4cc5d"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "consulting": {
+          "disclaimer-proximity": {
+            "answer": "n/a",
+            "evidence": "No single claim on the slide."
+          }
+        },
+        "editorial": {
+          "disclaimer-proximity": {
+            "answer": "n/a",
+            "evidence": "No single claim on the slide."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "neutral": {
+          "disclaimer-proximity": {
+            "answer": "n/a",
+            "evidence": "No single claim on the slide."
+          }
+        },
+        "technical": {
+          "disclaimer-proximity": {
+            "answer": "n/a",
+            "evidence": "No single claim on the slide."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:da6521eaff59c018d30b969bb4968ea83623d3f75cef767816dbe3323145ee4a",
+      "checklist": "sha256:8b7225de1d73454a908864c75832e869fa74f8a330a270d30bd3c7ab53943e50",
+      "images": {
+        "clinical": "sha256:14ca9d845ff99ca2cf3f8a92eca6c98a77714bbd1c38c9afa76ad61cd86cd1df",
+        "consulting": "sha256:7114ec90020a7e1540b2fe4df79ed92d9d4c47e6edc391cb724583fb55d75842",
+        "editorial": "sha256:a6878f5c9c77e6a3110ec5481b582093ed0b4295eea9d15bea704db419dcd93c",
+        "midnight": "sha256:b1a97a2ebecc4c39b3825077c0f62bc9b9b6e65835fd03b395dbdf3a0c244019",
+        "neutral": "sha256:1c30e6cb101d986baa5701f02234c8e8a347c822514779b0e77f95b451fc8908",
+        "technical": "sha256:60fe297bb415b2b34d82feb94dd1a0f3d131f7c76a04d2332ab24bb38af4cc5d"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:14ca9d845ff99ca2cf3f8a92eca6c98a77714bbd1c38c9afa76ad61cd86cd1df",
+      "freshHash": "sha256:14ca9d845ff99ca2cf3f8a92eca6c98a77714bbd1c38c9afa76ad61cd86cd1df",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:7114ec90020a7e1540b2fe4df79ed92d9d4c47e6edc391cb724583fb55d75842",
+      "freshHash": "sha256:7114ec90020a7e1540b2fe4df79ed92d9d4c47e6edc391cb724583fb55d75842",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:7f9c1ad7c1d0fefd19067e63ab4d5339705fbb370a708d66d7f721caf430edb4",
+      "freshHash": "sha256:a6878f5c9c77e6a3110ec5481b582093ed0b4295eea9d15bea704db419dcd93c",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 21
+    },
+    "midnight": {
+      "judgedHash": "sha256:f17aacb826175d1195bae426b0d142050825928becc5b257f6fa4b7c0b133b4e",
+      "freshHash": "sha256:b1a97a2ebecc4c39b3825077c0f62bc9b9b6e65835fd03b395dbdf3a0c244019",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 18
+    },
+    "neutral": {
+      "judgedHash": "sha256:7d579dd4c75297f2bebbc13039348269930ee112b5e5e177cc696b1fca0b8bd6",
+      "freshHash": "sha256:1c30e6cb101d986baa5701f02234c8e8a347c822514779b0e77f95b451fc8908",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 19
+    },
+    "technical": {
+      "judgedHash": "sha256:a47d578c52efd35b577878530404317598c47ad467e839656a1e3c8f082ac76b",
+      "freshHash": "sha256:60fe297bb415b2b34d82feb94dd1a0f3d131f7c76a04d2332ab24bb38af4cc5d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    }
+  }
 }

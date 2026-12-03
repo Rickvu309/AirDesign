@@ -1,0 +1,36 @@
+{
+  "block": "references",
+  "definition": "sha256:7693f489de39d8b1f176a880fa2dfdd721884c2cf3f5cca39d632b6df13ae304",
+  "checklist": "sha256:532fba9fb29dfeabd2063f3bdd60dc3aa946209334ca0a60d9cd6bdffe0289e9",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:e403efcf0dc7c35945022548f04f3eaaffc18070dff93df0eea7ed851bd9d499",
+    "consulting": "sha256:3b38f0ab48cd0f70c5ea630ae34a279f24640b7c0c627fbf0f8ad3afa499a523"
+  },
+  "answers": {
+    "clinical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a 'References' heading over seven numbered Vancouver-style citations in two-line hanging indents."
+      },
+      "references-02": {
+        "answer": "n/a",
+        "evidence": "No in-text citations on the slide: it shows only the reference list, 1. Knuth DE. Literate programming through 7. Hoare CAR. Proof of a program: FIND."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons: entries are led by grey citation numbers 1. to 7. with journal lines indented beneath each title line."
+      }
+    },
+    "consulting": {
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: seven references keyed by grey numerals, e.g. '4. Lamport L. Paxos made simple.' over 'ACM SIGACT News. 2001;32(4):51-58.'"
+      }
+    }
+  }
+}

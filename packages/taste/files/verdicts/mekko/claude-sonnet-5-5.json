@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:590c7b499a9b2531c2a279b8a1aef128a15a70c6a2f151f1e59a159349eb6252",
+    "consulting": "sha256:db926d4c332e581618cdba7d68f9132eb6d66619d657b7443e14e0453f8f51eb",
+    "editorial": "sha256:0e912e4ec7d5a746028f6097e84a6662d46a7ac865088dd2f02636e6a9805c38",
+    "midnight": "sha256:02ac901050e22a92cb70a24c25a0a78241dde4d4d24d46eb103095b70ef980a2",
+    "neutral": "sha256:7ffefe8397baf984b67ca3515390dba36b6f57dcfbb5c42439f4f0304324df96",
+    "technical": "sha256:f38c0d50c775ae8748bfc1006f9b8a6e79eca90ce237e7439fefde0b9e5a1462"
+  },
   "answers": {
     "clinical": {
       "mekko-width": {
@@ -45,10 +53,6 @@
         "answer": "yes",
         "evidence": "All labels horizontal"
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars; class names are centred under columns"
@@ -57,25 +61,9 @@
         "answer": "yes",
         "evidence": "White on dark navy, dark on pale blue, near-black class names and slate axis labels on white"
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars"
-      },
       "value-label-exterior-column": {
         "answer": "n/a",
         "evidence": "Value labels are inside the tiles, no outside column labels"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not a line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values"
       },
       "value-label-number-precision": {
         "answer": "yes",
@@ -97,10 +85,6 @@
         "answer": "yes",
         "evidence": "Subtitle names the population (Titanic passengers by ticket class and survival outcome) and the unit people; the event fixes the period and the source gives 1912"
       },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS financial exhibit"
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title and slate subtitle on white"
@@ -112,6 +96,30 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate grey on white about 7:1"
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Variable-width stacked columns with percent labels (62%, 38%, 41%...) inside the segments; no outside labels on horizontal bars."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: the dark-blue and light-blue segments show shares of each ticket class, with no deltas."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: this is a Marimekko in deep and pale blue."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Headline plus subtitle 'Titanic passengers by ticket class and survival outcome, people' give subject and unit; the source line gives the 1912 date."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: the white slide's variable-width stacks hold only positive shares, Survived 62%, 41%, 25% in dark navy over Died 38%, 59%, 75% in pale blue, with class headcounts 325, 285, 706."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the column labels are 'First class', 'Second class' and 'Third class' with counts 325, 285 and 706 under blue columns."
       }
     },
     "consulting": {
@@ -151,37 +159,13 @@
         "answer": "yes",
         "evidence": "All labels horizontal"
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White on deep blue, dark on pale periwinkle, grey axis labels on white about 5.7:1"
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars"
-      },
       "value-label-exterior-column": {
         "answer": "n/a",
         "evidence": "Value labels are inside tiles"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not a line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values"
       },
       "value-label-number-precision": {
         "answer": "yes",
@@ -203,10 +187,6 @@
         "answer": "yes",
         "evidence": "Subtitle names population, breakdown and unit people; the event and source fix the period"
       },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS financial exhibit"
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark title, grey subtitle about 5.7:1 on white"
@@ -218,6 +198,34 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey on white about 5.7:1"
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Mekko with segment labels inside the royal-blue and periwinkle blocks; there are no horizontal bars."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the Marimekko has vertical columns of width 325, 285 and 706, with class names centred below them."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: stacked navy and pale-blue segments show Survived and Died shares (62/38, 41/59, 25/75), not differences."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: the exhibit is a Marimekko of navy and pale-blue rectangles with percentage labels in each."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: all labels are positive percentages (62%, 38%, 41%, 59%, 25%, 75%) and counts 325, 285, 706."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Titanic passengers by ticket class and survival outcome, people' names the subject (Titanic passengers) and the measure with unit (people); the 1912 date appears in the source line."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: bold class names First, Second and Third class sit above the counts under the royal-blue mekko."
       }
     },
     "editorial": {
@@ -257,37 +265,13 @@
         "answer": "yes",
         "evidence": "All labels horizontal"
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White on dark brown, dark on tan about 9:1, warm grey axis labels on cream"
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars"
-      },
       "value-label-exterior-column": {
         "answer": "n/a",
         "evidence": "Value labels are inside tiles"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not a line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values"
       },
       "value-label-number-precision": {
         "answer": "yes",
@@ -309,10 +293,6 @@
         "answer": "yes",
         "evidence": "Subtitle names population, breakdown and unit people; the event and source fix the period"
       },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS financial exhibit"
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title, warm grey subtitle on cream"
@@ -324,6 +304,34 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Warm grey on cream about 5.5:1"
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Brown and blush segments carry their labels inside; no horizontal bars with outside labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: brown and pink vertical column segments, with First, Second and Third class labels below the columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: the brown and pink segments are shares of each class (62/38, 41/59, 25/75), not deltas."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: this is a Marimekko in brown and pink on cream."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Headline plus subtitle 'Titanic passengers by ticket class and survival outcome, people' give subject and unit; the period is only the 1912 in the source line, which is enough for a single event."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: brown Survived and pink Died shares read 62%, 38%, 41%, 59%, 25% and 75%, all positive."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the brown and tan columns are captioned 'First class', 'Second class' and 'Third class', each fitting on one line above its count."
       }
     },
     "midnight": {
@@ -363,37 +371,13 @@
         "answer": "yes",
         "evidence": "All labels horizontal"
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark on light periwinkle, white on dark slate, white and light grey on dark navy"
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars"
-      },
       "value-label-exterior-column": {
         "answer": "n/a",
         "evidence": "Value labels are inside tiles"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not a line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values"
       },
       "value-label-number-precision": {
         "answer": "yes",
@@ -415,10 +399,6 @@
         "answer": "yes",
         "evidence": "Subtitle names population, breakdown and unit people; the event and source fix the period"
       },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS financial exhibit"
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White title and light blue-grey subtitle on dark navy"
@@ -430,6 +410,34 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Light grey-blue on dark navy about 8:1"
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Percent labels sit inside the light and slate segments; no horizontal bars."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: dark slide with vertical Marimekko columns, class names and counts centred under each column."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: light-blue Survived and dark-navy Died segments show shares, not changes."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: only rectangular Marimekko segments with percentage labels."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "White headline with grey subtitle 'Titanic passengers by ticket class and survival outcome, people' identifies the subject and the unit (people); 1912 shows in the source line."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the three ticket-class headings are short and bold in white beneath the dark navy and light-blue blocks."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: on the dark slide every label is a positive percentage, light periwinkle Survived 62%, 41%, 25% above dark navy Died 38%, 59%, 75%, under axis ticks running 0% to 100%."
       }
     },
     "neutral": {
@@ -469,37 +477,13 @@
         "answer": "yes",
         "evidence": "All labels horizontal"
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White on dark blue, dark on pale blue, grey axis labels on white about 5.7:1"
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars"
-      },
       "value-label-exterior-column": {
         "answer": "n/a",
         "evidence": "Value labels are inside tiles"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not a line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values"
       },
       "value-label-number-precision": {
         "answer": "yes",
@@ -521,10 +505,6 @@
         "answer": "yes",
         "evidence": "Subtitle names population, breakdown and unit people; the event and source fix the period"
       },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS financial exhibit"
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title, grey subtitle about 5.7:1 on white"
@@ -536,6 +516,34 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey on white about 5.7:1"
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Navy and lavender segments hold their percentage labels inside; no horizontal bars with outside labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: vertical columns whose class labels (First, Second, Third class with counts) sit centred below, not beside."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: dark-navy Survived and pale-blue Died segments are shares of each class."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: the exhibit is a Marimekko of stacked rectangles."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: every label is a positive share or count (325, 285, 706)."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Black headline and subtitle 'Titanic passengers by ticket class and survival outcome, people' state subject and unit; the source line gives 1912."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the navy and periwinkle columns carry only the two-word ticket class names with 325, 285 and 706 below them."
       }
     },
     "technical": {
@@ -575,37 +583,13 @@
         "answer": "yes",
         "evidence": "All labels horizontal"
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White on navy, dark on pale blue-grey, slate axis labels on near-white"
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars"
-      },
       "value-label-exterior-column": {
         "answer": "n/a",
         "evidence": "Value labels are inside tiles"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not a line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values"
       },
       "value-label-number-precision": {
         "answer": "yes",
@@ -627,10 +611,6 @@
         "answer": "yes",
         "evidence": "Subtitle names population, breakdown and unit people; the event and source fix the period"
       },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS financial exhibit"
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark title and slate subtitle on near-white"
@@ -642,59 +622,35 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate on near-white above 7:1"
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Labels (62%, 38%, 41%...) are inside segments; the chart is a Marimekko, not horizontal bars."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the navy and grey-blue segments form vertical columns, with class names under them."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: segments show Survived (dark navy) and Died (grey-blue) shares, not differences."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: just a Marimekko with a percentage label in each rectangle."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Bold navy headline and subtitle 'Titanic passengers by ticket class and survival outcome, people' name the subject and unit; 1912 sits in the source line."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: navy and pale blue segments carry positive shares 62%, 38%, 41%, 59%, 25% and 75%."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: column headings are First class, Second class and Third class with counts 325, 285 and 706."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:590c7b499a9b2531c2a279b8a1aef128a15a70c6a2f151f1e59a159349eb6252",
-    "consulting": "sha256:db926d4c332e581618cdba7d68f9132eb6d66619d657b7443e14e0453f8f51eb",
-    "editorial": "sha256:0e912e4ec7d5a746028f6097e84a6662d46a7ac865088dd2f02636e6a9805c38",
-    "midnight": "sha256:02ac901050e22a92cb70a24c25a0a78241dde4d4d24d46eb103095b70ef980a2",
-    "neutral": "sha256:7ffefe8397baf984b67ca3515390dba36b6f57dcfbb5c42439f4f0304324df96",
-    "technical": "sha256:f38c0d50c775ae8748bfc1006f9b8a6e79eca90ce237e7439fefde0b9e5a1462"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:590c7b499a9b2531c2a279b8a1aef128a15a70c6a2f151f1e59a159349eb6252",
-      "freshHash": "sha256:590c7b499a9b2531c2a279b8a1aef128a15a70c6a2f151f1e59a159349eb6252",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:db926d4c332e581618cdba7d68f9132eb6d66619d657b7443e14e0453f8f51eb",
-      "freshHash": "sha256:db926d4c332e581618cdba7d68f9132eb6d66619d657b7443e14e0453f8f51eb",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:90bb74cc7b5bcde89d1639591c73298d32000e8471be3ce9b084a7945842f2d1",
-      "freshHash": "sha256:0e912e4ec7d5a746028f6097e84a6662d46a7ac865088dd2f02636e6a9805c38",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
-    },
-    "midnight": {
-      "judgedHash": "sha256:0bec86feda3965829996aafd8c712c8938f189c35ce0a03f4c6e10ef9cf08f02",
-      "freshHash": "sha256:02ac901050e22a92cb70a24c25a0a78241dde4d4d24d46eb103095b70ef980a2",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 6
-    },
-    "neutral": {
-      "judgedHash": "sha256:42ab44205857431deffcabd70c07f3767f081035152f19ca243cbf434d3868d4",
-      "freshHash": "sha256:7ffefe8397baf984b67ca3515390dba36b6f57dcfbb5c42439f4f0304324df96",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 8
-    },
-    "technical": {
-      "judgedHash": "sha256:1dece0cb18c56aec54ab6e9df1e6386034058f58d995ea1a6ce2fe7c3b8ac923",
-      "freshHash": "sha256:f38c0d50c775ae8748bfc1006f9b8a6e79eca90ce237e7439fefde0b9e5a1462",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00024112654320987653,
-      "maxChannelDelta": 19
     }
   },
   "history": [
@@ -932,6 +888,331 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:d946dd6bb86e841ac23b5401f783df801070ba2a73ebc390568f00a908a73e55",
+      "checklist": "sha256:30e04b1704611a3d70a31495b26f111c94c63e87b2db0e8e692e636449e8a22b",
+      "images": {
+        "clinical": "sha256:590c7b499a9b2531c2a279b8a1aef128a15a70c6a2f151f1e59a159349eb6252",
+        "consulting": "sha256:db926d4c332e581618cdba7d68f9132eb6d66619d657b7443e14e0453f8f51eb",
+        "editorial": "sha256:0e912e4ec7d5a746028f6097e84a6662d46a7ac865088dd2f02636e6a9805c38",
+        "midnight": "sha256:02ac901050e22a92cb70a24c25a0a78241dde4d4d24d46eb103095b70ef980a2",
+        "neutral": "sha256:7ffefe8397baf984b67ca3515390dba36b6f57dcfbb5c42439f4f0304324df96",
+        "technical": "sha256:f38c0d50c775ae8748bfc1006f9b8a6e79eca90ce237e7439fefde0b9e5a1462"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars"
+          }
+        },
+        "consulting": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars"
+          }
+        },
+        "editorial": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars"
+          }
+        },
+        "midnight": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars"
+          }
+        },
+        "neutral": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars"
+          }
+        },
+        "technical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars"
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:d946dd6bb86e841ac23b5401f783df801070ba2a73ebc390568f00a908a73e55",
+      "checklist": "sha256:30e04b1704611a3d70a31495b26f111c94c63e87b2db0e8e692e636449e8a22b",
+      "images": {
+        "clinical": "sha256:590c7b499a9b2531c2a279b8a1aef128a15a70c6a2f151f1e59a159349eb6252",
+        "consulting": "sha256:db926d4c332e581618cdba7d68f9132eb6d66619d657b7443e14e0453f8f51eb",
+        "editorial": "sha256:0e912e4ec7d5a746028f6097e84a6662d46a7ac865088dd2f02636e6a9805c38",
+        "midnight": "sha256:02ac901050e22a92cb70a24c25a0a78241dde4d4d24d46eb103095b70ef980a2",
+        "neutral": "sha256:7ffefe8397baf984b67ca3515390dba36b6f57dcfbb5c42439f4f0304324df96",
+        "technical": "sha256:f38c0d50c775ae8748bfc1006f9b8a6e79eca90ce237e7439fefde0b9e5a1462"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not a line chart"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS financial exhibit"
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not a line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS financial exhibit"
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not a line chart"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS financial exhibit"
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not a line chart"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS financial exhibit"
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not a line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS financial exhibit"
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not a line chart"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS financial exhibit"
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:d946dd6bb86e841ac23b5401f783df801070ba2a73ebc390568f00a908a73e55",
+      "checklist": "sha256:30e04b1704611a3d70a31495b26f111c94c63e87b2db0e8e692e636449e8a22b",
+      "images": {
+        "clinical": "sha256:590c7b499a9b2531c2a279b8a1aef128a15a70c6a2f151f1e59a159349eb6252",
+        "consulting": "sha256:db926d4c332e581618cdba7d68f9132eb6d66619d657b7443e14e0453f8f51eb",
+        "editorial": "sha256:0e912e4ec7d5a746028f6097e84a6662d46a7ac865088dd2f02636e6a9805c38",
+        "midnight": "sha256:02ac901050e22a92cb70a24c25a0a78241dde4d4d24d46eb103095b70ef980a2",
+        "neutral": "sha256:7ffefe8397baf984b67ca3515390dba36b6f57dcfbb5c42439f4f0304324df96",
+        "technical": "sha256:f38c0d50c775ae8748bfc1006f9b8a6e79eca90ce237e7439fefde0b9e5a1462"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names"
+          }
+        },
+        "editorial": {
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values"
+          }
+        },
+        "midnight": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names"
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values"
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:d946dd6bb86e841ac23b5401f783df801070ba2a73ebc390568f00a908a73e55",
+      "checklist": "sha256:30e04b1704611a3d70a31495b26f111c94c63e87b2db0e8e692e636449e8a22b",
+      "images": {
+        "clinical": "sha256:590c7b499a9b2531c2a279b8a1aef128a15a70c6a2f151f1e59a159349eb6252",
+        "consulting": "sha256:db926d4c332e581618cdba7d68f9132eb6d66619d657b7443e14e0453f8f51eb",
+        "editorial": "sha256:0e912e4ec7d5a746028f6097e84a6662d46a7ac865088dd2f02636e6a9805c38",
+        "midnight": "sha256:02ac901050e22a92cb70a24c25a0a78241dde4d4d24d46eb103095b70ef980a2",
+        "neutral": "sha256:7ffefe8397baf984b67ca3515390dba36b6f57dcfbb5c42439f4f0304324df96",
+        "technical": "sha256:f38c0d50c775ae8748bfc1006f9b8a6e79eca90ce237e7439fefde0b9e5a1462"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values"
+          }
+        },
+        "midnight": {
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values"
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:d946dd6bb86e841ac23b5401f783df801070ba2a73ebc390568f00a908a73e55",
+      "checklist": "sha256:30e04b1704611a3d70a31495b26f111c94c63e87b2db0e8e692e636449e8a22b",
+      "images": {
+        "clinical": "sha256:590c7b499a9b2531c2a279b8a1aef128a15a70c6a2f151f1e59a159349eb6252",
+        "consulting": "sha256:db926d4c332e581618cdba7d68f9132eb6d66619d657b7443e14e0453f8f51eb",
+        "editorial": "sha256:0e912e4ec7d5a746028f6097e84a6662d46a7ac865088dd2f02636e6a9805c38",
+        "midnight": "sha256:02ac901050e22a92cb70a24c25a0a78241dde4d4d24d46eb103095b70ef980a2",
+        "neutral": "sha256:7ffefe8397baf984b67ca3515390dba36b6f57dcfbb5c42439f4f0304324df96",
+        "technical": "sha256:f38c0d50c775ae8748bfc1006f9b8a6e79eca90ce237e7439fefde0b9e5a1462"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names"
+          }
+        },
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names"
+          }
+        },
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names"
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:590c7b499a9b2531c2a279b8a1aef128a15a70c6a2f151f1e59a159349eb6252",
+      "freshHash": "sha256:590c7b499a9b2531c2a279b8a1aef128a15a70c6a2f151f1e59a159349eb6252",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:db926d4c332e581618cdba7d68f9132eb6d66619d657b7443e14e0453f8f51eb",
+      "freshHash": "sha256:db926d4c332e581618cdba7d68f9132eb6d66619d657b7443e14e0453f8f51eb",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:90bb74cc7b5bcde89d1639591c73298d32000e8471be3ce9b084a7945842f2d1",
+      "freshHash": "sha256:0e912e4ec7d5a746028f6097e84a6662d46a7ac865088dd2f02636e6a9805c38",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "midnight": {
+      "judgedHash": "sha256:0bec86feda3965829996aafd8c712c8938f189c35ce0a03f4c6e10ef9cf08f02",
+      "freshHash": "sha256:02ac901050e22a92cb70a24c25a0a78241dde4d4d24d46eb103095b70ef980a2",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    },
+    "neutral": {
+      "judgedHash": "sha256:42ab44205857431deffcabd70c07f3767f081035152f19ca243cbf434d3868d4",
+      "freshHash": "sha256:7ffefe8397baf984b67ca3515390dba36b6f57dcfbb5c42439f4f0304324df96",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    },
+    "technical": {
+      "judgedHash": "sha256:1dece0cb18c56aec54ab6e9df1e6386034058f58d995ea1a6ce2fe7c3b8ac923",
+      "freshHash": "sha256:f38c0d50c775ae8748bfc1006f9b8a6e79eca90ce237e7439fefde0b9e5a1462",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00024112654320987653,
+      "maxChannelDelta": 19
+    }
+  }
 }

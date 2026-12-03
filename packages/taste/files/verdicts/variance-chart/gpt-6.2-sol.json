@@ -29,10 +29,6 @@
         "answer": "yes",
         "evidence": "Red denotes higher assault arrest rates and green lower rates."
       },
-      "variance-percent-pins": {
-        "answer": "n/a",
-        "evidence": "Gaps are differences in arrests per 100,000 residents."
-      },
       "variance-order": {
         "answer": "yes",
         "evidence": "Absolute gap sizes descend 178, 176, 141, 117, 103, 44, 39."
@@ -61,14 +57,6 @@
         "answer": "yes",
         "evidence": "Dark state names sit on white."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The bars depict a public arrest-rate comparison without an IBCS reporting scenario."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The bars are horizontal."
-      },
       "value-label-variance": {
         "answer": "n/a",
         "evidence": "The variance compares public statistics against a median, with no IBCS report identified."
@@ -76,14 +64,6 @@
       "value-label-selective-line": {
         "answer": "n/a",
         "evidence": "The plot contains no line series."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The negatives are arrest-rate gaps in a public exhibit."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS reporting context for these state rates."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -100,10 +80,6 @@
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle names the median-relative assault arrest rate per 100,000, selected US states and 1973."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The subject is public arrest rates without a business reporting scenario."
       },
       "header-contrast": {
         "answer": "yes",
@@ -171,18 +147,6 @@
         "answer": "yes",
         "evidence": "Near-black state labels are on white."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The horizontal bars show US state rates without an IBCS scenario."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical columns appear."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "This is a statistical median gap without an IBCS exhibit."
-      },
       "value-label-selective-line": {
         "answer": "n/a",
         "evidence": "A reference baseline appears without a line series."
@@ -190,10 +154,6 @@
       "value-label-negative-format": {
         "answer": "n/a",
         "evidence": "The values belong to a general-audience public statistic."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The display is a public state-rate comparison without IBCS framing."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -210,10 +170,6 @@
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle supplies assault arrests versus median, selected US states, 1973 and per 100,000 residents."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The headline compares public arrest rates."
       },
       "header-contrast": {
         "answer": "yes",
@@ -249,10 +205,6 @@
         "answer": "yes",
         "evidence": "Higher assault arrest rates are red and lower ones olive green."
       },
-      "variance-percent-pins": {
-        "answer": "n/a",
-        "evidence": "The gaps are expressed per 100,000 residents, without percent change."
-      },
       "variance-order": {
         "answer": "yes",
         "evidence": "The displayed gap magnitudes descend from 178 through 176, 141, 117, 103 and 44 to 39."
@@ -269,10 +221,6 @@
         "answer": "yes",
         "evidence": "The state labels and signed values use horizontal text."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No state label needs shortening to fit."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The names share a right boundary at the left of the plot."
@@ -281,29 +229,9 @@
         "answer": "yes",
         "evidence": "Dark state labels contrast strongly with cream."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "This horizontal exhibit reports public arrest rates without an IBCS reporting frame."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The marks are horizontal bars."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The rate differences are against a statistical median in a public exhibit."
-      },
       "value-label-selective-line": {
         "answer": "n/a",
         "evidence": "The only line is the shared baseline."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The negative labels appear in a public statistical chart without an IBCS scenario."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The marks report public rate differences."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -320,10 +248,6 @@
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle gives measure versus median, selected US states, 1973 and per 100,000 residents."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The header is about arrest statistics with no IBCS report."
       },
       "header-contrast": {
         "answer": "yes",
@@ -359,10 +283,6 @@
         "answer": "yes",
         "evidence": "The worse above-median arrest rates are red and the lower rates mint green."
       },
-      "variance-percent-pins": {
-        "answer": "n/a",
-        "evidence": "The rate differences use events per 100,000 residents."
-      },
       "variance-order": {
         "answer": "yes",
         "evidence": "The seven bars are sorted by descending absolute distance from the reference."
@@ -379,10 +299,6 @@
         "answer": "yes",
         "evidence": "Both names and signed values are horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The state names fit comfortably."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The state names line up at their right ends."
@@ -395,14 +311,6 @@
         "answer": "n/a",
         "evidence": "The horizontal bars are a public statistics exhibit."
       },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "There are no vertical columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The marks show gaps in public arrest rates without an IBCS report."
-      },
       "value-label-selective-line": {
         "answer": "n/a",
         "evidence": "One common reference line appears without a line series."
@@ -410,10 +318,6 @@
       "value-label-negative-format": {
         "answer": "n/a",
         "evidence": "The negative gaps belong to a public statistics exhibit."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS report or scenario."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -430,10 +334,6 @@
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle specifies assault arrests relative to the median, selected US states, 1973 and per 100,000."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title covers US assault arrests without financial reporting."
       },
       "header-contrast": {
         "answer": "yes",
@@ -469,10 +369,6 @@
         "answer": "yes",
         "evidence": "Red encodes higher assault arrests and blue-green encodes lower."
       },
-      "variance-percent-pins": {
-        "answer": "n/a",
-        "evidence": "The unit is a difference in rates per 100,000 residents."
-      },
       "variance-order": {
         "answer": "yes",
         "evidence": "The displayed sequence is descending by magnitude: 178, 176, 141, 117, 103, 44 and 39."
@@ -489,10 +385,6 @@
         "answer": "yes",
         "evidence": "All the labels read horizontally."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No state name is too long for the name column."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "All names are right-aligned at the same x-position."
@@ -500,30 +392,6 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black state names are on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The horizontal bars show public arrest-rate differences without an IBCS scenario."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "There are no column marks."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The signed public rates compare with a statistical median outside IBCS reporting."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There is no line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS context for the three negative rate gaps."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The chart uses nonfinancial rate differences."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -540,10 +408,6 @@
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle identifies the measure, selected US states, 1973 and per-100,000 unit."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title covers public safety statistics."
       },
       "header-contrast": {
         "answer": "yes",
@@ -611,29 +475,9 @@
         "answer": "yes",
         "evidence": "Dark navy names sit on pale grey."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The horizontal bars compare public state rates without an IBCS scenario."
-      },
       "value-label-exterior-column": {
         "answer": "n/a",
         "evidence": "The plot has no vertical columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The marks show statistical median gaps without IBCS reporting."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line-series point labels appear."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The exhibit contains public arrest rates rather than an IBCS report."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The arrested-resident rates do not use IBCS framing."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -650,10 +494,6 @@
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle specifies the assault arrest gap, selected US states, 1973 and per 100,000 residents."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title is about arrest rates outside financial reporting."
       },
       "header-contrast": {
         "answer": "yes",
@@ -956,6 +796,510 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:40a60b79537ec6709926d649cf2153dfafcb4116c4751d0963af17687e18fc8e",
+      "checklist": "sha256:d7a5f020f620f0bccc168d4b8485b7d34e26d8fa2c902ce288489cd3a4dfc304",
+      "images": {
+        "clinical": "sha256:19c04b2debdacc610a65bab012cb0f2e4ee9f8014abb8c153df450b7893d57b3",
+        "consulting": "sha256:84aeab3670d6af42164b3ce5a6816c55f247ca4afd89615b844baf476a0242b9",
+        "editorial": "sha256:c3ebd77c622d0a6e967f26306b4270c7bde39e9d015b3e3cbd46433dd2711478",
+        "midnight": "sha256:bff076add3fa1d43d431460c20577f1d3b4ecc667b087a67961ef3a7e7bb928b",
+        "neutral": "sha256:98f1bbcd8b2a0f6dd86103954d10c408b0131a59ed5203899af21c05b851a3a6",
+        "technical": "sha256:bd5fdb4d43185b5b0d95445f4b4d3c8b7dffcad4b682bedb1b46ac1c12995635"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "variance-percent-pins": {
+            "answer": "n/a",
+            "evidence": "Gaps are differences in arrests per 100,000 residents."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The bars depict a public arrest-rate comparison without an IBCS reporting scenario."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The negatives are arrest-rate gaps in a public exhibit."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The subject is public arrest rates without a business reporting scenario."
+          }
+        },
+        "consulting": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The horizontal bars show US state rates without an IBCS scenario."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "This is a statistical median gap without an IBCS exhibit."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The headline compares public arrest rates."
+          }
+        },
+        "editorial": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "This horizontal exhibit reports public arrest rates without an IBCS reporting frame."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The rate differences are against a statistical median in a public exhibit."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The negative labels appear in a public statistical chart without an IBCS scenario."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The header is about arrest statistics with no IBCS report."
+          }
+        },
+        "neutral": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The horizontal bars show public arrest-rate differences without an IBCS scenario."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The signed public rates compare with a statistical median outside IBCS reporting."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS context for the three negative rate gaps."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title covers public safety statistics."
+          }
+        },
+        "technical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The horizontal bars compare public state rates without an IBCS scenario."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The marks show statistical median gaps without IBCS reporting."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The exhibit contains public arrest rates rather than an IBCS report."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title is about arrest rates outside financial reporting."
+          }
+        },
+        "midnight": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The marks show gaps in public arrest rates without an IBCS report."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title covers US assault arrests without financial reporting."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "variance-percent-pins",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:40a60b79537ec6709926d649cf2153dfafcb4116c4751d0963af17687e18fc8e",
+      "checklist": "sha256:d7a5f020f620f0bccc168d4b8485b7d34e26d8fa2c902ce288489cd3a4dfc304",
+      "images": {
+        "clinical": "sha256:19c04b2debdacc610a65bab012cb0f2e4ee9f8014abb8c153df450b7893d57b3",
+        "consulting": "sha256:84aeab3670d6af42164b3ce5a6816c55f247ca4afd89615b844baf476a0242b9",
+        "editorial": "sha256:c3ebd77c622d0a6e967f26306b4270c7bde39e9d015b3e3cbd46433dd2711478",
+        "midnight": "sha256:bff076add3fa1d43d431460c20577f1d3b4ecc667b087a67961ef3a7e7bb928b",
+        "neutral": "sha256:98f1bbcd8b2a0f6dd86103954d10c408b0131a59ed5203899af21c05b851a3a6",
+        "technical": "sha256:bd5fdb4d43185b5b0d95445f4b4d3c8b7dffcad4b682bedb1b46ac1c12995635"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "variance-percent-pins": {
+            "answer": "n/a",
+            "evidence": "The gaps are expressed per 100,000 residents, without percent change."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No state label needs shortening to fit."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The marks are horizontal bars."
+          }
+        },
+        "midnight": {
+          "variance-percent-pins": {
+            "answer": "n/a",
+            "evidence": "The rate differences use events per 100,000 residents."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The state names fit comfortably."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "There are no vertical columns."
+          }
+        },
+        "neutral": {
+          "variance-percent-pins": {
+            "answer": "n/a",
+            "evidence": "The unit is a difference in rates per 100,000 residents."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No state name is too long for the name column."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "There are no column marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no line chart."
+          }
+        },
+        "consulting": {
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns appear."
+          }
+        },
+        "technical": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line-series point labels appear."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "variance-percent-pins",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "variance-percent-pins",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "variance-percent-pins",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:40a60b79537ec6709926d649cf2153dfafcb4116c4751d0963af17687e18fc8e",
+      "checklist": "sha256:d7a5f020f620f0bccc168d4b8485b7d34e26d8fa2c902ce288489cd3a4dfc304",
+      "images": {
+        "clinical": "sha256:19c04b2debdacc610a65bab012cb0f2e4ee9f8014abb8c153df450b7893d57b3",
+        "consulting": "sha256:84aeab3670d6af42164b3ce5a6816c55f247ca4afd89615b844baf476a0242b9",
+        "editorial": "sha256:c3ebd77c622d0a6e967f26306b4270c7bde39e9d015b3e3cbd46433dd2711478",
+        "midnight": "sha256:bff076add3fa1d43d431460c20577f1d3b4ecc667b087a67961ef3a7e7bb928b",
+        "neutral": "sha256:98f1bbcd8b2a0f6dd86103954d10c408b0131a59ed5203899af21c05b851a3a6",
+        "technical": "sha256:bd5fdb4d43185b5b0d95445f4b4d3c8b7dffcad4b682bedb1b46ac1c12995635"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The bars are horizontal."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:40a60b79537ec6709926d649cf2153dfafcb4116c4751d0963af17687e18fc8e",
+      "checklist": "sha256:d7a5f020f620f0bccc168d4b8485b7d34e26d8fa2c902ce288489cd3a4dfc304",
+      "images": {
+        "clinical": "sha256:19c04b2debdacc610a65bab012cb0f2e4ee9f8014abb8c153df450b7893d57b3",
+        "consulting": "sha256:84aeab3670d6af42164b3ce5a6816c55f247ca4afd89615b844baf476a0242b9",
+        "editorial": "sha256:c3ebd77c622d0a6e967f26306b4270c7bde39e9d015b3e3cbd46433dd2711478",
+        "midnight": "sha256:bff076add3fa1d43d431460c20577f1d3b4ecc667b087a67961ef3a7e7bb928b",
+        "neutral": "sha256:98f1bbcd8b2a0f6dd86103954d10c408b0131a59ed5203899af21c05b851a3a6",
+        "technical": "sha256:bd5fdb4d43185b5b0d95445f4b4d3c8b7dffcad4b682bedb1b46ac1c12995635"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS reporting context for these state rates."
+          }
+        },
+        "consulting": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The display is a public state-rate comparison without IBCS framing."
+          }
+        },
+        "editorial": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The marks report public rate differences."
+          }
+        },
+        "midnight": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS report or scenario."
+          }
+        },
+        "neutral": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The chart uses nonfinancial rate differences."
+          }
+        },
+        "technical": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The arrested-resident rates do not use IBCS framing."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

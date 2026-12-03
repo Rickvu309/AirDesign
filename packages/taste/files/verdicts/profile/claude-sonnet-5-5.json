@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:b8f46027d483a01b18fa14dfaa39d80e1bdcd8a4925aafeb20d5485de20590ee",
+    "consulting": "sha256:480f58bf193490a64067c2652de9dc062c571a501dd00dc292ffad87bc4f043f",
+    "editorial": "sha256:9b57df088596f2084fff3057abc327f36350b9db8562305fdbf97f9c7e000a32",
+    "midnight": "sha256:0abb291c69191ab7e79e703d6e76925fcf48fc16d9e289c35a9334f969fbad5e",
+    "neutral": "sha256:93e738692585a6b3eec3a1c154e29207c7d53bd90725bb5066a23feaa205e5bc",
+    "technical": "sha256:c5bcc2d00665afbc29dcef3d8272565327ec23c37736d54276ac3ef85dc18e23"
+  },
   "answers": {
     "clinical": {
       "profile-one-subject": {
@@ -49,13 +57,13 @@
         "answer": "yes",
         "evidence": "Labels use plain words and the role line uses the same mission terms."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars appear, so the rule does not apply."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate-grey labels on white are clearly legible, well above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Christina Koch portrait circle beside five fact lines such as Longest single flight: 328 days; no horizontal bars."
       }
     },
     "consulting": {
@@ -99,13 +107,13 @@
         "answer": "yes",
         "evidence": "Labels are plain words consistent with the role line."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars on this slide, so it does not apply."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Mid-grey labels on white are clearly above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Serif-named profile with portrait and bold-value fact lines; no bars."
       }
     },
     "editorial": {
@@ -149,13 +157,13 @@
         "answer": "yes",
         "evidence": "Plain language labels consistent with the role line."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars appear, so it does not apply."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Warm-grey labels on cream look above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Cream profile slide with a portrait and fact lines; no horizontal bars."
       }
     },
     "midnight": {
@@ -199,13 +207,13 @@
         "answer": "yes",
         "evidence": "Plain wording that matches the role line."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars, so it does not apply."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light blue-grey labels on dark navy look well above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark profile with the portrait fading into the background and white facts; no bars."
       }
     },
     "neutral": {
@@ -249,13 +257,13 @@
         "answer": "yes",
         "evidence": "Plain wording, consistent with the role line."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars, so it does not apply."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Mid-grey labels on white read comfortably above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "White slide with portrait circle and label-value fact lines; no bars."
       }
     },
     "technical": {
@@ -299,66 +307,14 @@
         "answer": "yes",
         "evidence": "Labels use plain terms matching the role line."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars, so it does not apply."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate-grey labels on near-white are well above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Pale slide with a portrait and navy fact lines such as Selected by NASA: 2013; no horizontal bars."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:b8f46027d483a01b18fa14dfaa39d80e1bdcd8a4925aafeb20d5485de20590ee",
-    "consulting": "sha256:480f58bf193490a64067c2652de9dc062c571a501dd00dc292ffad87bc4f043f",
-    "editorial": "sha256:9b57df088596f2084fff3057abc327f36350b9db8562305fdbf97f9c7e000a32",
-    "midnight": "sha256:0abb291c69191ab7e79e703d6e76925fcf48fc16d9e289c35a9334f969fbad5e",
-    "neutral": "sha256:93e738692585a6b3eec3a1c154e29207c7d53bd90725bb5066a23feaa205e5bc",
-    "technical": "sha256:c5bcc2d00665afbc29dcef3d8272565327ec23c37736d54276ac3ef85dc18e23"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:b8f46027d483a01b18fa14dfaa39d80e1bdcd8a4925aafeb20d5485de20590ee",
-      "freshHash": "sha256:b8f46027d483a01b18fa14dfaa39d80e1bdcd8a4925aafeb20d5485de20590ee",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:7aaaf8475516606f03ba4b12523fd98fdd3ec26b6f412ba70c412fdfbb8d45d5",
-      "freshHash": "sha256:480f58bf193490a64067c2652de9dc062c571a501dd00dc292ffad87bc4f043f",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00028935185185185184,
-      "maxChannelDelta": 11
-    },
-    "editorial": {
-      "judgedHash": "sha256:9b57df088596f2084fff3057abc327f36350b9db8562305fdbf97f9c7e000a32",
-      "freshHash": "sha256:9b57df088596f2084fff3057abc327f36350b9db8562305fdbf97f9c7e000a32",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:0abb291c69191ab7e79e703d6e76925fcf48fc16d9e289c35a9334f969fbad5e",
-      "freshHash": "sha256:0abb291c69191ab7e79e703d6e76925fcf48fc16d9e289c35a9334f969fbad5e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:93e738692585a6b3eec3a1c154e29207c7d53bd90725bb5066a23feaa205e5bc",
-      "freshHash": "sha256:93e738692585a6b3eec3a1c154e29207c7d53bd90725bb5066a23feaa205e5bc",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:c5bcc2d00665afbc29dcef3d8272565327ec23c37736d54276ac3ef85dc18e23",
-      "freshHash": "sha256:c5bcc2d00665afbc29dcef3d8272565327ec23c37736d54276ac3ef85dc18e23",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -644,6 +600,101 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:67ee0b06026ea5e93e46c5e9ff7c856990b2c707907828850e06db03e089ee48",
+      "checklist": "sha256:c817744e9a52ee8908c7ddc7dea1e8a556ea51207026b14bb1e36d60fa6c7b03",
+      "images": {
+        "clinical": "sha256:b8f46027d483a01b18fa14dfaa39d80e1bdcd8a4925aafeb20d5485de20590ee",
+        "consulting": "sha256:480f58bf193490a64067c2652de9dc062c571a501dd00dc292ffad87bc4f043f",
+        "editorial": "sha256:9b57df088596f2084fff3057abc327f36350b9db8562305fdbf97f9c7e000a32",
+        "midnight": "sha256:0abb291c69191ab7e79e703d6e76925fcf48fc16d9e289c35a9334f969fbad5e",
+        "neutral": "sha256:93e738692585a6b3eec3a1c154e29207c7d53bd90725bb5066a23feaa205e5bc",
+        "technical": "sha256:c5bcc2d00665afbc29dcef3d8272565327ec23c37736d54276ac3ef85dc18e23"
+      },
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars appear, so the rule does not apply."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars on this slide, so it does not apply."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars appear, so it does not apply."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars, so it does not apply."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars, so it does not apply."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars, so it does not apply."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:b8f46027d483a01b18fa14dfaa39d80e1bdcd8a4925aafeb20d5485de20590ee",
+      "freshHash": "sha256:b8f46027d483a01b18fa14dfaa39d80e1bdcd8a4925aafeb20d5485de20590ee",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:7aaaf8475516606f03ba4b12523fd98fdd3ec26b6f412ba70c412fdfbb8d45d5",
+      "freshHash": "sha256:480f58bf193490a64067c2652de9dc062c571a501dd00dc292ffad87bc4f043f",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00028935185185185184,
+      "maxChannelDelta": 11
+    },
+    "editorial": {
+      "judgedHash": "sha256:6304d108d5352049e4c8a8b21924933e97858c5fc6ff8cd66d542d1d21425dca",
+      "freshHash": "sha256:9b57df088596f2084fff3057abc327f36350b9db8562305fdbf97f9c7e000a32",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 11
+    },
+    "midnight": {
+      "judgedHash": "sha256:0abb291c69191ab7e79e703d6e76925fcf48fc16d9e289c35a9334f969fbad5e",
+      "freshHash": "sha256:0abb291c69191ab7e79e703d6e76925fcf48fc16d9e289c35a9334f969fbad5e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:93e738692585a6b3eec3a1c154e29207c7d53bd90725bb5066a23feaa205e5bc",
+      "freshHash": "sha256:93e738692585a6b3eec3a1c154e29207c7d53bd90725bb5066a23feaa205e5bc",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:c5bcc2d00665afbc29dcef3d8272565327ec23c37736d54276ac3ef85dc18e23",
+      "freshHash": "sha256:c5bcc2d00665afbc29dcef3d8272565327ec23c37736d54276ac3ef85dc18e23",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

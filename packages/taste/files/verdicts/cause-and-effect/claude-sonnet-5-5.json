@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:28ad631dc5cea347bab8973083dff778a685266bcd5087bb064ec8523832febf",
+    "consulting": "sha256:4451789cda2b7b3aaf6e8fd93798e73cf08fb99e89f9ac9929d0c5cd0c560a12",
+    "editorial": "sha256:df8265097610dcb59fbc50b6f4e52eb84957151fc25584e96c6f8251f60db27e",
+    "midnight": "sha256:0aff059b06439c484f9fe3382ca8cf77c91b496ffcfd67f2aeff59914bc2f01b",
+    "neutral": "sha256:72ba668d83d252dc36a51ac273442031e916f6601dbd14c838905f85d0568a86",
+    "technical": "sha256:fdb09f9e71309a5bcf9cb8ad099d29c70acbc3f1293c6237da2a800571dc729b"
+  },
   "answers": {
     "clinical": {
       "cause-one-effect": {
@@ -33,14 +41,6 @@
         "answer": "yes",
         "evidence": "Every cause has a source line such as 'HR records: 31% of drivers left in Q3' or 'Scanner logs: nine hours of downtime a week'."
       },
-      "cause-presumed-marked": {
-        "answer": "yes",
-        "evidence": "No cause is assumed; all five cite a record, so no dashed question-mark node is needed and none is drawn."
-      },
-      "cause-grouped-above-five": {
-        "answer": "n/a",
-        "evidence": "Exactly five causes, not more than five, so grouping is not required."
-      },
       "cause-not-a-missing-thing": {
         "answer": "yes",
         "evidence": "Nodes are conditions like 'Orders outgrew the depots'; the effect is a measured rise, not an absence."
@@ -48,6 +48,14 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark slate text on pale grey cards and dark navy on light blue are clearly high contrast; the dimmed cards' slate text is still readable."
+      },
+      "cause-grouped-above-five": {
+        "answer": "n/a",
+        "evidence": "Exactly five evidenced causes are stacked flat into the 'Late deliveries rose' box; with five rather than more than five, no grouping is required."
+      },
+      "cause-presumed-marked": {
+        "answer": "n/a",
+        "evidence": "All five causes cite a source ('HR records: 31% of drivers left in Q3', 'Scanner logs: nine hours of downtime'); none is assumed, and no dashed box or question mark appears."
       }
     },
     "consulting": {
@@ -75,14 +83,6 @@
         "answer": "yes",
         "evidence": "Each card gives a source and figure, for example 'Order logs: 14,200 orders a day in August for 11,000 of capacity'."
       },
-      "cause-presumed-marked": {
-        "answer": "yes",
-        "evidence": "All five causes are evidenced; no assumed cause, so no dashed node is drawn."
-      },
-      "cause-grouped-above-five": {
-        "answer": "n/a",
-        "evidence": "Five causes only, grouping applies above five."
-      },
       "cause-not-a-missing-thing": {
         "answer": "yes",
         "evidence": "Every node is a cause (turnover, carriers leaving, capacity, scanners, storms); effect is a measured rise."
@@ -90,6 +90,14 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Black on light grey and near-black navy on periwinkle are strong; dimmed mid-grey text on light grey is still readable."
+      },
+      "cause-presumed-marked": {
+        "answer": "n/a",
+        "evidence": "Each grey cause card carries evidence such as 'Order logs: 14,200 orders a day in August for 11,000 of capacity'; none is presumed, no dashed outline or question mark."
+      },
+      "cause-grouped-above-five": {
+        "answer": "n/a",
+        "evidence": "Exactly five causes (Driver turnover, Carriers, Orders outgrew depots, Leeds scanners, Storms) are listed, not more than five, so grouping under categories is not required."
       }
     },
     "editorial": {
@@ -117,14 +125,6 @@
         "answer": "yes",
         "evidence": "Each cause is followed by a named source and figure, e.g. 'Highways agency: main routes shut on 12 days in September'."
       },
-      "cause-presumed-marked": {
-        "answer": "yes",
-        "evidence": "No assumed causes; all five cite records, nothing dashed."
-      },
-      "cause-grouped-above-five": {
-        "answer": "n/a",
-        "evidence": "Only five causes."
-      },
       "cause-not-a-missing-thing": {
         "answer": "yes",
         "evidence": "Nodes are conditions, effect is a measured rise in late deliveries."
@@ -132,6 +132,14 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark text on beige and on terracotta is strong; the faded brown-grey text on beige is the dimmest but still readable."
+      },
+      "cause-presumed-marked": {
+        "answer": "n/a",
+        "evidence": "Cream slide whose five beige cause cards all name a source (Contract register, Order logs, Highways agency); no cause is assumed or drawn dashed."
+      },
+      "cause-grouped-above-five": {
+        "answer": "n/a",
+        "evidence": "Five causes feed the terracotta effect box; with five rather than more than five, no category grouping is needed."
       }
     },
     "midnight": {
@@ -159,14 +167,6 @@
         "answer": "yes",
         "evidence": "Each card cites a source and number, e.g. 'Contract register: both carrier contracts ended on 30 June'."
       },
-      "cause-presumed-marked": {
-        "answer": "yes",
-        "evidence": "No assumed cause; all evidenced, none dashed."
-      },
-      "cause-grouped-above-five": {
-        "answer": "n/a",
-        "evidence": "Five causes, not above five."
-      },
       "cause-not-a-missing-thing": {
         "answer": "yes",
         "evidence": "All nodes are causes; effect is a measured rise."
@@ -174,6 +174,14 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "White on dark navy and white on mid blue are high contrast; dimmed grey on navy is lower but clearly readable."
+      },
+      "cause-presumed-marked": {
+        "answer": "n/a",
+        "evidence": "Dark cards each carry an evidence line, such as 'Scanner logs: nine hours of downtime a week from July'; no assumed cause, no dashed outline or question mark."
+      },
+      "cause-grouped-above-five": {
+        "answer": "n/a",
+        "evidence": "Only five causes bracket into the blue effect box, so the more-than-five condition is absent."
       }
     },
     "neutral": {
@@ -201,14 +209,6 @@
         "answer": "yes",
         "evidence": "Each cause names a source and figure, e.g. 'Scanner logs: nine hours of downtime a week from July'."
       },
-      "cause-presumed-marked": {
-        "answer": "yes",
-        "evidence": "No assumed cause; each has evidence, so nothing is dashed."
-      },
-      "cause-grouped-above-five": {
-        "answer": "n/a",
-        "evidence": "Only five causes."
-      },
       "cause-not-a-missing-thing": {
         "answer": "yes",
         "evidence": "Nodes are concrete causes; effect is a measured rise."
@@ -216,6 +216,14 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Black on pale grey and near-black on periwinkle; grey dimmed text on pale grey remains readable."
+      },
+      "cause-presumed-marked": {
+        "answer": "n/a",
+        "evidence": "All five causes (driver turnover, carrier exit, depot capacity, scanner failures, storms) cite a source line such as 'Scanner logs: nine hours of downtime'; none is assumed, and no dashed or question-marked box appears."
+      },
+      "cause-grouped-above-five": {
+        "answer": "n/a",
+        "evidence": "Five evidenced causes sit in one flat stack on the left; the count is five, not more than five."
       }
     },
     "technical": {
@@ -243,14 +251,6 @@
         "answer": "yes",
         "evidence": "Every cause gives a source and number, e.g. 'HR records: 31% of drivers left in Q3, against 22% a year before'."
       },
-      "cause-presumed-marked": {
-        "answer": "yes",
-        "evidence": "All five are evidenced; no assumed cause, none dashed."
-      },
-      "cause-grouped-above-five": {
-        "answer": "n/a",
-        "evidence": "Five causes, grouping applies above five."
-      },
       "cause-not-a-missing-thing": {
         "answer": "yes",
         "evidence": "All nodes are causes; effect is a measured rise."
@@ -258,59 +258,15 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black on pale cards and navy on blue are strong; slate dimmed text is lighter but legible."
+      },
+      "cause-presumed-marked": {
+        "answer": "n/a",
+        "evidence": "All five cause cards state evidence in a second line; none is marked with a dashed border or question mark because none is presumed."
+      },
+      "cause-grouped-above-five": {
+        "answer": "n/a",
+        "evidence": "The slide lists five flat causes, which is not more than five."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:28ad631dc5cea347bab8973083dff778a685266bcd5087bb064ec8523832febf",
-    "consulting": "sha256:4451789cda2b7b3aaf6e8fd93798e73cf08fb99e89f9ac9929d0c5cd0c560a12",
-    "editorial": "sha256:df8265097610dcb59fbc50b6f4e52eb84957151fc25584e96c6f8251f60db27e",
-    "midnight": "sha256:0aff059b06439c484f9fe3382ca8cf77c91b496ffcfd67f2aeff59914bc2f01b",
-    "neutral": "sha256:72ba668d83d252dc36a51ac273442031e916f6601dbd14c838905f85d0568a86",
-    "technical": "sha256:fdb09f9e71309a5bcf9cb8ad099d29c70acbc3f1293c6237da2a800571dc729b"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:28ad631dc5cea347bab8973083dff778a685266bcd5087bb064ec8523832febf",
-      "freshHash": "sha256:28ad631dc5cea347bab8973083dff778a685266bcd5087bb064ec8523832febf",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:4451789cda2b7b3aaf6e8fd93798e73cf08fb99e89f9ac9929d0c5cd0c560a12",
-      "freshHash": "sha256:4451789cda2b7b3aaf6e8fd93798e73cf08fb99e89f9ac9929d0c5cd0c560a12",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:df8265097610dcb59fbc50b6f4e52eb84957151fc25584e96c6f8251f60db27e",
-      "freshHash": "sha256:df8265097610dcb59fbc50b6f4e52eb84957151fc25584e96c6f8251f60db27e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:0aff059b06439c484f9fe3382ca8cf77c91b496ffcfd67f2aeff59914bc2f01b",
-      "freshHash": "sha256:0aff059b06439c484f9fe3382ca8cf77c91b496ffcfd67f2aeff59914bc2f01b",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:72ba668d83d252dc36a51ac273442031e916f6601dbd14c838905f85d0568a86",
-      "freshHash": "sha256:72ba668d83d252dc36a51ac273442031e916f6601dbd14c838905f85d0568a86",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:fdb09f9e71309a5bcf9cb8ad099d29c70acbc3f1293c6237da2a800571dc729b",
-      "freshHash": "sha256:fdb09f9e71309a5bcf9cb8ad099d29c70acbc3f1293c6237da2a800571dc729b",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -428,6 +384,167 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:48ddfd07bc887aa1144fced6f2f2e41acb8a586b536e8c9d8af22028c1c1c1d3",
+      "checklist": "sha256:e2930b7a7046c120bf313650a838fb1a431a74001b61b936ed60085c8179dd8d",
+      "images": {
+        "clinical": "sha256:28ad631dc5cea347bab8973083dff778a685266bcd5087bb064ec8523832febf",
+        "consulting": "sha256:4451789cda2b7b3aaf6e8fd93798e73cf08fb99e89f9ac9929d0c5cd0c560a12",
+        "editorial": "sha256:df8265097610dcb59fbc50b6f4e52eb84957151fc25584e96c6f8251f60db27e",
+        "midnight": "sha256:0aff059b06439c484f9fe3382ca8cf77c91b496ffcfd67f2aeff59914bc2f01b",
+        "neutral": "sha256:72ba668d83d252dc36a51ac273442031e916f6601dbd14c838905f85d0568a86",
+        "technical": "sha256:fdb09f9e71309a5bcf9cb8ad099d29c70acbc3f1293c6237da2a800571dc729b"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "neutral": {
+          "cause-presumed-marked": {
+            "answer": "yes",
+            "evidence": "No assumed cause; each has evidence, so nothing is dashed."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "neutral",
+          "rule": "cause-presumed-marked",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:48ddfd07bc887aa1144fced6f2f2e41acb8a586b536e8c9d8af22028c1c1c1d3",
+      "checklist": "sha256:e2930b7a7046c120bf313650a838fb1a431a74001b61b936ed60085c8179dd8d",
+      "images": {
+        "clinical": "sha256:28ad631dc5cea347bab8973083dff778a685266bcd5087bb064ec8523832febf",
+        "consulting": "sha256:4451789cda2b7b3aaf6e8fd93798e73cf08fb99e89f9ac9929d0c5cd0c560a12",
+        "editorial": "sha256:df8265097610dcb59fbc50b6f4e52eb84957151fc25584e96c6f8251f60db27e",
+        "midnight": "sha256:0aff059b06439c484f9fe3382ca8cf77c91b496ffcfd67f2aeff59914bc2f01b",
+        "neutral": "sha256:72ba668d83d252dc36a51ac273442031e916f6601dbd14c838905f85d0568a86",
+        "technical": "sha256:fdb09f9e71309a5bcf9cb8ad099d29c70acbc3f1293c6237da2a800571dc729b"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "cause-grouped-above-five": {
+            "answer": "n/a",
+            "evidence": "Exactly five causes, not more than five, so grouping is not required."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:48ddfd07bc887aa1144fced6f2f2e41acb8a586b536e8c9d8af22028c1c1c1d3",
+      "checklist": "sha256:e2930b7a7046c120bf313650a838fb1a431a74001b61b936ed60085c8179dd8d",
+      "images": {
+        "clinical": "sha256:28ad631dc5cea347bab8973083dff778a685266bcd5087bb064ec8523832febf",
+        "consulting": "sha256:4451789cda2b7b3aaf6e8fd93798e73cf08fb99e89f9ac9929d0c5cd0c560a12",
+        "editorial": "sha256:df8265097610dcb59fbc50b6f4e52eb84957151fc25584e96c6f8251f60db27e",
+        "midnight": "sha256:0aff059b06439c484f9fe3382ca8cf77c91b496ffcfd67f2aeff59914bc2f01b",
+        "neutral": "sha256:72ba668d83d252dc36a51ac273442031e916f6601dbd14c838905f85d0568a86",
+        "technical": "sha256:fdb09f9e71309a5bcf9cb8ad099d29c70acbc3f1293c6237da2a800571dc729b"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "cause-presumed-marked": {
+            "answer": "yes",
+            "evidence": "No cause is assumed; all five cite a record, so no dashed question-mark node is needed and none is drawn."
+          }
+        },
+        "consulting": {
+          "cause-presumed-marked": {
+            "answer": "yes",
+            "evidence": "All five causes are evidenced; no assumed cause, so no dashed node is drawn."
+          },
+          "cause-grouped-above-five": {
+            "answer": "n/a",
+            "evidence": "Five causes only, grouping applies above five."
+          }
+        },
+        "editorial": {
+          "cause-presumed-marked": {
+            "answer": "yes",
+            "evidence": "No assumed causes; all five cite records, nothing dashed."
+          },
+          "cause-grouped-above-five": {
+            "answer": "n/a",
+            "evidence": "Only five causes."
+          }
+        },
+        "midnight": {
+          "cause-presumed-marked": {
+            "answer": "yes",
+            "evidence": "No assumed cause; all evidenced, none dashed."
+          },
+          "cause-grouped-above-five": {
+            "answer": "n/a",
+            "evidence": "Five causes, not above five."
+          }
+        },
+        "neutral": {
+          "cause-grouped-above-five": {
+            "answer": "n/a",
+            "evidence": "Only five causes."
+          }
+        },
+        "technical": {
+          "cause-presumed-marked": {
+            "answer": "yes",
+            "evidence": "All five are evidenced; no assumed cause, none dashed."
+          },
+          "cause-grouped-above-five": {
+            "answer": "n/a",
+            "evidence": "Five causes, grouping applies above five."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:28ad631dc5cea347bab8973083dff778a685266bcd5087bb064ec8523832febf",
+      "freshHash": "sha256:28ad631dc5cea347bab8973083dff778a685266bcd5087bb064ec8523832febf",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:4451789cda2b7b3aaf6e8fd93798e73cf08fb99e89f9ac9929d0c5cd0c560a12",
+      "freshHash": "sha256:4451789cda2b7b3aaf6e8fd93798e73cf08fb99e89f9ac9929d0c5cd0c560a12",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:df8265097610dcb59fbc50b6f4e52eb84957151fc25584e96c6f8251f60db27e",
+      "freshHash": "sha256:df8265097610dcb59fbc50b6f4e52eb84957151fc25584e96c6f8251f60db27e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:0aff059b06439c484f9fe3382ca8cf77c91b496ffcfd67f2aeff59914bc2f01b",
+      "freshHash": "sha256:0aff059b06439c484f9fe3382ca8cf77c91b496ffcfd67f2aeff59914bc2f01b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:72ba668d83d252dc36a51ac273442031e916f6601dbd14c838905f85d0568a86",
+      "freshHash": "sha256:72ba668d83d252dc36a51ac273442031e916f6601dbd14c838905f85d0568a86",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:fdb09f9e71309a5bcf9cb8ad099d29c70acbc3f1293c6237da2a800571dc729b",
+      "freshHash": "sha256:fdb09f9e71309a5bcf9cb8ad099d29c70acbc3f1293c6237da2a800571dc729b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

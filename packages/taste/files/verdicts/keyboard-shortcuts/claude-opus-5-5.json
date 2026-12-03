@@ -1,0 +1,529 @@
+{
+  "block": "keyboard-shortcuts",
+  "definition": "sha256:8e99429cc24d1dc2189302b9df9f91bc0cb30321d76d616c99854f8e5068bdd7",
+  "checklist": "sha256:403ae07773ef60c94e849fbc4d2d6b7a91ae285df72e1913eeb2f1619aed20e5",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:8ea4d99b136bf06a3dfd9eba3a7005366bb411024de3fc3de53c2af5708c52a0",
+    "consulting": "sha256:76ba67fea58b4145632e2a0a214b1b6cea15f9c42b0a50fdaad32890ea3d7f57",
+    "editorial": "sha256:24488c0356c06fc5c69b1dbed32806acf4a8e61e3018551c493d684da2a63f68",
+    "midnight": "sha256:e006ca4a5effc28ca888d748b1cc70ac889a75b2f95834f1082eadc4a6aad6d6",
+    "neutral": "sha256:8b047a635c95e609623a3e6938020091c1ca82c438e2bc7a267a4c9cae7eac78",
+    "technical": "sha256:7aa5c49c0fa98dcfd19044d0c24bb325d306820be9c02e6187b6763389947ad7"
+  },
+  "answers": {
+    "clinical": {
+      "shortcuts-few": {
+        "answer": "yes",
+        "evidence": "Four groups (Edit, Move and select, Format, Formulas) each hold exactly three shortcuts."
+      },
+      "shortcuts-grouped": {
+        "answer": "yes",
+        "evidence": "Short bold dark headings 'Edit', 'Move and select', 'Format', 'Formulas' name tasks and sit above their three rows in a 2x2 layout."
+      },
+      "shortcuts-action-named": {
+        "answer": "yes",
+        "evidence": "Actions read on their own: 'Edit the active cell', 'Go to the next sheet', 'Recalculate all workbooks', 'Apply the number format'."
+      },
+      "shortcuts-modifier-order": {
+        "answer": "yes",
+        "evidence": "Modifiers lead in Windows order with the main key last: Ctrl Alt V, Ctrl Shift !, Ctrl Page down, Alt =."
+      },
+      "shortcuts-key-names": {
+        "answer": "yes",
+        "evidence": "Keys are keyboard names with initial capitals: Ctrl, Alt, Shift, Spacebar, End, Page down, F2, F4, F9."
+      },
+      "shortcuts-together-or-in-turn": {
+        "answer": "yes",
+        "evidence": "Simultaneous keys are adjacent caps (Ctrl D); the one sequence shows 'Alt H then A then C' with grey 'then' between steps, the same convention throughout."
+      },
+      "shortcuts-one-platform": {
+        "answer": "yes",
+        "evidence": "All keys are Windows keys (Ctrl, Alt, Shift); no Command or Option appear."
+      },
+      "shortcuts-keys-aligned": {
+        "answer": "yes",
+        "evidence": "Each row puts the action at left and its caps right-aligned to the column edge (x about 911 and 1799) on one line, above a thin grey rule."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black headings 'Edit' and 'Formulas' on white have very high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each semibold action label shares a row and divider line with its keycaps, e.g. 'Fill down' with Ctrl D."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Action labels reuse the plain terms of their headings, e.g. 'Edit the active cell' under Edit and 'Open Format Cells' under Format."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the slide shows rows of action text with bordered keycaps and thin grey divider rules."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate action labels on white are strong; the grey 'then' connectors are a medium grey that still reads clearly."
+      },
+      "keycap-one-key": {
+        "answer": "yes",
+        "evidence": "Ctrl, Alt and V are three separate caps; 'Page down' is one cap for one key."
+      },
+      "keycap-same-height": {
+        "answer": "yes",
+        "evidence": "The wide 'Spacebar' and 'Page down' caps are the same height as the 'D' and '1' caps."
+      },
+      "keycap-square": {
+        "answer": "yes",
+        "evidence": "Single-character caps D, V, 1, !, =, H, A, C are about as wide as tall, near-square boxes."
+      },
+      "keycap-centred": {
+        "answer": "yes",
+        "evidence": "Key names sit centred in their caps, e.g. 'F2' and '=' in the middle of their rounded boxes."
+      },
+      "keycap-reads-as-key": {
+        "answer": "yes",
+        "evidence": "Caps have a pale grey-blue fill and a dark slate outline that stands out sharply from the white slide."
+      }
+    },
+    "consulting": {
+      "shortcuts-few": {
+        "answer": "yes",
+        "evidence": "Three shortcuts sit under each of the four headings, twelve in total."
+      },
+      "shortcuts-grouped": {
+        "answer": "yes",
+        "evidence": "Large heavy navy headings 'Edit', 'Move and select', 'Format', 'Formulas' head the four task groups."
+      },
+      "shortcuts-action-named": {
+        "answer": "yes",
+        "evidence": "Each action is self-explanatory, e.g. 'Select the column', 'Insert a sum', 'Center the contents'."
+      },
+      "shortcuts-modifier-order": {
+        "answer": "yes",
+        "evidence": "Ctrl precedes Alt and Shift (Ctrl Alt V, Ctrl Shift !) and every main key comes last."
+      },
+      "shortcuts-key-names": {
+        "answer": "yes",
+        "evidence": "Caps read Ctrl, Alt, Shift, Spacebar, End, Page down, F2, F4, F9, all capitalised as on the keyboard."
+      },
+      "shortcuts-together-or-in-turn": {
+        "answer": "yes",
+        "evidence": "Chords are caps placed side by side; the sequence 'Alt H then A then C' uses a light grey 'then' between steps, consistent across rows."
+      },
+      "shortcuts-one-platform": {
+        "answer": "yes",
+        "evidence": "Only Windows modifiers Ctrl, Alt and Shift are used."
+      },
+      "shortcuts-keys-aligned": {
+        "answer": "yes",
+        "evidence": "Every row keeps action and keys on one line with caps flush right in each column, e.g. F2, D, V and C caps all end at the same edge."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Very dark navy headings set larger and heavier than the rows, on white, read with high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each navy action label shares its row and grey rule with its caps, e.g. 'Go to the last cell' with Ctrl End."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use plain spreadsheet words matching the headings, such as 'Open Paste Special' under Edit and 'Cycle reference types' under Formulas."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is a 2x2 shortcut list with grey-outlined keycaps and rule lines."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy action labels on white are strong; the 'then' connectors are a lighter grey but still legible at the row's text size."
+      },
+      "keycap-one-key": {
+        "answer": "yes",
+        "evidence": "Ctrl, Shift and ! are three caps; each cap holds a single key."
+      },
+      "keycap-same-height": {
+        "answer": "yes",
+        "evidence": "The 'Page down' cap matches the height of the narrow '!' and 'F9' caps."
+      },
+      "keycap-square": {
+        "answer": "yes",
+        "evidence": "Single-character caps such as D, 1, = and C are roughly square, as wide as they are tall."
+      },
+      "keycap-centred": {
+        "answer": "yes",
+        "evidence": "Names like 'Spacebar' and '!' are centred within their light grey caps."
+      },
+      "keycap-reads-as-key": {
+        "answer": "yes",
+        "evidence": "Caps have a very light grey fill with a mid-grey outline that is clearly visible against the white slide."
+      },
+      "keycap-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy key names on the very light grey cap fill are high contrast."
+      }
+    },
+    "editorial": {
+      "shortcuts-few": {
+        "answer": "yes",
+        "evidence": "Each of the four groups on the cream slide lists three shortcuts."
+      },
+      "shortcuts-grouped": {
+        "answer": "yes",
+        "evidence": "Bold dark brown-black headings 'Edit', 'Move and select', 'Format', 'Formulas' name each task group."
+      },
+      "shortcuts-action-named": {
+        "answer": "yes",
+        "evidence": "Actions are plain and standalone, e.g. 'Fill down', 'Go to the next sheet', 'Recalculate all workbooks'."
+      },
+      "shortcuts-modifier-order": {
+        "answer": "yes",
+        "evidence": "Ctrl Alt V and Ctrl Shift ! keep Ctrl, Alt, Shift order with the main key last; Alt = and Alt H lead with the modifier."
+      },
+      "shortcuts-key-names": {
+        "answer": "yes",
+        "evidence": "Key names are Ctrl, Alt, Shift, Spacebar, End, Page down, F2, F4, F9, capitalised as printed on keys."
+      },
+      "shortcuts-together-or-in-turn": {
+        "answer": "yes",
+        "evidence": "Pressed-together keys are adjacent caps; 'Alt H then A then C' separates the steps with warm grey 'then', applied the same way throughout."
+      },
+      "shortcuts-one-platform": {
+        "answer": "yes",
+        "evidence": "All shortcuts use Windows keys Ctrl, Alt, Shift; no Mac keys appear."
+      },
+      "shortcuts-keys-aligned": {
+        "answer": "yes",
+        "evidence": "Rows hold the action left and the beige caps right-aligned to the same edge, each on one line above a thin warm rule."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black headings on the cream background have strong contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each action label sits on the same row as its caps, e.g. 'Insert a sum' beside Alt =."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels match their headings in plain words: 'Apply the number format' under Format, 'Select the column' under Move and select."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: rows of action text with beige keycaps on a cream page."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark action labels on cream are strong; the warm grey-brown 'then' connectors remain readable."
+      },
+      "keycap-one-key": {
+        "answer": "yes",
+        "evidence": "Each beige cap holds one key: Ctrl, Alt and V are three caps for Open Paste Special."
+      },
+      "keycap-same-height": {
+        "answer": "yes",
+        "evidence": "The long 'Spacebar' and 'Page down' caps are as tall as the 'D' and 'F2' caps."
+      },
+      "keycap-square": {
+        "answer": "yes",
+        "evidence": "Single-character caps D, V, 1, !, =, H, A, C are near-square, at least as wide as tall."
+      },
+      "keycap-centred": {
+        "answer": "yes",
+        "evidence": "Key names are centred in the beige caps, e.g. 'End' and 'F4'."
+      },
+      "keycap-reads-as-key": {
+        "answer": "yes",
+        "evidence": "Caps have a beige fill with a dark brown-grey outline that stands out clearly from the cream slide."
+      }
+    },
+    "midnight": {
+      "shortcuts-few": {
+        "answer": "yes",
+        "evidence": "The dark slide shows four groups with three shortcuts each."
+      },
+      "shortcuts-grouped": {
+        "answer": "yes",
+        "evidence": "White bold headings 'Edit', 'Move and select', 'Format', 'Formulas' name each task group."
+      },
+      "shortcuts-action-named": {
+        "answer": "yes",
+        "evidence": "White action labels read on their own, e.g. 'Open Paste Special', 'Cycle reference types', 'Go to the last cell'."
+      },
+      "shortcuts-modifier-order": {
+        "answer": "yes",
+        "evidence": "Ctrl Alt V, Ctrl Shift !, Ctrl Spacebar: modifiers first in Windows order and the main key last."
+      },
+      "shortcuts-key-names": {
+        "answer": "yes",
+        "evidence": "Keys are named Ctrl, Alt, Shift, Spacebar, End, Page down, F2, F4, F9 with initial capitals."
+      },
+      "shortcuts-together-or-in-turn": {
+        "answer": "yes",
+        "evidence": "Chords are adjacent outlined caps; the sequence 'Alt H then A then C' uses muted grey-blue 'then', consistently."
+      },
+      "shortcuts-one-platform": {
+        "answer": "yes",
+        "evidence": "Only Ctrl, Alt and Shift modifiers appear; all Windows."
+      },
+      "shortcuts-keys-aligned": {
+        "answer": "yes",
+        "evidence": "Each row keeps the white action left and outlined caps flush right on one line, above a faint dark divider."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White bold headings on near-black navy have very high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "White action labels share each row with their caps, e.g. 'Center the contents' with Alt H then A then C."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use plain words matching headings, e.g. 'Insert a sum' under Formulas."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: rows of white text with outlined keycaps on a navy background."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White labels on navy are high contrast; the grey-blue 'then' connectors are lighter but readable against the dark field."
+      },
+      "keycap-one-key": {
+        "answer": "yes",
+        "evidence": "Ctrl, Alt, V appear as three separate outlined caps; 'Page down' is one cap."
+      },
+      "keycap-same-height": {
+        "answer": "yes",
+        "evidence": "All outlined caps, from '1' to 'Page down', share one height."
+      },
+      "keycap-square": {
+        "answer": "yes",
+        "evidence": "Single-character caps such as D, !, = and C are near-square outlines."
+      },
+      "keycap-centred": {
+        "answer": "yes",
+        "evidence": "White key names sit centred in the outlined caps, e.g. 'F9' and 'H'."
+      },
+      "keycap-reads-as-key": {
+        "answer": "yes",
+        "evidence": "Cap fill matches the navy slide, but a light slate-grey outline gives the edge strong contrast so each reads as a key."
+      },
+      "keycap-contrast": {
+        "answer": "yes",
+        "evidence": "White key names on the dark navy cap fill are very high contrast."
+      }
+    },
+    "neutral": {
+      "shortcuts-few": {
+        "answer": "yes",
+        "evidence": "Four groups of three shortcuts each on a plain white slide."
+      },
+      "shortcuts-grouped": {
+        "answer": "yes",
+        "evidence": "Black bold headings in an Inter-like sans, 'Edit', 'Move and select', 'Format', 'Formulas', name the task groups."
+      },
+      "shortcuts-action-named": {
+        "answer": "yes",
+        "evidence": "Actions are clear alone, e.g. 'Open Format Cells', 'Go to the next sheet', 'Edit the active cell'."
+      },
+      "shortcuts-modifier-order": {
+        "answer": "yes",
+        "evidence": "Ctrl Alt V and Ctrl Shift ! follow Ctrl, Alt, Shift order, main key last."
+      },
+      "shortcuts-key-names": {
+        "answer": "yes",
+        "evidence": "Ctrl, Alt, Shift, Spacebar, End, Page down, F2, F4, F9 are spelled and capitalised as on the keyboard."
+      },
+      "shortcuts-together-or-in-turn": {
+        "answer": "yes",
+        "evidence": "Adjacent caps mean together; 'Alt H then A then C' puts grey 'then' between steps, the same in all rows."
+      },
+      "shortcuts-one-platform": {
+        "answer": "yes",
+        "evidence": "All keys are Windows keys; no Command or Option."
+      },
+      "shortcuts-keys-aligned": {
+        "answer": "yes",
+        "evidence": "Caps are flush right to the column edge on each single-line row, e.g. F4 and F9 caps stacked in line."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold headings on white have maximum contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Black action labels share a row and rule line with their caps, e.g. 'Select the column' with Ctrl Spacebar."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use the headings' plain terms, e.g. 'Edit the active cell' under Edit."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a white slide of shortcut rows with light grey keycaps and thin rules."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black action labels on white are strong; grey 'then' connectors are medium grey and readable."
+      },
+      "keycap-one-key": {
+        "answer": "yes",
+        "evidence": "Every cap holds one key: Ctrl, Shift, ! are three caps for Apply the number format."
+      },
+      "keycap-same-height": {
+        "answer": "yes",
+        "evidence": "'Spacebar' and 'Page down' caps are the same height as the '=' and 'D' caps."
+      },
+      "keycap-square": {
+        "answer": "yes",
+        "evidence": "Single-character caps D, V, 1, !, = are near-square, about as wide as tall."
+      },
+      "keycap-centred": {
+        "answer": "yes",
+        "evidence": "Key names sit in the centre of their caps, e.g. 'Alt' and 'F2'."
+      },
+      "keycap-reads-as-key": {
+        "answer": "yes",
+        "evidence": "Caps have a very light grey fill with a dark grey outline, clearly distinct from the white slide."
+      },
+      "keycap-contrast": {
+        "answer": "yes",
+        "evidence": "Black key names on the very light grey fill are high contrast."
+      }
+    },
+    "technical": {
+      "shortcuts-few": {
+        "answer": "yes",
+        "evidence": "Three shortcuts under each of four headings on a pale blue-white slide."
+      },
+      "shortcuts-grouped": {
+        "answer": "yes",
+        "evidence": "Dark navy bold headings in a wide geometric sans, 'Edit', 'Move and select', 'Format', 'Formulas', name the tasks."
+      },
+      "shortcuts-action-named": {
+        "answer": "yes",
+        "evidence": "Each action is clear alone, e.g. 'Recalculate all workbooks', 'Fill down', 'Select the column'."
+      },
+      "shortcuts-modifier-order": {
+        "answer": "yes",
+        "evidence": "Modifiers come first in Ctrl, Alt, Shift order (Ctrl Alt V, Ctrl Shift !) and the main key last."
+      },
+      "shortcuts-key-names": {
+        "answer": "yes",
+        "evidence": "Caps read Ctrl, Alt, Shift, Spacebar, End, Page down, F2, F4, F9, capitalised as on the keyboard."
+      },
+      "shortcuts-together-or-in-turn": {
+        "answer": "yes",
+        "evidence": "Together keys are adjacent caps; the sequence 'Alt H then A then C' uses slate-blue 'then' between steps, consistently."
+      },
+      "shortcuts-one-platform": {
+        "answer": "yes",
+        "evidence": "Only Windows modifiers (Ctrl, Alt, Shift) are used."
+      },
+      "shortcuts-keys-aligned": {
+        "answer": "yes",
+        "evidence": "Each row holds action and caps on one line, caps right-aligned to the column edge so V, !, C line up on the left column."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy headings on the pale blue-white background have high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Navy action labels share each row with their caps, e.g. 'Go to the last cell' with Ctrl End."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels reuse heading terms in plain words, e.g. 'Apply the number format' under Format."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: rows of navy text with blue-grey keycaps on a pale blue page."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy labels on pale blue-white are strong; slate-blue 'then' connectors are readable."
+      },
+      "keycap-one-key": {
+        "answer": "yes",
+        "evidence": "Each cap holds one key; Ctrl Alt V shows three caps."
+      },
+      "keycap-same-height": {
+        "answer": "yes",
+        "evidence": "The 'Page down' and 'Spacebar' caps are the same height as the '1' and '=' caps."
+      },
+      "keycap-square": {
+        "answer": "yes",
+        "evidence": "Single-character caps D, V, 1, !, =, H, A, C are near-square boxes."
+      },
+      "keycap-centred": {
+        "answer": "yes",
+        "evidence": "Key names are centred in their caps, e.g. 'Shift' and 'F9'."
+      },
+      "keycap-reads-as-key": {
+        "answer": "yes",
+        "evidence": "Caps have a light blue-grey fill with a dark navy outline that stands out clearly from the pale page."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:8e99429cc24d1dc2189302b9df9f91bc0cb30321d76d616c99854f8e5068bdd7",
+      "checklist": "sha256:403ae07773ef60c94e849fbc4d2d6b7a91ae285df72e1913eeb2f1619aed20e5",
+      "images": {
+        "clinical": "sha256:8ea4d99b136bf06a3dfd9eba3a7005366bb411024de3fc3de53c2af5708c52a0",
+        "consulting": "sha256:76ba67fea58b4145632e2a0a214b1b6cea15f9c42b0a50fdaad32890ea3d7f57",
+        "editorial": "sha256:24488c0356c06fc5c69b1dbed32806acf4a8e61e3018551c493d684da2a63f68",
+        "midnight": "sha256:e006ca4a5effc28ca888d748b1cc70ac889a75b2f95834f1082eadc4a6aad6d6",
+        "neutral": "sha256:8b047a635c95e609623a3e6938020091c1ca82c438e2bc7a267a4c9cae7eac78",
+        "technical": "sha256:7aa5c49c0fa98dcfd19044d0c24bb325d306820be9c02e6187b6763389947ad7"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "keycap-square": {
+            "answer": "yes",
+            "evidence": "The single-character caps 'D', 'V', '1', '!' and 'C' are outlined squares as wide as they are tall, while 'Ctrl' and 'Spacebar' widen to fit their words."
+          }
+        },
+        "consulting": {
+          "keycap-square": {
+            "answer": "yes",
+            "evidence": "The grey-filled caps for 'H', 'A' and 'C' in 'Center the contents' and '=' in 'Insert a sum' look square, with width matching height, beside the wider 'Alt' and 'Shift' caps."
+          }
+        },
+        "editorial": {
+          "keycap-square": {
+            "answer": "yes",
+            "evidence": "The beige caps with brown outlines for 'D', 'V' and '!' are square, about as wide as the row height; the 'F2', 'F4' and 'F9' caps are slightly wider still."
+          }
+        },
+        "midnight": {
+          "keycap-square": {
+            "answer": "yes",
+            "evidence": "On navy, the outlined caps for 'V', '1', 'H' and '=' are square cells, none narrower than they are tall, set beside the wide 'Page down' and 'Spacebar' caps."
+          }
+        },
+        "neutral": {
+          "keycap-square": {
+            "answer": "yes",
+            "evidence": "The light grey caps with dark rounded borders for '1' in 'Open Format Cells' and 'A' in 'Center the contents' are as wide as they are tall, matching the other single-letter caps."
+          }
+        },
+        "technical": {
+          "keycap-square": {
+            "answer": "yes",
+            "evidence": "The pale blue caps with slate outlines for 'D', '!' and 'C' are square, and the '=' cap in 'Insert a sum' is the same square size beside the wider 'Alt' cap."
+          }
+        }
+      }
+    }
+  ]
+}

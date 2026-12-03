@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:eb650d6f820840be5e4354bede34d031e946120569e8e5117a3e5a866fc1a34f",
+    "consulting": "sha256:d148eb963cf3d9600d1273a01b2b6cf7512b1e8a55ca8d12932bc8680e2f42b0",
+    "editorial": "sha256:292ee642313ed07060e6912baf6cfe196047c4bb96484ace62ccbafafb9472c9",
+    "midnight": "sha256:61dd59fdad46ded3d725e1c36e3ad28c5cbed5a1f70f613d404ff9f7d227e5f2",
+    "neutral": "sha256:b17aa29821e06f434be1d65b8cb35422c38ad9c5233e292dad299ce1dac9e919",
+    "technical": "sha256:d582d5fbe0e473dc9fdd99d4021a59eec96985cbffc158af398fe2af8179096a"
+  },
   "answers": {
     "clinical": {
       "tc-parallel": {
@@ -113,13 +121,13 @@
         "answer": "yes",
         "evidence": "Three separate ideas, not a comparison grid."
       },
-      "tc-icons-all-or-none": {
-        "answer": "n/a",
-        "evidence": "No icons."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark brown-black bold headings on cream."
+      },
+      "tc-icons-all-or-none": {
+        "answer": "n/a",
+        "evidence": "Cream slide with three text columns; no icon in any column."
       }
     },
     "midnight": {
@@ -151,13 +159,13 @@
         "answer": "yes",
         "evidence": "Not a comparison across attributes."
       },
-      "tc-icons-all-or-none": {
-        "answer": "n/a",
-        "evidence": "No icons."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White headings on dark navy."
+      },
+      "tc-icons-all-or-none": {
+        "answer": "n/a",
+        "evidence": "Dark slide with three white-text columns; no icons."
       }
     },
     "neutral": {
@@ -177,10 +185,6 @@
         "answer": "yes",
         "evidence": "Headings bold against regular body."
       },
-      "tc-heading-statement": {
-        "answer": "yes",
-        "evidence": "Headings are statements."
-      },
       "tc-similar-length": {
         "answer": "yes",
         "evidence": "Each body is four lines."
@@ -189,13 +193,17 @@
         "answer": "yes",
         "evidence": "No comparison structure."
       },
-      "tc-icons-all-or-none": {
-        "answer": "n/a",
-        "evidence": "No icons used."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Black bold headings on white."
+      },
+      "tc-heading-statement": {
+        "answer": "yes",
+        "evidence": "The three column headings 'Online orders lead our growth', 'Delivery gets cheaper with volume' and 'Stores still close the sale' are statements, none a question."
+      },
+      "tc-icons-all-or-none": {
+        "answer": "n/a",
+        "evidence": "White slide, three columns of bold heading and paragraph; no icons."
       }
     },
     "technical": {
@@ -227,24 +235,78 @@
         "answer": "yes",
         "evidence": "No attribute-by-attribute comparison."
       },
-      "tc-icons-all-or-none": {
-        "answer": "n/a",
-        "evidence": "No icons."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy headings on near-white."
+      },
+      "tc-icons-all-or-none": {
+        "answer": "n/a",
+        "evidence": "Pale blue slide, three columns, no icons; the third column wraps to five lines."
       }
     }
   },
-  "images": {
-    "clinical": "sha256:eb650d6f820840be5e4354bede34d031e946120569e8e5117a3e5a866fc1a34f",
-    "consulting": "sha256:d148eb963cf3d9600d1273a01b2b6cf7512b1e8a55ca8d12932bc8680e2f42b0",
-    "editorial": "sha256:292ee642313ed07060e6912baf6cfe196047c4bb96484ace62ccbafafb9472c9",
-    "midnight": "sha256:61dd59fdad46ded3d725e1c36e3ad28c5cbed5a1f70f613d404ff9f7d227e5f2",
-    "neutral": "sha256:b17aa29821e06f434be1d65b8cb35422c38ad9c5233e292dad299ce1dac9e919",
-    "technical": "sha256:d582d5fbe0e473dc9fdd99d4021a59eec96985cbffc158af398fe2af8179096a"
-  },
+  "history": [
+    {
+      "definition": "sha256:bf6b420557ea167bbb509078137268f0a4775c6bdf248278f0dcd4bccf2531c1",
+      "checklist": "sha256:b8aa31537c0b6d8c21051b360e33b0818f6adbea139bea95441a4aa791b169e6",
+      "images": {
+        "clinical": "sha256:eb650d6f820840be5e4354bede34d031e946120569e8e5117a3e5a866fc1a34f",
+        "consulting": "sha256:d148eb963cf3d9600d1273a01b2b6cf7512b1e8a55ca8d12932bc8680e2f42b0",
+        "editorial": "sha256:292ee642313ed07060e6912baf6cfe196047c4bb96484ace62ccbafafb9472c9",
+        "midnight": "sha256:61dd59fdad46ded3d725e1c36e3ad28c5cbed5a1f70f613d404ff9f7d227e5f2",
+        "neutral": "sha256:b17aa29821e06f434be1d65b8cb35422c38ad9c5233e292dad299ce1dac9e919",
+        "technical": "sha256:d582d5fbe0e473dc9fdd99d4021a59eec96985cbffc158af398fe2af8179096a"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "neutral": {
+          "tc-heading-statement": {
+            "answer": "yes",
+            "evidence": "Headings are statements."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:bf6b420557ea167bbb509078137268f0a4775c6bdf248278f0dcd4bccf2531c1",
+      "checklist": "sha256:b8aa31537c0b6d8c21051b360e33b0818f6adbea139bea95441a4aa791b169e6",
+      "images": {
+        "clinical": "sha256:eb650d6f820840be5e4354bede34d031e946120569e8e5117a3e5a866fc1a34f",
+        "consulting": "sha256:d148eb963cf3d9600d1273a01b2b6cf7512b1e8a55ca8d12932bc8680e2f42b0",
+        "editorial": "sha256:292ee642313ed07060e6912baf6cfe196047c4bb96484ace62ccbafafb9472c9",
+        "midnight": "sha256:61dd59fdad46ded3d725e1c36e3ad28c5cbed5a1f70f613d404ff9f7d227e5f2",
+        "neutral": "sha256:b17aa29821e06f434be1d65b8cb35422c38ad9c5233e292dad299ce1dac9e919",
+        "technical": "sha256:d582d5fbe0e473dc9fdd99d4021a59eec96985cbffc158af398fe2af8179096a"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "tc-icons-all-or-none": {
+            "answer": "n/a",
+            "evidence": "No icons."
+          }
+        },
+        "midnight": {
+          "tc-icons-all-or-none": {
+            "answer": "n/a",
+            "evidence": "No icons."
+          }
+        },
+        "neutral": {
+          "tc-icons-all-or-none": {
+            "answer": "n/a",
+            "evidence": "No icons used."
+          }
+        },
+        "technical": {
+          "tc-icons-all-or-none": {
+            "answer": "n/a",
+            "evidence": "No icons."
+          }
+        }
+      }
+    }
+  ],
   "imageDiffs": {
     "clinical": {
       "judgedHash": "sha256:eb650d6f820840be5e4354bede34d031e946120569e8e5117a3e5a866fc1a34f",
@@ -282,11 +344,11 @@
       "maxChannelDelta": 0
     },
     "technical": {
-      "judgedHash": "sha256:d582d5fbe0e473dc9fdd99d4021a59eec96985cbffc158af398fe2af8179096a",
+      "judgedHash": "sha256:32449eed0806a1322740e7df1dfbe0d79faa8588ce3868be3335f422a7666f31",
       "freshHash": "sha256:d582d5fbe0e473dc9fdd99d4021a59eec96985cbffc158af398fe2af8179096a",
       "channelDelta": 8,
       "percentOverDelta": 0,
-      "maxChannelDelta": 0
+      "maxChannelDelta": 5
     }
   }
 }

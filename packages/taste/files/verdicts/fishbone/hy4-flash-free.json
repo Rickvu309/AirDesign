@@ -57,14 +57,6 @@
         "answer": "yes",
         "evidence": "Each bullet group is introduced by a category heading: People, Systems, Process or Carriers."
       },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No bullet ends with a semicolon, comma or trailing conjunction."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "The lists use plain bullets with no icons, so no icon change carries meaning."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "The navy cause text reads clearly on white and the muted caption still meets AA contrast."
@@ -76,10 +68,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Labels use plain words such as 'People', 'Carriers' and 'orders ship late', with no jargon."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars in this diagram, so bar-label alignment does not apply."
       },
       "label-contrast": {
         "answer": "yes",
@@ -135,14 +123,6 @@
         "answer": "yes",
         "evidence": "The category headings People, Systems, Process and Carriers introduce the respective lists."
       },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "None of the bullets ends in a semicolon, comma or conjunction."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "The lists contain no icons, so there is no icon change to interpret."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark grey-blue cause text on white is high contrast and the caption grey is still legible."
@@ -154,10 +134,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Labels are everyday terms like 'Systems' and 'online orders', matching the diagram's wording."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bar chart is present, so there are no bar-side labels to align."
       },
       "label-contrast": {
         "answer": "yes",
@@ -217,10 +193,6 @@
         "answer": "yes",
         "evidence": "There are no terminal semicolons, commas or conjunctions on any bullet."
       },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "No icons accompany the bullets, so icon consistency is moot."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark cause text stands out against the pale editorial background."
@@ -232,10 +204,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Everyday terms are used throughout, with no technical jargon in the labels."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The figure has no bars, making this rule inapplicable."
       },
       "label-contrast": {
         "answer": "yes",
@@ -295,10 +263,6 @@
         "answer": "yes",
         "evidence": "No bullet finishes with a semicolon, comma or conjunction."
       },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "The lists have no icons, so no icon conveys meaning."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Light cause text against the dark navy canvas is comfortably above AA thresholds."
@@ -310,10 +274,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Labels use plain language such as 'People' and 'online orders ship late'."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars exist, so bar label alignment is not relevant."
       },
       "label-contrast": {
         "answer": "yes",
@@ -369,14 +329,6 @@
         "answer": "yes",
         "evidence": "The category boxes People, Systems, Process and Carriers serve as lead-ins."
       },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No bullet carries a trailing semicolon, comma or conjunction."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "There are no icons in the lists, so no icon change needs meaning."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark cause text on the light neutral background has strong contrast."
@@ -388,10 +340,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The wording stays in plain terms such as 'People', 'Process' and 'ship late'."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars are present, so this rule cannot apply."
       },
       "label-contrast": {
         "answer": "yes",
@@ -447,14 +395,6 @@
         "answer": "yes",
         "evidence": "Each bullet group is preceded by its category heading."
       },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No bullet ends with a semicolon, comma or conjunction."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "The list uses no icons, so no icon change needs interpretation."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "The dark cause text on white has ample contrast in the technical style."
@@ -466,10 +406,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The labels use plain wording that matches the diagram text, such as 'Carriers' and 'ship late'."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars, so bar-label alignment does not apply."
       },
       "label-contrast": {
         "answer": "yes",
@@ -836,6 +772,252 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:24ed150562337f19e00d8535c61e50e3c131f39bcc6b08291aa58c0f79531c22",
+      "checklist": "sha256:fbcf132fcdab11eb2ba8e75b36d5b87235ab511d5fe1b0eb671455e6d5dfc601",
+      "images": {
+        "clinical": "sha256:643313ea6325f5ec031bd7b94e9986e1d9f8bf5485b3b9cc35918d670e07cf5b",
+        "consulting": "sha256:7bb48e8264a9805cc47dc734de671f663a801083c0eea28378bcc59aaa2db46b",
+        "editorial": "sha256:4ba12b4a345a47b141425844d2f72c1e3ebb0f2bd99b88f3d06a7332229c49b7",
+        "midnight": "sha256:75f6f610448e9fda4a27a5a12acf2df094e2a05e246dc474a4bb24cdd252bce7",
+        "neutral": "sha256:c123795716c29315772490343adc5facc659535ddbafa62141afbb6eb335b8bc",
+        "technical": "sha256:900698beb44b24f3eb6c687014a08ceae9a4a125c57c2aad6261918264a51487"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No bullet ends with a semicolon, comma or trailing conjunction."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "The lists use plain bullets with no icons, so no icon change carries meaning."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars in this diagram, so bar-label alignment does not apply."
+          }
+        },
+        "neutral": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No bullet carries a trailing semicolon, comma or conjunction."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars are present, so this rule cannot apply."
+          }
+        },
+        "technical": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No bullet ends with a semicolon, comma or conjunction."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "The list uses no icons, so no icon change needs interpretation."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars, so bar-label alignment does not apply."
+          }
+        },
+        "consulting": {
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "The lists contain no icons, so there is no icon change to interpret."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bar chart is present, so there are no bar-side labels to align."
+          }
+        },
+        "midnight": {
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "The lists have no icons, so no icon conveys meaning."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars exist, so bar label alignment is not relevant."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The figure has no bars, making this rule inapplicable."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "list-item-terminators",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-terminators",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-terminators",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:24ed150562337f19e00d8535c61e50e3c131f39bcc6b08291aa58c0f79531c22",
+      "checklist": "sha256:fbcf132fcdab11eb2ba8e75b36d5b87235ab511d5fe1b0eb671455e6d5dfc601",
+      "images": {
+        "clinical": "sha256:643313ea6325f5ec031bd7b94e9986e1d9f8bf5485b3b9cc35918d670e07cf5b",
+        "consulting": "sha256:7bb48e8264a9805cc47dc734de671f663a801083c0eea28378bcc59aaa2db46b",
+        "editorial": "sha256:4ba12b4a345a47b141425844d2f72c1e3ebb0f2bd99b88f3d06a7332229c49b7",
+        "midnight": "sha256:75f6f610448e9fda4a27a5a12acf2df094e2a05e246dc474a4bb24cdd252bce7",
+        "neutral": "sha256:c123795716c29315772490343adc5facc659535ddbafa62141afbb6eb335b8bc",
+        "technical": "sha256:900698beb44b24f3eb6c687014a08ceae9a4a125c57c2aad6261918264a51487"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "neutral": {
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "There are no icons in the lists, so no icon change needs meaning."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "neutral",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:24ed150562337f19e00d8535c61e50e3c131f39bcc6b08291aa58c0f79531c22",
+      "checklist": "sha256:fbcf132fcdab11eb2ba8e75b36d5b87235ab511d5fe1b0eb671455e6d5dfc601",
+      "images": {
+        "clinical": "sha256:643313ea6325f5ec031bd7b94e9986e1d9f8bf5485b3b9cc35918d670e07cf5b",
+        "consulting": "sha256:7bb48e8264a9805cc47dc734de671f663a801083c0eea28378bcc59aaa2db46b",
+        "editorial": "sha256:4ba12b4a345a47b141425844d2f72c1e3ebb0f2bd99b88f3d06a7332229c49b7",
+        "midnight": "sha256:75f6f610448e9fda4a27a5a12acf2df094e2a05e246dc474a4bb24cdd252bce7",
+        "neutral": "sha256:c123795716c29315772490343adc5facc659535ddbafa62141afbb6eb335b8bc",
+        "technical": "sha256:900698beb44b24f3eb6c687014a08ceae9a4a125c57c2aad6261918264a51487"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "No icons accompany the bullets, so icon consistency is moot."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:24ed150562337f19e00d8535c61e50e3c131f39bcc6b08291aa58c0f79531c22",
+      "checklist": "sha256:fbcf132fcdab11eb2ba8e75b36d5b87235ab511d5fe1b0eb671455e6d5dfc601",
+      "images": {
+        "clinical": "sha256:643313ea6325f5ec031bd7b94e9986e1d9f8bf5485b3b9cc35918d670e07cf5b",
+        "consulting": "sha256:7bb48e8264a9805cc47dc734de671f663a801083c0eea28378bcc59aaa2db46b",
+        "editorial": "sha256:4ba12b4a345a47b141425844d2f72c1e3ebb0f2bd99b88f3d06a7332229c49b7",
+        "midnight": "sha256:75f6f610448e9fda4a27a5a12acf2df094e2a05e246dc474a4bb24cdd252bce7",
+        "neutral": "sha256:c123795716c29315772490343adc5facc659535ddbafa62141afbb6eb335b8bc",
+        "technical": "sha256:900698beb44b24f3eb6c687014a08ceae9a4a125c57c2aad6261918264a51487"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "None of the bullets ends in a semicolon, comma or conjunction."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "list-item-terminators",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
     }
   ]
 }

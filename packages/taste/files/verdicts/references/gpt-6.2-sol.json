@@ -61,10 +61,6 @@
         "answer": "yes",
         "evidence": "A bold “References” heading sits above source 1."
       },
-      "list-item-terminators": {
-        "answer": "n/a",
-        "evidence": "There are no bullet items in the bibliography."
-      },
       "list-item-icon-consistency": {
         "answer": "n/a",
         "evidence": "Reference numbers serve as markers without icons."
@@ -78,10 +74,6 @@
       "references-01": {
         "answer": "yes",
         "evidence": "Seven consecutive left-gutter numbers begin at 1 and end at 7, with no citations displayed elsewhere on the slide."
-      },
-      "references-02": {
-        "answer": "n/a",
-        "evidence": "There is no citing prose beside the seven numbered entries."
       },
       "references-03": {
         "answer": "yes",
@@ -127,10 +119,6 @@
         "answer": "yes",
         "evidence": "“References” appears in bold above the entries."
       },
-      "list-item-terminators": {
-        "answer": "n/a",
-        "evidence": "No bullet items appear."
-      },
       "list-item-icon-consistency": {
         "answer": "n/a",
         "evidence": "The left margin uses numbers only."
@@ -144,10 +132,6 @@
       "references-01": {
         "answer": "yes",
         "evidence": "The visible list progresses consecutively from 1 to 7, and no in-text citations appear."
-      },
-      "references-02": {
-        "answer": "n/a",
-        "evidence": "No citing text appears alongside the bibliography."
       },
       "references-03": {
         "answer": "yes",
@@ -168,10 +152,6 @@
       "label-plain-terms": {
         "answer": "n/a",
         "evidence": "There is no separate body text citing the numbered entries."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars appear."
       },
       "label-contrast": {
         "answer": "yes",
@@ -235,10 +215,6 @@
         "answer": "n/a",
         "evidence": "The slide has no accompanying prose using alternate terminology for the numbered works."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no bar marks beside the numbers."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The light slate numerals and white heading stand out against navy."
@@ -259,14 +235,6 @@
         "answer": "yes",
         "evidence": "White “References” introduces the entries above number 1."
       },
-      "list-item-terminators": {
-        "answer": "n/a",
-        "evidence": "The source list has numeric markers only."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No icons appear in the reference gutter."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "The white records and light slate numerals are clearly visible against dark navy."
@@ -276,10 +244,6 @@
       "references-01": {
         "answer": "yes",
         "evidence": "The entries show consecutive numbers 1–7, and the slide has no inline citations."
-      },
-      "references-02": {
-        "answer": "n/a",
-        "evidence": "No sentence on the slide refers to one of the papers by number."
       },
       "references-03": {
         "answer": "yes",
@@ -301,10 +265,6 @@
         "answer": "n/a",
         "evidence": "The white slide includes no accompanying exhibit prose to match to the labels."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars sit beside the list."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark gray list numbers are readable against white."
@@ -317,17 +277,9 @@
         "answer": "yes",
         "evidence": "Each source has a unique numeral in the consecutive 1–7 sequence."
       },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "The list is presented in citation-number order."
-      },
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The dark bold “References” title introduces the list."
-      },
-      "list-item-terminators": {
-        "answer": "n/a",
-        "evidence": "There are no bulleted entries."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
@@ -367,10 +319,6 @@
         "answer": "n/a",
         "evidence": "The bibliography is the only exhibit and has no accompanying prose that names its numbered sources."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark blue-gray numbers and the navy label separate clearly from light blue-gray."
@@ -390,14 +338,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The bold “References” heading appears above the first article."
-      },
-      "list-item-terminators": {
-        "answer": "n/a",
-        "evidence": "The entries are numbered, so no bullet items are present."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "The gutter displays digits, without pictograms."
       },
       "list-item-contrast": {
         "answer": "yes",
@@ -596,6 +536,288 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:7693f489de39d8b1f176a880fa2dfdd721884c2cf3f5cca39d632b6df13ae304",
+      "checklist": "sha256:532fba9fb29dfeabd2063f3bdd60dc3aa946209334ca0a60d9cd6bdffe0289e9",
+      "images": {
+        "clinical": "sha256:e403efcf0dc7c35945022548f04f3eaaffc18070dff93df0eea7ed851bd9d499",
+        "consulting": "sha256:3b38f0ab48cd0f70c5ea630ae34a279f24640b7c0c627fbf0f8ad3afa499a523",
+        "editorial": "sha256:d0b4632415257a89b67c9204711da4c80f94b0768f756cae93cc25a9e61a1a9d",
+        "midnight": "sha256:9324f0aec3314322ba637e9ad3d4ea41509c758ad422ce010ecac861d8186b56",
+        "neutral": "sha256:696c0c57d19b1b1c354270b49e04fd270723c4f70160b96186095acbe6be21d0",
+        "technical": "sha256:cf702212faaf35a4e8a0fcc481bce383e11af4231361f085a72d4619cd17ddf1"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons appear in the reference gutter."
+          }
+        },
+        "technical": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "The gutter displays digits, without pictograms."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:7693f489de39d8b1f176a880fa2dfdd721884c2cf3f5cca39d632b6df13ae304",
+      "checklist": "sha256:532fba9fb29dfeabd2063f3bdd60dc3aa946209334ca0a60d9cd6bdffe0289e9",
+      "images": {
+        "clinical": "sha256:e403efcf0dc7c35945022548f04f3eaaffc18070dff93df0eea7ed851bd9d499",
+        "consulting": "sha256:3b38f0ab48cd0f70c5ea630ae34a279f24640b7c0c627fbf0f8ad3afa499a523",
+        "editorial": "sha256:d0b4632415257a89b67c9204711da4c80f94b0768f756cae93cc25a9e61a1a9d",
+        "midnight": "sha256:9324f0aec3314322ba637e9ad3d4ea41509c758ad422ce010ecac861d8186b56",
+        "neutral": "sha256:696c0c57d19b1b1c354270b49e04fd270723c4f70160b96186095acbe6be21d0",
+        "technical": "sha256:cf702212faaf35a4e8a0fcc481bce383e11af4231361f085a72d4619cd17ddf1"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "neutral": {
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "The list is presented in citation-number order."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "neutral",
+          "rule": "list-item-unordered",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:7693f489de39d8b1f176a880fa2dfdd721884c2cf3f5cca39d632b6df13ae304",
+      "checklist": "sha256:532fba9fb29dfeabd2063f3bdd60dc3aa946209334ca0a60d9cd6bdffe0289e9",
+      "images": {
+        "clinical": "sha256:e403efcf0dc7c35945022548f04f3eaaffc18070dff93df0eea7ed851bd9d499",
+        "consulting": "sha256:3b38f0ab48cd0f70c5ea630ae34a279f24640b7c0c627fbf0f8ad3afa499a523",
+        "editorial": "sha256:d0b4632415257a89b67c9204711da4c80f94b0768f756cae93cc25a9e61a1a9d",
+        "midnight": "sha256:9324f0aec3314322ba637e9ad3d4ea41509c758ad422ce010ecac861d8186b56",
+        "neutral": "sha256:696c0c57d19b1b1c354270b49e04fd270723c4f70160b96186095acbe6be21d0",
+        "technical": "sha256:cf702212faaf35a4e8a0fcc481bce383e11af4231361f085a72d4619cd17ddf1"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no bar marks beside the numbers."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:7693f489de39d8b1f176a880fa2dfdd721884c2cf3f5cca39d632b6df13ae304",
+      "checklist": "sha256:532fba9fb29dfeabd2063f3bdd60dc3aa946209334ca0a60d9cd6bdffe0289e9",
+      "images": {
+        "clinical": "sha256:e403efcf0dc7c35945022548f04f3eaaffc18070dff93df0eea7ed851bd9d499",
+        "consulting": "sha256:3b38f0ab48cd0f70c5ea630ae34a279f24640b7c0c627fbf0f8ad3afa499a523",
+        "editorial": "sha256:d0b4632415257a89b67c9204711da4c80f94b0768f756cae93cc25a9e61a1a9d",
+        "midnight": "sha256:9324f0aec3314322ba637e9ad3d4ea41509c758ad422ce010ecac861d8186b56",
+        "neutral": "sha256:696c0c57d19b1b1c354270b49e04fd270723c4f70160b96186095acbe6be21d0",
+        "technical": "sha256:cf702212faaf35a4e8a0fcc481bce383e11af4231361f085a72d4619cd17ddf1"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "references-02": {
+            "answer": "n/a",
+            "evidence": "There is no citing prose beside the seven numbered entries."
+          }
+        },
+        "editorial": {
+          "references-02": {
+            "answer": "n/a",
+            "evidence": "No citing text appears alongside the bibliography."
+          }
+        },
+        "neutral": {
+          "references-02": {
+            "answer": "n/a",
+            "evidence": "No sentence on the slide refers to one of the papers by number."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "references-02",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "references-02",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "references-02",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:7693f489de39d8b1f176a880fa2dfdd721884c2cf3f5cca39d632b6df13ae304",
+      "checklist": "sha256:532fba9fb29dfeabd2063f3bdd60dc3aa946209334ca0a60d9cd6bdffe0289e9",
+      "images": {
+        "clinical": "sha256:e403efcf0dc7c35945022548f04f3eaaffc18070dff93df0eea7ed851bd9d499",
+        "consulting": "sha256:3b38f0ab48cd0f70c5ea630ae34a279f24640b7c0c627fbf0f8ad3afa499a523",
+        "editorial": "sha256:d0b4632415257a89b67c9204711da4c80f94b0768f756cae93cc25a9e61a1a9d",
+        "midnight": "sha256:9324f0aec3314322ba637e9ad3d4ea41509c758ad422ce010ecac861d8186b56",
+        "neutral": "sha256:696c0c57d19b1b1c354270b49e04fd270723c4f70160b96186095acbe6be21d0",
+        "technical": "sha256:cf702212faaf35a4e8a0fcc481bce383e11af4231361f085a72d4619cd17ddf1"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars appear."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars sit beside the list."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:7693f489de39d8b1f176a880fa2dfdd721884c2cf3f5cca39d632b6df13ae304",
+      "checklist": "sha256:532fba9fb29dfeabd2063f3bdd60dc3aa946209334ca0a60d9cd6bdffe0289e9",
+      "images": {
+        "clinical": "sha256:e403efcf0dc7c35945022548f04f3eaaffc18070dff93df0eea7ed851bd9d499",
+        "consulting": "sha256:3b38f0ab48cd0f70c5ea630ae34a279f24640b7c0c627fbf0f8ad3afa499a523",
+        "editorial": "sha256:d0b4632415257a89b67c9204711da4c80f94b0768f756cae93cc25a9e61a1a9d",
+        "midnight": "sha256:9324f0aec3314322ba637e9ad3d4ea41509c758ad422ce010ecac861d8186b56",
+        "neutral": "sha256:696c0c57d19b1b1c354270b49e04fd270723c4f70160b96186095acbe6be21d0",
+        "technical": "sha256:cf702212faaf35a4e8a0fcc481bce383e11af4231361f085a72d4619cd17ddf1"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "There are no bullet items in the bibliography."
+          }
+        },
+        "consulting": {
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "No bullet items appear."
+          }
+        },
+        "midnight": {
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "The source list has numeric markers only."
+          }
+        },
+        "neutral": {
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "There are no bulleted entries."
+          }
+        },
+        "technical": {
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "The entries are numbered, so no bullet items are present."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "list-item-terminators",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high", "hy4-flash-free"]
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-terminators",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high", "hy4-flash-free"]
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-terminators",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high", "hy4-flash-free"]
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-terminators",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high", "hy4-flash-free"]
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-terminators",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["gemini-4-hydrogen-high", "hy4-flash-free"]
+        }
+      ]
     }
   ]
 }

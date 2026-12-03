@@ -1,0 +1,50 @@
+{
+  "block": "comparison",
+  "definition": "sha256:c5fae97ab65021f70f210800f5f6609953b5da17cd4da0ca103534e1f1e3e07e",
+  "checklist": "sha256:f4f0af4c89b36c5f5310b0a4f4addf2ac53a62d5ea898474e8df6c3044a614f8",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:3be570b80c743da3bc4d378565cd1a063beb0e0b6ea27e664343a53a100a3a03",
+    "editorial": "sha256:71b0f39d346fde7a60cd018354ad426eccfa2b60281649896e0ab5bca3d74c14",
+    "midnight": "sha256:af62019f26ada08251cad2caf60cefcfeda347a4ec784149188b346fa4c380cb",
+    "consulting": "sha256:c9c7bdee8144e5145fb16c0924ad1796cf173903251bdd64134e1c4f0d78f6aa"
+  },
+  "answers": {
+    "clinical": {
+      "comparison-versus-order": {
+        "answer": "n/a",
+        "evidence": "No current and proposed state: the columns are two options, 'Build' (left, blue rule) and 'Buy' (right, grey rule), under the headline 'Building saves $2.7M over three years'."
+      }
+    },
+    "consulting": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered: under the serif 'Build' and 'Buy' headings, three bullet facts per side (e.g. 'Shares the roadmap with the vendor') are attributes, not steps or ranks."
+      }
+    },
+    "editorial": {
+      "comparison-versus-order": {
+        "answer": "n/a",
+        "evidence": "No current/proposed pair: the serif headings 'Build' and 'Buy' name two alternatives. Build is highlighted with a rust rule and Buy has a thin grey rule."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered: the bullets list parallel facts about each option ('Takes 14 months', 'Costs $6.2M over three years', 'Keeps the roadmap in house') with no rank or sequence."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: each fact is led by a plain round black bullet on the cream background."
+      }
+    },
+    "midnight": {
+      "comparison-versus-order": {
+        "answer": "n/a",
+        "evidence": "No current and proposed state: on dark navy, 'Build' (periwinkle rule) and 'Buy' (grey rule) are two choices, compared on time, cost and roadmap ownership."
+      }
+    }
+  }
+}

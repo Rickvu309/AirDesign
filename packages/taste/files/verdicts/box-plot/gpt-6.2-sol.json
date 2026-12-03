@@ -41,14 +41,6 @@
         "answer": "yes",
         "evidence": "Process labels and second ticks are horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No process name is long enough to require shortening."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Categories are under vertical box plots."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark process names and slate ticks contrast with white."
@@ -110,14 +102,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All ticks, process labels and notes read left to right."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The longest process label is Tungsten arc."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars are plotted."
       },
       "label-contrast": {
         "answer": "yes",
@@ -251,14 +235,6 @@
         "answer": "yes",
         "evidence": "The white process names and gray ticks are horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No category is longer than Tungsten arc."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Process names sit below vertical box plots."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White names and pale blue-gray ticks are distinct on navy."
@@ -321,14 +297,6 @@
         "answer": "yes",
         "evidence": "The axis text and process names read horizontally."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No process has a long label."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The process names sit beneath vertical summaries."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark process names and slate second ticks contrast with white."
@@ -390,14 +358,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "Ticks and category labels remain horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The short process names fit in full."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The chart uses vertical boxes with names below."
       },
       "label-contrast": {
         "answer": "yes",
@@ -740,6 +700,171 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:299c2435fa6ba5d573bc499c4e3442b18ddc8e0c46f20c7b47b876d17e740d95",
+      "checklist": "sha256:635a13d54fc48a7e5248a246b108737f6d53ed2957f161032008f7128d214a0a",
+      "images": {
+        "clinical": "sha256:1a16095c07e2e4490f5da353662077d0f7198795ed21c01cb108c374aab71562",
+        "consulting": "sha256:9996013a23691197ab014b2fb8685256e4733ee315778090a4a670e9091c8699",
+        "editorial": "sha256:9c7c9dbb90475e76996dcc99476ded1e5f3b29089255008fd4c5f24b5cc79a09",
+        "midnight": "sha256:c76f7da99c2d8964a18061be00a70ad4d62927dcc8126edf7efbf41501ad46e8",
+        "neutral": "sha256:0ebc2a217246e183da528ee278879ed9a023c583827703f617d3adf114b04722",
+        "technical": "sha256:f0f6da46c9ab747613a090ffa90bdf04aa4f58c26dafb7990a9e5ae076fe15a8"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No process name is long enough to require shortening."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:299c2435fa6ba5d573bc499c4e3442b18ddc8e0c46f20c7b47b876d17e740d95",
+      "checklist": "sha256:635a13d54fc48a7e5248a246b108737f6d53ed2957f161032008f7128d214a0a",
+      "images": {
+        "clinical": "sha256:1a16095c07e2e4490f5da353662077d0f7198795ed21c01cb108c374aab71562",
+        "consulting": "sha256:9996013a23691197ab014b2fb8685256e4733ee315778090a4a670e9091c8699",
+        "editorial": "sha256:9c7c9dbb90475e76996dcc99476ded1e5f3b29089255008fd4c5f24b5cc79a09",
+        "midnight": "sha256:c76f7da99c2d8964a18061be00a70ad4d62927dcc8126edf7efbf41501ad46e8",
+        "neutral": "sha256:0ebc2a217246e183da528ee278879ed9a023c583827703f617d3adf114b04722",
+        "technical": "sha256:f0f6da46c9ab747613a090ffa90bdf04aa4f58c26dafb7990a9e5ae076fe15a8"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The longest process label is Tungsten arc."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars are plotted."
+          }
+        },
+        "midnight": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No category is longer than Tungsten arc."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Process names sit below vertical box plots."
+          }
+        },
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No process has a long label."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The process names sit beneath vertical summaries."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The short process names fit in full."
+          }
+        },
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Categories are under vertical box plots."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:299c2435fa6ba5d573bc499c4e3442b18ddc8e0c46f20c7b47b876d17e740d95",
+      "checklist": "sha256:635a13d54fc48a7e5248a246b108737f6d53ed2957f161032008f7128d214a0a",
+      "images": {
+        "clinical": "sha256:1a16095c07e2e4490f5da353662077d0f7198795ed21c01cb108c374aab71562",
+        "consulting": "sha256:9996013a23691197ab014b2fb8685256e4733ee315778090a4a670e9091c8699",
+        "editorial": "sha256:9c7c9dbb90475e76996dcc99476ded1e5f3b29089255008fd4c5f24b5cc79a09",
+        "midnight": "sha256:c76f7da99c2d8964a18061be00a70ad4d62927dcc8126edf7efbf41501ad46e8",
+        "neutral": "sha256:0ebc2a217246e183da528ee278879ed9a023c583827703f617d3adf114b04722",
+        "technical": "sha256:f0f6da46c9ab747613a090ffa90bdf04aa4f58c26dafb7990a9e5ae076fe15a8"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The chart uses vertical boxes with names below."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

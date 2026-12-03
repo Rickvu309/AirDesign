@@ -41,10 +41,6 @@
         "answer": "yes",
         "evidence": "Cause names, axes and callout all read left to right."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Every cause label fits fully."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "Category labels are below vertical columns."
@@ -115,14 +111,6 @@
         "answer": "yes",
         "evidence": "Cause labels and both axes use horizontal text."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The category labels fit without shortening."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "These are vertical columns."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Navy category and axis labels are on white."
@@ -189,14 +177,6 @@
         "answer": "yes",
         "evidence": "Both scales, column names and callout are horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The longest cause names fit in their slots."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The bars are vertical."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark category and axis text appears on pale cream."
@@ -262,10 +242,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All axis, category and callout text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The displayed cause names fit on one line apiece."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -336,10 +312,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "Both scales, causes and callout are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All six cause names fit without shortening."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -908,6 +880,124 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:713b60f084626da6ea7beb742592d9c224ce7773f0470a83f28ed549278bffd8",
+      "checklist": "sha256:82542a1a1b7ab3b288ac0b6792d3660c0fda076f30da04bb820377b0aabc2d79",
+      "images": {
+        "clinical": "sha256:f31e412781603e1821bff8ed5c1f0d8d3a6aa5be93e6bcc83110ab5eada0d766",
+        "consulting": "sha256:dfa3c6f581aa293141427a95ef892916ac63847d7d5c3e2798e382916881022e",
+        "editorial": "sha256:d6c21ed65836521a89404e43bda5495be72819557501d50fff84fc8fa43faec7",
+        "midnight": "sha256:57087af8c90d7f6ada15f61ca6ee736547acf812ffbe1b2d2e785f63c672c733",
+        "neutral": "sha256:e60bd5cea4c63d0c4bf81ef6a091359a79a8f854d6952796995402bec793e467",
+        "technical": "sha256:9c829d87185c612820a023af03071db7114c7b361dfe47de59c6dfcf46843646"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Every cause label fits fully."
+          }
+        },
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The category labels fit without shortening."
+          }
+        },
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The longest cause names fit in their slots."
+          }
+        },
+        "midnight": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The displayed cause names fit on one line apiece."
+          }
+        },
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All six cause names fit without shortening."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:713b60f084626da6ea7beb742592d9c224ce7773f0470a83f28ed549278bffd8",
+      "checklist": "sha256:82542a1a1b7ab3b288ac0b6792d3660c0fda076f30da04bb820377b0aabc2d79",
+      "images": {
+        "clinical": "sha256:f31e412781603e1821bff8ed5c1f0d8d3a6aa5be93e6bcc83110ab5eada0d766",
+        "consulting": "sha256:dfa3c6f581aa293141427a95ef892916ac63847d7d5c3e2798e382916881022e",
+        "editorial": "sha256:d6c21ed65836521a89404e43bda5495be72819557501d50fff84fc8fa43faec7",
+        "midnight": "sha256:57087af8c90d7f6ada15f61ca6ee736547acf812ffbe1b2d2e785f63c672c733",
+        "neutral": "sha256:e60bd5cea4c63d0c4bf81ef6a091359a79a8f854d6952796995402bec793e467",
+        "technical": "sha256:9c829d87185c612820a023af03071db7114c7b361dfe47de59c6dfcf46843646"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "These are vertical columns."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The bars are vertical."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

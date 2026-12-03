@@ -1,0 +1,65 @@
+{
+  "block": "kpi",
+  "variant": "row",
+  "definition": "sha256:9c2c27a20cd52b06cdd20021e6e8ece8d1b2aaae309982d8b4f3595ea94f6e14",
+  "checklist": "sha256:9e6938a23d51612289c3f55dcc992aa9c6735b8effdfc4e628c222eec29d97d5",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:efea5d5dd8923b91936e080015cd9970a5162face0b1cf0a4c2e6b0f6d91eb65",
+    "consulting": "sha256:28a3155c9cbd67564a29f78b6beae6c63e07023aca01e477e40477a0af045cc1",
+    "editorial": "sha256:c3fbc8493bd8bd4e282550719b85c74eba0293dbcd3da3c27827ef33324ffcaa",
+    "midnight": "sha256:aa5dedd65c2d2c78f4bf754f9605ffb33ef155ab0e672c7ee3c18a561dca250b",
+    "neutral": "sha256:dac3a9bd10585ee4e0745e889e4bc9c70d9e13e9c682709960cc7c7c528ab9c5",
+    "technical": "sha256:f8fb4a47701fda880228b17c45ba931b32a47300bd0beae86be1ab7b9af0eb4b"
+  },
+  "answers": {
+    "clinical": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "All three clinical KPIs use consistent plain labels ('Nordics gross margin', 'Nordics quarterly revenue', 'Nordics renewal rate') matching their 'vs plan' deltas."
+      }
+    },
+    "consulting": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The three serif KPI columns use clear plain-English labels ('Nordics gross margin', 'Nordics quarterly revenue', 'Nordics renewal rate') aligned with their plan comparisons."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: the consulting KPI row aligns three serif metrics (41%, $18M, 92%) horizontally with no bars."
+      }
+    },
+    "editorial": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "On the cream canvas, the three metrics use plain labels ('Nordics gross margin', 'Nordics quarterly revenue', 'Nordics renewal rate') matching their 'vs plan' notes."
+      }
+    },
+    "midnight": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "In white on dark navy, the three KPI labels ('Nordics gross margin', 'Nordics quarterly revenue', 'Nordics renewal rate') are plain-language terms consistent with their plan deltas."
+      }
+    },
+    "neutral": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Each of the three black-on-white KPIs uses plain phrasing ('Nordics gross margin', 'Nordics quarterly revenue', 'Nordics renewal rate') matching its 'vs plan' line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: the neutral KPI row contains three text-only KPI tiles (41%, $18M, 92%) with no horizontal bars."
+      }
+    },
+    "technical": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "On cool grey, the three metrics carry plain labels ('Nordics gross margin', 'Nordics quarterly revenue', 'Nordics renewal rate') aligned with their '+6 pts', '+$2M', and '−3 pts vs plan' lines."
+      }
+    }
+  }
+}

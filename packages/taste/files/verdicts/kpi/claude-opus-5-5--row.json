@@ -1,0 +1,36 @@
+{
+  "block": "kpi",
+  "variant": "row",
+  "definition": "sha256:9c2c27a20cd52b06cdd20021e6e8ece8d1b2aaae309982d8b4f3595ea94f6e14",
+  "checklist": "sha256:9e6938a23d51612289c3f55dcc992aa9c6735b8effdfc4e628c222eec29d97d5",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "editorial": "sha256:c3fbc8493bd8bd4e282550719b85c74eba0293dbcd3da3c27827ef33324ffcaa",
+    "midnight": "sha256:aa5dedd65c2d2c78f4bf754f9605ffb33ef155ab0e672c7ee3c18a561dca250b",
+    "technical": "sha256:f8fb4a47701fda880228b17c45ba931b32a47300bd0beae86be1ab7b9af0eb4b"
+  },
+  "answers": {
+    "editorial": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: three serif KPIs side by side on cream (41%, $18M, 92%), each under its own hairline with a label like Nordics renewal rate and a delta like -3 pts vs plan."
+      }
+    },
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: three large white sans figures on dark navy with grey deltas (+6 pts, +$2M, -3 pts vs plan) under thin grey rules; no charts."
+      }
+    },
+    "technical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: three dark navy bold KPIs on a pale blue-grey slide, labels such as Nordics quarterly revenue set tight below each figure, and plain text deltas."
+      }
+    }
+  }
+}

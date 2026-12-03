@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:86fed19d6ba37a71bf7d0fb90cd69364e8d8ff75bac8eab87847c2c744f9609f",
+    "consulting": "sha256:a456d6d4421afe1986c2ea4193b9b1f0dd3f2ebf0ef4df3cbc3e26ae25b0e714",
+    "editorial": "sha256:4cf1fd03a80308f9a6135db7697e2bafa0a117d06eef079eeb8c786b5f8cb19f",
+    "midnight": "sha256:06894092354721e46fc5c3c1b7db41322069c47f3abce5198e3e09fa56e1381d",
+    "neutral": "sha256:a5f53ef74e6f52d6440c80455bc277cd9e19003719d015c2d3cfba2e9bc29fb9",
+    "technical": "sha256:116e5309dd395b2a2fb43e7c381418cb224d4251ab7198e58c0d5005370121d0"
+  },
   "answers": {
     "clinical": {
       "forest-plot-paired-rows": {
@@ -53,10 +61,6 @@
         "answer": "yes",
         "evidence": "All labels horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Study labels are short."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars; whisker rows with left-aligned names."
@@ -96,6 +100,10 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate text on white above 4.5:1."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: study labels are short like Aspen 2021 and Spruce 2025, plus Pooled estimate."
       }
     },
     "consulting": {
@@ -143,14 +151,6 @@
         "answer": "yes",
         "evidence": "Horizontal text throughout."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long labels."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-new-abbreviations": {
         "answer": "yes",
         "evidence": "No invented abbreviations."
@@ -186,6 +186,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Mid-grey on white about 5.7:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: each study is a thin whisker interval with a bright blue square marker, and the study names sit far left in a flush-left Study column (left edge about x=120), not beside bars."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: study labels such as Aspen · 2021 and Pooled estimate are short and sit in a left column, unshortened."
       }
     },
     "editorial": {
@@ -233,14 +241,6 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short labels."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-new-abbreviations": {
         "answer": "yes",
         "evidence": "No invented abbreviations."
@@ -276,6 +276,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Warm grey on cream above 4.5:1."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Rows are 'Aspen · 2021' through 'Spruce · 2025' plus 'Pooled estimate'; none is long."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: rust-coloured square markers on whisker lines around a vertical line at 1, with the study names in a flush-left column at the slide's left margin rather than beside bars."
       }
     },
     "midnight": {
@@ -323,14 +331,6 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long labels."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-new-abbreviations": {
         "answer": "yes",
         "evidence": "No invented abbreviations."
@@ -366,6 +366,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Light grey-blue on dark navy above 4.5:1."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the dark slide's study labels are brief, e.g. Maple · 2023 and Spruce · 2025."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: rows are thin whisker intervals with small square markers and a diamond, with study names left-aligned in a column."
       }
     },
     "neutral": {
@@ -413,14 +421,6 @@
         "answer": "yes",
         "evidence": "Horizontal labels."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long labels."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-new-abbreviations": {
         "answer": "yes",
         "evidence": "None invented."
@@ -456,6 +456,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey on white about 5.7:1."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: study labels such as Birch · 2024 and Pooled estimate fit on one short line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: rows show blue squares on whisker lines and a pooled diamond, with study names left-aligned at the table edge."
       }
     },
     "technical": {
@@ -503,14 +511,6 @@
         "answer": "yes",
         "evidence": "Horizontal labels."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long labels."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-new-abbreviations": {
         "answer": "yes",
         "evidence": "None invented."
@@ -546,17 +546,141 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate on off-white above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Left study labels belong to confidence-interval whiskers with square markers, not horizontal bars."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the study labels are short (Aspen · 2021, Cedar · 2022, Maple · 2023, Birch · 2024, Spruce · 2025, Pooled estimate), all on one line in the Study column of the navy-on-pale-blue slide."
       }
     }
   },
-  "images": {
-    "clinical": "sha256:86fed19d6ba37a71bf7d0fb90cd69364e8d8ff75bac8eab87847c2c744f9609f",
-    "consulting": "sha256:a456d6d4421afe1986c2ea4193b9b1f0dd3f2ebf0ef4df3cbc3e26ae25b0e714",
-    "editorial": "sha256:4cf1fd03a80308f9a6135db7697e2bafa0a117d06eef079eeb8c786b5f8cb19f",
-    "midnight": "sha256:06894092354721e46fc5c3c1b7db41322069c47f3abce5198e3e09fa56e1381d",
-    "neutral": "sha256:a5f53ef74e6f52d6440c80455bc277cd9e19003719d015c2d3cfba2e9bc29fb9",
-    "technical": "sha256:116e5309dd395b2a2fb43e7c381418cb224d4251ab7198e58c0d5005370121d0"
-  },
+  "history": [
+    {
+      "definition": "sha256:13185e416f3a06e8509372e220127880186802f4057c8dbb79616f840188be13",
+      "checklist": "sha256:27a37521bd2f519e3d8d043b3d5e97d965a47017ba6fae5a9f759119a607390b",
+      "images": {
+        "clinical": "sha256:86fed19d6ba37a71bf7d0fb90cd69364e8d8ff75bac8eab87847c2c744f9609f",
+        "consulting": "sha256:a456d6d4421afe1986c2ea4193b9b1f0dd3f2ebf0ef4df3cbc3e26ae25b0e714",
+        "editorial": "sha256:4cf1fd03a80308f9a6135db7697e2bafa0a117d06eef079eeb8c786b5f8cb19f",
+        "midnight": "sha256:06894092354721e46fc5c3c1b7db41322069c47f3abce5198e3e09fa56e1381d",
+        "neutral": "sha256:a5f53ef74e6f52d6440c80455bc277cd9e19003719d015c2d3cfba2e9bc29fb9",
+        "technical": "sha256:116e5309dd395b2a2fb43e7c381418cb224d4251ab7198e58c0d5005370121d0"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short labels."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:13185e416f3a06e8509372e220127880186802f4057c8dbb79616f840188be13",
+      "checklist": "sha256:27a37521bd2f519e3d8d043b3d5e97d965a47017ba6fae5a9f759119a607390b",
+      "images": {
+        "clinical": "sha256:86fed19d6ba37a71bf7d0fb90cd69364e8d8ff75bac8eab87847c2c744f9609f",
+        "consulting": "sha256:a456d6d4421afe1986c2ea4193b9b1f0dd3f2ebf0ef4df3cbc3e26ae25b0e714",
+        "editorial": "sha256:4cf1fd03a80308f9a6135db7697e2bafa0a117d06eef079eeb8c786b5f8cb19f",
+        "midnight": "sha256:06894092354721e46fc5c3c1b7db41322069c47f3abce5198e3e09fa56e1381d",
+        "neutral": "sha256:a5f53ef74e6f52d6440c80455bc277cd9e19003719d015c2d3cfba2e9bc29fb9",
+        "technical": "sha256:116e5309dd395b2a2fb43e7c381418cb224d4251ab7198e58c0d5005370121d0"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "midnight": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long labels."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long labels."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long labels."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:13185e416f3a06e8509372e220127880186802f4057c8dbb79616f840188be13",
+      "checklist": "sha256:27a37521bd2f519e3d8d043b3d5e97d965a47017ba6fae5a9f759119a607390b",
+      "images": {
+        "clinical": "sha256:86fed19d6ba37a71bf7d0fb90cd69364e8d8ff75bac8eab87847c2c744f9609f",
+        "consulting": "sha256:a456d6d4421afe1986c2ea4193b9b1f0dd3f2ebf0ef4df3cbc3e26ae25b0e714",
+        "editorial": "sha256:4cf1fd03a80308f9a6135db7697e2bafa0a117d06eef079eeb8c786b5f8cb19f",
+        "midnight": "sha256:06894092354721e46fc5c3c1b7db41322069c47f3abce5198e3e09fa56e1381d",
+        "neutral": "sha256:a5f53ef74e6f52d6440c80455bc277cd9e19003719d015c2d3cfba2e9bc29fb9",
+        "technical": "sha256:116e5309dd395b2a2fb43e7c381418cb224d4251ab7198e58c0d5005370121d0"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Study labels are short."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:13185e416f3a06e8509372e220127880186802f4057c8dbb79616f840188be13",
+      "checklist": "sha256:27a37521bd2f519e3d8d043b3d5e97d965a47017ba6fae5a9f759119a607390b",
+      "images": {
+        "clinical": "sha256:86fed19d6ba37a71bf7d0fb90cd69364e8d8ff75bac8eab87847c2c744f9609f",
+        "consulting": "sha256:a456d6d4421afe1986c2ea4193b9b1f0dd3f2ebf0ef4df3cbc3e26ae25b0e714",
+        "editorial": "sha256:4cf1fd03a80308f9a6135db7697e2bafa0a117d06eef079eeb8c786b5f8cb19f",
+        "midnight": "sha256:06894092354721e46fc5c3c1b7db41322069c47f3abce5198e3e09fa56e1381d",
+        "neutral": "sha256:a5f53ef74e6f52d6440c80455bc277cd9e19003719d015c2d3cfba2e9bc29fb9",
+        "technical": "sha256:116e5309dd395b2a2fb43e7c381418cb224d4251ab7198e58c0d5005370121d0"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long labels."
+          }
+        }
+      }
+    }
+  ],
   "imageDiffs": {
     "clinical": {
       "judgedHash": "sha256:86fed19d6ba37a71bf7d0fb90cd69364e8d8ff75bac8eab87847c2c744f9609f",

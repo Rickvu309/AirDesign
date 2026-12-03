@@ -7,6 +7,14 @@
     "model": "claude-sonnet-5-5"
   },
   "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:f328e0dd754076df656882911072e5f45d7bf04d6e76b3bef6928aecbc458250",
+    "consulting": "sha256:d9170c2f184e5d8a18ed476fdff7250cddbab3776c7efb0b8a9f5e48376d6855",
+    "editorial": "sha256:db58030217e5f10aac22c3735f65d406748729f40abf5551a9f5ee76182906a4",
+    "midnight": "sha256:71c8617acb701a76625386fbe80a70041bbcb152cd773a7d65f556ea8076f94b",
+    "neutral": "sha256:09dc36deffbbef65cc1966399860e5c2f1881a4379d8cda98b8fff798b223430",
+    "technical": "sha256:6a3dc691c4b928a2670d538b9589bc1899be38f0b65d61b4a7e6ece5d2945591"
+  },
   "answers": {
     "clinical": {
       "critical-path-continuous": {
@@ -45,10 +53,6 @@
         "answer": "yes",
         "evidence": "One small 'Critical path' key at bottom left is kept because the blue tier is a colour/weight class that no single box label can name."
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacked chart: the key has a single entry, 'Critical path', beside a blue swatch."
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The key is a lone swatch and text sitting on the white slide with no surrounding frame."
@@ -69,13 +73,17 @@
         "answer": "yes",
         "evidence": "Title 'Switchgear' and 24-day finish match the box text 'Order/Fit switchgear' and '24 days'; the key and footer use 'Critical path' and 'Working days'."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: the diagram is a node-and-arrow network of boxes with labels inside them."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Box text, footer 'From start - Working days (Mon-Fri)' and title are dark on white or pale fills with strong contrast."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The only key is a single Critical path swatch for highlighted blue activity boxes; there is no stacked bar with several segments."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Network diagram of activity boxes (A1, B1, D1, F1, C1, E1) joined by arrows; the labels sit inside boxes, not beside horizontal bars."
       }
     },
     "consulting": {
@@ -115,10 +123,6 @@
         "answer": "yes",
         "evidence": "A single 'Critical path' swatch key bottom left explains the periwinkle highlight, which labels on boxes cannot name."
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack exists; the key lists one entry 'Critical path' with a blue swatch."
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "Swatch and text float on the white slide with no enclosing panel or border."
@@ -139,13 +143,17 @@
         "answer": "yes",
         "evidence": "Title says Switchgear and 24-day finish; boxes repeat 'switchgear' and '24 days' in the same words."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bar chart: the slide shows a left-to-right network of labelled boxes."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Footer text 'From start - Working days (Mon-Fri)' and in-box labels are dark on light fills."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "Single Critical path swatch in indigo-blue explains highlighted boxes; no stack of segments with a multi-entry key."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Activity boxes with arrow connectors on a node diagram; no horizontal bars beside category labels."
       }
     },
     "editorial": {
@@ -160,10 +168,6 @@
       "critical-path-drivers": {
         "answer": "yes",
         "evidence": "Rust path A1 4 + B1 8 + D1 7 + F1 5 = 24, equal to the Finish; C1/E1 route only reaches 20."
-      },
-      "critical-path-schedule-basis": {
-        "answer": "n/a",
-        "evidence": "No lags or separate calendars shown; boxes link finish-to-start and the footer states one working-day basis."
       },
       "critical-path-visible-focus": {
         "answer": "yes",
@@ -185,10 +189,6 @@
         "answer": "yes",
         "evidence": "One 'Critical path' swatch at bottom left is the only key and is needed to name the rust-tinted tier."
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacked chart; the key has a single terracotta swatch entry."
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The key sits directly on the cream background with no decorative frame."
@@ -209,13 +209,21 @@
         "answer": "yes",
         "evidence": "Title's 'Switchgear' and '24-day' repeat in 'Fit switchgear' and the Finish box '24 days'."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars; the slide shows boxes joined by arrows, with names printed inside each box."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "All in-box text and the footer line are dark on cream or beige, high contrast."
+      },
+      "critical-path-schedule-basis": {
+        "answer": "yes",
+        "evidence": "Rust-coloured critical boxes are backed by a footer 'From start · Working days (Mon–Fri)', so the 24-day finish has a stated basis."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Terracotta-highlighted node boxes joined by arrows; labels are inside the boxes and no horizontal bars appear."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "Terracotta Critical path swatch is the sole key entry for highlighted nodes; there is no stack."
       }
     },
     "midnight": {
@@ -230,10 +238,6 @@
       "critical-path-drivers": {
         "answer": "yes",
         "evidence": "A1 4 + B1 8 + D1 7 + F1 5 = 24, matching the Finish value; the alternate C1/E1 branch adds only 20."
-      },
-      "critical-path-schedule-basis": {
-        "answer": "n/a",
-        "evidence": "No lags or calendar differences are drawn; connections are plain dependencies and the footer states working days once."
       },
       "critical-path-visible-focus": {
         "answer": "yes",
@@ -255,10 +259,6 @@
         "answer": "yes",
         "evidence": "A single 'Critical path' swatch key at bottom left names the highlighted tier, which box labels do not."
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack here; the key has one entry, a blue-outlined swatch 'Critical path'."
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The swatch and label rest directly on the dark slide with no enclosing box."
@@ -279,13 +279,21 @@
         "answer": "yes",
         "evidence": "'Switchgear' and '24-day finish' in the title reappear in 'Order switchgear' and '24 days' in the boxes."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars exist; this is a node-and-arrow schedule network on a dark slide."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Footer and box labels are white or light on dark fills, comfortably above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark navy node diagram with blue outlined activity boxes; no horizontal bars beside labels."
+      },
+      "critical-path-schedule-basis": {
+        "answer": "n/a",
+        "evidence": "Dark diagram has a single Mon-Fri working-day calendar noted in the footer and no lags between activities, so no lag or differing calendars are in play."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The only key is one Critical path swatch beside blue-outlined activity boxes; there is no stack of segments."
       }
     },
     "neutral": {
@@ -300,10 +308,6 @@
       "critical-path-drivers": {
         "answer": "yes",
         "evidence": "Highlighted tasks 4+8+7+5 sum to the 24 days of the Finish; C1 and E1 (7 and 4) form a shorter 20-day route."
-      },
-      "critical-path-schedule-basis": {
-        "answer": "n/a",
-        "evidence": "No lags or alternate calendars drawn; plain arrows between boxes and a single working-day basis in the footer."
       },
       "critical-path-visible-focus": {
         "answer": "yes",
@@ -325,10 +329,6 @@
         "answer": "yes",
         "evidence": "The only key is the 'Critical path' swatch at bottom left, needed to name the blue tier."
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacked bars; the key is a single swatch labelled 'Critical path'."
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The swatch and label are free on the white slide, with no decorative frame around them."
@@ -349,13 +349,21 @@
         "answer": "yes",
         "evidence": "Title 'Switchgear sets the 24-day finish' uses the same words as 'Fit switchgear' and the Finish '24 days'."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars appear; the slide is a left-to-right network of boxes."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Footer line and box text are dark on white or pale fills, high contrast."
+      },
+      "critical-path-schedule-basis": {
+        "answer": "yes",
+        "evidence": "Footer reads 'From start · Working days (Mon–Fri)' beside the 'Critical path' legend; the 4+8+7+5 critical chain totals the 24 days shown in the Finish box."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Neutral node-and-arrow diagram with periwinkle critical boxes; no labelled horizontal bars."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "A single periwinkle Critical path swatch is the only legend item; no segmented stack."
       }
     },
     "technical": {
@@ -370,10 +378,6 @@
       "critical-path-drivers": {
         "answer": "yes",
         "evidence": "4+8+7+5 = 24 along A1-B1-D1-F1, equal to the Finish; the unmarked C1-E1 route reaches only 20."
-      },
-      "critical-path-schedule-basis": {
-        "answer": "n/a",
-        "evidence": "No lags or calendar differences present; arrows are simple dependencies and the footer names one working-day basis."
       },
       "critical-path-visible-focus": {
         "answer": "yes",
@@ -395,10 +399,6 @@
         "answer": "yes",
         "evidence": "One 'Critical path' swatch key at bottom left is the sole key, needed to explain the blue-filled tier."
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacks: the key shows a single entry, a steel-blue swatch with 'Critical path'."
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "Swatch and label sit directly on the off-white slide with no container."
@@ -419,24 +419,159 @@
         "answer": "yes",
         "evidence": "Title terms 'Switchgear' and '24-day finish' match box wording 'switchgear' and '24 days'."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars on this slide; boxes joined by arrows hold their own labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Footer and in-box labels are dark on off-white or pale fills, strong contrast."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Technical node diagram of boxes and arrows with the Critical path key; no horizontal bars with category labels."
+      },
+      "critical-path-schedule-basis": {
+        "answer": "n/a",
+        "evidence": "Technical diagram states From start and Working days (Mon-Fri) once; it shows no lags and only one work calendar."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "Key is a single Critical path swatch for highlighted boxes; no stacked bar or multi-entry stack key."
       }
     }
   },
-  "images": {
-    "clinical": "sha256:f328e0dd754076df656882911072e5f45d7bf04d6e76b3bef6928aecbc458250",
-    "consulting": "sha256:d9170c2f184e5d8a18ed476fdff7250cddbab3776c7efb0b8a9f5e48376d6855",
-    "editorial": "sha256:db58030217e5f10aac22c3735f65d406748729f40abf5551a9f5ee76182906a4",
-    "midnight": "sha256:71c8617acb701a76625386fbe80a70041bbcb152cd773a7d65f556ea8076f94b",
-    "neutral": "sha256:09dc36deffbbef65cc1966399860e5c2f1881a4379d8cda98b8fff798b223430",
-    "technical": "sha256:6a3dc691c4b928a2670d538b9589bc1899be38f0b65d61b4a7e6ece5d2945591"
-  },
+  "history": [
+    {
+      "definition": "sha256:1130abafae496d2f33686c33edc77b3d25b2f08a764799150ba36760d605cad2",
+      "checklist": "sha256:54c9136c0931b7cf5b00225a3a63262a8a406620faf4b30e7a66df7fe9bcc4fb",
+      "images": {
+        "clinical": "sha256:f328e0dd754076df656882911072e5f45d7bf04d6e76b3bef6928aecbc458250",
+        "consulting": "sha256:d9170c2f184e5d8a18ed476fdff7250cddbab3776c7efb0b8a9f5e48376d6855",
+        "editorial": "sha256:db58030217e5f10aac22c3735f65d406748729f40abf5551a9f5ee76182906a4",
+        "midnight": "sha256:71c8617acb701a76625386fbe80a70041bbcb152cd773a7d65f556ea8076f94b",
+        "neutral": "sha256:09dc36deffbbef65cc1966399860e5c2f1881a4379d8cda98b8fff798b223430",
+        "technical": "sha256:6a3dc691c4b928a2670d538b9589bc1899be38f0b65d61b4a7e6ece5d2945591"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "critical-path-schedule-basis": {
+            "answer": "n/a",
+            "evidence": "No lags or separate calendars shown; boxes link finish-to-start and the footer states one working-day basis."
+          }
+        },
+        "neutral": {
+          "critical-path-schedule-basis": {
+            "answer": "n/a",
+            "evidence": "No lags or alternate calendars drawn; plain arrows between boxes and a single working-day basis in the footer."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:1130abafae496d2f33686c33edc77b3d25b2f08a764799150ba36760d605cad2",
+      "checklist": "sha256:54c9136c0931b7cf5b00225a3a63262a8a406620faf4b30e7a66df7fe9bcc4fb",
+      "images": {
+        "clinical": "sha256:f328e0dd754076df656882911072e5f45d7bf04d6e76b3bef6928aecbc458250",
+        "consulting": "sha256:d9170c2f184e5d8a18ed476fdff7250cddbab3776c7efb0b8a9f5e48376d6855",
+        "editorial": "sha256:db58030217e5f10aac22c3735f65d406748729f40abf5551a9f5ee76182906a4",
+        "midnight": "sha256:71c8617acb701a76625386fbe80a70041bbcb152cd773a7d65f556ea8076f94b",
+        "neutral": "sha256:09dc36deffbbef65cc1966399860e5c2f1881a4379d8cda98b8fff798b223430",
+        "technical": "sha256:6a3dc691c4b928a2670d538b9589bc1899be38f0b65d61b4a7e6ece5d2945591"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked chart: the key has a single entry, 'Critical path', beside a blue swatch."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the diagram is a node-and-arrow network of boxes with labels inside them."
+          }
+        },
+        "consulting": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack exists; the key lists one entry 'Critical path' with a blue swatch."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bar chart: the slide shows a left-to-right network of labelled boxes."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars; the slide shows boxes joined by arrows, with names printed inside each box."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars exist; this is a node-and-arrow schedule network on a dark slide."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars appear; the slide is a left-to-right network of boxes."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars on this slide; boxes joined by arrows hold their own labels."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:1130abafae496d2f33686c33edc77b3d25b2f08a764799150ba36760d605cad2",
+      "checklist": "sha256:54c9136c0931b7cf5b00225a3a63262a8a406620faf4b30e7a66df7fe9bcc4fb",
+      "images": {
+        "clinical": "sha256:f328e0dd754076df656882911072e5f45d7bf04d6e76b3bef6928aecbc458250",
+        "consulting": "sha256:d9170c2f184e5d8a18ed476fdff7250cddbab3776c7efb0b8a9f5e48376d6855",
+        "editorial": "sha256:db58030217e5f10aac22c3735f65d406748729f40abf5551a9f5ee76182906a4",
+        "midnight": "sha256:71c8617acb701a76625386fbe80a70041bbcb152cd773a7d65f556ea8076f94b",
+        "neutral": "sha256:09dc36deffbbef65cc1966399860e5c2f1881a4379d8cda98b8fff798b223430",
+        "technical": "sha256:6a3dc691c4b928a2670d538b9589bc1899be38f0b65d61b4a7e6ece5d2945591"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked chart; the key has a single terracotta swatch entry."
+          }
+        },
+        "midnight": {
+          "critical-path-schedule-basis": {
+            "answer": "n/a",
+            "evidence": "No lags or calendar differences are drawn; connections are plain dependencies and the footer states working days once."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack here; the key has one entry, a blue-outlined swatch 'Critical path'."
+          }
+        },
+        "neutral": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked bars; the key is a single swatch labelled 'Critical path'."
+          }
+        },
+        "technical": {
+          "critical-path-schedule-basis": {
+            "answer": "n/a",
+            "evidence": "No lags or calendar differences present; arrows are simple dependencies and the footer names one working-day basis."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacks: the key shows a single entry, a steel-blue swatch with 'Critical path'."
+          }
+        }
+      }
+    }
+  ],
   "imageDiffs": {
     "clinical": {
       "judgedHash": "sha256:f328e0dd754076df656882911072e5f45d7bf04d6e76b3bef6928aecbc458250",

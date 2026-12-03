@@ -1,0 +1,76 @@
+{
+  "block": "callout-box",
+  "definition": "sha256:395ff09406856478e021b6cc2fb805c6f68011d35eb777d91a8615a088d88ea5",
+  "checklist": "sha256:2f7f52cdf5a028d14ef46a9d0fa01249b207fc9e5a1371be1a43523811281c7a",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "technical": "sha256:f83a066f50aa3329d3b15374ac1ad4cfd6d9db6d7efd6e55a4ecb464a053f2a0",
+    "consulting": "sha256:fee7aef31f39ad09af5e6c1c68948e048e91f3f93bea242c155d1b914bf52f0d",
+    "editorial": "sha256:89debcd62a46e937999578611980c737a3a1b64e573d00e919b422574260148d",
+    "midnight": "sha256:0d7091cdbb47ec04225f989160c11545b9f7460b680faab83f3b971ae011cb7f",
+    "neutral": "sha256:40442372d3e1617ab15ccc9d9449ee7e1ac7000f3cbe32fa5b14c999a0a9825d",
+    "clinical": "sha256:1481cc8ce380f429a0e628e358f0f6774ed1f22452c980f849821f10eae6a4b0"
+  },
+  "answers": {
+    "clinical": {
+      "cb-warning": {
+        "answer": "n/a",
+        "evidence": "No serious-consequence warning: the cool grey-green 'Caveat' box in a narrower sans font states the Q4 26 estimate basis and the Lyon exclusion, a scope note."
+      }
+    },
+    "consulting": {
+      "cb-icon-with-words": {
+        "answer": "n/a",
+        "evidence": "No icon: the grey caveat box holds only a bold 'Caveat' heading and one line of body text, both starting at the box's left padding with no symbol."
+      },
+      "cb-warning": {
+        "answer": "n/a",
+        "evidence": "No serious-consequence warning: the light grey box headed 'Caveat' says Q4 26 is estimated from October and November sales, a methodology note under the bright blue highlighted column."
+      }
+    },
+    "editorial": {
+      "cb-icon-with-words": {
+        "answer": "n/a",
+        "evidence": "No icon: the beige box contains just the bold word 'Caveat' and a single sentence; nothing precedes the heading."
+      },
+      "cb-warning": {
+        "answer": "n/a",
+        "evidence": "No serious-consequence warning: the warm beige 'Caveat' box under the rust-coloured Q4 26 column only flags an estimate and the excluded Lyon store."
+      }
+    },
+    "midnight": {
+      "cb-icon-with-words": {
+        "answer": "n/a",
+        "evidence": "No icon: the dark panel shows white bold 'Caveat' and a white body sentence only; the only accent colour on the slide is the light blue Q4 26 column."
+      },
+      "cb-warning": {
+        "answer": "n/a",
+        "evidence": "No serious-consequence warning: on the dark navy slide the slightly lighter navy 'Caveat' panel explains an estimated quarter and an excluded store, not a risk of harm."
+      }
+    },
+    "neutral": {
+      "cb-icon-with-words": {
+        "answer": "n/a",
+        "evidence": "No icon: the light grey box is text only, bold 'Caveat' over one line ending 'sold in March 2025.'"
+      },
+      "cb-warning": {
+        "answer": "n/a",
+        "evidence": "No serious-consequence warning: the very light grey 'Caveat' box below the royal-blue 59 column carries a sales-estimate and store-exclusion note."
+      }
+    },
+    "technical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the chart above is vertical columns Q1 25 to Q4 26 with quarter labels centred under each column and the Q4 26 column in dark navy at 59."
+      },
+      "cb-warning": {
+        "answer": "n/a",
+        "evidence": "No serious-consequence warning: the bold 'Caveat' box on a pale blue-grey fill only notes Q4 26 is an estimate and the Lyon store is left out, a data scope note."
+      }
+    }
+  }
+}

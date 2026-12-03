@@ -1,0 +1,21 @@
+{
+  "block": "contact",
+  "definition": "sha256:327492fc01b34127f10971be54b0fbf2d303ac782d005b700a21811384e06e6b",
+  "checklist": "sha256:29ef8706dadec379656bc5ce49883188240db349898b0ad53dee8ae10c293772",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "editorial": "sha256:3b3a7f0158ca388797a59578fe9d78002ca8f7238fe5bbf73c4d305aa5d9af58"
+  },
+  "answers": {
+    "editorial": {
+      "contact-real-portrait": {
+        "answer": "n/a",
+        "evidence": "No photos: each of Maya Chen, Sam Okafor and Lena Berg has a beige circle with initials (MC, SO, LB) beside role, phone and email."
+      }
+    }
+  }
+}

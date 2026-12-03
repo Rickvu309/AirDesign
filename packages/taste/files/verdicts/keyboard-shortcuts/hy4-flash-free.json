@@ -1,744 +1,1835 @@
 {
   "block": "keyboard-shortcuts",
   "definition": "sha256:8e99429cc24d1dc2189302b9df9f91bc0cb30321d76d616c99854f8e5068bdd7",
-  "checklist": "sha256:5d5fcfd70fdcc655c50e928d95968d654364cc5905443ed492bd7e7887f7aab1",
+  "checklist": "sha256:403ae07773ef60c94e849fbc4d2d6b7a91ae285df72e1913eeb2f1619aed20e5",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"
   },
   "date": "2026-11-30",
-  "answers": {
-    "clinical": {
-      "shortcuts-few": {
-        "answer": "yes",
-        "evidence": "Four groups — Edit, Move and select, Format, Formulas — each show three shortcuts, inside the two-to-seven range."
-      },
-      "shortcuts-grouped": {
-        "answer": "yes",
-        "evidence": "Short task headings name the job of each group: Edit, Move and select, Format, Formulas."
-      },
-      "shortcuts-action-named": {
-        "answer": "yes",
-        "evidence": "Every row states the effect in plain words, for example 'Edit the active cell', 'Go to the next sheet' and 'Insert a sum'."
-      },
-      "shortcuts-modifier-order": {
-        "answer": "yes",
-        "evidence": "Modifiers lead and the main key is last in a fixed order, as in Ctrl Alt V and Ctrl Shift !."
-      },
-      "shortcuts-key-names": {
-        "answer": "yes",
-        "evidence": "Keys use normal keyboard names with a capital first letter: F2, Ctrl, Alt, Shift, Spacebar, Page down, F4."
-      },
-      "shortcuts-together-or-in-turn": {
-        "answer": "yes",
-        "evidence": "Adjacent keycaps mean a simultaneous chord, while the single sequence 'Alt H then A then C' marks its steps with 'then' in the same visual style."
-      },
-      "shortcuts-one-platform": {
-        "answer": "yes",
-        "evidence": "Only Windows-style keys appear — Ctrl, Alt, Shift and F-keys — with no Command or Option mixed in."
-      },
-      "shortcuts-keys-aligned": {
-        "answer": "yes",
-        "evidence": "Each row puts the action and its keys on one line, and every key sequence ends at the same right edge of its column."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "This is a shortcuts reference rather than a statistical chart, so a chart title does not apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led chart is present; the slide is a shortcuts list, so there is no chart headline to state a finding."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "There is no ONS-style chart headline on this shortcuts slide to measure for word count."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No chart title exists here, so there is nothing to front-load with key information."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical chart or subtitle appears, so there is no measure, geography or period to check."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The slide is not a C4 diagram, so no diagram-type-and-scope title is required."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The slide is not an IBCS exhibit, so no reporting unit, measure with unit and period title applies."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The dark navy headings and action text on the white slide have ample contrast against their background."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each action phrase clearly names the shortcut shown in the keycaps beside it."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Labels such as 'Fill down' and 'Insert a sum' use the same everyday terms as the headings and key names."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All action text, group headings and key names are set horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "There are no chart category names, long or short, in this shortcuts list."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars or bar-category labels are present to check for a shared right edge."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The text is set in a sans-serif face, and the block is not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only established key names such as Ctrl, Alt, F2 and Page down appear; no abbreviation is invented to fit a label."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The dark key names and action text are strongly contrasted against the light keycap fills and white slide."
-      },
-      "keycap-one-key": {
-        "answer": "yes",
-        "evidence": "Each box holds one key — F2 alone, Ctrl D as two boxes, Ctrl Alt V as three, and Alt H A C as four."
-      },
-      "keycap-same-height": {
-        "answer": "yes",
-        "evidence": "Short caps like D and wide caps like Spacebar and Page down are all drawn at the same height."
-      },
-      "keycap-square": {
-        "answer": "yes",
-        "evidence": "Single-character caps such as D, 1, ! and = look at least as wide as they are tall."
-      },
-      "keycap-centred": {
-        "answer": "yes",
-        "evidence": "Key names sit centred inside their rounded boxes, including the longer 'Page down' cap."
-      },
-      "keycap-reads-as-key": {
-        "answer": "yes",
-        "evidence": "Each keycap has a visible grey outline and light fill that separates it from the white slide, so it reads as a key."
-      },
-      "keycap-contrast": {
-        "answer": "yes",
-        "evidence": "Dark key text on the pale keycap fill is easy to read throughout."
-      }
-    },
-    "consulting": {
-      "shortcuts-few": {
-        "answer": "yes",
-        "evidence": "Each of the four groups lists only three shortcuts rather than an exhaustive set."
-      },
-      "shortcuts-grouped": {
-        "answer": "yes",
-        "evidence": "Short headings — Edit, Move and select, Format, Formulas — group the shortcuts by the task they perform."
-      },
-      "shortcuts-action-named": {
-        "answer": "yes",
-        "evidence": "Rows spell out the action in words, such as 'Open Paste Special', 'Select the column' and 'Recalculate all workbooks'."
-      },
-      "shortcuts-modifier-order": {
-        "answer": "yes",
-        "evidence": "Ctrl comes before Alt or Shift and the action key comes last, as in Ctrl Alt V and Ctrl Shift !."
-      },
-      "shortcuts-key-names": {
-        "answer": "yes",
-        "evidence": "Key labels use standard capitalized names such as F2, Ctrl, Alt, Shift, Spacebar and Page down."
-      },
-      "shortcuts-together-or-in-turn": {
-        "answer": "yes",
-        "evidence": "Side-by-side caps show simultaneous presses, while only the 'Alt H then A then C' row uses 'then' for successive keys."
-      },
-      "shortcuts-one-platform": {
-        "answer": "yes",
-        "evidence": "All keys are Windows-style — Ctrl, Alt, Shift, F-keys — with no Mac Command or Option keys."
-      },
-      "shortcuts-keys-aligned": {
-        "answer": "yes",
-        "evidence": "Every row keeps the action and keys on one line and the key groups share a right edge in each column."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart is shown, so the chart-title rule does not apply to this shortcuts table."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The block is a shortcuts list, not a finding-led chart, so there is no headline finding to check."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "There is no ONS-style chart headline present to count words in."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No chart headline exists in this shortcuts reference to be front-loaded."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical chart or subtitle appears, so measure, geography and period do not apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "This is not a C4 diagram, so no diagram type and scope title is needed."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "This is not an IBCS exhibit, so there is no reporting unit, measure and period title to identify."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Navy group headings and action text stand out clearly on the white background."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The wording of each row tells the reader which shortcut the adjacent keys perform."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Action labels use plain terms that match the headings and key names, with no conflicting vocabulary."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels and key names run horizontally across the slide."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "There are no chart categories, so no long category name needs shortening."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars or adjacent category labels appear here."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The labels are in a sans-serif typeface, and this is not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The only abbreviations are conventional key names like Ctrl, Alt and F4, already familiar in this context."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Action text and the dark key names are high contrast on the white slide and pale caps."
-      },
-      "keycap-one-key": {
-        "answer": "yes",
-        "evidence": "Every keycap corresponds to one key — three caps for Ctrl Alt V and four for the Alt-H-A-C sequence."
-      },
-      "keycap-same-height": {
-        "answer": "yes",
-        "evidence": "Wide caps such as Spacebar and Page down match the height of the narrow single-character caps."
-      },
-      "keycap-square": {
-        "answer": "yes",
-        "evidence": "Single-character caps like D, V, 1 and = are at least as wide as they are tall."
-      },
-      "keycap-centred": {
-        "answer": "yes",
-        "evidence": "Each key name is centred in its own box, including the longer Spacebar and Page down labels."
-      },
-      "keycap-reads-as-key": {
-        "answer": "yes",
-        "evidence": "The keycaps have a clearly drawn grey border and fill that sets them apart from the white slide."
-      },
-      "keycap-contrast": {
-        "answer": "yes",
-        "evidence": "Dark key lettering on the light cap fill meets the readability threshold throughout."
-      }
-    },
-    "editorial": {
-      "shortcuts-few": {
-        "answer": "yes",
-        "evidence": "Each group contains three shortcuts, well within the small two-to-seven set."
-      },
-      "shortcuts-grouped": {
-        "answer": "yes",
-        "evidence": "The four headings Edit, Move and select, Format and Formulas group entries by the job they do."
-      },
-      "shortcuts-action-named": {
-        "answer": "yes",
-        "evidence": "Rows describe the result in plain language, for example 'Apply the number format' and 'Cycle reference types'."
-      },
-      "shortcuts-modifier-order": {
-        "answer": "yes",
-        "evidence": "Modifiers consistently precede the main key, as in Ctrl Alt V, Ctrl Shift ! and Alt =."
-      },
-      "shortcuts-key-names": {
-        "answer": "yes",
-        "evidence": "Keys are labelled in familiar form — F2, Ctrl, Alt, Shift, Spacebar, Page down, F4 — with a capital first letter."
-      },
-      "shortcuts-together-or-in-turn": {
-        "answer": "yes",
-        "evidence": "Chords are shown as touching caps, and the sole sequence 'Alt H then A then C' uses 'then' between its steps in the same manner."
-      },
-      "shortcuts-one-platform": {
-        "answer": "yes",
-        "evidence": "All keys belong to the Windows convention; no Command or Option key is present."
-      },
-      "shortcuts-keys-aligned": {
-        "answer": "yes",
-        "evidence": "Each row is a single line with keys lined up along a common right edge in its column."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The image is a shortcuts list, not a statistical chart, so a chart title is not applicable."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No general-audience finding-led chart is shown, so there is no headline finding to judge."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "There is no ONS-style chart headline to check against a 15-word limit."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No chart title exists here, so front-loading key information is not relevant."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical chart or subtitle is present, so measure, geography and period do not apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "This is not a C4 diagram, so no diagram type and scope title applies."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "This is not an IBCS exhibit, so no reporting unit, measure with unit and period title is called for."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark brown headings and text read strongly against the warm cream background."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each action description makes clear which shortcut the keycaps beside it represent."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Labels use plain words consistent with the headings and key names, with no term mismatch."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text, including key names, is set horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No chart with long category names appears in this shortcuts block."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars or category labels to align."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The text is sans-serif, and the slide is not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only familiar key abbreviations such as Ctrl, Alt and F2 are used; no new one is invented for a label."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark brown text and key names have strong contrast against the cream slide and tan keycap fills."
-      },
-      "keycap-one-key": {
-        "answer": "yes",
-        "evidence": "One key per cap — three caps for Ctrl Alt V and four for Alt H then A then C."
-      },
-      "keycap-same-height": {
-        "answer": "yes",
-        "evidence": "All caps share the same height even though Spacebar and Page down are much wider."
-      },
-      "keycap-square": {
-        "answer": "yes",
-        "evidence": "Single-character caps such as D, !, 1 and = appear at least as wide as they are tall."
-      },
-      "keycap-centred": {
-        "answer": "yes",
-        "evidence": "Each key name sits centred in its tan box."
-      },
-      "keycap-reads-as-key": {
-        "answer": "yes",
-        "evidence": "The brown outline and tan fill make every keycap distinct from the cream slide."
-      },
-      "keycap-contrast": {
-        "answer": "yes",
-        "evidence": "Dark lettering on the light tan keycap fill is clearly legible."
-      }
-    },
-    "midnight": {
-      "shortcuts-few": {
-        "answer": "yes",
-        "evidence": "Each group lists just three shortcuts, not the full set a tool offers."
-      },
-      "shortcuts-grouped": {
-        "answer": "yes",
-        "evidence": "Short headings — Edit, Move and select, Format, Formulas — group shortcuts by task."
-      },
-      "shortcuts-action-named": {
-        "answer": "yes",
-        "evidence": "Every row describes its action plainly, such as 'Select the column' and 'Recalculate all workbooks'."
-      },
-      "shortcuts-modifier-order": {
-        "answer": "yes",
-        "evidence": "Modifiers appear first in fixed order and the main key last, as in Ctrl Alt V and Ctrl Shift !."
-      },
-      "shortcuts-key-names": {
-        "answer": "yes",
-        "evidence": "Keys are named conventionally with a capital first letter: F2, Ctrl, Alt, Shift, Spacebar, Page down."
-      },
-      "shortcuts-together-or-in-turn": {
-        "answer": "yes",
-        "evidence": "Adjacent keycaps indicate chords, while 'Alt H then A then C' alone uses 'then' to show successive presses."
-      },
-      "shortcuts-one-platform": {
-        "answer": "yes",
-        "evidence": "Only Windows keys such as Ctrl, Alt and Shift appear, with no Mac keys mixed in."
-      },
-      "shortcuts-keys-aligned": {
-        "answer": "yes",
-        "evidence": "Action and keys share a row, and all key sequences line up on a common right edge."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "This is a shortcuts reference, so there is no statistical chart that needs a title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led chart is present, so no headline finding can be checked."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style headline exists on this slide to count words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "There is no chart title here to place key information first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical chart or subtitle appears, so measure, geography and period are not relevant."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "This is not a C4 diagram, so no diagram-type-and-scope title is required."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "This is not an IBCS exhibit, so no reporting unit, measure and period title applies."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White headings and action text stand out sharply on the dark navy background."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each label names the specific shortcut shown next to it."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Action labels use plain terms consistent with the headings and key names."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels and key names are set horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "There are no chart category names to shorten in this shortcuts list."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars or bar-category labels are present."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The text is sans-serif and the slide is not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only standard key names like Ctrl, F2 and Page down appear; no abbreviation is coined for a label."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White action text and key names have high contrast against the dark slide and dark keycap fills."
-      },
-      "keycap-one-key": {
-        "answer": "yes",
-        "evidence": "Each cap holds one key — F2 alone, Ctrl D as two caps, Ctrl Alt V as three."
-      },
-      "keycap-same-height": {
-        "answer": "yes",
-        "evidence": "The wider Spacebar and Page down caps are the same height as the narrow ones."
-      },
-      "keycap-square": {
-        "answer": "yes",
-        "evidence": "Single-character caps like D, V, 1 and = are at least as wide as they are tall."
-      },
-      "keycap-centred": {
-        "answer": "yes",
-        "evidence": "Key names are centred inside their outlined dark boxes."
-      },
-      "keycap-reads-as-key": {
-        "answer": "yes",
-        "evidence": "The blue-grey border and slightly lighter fill make each keycap visible against the navy slide."
-      },
-      "keycap-contrast": {
-        "answer": "yes",
-        "evidence": "White key names are highly legible on the dark keycap fill."
-      }
-    },
-    "neutral": {
-      "shortcuts-few": {
-        "answer": "yes",
-        "evidence": "Four groups of three shortcuts each stay within the two-to-seven guideline."
-      },
-      "shortcuts-grouped": {
-        "answer": "yes",
-        "evidence": "Headings Edit, Move and select, Format and Formulas group the shortcuts by task."
-      },
-      "shortcuts-action-named": {
-        "answer": "yes",
-        "evidence": "Rows name the action in plain words, for example 'Open Format Cells' and 'Go to the last cell'."
-      },
-      "shortcuts-modifier-order": {
-        "answer": "yes",
-        "evidence": "Modifiers come first in a consistent order and the main key is last, as in Ctrl Alt V and Ctrl Shift !."
-      },
-      "shortcuts-key-names": {
-        "answer": "yes",
-        "evidence": "Key names use their familiar capitalized forms: F2, Ctrl, Alt, Shift, Spacebar, Page down."
-      },
-      "shortcuts-together-or-in-turn": {
-        "answer": "yes",
-        "evidence": "Simultaneous keys are adjacent caps, while the one successive sequence is marked with 'then' between Alt H, A and C."
-      },
-      "shortcuts-one-platform": {
-        "answer": "yes",
-        "evidence": "All keys are from the Windows set — Ctrl, Alt, Shift, F-keys — with no Command or Option."
-      },
-      "shortcuts-keys-aligned": {
-        "answer": "yes",
-        "evidence": "Every action sits on one line with its keys, and the key groups share a right edge in each column."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The slide contains a shortcuts table rather than a statistical chart, so a chart title does not apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led chart is shown, so there is no headline finding to assess."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "There is no ONS-style chart headline to measure for length."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No chart headline exists, so front-loading is not applicable."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical chart or subtitle appears, so measure, geography and period are not in play."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "This is not a C4 diagram, so no diagram type and scope title is required."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "This is not an IBCS exhibit, so no reporting unit, measure with unit and period title applies."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Black headings and action text have strong contrast on the white background."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each action phrase identifies the shortcut shown in the keycaps next to it."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Labels use the same plain vocabulary as the group headings and key names."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text and key labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "There are no chart categories in this shortcuts reference."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars or adjacent category labels exist here."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The labels are sans-serif, and the block is not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only established names such as Ctrl, Alt and F4 are used; no new abbreviation appears in a label."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark action text and key names are clearly readable against the white slide and light caps."
-      },
-      "keycap-one-key": {
-        "answer": "yes",
-        "evidence": "Each keycap represents exactly one key, with three caps for Ctrl Alt V and four for the sequence."
-      },
-      "keycap-same-height": {
-        "answer": "yes",
-        "evidence": "Long caps like Spacebar and Page down match the height of the single-character caps."
-      },
-      "keycap-square": {
-        "answer": "yes",
-        "evidence": "Caps holding one character, such as D, ! and =, are at least as wide as they are tall."
-      },
-      "keycap-centred": {
-        "answer": "yes",
-        "evidence": "Key names are centred in their boxes."
-      },
-      "keycap-reads-as-key": {
-        "answer": "yes",
-        "evidence": "The outlined boxes with a light fill stand apart from the white slide and read as keys."
-      },
-      "keycap-contrast": {
-        "answer": "yes",
-        "evidence": "Dark key text on the pale caps is comfortably legible."
-      }
-    },
-    "technical": {
-      "shortcuts-few": {
-        "answer": "yes",
-        "evidence": "Each group presents three shortcuts, within the two-to-seven range."
-      },
-      "shortcuts-grouped": {
-        "answer": "yes",
-        "evidence": "The shortcuts are grouped under short task headings: Edit, Move and select, Format, Formulas."
-      },
-      "shortcuts-action-named": {
-        "answer": "yes",
-        "evidence": "Each row describes its action in plain words, such as 'Edit the active cell' and 'Cycle reference types'."
-      },
-      "shortcuts-modifier-order": {
-        "answer": "yes",
-        "evidence": "Modifiers lead in a fixed order and the main key is last — Ctrl Alt V, Ctrl Shift !, Alt =."
-      },
-      "shortcuts-key-names": {
-        "answer": "yes",
-        "evidence": "Keys use normal keyboard names with a capital first letter: F2, Ctrl, Alt, Shift, Spacebar, Page down."
-      },
-      "shortcuts-together-or-in-turn": {
-        "answer": "yes",
-        "evidence": "Adjacent keycaps signal chords, while the single row 'Alt H then A then C' marks successive keys with 'then' in the same way."
-      },
-      "shortcuts-one-platform": {
-        "answer": "yes",
-        "evidence": "All keys are Windows-style — Ctrl, Alt, Shift, F-keys — with no Mac Command or Option keys."
-      },
-      "shortcuts-keys-aligned": {
-        "answer": "yes",
-        "evidence": "Each row contains one action and its keys, and the key groups line up along a shared right edge."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart is present, so the chart-title requirement does not apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "This is a shortcuts table, not a finding-led chart, so there is no headline finding to check."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "There is no ONS-style chart headline to evaluate for word count."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No chart title exists in this image to be front-loaded."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical chart or subtitle is present, so measure, geography and period are not applicable."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The slide is not a C4 diagram, so no diagram type and scope title applies."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The slide is not an IBCS exhibit, so no reporting unit, measure with unit and period title is needed."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy headings and action text have high contrast on the very light background."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each label clearly identifies the shortcut shown in the keycaps beside it."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Action labels use plain terms that agree with the headings and key names."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels and key names are set horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "There are no chart category names, so nothing needs shortening."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bar chart or category labels appear in this shortcuts slide."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The text is sans-serif and this is not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only familiar key names like Ctrl, Alt, F4 and Page down appear; no abbreviation is invented to fit a label."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text and key names are well contrasted against the pale slide and light caps."
-      },
-      "keycap-one-key": {
-        "answer": "yes",
-        "evidence": "One key per cap — F2 alone, Ctrl D as two caps, Ctrl Alt V as three and Alt H A C as four."
-      },
-      "keycap-same-height": {
-        "answer": "yes",
-        "evidence": "The wider Spacebar and Page down caps are drawn at the same height as the short ones."
-      },
-      "keycap-square": {
-        "answer": "yes",
-        "evidence": "Single-character caps like D, V, 1 and = are at least as wide as they are tall."
-      },
-      "keycap-centred": {
-        "answer": "yes",
-        "evidence": "Key names are centred in their boxes, including the multi-word Page down cap."
-      },
-      "keycap-reads-as-key": {
-        "answer": "yes",
-        "evidence": "The blue-grey outline and light fill make each keycap stand out from the pale slide as a key."
-      },
-      "keycap-contrast": {
-        "answer": "yes",
-        "evidence": "Dark key lettering on the light keycap fill is clearly legible."
-      }
+  "answers": {},
+  "images": {},
+  "history": [
+    {
+      "definition": "sha256:8e99429cc24d1dc2189302b9df9f91bc0cb30321d76d616c99854f8e5068bdd7",
+      "checklist": "sha256:5d5fcfd70fdcc655c50e928d95968d654364cc5905443ed492bd7e7887f7aab1",
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "shortcuts-few": {
+            "answer": "yes",
+            "evidence": "Four groups — Edit, Move and select, Format, Formulas — each show three shortcuts, inside the two-to-seven range."
+          },
+          "shortcuts-grouped": {
+            "answer": "yes",
+            "evidence": "Short task headings name the job of each group: Edit, Move and select, Format, Formulas."
+          },
+          "shortcuts-action-named": {
+            "answer": "yes",
+            "evidence": "Every row states the effect in plain words, for example 'Edit the active cell', 'Go to the next sheet' and 'Insert a sum'."
+          },
+          "shortcuts-modifier-order": {
+            "answer": "yes",
+            "evidence": "Modifiers lead and the main key is last in a fixed order, as in Ctrl Alt V and Ctrl Shift !."
+          },
+          "shortcuts-key-names": {
+            "answer": "yes",
+            "evidence": "Keys use normal keyboard names with a capital first letter: F2, Ctrl, Alt, Shift, Spacebar, Page down, F4."
+          },
+          "shortcuts-together-or-in-turn": {
+            "answer": "yes",
+            "evidence": "Adjacent keycaps mean a simultaneous chord, while the single sequence 'Alt H then A then C' marks its steps with 'then' in the same visual style."
+          },
+          "shortcuts-one-platform": {
+            "answer": "yes",
+            "evidence": "Only Windows-style keys appear — Ctrl, Alt, Shift and F-keys — with no Command or Option mixed in."
+          },
+          "shortcuts-keys-aligned": {
+            "answer": "yes",
+            "evidence": "Each row puts the action and its keys on one line, and every key sequence ends at the same right edge of its column."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "This is a shortcuts reference rather than a statistical chart, so a chart title does not apply."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No finding-led chart is present; the slide is a shortcuts list, so there is no chart headline to state a finding."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "There is no ONS-style chart headline on this shortcuts slide to measure for word count."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "No chart title exists here, so there is nothing to front-load with key information."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical chart or subtitle appears, so there is no measure, geography or period to check."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The slide is not a C4 diagram, so no diagram-type-and-scope title is required."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The slide is not an IBCS exhibit, so no reporting unit, measure with unit and period title applies."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The dark navy headings and action text on the white slide have ample contrast against their background."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each action phrase clearly names the shortcut shown in the keycaps beside it."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels such as 'Fill down' and 'Insert a sum' use the same everyday terms as the headings and key names."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All action text, group headings and key names are set horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "There are no chart category names, long or short, in this shortcuts list."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars or bar-category labels are present to check for a shared right edge."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The text is set in a sans-serif face, and the block is not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only established key names such as Ctrl, Alt, F2 and Page down appear; no abbreviation is invented to fit a label."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark key names and action text are strongly contrasted against the light keycap fills and white slide."
+          },
+          "keycap-one-key": {
+            "answer": "yes",
+            "evidence": "Each box holds one key — F2 alone, Ctrl D as two boxes, Ctrl Alt V as three, and Alt H A C as four."
+          },
+          "keycap-same-height": {
+            "answer": "yes",
+            "evidence": "Short caps like D and wide caps like Spacebar and Page down are all drawn at the same height."
+          },
+          "keycap-square": {
+            "answer": "yes",
+            "evidence": "Single-character caps such as D, 1, ! and = look at least as wide as they are tall."
+          },
+          "keycap-centred": {
+            "answer": "yes",
+            "evidence": "Key names sit centred inside their rounded boxes, including the longer 'Page down' cap."
+          },
+          "keycap-reads-as-key": {
+            "answer": "yes",
+            "evidence": "Each keycap has a visible grey outline and light fill that separates it from the white slide, so it reads as a key."
+          },
+          "keycap-contrast": {
+            "answer": "yes",
+            "evidence": "Dark key text on the pale keycap fill is easy to read throughout."
+          }
+        },
+        "consulting": {
+          "shortcuts-few": {
+            "answer": "yes",
+            "evidence": "Each of the four groups lists only three shortcuts rather than an exhaustive set."
+          },
+          "shortcuts-grouped": {
+            "answer": "yes",
+            "evidence": "Short headings — Edit, Move and select, Format, Formulas — group the shortcuts by the task they perform."
+          },
+          "shortcuts-action-named": {
+            "answer": "yes",
+            "evidence": "Rows spell out the action in words, such as 'Open Paste Special', 'Select the column' and 'Recalculate all workbooks'."
+          },
+          "shortcuts-modifier-order": {
+            "answer": "yes",
+            "evidence": "Ctrl comes before Alt or Shift and the action key comes last, as in Ctrl Alt V and Ctrl Shift !."
+          },
+          "shortcuts-key-names": {
+            "answer": "yes",
+            "evidence": "Key labels use standard capitalized names such as F2, Ctrl, Alt, Shift, Spacebar and Page down."
+          },
+          "shortcuts-together-or-in-turn": {
+            "answer": "yes",
+            "evidence": "Side-by-side caps show simultaneous presses, while only the 'Alt H then A then C' row uses 'then' for successive keys."
+          },
+          "shortcuts-one-platform": {
+            "answer": "yes",
+            "evidence": "All keys are Windows-style — Ctrl, Alt, Shift, F-keys — with no Mac Command or Option keys."
+          },
+          "shortcuts-keys-aligned": {
+            "answer": "yes",
+            "evidence": "Every row keeps the action and keys on one line and the key groups share a right edge in each column."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No statistical chart is shown, so the chart-title rule does not apply to this shortcuts table."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The block is a shortcuts list, not a finding-led chart, so there is no headline finding to check."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "There is no ONS-style chart headline present to count words in."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "No chart headline exists in this shortcuts reference to be front-loaded."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical chart or subtitle appears, so measure, geography and period do not apply."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "This is not a C4 diagram, so no diagram type and scope title is needed."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "This is not an IBCS exhibit, so there is no reporting unit, measure and period title to identify."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Navy group headings and action text stand out clearly on the white background."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The wording of each row tells the reader which shortcut the adjacent keys perform."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Action labels use plain terms that match the headings and key names, with no conflicting vocabulary."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels and key names run horizontally across the slide."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "There are no chart categories, so no long category name needs shortening."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars or adjacent category labels appear here."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The labels are in a sans-serif typeface, and this is not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The only abbreviations are conventional key names like Ctrl, Alt and F4, already familiar in this context."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Action text and the dark key names are high contrast on the white slide and pale caps."
+          },
+          "keycap-one-key": {
+            "answer": "yes",
+            "evidence": "Every keycap corresponds to one key — three caps for Ctrl Alt V and four for the Alt-H-A-C sequence."
+          },
+          "keycap-same-height": {
+            "answer": "yes",
+            "evidence": "Wide caps such as Spacebar and Page down match the height of the narrow single-character caps."
+          },
+          "keycap-square": {
+            "answer": "yes",
+            "evidence": "Single-character caps like D, V, 1 and = are at least as wide as they are tall."
+          },
+          "keycap-centred": {
+            "answer": "yes",
+            "evidence": "Each key name is centred in its own box, including the longer Spacebar and Page down labels."
+          },
+          "keycap-reads-as-key": {
+            "answer": "yes",
+            "evidence": "The keycaps have a clearly drawn grey border and fill that sets them apart from the white slide."
+          },
+          "keycap-contrast": {
+            "answer": "yes",
+            "evidence": "Dark key lettering on the light cap fill meets the readability threshold throughout."
+          }
+        },
+        "editorial": {
+          "shortcuts-few": {
+            "answer": "yes",
+            "evidence": "Each group contains three shortcuts, well within the small two-to-seven set."
+          },
+          "shortcuts-grouped": {
+            "answer": "yes",
+            "evidence": "The four headings Edit, Move and select, Format and Formulas group entries by the job they do."
+          },
+          "shortcuts-action-named": {
+            "answer": "yes",
+            "evidence": "Rows describe the result in plain language, for example 'Apply the number format' and 'Cycle reference types'."
+          },
+          "shortcuts-modifier-order": {
+            "answer": "yes",
+            "evidence": "Modifiers consistently precede the main key, as in Ctrl Alt V, Ctrl Shift ! and Alt =."
+          },
+          "shortcuts-key-names": {
+            "answer": "yes",
+            "evidence": "Keys are labelled in familiar form — F2, Ctrl, Alt, Shift, Spacebar, Page down, F4 — with a capital first letter."
+          },
+          "shortcuts-together-or-in-turn": {
+            "answer": "yes",
+            "evidence": "Chords are shown as touching caps, and the sole sequence 'Alt H then A then C' uses 'then' between its steps in the same manner."
+          },
+          "shortcuts-one-platform": {
+            "answer": "yes",
+            "evidence": "All keys belong to the Windows convention; no Command or Option key is present."
+          },
+          "shortcuts-keys-aligned": {
+            "answer": "yes",
+            "evidence": "Each row is a single line with keys lined up along a common right edge in its column."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The image is a shortcuts list, not a statistical chart, so a chart title is not applicable."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No general-audience finding-led chart is shown, so there is no headline finding to judge."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "There is no ONS-style chart headline to check against a 15-word limit."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "No chart title exists here, so front-loading key information is not relevant."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical chart or subtitle is present, so measure, geography and period do not apply."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "This is not a C4 diagram, so no diagram type and scope title applies."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "This is not an IBCS exhibit, so no reporting unit, measure with unit and period title is called for."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark brown headings and text read strongly against the warm cream background."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each action description makes clear which shortcut the keycaps beside it represent."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels use plain words consistent with the headings and key names, with no term mismatch."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text, including key names, is set horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No chart with long category names appears in this shortcuts block."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars or category labels to align."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The text is sans-serif, and the slide is not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only familiar key abbreviations such as Ctrl, Alt and F2 are used; no new one is invented for a label."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark brown text and key names have strong contrast against the cream slide and tan keycap fills."
+          },
+          "keycap-one-key": {
+            "answer": "yes",
+            "evidence": "One key per cap — three caps for Ctrl Alt V and four for Alt H then A then C."
+          },
+          "keycap-same-height": {
+            "answer": "yes",
+            "evidence": "All caps share the same height even though Spacebar and Page down are much wider."
+          },
+          "keycap-square": {
+            "answer": "yes",
+            "evidence": "Single-character caps such as D, !, 1 and = appear at least as wide as they are tall."
+          },
+          "keycap-centred": {
+            "answer": "yes",
+            "evidence": "Each key name sits centred in its tan box."
+          },
+          "keycap-reads-as-key": {
+            "answer": "yes",
+            "evidence": "The brown outline and tan fill make every keycap distinct from the cream slide."
+          },
+          "keycap-contrast": {
+            "answer": "yes",
+            "evidence": "Dark lettering on the light tan keycap fill is clearly legible."
+          }
+        },
+        "midnight": {
+          "shortcuts-few": {
+            "answer": "yes",
+            "evidence": "Each group lists just three shortcuts, not the full set a tool offers."
+          },
+          "shortcuts-grouped": {
+            "answer": "yes",
+            "evidence": "Short headings — Edit, Move and select, Format, Formulas — group shortcuts by task."
+          },
+          "shortcuts-action-named": {
+            "answer": "yes",
+            "evidence": "Every row describes its action plainly, such as 'Select the column' and 'Recalculate all workbooks'."
+          },
+          "shortcuts-modifier-order": {
+            "answer": "yes",
+            "evidence": "Modifiers appear first in fixed order and the main key last, as in Ctrl Alt V and Ctrl Shift !."
+          },
+          "shortcuts-key-names": {
+            "answer": "yes",
+            "evidence": "Keys are named conventionally with a capital first letter: F2, Ctrl, Alt, Shift, Spacebar, Page down."
+          },
+          "shortcuts-together-or-in-turn": {
+            "answer": "yes",
+            "evidence": "Adjacent keycaps indicate chords, while 'Alt H then A then C' alone uses 'then' to show successive presses."
+          },
+          "shortcuts-one-platform": {
+            "answer": "yes",
+            "evidence": "Only Windows keys such as Ctrl, Alt and Shift appear, with no Mac keys mixed in."
+          },
+          "shortcuts-keys-aligned": {
+            "answer": "yes",
+            "evidence": "Action and keys share a row, and all key sequences line up on a common right edge."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "This is a shortcuts reference, so there is no statistical chart that needs a title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No finding-led chart is present, so no headline finding can be checked."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "No ONS-style headline exists on this slide to count words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "There is no chart title here to place key information first."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical chart or subtitle appears, so measure, geography and period are not relevant."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "This is not a C4 diagram, so no diagram-type-and-scope title is required."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "This is not an IBCS exhibit, so no reporting unit, measure and period title applies."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White headings and action text stand out sharply on the dark navy background."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each label names the specific shortcut shown next to it."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Action labels use plain terms consistent with the headings and key names."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels and key names are set horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "There are no chart category names to shorten in this shortcuts list."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars or bar-category labels are present."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The text is sans-serif and the slide is not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only standard key names like Ctrl, F2 and Page down appear; no abbreviation is coined for a label."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White action text and key names have high contrast against the dark slide and dark keycap fills."
+          },
+          "keycap-one-key": {
+            "answer": "yes",
+            "evidence": "Each cap holds one key — F2 alone, Ctrl D as two caps, Ctrl Alt V as three."
+          },
+          "keycap-same-height": {
+            "answer": "yes",
+            "evidence": "The wider Spacebar and Page down caps are the same height as the narrow ones."
+          },
+          "keycap-square": {
+            "answer": "yes",
+            "evidence": "Single-character caps like D, V, 1 and = are at least as wide as they are tall."
+          },
+          "keycap-centred": {
+            "answer": "yes",
+            "evidence": "Key names are centred inside their outlined dark boxes."
+          },
+          "keycap-reads-as-key": {
+            "answer": "yes",
+            "evidence": "The blue-grey border and slightly lighter fill make each keycap visible against the navy slide."
+          },
+          "keycap-contrast": {
+            "answer": "yes",
+            "evidence": "White key names are highly legible on the dark keycap fill."
+          }
+        },
+        "neutral": {
+          "shortcuts-few": {
+            "answer": "yes",
+            "evidence": "Four groups of three shortcuts each stay within the two-to-seven guideline."
+          },
+          "shortcuts-grouped": {
+            "answer": "yes",
+            "evidence": "Headings Edit, Move and select, Format and Formulas group the shortcuts by task."
+          },
+          "shortcuts-action-named": {
+            "answer": "yes",
+            "evidence": "Rows name the action in plain words, for example 'Open Format Cells' and 'Go to the last cell'."
+          },
+          "shortcuts-modifier-order": {
+            "answer": "yes",
+            "evidence": "Modifiers come first in a consistent order and the main key is last, as in Ctrl Alt V and Ctrl Shift !."
+          },
+          "shortcuts-key-names": {
+            "answer": "yes",
+            "evidence": "Key names use their familiar capitalized forms: F2, Ctrl, Alt, Shift, Spacebar, Page down."
+          },
+          "shortcuts-together-or-in-turn": {
+            "answer": "yes",
+            "evidence": "Simultaneous keys are adjacent caps, while the one successive sequence is marked with 'then' between Alt H, A and C."
+          },
+          "shortcuts-one-platform": {
+            "answer": "yes",
+            "evidence": "All keys are from the Windows set — Ctrl, Alt, Shift, F-keys — with no Command or Option."
+          },
+          "shortcuts-keys-aligned": {
+            "answer": "yes",
+            "evidence": "Every action sits on one line with its keys, and the key groups share a right edge in each column."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The slide contains a shortcuts table rather than a statistical chart, so a chart title does not apply."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No finding-led chart is shown, so there is no headline finding to assess."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "There is no ONS-style chart headline to measure for length."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "No chart headline exists, so front-loading is not applicable."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical chart or subtitle appears, so measure, geography and period are not in play."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "This is not a C4 diagram, so no diagram type and scope title is required."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "This is not an IBCS exhibit, so no reporting unit, measure with unit and period title applies."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black headings and action text have strong contrast on the white background."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each action phrase identifies the shortcut shown in the keycaps next to it."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels use the same plain vocabulary as the group headings and key names."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text and key labels are horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "There are no chart categories in this shortcuts reference."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars or adjacent category labels exist here."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The labels are sans-serif, and the block is not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only established names such as Ctrl, Alt and F4 are used; no new abbreviation appears in a label."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark action text and key names are clearly readable against the white slide and light caps."
+          },
+          "keycap-one-key": {
+            "answer": "yes",
+            "evidence": "Each keycap represents exactly one key, with three caps for Ctrl Alt V and four for the sequence."
+          },
+          "keycap-same-height": {
+            "answer": "yes",
+            "evidence": "Long caps like Spacebar and Page down match the height of the single-character caps."
+          },
+          "keycap-square": {
+            "answer": "yes",
+            "evidence": "Caps holding one character, such as D, ! and =, are at least as wide as they are tall."
+          },
+          "keycap-centred": {
+            "answer": "yes",
+            "evidence": "Key names are centred in their boxes."
+          },
+          "keycap-reads-as-key": {
+            "answer": "yes",
+            "evidence": "The outlined boxes with a light fill stand apart from the white slide and read as keys."
+          },
+          "keycap-contrast": {
+            "answer": "yes",
+            "evidence": "Dark key text on the pale caps is comfortably legible."
+          }
+        },
+        "technical": {
+          "shortcuts-few": {
+            "answer": "yes",
+            "evidence": "Each group presents three shortcuts, within the two-to-seven range."
+          },
+          "shortcuts-grouped": {
+            "answer": "yes",
+            "evidence": "The shortcuts are grouped under short task headings: Edit, Move and select, Format, Formulas."
+          },
+          "shortcuts-action-named": {
+            "answer": "yes",
+            "evidence": "Each row describes its action in plain words, such as 'Edit the active cell' and 'Cycle reference types'."
+          },
+          "shortcuts-modifier-order": {
+            "answer": "yes",
+            "evidence": "Modifiers lead in a fixed order and the main key is last — Ctrl Alt V, Ctrl Shift !, Alt =."
+          },
+          "shortcuts-key-names": {
+            "answer": "yes",
+            "evidence": "Keys use normal keyboard names with a capital first letter: F2, Ctrl, Alt, Shift, Spacebar, Page down."
+          },
+          "shortcuts-together-or-in-turn": {
+            "answer": "yes",
+            "evidence": "Adjacent keycaps signal chords, while the single row 'Alt H then A then C' marks successive keys with 'then' in the same way."
+          },
+          "shortcuts-one-platform": {
+            "answer": "yes",
+            "evidence": "All keys are Windows-style — Ctrl, Alt, Shift, F-keys — with no Mac Command or Option keys."
+          },
+          "shortcuts-keys-aligned": {
+            "answer": "yes",
+            "evidence": "Each row contains one action and its keys, and the key groups line up along a shared right edge."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No statistical chart is present, so the chart-title requirement does not apply."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "This is a shortcuts table, not a finding-led chart, so there is no headline finding to check."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "There is no ONS-style chart headline to evaluate for word count."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "No chart title exists in this image to be front-loaded."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical chart or subtitle is present, so measure, geography and period are not applicable."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The slide is not a C4 diagram, so no diagram type and scope title applies."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The slide is not an IBCS exhibit, so no reporting unit, measure with unit and period title is needed."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy headings and action text have high contrast on the very light background."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each label clearly identifies the shortcut shown in the keycaps beside it."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Action labels use plain terms that agree with the headings and key names."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels and key names are set horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "There are no chart category names, so nothing needs shortening."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bar chart or category labels appear in this shortcuts slide."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The text is sans-serif and this is not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only familiar key names like Ctrl, Alt, F4 and Page down appear; no abbreviation is invented to fit a label."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text and key names are well contrasted against the pale slide and light caps."
+          },
+          "keycap-one-key": {
+            "answer": "yes",
+            "evidence": "One key per cap — F2 alone, Ctrl D as two caps, Ctrl Alt V as three and Alt H A C as four."
+          },
+          "keycap-same-height": {
+            "answer": "yes",
+            "evidence": "The wider Spacebar and Page down caps are drawn at the same height as the short ones."
+          },
+          "keycap-square": {
+            "answer": "yes",
+            "evidence": "Single-character caps like D, V, 1 and = are at least as wide as they are tall."
+          },
+          "keycap-centred": {
+            "answer": "yes",
+            "evidence": "Key names are centred in their boxes, including the multi-word Page down cap."
+          },
+          "keycap-reads-as-key": {
+            "answer": "yes",
+            "evidence": "The blue-grey outline and light fill make each keycap stand out from the pale slide as a key."
+          },
+          "keycap-contrast": {
+            "answer": "yes",
+            "evidence": "Dark key lettering on the light keycap fill is clearly legible."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "shortcuts-few",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "shortcuts-grouped",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "shortcuts-action-named",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "shortcuts-modifier-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "shortcuts-key-names",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "shortcuts-together-or-in-turn",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "shortcuts-one-platform",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "shortcuts-keys-aligned",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-present",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-finding",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-length",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-front-loaded",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-statistical-context",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-scope",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-financial-subject",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-sans-serif",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-new-abbreviations",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "keycap-one-key",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "keycap-same-height",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "keycap-square",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "keycap-centred",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "keycap-reads-as-key",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "keycap-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "shortcuts-few",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "shortcuts-grouped",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "shortcuts-action-named",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "shortcuts-modifier-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "shortcuts-key-names",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "shortcuts-together-or-in-turn",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "shortcuts-one-platform",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "shortcuts-keys-aligned",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-present",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-finding",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-length",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-front-loaded",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-statistical-context",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-scope",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-financial-subject",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-sans-serif",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-new-abbreviations",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "keycap-one-key",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "keycap-same-height",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "keycap-square",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "keycap-centred",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "keycap-reads-as-key",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "keycap-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "shortcuts-few",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "shortcuts-grouped",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "shortcuts-action-named",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "shortcuts-modifier-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "shortcuts-key-names",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "shortcuts-together-or-in-turn",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "shortcuts-one-platform",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "shortcuts-keys-aligned",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-present",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-finding",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-length",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-front-loaded",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-statistical-context",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-scope",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-financial-subject",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-sans-serif",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-new-abbreviations",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "keycap-one-key",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "keycap-same-height",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "keycap-square",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "keycap-centred",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "keycap-reads-as-key",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "keycap-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "shortcuts-few",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "shortcuts-grouped",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "shortcuts-action-named",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "shortcuts-modifier-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "shortcuts-key-names",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "shortcuts-together-or-in-turn",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "shortcuts-one-platform",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "shortcuts-keys-aligned",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-present",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-finding",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-length",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-front-loaded",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-statistical-context",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-scope",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-financial-subject",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-sans-serif",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-new-abbreviations",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "keycap-one-key",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "keycap-same-height",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "keycap-square",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "keycap-centred",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "keycap-reads-as-key",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "keycap-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "shortcuts-few",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "shortcuts-grouped",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "shortcuts-action-named",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "shortcuts-modifier-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "shortcuts-key-names",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "shortcuts-together-or-in-turn",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "shortcuts-one-platform",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "shortcuts-keys-aligned",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-present",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-finding",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-length",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-front-loaded",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-statistical-context",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-scope",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-financial-subject",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-sans-serif",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-new-abbreviations",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "keycap-one-key",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "keycap-same-height",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "keycap-square",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "keycap-centred",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "keycap-reads-as-key",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "keycap-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "shortcuts-few",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "shortcuts-grouped",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "shortcuts-action-named",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "shortcuts-modifier-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "shortcuts-key-names",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "shortcuts-together-or-in-turn",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "shortcuts-one-platform",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "shortcuts-keys-aligned",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-present",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-finding",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-length",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-front-loaded",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-statistical-context",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-scope",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-financial-subject",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-sans-serif",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-new-abbreviations",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "keycap-one-key",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "keycap-same-height",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "keycap-square",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "keycap-centred",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "keycap-reads-as-key",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "keycap-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

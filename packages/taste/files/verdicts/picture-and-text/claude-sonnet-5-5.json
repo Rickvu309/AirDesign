@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:2eff568f66802b38d813e891c1ef3e977f2b95921ceb1b6c8c34e7c8f5eff619",
+    "consulting": "sha256:a030cf9e72ae92e892b8b656cf00c45146b02de1a717a1164fe54722def0ac5d",
+    "editorial": "sha256:2ef220bb812881e4f37a6b976d8dc8e7af25719282e26303b65980295b876612",
+    "midnight": "sha256:98c5f3022e78ed3da15d72415f5dc894bef1406941686a3d084bc5927f2140e5",
+    "neutral": "sha256:9be600e65fd2b6900dd2b1f62403e2fd5e138438681a9353386a36da8c996271",
+    "technical": "sha256:5bd279c423f606f6251a505244467f0f448bd76e8bf3365038445ae33f1cb274"
+  },
   "answers": {
     "clinical": {
       "picture-text-relevant": {
@@ -37,10 +45,6 @@
         "answer": "yes",
         "evidence": "All three points are complete present-tense statements about the ship (One ship comes in..., Its deck is stacked..., No other ship waits...)."
       },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "The points have no sequence or rank, so unnumbered bullets are right."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "The points are marked with round bullets."
@@ -60,6 +64,10 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Bullet text (about #212B32) on white is roughly 14.4:1."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered items: the three dot bullets about one ship, its stacked deck and no other ship waiting are descriptive points beside a container-ship photo, not steps or a ranking."
       }
     },
     "consulting": {
@@ -145,10 +153,6 @@
         "answer": "yes",
         "evidence": "All three bullets are complete declarative sentences about the ship."
       },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "The points have no order or rank, so plain bullets are correct."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "The bullets are round dots, not numbers."
@@ -168,6 +172,10 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Bullet text (about #231F1C) on cream is roughly 15.4:1."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not an ordered list: three bullets under Koper had no queue state parallel facts about a ship with a tug, beside a container-ship photo, with no ranking or steps."
       }
     },
     "midnight": {
@@ -331,58 +339,6 @@
         "answer": "yes",
         "evidence": "Bullet text (about #151E32) on the pale slide is roughly 15.9:1."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:2eff568f66802b38d813e891c1ef3e977f2b95921ceb1b6c8c34e7c8f5eff619",
-    "consulting": "sha256:a030cf9e72ae92e892b8b656cf00c45146b02de1a717a1164fe54722def0ac5d",
-    "editorial": "sha256:2ef220bb812881e4f37a6b976d8dc8e7af25719282e26303b65980295b876612",
-    "midnight": "sha256:98c5f3022e78ed3da15d72415f5dc894bef1406941686a3d084bc5927f2140e5",
-    "neutral": "sha256:9be600e65fd2b6900dd2b1f62403e2fd5e138438681a9353386a36da8c996271",
-    "technical": "sha256:5bd279c423f606f6251a505244467f0f448bd76e8bf3365038445ae33f1cb274"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:2eff568f66802b38d813e891c1ef3e977f2b95921ceb1b6c8c34e7c8f5eff619",
-      "freshHash": "sha256:2eff568f66802b38d813e891c1ef3e977f2b95921ceb1b6c8c34e7c8f5eff619",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:a030cf9e72ae92e892b8b656cf00c45146b02de1a717a1164fe54722def0ac5d",
-      "freshHash": "sha256:a030cf9e72ae92e892b8b656cf00c45146b02de1a717a1164fe54722def0ac5d",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:2ef220bb812881e4f37a6b976d8dc8e7af25719282e26303b65980295b876612",
-      "freshHash": "sha256:2ef220bb812881e4f37a6b976d8dc8e7af25719282e26303b65980295b876612",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:98c5f3022e78ed3da15d72415f5dc894bef1406941686a3d084bc5927f2140e5",
-      "freshHash": "sha256:98c5f3022e78ed3da15d72415f5dc894bef1406941686a3d084bc5927f2140e5",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:9be600e65fd2b6900dd2b1f62403e2fd5e138438681a9353386a36da8c996271",
-      "freshHash": "sha256:9be600e65fd2b6900dd2b1f62403e2fd5e138438681a9353386a36da8c996271",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:5bd279c423f606f6251a505244467f0f448bd76e8bf3365038445ae33f1cb274",
-      "freshHash": "sha256:5bd279c423f606f6251a505244467f0f448bd76e8bf3365038445ae33f1cb274",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -596,6 +552,92 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:3e081302617ee4779c9ec52aed5a8723f4bd5783fd012c81d093d709b6a74849",
+      "checklist": "sha256:c6537fefca2bd2e38c667e9203086bb4d7f9eeb38075552ba7222bb4f714876e",
+      "images": {
+        "clinical": "sha256:2eff568f66802b38d813e891c1ef3e977f2b95921ceb1b6c8c34e7c8f5eff619",
+        "consulting": "sha256:a030cf9e72ae92e892b8b656cf00c45146b02de1a717a1164fe54722def0ac5d",
+        "editorial": "sha256:2ef220bb812881e4f37a6b976d8dc8e7af25719282e26303b65980295b876612",
+        "midnight": "sha256:98c5f3022e78ed3da15d72415f5dc894bef1406941686a3d084bc5927f2140e5",
+        "neutral": "sha256:9be600e65fd2b6900dd2b1f62403e2fd5e138438681a9353386a36da8c996271",
+        "technical": "sha256:5bd279c423f606f6251a505244467f0f448bd76e8bf3365038445ae33f1cb274"
+      },
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "The points have no sequence or rank, so unnumbered bullets are right."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:3e081302617ee4779c9ec52aed5a8723f4bd5783fd012c81d093d709b6a74849",
+      "checklist": "sha256:c6537fefca2bd2e38c667e9203086bb4d7f9eeb38075552ba7222bb4f714876e",
+      "images": {
+        "clinical": "sha256:2eff568f66802b38d813e891c1ef3e977f2b95921ceb1b6c8c34e7c8f5eff619",
+        "consulting": "sha256:a030cf9e72ae92e892b8b656cf00c45146b02de1a717a1164fe54722def0ac5d",
+        "editorial": "sha256:2ef220bb812881e4f37a6b976d8dc8e7af25719282e26303b65980295b876612",
+        "midnight": "sha256:98c5f3022e78ed3da15d72415f5dc894bef1406941686a3d084bc5927f2140e5",
+        "neutral": "sha256:9be600e65fd2b6900dd2b1f62403e2fd5e138438681a9353386a36da8c996271",
+        "technical": "sha256:5bd279c423f606f6251a505244467f0f448bd76e8bf3365038445ae33f1cb274"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "The points have no order or rank, so plain bullets are correct."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:2eff568f66802b38d813e891c1ef3e977f2b95921ceb1b6c8c34e7c8f5eff619",
+      "freshHash": "sha256:2eff568f66802b38d813e891c1ef3e977f2b95921ceb1b6c8c34e7c8f5eff619",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:a030cf9e72ae92e892b8b656cf00c45146b02de1a717a1164fe54722def0ac5d",
+      "freshHash": "sha256:a030cf9e72ae92e892b8b656cf00c45146b02de1a717a1164fe54722def0ac5d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:2ef220bb812881e4f37a6b976d8dc8e7af25719282e26303b65980295b876612",
+      "freshHash": "sha256:2ef220bb812881e4f37a6b976d8dc8e7af25719282e26303b65980295b876612",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:98c5f3022e78ed3da15d72415f5dc894bef1406941686a3d084bc5927f2140e5",
+      "freshHash": "sha256:98c5f3022e78ed3da15d72415f5dc894bef1406941686a3d084bc5927f2140e5",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:9be600e65fd2b6900dd2b1f62403e2fd5e138438681a9353386a36da8c996271",
+      "freshHash": "sha256:9be600e65fd2b6900dd2b1f62403e2fd5e138438681a9353386a36da8c996271",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:5bd279c423f606f6251a505244467f0f448bd76e8bf3365038445ae33f1cb274",
+      "freshHash": "sha256:5bd279c423f606f6251a505244467f0f448bd76e8bf3365038445ae33f1cb274",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

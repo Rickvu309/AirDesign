@@ -1,0 +1,21 @@
+{
+  "block": "logic-model",
+  "definition": "sha256:b2bd813b693da2f5fab0aa57d53a152cdd566d1767b7f7763323d5e1285a73d4",
+  "checklist": "sha256:a77f6f7d58ea392660b628e974b30183e9502df6bf0183f5fc2f527b6f614761",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "neutral": "sha256:87e99fb23ddb85e010a4d228dce0a39f68e12748df5cc8a1444e766a44fc354c"
+  },
+  "answers": {
+    "neutral": {
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Across the five arrow-linked cards (light-gray Inputs and Activities, royal-blue Outputs, Outcomes, and Impact), all nine bullet items ('Energy advisers', 'Retrofit grants', 'Advise owners', 'Fund insulation', 'Home energy plans', 'Insulated homes', 'Less heat loss', 'Lower heating bills', 'Less fuel poverty') end cleanly without trailing semicolons, commas, or conjunctions."
+      }
+    }
+  }
+}

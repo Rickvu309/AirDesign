@@ -1,0 +1,21 @@
+{
+  "block": "bubble-map",
+  "definition": "sha256:6e8e37b53e43ec5315260f8bb4865178989e2fd63dd0bc4b2847a766ff759365",
+  "checklist": "sha256:cd7ea448541ef8063315485690c5b4c10d80f47d7a46723fe06bcc624d8e2df8",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "neutral": "sha256:b989edcd7183a5b978cda5f490c17d04d2d59575b03201cd3a4a1dff5a77ef25"
+  },
+  "answers": {
+    "neutral": {
+      "bubble-map-overlap": {
+        "answer": "n/a",
+        "evidence": "No overlapping circles: five separated blue-filled circles mark Glasgow, Belfast, Hull, Bristol, and London on the gray UK map with clear space between every hub."
+      }
+    }
+  }
+}

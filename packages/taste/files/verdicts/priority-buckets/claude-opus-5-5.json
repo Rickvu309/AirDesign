@@ -1,0 +1,53 @@
+{
+  "block": "priority-buckets",
+  "definition": "sha256:59838400b9fd65fe321cc094c58bf7adf11b687971b572a568f7eb095eb0866a",
+  "checklist": "sha256:b2cde9a1abbdd009efcd1752fad6f300ce4360660ca0dd2120ebbce546c7cefb",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:9dad3b33b320ce8014ccc1b892b5e50779f1c8157eb51bb7b3fd6557555f5836",
+    "editorial": "sha256:1ba14be649031af045a6c37d2e58a8c017eecc6c283afe6359a205d2cc740c74",
+    "midnight": "sha256:f74031d1e7641df2489ab84815f81e9e15373212f45670c56500da8a66914337",
+    "neutral": "sha256:15a1c65c36ec815e242d104ef29f1d2fee09ba314a5594842629806a76a1a6c1",
+    "technical": "sha256:773c6e93984ccc243cb12a98f3243829e6e3f4318cb537affd1b0da20eb94209"
+  },
+  "answers": {
+    "clinical": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Items are not ranked: each bucket holds an unordered bulleted set (e.g. 'Online booking', 'Card payments', 'Email receipts' under Must have); the bucket order is carried by the named headers Must, Should, Could, Won't."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: every item in the four boxes uses a plain small dot bullet, and only the 'Must have' header is set apart with a solid blue fill."
+      }
+    },
+    "editorial": {
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: items such as 'Gift vouchers' and 'Loyalty points' use plain black dot bullets; emphasis comes from the rust-filled 'Must have' header against beige headers elsewhere."
+      }
+    },
+    "midnight": {
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: white dot bullets mark each item in the dark rounded cards, and the 'Must have' card is lifted by a periwinkle header and outline."
+      }
+    },
+    "neutral": {
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: plain round bullets precede 'Mobile app', 'Pricing in euros' and the rest; the first bucket alone has a royal blue header bar and blue border."
+      }
+    },
+    "technical": {
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: small dot bullets in all four square-cornered boxes; the 'Must have' box has a navy header and navy outline while the others have pale grey headers."
+      }
+    }
+  }
+}

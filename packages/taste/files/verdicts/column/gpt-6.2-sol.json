@@ -26,17 +26,9 @@
         "answer": "n/a",
         "evidence": "There is only one monthly passenger series."
       },
-      "column-gap": {
-        "answer": "yes",
-        "evidence": "Adjacent columns have roughly 86 pixels of space and are roughly 120 pixels wide."
-      },
       "column-missing": {
         "answer": "n/a",
         "evidence": "All eight months specified in the subtitle, January through August, have observations."
-      },
-      "column-focus": {
-        "answer": "yes",
-        "evidence": "Jul is the only accented column, and July is the peak named in the title."
       },
       "column-context": {
         "answer": "n/a",
@@ -62,10 +54,6 @@
         "answer": "n/a",
         "evidence": "All passenger counts in the plot are positive."
       },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "This exhibit reports historical passenger volumes without IBCS scenarios."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Near-black counts are on white above the columns."
@@ -81,10 +69,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "The month labels and counts run horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The categories are eight short month labels."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -114,10 +98,6 @@
         "answer": "yes",
         "evidence": "The subtitle identifies international airline passengers in thousands and the January to August 1960 window."
       },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title reports historical passenger counts outside financial reporting."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy headline and blue-grey subtitle sit on white."
@@ -129,10 +109,6 @@
       "source-line-below": {
         "answer": "yes",
         "evidence": "The series credit follows the month labels immediately below the chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The series credit shares the left edge of the heading and horizontal axis."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -156,17 +132,9 @@
         "answer": "n/a",
         "evidence": "There is only one monthly passenger series."
       },
-      "column-gap": {
-        "answer": "yes",
-        "evidence": "Adjacent columns have roughly 86 pixels of space and are roughly 120 pixels wide."
-      },
       "column-missing": {
         "answer": "n/a",
         "evidence": "All eight months specified in the subtitle, January through August, have observations."
-      },
-      "column-focus": {
-        "answer": "yes",
-        "evidence": "Jul is the only accented column, and July is the peak named in the title."
       },
       "column-context": {
         "answer": "n/a",
@@ -192,10 +160,6 @@
         "answer": "n/a",
         "evidence": "All passenger counts in the plot are positive."
       },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "This exhibit reports historical passenger volumes without IBCS scenarios."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Counts across the chart are near-black on white."
@@ -211,10 +175,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "The month labels and counts run horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The categories are eight short month labels."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -244,10 +204,6 @@
         "answer": "yes",
         "evidence": "The subtitle identifies international airline passengers in thousands and the January to August 1960 window."
       },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title reports historical passenger counts outside financial reporting."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark headline and grey subtitle contrast against white."
@@ -259,10 +215,6 @@
       "source-line-below": {
         "answer": "yes",
         "evidence": "The series credit follows the month labels immediately below the chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The series credit shares the left edge of the heading and horizontal axis."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -286,17 +238,9 @@
         "answer": "n/a",
         "evidence": "There is only one monthly passenger series."
       },
-      "column-gap": {
-        "answer": "yes",
-        "evidence": "Adjacent columns have roughly 86 pixels of space and are roughly 120 pixels wide."
-      },
       "column-missing": {
         "answer": "n/a",
         "evidence": "All eight months specified in the subtitle, January through August, have observations."
-      },
-      "column-focus": {
-        "answer": "yes",
-        "evidence": "Jul is the only accented column, and July is the peak named in the title."
       },
       "column-context": {
         "answer": "n/a",
@@ -322,10 +266,6 @@
         "answer": "n/a",
         "evidence": "All passenger counts in the plot are positive."
       },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "This exhibit reports historical passenger volumes without IBCS scenarios."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "The count labels are black on cream above each column."
@@ -341,10 +281,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "The month labels and counts run horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The categories are eight short month labels."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -374,10 +310,6 @@
         "answer": "yes",
         "evidence": "The subtitle identifies international airline passengers in thousands and the January to August 1960 window."
       },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title reports historical passenger counts outside financial reporting."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The headline is black and the subtitle brown-grey on pale cream."
@@ -389,10 +321,6 @@
       "source-line-below": {
         "answer": "yes",
         "evidence": "The series credit follows the month labels immediately below the chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The series credit shares the left edge of the heading and horizontal axis."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -416,17 +344,9 @@
         "answer": "n/a",
         "evidence": "There is only one monthly passenger series."
       },
-      "column-gap": {
-        "answer": "yes",
-        "evidence": "Adjacent columns have roughly 86 pixels of space and are roughly 120 pixels wide."
-      },
       "column-missing": {
         "answer": "n/a",
         "evidence": "All eight months specified in the subtitle, January through August, have observations."
-      },
-      "column-focus": {
-        "answer": "yes",
-        "evidence": "Jul is the only accented column, and July is the peak named in the title."
       },
       "column-context": {
         "answer": "n/a",
@@ -452,10 +372,6 @@
         "answer": "n/a",
         "evidence": "All passenger counts in the plot are positive."
       },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "This exhibit reports historical passenger volumes without IBCS scenarios."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "White counts sit on dark navy above every column."
@@ -471,10 +387,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "The month labels and counts run horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The categories are eight short month labels."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -504,10 +416,6 @@
         "answer": "yes",
         "evidence": "The subtitle identifies international airline passengers in thousands and the January to August 1960 window."
       },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title reports historical passenger counts outside financial reporting."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The title is white and the subtitle is pale blue-grey on midnight navy."
@@ -519,10 +427,6 @@
       "source-line-below": {
         "answer": "yes",
         "evidence": "The series credit follows the month labels immediately below the chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The series credit shares the left edge of the heading and horizontal axis."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -546,17 +450,9 @@
         "answer": "n/a",
         "evidence": "There is only one monthly passenger series."
       },
-      "column-gap": {
-        "answer": "yes",
-        "evidence": "Adjacent columns have roughly 86 pixels of space and are roughly 120 pixels wide."
-      },
       "column-missing": {
         "answer": "n/a",
         "evidence": "All eight months specified in the subtitle, January through August, have observations."
-      },
-      "column-focus": {
-        "answer": "yes",
-        "evidence": "Jul is the only accented column, and July is the peak named in the title."
       },
       "column-context": {
         "answer": "n/a",
@@ -582,10 +478,6 @@
         "answer": "n/a",
         "evidence": "All passenger counts in the plot are positive."
       },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "This exhibit reports historical passenger volumes without IBCS scenarios."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Black monthly counts stand against white."
@@ -601,10 +493,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "The month labels and counts run horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The categories are eight short month labels."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -634,10 +522,6 @@
         "answer": "yes",
         "evidence": "The subtitle identifies international airline passengers in thousands and the January to August 1960 window."
       },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title reports historical passenger counts outside financial reporting."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The black title and dark slate subtitle are printed on white."
@@ -649,10 +533,6 @@
       "source-line-below": {
         "answer": "yes",
         "evidence": "The series credit follows the month labels immediately below the chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The series credit shares the left edge of the heading and horizontal axis."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -676,17 +556,9 @@
         "answer": "n/a",
         "evidence": "There is only one monthly passenger series."
       },
-      "column-gap": {
-        "answer": "yes",
-        "evidence": "Adjacent columns have roughly 86 pixels of space and are roughly 120 pixels wide."
-      },
       "column-missing": {
         "answer": "n/a",
         "evidence": "All eight months specified in the subtitle, January through August, have observations."
-      },
-      "column-focus": {
-        "answer": "yes",
-        "evidence": "Jul is the only accented column, and July is the peak named in the title."
       },
       "column-context": {
         "answer": "n/a",
@@ -712,10 +584,6 @@
         "answer": "n/a",
         "evidence": "All passenger counts in the plot are positive."
       },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "This exhibit reports historical passenger volumes without IBCS scenarios."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "The deep navy numbers are on very pale blue-grey."
@@ -731,10 +599,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "The month labels and counts run horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The categories are eight short month labels."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -764,10 +628,6 @@
         "answer": "yes",
         "evidence": "The subtitle identifies international airline passengers in thousands and the January to August 1960 window."
       },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title reports historical passenger counts outside financial reporting."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The near-black title and slate subtitle are on a pale blue-grey ground."
@@ -779,10 +639,6 @@
       "source-line-below": {
         "answer": "yes",
         "evidence": "The series credit follows the month labels immediately below the chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The series credit shares the left edge of the heading and horizontal axis."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -981,6 +837,443 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:8d6557d87deb9ce54b9f6c8710809d7f42e19332f0565e111916e0d109e654d8",
+      "checklist": "sha256:51a6bbfde2b9209090a3d68d771cffbb20fe77fc6a54b07eebd2733d3ff80145",
+      "images": {
+        "clinical": "sha256:8cb59846fe7c23e7fddc52f5041ea19d22c7bd63f1c046fb0ecbccd680d8a3dd",
+        "consulting": "sha256:a6f4f3e1780f47f2ec78b9249133caa35be47e8bb3af5db786f3308d6eb5938f",
+        "editorial": "sha256:18f20f7b67ee50480f76f3f0e017f36c78954b79cb948eeb031a34ec846f6f31",
+        "midnight": "sha256:77649b9f16b2caf8034034ec731edb5b837b51c5c87797d740d28ecfecc36e48",
+        "neutral": "sha256:d33f3b239a0b38d26d9f12013ce44c6d30abc425e1da57bf53b0598b196286d0",
+        "technical": "sha256:703329e6388ce6138a3c4e558d002ef9343217047f323446ed962b620d1e2357"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "column-gap": {
+            "answer": "yes",
+            "evidence": "Adjacent columns have roughly 86 pixels of space and are roughly 120 pixels wide."
+          },
+          "column-focus": {
+            "answer": "yes",
+            "evidence": "Jul is the only accented column, and July is the peak named in the title."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "This exhibit reports historical passenger volumes without IBCS scenarios."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The categories are eight short month labels."
+          }
+        },
+        "consulting": {
+          "column-gap": {
+            "answer": "yes",
+            "evidence": "Adjacent columns have roughly 86 pixels of space and are roughly 120 pixels wide."
+          },
+          "column-focus": {
+            "answer": "yes",
+            "evidence": "Jul is the only accented column, and July is the peak named in the title."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "This exhibit reports historical passenger volumes without IBCS scenarios."
+          }
+        },
+        "editorial": {
+          "column-gap": {
+            "answer": "yes",
+            "evidence": "Adjacent columns have roughly 86 pixels of space and are roughly 120 pixels wide."
+          },
+          "column-focus": {
+            "answer": "yes",
+            "evidence": "Jul is the only accented column, and July is the peak named in the title."
+          }
+        },
+        "midnight": {
+          "column-gap": {
+            "answer": "yes",
+            "evidence": "Adjacent columns have roughly 86 pixels of space and are roughly 120 pixels wide."
+          },
+          "column-focus": {
+            "answer": "yes",
+            "evidence": "Jul is the only accented column, and July is the peak named in the title."
+          }
+        },
+        "neutral": {
+          "column-gap": {
+            "answer": "yes",
+            "evidence": "Adjacent columns have roughly 86 pixels of space and are roughly 120 pixels wide."
+          },
+          "column-focus": {
+            "answer": "yes",
+            "evidence": "Jul is the only accented column, and July is the peak named in the title."
+          }
+        },
+        "technical": {
+          "column-gap": {
+            "answer": "yes",
+            "evidence": "Adjacent columns have roughly 86 pixels of space and are roughly 120 pixels wide."
+          },
+          "column-focus": {
+            "answer": "yes",
+            "evidence": "Jul is the only accented column, and July is the peak named in the title."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "column-gap",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "column-gap",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "column-gap",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "column-gap",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "column-gap",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "column-gap",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "column-focus",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "column-focus",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "column-focus",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "column-focus",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "column-focus",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "column-focus",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:8d6557d87deb9ce54b9f6c8710809d7f42e19332f0565e111916e0d109e654d8",
+      "checklist": "sha256:51a6bbfde2b9209090a3d68d771cffbb20fe77fc6a54b07eebd2733d3ff80145",
+      "images": {
+        "clinical": "sha256:8cb59846fe7c23e7fddc52f5041ea19d22c7bd63f1c046fb0ecbccd680d8a3dd",
+        "consulting": "sha256:a6f4f3e1780f47f2ec78b9249133caa35be47e8bb3af5db786f3308d6eb5938f",
+        "editorial": "sha256:18f20f7b67ee50480f76f3f0e017f36c78954b79cb948eeb031a34ec846f6f31",
+        "midnight": "sha256:77649b9f16b2caf8034034ec731edb5b837b51c5c87797d740d28ecfecc36e48",
+        "neutral": "sha256:d33f3b239a0b38d26d9f12013ce44c6d30abc425e1da57bf53b0598b196286d0",
+        "technical": "sha256:703329e6388ce6138a3c4e558d002ef9343217047f323446ed962b620d1e2357"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "This exhibit reports historical passenger volumes without IBCS scenarios."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The categories are eight short month labels."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title reports historical passenger counts outside financial reporting."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The series credit shares the left edge of the heading and horizontal axis."
+          }
+        },
+        "midnight": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "This exhibit reports historical passenger volumes without IBCS scenarios."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The categories are eight short month labels."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title reports historical passenger counts outside financial reporting."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The series credit shares the left edge of the heading and horizontal axis."
+          }
+        },
+        "neutral": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "This exhibit reports historical passenger volumes without IBCS scenarios."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title reports historical passenger counts outside financial reporting."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The series credit shares the left edge of the heading and horizontal axis."
+          }
+        },
+        "technical": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "This exhibit reports historical passenger volumes without IBCS scenarios."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The categories are eight short month labels."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title reports historical passenger counts outside financial reporting."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The series credit shares the left edge of the heading and horizontal axis."
+          }
+        },
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The categories are eight short month labels."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title reports historical passenger counts outside financial reporting."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The series credit shares the left edge of the heading and horizontal axis."
+          }
+        },
+        "clinical": {
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title reports historical passenger counts outside financial reporting."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The series credit shares the left edge of the heading and horizontal axis."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-left-aligned",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-left-aligned",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-left-aligned",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-left-aligned",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-left-aligned",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-left-aligned",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:8d6557d87deb9ce54b9f6c8710809d7f42e19332f0565e111916e0d109e654d8",
+      "checklist": "sha256:51a6bbfde2b9209090a3d68d771cffbb20fe77fc6a54b07eebd2733d3ff80145",
+      "images": {
+        "clinical": "sha256:8cb59846fe7c23e7fddc52f5041ea19d22c7bd63f1c046fb0ecbccd680d8a3dd",
+        "consulting": "sha256:a6f4f3e1780f47f2ec78b9249133caa35be47e8bb3af5db786f3308d6eb5938f",
+        "editorial": "sha256:18f20f7b67ee50480f76f3f0e017f36c78954b79cb948eeb031a34ec846f6f31",
+        "midnight": "sha256:77649b9f16b2caf8034034ec731edb5b837b51c5c87797d740d28ecfecc36e48",
+        "neutral": "sha256:d33f3b239a0b38d26d9f12013ce44c6d30abc425e1da57bf53b0598b196286d0",
+        "technical": "sha256:703329e6388ce6138a3c4e558d002ef9343217047f323446ed962b620d1e2357"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The categories are eight short month labels."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

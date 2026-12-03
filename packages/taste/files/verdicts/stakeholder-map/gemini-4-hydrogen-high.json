@@ -1,0 +1,56 @@
+{
+  "block": "stakeholder-map",
+  "definition": "sha256:9fca5eaa3899a28afe1c331fd15128c9f9d7403517a079c60d459c6791fe42d8",
+  "checklist": "sha256:99da6e927d6b8a047faaa3f26edd5adc47ab7f666e0886e6cb5b5f3e6e16de16",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:91aacb7b05c90d5b49d44fee8fcb515dd74ddd3f223b0068727cdf9059bf4311",
+    "consulting": "sha256:c8de3d4d6488cbf5cc5be522aa314e09d5504fbf9cef834f9806f6308528b1ee",
+    "editorial": "sha256:ddff90db541aea46a88541d501abafe95897d562352fb3472097a0340c49a89f",
+    "midnight": "sha256:6114d2451f4dfeebe883f8f0ada01190185994b06d222835c89e6372586bbdad",
+    "neutral": "sha256:39fde974d17a2c09ac234d43d8516030483fc36648c42822aa501d08c9a07ce6",
+    "technical": "sha256:e1ad6118763088dc581e0cbb4a8070469c9ddba66a331c4f84ddfb1e5fc1ffb8"
+  },
+  "answers": {
+    "clinical": {
+      "stake-marks-keyed": {
+        "answer": "yes",
+        "evidence": "All nine stakeholder boxes share the same pale cool-grey borderless fill and all four connectors (Objections, Jobs case, Road funding, Traffic plan) share one solid slate line style."
+      }
+    },
+    "consulting": {
+      "stake-marks-keyed": {
+        "answer": "yes",
+        "evidence": "All nine boxes use the exact same light-grey borderless fill and all four arrows use the same solid dark-grey line style, so marks do not encode hidden meanings."
+      }
+    },
+    "editorial": {
+      "stake-marks-keyed": {
+        "answer": "yes",
+        "evidence": "On the cream canvas, all nine boxes share an identical beige borderless fill and all four labelled arrows share one solid warm-brown line style."
+      }
+    },
+    "midnight": {
+      "stake-marks-keyed": {
+        "answer": "yes",
+        "evidence": "On the midnight-navy canvas, all nine boxes share the same dark slate fill and all four connectors share one light-slate solid arrow style."
+      }
+    },
+    "neutral": {
+      "stake-marks-keyed": {
+        "answer": "yes",
+        "evidence": "On the white slide, all nine boxes share the same pale off-white fill and all four connectors share one solid grey arrow style."
+      }
+    },
+    "technical": {
+      "stake-marks-keyed": {
+        "answer": "yes",
+        "evidence": "On the pale cool-white slide, all nine cards share one ice-grey fill and all four connectors use one solid slate-navy arrow style."
+      }
+    }
+  }
+}

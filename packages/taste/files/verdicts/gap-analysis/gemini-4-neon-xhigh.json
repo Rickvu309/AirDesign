@@ -1,0 +1,28 @@
+{
+  "block": "gap-analysis",
+  "definition": "sha256:cff9f86000d496a9d4af31a15fd1eeff0cee77fa94240142041588907ac8a379",
+  "checklist": "sha256:16335a6fa73366e29b86f72b92f5d5b1910d3edcbac5e2e577d18655f8f76dea",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:2278eb5f488abd188222c2752da5e64ec5415ad24cceaba737fab5103b237891",
+    "neutral": "sha256:5dcb3f954d9d521bb4389b840296c4f02d50a3feae4e7d997d0ce1824d829095"
+  },
+  "answers": {
+    "clinical": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the four y-axis depot labels (Harbor, North, Central, East) are short single words of 4 to 7 characters beside paired Current and Target wait-time bars ranging from 21 min to 39 min."
+      }
+    },
+    "neutral": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: every depot on the vertical axis (Harbor, North, Central, East) is a brief one-word label sitting cleanly on a single line left of the 0–40 min horizontal bars, with East marked x and Not comparable."
+      }
+    }
+  }
+}

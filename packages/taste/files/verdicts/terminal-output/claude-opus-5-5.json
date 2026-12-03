@@ -1,0 +1,28 @@
+{
+  "block": "terminal-output",
+  "definition": "sha256:0de23691052431019af62bafa32edb3b9977b7bed29c7d95d37a7e1f195c0512",
+  "checklist": "sha256:b0c74acbd5befde1b2e31ab31b5d11dcff209becbc1fab70512b1f529751dbfa",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "midnight": "sha256:38efcb16c93a6f41bfd5ecc394ae18537c13001fc0c419ae6a6a59ee00f17864",
+    "technical": "sha256:0b1ea9e33dd5bca9a9d589e6bfa53d5f899df04f6644dc2806fd215820ce9243"
+  },
+  "answers": {
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a dark monospace df table with Use% figures right-aligned in a column (90% for /), no bars drawn."
+      }
+    },
+    "technical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a pale command block and an output block with Filesystem, Use% and Mounted on columns, followed by \"Check Use% on the row mounted at /.\""
+      }
+    }
+  }
+}

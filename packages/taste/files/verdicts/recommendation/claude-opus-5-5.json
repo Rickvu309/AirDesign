@@ -1,0 +1,21 @@
+{
+  "block": "recommendation",
+  "definition": "sha256:1b5d26094480f869965dc163123d0f3fde7add8f3c6ba01d788d34579ee726f6",
+  "checklist": "sha256:08b8041d05c256f04f5ee3b56797c8730a52018b99c9d2db2dc27ef160b82888",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "midnight": "sha256:3ae7340cbf05628d8725270dad81a07270cbdc06f0022119d6187b8fae100399"
+  },
+  "answers": {
+    "midnight": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered: the 'Rationale' bullets ($4.2M saving, 27-month payback, next-day delivery for 96%) are parallel reasons beside the boxed 'Recommendation', not a sequence."
+      }
+    }
+  }
+}

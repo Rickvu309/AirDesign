@@ -1,384 +1,952 @@
 {
   "block": "number-with-picture",
   "definition": "sha256:d7ce73400434782a665ca3f1c69682505fc1579532c0aaea77b2cbe85c9cb5d4",
-  "checklist": "sha256:314a131f38881a55807b0d5d47d34a673a5115a36ade57e99d205af82449c823",
+  "checklist": "sha256:dbea0447d20efd283726fc0d193738a628f200f59dc6a51dbaaec399d2211005",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-03",
+  "images": {
+    "consulting": "sha256:a73d64581cb5dd6a09e9daeb6d9042a39feddd02949c37df4dbbf9777bdce2a9",
+    "neutral": "sha256:196de32bf90b4c1ed1271fee0cb9f0c3b9ef016634a73a684323ea44313bfce5",
+    "technical": "sha256:764089efe3cf4e4ef9abd9974e699a91bd9e74d1ee6da36d1ac61f7c93b484d6",
+    "clinical": "sha256:abd0455582ebf2a02ecd4d1ebfdf4f98183334ea8ffa1f775098d68690621640",
+    "editorial": "sha256:bca0ee9be47b096447f8e0d3a475030ea39818aecfc315731bbac825ff5e5745",
+    "midnight": "sha256:58223fa321edef65adbc2b527a583d3a5fc6157c3445a46beb9dd6c9633a96d7"
+  },
   "answers": {
     "clinical": {
       "npic-real-subject": {
         "answer": "yes",
-        "evidence": "Left photo is a yellow Valmet straddle carrier with a PSA logo carrying a red container, which is exactly the straddle carrier the figure counts, not a generic stock scene."
+        "evidence": "Left photo is a yellow PSA-branded Valmet straddle carrier lifting a red container, the very machine the 62% caption talks about, not stock scenery."
       },
       "npic-figure-first": {
         "answer": "yes",
-        "evidence": "The bold '62%' is far larger than the label line and the credit, so it reads first."
+        "evidence": "Bold dark-slate '62%' at roughly 70px sits above the 24px regular caption and is the heaviest text on the white slide."
       },
       "npic-label": {
         "answer": "yes",
-        "evidence": "Directly under the 62% the label reads 'of boxes in our Antwerp yard now move by straddle carrier, up from 35% in 2023', naming what is counted (boxes) with the percent unit."
+        "evidence": "Directly beneath 62% the line 'of boxes in our Antwerp yard now move by straddle carrier, up from 35% in 2023' names the count and its unit (boxes, yard share)."
       },
       "npic-contrast": {
-        "answer": "yes",
-        "evidence": "Figure and label sit on the plain white area right of the photo in near-black text, not over the picture; contrast is very high."
+        "answer": "n/a",
+        "evidence": "No text over the picture: the figure and caption sit on plain white to the right of the photo, which is a separate rectangle ending at x=948."
       },
       "npic-live-text": {
         "answer": "yes",
-        "evidence": "The 62%, label and credit are crisp type separate from the photo, which contains none of this text."
+        "evidence": "Crisp Source Sans glyphs for '62%' and the caption render in the slide's own type, clearly separate from the photo bitmap, which shows only its own PSA and Valmet marks."
       },
       "npic-clear-subject": {
         "answer": "yes",
-        "evidence": "The figure sits in the white column to the right of the photo and does not overlap the carrier or the cab operator."
+        "evidence": "The text column starts at x=972, right of the photo edge at 948, so the carrier and its cab are untouched by any text."
       },
       "npic-credit": {
         "answer": "yes",
-        "evidence": "A source line at the bottom right reads 'Photo: Alf van Beem, CC0, via Wikimedia Commons'."
+        "evidence": "Bottom of the text column reads 'Photo: Alf van Beem, CC0, via Wikimedia Commons' in muted slate grey, crediting the third-party photo."
       },
       "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The label says 'of boxes in our Antwerp yard now move by straddle carrier', so the reader can tell what the 62% refers to."
+        "answer": "n/a",
+        "evidence": "The exhibit shows no labels of its own (no callouts or axis names): it is one photograph of a straddle carrier with only printed PSA and Valmet marks."
       },
       "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Only one text exhibit; it uses plain words (boxes, yard, straddle carrier) and the photo shows a straddle carrier, so the terms match."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text on the slide runs horizontally; nothing is rotated."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No chart or long category name is present; the label wraps onto two lines but is not truncated."
+        "answer": "n/a",
+        "evidence": "There are no exhibit labels to compare against: the picture is an unannotated photo and the only wording is the single caption beside it."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars on this block, so the rule does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart, and the label and figure are set in a sans serif face anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviation is used; the only short forms are the % sign and the plain year 2023."
+        "answer": "n/a",
+        "evidence": "No horizontal bars or category labels exist here; the slide holds one photo, a big percentage and a two-line caption."
       },
       "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark slate text on white for figure and label, and the grey-blue credit line is still clearly readable above 4.5:1 on white."
+        "answer": "n/a",
+        "evidence": "The exhibit shows no labels; it is a plain photograph, and its only nearby text is the caption on white outside the image."
       }
     },
     "consulting": {
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy serif on white is high contrast, and the mid-grey credit still clears 4.5:1."
+      },
       "npic-real-subject": {
         "answer": "yes",
-        "evidence": "Left photo is a yellow straddle carrier with a PSA logo lifting a red container, the real equipment the 62% is about."
+        "evidence": "The photo is a real yellow straddle carrier with PSA signage carrying a red container by a waterside yard, matching the Antwerp yard claim in the caption."
       },
       "npic-figure-first": {
         "answer": "yes",
-        "evidence": "The large serif '62%' in dark navy is the biggest text and sits above the smaller label, so it reads first."
+        "evidence": "'62%' is set in a large navy serif, about three times the height of the caption lines below, so it reads first."
       },
       "npic-label": {
         "answer": "yes",
-        "evidence": "Directly under the figure: 'of boxes in our Antwerp yard now move by straddle carrier, up from 35% in 2023', stating what is counted with the percent unit."
+        "evidence": "Right under the serif figure, 'of boxes in our Antwerp yard now move by straddle carrier, up from 35% in 2023' says what is counted and its baseline year."
       },
       "npic-contrast": {
-        "answer": "yes",
-        "evidence": "Text sits on the plain white background beside the photo, dark navy on white, not over the image."
+        "answer": "n/a",
+        "evidence": "No text overlaps the photo; the navy figure and caption sit on white beside the picture rather than on it."
       },
       "npic-live-text": {
         "answer": "yes",
-        "evidence": "Figure, label and credit are sharp typeset text distinct from the photo pixels."
+        "evidence": "The serif '62%' and the caption have vector-sharp edges and a typeface unlike anything in the photograph, so they are real slide text."
       },
       "npic-clear-subject": {
         "answer": "yes",
-        "evidence": "The figure is in the column to the right of the photo with clear white space; it does not cover the carrier or cab."
+        "evidence": "A clear white gutter separates the photo's right edge from the text column, so the crane cab and carrier legs are not covered."
       },
       "npic-credit": {
         "answer": "yes",
-        "evidence": "Bottom-right line reads 'Photo: Alf van Beem, CC0, via Wikimedia Commons'."
+        "evidence": "A grey line at the foot of the text column credits 'Photo: Alf van Beem, CC0, via Wikimedia Commons'."
       },
       "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The label names boxes in the Antwerp yard moved by straddle carrier, so the target of 62% is clear."
+        "answer": "n/a",
+        "evidence": "The exhibit has no labels, only an unmarked photo of a carrier; the sentence beside it is the figure's caption, not an exhibit label."
       },
       "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The label uses plain terms (boxes, yard, straddle carrier) that match the pictured machine; no conflicting exhibit wording."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No chart category names here; the label wraps over two lines without cutting its meaning."
+        "answer": "n/a",
+        "evidence": "No labels sit on the exhibit to match against; the image is a single clean photograph with the caption set outside it."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars appear on this block, so it does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the label itself is in a sans serif (only the big figure is serif)."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviation is invented; only the % symbol appears."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Navy and near-black text on white is very high contrast, and the mid-grey credit line is still above 4.5:1 on white."
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars or category labels; the layout is a photo on the left and a figure with a caption on the right."
       }
     },
     "editorial": {
       "npic-real-subject": {
         "answer": "yes",
-        "evidence": "The photo shows a yellow straddle carrier with a PSA logo and a red container in a port yard, the real subject of the claim."
+        "evidence": "Photo shows a genuine Valmet straddle carrier under a PSA sign, lifting a red Floren container, which is exactly the equipment the caption counts."
       },
       "npic-figure-first": {
         "answer": "yes",
-        "evidence": "The large serif '62%' dominates the text column and is much bigger than the label and credit."
+        "evidence": "Black high-contrast serif '62%' on the cream slide is the largest type, with the lighter sans caption clearly subordinate below it."
       },
       "npic-label": {
         "answer": "yes",
-        "evidence": "Right under the 62% is 'of boxes in our Antwerp yard now move by straddle carrier, up from 35% in 2023', saying what is counted and the percent unit."
+        "evidence": "Under the figure, 'of boxes in our Antwerp yard now move by straddle carrier, up from 35% in 2023' sits directly beneath and says what the percentage counts."
       },
       "npic-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black text on the plain cream background beside the picture; no text overlays the photo."
+        "answer": "n/a",
+        "evidence": "No text overlaps the photo; all type sits on the warm cream background to the right of the picture."
       },
       "npic-live-text": {
         "answer": "yes",
-        "evidence": "The figure, label and credit are crisp live type, not baked into the photograph."
+        "evidence": "The didone-style '62%' and the sans caption are smooth live glyphs on the cream ground, not baked into the bitmap."
       },
       "npic-clear-subject": {
         "answer": "yes",
-        "evidence": "Figure sits in the cream column to the right of the photo, leaving the carrier uncovered."
+        "evidence": "Photo edge at x=948 and text starting at x=972 leave a gap, so the carrier, its cab and the container remain fully visible."
       },
       "npic-credit": {
         "answer": "yes",
-        "evidence": "Bottom line reads 'Photo: Alf van Beem, CC0, via Wikimedia Commons'."
+        "evidence": "Warm grey-brown line 'Photo: Alf van Beem, CC0, via Wikimedia Commons' sits at the bottom of the text column."
       },
       "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The label makes clear the 62% is the share of boxes in the Antwerp yard moved by straddle carrier."
+        "answer": "n/a",
+        "evidence": "The exhibit carries no labels; it is one full-colour photograph, with no pins, legends or callouts added."
       },
       "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain words (boxes, yard, straddle carrier) are used and match what the photo shows; there is no other exhibit text to conflict."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text runs horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No chart category names; the label wraps neatly onto two lines in full."
+        "answer": "n/a",
+        "evidence": "No labels appear on the exhibit to compare wording with; the picture is a plain photo beside a cream text column."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars on this slide, so the rule does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the label is set in a sans serif regardless."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No new abbreviation appears; just the % sign and the year."
+        "answer": "n/a",
+        "evidence": "No horizontal bars or category labels are present; the slide is a photo plus a big number with a caption."
       },
       "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black on cream for figure and label; the warm grey credit is still above 4.5:1 against the cream background."
+        "answer": "n/a",
+        "evidence": "No exhibit labels exist to judge, as the exhibit is an unannotated photograph on a cream slide."
       }
     },
     "midnight": {
       "npic-real-subject": {
         "answer": "yes",
-        "evidence": "The photo is of a yellow straddle carrier with a PSA logo and red container at a port, which is what the figure counts."
+        "evidence": "The picture is a real yellow straddle carrier with PSA and Valmet markings against blue sky, directly depicting the Antwerp yard machine the caption describes."
       },
       "npic-figure-first": {
         "answer": "yes",
-        "evidence": "The large white '62%' is the biggest text on the slide and sits above the smaller label."
+        "evidence": "White '62%' at about 80px is the brightest, largest text on the dark navy slide, well above the caption's size."
       },
       "npic-label": {
         "answer": "yes",
-        "evidence": "Directly below the figure is 'of boxes in our Antwerp yard now move by straddle carrier, up from 35% in 2023', naming the count and its percent unit."
+        "evidence": "White caption 'of boxes in our Antwerp yard now move by straddle carrier, up from 35% in 2023' sits just under the figure and states what and when."
       },
       "npic-contrast": {
-        "answer": "yes",
-        "evidence": "White figure and label sit on the flat dark navy background beside the photo, giving very high contrast; nothing overlays the picture."
+        "answer": "n/a",
+        "evidence": "No text sits over the photo; the white figure and caption lie on the dark navy background to the right of the picture."
       },
       "npic-live-text": {
         "answer": "yes",
-        "evidence": "The 62%, label and credit are sharp typeset text, separate from the photograph."
+        "evidence": "Clean white sans glyphs for '62%' and the caption sit on flat navy, rendered as slide text apart from the bitmap."
       },
       "npic-clear-subject": {
         "answer": "yes",
-        "evidence": "The figure is in the dark column right of the photo and does not cover the carrier or cab."
+        "evidence": "The text block begins right of the photo's edge on plain navy, so no part of the carrier or cab is overlapped."
       },
       "npic-credit": {
         "answer": "yes",
-        "evidence": "Bottom line reads 'Photo: Alf van Beem, CC0, via Wikimedia Commons'."
+        "evidence": "Blue-grey line 'Photo: Alf van Beem, CC0, via Wikimedia Commons' at the bottom right of the picture credits the author."
       },
       "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The label states that the figure is the share of boxes in the Antwerp yard moved by straddle carrier."
+        "answer": "n/a",
+        "evidence": "The exhibit shows no labels, being a single photograph of a carrier framed on a dark navy slide."
       },
       "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms (boxes, yard, straddle carrier) are used and match the pictured machine; no other exhibit text conflicts."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No chart categories here; the label is shown in full over two lines."
+        "answer": "n/a",
+        "evidence": "There are no exhibit labels to compare; the photo has no annotations and the lone caption is outside it."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars on this block, so it does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the figure and label are in a sans serif anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviation is present; only % and the year."
+        "answer": "n/a",
+        "evidence": "No horizontal bars or category labels exist; this slide has a photo, a large white percentage and two lines of caption."
       },
       "label-contrast": {
-        "answer": "yes",
-        "evidence": "White text on dark navy is very high contrast, and the light grey credit line is still well above 4.5:1 on the dark background."
+        "answer": "n/a",
+        "evidence": "The exhibit itself has no labels, only the photo with its own printed marks, so there is no exhibit text to measure."
       }
     },
     "neutral": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "One consistent plain vocabulary, boxes and straddle carrier, with no second term."
+      },
       "npic-real-subject": {
         "answer": "yes",
-        "evidence": "Photo shows a yellow straddle carrier with a PSA logo holding a red container at a yard, the actual subject being counted."
+        "evidence": "A true photo of a yellow Valmet straddle carrier carrying a red container in a port yard, the subject the 62% statistic is about, with no stock-photo generic feel."
       },
       "npic-figure-first": {
         "answer": "yes",
-        "evidence": "The big black '62%' is clearly the largest text and sits above the label."
+        "evidence": "Near-black '62%' in a large medium-weight geometric sans clearly outsizes the regular-weight caption beneath it."
       },
       "npic-label": {
         "answer": "yes",
-        "evidence": "Directly beneath the figure: 'of boxes in our Antwerp yard now move by straddle carrier, up from 35% in 2023', so it says what is counted, with the percent unit."
+        "evidence": "Immediately below the figure the caption 'of boxes in our Antwerp yard now move by straddle carrier, up from 35% in 2023' gives the count and its unit."
       },
       "npic-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black text on plain white beside the photo; no text sits over the image."
+        "answer": "n/a",
+        "evidence": "No text overlaps the picture; the dark figure and caption sit on pure white, beside the photo and never on it."
       },
       "npic-live-text": {
         "answer": "yes",
-        "evidence": "Figure, label and credit are crisp live text distinct from the photo."
+        "evidence": "The geometric-sans '62%' and caption are crisp text on the white slide, distinct from the photo's pixel texture."
       },
       "npic-clear-subject": {
         "answer": "yes",
-        "evidence": "Figure is on the white area to the right of the photo, clear of the carrier and operator."
+        "evidence": "The photo occupies the left half alone and the text column starts after a visible gap, leaving the carrier and its cab clear."
       },
       "npic-credit": {
         "answer": "yes",
-        "evidence": "Bottom source line reads 'Photo: Alf van Beem, CC0, via Wikimedia Commons'."
+        "evidence": "Mid-grey source line 'Photo: Alf van Beem, CC0, via Wikimedia Commons' appears at the lower end of the text column."
       },
       "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The label makes it plain that 62% is the share of boxes in the Antwerp yard moved by straddle carrier."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The label uses plain words (boxes, yard, straddle carrier) that match the machine in the photo; no other exhibit text."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No chart category present; the label wraps in full across two lines."
+        "answer": "n/a",
+        "evidence": "The exhibit has no labels, only an unmarked straddle-carrier photo set beside the caption on white."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars on this slide, so it does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; all text is sans serif in any case."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviation is invented; only the % sign appears."
+        "answer": "n/a",
+        "evidence": "No horizontal bars or category labels appear; the slide is a photo with a figure and caption in a white layout."
       },
       "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black on white for figure and label, and the mid-grey credit still clears 4.5:1 on white."
+        "answer": "n/a",
+        "evidence": "There are no labels on the exhibit; it is a photograph, and the nearby text lies outside the picture on white."
       }
     },
     "technical": {
-      "npic-real-subject": {
-        "answer": "yes",
-        "evidence": "The photo shows a yellow straddle carrier with a PSA logo and a red container in a port yard, the real equipment behind the figure."
-      },
-      "npic-figure-first": {
-        "answer": "yes",
-        "evidence": "Bold dark navy '62%' is the biggest text and sits above the smaller label, so it reads first."
-      },
-      "npic-label": {
-        "answer": "yes",
-        "evidence": "Directly under the figure: 'of boxes in our Antwerp yard now move by straddle carrier, up from 35% in 2023', stating what is counted and its percent unit."
-      },
-      "npic-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy text sits on the plain off-white background next to the photo, not over the image; contrast is high."
-      },
-      "npic-live-text": {
-        "answer": "yes",
-        "evidence": "The figure, label and credit are sharp typeset text, not part of the photo."
-      },
-      "npic-clear-subject": {
-        "answer": "yes",
-        "evidence": "The figure is in the pale column right of the photo and does not cover the carrier or cab."
-      },
-      "npic-credit": {
-        "answer": "yes",
-        "evidence": "Bottom line reads 'Photo: Alf van Beem, CC0, via Wikimedia Commons'."
-      },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The label names the boxes in the Antwerp yard moved by straddle carrier, so the 62% target is clear."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms (boxes, yard, straddle carrier) match the pictured machine; no conflicting exhibit text."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text runs horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No chart category names appear; the label wraps in full over two lines."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars are on this block, so it does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the figure and label are sans serif regardless."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No new abbreviation is invented; only % and the year appear."
+        "evidence": "The label states what is counted, boxes in the Antwerp yard moved by straddle carrier."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy on off-white for figure and label, and the slate-grey credit line is still above 4.5:1 on the pale background."
+        "evidence": "Dark navy text on near-white; slate credit remains above 4.5:1."
+      },
+      "npic-real-subject": {
+        "answer": "yes",
+        "evidence": "The image is a real straddle carrier with a PSA sign and Valmet badge, hauling a red container beside a river, matching the Antwerp yard subject."
+      },
+      "npic-figure-first": {
+        "answer": "yes",
+        "evidence": "Heavy dark-navy bold '62%' is the largest, boldest text on the pale lavender-white slide, read before the lighter caption."
+      },
+      "npic-label": {
+        "answer": "yes",
+        "evidence": "Under the bold figure, 'of boxes in our Antwerp yard now move by straddle carrier, up from 35% in 2023' wraps over two lines and names what is counted."
+      },
+      "npic-contrast": {
+        "answer": "n/a",
+        "evidence": "No text is placed over the picture; navy type sits on the pale off-white background to the photo's right."
+      },
+      "npic-live-text": {
+        "answer": "yes",
+        "evidence": "The grotesque-style bold '62%' and the caption are sharp slide text on an off-white ground, not rasterised into the photo."
+      },
+      "npic-clear-subject": {
+        "answer": "yes",
+        "evidence": "The photo and the text column are side by side with a gutter between, so the carrier frame and cab stay unobstructed."
+      },
+      "npic-credit": {
+        "answer": "yes",
+        "evidence": "Slate-blue line 'Photo: Alf van Beem, CC0, via Wikimedia Commons' sits at the bottom of the text column as the credit."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No labels sit on the exhibit to compare with; the picture is an unannotated photograph."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars or category labels exist here; the content is a photograph beside a bold number and caption."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:d7ce73400434782a665ca3f1c69682505fc1579532c0aaea77b2cbe85c9cb5d4",
+      "checklist": "sha256:314a131f38881a55807b0d5d47d34a673a5115a36ade57e99d205af82449c823",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "npic-real-subject": {
+            "answer": "yes",
+            "evidence": "Left photo is a yellow Valmet straddle carrier with a PSA logo carrying a red container, which is exactly the straddle carrier the figure counts, not a generic stock scene."
+          },
+          "npic-figure-first": {
+            "answer": "yes",
+            "evidence": "The bold '62%' is far larger than the label line and the credit, so it reads first."
+          },
+          "npic-label": {
+            "answer": "yes",
+            "evidence": "Directly under the 62% the label reads 'of boxes in our Antwerp yard now move by straddle carrier, up from 35% in 2023', naming what is counted (boxes) with the percent unit."
+          },
+          "npic-contrast": {
+            "answer": "yes",
+            "evidence": "Figure and label sit on the plain white area right of the photo in near-black text, not over the picture; contrast is very high."
+          },
+          "npic-live-text": {
+            "answer": "yes",
+            "evidence": "The 62%, label and credit are crisp type separate from the photo, which contains none of this text."
+          },
+          "npic-clear-subject": {
+            "answer": "yes",
+            "evidence": "The figure sits in the white column to the right of the photo and does not overlap the carrier or the cab operator."
+          },
+          "npic-credit": {
+            "answer": "yes",
+            "evidence": "A source line at the bottom right reads 'Photo: Alf van Beem, CC0, via Wikimedia Commons'."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The label says 'of boxes in our Antwerp yard now move by straddle carrier', so the reader can tell what the 62% refers to."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Only one text exhibit; it uses plain words (boxes, yard, straddle carrier) and the photo shows a straddle carrier, so the terms match."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text on the slide runs horizontally; nothing is rotated."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No chart or long category name is present; the label wraps onto two lines but is not truncated."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars on this block, so the rule does not apply."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart, and the label and figure are set in a sans serif face anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No invented abbreviation is used; the only short forms are the % sign and the plain year 2023."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate text on white for figure and label, and the grey-blue credit line is still clearly readable above 4.5:1 on white."
+          }
+        },
+        "consulting": {
+          "npic-real-subject": {
+            "answer": "yes",
+            "evidence": "Left photo is a yellow straddle carrier with a PSA logo lifting a red container, the real equipment the 62% is about."
+          },
+          "npic-figure-first": {
+            "answer": "yes",
+            "evidence": "The large serif '62%' in dark navy is the biggest text and sits above the smaller label, so it reads first."
+          },
+          "npic-label": {
+            "answer": "yes",
+            "evidence": "Directly under the figure: 'of boxes in our Antwerp yard now move by straddle carrier, up from 35% in 2023', stating what is counted with the percent unit."
+          },
+          "npic-contrast": {
+            "answer": "yes",
+            "evidence": "Text sits on the plain white background beside the photo, dark navy on white, not over the image."
+          },
+          "npic-live-text": {
+            "answer": "yes",
+            "evidence": "Figure, label and credit are sharp typeset text distinct from the photo pixels."
+          },
+          "npic-clear-subject": {
+            "answer": "yes",
+            "evidence": "The figure is in the column to the right of the photo with clear white space; it does not cover the carrier or cab."
+          },
+          "npic-credit": {
+            "answer": "yes",
+            "evidence": "Bottom-right line reads 'Photo: Alf van Beem, CC0, via Wikimedia Commons'."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The label names boxes in the Antwerp yard moved by straddle carrier, so the target of 62% is clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The label uses plain terms (boxes, yard, straddle carrier) that match the pictured machine; no conflicting exhibit wording."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No chart category names here; the label wraps over two lines without cutting its meaning."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars appear on this block, so it does not apply."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; the label itself is in a sans serif (only the big figure is serif)."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviation is invented; only the % symbol appears."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Navy and near-black text on white is very high contrast, and the mid-grey credit line is still above 4.5:1 on white."
+          }
+        },
+        "editorial": {
+          "npic-real-subject": {
+            "answer": "yes",
+            "evidence": "The photo shows a yellow straddle carrier with a PSA logo and a red container in a port yard, the real subject of the claim."
+          },
+          "npic-figure-first": {
+            "answer": "yes",
+            "evidence": "The large serif '62%' dominates the text column and is much bigger than the label and credit."
+          },
+          "npic-label": {
+            "answer": "yes",
+            "evidence": "Right under the 62% is 'of boxes in our Antwerp yard now move by straddle carrier, up from 35% in 2023', saying what is counted and the percent unit."
+          },
+          "npic-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text on the plain cream background beside the picture; no text overlays the photo."
+          },
+          "npic-live-text": {
+            "answer": "yes",
+            "evidence": "The figure, label and credit are crisp live type, not baked into the photograph."
+          },
+          "npic-clear-subject": {
+            "answer": "yes",
+            "evidence": "Figure sits in the cream column to the right of the photo, leaving the carrier uncovered."
+          },
+          "npic-credit": {
+            "answer": "yes",
+            "evidence": "Bottom line reads 'Photo: Alf van Beem, CC0, via Wikimedia Commons'."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The label makes clear the 62% is the share of boxes in the Antwerp yard moved by straddle carrier."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain words (boxes, yard, straddle carrier) are used and match what the photo shows; there is no other exhibit text to conflict."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text runs horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No chart category names; the label wraps neatly onto two lines in full."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars on this slide, so the rule does not apply."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; the label is set in a sans serif regardless."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No new abbreviation appears; just the % sign and the year."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black on cream for figure and label; the warm grey credit is still above 4.5:1 against the cream background."
+          }
+        },
+        "midnight": {
+          "npic-real-subject": {
+            "answer": "yes",
+            "evidence": "The photo is of a yellow straddle carrier with a PSA logo and red container at a port, which is what the figure counts."
+          },
+          "npic-figure-first": {
+            "answer": "yes",
+            "evidence": "The large white '62%' is the biggest text on the slide and sits above the smaller label."
+          },
+          "npic-label": {
+            "answer": "yes",
+            "evidence": "Directly below the figure is 'of boxes in our Antwerp yard now move by straddle carrier, up from 35% in 2023', naming the count and its percent unit."
+          },
+          "npic-contrast": {
+            "answer": "yes",
+            "evidence": "White figure and label sit on the flat dark navy background beside the photo, giving very high contrast; nothing overlays the picture."
+          },
+          "npic-live-text": {
+            "answer": "yes",
+            "evidence": "The 62%, label and credit are sharp typeset text, separate from the photograph."
+          },
+          "npic-clear-subject": {
+            "answer": "yes",
+            "evidence": "The figure is in the dark column right of the photo and does not cover the carrier or cab."
+          },
+          "npic-credit": {
+            "answer": "yes",
+            "evidence": "Bottom line reads 'Photo: Alf van Beem, CC0, via Wikimedia Commons'."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The label states that the figure is the share of boxes in the Antwerp yard moved by straddle carrier."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain terms (boxes, yard, straddle carrier) are used and match the pictured machine; no other exhibit text conflicts."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No chart categories here; the label is shown in full over two lines."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars on this block, so it does not apply."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; the figure and label are in a sans serif anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No invented abbreviation is present; only % and the year."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White text on dark navy is very high contrast, and the light grey credit line is still well above 4.5:1 on the dark background."
+          }
+        },
+        "neutral": {
+          "npic-real-subject": {
+            "answer": "yes",
+            "evidence": "Photo shows a yellow straddle carrier with a PSA logo holding a red container at a yard, the actual subject being counted."
+          },
+          "npic-figure-first": {
+            "answer": "yes",
+            "evidence": "The big black '62%' is clearly the largest text and sits above the label."
+          },
+          "npic-label": {
+            "answer": "yes",
+            "evidence": "Directly beneath the figure: 'of boxes in our Antwerp yard now move by straddle carrier, up from 35% in 2023', so it says what is counted, with the percent unit."
+          },
+          "npic-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text on plain white beside the photo; no text sits over the image."
+          },
+          "npic-live-text": {
+            "answer": "yes",
+            "evidence": "Figure, label and credit are crisp live text distinct from the photo."
+          },
+          "npic-clear-subject": {
+            "answer": "yes",
+            "evidence": "Figure is on the white area to the right of the photo, clear of the carrier and operator."
+          },
+          "npic-credit": {
+            "answer": "yes",
+            "evidence": "Bottom source line reads 'Photo: Alf van Beem, CC0, via Wikimedia Commons'."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The label makes it plain that 62% is the share of boxes in the Antwerp yard moved by straddle carrier."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The label uses plain words (boxes, yard, straddle carrier) that match the machine in the photo; no other exhibit text."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No chart category present; the label wraps in full across two lines."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars on this slide, so it does not apply."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; all text is sans serif in any case."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviation is invented; only the % sign appears."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black on white for figure and label, and the mid-grey credit still clears 4.5:1 on white."
+          }
+        },
+        "technical": {
+          "npic-real-subject": {
+            "answer": "yes",
+            "evidence": "The photo shows a yellow straddle carrier with a PSA logo and a red container in a port yard, the real equipment behind the figure."
+          },
+          "npic-figure-first": {
+            "answer": "yes",
+            "evidence": "Bold dark navy '62%' is the biggest text and sits above the smaller label, so it reads first."
+          },
+          "npic-label": {
+            "answer": "yes",
+            "evidence": "Directly under the figure: 'of boxes in our Antwerp yard now move by straddle carrier, up from 35% in 2023', stating what is counted and its percent unit."
+          },
+          "npic-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text sits on the plain off-white background next to the photo, not over the image; contrast is high."
+          },
+          "npic-live-text": {
+            "answer": "yes",
+            "evidence": "The figure, label and credit are sharp typeset text, not part of the photo."
+          },
+          "npic-clear-subject": {
+            "answer": "yes",
+            "evidence": "The figure is in the pale column right of the photo and does not cover the carrier or cab."
+          },
+          "npic-credit": {
+            "answer": "yes",
+            "evidence": "Bottom line reads 'Photo: Alf van Beem, CC0, via Wikimedia Commons'."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The label names the boxes in the Antwerp yard moved by straddle carrier, so the 62% target is clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain terms (boxes, yard, straddle carrier) match the pictured machine; no conflicting exhibit text."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text runs horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No chart category names appear; the label wraps in full over two lines."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars are on this block, so it does not apply."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; the figure and label are sans serif regardless."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No new abbreviation is invented; only % and the year appear."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy on off-white for figure and label, and the slate-grey credit line is still above 4.5:1 on the pale background."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:d7ce73400434782a665ca3f1c69682505fc1579532c0aaea77b2cbe85c9cb5d4",
+      "checklist": "sha256:dbea0447d20efd283726fc0d193738a628f200f59dc6a51dbaaec399d2211005",
+      "images": {
+        "clinical": "sha256:abd0455582ebf2a02ecd4d1ebfdf4f98183334ea8ffa1f775098d68690621640",
+        "consulting": "sha256:a73d64581cb5dd6a09e9daeb6d9042a39feddd02949c37df4dbbf9777bdce2a9",
+        "editorial": "sha256:bca0ee9be47b096447f8e0d3a475030ea39818aecfc315731bbac825ff5e5745",
+        "midnight": "sha256:58223fa321edef65adbc2b527a583d3a5fc6157c3445a46beb9dd6c9633a96d7",
+        "neutral": "sha256:196de32bf90b4c1ed1271fee0cb9f0c3b9ef016634a73a684323ea44313bfce5",
+        "technical": "sha256:764089efe3cf4e4ef9abd9974e699a91bd9e74d1ee6da36d1ac61f7c93b484d6"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "npic-real-subject": {
+            "answer": "yes",
+            "evidence": "Photo is a yellow Valmet straddle carrier lifting a red container, which is exactly what the 62% label says moves boxes in the Antwerp yard."
+          },
+          "npic-figure-first": {
+            "answer": "yes",
+            "evidence": "Bold sans 62% at about 70px is far larger than the 28px label and caption beneath it, so it reads first."
+          },
+          "npic-label": {
+            "answer": "yes",
+            "evidence": "Label 'of boxes in our Antwerp yard now move by straddle carrier, up from 35% in 2023' sits directly below the figure and names the unit (boxes)."
+          },
+          "npic-contrast": {
+            "answer": "n/a",
+            "evidence": "No text sits over the picture; the photo fills the left column and all text is on white to its right."
+          },
+          "npic-live-text": {
+            "answer": "yes",
+            "evidence": "62%, the label and the photo credit are crisp sans-serif text sitting separately from the raster photo."
+          },
+          "npic-clear-subject": {
+            "answer": "yes",
+            "evidence": "The figure sits in the right column on plain white, clear of the carrier in the photo."
+          },
+          "npic-credit": {
+            "answer": "yes",
+            "evidence": "Source line 'Photo: Alf van Beem, CC0, via Wikimedia Commons' at bottom right of the text column in slate grey."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The label names boxes in the Antwerp yard moved by straddle carrier, so the 62% target is clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Uses plain 'boxes' and 'straddle carrier', matching the pictured carrier and container; no jargon variants."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars or category labels; the slide is one photo plus one figure and label."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black slate text on white, and the slate-grey credit is still well above 4.5:1."
+          }
+        },
+        "consulting": {
+          "npic-real-subject": {
+            "answer": "yes",
+            "evidence": "Photo shows the yellow straddle carrier handling an orange container at a yard, the machine the 62% figure counts."
+          },
+          "npic-figure-first": {
+            "answer": "yes",
+            "evidence": "62% is set in a large navy serif at about 70px, clearly dominant over the smaller serif label beneath."
+          },
+          "npic-label": {
+            "answer": "yes",
+            "evidence": "Serif label 'of boxes in our Antwerp yard now move by straddle carrier, up from 35% in 2023' is directly under the figure, with 'boxes' as the unit."
+          },
+          "npic-contrast": {
+            "answer": "n/a",
+            "evidence": "Text is in the white right column beside the photo; nothing overlaps the image."
+          },
+          "npic-live-text": {
+            "answer": "yes",
+            "evidence": "Figure, label and credit are sharp serif and sans type on white, not baked into the photo."
+          },
+          "npic-clear-subject": {
+            "answer": "yes",
+            "evidence": "Figure is to the right of the photo on plain white and does not touch the carrier."
+          },
+          "npic-credit": {
+            "answer": "yes",
+            "evidence": "Grey line 'Photo: Alf van Beem, CC0, via Wikimedia Commons' sits at the bottom of the text column."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Label states boxes in Antwerp yard moved by straddle carrier, so the reader knows what 62% measures."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Wording stays with 'boxes' and 'straddle carrier' with no alternate term for the same thing."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the slide is a straddle carrier photo on the left and a serif 62% statement with a photo credit on the right."
+          }
+        },
+        "editorial": {
+          "npic-real-subject": {
+            "answer": "yes",
+            "evidence": "The picture is the yellow straddle carrier lifting a red container in a port yard, matching the straddle-carrier claim."
+          },
+          "npic-figure-first": {
+            "answer": "yes",
+            "evidence": "Black high-contrast serif 62% at about 70px towers over the 28px sans label under it, on a warm off-white page."
+          },
+          "npic-label": {
+            "answer": "yes",
+            "evidence": "Sans label about boxes in the Antwerp yard moving by straddle carrier, up from 35% in 2023, sits immediately under the figure."
+          },
+          "npic-contrast": {
+            "answer": "n/a",
+            "evidence": "All text is in the cream column right of the photo; none overlaps the image."
+          },
+          "npic-live-text": {
+            "answer": "yes",
+            "evidence": "The serif figure and sans label and credit render as crisp live type on the cream background."
+          },
+          "npic-clear-subject": {
+            "answer": "yes",
+            "evidence": "Text is beside the photo on plain cream and does not cover the carrier."
+          },
+          "npic-credit": {
+            "answer": "yes",
+            "evidence": "Brownish-grey credit 'Photo: Alf van Beem, CC0, via Wikimedia Commons' at the bottom of the text column."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The label says it counts boxes in the Antwerp yard moved by straddle carrier, so 62% has a clear target."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain 'boxes' and 'straddle carrier' used once each, no conflicting terms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text on cream is high contrast; the warm grey credit is darker than 4.5:1 against the cream."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars or category labels: a cream slide with the photo of the yellow straddle carrier beside a large serif 62% and a two-line caption."
+          }
+        },
+        "midnight": {
+          "npic-real-subject": {
+            "answer": "yes",
+            "evidence": "The photo is the yellow straddle carrier with a red container on a navy slide, the real subject of the 62% claim."
+          },
+          "npic-figure-first": {
+            "answer": "yes",
+            "evidence": "White 62% at about 70px is clearly the largest text, above the 28px label."
+          },
+          "npic-label": {
+            "answer": "yes",
+            "evidence": "White label 'of boxes in our Antwerp yard now move by straddle carrier, up from 35% in 2023' directly beneath the figure carries the unit."
+          },
+          "npic-contrast": {
+            "answer": "n/a",
+            "evidence": "Text sits on the dark navy background right of the photo, not over the picture."
+          },
+          "npic-live-text": {
+            "answer": "yes",
+            "evidence": "White figure and label and the grey credit are crisp type on navy, separate from the raster photo."
+          },
+          "npic-clear-subject": {
+            "answer": "yes",
+            "evidence": "Figure stays on the plain navy panel to the right and does not overlap the carrier."
+          },
+          "npic-credit": {
+            "answer": "yes",
+            "evidence": "Light grey 'Photo: Alf van Beem, CC0, via Wikimedia Commons' at the bottom of the text column."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Label names boxes in the Antwerp yard moved by straddle carrier, so the reader can tell what 62% counts."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Uses 'boxes' and 'straddle carrier' consistently, matching the photo."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White text on deep navy is very high contrast and the light blue-grey credit is still above 4.5:1."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with labels: a dark navy slide holding the straddle carrier photo and a white 62% figure over the 'up from 35% in 2023' caption."
+          }
+        },
+        "neutral": {
+          "npic-real-subject": {
+            "answer": "yes",
+            "evidence": "Photo shows a yellow Valmet straddle carrier with a container, the machine the 62% figure is about."
+          },
+          "npic-figure-first": {
+            "answer": "yes",
+            "evidence": "Near-black 62% in a large regular-weight sans is the biggest text, ahead of the smaller label."
+          },
+          "npic-label": {
+            "answer": "yes",
+            "evidence": "Label 'of boxes in our Antwerp yard now move by straddle carrier, up from 35% in 2023' runs two lines directly under the figure."
+          },
+          "npic-contrast": {
+            "answer": "n/a",
+            "evidence": "No text overlaps the photo; text is on the white area right of it."
+          },
+          "npic-live-text": {
+            "answer": "yes",
+            "evidence": "Figure, label and credit are sharp live sans-serif text on white."
+          },
+          "npic-clear-subject": {
+            "answer": "yes",
+            "evidence": "Text column starts to the right of the photo edge on plain white, away from the carrier."
+          },
+          "npic-credit": {
+            "answer": "yes",
+            "evidence": "Grey credit line 'Photo: Alf van Beem, CC0, via Wikimedia Commons' sits bottom right of the photo."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The label spells out boxes in the Antwerp yard and the straddle carrier, so the target is unambiguous."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bar chart; the slide is a single photo with figure and label."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black on white for figure and label, and the mid-grey credit has roughly 5:1 contrast."
+          }
+        },
+        "technical": {
+          "npic-real-subject": {
+            "answer": "yes",
+            "evidence": "Photo is the real yellow straddle carrier lifting a container, which the figure's label names."
+          },
+          "npic-figure-first": {
+            "answer": "yes",
+            "evidence": "Heavy navy-black 62% at about 70px dominates the text column over the smaller label."
+          },
+          "npic-label": {
+            "answer": "yes",
+            "evidence": "Label 'of boxes in our Antwerp yard now move by straddle carrier, up from 35% in 2023' sits tight under the figure, unit is boxes."
+          },
+          "npic-contrast": {
+            "answer": "n/a",
+            "evidence": "All text lies on the pale blue-white background to the right of the photo, none over the image."
+          },
+          "npic-live-text": {
+            "answer": "yes",
+            "evidence": "Figure, label and credit are live sans type, visibly separate from the photo raster."
+          },
+          "npic-clear-subject": {
+            "answer": "yes",
+            "evidence": "Text is beside the photo on a plain pale background, not on the carrier."
+          },
+          "npic-credit": {
+            "answer": "yes",
+            "evidence": "Slate-blue credit 'Photo: Alf van Beem, CC0, via Wikimedia Commons' at the foot of the text column."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain 'boxes' and 'straddle carrier' used without synonyms."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside bars: a pale slide showing the photo and a heavy sans 62% with the sentence about Antwerp yard boxes, nothing charted."
+          }
+        }
+      }
+    }
+  ]
 }

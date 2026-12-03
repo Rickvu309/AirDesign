@@ -25,10 +25,6 @@
         "answer": "yes",
         "evidence": "From left to right the case moves from demand to operating costs to the ability to supply stores."
       },
-      "message-support-icons-all": {
-        "answer": "yes",
-        "evidence": "All three cards use headings and text with no icons."
-      },
       "message-support-message-first": {
         "answer": "yes",
         "evidence": "The Benelux statement sits above the row in substantially larger type than the card headings."
@@ -44,10 +40,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The card titles name the ideas in plain terms and their descriptions spell out the corresponding spending, rents and wages, and delivery reach."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The equal pale rectangles are text cards with no data bars or bar category labels."
       },
       "label-contrast": {
         "answer": "yes",
@@ -71,10 +63,6 @@
         "answer": "yes",
         "evidence": "The cards progress from customer demand through cost comparability to operating logistics."
       },
-      "message-support-icons-all": {
-        "answer": "yes",
-        "evidence": "The three reasons are entirely typographic, with no icons on the cards."
-      },
       "message-support-message-first": {
         "answer": "yes",
         "evidence": "The larger dark serif recommendation appears above the three smaller sans serif headings."
@@ -90,10 +78,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Demand, costs, and supply summarize the spending, rent-and-wage, and delivery claims in everyday words."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The slide has side-by-side prose cards and no labeled bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -137,10 +121,6 @@
         "answer": "yes",
         "evidence": "The short card titles use everyday wording and the prose gives a concrete example of each term."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The three beige blocks hold prose and no horizontal bars are plotted."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The black headings and dark warm-gray details contrast with the light beige cards."
@@ -163,10 +143,6 @@
         "answer": "yes",
         "evidence": "The left-to-right sequence moves from customer behavior to expenses to fulfillment."
       },
-      "message-support-icons-all": {
-        "answer": "yes",
-        "evidence": "None of the rounded cards contains an icon."
-      },
       "message-support-message-first": {
         "answer": "yes",
         "evidence": "The white recommendation appears above the panels and is larger than their headings."
@@ -182,10 +158,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The headings use common words and the card details describe the associated buying, expense, and shipping facts in plain language."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The navy rectangles enclose text and carry no bar values or category labels."
       },
       "label-contrast": {
         "answer": "yes",
@@ -229,10 +201,6 @@
         "answer": "yes",
         "evidence": "The headings plainly name demand, costs, and supply, and the text below names concrete examples."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The rounded boxes hold prose and no bar categories appear."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black titles and darker slate descriptions stand out on the light gray boxes."
@@ -274,10 +242,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The brief headings use plain business terms and the surrounding descriptions give concrete supporting facts without aliases."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal data bars beside labels in the row of cards."
       },
       "label-contrast": {
         "answer": "yes",
@@ -620,6 +584,148 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:07d1f13c22c388e4801d8b47d5e989141a760b1cfbf08865b05ed5b633c7c216",
+      "checklist": "sha256:96d28ea5acdd87ff3e770f1d799108dcfa7286051a3646b46dcd23af8e1170d7",
+      "images": {
+        "clinical": "sha256:c54a3e76bb5adf80d10b83c8385456d7bba7a2e75e825f76936db339b8f68c94",
+        "consulting": "sha256:5e6736b7b93bb092dbaa98c6aa3b20eef6c42e486fc31de9a10a4a2043ca67c3",
+        "editorial": "sha256:80ead461f6bdba91d6b8edbd329822cfe699e383092f3ff553abe71468d00b8d",
+        "midnight": "sha256:ce648794e28f7bb9e88b4cdd5df3b5ce9715bdb3a7c67461e9a3f9c7f83b1cc7",
+        "neutral": "sha256:a542fddb588f6ede9d364f5a47d54df6912e8dbe511321f68568deec1fd33c88",
+        "technical": "sha256:6e0852196d90729920a41960d913e21f40b6400e0caf705342d7e04738b19ede"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "message-support-icons-all": {
+            "answer": "yes",
+            "evidence": "All three cards use headings and text with no icons."
+          }
+        },
+        "consulting": {
+          "message-support-icons-all": {
+            "answer": "yes",
+            "evidence": "The three reasons are entirely typographic, with no icons on the cards."
+          }
+        },
+        "midnight": {
+          "message-support-icons-all": {
+            "answer": "yes",
+            "evidence": "None of the rounded cards contains an icon."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The three beige blocks hold prose and no horizontal bars are plotted."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The rounded boxes hold prose and no bar categories appear."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal data bars beside labels in the row of cards."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "message-support-icons-all",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "message-support-icons-all",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "message-support-icons-all",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:07d1f13c22c388e4801d8b47d5e989141a760b1cfbf08865b05ed5b633c7c216",
+      "checklist": "sha256:96d28ea5acdd87ff3e770f1d799108dcfa7286051a3646b46dcd23af8e1170d7",
+      "images": {
+        "clinical": "sha256:c54a3e76bb5adf80d10b83c8385456d7bba7a2e75e825f76936db339b8f68c94",
+        "consulting": "sha256:5e6736b7b93bb092dbaa98c6aa3b20eef6c42e486fc31de9a10a4a2043ca67c3",
+        "editorial": "sha256:80ead461f6bdba91d6b8edbd329822cfe699e383092f3ff553abe71468d00b8d",
+        "midnight": "sha256:ce648794e28f7bb9e88b4cdd5df3b5ce9715bdb3a7c67461e9a3f9c7f83b1cc7",
+        "neutral": "sha256:a542fddb588f6ede9d364f5a47d54df6912e8dbe511321f68568deec1fd33c88",
+        "technical": "sha256:6e0852196d90729920a41960d913e21f40b6400e0caf705342d7e04738b19ede"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The equal pale rectangles are text cards with no data bars or bar category labels."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The slide has side-by-side prose cards and no labeled bars."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The navy rectangles enclose text and carry no bar values or category labels."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

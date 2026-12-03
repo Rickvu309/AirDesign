@@ -6,7 +6,15 @@
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:11d6d992b5b602f9c8bd77bc916b0e437e22e1dd015bfee18331871e76b3bc3b",
+    "consulting": "sha256:71cfb8251f99cace806e175746dc25f73717b2aa74c5f757f8c92a6a5799074b",
+    "editorial": "sha256:d8476ffc9debd5147e6b92af60d3ed8cbfdcfcceeb9c797c05fb93a8a7eb3541",
+    "midnight": "sha256:f4b277364b68ef3e87aaeb7f7ac0303d9d04fc2eb3e8567adc2b8abb004737c7",
+    "neutral": "sha256:87e99fb23ddb85e010a4d228dce0a39f68e12748df5cc8a1444e766a44fc354c",
+    "technical": "sha256:5633af35da65b92dfbdb4a799665b9d3a961249e6a2bb5ba0bfb4eed390bd5e6"
+  },
   "answers": {
     "clinical": {
       "logic-model-chain": {
@@ -57,10 +65,6 @@
         "answer": "yes",
         "evidence": "Items such as Energy advisers and Insulated homes end without separators or conjunctions."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No entry is led by an icon."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark navy entry text stands out on near-white column bodies."
@@ -73,13 +77,13 @@
         "answer": "yes",
         "evidence": "Retrofit grants reappears as an input and the impact item uses the same fuel poverty term as the title."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Colored strips are headings and there are no horizontal data bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark label text on pale headers and white label text on blue headers are both distinct."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The pale Inputs card gives Energy advisers and Retrofit grants the same dark dot, which also leads the results beneath blue headers."
       }
     },
     "consulting": {
@@ -131,10 +135,6 @@
         "answer": "yes",
         "evidence": "Stage bullets end on words rather than trailing separators or conjunctions."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Items use ordinary dot bullets without icons."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "The body bullets use near-black type on white."
@@ -154,6 +154,10 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "The label bands pair dark text with light gray and white with blue."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The two entries in the bright-blue-headed Outputs card use matching navy dots, as does the single Impact entry."
       }
     },
     "editorial": {
@@ -201,14 +205,6 @@
         "answer": "yes",
         "evidence": "A distinct header band introduces each set of bullets, including Outputs over the plans and homes."
       },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "Every bulleted phrase ends at its final word with no conjunction or separator."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "There are ordinary dots and no list icons."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "The bullet text is near-black on warm white."
@@ -228,6 +224,10 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark words on cream and pale words on rust distinguish all stage labels."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Small black dots lead both the beige Activities list and the list in Outcomes beneath its rust header."
       }
     },
     "midnight": {
@@ -275,14 +275,6 @@
         "answer": "yes",
         "evidence": "The top band of each card names the group of items directly underneath."
       },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "Bullets such as Fund insulation end without commas, semicolons or conjunctions."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "The marker on each item is a plain dot with no icons."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "The near-white list text appears over the deep navy card bodies."
@@ -302,6 +294,10 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "There is light text on deep navy header bands and near-black text on the light blue bands."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "White circles mark both lines in the rounded navy Inputs card and the entries beneath the bright blue results headers."
       }
     },
     "neutral": {
@@ -337,10 +333,6 @@
         "answer": "yes",
         "evidence": "The two activities start with verbs, and the paired entries in Inputs, Outputs and Outcomes use noun phrases."
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "No individual stage has a ranked or sequential bullet list."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "Every short item in the stage cards has a round bullet."
@@ -348,14 +340,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The heading band of each card introduces its item or items."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "The stage bullets finish on their last words without trailing separators."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "There are no icons on the entries, just dark dot bullets."
       },
       "list-item-contrast": {
         "answer": "yes",
@@ -376,6 +360,10 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black text on pale gray and white text on blue make the labels distinct."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Beneath the rounded indigo Outcomes header, Less heat loss and Lower heating bills have identical black round bullets."
       }
     },
     "technical": {
@@ -423,14 +411,6 @@
         "answer": "yes",
         "evidence": "Each card has its own title band immediately above the bullets."
       },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "The last words of the stage items carry no commas, semicolons or conjunctions."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Only plain bullet markers are used."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark navy item text is set on a light blue-gray background."
@@ -443,24 +423,204 @@
         "answer": "yes",
         "evidence": "The grant and fuel poverty wording is consistent between the headline and the Inputs and Impact cards."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bar marks appear."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Navy text on pale headers and white text on dark blue headers give strong contrast."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The tiny navy dot before Less fuel poverty matches the bullets before Advise owners and Fund insulation in the pale Activities card."
       }
     }
   },
-  "images": {
-    "clinical": "sha256:11d6d992b5b602f9c8bd77bc916b0e437e22e1dd015bfee18331871e76b3bc3b",
-    "consulting": "sha256:71cfb8251f99cace806e175746dc25f73717b2aa74c5f757f8c92a6a5799074b",
-    "editorial": "sha256:d8476ffc9debd5147e6b92af60d3ed8cbfdcfcceeb9c797c05fb93a8a7eb3541",
-    "midnight": "sha256:f4b277364b68ef3e87aaeb7f7ac0303d9d04fc2eb3e8567adc2b8abb004737c7",
-    "neutral": "sha256:87e99fb23ddb85e010a4d228dce0a39f68e12748df5cc8a1444e766a44fc354c",
-    "technical": "sha256:5633af35da65b92dfbdb4a799665b9d3a961249e6a2bb5ba0bfb4eed390bd5e6"
-  },
+  "history": [
+    {
+      "definition": "sha256:b2bd813b693da2f5fab0aa57d53a152cdd566d1767b7f7763323d5e1285a73d4",
+      "checklist": "sha256:a77f6f7d58ea392660b628e974b30183e9502df6bf0183f5fc2f527b6f614761",
+      "images": {
+        "clinical": "sha256:11d6d992b5b602f9c8bd77bc916b0e437e22e1dd015bfee18331871e76b3bc3b",
+        "consulting": "sha256:71cfb8251f99cace806e175746dc25f73717b2aa74c5f757f8c92a6a5799074b",
+        "editorial": "sha256:d8476ffc9debd5147e6b92af60d3ed8cbfdcfcceeb9c797c05fb93a8a7eb3541",
+        "midnight": "sha256:f4b277364b68ef3e87aaeb7f7ac0303d9d04fc2eb3e8567adc2b8abb004737c7",
+        "neutral": "sha256:87e99fb23ddb85e010a4d228dce0a39f68e12748df5cc8a1444e766a44fc354c",
+        "technical": "sha256:5633af35da65b92dfbdb4a799665b9d3a961249e6a2bb5ba0bfb4eed390bd5e6"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No entry is led by an icon."
+          }
+        },
+        "consulting": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Items use ordinary dot bullets without icons."
+          }
+        },
+        "editorial": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "There are ordinary dots and no list icons."
+          }
+        },
+        "midnight": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "The marker on each item is a plain dot with no icons."
+          }
+        },
+        "neutral": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "There are no icons on the entries, just dark dot bullets."
+          }
+        },
+        "technical": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Only plain bullet markers are used."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:b2bd813b693da2f5fab0aa57d53a152cdd566d1767b7f7763323d5e1285a73d4",
+      "checklist": "sha256:a77f6f7d58ea392660b628e974b30183e9502df6bf0183f5fc2f527b6f614761",
+      "images": {
+        "clinical": "sha256:11d6d992b5b602f9c8bd77bc916b0e437e22e1dd015bfee18331871e76b3bc3b",
+        "consulting": "sha256:71cfb8251f99cace806e175746dc25f73717b2aa74c5f757f8c92a6a5799074b",
+        "editorial": "sha256:d8476ffc9debd5147e6b92af60d3ed8cbfdcfcceeb9c797c05fb93a8a7eb3541",
+        "midnight": "sha256:f4b277364b68ef3e87aaeb7f7ac0303d9d04fc2eb3e8567adc2b8abb004737c7",
+        "neutral": "sha256:87e99fb23ddb85e010a4d228dce0a39f68e12748df5cc8a1444e766a44fc354c",
+        "technical": "sha256:5633af35da65b92dfbdb4a799665b9d3a961249e6a2bb5ba0bfb4eed390bd5e6"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "neutral": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No individual stage has a ranked or sequential bullet list."
+          }
+        },
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Colored strips are headings and there are no horizontal data bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bar marks appear."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "neutral",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:b2bd813b693da2f5fab0aa57d53a152cdd566d1767b7f7763323d5e1285a73d4",
+      "checklist": "sha256:a77f6f7d58ea392660b628e974b30183e9502df6bf0183f5fc2f527b6f614761",
+      "images": {
+        "clinical": "sha256:11d6d992b5b602f9c8bd77bc916b0e437e22e1dd015bfee18331871e76b3bc3b",
+        "consulting": "sha256:71cfb8251f99cace806e175746dc25f73717b2aa74c5f757f8c92a6a5799074b",
+        "editorial": "sha256:d8476ffc9debd5147e6b92af60d3ed8cbfdcfcceeb9c797c05fb93a8a7eb3541",
+        "midnight": "sha256:f4b277364b68ef3e87aaeb7f7ac0303d9d04fc2eb3e8567adc2b8abb004737c7",
+        "neutral": "sha256:87e99fb23ddb85e010a4d228dce0a39f68e12748df5cc8a1444e766a44fc354c",
+        "technical": "sha256:5633af35da65b92dfbdb4a799665b9d3a961249e6a2bb5ba0bfb4eed390bd5e6"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Every bulleted phrase ends at its final word with no conjunction or separator."
+          }
+        },
+        "midnight": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Bullets such as Fund insulation end without commas, semicolons or conjunctions."
+          }
+        },
+        "technical": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "The last words of the stage items carry no commas, semicolons or conjunctions."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "list-item-terminators",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-terminators",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-terminators",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:b2bd813b693da2f5fab0aa57d53a152cdd566d1767b7f7763323d5e1285a73d4",
+      "checklist": "sha256:a77f6f7d58ea392660b628e974b30183e9502df6bf0183f5fc2f527b6f614761",
+      "images": {
+        "clinical": "sha256:11d6d992b5b602f9c8bd77bc916b0e437e22e1dd015bfee18331871e76b3bc3b",
+        "consulting": "sha256:71cfb8251f99cace806e175746dc25f73717b2aa74c5f757f8c92a6a5799074b",
+        "editorial": "sha256:d8476ffc9debd5147e6b92af60d3ed8cbfdcfcceeb9c797c05fb93a8a7eb3541",
+        "midnight": "sha256:f4b277364b68ef3e87aaeb7f7ac0303d9d04fc2eb3e8567adc2b8abb004737c7",
+        "neutral": "sha256:87e99fb23ddb85e010a4d228dce0a39f68e12748df5cc8a1444e766a44fc354c",
+        "technical": "sha256:5633af35da65b92dfbdb4a799665b9d3a961249e6a2bb5ba0bfb4eed390bd5e6"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "neutral": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "The stage bullets finish on their last words without trailing separators."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "neutral",
+          "rule": "list-item-terminators",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    }
+  ],
   "imageDiffs": {
     "clinical": {
       "judgedHash": "sha256:11d6d992b5b602f9c8bd77bc916b0e437e22e1dd015bfee18331871e76b3bc3b",

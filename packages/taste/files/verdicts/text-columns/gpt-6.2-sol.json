@@ -113,10 +113,6 @@
         "answer": "yes",
         "evidence": "The text covers distinct findings and uses no repeated attribute rows across columns."
       },
-      "tc-icons-all-or-none": {
-        "answer": "n/a",
-        "evidence": "There is no icon beside or above any heading."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black heading ink is clear against the cream canvas."
@@ -150,10 +146,6 @@
       "tc-not-comparison": {
         "answer": "yes",
         "evidence": "The paragraphs discuss different evidence without lining up shared attributes for comparison."
-      },
-      "tc-icons-all-or-none": {
-        "answer": "n/a",
-        "evidence": "All three columns are text-only."
       },
       "header-contrast": {
         "answer": "yes",
@@ -189,10 +181,6 @@
         "answer": "yes",
         "evidence": "The topics use their own evidence and no shared list of attributes repeats across columns."
       },
-      "tc-icons-all-or-none": {
-        "answer": "n/a",
-        "evidence": "The block has no pictograms or icons in any column."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark heading text contrasts with the nearly white canvas."
@@ -226,10 +214,6 @@
       "tc-not-comparison": {
         "answer": "yes",
         "evidence": "The three columns develop separate propositions without cross-column rows for comparable values."
-      },
-      "tc-icons-all-or-none": {
-        "answer": "n/a",
-        "evidence": "No column includes an icon."
       },
       "header-contrast": {
         "answer": "yes",
@@ -288,5 +272,72 @@
       "percentOverDelta": 0,
       "maxChannelDelta": 0
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:bf6b420557ea167bbb509078137268f0a4775c6bdf248278f0dcd4bccf2531c1",
+      "checklist": "sha256:b8aa31537c0b6d8c21051b360e33b0818f6adbea139bea95441a4aa791b169e6",
+      "images": {
+        "clinical": "sha256:eb650d6f820840be5e4354bede34d031e946120569e8e5117a3e5a866fc1a34f",
+        "consulting": "sha256:d148eb963cf3d9600d1273a01b2b6cf7512b1e8a55ca8d12932bc8680e2f42b0",
+        "editorial": "sha256:292ee642313ed07060e6912baf6cfe196047c4bb96484ace62ccbafafb9472c9",
+        "midnight": "sha256:61dd59fdad46ded3d725e1c36e3ad28c5cbed5a1f70f613d404ff9f7d227e5f2",
+        "neutral": "sha256:b17aa29821e06f434be1d65b8cb35422c38ad9c5233e292dad299ce1dac9e919",
+        "technical": "sha256:d582d5fbe0e473dc9fdd99d4021a59eec96985cbffc158af398fe2af8179096a"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "tc-icons-all-or-none": {
+            "answer": "n/a",
+            "evidence": "There is no icon beside or above any heading."
+          }
+        },
+        "midnight": {
+          "tc-icons-all-or-none": {
+            "answer": "n/a",
+            "evidence": "All three columns are text-only."
+          }
+        },
+        "neutral": {
+          "tc-icons-all-or-none": {
+            "answer": "n/a",
+            "evidence": "The block has no pictograms or icons in any column."
+          }
+        },
+        "technical": {
+          "tc-icons-all-or-none": {
+            "answer": "n/a",
+            "evidence": "No column includes an icon."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "tc-icons-all-or-none",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "tc-icons-all-or-none",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "tc-icons-all-or-none",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "tc-icons-all-or-none",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    }
+  ]
 }

@@ -1,0 +1,88 @@
+{
+  "block": "bump-chart",
+  "definition": "sha256:f80483cc7671c9f0f487911767857f6304d9fd4c928b8d6829f7f6e3155c30de",
+  "checklist": "sha256:7af0eb098bc621a3106e4ad8225da6a8872a12d438bc90ba56822e8ed05f5997",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:2894de499d89806c3f39f6c3b9868169218c3d715d48e89331dbb2f200841bde",
+    "consulting": "sha256:8acf58633817f242edf8f0f095f079e043852944a192b18359555e56f0103eb0",
+    "editorial": "sha256:b863c6c130cc7058d8e492519c563f79139a089bd4d54c279f66fcda8db97654",
+    "midnight": "sha256:cf40d9e1b257045771cfd908a892e7b2faa377ec66d0ae03b8281c964d63c116",
+    "neutral": "sha256:5205c92a9d17689ad005e548d5e099f768c3e398c90afda93d6efc14a8f89112",
+    "technical": "sha256:4583962bcdcadda3f53cb0e5e63593563f3ca4d0080816544833362ba02cd001"
+  },
+  "answers": {
+    "clinical": {
+      "bump-entries-exits": {
+        "answer": "yes",
+        "evidence": "Clinical cobalt-highlighted bump chart tracks the same seven channels continuously from 2021 to 2025 with no mid-chart entries or exits."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Clinical slide displays short channel names Phone, Website, Branch, App, Email, Chat, and Post cleanly at both ends."
+      }
+    },
+    "consulting": {
+      "bump-entries-exits": {
+        "answer": "yes",
+        "evidence": "Consulting electric-blue bump chart shows all seven customer contact channels running unbroken from 2021 through 2025 with zero entries or dropouts."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Consulting slide keeps all seven channel labels unclipped beside their rank numbers 1–7 on both sides."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: the consulting bump chart connects yearly rank dots (2021–2025) with channel names flanking left and right."
+      }
+    },
+    "editorial": {
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Editorial slide renders concise single-word channel names cleanly beside ranks 1–7 on left and right."
+      }
+    },
+    "midnight": {
+      "bump-entries-exits": {
+        "answer": "yes",
+        "evidence": "Midnight dark-navy bump chart plots all seven channels across every year 2021–2025 with continuous paths and no mid-period starts or ends."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Midnight white/slate channel names Phone through Post fit comfortably beside the 2021 and 2025 rank columns."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: on dark navy, rank lines link 2021–2025 circles with no horizontal bars present."
+      }
+    },
+    "neutral": {
+      "bump-entries-exits": {
+        "answer": "yes",
+        "evidence": "Neutral white bump chart maintains the exact same seven channels across all five years from 2021 to 2025 with no entries or exits."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Neutral slide shows short single-word channel labels aligned cleanly with ranks 1–7 at both plot margins."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: this rank-trajectory line chart has no horizontal bars."
+      }
+    },
+    "technical": {
+      "bump-entries-exits": {
+        "answer": "yes",
+        "evidence": "Technical pale-slate bump chart traces all seven channels continuously from 2021 to 2025 (App in deep navy) without unexplained entries or exits."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Technical slide keeps all seven channel names crisp and unshortened beside the 2021 and 2025 rank columns."
+      }
+    }
+  }
+}

@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:791b7301381780601c90c63ed3eb7306c776c9495414eb84c9cae1785e95c6af",
+    "consulting": "sha256:5bde2e62db5d4f81a7f794883bbe4a8b78efaaa995f5e517afe19fb5c631a03e",
+    "editorial": "sha256:2a78096377437ca21ed6dac214c1b46d06c99eb90d24665b476111429f23f8c2",
+    "midnight": "sha256:3102fd43dc51881fa3edcdc259817107d29ee5715829c8c059cdb8bb9f19b77b",
+    "neutral": "sha256:7226511638cb03652a4e6d6df7cf2c1ba0a90e2b018435259d579b200eecea5a",
+    "technical": "sha256:72254052e682ec9877cdf00af4cafed93a444a7b1cd57a557a409f1ebe6bb696"
+  },
   "answers": {
     "clinical": {
       "scatter-relation": {
@@ -20,10 +28,6 @@
       "scatter-named-points": {
         "answer": "yes",
         "evidence": "Leeds and Bath named beside their blue dots; the 16 grey stores are unnamed"
-      },
-      "scatter-groups": {
-        "answer": "yes",
-        "evidence": "Only two colours, blue for the two named stores and grey for the rest, so under four groups"
       },
       "scatter-reference-lines": {
         "answer": "yes",
@@ -53,14 +57,6 @@
         "answer": "yes",
         "evidence": "Axis titles, ticks and point names all horizontal"
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Only short names Leeds and Bath"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate ticks and axis titles on white above 4.5:1"
@@ -88,6 +84,18 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate source text on white about 6:1"
+      },
+      "scatter-groups": {
+        "answer": "yes",
+        "evidence": "Only two colour groups: cobalt dots for Leeds and Bath, each named beside its dot, and 16 grey dots as the unhighlighted rest; well under four groups."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "On-plot labels are the single words Leeds and Bath, and the axis titles 'Sales per m², £ thousand' and 'Store size, thousand m²' are short and unclipped."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the slide is a scatter of grey dots with blue Leeds and Bath points and average reference lines."
       }
     },
     "consulting": {
@@ -102,10 +110,6 @@
       "scatter-named-points": {
         "answer": "yes",
         "evidence": "Leeds and Bath labelled beside bright blue dots"
-      },
-      "scatter-groups": {
-        "answer": "yes",
-        "evidence": "Blue for two named stores, grey for the others; two colours"
       },
       "scatter-reference-lines": {
         "answer": "yes",
@@ -135,14 +139,6 @@
         "answer": "yes",
         "evidence": "All text horizontal"
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short names only"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey ticks and titles on white about 5:1"
@@ -170,6 +166,18 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey source text on white about 5:1"
+      },
+      "scatter-groups": {
+        "answer": "yes",
+        "evidence": "Two groups only: bright-blue Leeds and Bath, labelled on the plot, and pale grey dots for the other stores."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels Leeds, Bath, Average and the two axis titles are short and fully displayed."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the slide is a dot scatter with bright blue Leeds and Bath points, grey dots and two Average lines."
       }
     },
     "editorial": {
@@ -184,10 +192,6 @@
       "scatter-named-points": {
         "answer": "yes",
         "evidence": "Leeds and Bath named beside rust dots"
-      },
-      "scatter-groups": {
-        "answer": "yes",
-        "evidence": "Rust accent versus grey, two colours"
       },
       "scatter-reference-lines": {
         "answer": "yes",
@@ -217,14 +221,6 @@
         "answer": "yes",
         "evidence": "All text horizontal"
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short names only"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Warm grey ticks on cream, roughly 5:1"
@@ -252,6 +248,18 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Warm grey source on cream, roughly 5:1"
+      },
+      "scatter-groups": {
+        "answer": "yes",
+        "evidence": "On cream, rust-coloured Leeds and Bath are named beside their dots, while the rest are warm-grey; just two groups."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Point labels Leeds and Bath and the Average reference labels are brief and unclipped."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the cream slide is a scatter with rust Leeds and Bath dots among grey dots, no bars."
       }
     },
     "midnight": {
@@ -266,10 +274,6 @@
       "scatter-named-points": {
         "answer": "yes",
         "evidence": "Leeds and Bath named in white beside blue dots"
-      },
-      "scatter-groups": {
-        "answer": "yes",
-        "evidence": "Blue accent versus dark grey, two colours"
       },
       "scatter-reference-lines": {
         "answer": "yes",
@@ -299,14 +303,6 @@
         "answer": "yes",
         "evidence": "All text horizontal"
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short names only"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light grey-blue ticks and titles on navy above 4.5:1"
@@ -334,6 +330,18 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Light grey source on navy"
+      },
+      "scatter-groups": {
+        "answer": "yes",
+        "evidence": "On navy, light-blue dots for Leeds and Bath are named on the plot and the remaining 16 dots are dark grey; two groups."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "White labels Leeds and Bath plus Average and the axis titles are short, nothing truncated."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Scatter of 18 UK stores with Leeds and Bath highlighted and Average reference lines; no horizontal bars."
       }
     },
     "neutral": {
@@ -349,10 +357,6 @@
         "answer": "yes",
         "evidence": "Leeds and Bath labelled by blue dots"
       },
-      "scatter-groups": {
-        "answer": "yes",
-        "evidence": "Blue versus grey, two colours"
-      },
       "scatter-reference-lines": {
         "answer": "yes",
         "evidence": "Thin pale average lines named 'Average'"
@@ -360,10 +364,6 @@
       "scatter-enough-points": {
         "answer": "yes",
         "evidence": "18 dots"
-      },
-      "scatter-no-clipped-outlier": {
-        "answer": "yes",
-        "evidence": "No dot is cut off"
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -380,14 +380,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All text horizontal"
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short names only"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars"
       },
       "label-contrast": {
         "answer": "yes",
@@ -416,6 +408,22 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey source on white about 5:1"
+      },
+      "scatter-groups": {
+        "answer": "yes",
+        "evidence": "Mid-blue Leeds and Bath are named on the plot, and the other stores are light grey; two groups, below the four-group limit."
+      },
+      "scatter-no-clipped-outlier": {
+        "answer": "yes",
+        "evidence": "All 18 stores (Leeds, Bath and 16 grey dots) sit inside the 0-8 by 0-15 axes; the highest, Leeds near 13.7, and the lowest, Bath near 5, are both fully drawn and labelled, none cut off."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Leeds, Bath, Average and the axis titles are short and shown in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the white slide is a scatter with royal blue Leeds and Bath dots, grey dots and crossing Average lines."
       }
     },
     "technical": {
@@ -430,10 +438,6 @@
       "scatter-named-points": {
         "answer": "yes",
         "evidence": "Leeds and Bath named beside navy-blue dots"
-      },
-      "scatter-groups": {
-        "answer": "yes",
-        "evidence": "Blue versus grey, two colours"
       },
       "scatter-reference-lines": {
         "answer": "yes",
@@ -463,14 +467,6 @@
         "answer": "yes",
         "evidence": "All text horizontal"
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short names only"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate ticks and titles on near-white above 4.5:1"
@@ -498,59 +494,19 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate source text on near-white above 4.5:1"
+      },
+      "scatter-groups": {
+        "answer": "yes",
+        "evidence": "On pale lavender, deep-blue Leeds and Bath are named on the plot and the rest are grey; two groups only."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels Leeds, Bath and Average and the axis titles are short and complete."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the off-white slide is a scatter with dark blue Leeds and Bath dots, grey dots and Average reference lines."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:791b7301381780601c90c63ed3eb7306c776c9495414eb84c9cae1785e95c6af",
-    "consulting": "sha256:5bde2e62db5d4f81a7f794883bbe4a8b78efaaa995f5e517afe19fb5c631a03e",
-    "editorial": "sha256:2a78096377437ca21ed6dac214c1b46d06c99eb90d24665b476111429f23f8c2",
-    "midnight": "sha256:3102fd43dc51881fa3edcdc259817107d29ee5715829c8c059cdb8bb9f19b77b",
-    "neutral": "sha256:7226511638cb03652a4e6d6df7cf2c1ba0a90e2b018435259d579b200eecea5a",
-    "technical": "sha256:72254052e682ec9877cdf00af4cafed93a444a7b1cd57a557a409f1ebe6bb696"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:791b7301381780601c90c63ed3eb7306c776c9495414eb84c9cae1785e95c6af",
-      "freshHash": "sha256:791b7301381780601c90c63ed3eb7306c776c9495414eb84c9cae1785e95c6af",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:5bde2e62db5d4f81a7f794883bbe4a8b78efaaa995f5e517afe19fb5c631a03e",
-      "freshHash": "sha256:5bde2e62db5d4f81a7f794883bbe4a8b78efaaa995f5e517afe19fb5c631a03e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:2a78096377437ca21ed6dac214c1b46d06c99eb90d24665b476111429f23f8c2",
-      "freshHash": "sha256:2a78096377437ca21ed6dac214c1b46d06c99eb90d24665b476111429f23f8c2",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:3102fd43dc51881fa3edcdc259817107d29ee5715829c8c059cdb8bb9f19b77b",
-      "freshHash": "sha256:3102fd43dc51881fa3edcdc259817107d29ee5715829c8c059cdb8bb9f19b77b",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:7226511638cb03652a4e6d6df7cf2c1ba0a90e2b018435259d579b200eecea5a",
-      "freshHash": "sha256:7226511638cb03652a4e6d6df7cf2c1ba0a90e2b018435259d579b200eecea5a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:72254052e682ec9877cdf00af4cafed93a444a7b1cd57a557a409f1ebe6bb696",
-      "freshHash": "sha256:72254052e682ec9877cdf00af4cafed93a444a7b1cd57a557a409f1ebe6bb696",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -956,6 +912,220 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:f876f7f1f32992bf3c7adfd89073acda33d83803bf205312bffb0b2d8058be9f",
+      "checklist": "sha256:9e17f68ca8104845080d957349b2c51ce2ee2ee4f8a18de62d83e0ba894d8953",
+      "images": {
+        "clinical": "sha256:791b7301381780601c90c63ed3eb7306c776c9495414eb84c9cae1785e95c6af",
+        "consulting": "sha256:5bde2e62db5d4f81a7f794883bbe4a8b78efaaa995f5e517afe19fb5c631a03e",
+        "editorial": "sha256:2a78096377437ca21ed6dac214c1b46d06c99eb90d24665b476111429f23f8c2",
+        "midnight": "sha256:3102fd43dc51881fa3edcdc259817107d29ee5715829c8c059cdb8bb9f19b77b",
+        "neutral": "sha256:7226511638cb03652a4e6d6df7cf2c1ba0a90e2b018435259d579b200eecea5a",
+        "technical": "sha256:72254052e682ec9877cdf00af4cafed93a444a7b1cd57a557a409f1ebe6bb696"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "neutral": {
+          "scatter-no-clipped-outlier": {
+            "answer": "yes",
+            "evidence": "No dot is cut off"
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "neutral",
+          "rule": "scatter-no-clipped-outlier",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:f876f7f1f32992bf3c7adfd89073acda33d83803bf205312bffb0b2d8058be9f",
+      "checklist": "sha256:9e17f68ca8104845080d957349b2c51ce2ee2ee4f8a18de62d83e0ba894d8953",
+      "images": {
+        "clinical": "sha256:791b7301381780601c90c63ed3eb7306c776c9495414eb84c9cae1785e95c6af",
+        "consulting": "sha256:5bde2e62db5d4f81a7f794883bbe4a8b78efaaa995f5e517afe19fb5c631a03e",
+        "editorial": "sha256:2a78096377437ca21ed6dac214c1b46d06c99eb90d24665b476111429f23f8c2",
+        "midnight": "sha256:3102fd43dc51881fa3edcdc259817107d29ee5715829c8c059cdb8bb9f19b77b",
+        "neutral": "sha256:7226511638cb03652a4e6d6df7cf2c1ba0a90e2b018435259d579b200eecea5a",
+        "technical": "sha256:72254052e682ec9877cdf00af4cafed93a444a7b1cd57a557a409f1ebe6bb696"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "scatter-groups": {
+            "answer": "yes",
+            "evidence": "Only two colours, blue for the two named stores and grey for the rest, so under four groups"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Only short names Leeds and Bath"
+          }
+        },
+        "consulting": {
+          "scatter-groups": {
+            "answer": "yes",
+            "evidence": "Blue for two named stores, grey for the others; two colours"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short names only"
+          }
+        },
+        "editorial": {
+          "scatter-groups": {
+            "answer": "yes",
+            "evidence": "Rust accent versus grey, two colours"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short names only"
+          }
+        },
+        "midnight": {
+          "scatter-groups": {
+            "answer": "yes",
+            "evidence": "Blue accent versus dark grey, two colours"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short names only"
+          }
+        },
+        "neutral": {
+          "scatter-groups": {
+            "answer": "yes",
+            "evidence": "Blue versus grey, two colours"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short names only"
+          }
+        },
+        "technical": {
+          "scatter-groups": {
+            "answer": "yes",
+            "evidence": "Blue versus grey, two colours"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short names only"
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:f876f7f1f32992bf3c7adfd89073acda33d83803bf205312bffb0b2d8058be9f",
+      "checklist": "sha256:9e17f68ca8104845080d957349b2c51ce2ee2ee4f8a18de62d83e0ba894d8953",
+      "images": {
+        "clinical": "sha256:791b7301381780601c90c63ed3eb7306c776c9495414eb84c9cae1785e95c6af",
+        "consulting": "sha256:5bde2e62db5d4f81a7f794883bbe4a8b78efaaa995f5e517afe19fb5c631a03e",
+        "editorial": "sha256:2a78096377437ca21ed6dac214c1b46d06c99eb90d24665b476111429f23f8c2",
+        "midnight": "sha256:3102fd43dc51881fa3edcdc259817107d29ee5715829c8c059cdb8bb9f19b77b",
+        "neutral": "sha256:7226511638cb03652a4e6d6df7cf2c1ba0a90e2b018435259d579b200eecea5a",
+        "technical": "sha256:72254052e682ec9877cdf00af4cafed93a444a7b1cd57a557a409f1ebe6bb696"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:f876f7f1f32992bf3c7adfd89073acda33d83803bf205312bffb0b2d8058be9f",
+      "checklist": "sha256:9e17f68ca8104845080d957349b2c51ce2ee2ee4f8a18de62d83e0ba894d8953",
+      "images": {
+        "clinical": "sha256:791b7301381780601c90c63ed3eb7306c776c9495414eb84c9cae1785e95c6af",
+        "consulting": "sha256:5bde2e62db5d4f81a7f794883bbe4a8b78efaaa995f5e517afe19fb5c631a03e",
+        "editorial": "sha256:2a78096377437ca21ed6dac214c1b46d06c99eb90d24665b476111429f23f8c2",
+        "midnight": "sha256:3102fd43dc51881fa3edcdc259817107d29ee5715829c8c059cdb8bb9f19b77b",
+        "neutral": "sha256:7226511638cb03652a4e6d6df7cf2c1ba0a90e2b018435259d579b200eecea5a",
+        "technical": "sha256:72254052e682ec9877cdf00af4cafed93a444a7b1cd57a557a409f1ebe6bb696"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars"
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:791b7301381780601c90c63ed3eb7306c776c9495414eb84c9cae1785e95c6af",
+      "freshHash": "sha256:791b7301381780601c90c63ed3eb7306c776c9495414eb84c9cae1785e95c6af",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:5bde2e62db5d4f81a7f794883bbe4a8b78efaaa995f5e517afe19fb5c631a03e",
+      "freshHash": "sha256:5bde2e62db5d4f81a7f794883bbe4a8b78efaaa995f5e517afe19fb5c631a03e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:2a78096377437ca21ed6dac214c1b46d06c99eb90d24665b476111429f23f8c2",
+      "freshHash": "sha256:2a78096377437ca21ed6dac214c1b46d06c99eb90d24665b476111429f23f8c2",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:3102fd43dc51881fa3edcdc259817107d29ee5715829c8c059cdb8bb9f19b77b",
+      "freshHash": "sha256:3102fd43dc51881fa3edcdc259817107d29ee5715829c8c059cdb8bb9f19b77b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:7226511638cb03652a4e6d6df7cf2c1ba0a90e2b018435259d579b200eecea5a",
+      "freshHash": "sha256:7226511638cb03652a4e6d6df7cf2c1ba0a90e2b018435259d579b200eecea5a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:72254052e682ec9877cdf00af4cafed93a444a7b1cd57a557a409f1ebe6bb696",
+      "freshHash": "sha256:72254052e682ec9877cdf00af4cafed93a444a7b1cd57a557a409f1ebe6bb696",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

@@ -1,0 +1,21 @@
+{
+  "block": "goals-and-measures",
+  "definition": "sha256:91fe418e79c52d8b4b57228ee8dcafce8332be38d486813205aca503c11b8903",
+  "checklist": "sha256:832069c40ff19354302168d964718e017d837a40f0ddf2d4e9d77329c8875e0c",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:4770374e5db48510a503190d41ba6e3e80449b4b280c6bad707e5e8c851b3dfe"
+  },
+  "answers": {
+    "clinical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "On white, horizontal progress bars sit inside a middle table column between numeric Target 2027 figures and percentages, separated from Measure text by Baseline and Target columns, with no category labels beside horizontal bars."
+      }
+    }
+  }
+}

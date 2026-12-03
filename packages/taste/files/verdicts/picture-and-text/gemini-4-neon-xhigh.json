@@ -1,0 +1,21 @@
+{
+  "block": "picture-and-text",
+  "definition": "sha256:3e081302617ee4779c9ec52aed5a8723f4bd5783fd012c81d093d709b6a74849",
+  "checklist": "sha256:c6537fefca2bd2e38c667e9203086bb4d7f9eeb38075552ba7222bb4f714876e",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "neutral": "sha256:9be600e65fd2b6900dd2b1f62403e2fd5e138438681a9353386a36da8c996271"
+  },
+  "answers": {
+    "neutral": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list items: three unordered bullet observations about the container ship and tug sit beside the photograph under the heading Koper had no queue."
+      }
+    }
+  }
+}

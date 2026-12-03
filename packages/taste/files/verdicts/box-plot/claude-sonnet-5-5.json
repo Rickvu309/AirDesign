@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:1a16095c07e2e4490f5da353662077d0f7198795ed21c01cb108c374aab71562",
+    "consulting": "sha256:9996013a23691197ab014b2fb8685256e4733ee315778090a4a670e9091c8699",
+    "editorial": "sha256:9c7c9dbb90475e76996dcc99476ded1e5f3b29089255008fd4c5f24b5cc79a09",
+    "midnight": "sha256:c76f7da99c2d8964a18061be00a70ad4d62927dcc8126edf7efbf41501ad46e8",
+    "neutral": "sha256:0ebc2a217246e183da528ee278879ed9a023c583827703f617d3adf114b04722",
+    "technical": "sha256:f0f6da46c9ab747613a090ffa90bdf04aa4f58c26dafb7990a9e5ae076fe15a8"
+  },
   "answers": {
     "clinical": {
       "box-plot-quartiles": {
@@ -45,10 +53,6 @@
         "answer": "n/a",
         "evidence": "Longest name 'Tungsten arc' is short."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Boxes are vertical; no labels beside horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark category names and slate axis numbers on white pass."
@@ -76,6 +80,10 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate on white passes."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: four vertical blue boxes with whiskers and outlier dots, labelled below on the x axis."
       }
     },
     "consulting": {
@@ -111,14 +119,6 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark names, grey axis numbers on white pass."
@@ -146,6 +146,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey on white passes."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the four process labels Laser, Ultrasonic, Resistance and Tungsten arc are short single or two-word names under the cobalt boxes."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the boxes are vertical and the process names sit centred below them along the x axis."
       }
     },
     "editorial": {
@@ -181,14 +189,6 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark names, warm grey axis numbers on cream pass."
@@ -216,6 +216,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Warm grey on cream about 5:1."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Category labels Laser, Ultrasonic, Resistance and Tungsten arc are all short single or two-word names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Vertical boxes with categories below the axis; there are no horizontal bars with labels beside them."
       }
     },
     "midnight": {
@@ -251,14 +259,6 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White names, light grey axis numbers on navy pass."
@@ -286,6 +286,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Light grey on navy passes."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: Laser, Ultrasonic, Resistance and Tungsten arc are short labels beneath the light-blue boxes on the navy slide."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the light-blue boxes are vertical and labels are centred underneath each one."
       }
     },
     "neutral": {
@@ -321,14 +329,6 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark names, grey axis numbers on white pass."
@@ -356,6 +356,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey on white passes."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the four weld process names are short and centred beneath the royal-blue boxes."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the box plots are vertical with labels placed below on the baseline."
       }
     },
     "technical": {
@@ -391,14 +399,6 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark names, slate axis numbers on near-white pass."
@@ -426,59 +426,15 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate on near-white passes."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: Laser, Ultrasonic, Resistance and Tungsten arc appear in small dark text under the dark-blue boxes."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with side labels: vertical box plots for Laser, Ultrasonic, Resistance and Tungsten arc with labels centred beneath each box."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:1a16095c07e2e4490f5da353662077d0f7198795ed21c01cb108c374aab71562",
-    "consulting": "sha256:9996013a23691197ab014b2fb8685256e4733ee315778090a4a670e9091c8699",
-    "editorial": "sha256:9c7c9dbb90475e76996dcc99476ded1e5f3b29089255008fd4c5f24b5cc79a09",
-    "midnight": "sha256:c76f7da99c2d8964a18061be00a70ad4d62927dcc8126edf7efbf41501ad46e8",
-    "neutral": "sha256:0ebc2a217246e183da528ee278879ed9a023c583827703f617d3adf114b04722",
-    "technical": "sha256:f0f6da46c9ab747613a090ffa90bdf04aa4f58c26dafb7990a9e5ae076fe15a8"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:1a16095c07e2e4490f5da353662077d0f7198795ed21c01cb108c374aab71562",
-      "freshHash": "sha256:1a16095c07e2e4490f5da353662077d0f7198795ed21c01cb108c374aab71562",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:9996013a23691197ab014b2fb8685256e4733ee315778090a4a670e9091c8699",
-      "freshHash": "sha256:9996013a23691197ab014b2fb8685256e4733ee315778090a4a670e9091c8699",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:f0ab1a1bca159c45739880883f04534595282e1421a34a33a386edcfbb295229",
-      "freshHash": "sha256:9c7c9dbb90475e76996dcc99476ded1e5f3b29089255008fd4c5f24b5cc79a09",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 6
-    },
-    "midnight": {
-      "judgedHash": "sha256:b875662f71d395a7627478cb7d27b87b9af7a508fc4b0df9a603504b98c0ad1d",
-      "freshHash": "sha256:c76f7da99c2d8964a18061be00a70ad4d62927dcc8126edf7efbf41501ad46e8",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 4
-    },
-    "neutral": {
-      "judgedHash": "sha256:77054049f4ae5d7466beb062480682cca2e0e4130154cecf9cbe455c9f8fb968",
-      "freshHash": "sha256:0ebc2a217246e183da528ee278879ed9a023c583827703f617d3adf114b04722",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 5
-    },
-    "technical": {
-      "judgedHash": "sha256:f0f6da46c9ab747613a090ffa90bdf04aa4f58c26dafb7990a9e5ae076fe15a8",
-      "freshHash": "sha256:f0f6da46c9ab747613a090ffa90bdf04aa4f58c26dafb7990a9e5ae076fe15a8",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -740,6 +696,153 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:299c2435fa6ba5d573bc499c4e3442b18ddc8e0c46f20c7b47b876d17e740d95",
+      "checklist": "sha256:635a13d54fc48a7e5248a246b108737f6d53ed2957f161032008f7128d214a0a",
+      "images": {
+        "clinical": "sha256:1a16095c07e2e4490f5da353662077d0f7198795ed21c01cb108c374aab71562",
+        "consulting": "sha256:9996013a23691197ab014b2fb8685256e4733ee315778090a4a670e9091c8699",
+        "editorial": "sha256:9c7c9dbb90475e76996dcc99476ded1e5f3b29089255008fd4c5f24b5cc79a09",
+        "midnight": "sha256:c76f7da99c2d8964a18061be00a70ad4d62927dcc8126edf7efbf41501ad46e8",
+        "neutral": "sha256:0ebc2a217246e183da528ee278879ed9a023c583827703f617d3adf114b04722",
+        "technical": "sha256:f0f6da46c9ab747613a090ffa90bdf04aa4f58c26dafb7990a9e5ae076fe15a8"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:299c2435fa6ba5d573bc499c4e3442b18ddc8e0c46f20c7b47b876d17e740d95",
+      "checklist": "sha256:635a13d54fc48a7e5248a246b108737f6d53ed2957f161032008f7128d214a0a",
+      "images": {
+        "clinical": "sha256:1a16095c07e2e4490f5da353662077d0f7198795ed21c01cb108c374aab71562",
+        "consulting": "sha256:9996013a23691197ab014b2fb8685256e4733ee315778090a4a670e9091c8699",
+        "editorial": "sha256:9c7c9dbb90475e76996dcc99476ded1e5f3b29089255008fd4c5f24b5cc79a09",
+        "midnight": "sha256:c76f7da99c2d8964a18061be00a70ad4d62927dcc8126edf7efbf41501ad46e8",
+        "neutral": "sha256:0ebc2a217246e183da528ee278879ed9a023c583827703f617d3adf114b04722",
+        "technical": "sha256:f0f6da46c9ab747613a090ffa90bdf04aa4f58c26dafb7990a9e5ae076fe15a8"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Boxes are vertical; no labels beside horizontal bars."
+          }
+        },
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "midnight": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:299c2435fa6ba5d573bc499c4e3442b18ddc8e0c46f20c7b47b876d17e740d95",
+      "checklist": "sha256:635a13d54fc48a7e5248a246b108737f6d53ed2957f161032008f7128d214a0a",
+      "images": {
+        "clinical": "sha256:1a16095c07e2e4490f5da353662077d0f7198795ed21c01cb108c374aab71562",
+        "consulting": "sha256:9996013a23691197ab014b2fb8685256e4733ee315778090a4a670e9091c8699",
+        "editorial": "sha256:9c7c9dbb90475e76996dcc99476ded1e5f3b29089255008fd4c5f24b5cc79a09",
+        "midnight": "sha256:c76f7da99c2d8964a18061be00a70ad4d62927dcc8126edf7efbf41501ad46e8",
+        "neutral": "sha256:0ebc2a217246e183da528ee278879ed9a023c583827703f617d3adf114b04722",
+        "technical": "sha256:f0f6da46c9ab747613a090ffa90bdf04aa4f58c26dafb7990a9e5ae076fe15a8"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:1a16095c07e2e4490f5da353662077d0f7198795ed21c01cb108c374aab71562",
+      "freshHash": "sha256:1a16095c07e2e4490f5da353662077d0f7198795ed21c01cb108c374aab71562",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:9996013a23691197ab014b2fb8685256e4733ee315778090a4a670e9091c8699",
+      "freshHash": "sha256:9996013a23691197ab014b2fb8685256e4733ee315778090a4a670e9091c8699",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:f0ab1a1bca159c45739880883f04534595282e1421a34a33a386edcfbb295229",
+      "freshHash": "sha256:9c7c9dbb90475e76996dcc99476ded1e5f3b29089255008fd4c5f24b5cc79a09",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    },
+    "midnight": {
+      "judgedHash": "sha256:b875662f71d395a7627478cb7d27b87b9af7a508fc4b0df9a603504b98c0ad1d",
+      "freshHash": "sha256:c76f7da99c2d8964a18061be00a70ad4d62927dcc8126edf7efbf41501ad46e8",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 4
+    },
+    "neutral": {
+      "judgedHash": "sha256:77054049f4ae5d7466beb062480682cca2e0e4130154cecf9cbe455c9f8fb968",
+      "freshHash": "sha256:0ebc2a217246e183da528ee278879ed9a023c583827703f617d3adf114b04722",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    },
+    "technical": {
+      "judgedHash": "sha256:f0f6da46c9ab747613a090ffa90bdf04aa4f58c26dafb7990a9e5ae076fe15a8",
+      "freshHash": "sha256:f0f6da46c9ab747613a090ffa90bdf04aa4f58c26dafb7990a9e5ae076fe15a8",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

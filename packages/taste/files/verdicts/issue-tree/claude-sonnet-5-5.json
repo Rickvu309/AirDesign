@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:7da72150804fd5cc9ea8ee6edb692676a7971a9c0f4d4fc3b31a82d729b7225a",
+    "consulting": "sha256:0061223cf1d1d47b3787d3b4ab011a9e5ca99bf97f2693fa4f8104404a08e139",
+    "editorial": "sha256:aff8afd72a503c3bb7c4ac65abb6c7b94d720360ff838882c917215ba6729540",
+    "midnight": "sha256:4f58daa01c1531e8c0acfcf0af1bbc84d2da7535fd72ea053e6ba231d4a8bd59",
+    "neutral": "sha256:b5a108b4d33001d02e159d83941f68315a6cff24076b05f6c64230946e296a00",
+    "technical": "sha256:26080351cbd1d3d368a60ce0b18f3d72e5682f0866721a2d4f5a8cfc9dbac8e8"
+  },
   "answers": {
     "clinical": {
       "issue-root": {
@@ -49,13 +57,13 @@
         "answer": "yes",
         "evidence": "Labels use plain words Proven, Open, Disproven and match the node wording."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars here, so the rule does not apply."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate status labels and the blue Proven are readable on white above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Left-to-right issue tree with outlined branch boxes and a right-hand column of Proven/Disproven/Open verdict words; the verdicts are plain text, not bars with category labels."
       }
     },
     "consulting": {
@@ -99,13 +107,13 @@
         "answer": "yes",
         "evidence": "Proven, Open and Disproven are plain terms used consistently."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars present, so not applicable."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey Disproven and blue Proven labels read clearly on white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Issue tree about operating profit with elbow connectors and a verdict column; no horizontal bars."
       }
     },
     "editorial": {
@@ -149,13 +157,13 @@
         "answer": "yes",
         "evidence": "Proven, Open and Disproven are plain and consistent."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bar chart, so not applicable."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Rust Proven and grey Disproven read clearly on cream, above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Cream issue tree with rust-outlined boxes; verdict words at the right are text only, no bars."
       }
     },
     "midnight": {
@@ -199,13 +207,13 @@
         "answer": "yes",
         "evidence": "Proven, Open and Disproven are plain terms."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars, not applicable."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light blue Proven and grey Disproven read clearly on dark navy."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark issue tree whose leaves are text lines with status words at the far right; nothing is drawn as a bar."
       }
     },
     "neutral": {
@@ -249,13 +257,13 @@
         "answer": "yes",
         "evidence": "Plain consistent words Proven, Open, Disproven."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars, not applicable."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey Disproven and blue Proven are readable on white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Tree of hypotheses ending in a column reading Disproven, Proven or Open; there are no horizontal bars."
       }
     },
     "technical": {
@@ -299,66 +307,14 @@
         "answer": "yes",
         "evidence": "Proven, Open and Disproven are plain terms."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars, not applicable."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Blue Proven and slate Disproven are legible on the off-white ground."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Tree with wrapped leaf 'Each customer ordered less: basket size flat' and status text; no bar chart."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:7da72150804fd5cc9ea8ee6edb692676a7971a9c0f4d4fc3b31a82d729b7225a",
-    "consulting": "sha256:0061223cf1d1d47b3787d3b4ab011a9e5ca99bf97f2693fa4f8104404a08e139",
-    "editorial": "sha256:aff8afd72a503c3bb7c4ac65abb6c7b94d720360ff838882c917215ba6729540",
-    "midnight": "sha256:4f58daa01c1531e8c0acfcf0af1bbc84d2da7535fd72ea053e6ba231d4a8bd59",
-    "neutral": "sha256:b5a108b4d33001d02e159d83941f68315a6cff24076b05f6c64230946e296a00",
-    "technical": "sha256:26080351cbd1d3d368a60ce0b18f3d72e5682f0866721a2d4f5a8cfc9dbac8e8"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:7da72150804fd5cc9ea8ee6edb692676a7971a9c0f4d4fc3b31a82d729b7225a",
-      "freshHash": "sha256:7da72150804fd5cc9ea8ee6edb692676a7971a9c0f4d4fc3b31a82d729b7225a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:0061223cf1d1d47b3787d3b4ab011a9e5ca99bf97f2693fa4f8104404a08e139",
-      "freshHash": "sha256:0061223cf1d1d47b3787d3b4ab011a9e5ca99bf97f2693fa4f8104404a08e139",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:aff8afd72a503c3bb7c4ac65abb6c7b94d720360ff838882c917215ba6729540",
-      "freshHash": "sha256:aff8afd72a503c3bb7c4ac65abb6c7b94d720360ff838882c917215ba6729540",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:679d07a21c589322f5ae828b133a29015b804bab1424bdcdb162698280b6466e",
-      "freshHash": "sha256:4f58daa01c1531e8c0acfcf0af1bbc84d2da7535fd72ea053e6ba231d4a8bd59",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 4
-    },
-    "neutral": {
-      "judgedHash": "sha256:f007894022158aa56ab3f47c56c9ed595b7aa20d6eff2699f3a8426950934c0c",
-      "freshHash": "sha256:b5a108b4d33001d02e159d83941f68315a6cff24076b05f6c64230946e296a00",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 5
-    },
-    "technical": {
-      "judgedHash": "sha256:26080351cbd1d3d368a60ce0b18f3d72e5682f0866721a2d4f5a8cfc9dbac8e8",
-      "freshHash": "sha256:26080351cbd1d3d368a60ce0b18f3d72e5682f0866721a2d4f5a8cfc9dbac8e8",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -644,6 +600,101 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:f5c98d327e7b03dac1fd6b8ed1ee9275779ed04b078ca90aadff3febeccf07b2",
+      "checklist": "sha256:49f67d36e2e421628853bc52dee05e7a2cc8da7ebaab8423f9bc792d8ebc1cde",
+      "images": {
+        "clinical": "sha256:7da72150804fd5cc9ea8ee6edb692676a7971a9c0f4d4fc3b31a82d729b7225a",
+        "consulting": "sha256:0061223cf1d1d47b3787d3b4ab011a9e5ca99bf97f2693fa4f8104404a08e139",
+        "editorial": "sha256:aff8afd72a503c3bb7c4ac65abb6c7b94d720360ff838882c917215ba6729540",
+        "midnight": "sha256:4f58daa01c1531e8c0acfcf0af1bbc84d2da7535fd72ea053e6ba231d4a8bd59",
+        "neutral": "sha256:b5a108b4d33001d02e159d83941f68315a6cff24076b05f6c64230946e296a00",
+        "technical": "sha256:26080351cbd1d3d368a60ce0b18f3d72e5682f0866721a2d4f5a8cfc9dbac8e8"
+      },
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars here, so the rule does not apply."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars present, so not applicable."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bar chart, so not applicable."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars, not applicable."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars, not applicable."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars, not applicable."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:7da72150804fd5cc9ea8ee6edb692676a7971a9c0f4d4fc3b31a82d729b7225a",
+      "freshHash": "sha256:7da72150804fd5cc9ea8ee6edb692676a7971a9c0f4d4fc3b31a82d729b7225a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:0061223cf1d1d47b3787d3b4ab011a9e5ca99bf97f2693fa4f8104404a08e139",
+      "freshHash": "sha256:0061223cf1d1d47b3787d3b4ab011a9e5ca99bf97f2693fa4f8104404a08e139",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:aff8afd72a503c3bb7c4ac65abb6c7b94d720360ff838882c917215ba6729540",
+      "freshHash": "sha256:aff8afd72a503c3bb7c4ac65abb6c7b94d720360ff838882c917215ba6729540",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:679d07a21c589322f5ae828b133a29015b804bab1424bdcdb162698280b6466e",
+      "freshHash": "sha256:4f58daa01c1531e8c0acfcf0af1bbc84d2da7535fd72ea053e6ba231d4a8bd59",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 4
+    },
+    "neutral": {
+      "judgedHash": "sha256:f007894022158aa56ab3f47c56c9ed595b7aa20d6eff2699f3a8426950934c0c",
+      "freshHash": "sha256:b5a108b4d33001d02e159d83941f68315a6cff24076b05f6c64230946e296a00",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    },
+    "technical": {
+      "judgedHash": "sha256:26080351cbd1d3d368a60ce0b18f3d72e5682f0866721a2d4f5a8cfc9dbac8e8",
+      "freshHash": "sha256:26080351cbd1d3d368a60ce0b18f3d72e5682f0866721a2d4f5a8cfc9dbac8e8",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

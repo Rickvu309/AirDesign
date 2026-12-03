@@ -1,0 +1,21 @@
+{
+  "block": "vendor-shortlist",
+  "definition": "sha256:9b127fc70d8cfdeffd49a901b49ac14292fd31537e4134eca59f6d703e6ef916",
+  "checklist": "sha256:c8667eeb684d990fcfd5dc5cfdcd53aaa5fa1e25cdb1f69927083529eab5d268",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "midnight": "sha256:3bf639db7720be5e75bdde9666be368603bc5fa07878d48b50273a90da69f778"
+  },
+  "answers": {
+    "midnight": {
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "In both dark-navy payroll finalist cards (Fenwick 4/4 and Marsh 2/4), all eight Strengths and Concerns bullet items ('500 matches in 500 payslips', 'Recovery in 18 minutes', 'One recovery region', 'Manual backup verification', '498 matches in 500 payslips', 'Two recovery regions', 'Two overtime discrepancies', 'Recovery in 51 minutes') avoid trailing semicolons, commas, and conjunctions."
+      }
+    }
+  }
+}

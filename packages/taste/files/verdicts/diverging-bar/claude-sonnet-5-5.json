@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:49b466c8c5ed364d830f1822eb6fdc9f2e3dc680e16dba9df85dbe5e3de44158",
+    "consulting": "sha256:550e90538fde60d67c7ac0b5d85b410ba96187fb964bf51c1c0011ea6f3a520f",
+    "editorial": "sha256:ea2027d6566683d4fc7b0b6b114e2372e7e18f0062b1cce2734e8e4d2bd9a75b",
+    "midnight": "sha256:bf20a20eac744a4c79b132b02254b435310f30595cd27cff9ac0379e5c900852",
+    "neutral": "sha256:09e05afb6877a94c9f60af096e3a83af3d95e4ff8dce6087441a467f5f5d62c5",
+    "technical": "sha256:b76a45fa8257e444dd79f5dc90ace4c1d0056a44fed9f4aea49a2d7a0027fe88"
+  },
   "answers": {
     "clinical": {
       "diverging-one-ordered-scale": {
@@ -48,10 +56,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All labels horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Row names are short (16-29, 70 and over)."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
@@ -97,13 +101,17 @@
         "answer": "yes",
         "evidence": "Directly below the bars at y about 889."
       },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Starts at x=120."
-      },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate grey on white, about 7:1."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Row labels are All adults, 16-29, 30-49, 50-69 and 70 and over; none are long."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The ONS source line and the rounding note both start at the same left margin (x~120) under the chart, aligned with the title."
       }
     },
     "consulting": {
@@ -146,10 +154,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short row names."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
@@ -195,13 +199,17 @@
         "answer": "yes",
         "evidence": "Directly under bars."
       },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Starts at x=120."
-      },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Mid-grey on white, about 5.7:1."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Gray 'Source: Office for National Statistics...' text is flush left with the headline edge."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: row labels are All adults, 16-29, 30-49, 50-69 and 70 and over, all short."
       }
     },
     "editorial": {
@@ -244,10 +252,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short row names."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
@@ -293,13 +297,17 @@
         "answer": "yes",
         "evidence": "Directly under bars."
       },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Starts at x=120."
-      },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Warm grey on cream, about 5.5:1."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Source line 'Office for National Statistics, Opinions and Lifestyle Survey...' begins at the left margin below the bars, left-aligned."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: row labels are All adults, 16-29, 30-49, 50-69 and 70 and over, all short and right-aligned."
       }
     },
     "midnight": {
@@ -342,10 +350,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short row names."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
@@ -391,13 +395,17 @@
         "answer": "yes",
         "evidence": "Directly under bars."
       },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Starts at x=120."
-      },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Light grey-blue on navy, about 7:1."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "On the dark slide the source and rounding lines start at the left margin, left-aligned with the title."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the five age-group row labels are brief, the longest being 70 and over, on the navy slide."
       }
     },
     "neutral": {
@@ -440,10 +448,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short row names."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
@@ -489,13 +493,17 @@
         "answer": "yes",
         "evidence": "Directly under bars."
       },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Starts at x=120."
-      },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Mid-grey on white, about 5.7:1."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The source and 'Figures may not sum to 100%' lines are flush left, matching the headline's left edge."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the age rows All adults, 16-29, 30-49, 50-69, 70 and over are brief, beside red, grey and blue bars."
       }
     },
     "technical": {
@@ -538,10 +546,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short row names."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
@@ -587,66 +591,18 @@
         "answer": "yes",
         "evidence": "Directly under bars."
       },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Starts at x=120."
-      },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate on near-white, about 7:1."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Category labels are brief age bands and All adults."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Source text is left-aligned at the same x as the headline and subtitle."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:49b466c8c5ed364d830f1822eb6fdc9f2e3dc680e16dba9df85dbe5e3de44158",
-    "consulting": "sha256:550e90538fde60d67c7ac0b5d85b410ba96187fb964bf51c1c0011ea6f3a520f",
-    "editorial": "sha256:ea2027d6566683d4fc7b0b6b114e2372e7e18f0062b1cce2734e8e4d2bd9a75b",
-    "midnight": "sha256:bf20a20eac744a4c79b132b02254b435310f30595cd27cff9ac0379e5c900852",
-    "neutral": "sha256:09e05afb6877a94c9f60af096e3a83af3d95e4ff8dce6087441a467f5f5d62c5",
-    "technical": "sha256:b76a45fa8257e444dd79f5dc90ace4c1d0056a44fed9f4aea49a2d7a0027fe88"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:49b466c8c5ed364d830f1822eb6fdc9f2e3dc680e16dba9df85dbe5e3de44158",
-      "freshHash": "sha256:49b466c8c5ed364d830f1822eb6fdc9f2e3dc680e16dba9df85dbe5e3de44158",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:550e90538fde60d67c7ac0b5d85b410ba96187fb964bf51c1c0011ea6f3a520f",
-      "freshHash": "sha256:550e90538fde60d67c7ac0b5d85b410ba96187fb964bf51c1c0011ea6f3a520f",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:48d25aa5310f616f076e240bfc9d2faf049b3746f4b18f87231a82db44796fc0",
-      "freshHash": "sha256:ea2027d6566683d4fc7b0b6b114e2372e7e18f0062b1cce2734e8e4d2bd9a75b",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00009645061728395061,
-      "maxChannelDelta": 27
-    },
-    "midnight": {
-      "judgedHash": "sha256:63048ee79502417eb265f0b32c89d1048a81b938e9dc4fcd3d34afef32e1c2d3",
-      "freshHash": "sha256:bf20a20eac744a4c79b132b02254b435310f30595cd27cff9ac0379e5c900852",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00009645061728395061,
-      "maxChannelDelta": 39
-    },
-    "neutral": {
-      "judgedHash": "sha256:7db15c3f743aff07f539fd853f28f03686b880538bb665486f2e89f925fb077f",
-      "freshHash": "sha256:09e05afb6877a94c9f60af096e3a83af3d95e4ff8dce6087441a467f5f5d62c5",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00009645061728395061,
-      "maxChannelDelta": 29
-    },
-    "technical": {
-      "judgedHash": "sha256:d8257359117e7b1fde53c17341f2561c4792a095d2da4d9b8a6a25ce663bfdcf",
-      "freshHash": "sha256:b76a45fa8257e444dd79f5dc90ace4c1d0056a44fed9f4aea49a2d7a0027fe88",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00009645061728395061,
-      "maxChannelDelta": 13
     }
   },
   "history": [
@@ -956,6 +912,163 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:2185f574ae00308581c6807f0003f198f44ffd3af7329129877f3fee10f73718",
+      "checklist": "sha256:96ff23a71611a5480b5774045a0b03e3692095c758d2857f8fb5264766e50a1e",
+      "images": {
+        "clinical": "sha256:49b466c8c5ed364d830f1822eb6fdc9f2e3dc680e16dba9df85dbe5e3de44158",
+        "consulting": "sha256:550e90538fde60d67c7ac0b5d85b410ba96187fb964bf51c1c0011ea6f3a520f",
+        "editorial": "sha256:ea2027d6566683d4fc7b0b6b114e2372e7e18f0062b1cce2734e8e4d2bd9a75b",
+        "midnight": "sha256:bf20a20eac744a4c79b132b02254b435310f30595cd27cff9ac0379e5c900852",
+        "neutral": "sha256:09e05afb6877a94c9f60af096e3a83af3d95e4ff8dce6087441a467f5f5d62c5",
+        "technical": "sha256:b76a45fa8257e444dd79f5dc90ace4c1d0056a44fed9f4aea49a2d7a0027fe88"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Row names are short (16-29, 70 and over)."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Starts at x=120."
+          }
+        },
+        "consulting": {
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Starts at x=120."
+          }
+        },
+        "editorial": {
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Starts at x=120."
+          }
+        },
+        "midnight": {
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Starts at x=120."
+          }
+        },
+        "neutral": {
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Starts at x=120."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short row names."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Starts at x=120."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:2185f574ae00308581c6807f0003f198f44ffd3af7329129877f3fee10f73718",
+      "checklist": "sha256:96ff23a71611a5480b5774045a0b03e3692095c758d2857f8fb5264766e50a1e",
+      "images": {
+        "clinical": "sha256:49b466c8c5ed364d830f1822eb6fdc9f2e3dc680e16dba9df85dbe5e3de44158",
+        "consulting": "sha256:550e90538fde60d67c7ac0b5d85b410ba96187fb964bf51c1c0011ea6f3a520f",
+        "editorial": "sha256:ea2027d6566683d4fc7b0b6b114e2372e7e18f0062b1cce2734e8e4d2bd9a75b",
+        "midnight": "sha256:bf20a20eac744a4c79b132b02254b435310f30595cd27cff9ac0379e5c900852",
+        "neutral": "sha256:09e05afb6877a94c9f60af096e3a83af3d95e4ff8dce6087441a467f5f5d62c5",
+        "technical": "sha256:b76a45fa8257e444dd79f5dc90ace4c1d0056a44fed9f4aea49a2d7a0027fe88"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short row names."
+          }
+        },
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short row names."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:2185f574ae00308581c6807f0003f198f44ffd3af7329129877f3fee10f73718",
+      "checklist": "sha256:96ff23a71611a5480b5774045a0b03e3692095c758d2857f8fb5264766e50a1e",
+      "images": {
+        "clinical": "sha256:49b466c8c5ed364d830f1822eb6fdc9f2e3dc680e16dba9df85dbe5e3de44158",
+        "consulting": "sha256:550e90538fde60d67c7ac0b5d85b410ba96187fb964bf51c1c0011ea6f3a520f",
+        "editorial": "sha256:ea2027d6566683d4fc7b0b6b114e2372e7e18f0062b1cce2734e8e4d2bd9a75b",
+        "midnight": "sha256:bf20a20eac744a4c79b132b02254b435310f30595cd27cff9ac0379e5c900852",
+        "neutral": "sha256:09e05afb6877a94c9f60af096e3a83af3d95e4ff8dce6087441a467f5f5d62c5",
+        "technical": "sha256:b76a45fa8257e444dd79f5dc90ace4c1d0056a44fed9f4aea49a2d7a0027fe88"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short row names."
+          }
+        },
+        "midnight": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short row names."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:49b466c8c5ed364d830f1822eb6fdc9f2e3dc680e16dba9df85dbe5e3de44158",
+      "freshHash": "sha256:49b466c8c5ed364d830f1822eb6fdc9f2e3dc680e16dba9df85dbe5e3de44158",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:550e90538fde60d67c7ac0b5d85b410ba96187fb964bf51c1c0011ea6f3a520f",
+      "freshHash": "sha256:550e90538fde60d67c7ac0b5d85b410ba96187fb964bf51c1c0011ea6f3a520f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:48d25aa5310f616f076e240bfc9d2faf049b3746f4b18f87231a82db44796fc0",
+      "freshHash": "sha256:ea2027d6566683d4fc7b0b6b114e2372e7e18f0062b1cce2734e8e4d2bd9a75b",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 27
+    },
+    "midnight": {
+      "judgedHash": "sha256:63048ee79502417eb265f0b32c89d1048a81b938e9dc4fcd3d34afef32e1c2d3",
+      "freshHash": "sha256:bf20a20eac744a4c79b132b02254b435310f30595cd27cff9ac0379e5c900852",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 39
+    },
+    "neutral": {
+      "judgedHash": "sha256:7db15c3f743aff07f539fd853f28f03686b880538bb665486f2e89f925fb077f",
+      "freshHash": "sha256:09e05afb6877a94c9f60af096e3a83af3d95e4ff8dce6087441a467f5f5d62c5",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 29
+    },
+    "technical": {
+      "judgedHash": "sha256:d8257359117e7b1fde53c17341f2561c4792a095d2da4d9b8a6a25ce663bfdcf",
+      "freshHash": "sha256:b76a45fa8257e444dd79f5dc90ace4c1d0056a44fed9f4aea49a2d7a0027fe88",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 13
+    }
+  }
 }

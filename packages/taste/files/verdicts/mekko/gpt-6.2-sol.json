@@ -13,10 +13,6 @@
         "answer": "yes",
         "evidence": "First, Second and Third class print totals of 325, 285 and 706 people, with widths around 25%, 22% and 54% of the plot."
       },
-      "mekko-shares": {
-        "answer": "yes",
-        "evidence": "All columns fill 0%–100% and the visible splits match the labeled 62/38, 41/59 and 25/75 shares."
-      },
       "mekko-area": {
         "answer": "yes",
         "evidence": "Widths encode passenger counts and heights encode fractions of those counts, so tile area is proportional to passengers in each class and outcome."
@@ -49,10 +45,6 @@
         "answer": "n/a",
         "evidence": "Each class name is two short words."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Class names are centered under vertical stacks."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White Survived and dark Died are on deep and pale blue, with dark class names on white."
@@ -60,26 +52,6 @@
       "value-label-exterior-bar": {
         "answer": "n/a",
         "evidence": "The values label mosaic tiles."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The Titanic mosaic shows inside shares with class headcounts beneath."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The figures are survival outcome shares and class counts."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Data appear in rectangles, with no line series."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All recorded counts and shares are positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The values are historical headcounts and outcome shares."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -96,10 +68,6 @@
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle specifies headcounts of Titanic passengers by class and outcome, and the title identifies the sinking."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The measure is historical passenger survival by class."
       },
       "header-contrast": {
         "answer": "yes",
@@ -119,10 +87,6 @@
         "answer": "yes",
         "evidence": "First, Second and Third class print totals of 325, 285 and 706 people, with widths around 25%, 22% and 54% of the plot."
       },
-      "mekko-shares": {
-        "answer": "yes",
-        "evidence": "All columns fill 0%–100% and the visible splits match the labeled 62/38, 41/59 and 25/75 shares."
-      },
       "mekko-area": {
         "answer": "yes",
         "evidence": "Widths encode passenger counts and heights encode fractions of those counts, so tile area is proportional to passengers in each class and outcome."
@@ -155,10 +119,6 @@
         "answer": "n/a",
         "evidence": "Each class name is two short words."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Class names are centered under vertical stacks."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White Survived sits on deep blue, dark Died on pale periwinkle and near-black class names on white."
@@ -166,26 +126,6 @@
       "value-label-exterior-bar": {
         "answer": "n/a",
         "evidence": "The values label mosaic tiles."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The Titanic mosaic shows inside shares with class headcounts beneath."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The figures are survival outcome shares and class counts."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Data appear in rectangles, with no line series."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All recorded counts and shares are positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The values are historical headcounts and outcome shares."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -202,10 +142,6 @@
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle specifies headcounts of Titanic passengers by class and outcome, and the title identifies the sinking."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The measure is historical passenger survival by class."
       },
       "header-contrast": {
         "answer": "yes",
@@ -225,10 +161,6 @@
         "answer": "yes",
         "evidence": "First, Second and Third class print totals of 325, 285 and 706 people, with widths around 25%, 22% and 54% of the plot."
       },
-      "mekko-shares": {
-        "answer": "yes",
-        "evidence": "All columns fill 0%–100% and the visible splits match the labeled 62/38, 41/59 and 25/75 shares."
-      },
       "mekko-area": {
         "answer": "yes",
         "evidence": "Widths encode passenger counts and heights encode fractions of those counts, so tile area is proportional to passengers in each class and outcome."
@@ -261,10 +193,6 @@
         "answer": "n/a",
         "evidence": "Each class name is two short words."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Class names are centered under vertical stacks."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White Survived contrasts with dark brown and near-black Died with pale rose, while class names sit on cream."
@@ -272,26 +200,6 @@
       "value-label-exterior-bar": {
         "answer": "n/a",
         "evidence": "The values label mosaic tiles."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The Titanic mosaic shows inside shares with class headcounts beneath."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The figures are survival outcome shares and class counts."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Data appear in rectangles, with no line series."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All recorded counts and shares are positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The values are historical headcounts and outcome shares."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -308,10 +216,6 @@
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle specifies headcounts of Titanic passengers by class and outcome, and the title identifies the sinking."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The measure is historical passenger survival by class."
       },
       "header-contrast": {
         "answer": "yes",
@@ -331,10 +235,6 @@
         "answer": "yes",
         "evidence": "First, Second and Third class print totals of 325, 285 and 706 people, with widths around 25%, 22% and 54% of the plot."
       },
-      "mekko-shares": {
-        "answer": "yes",
-        "evidence": "All columns fill 0%–100% and the visible splits match the labeled 62/38, 41/59 and 25/75 shares."
-      },
       "mekko-area": {
         "answer": "yes",
         "evidence": "Widths encode passenger counts and heights encode fractions of those counts, so tile area is proportional to passengers in each class and outcome."
@@ -367,10 +267,6 @@
         "answer": "n/a",
         "evidence": "Each class name is two short words."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Class names are centered under vertical stacks."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark Survived sits on pale blue, white Died on dark blue, and white class names on navy."
@@ -378,26 +274,6 @@
       "value-label-exterior-bar": {
         "answer": "n/a",
         "evidence": "The values label mosaic tiles."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The Titanic mosaic shows inside shares with class headcounts beneath."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The figures are survival outcome shares and class counts."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Data appear in rectangles, with no line series."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All recorded counts and shares are positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The values are historical headcounts and outcome shares."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -414,10 +290,6 @@
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle specifies headcounts of Titanic passengers by class and outcome, and the title identifies the sinking."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The measure is historical passenger survival by class."
       },
       "header-contrast": {
         "answer": "yes",
@@ -437,10 +309,6 @@
         "answer": "yes",
         "evidence": "First, Second and Third class print totals of 325, 285 and 706 people, with widths around 25%, 22% and 54% of the plot."
       },
-      "mekko-shares": {
-        "answer": "yes",
-        "evidence": "All columns fill 0%–100% and the visible splits match the labeled 62/38, 41/59 and 25/75 shares."
-      },
       "mekko-area": {
         "answer": "yes",
         "evidence": "Widths encode passenger counts and heights encode fractions of those counts, so tile area is proportional to passengers in each class and outcome."
@@ -473,10 +341,6 @@
         "answer": "n/a",
         "evidence": "Each class name is two short words."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Class names are centered under vertical stacks."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The outcome names use white on navy and dark on pale blue, with near-black classes on white."
@@ -484,26 +348,6 @@
       "value-label-exterior-bar": {
         "answer": "n/a",
         "evidence": "The values label mosaic tiles."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The Titanic mosaic shows inside shares with class headcounts beneath."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The figures are survival outcome shares and class counts."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Data appear in rectangles, with no line series."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All recorded counts and shares are positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The values are historical headcounts and outcome shares."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -520,10 +364,6 @@
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle specifies headcounts of Titanic passengers by class and outcome, and the title identifies the sinking."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The measure is historical passenger survival by class."
       },
       "header-contrast": {
         "answer": "yes",
@@ -543,10 +383,6 @@
         "answer": "yes",
         "evidence": "First, Second and Third class print totals of 325, 285 and 706 people, with widths around 25%, 22% and 54% of the plot."
       },
-      "mekko-shares": {
-        "answer": "yes",
-        "evidence": "All columns fill 0%–100% and the visible splits match the labeled 62/38, 41/59 and 25/75 shares."
-      },
       "mekko-area": {
         "answer": "yes",
         "evidence": "Widths encode passenger counts and heights encode fractions of those counts, so tile area is proportional to passengers in each class and outcome."
@@ -579,10 +415,6 @@
         "answer": "n/a",
         "evidence": "Each class name is two short words."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Class names are centered under vertical stacks."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White Survived and dark Died sit on navy and pale blue, and the class names are dark on gray-blue."
@@ -590,26 +422,6 @@
       "value-label-exterior-bar": {
         "answer": "n/a",
         "evidence": "The values label mosaic tiles."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The Titanic mosaic shows inside shares with class headcounts beneath."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The figures are survival outcome shares and class counts."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Data appear in rectangles, with no line series."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All recorded counts and shares are positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The values are historical headcounts and outcome shares."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -626,10 +438,6 @@
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle specifies headcounts of Titanic passengers by class and outcome, and the title identifies the sinking."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The measure is historical passenger survival by class."
       },
       "header-contrast": {
         "answer": "yes",
@@ -932,6 +740,665 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:d946dd6bb86e841ac23b5401f783df801070ba2a73ebc390568f00a908a73e55",
+      "checklist": "sha256:30e04b1704611a3d70a31495b26f111c94c63e87b2db0e8e692e636449e8a22b",
+      "images": {
+        "clinical": "sha256:590c7b499a9b2531c2a279b8a1aef128a15a70c6a2f151f1e59a159349eb6252",
+        "consulting": "sha256:db926d4c332e581618cdba7d68f9132eb6d66619d657b7443e14e0453f8f51eb",
+        "editorial": "sha256:0e912e4ec7d5a746028f6097e84a6662d46a7ac865088dd2f02636e6a9805c38",
+        "midnight": "sha256:02ac901050e22a92cb70a24c25a0a78241dde4d4d24d46eb103095b70ef980a2",
+        "neutral": "sha256:7ffefe8397baf984b67ca3515390dba36b6f57dcfbb5c42439f4f0304324df96",
+        "technical": "sha256:f38c0d50c775ae8748bfc1006f9b8a6e79eca90ce237e7439fefde0b9e5a1462"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "mekko-shares": {
+            "answer": "yes",
+            "evidence": "All columns fill 0%–100% and the visible splits match the labeled 62/38, 41/59 and 25/75 shares."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Class names are centered under vertical stacks."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The Titanic mosaic shows inside shares with class headcounts beneath."
+          }
+        },
+        "consulting": {
+          "mekko-shares": {
+            "answer": "yes",
+            "evidence": "All columns fill 0%–100% and the visible splits match the labeled 62/38, 41/59 and 25/75 shares."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The Titanic mosaic shows inside shares with class headcounts beneath."
+          }
+        },
+        "editorial": {
+          "mekko-shares": {
+            "answer": "yes",
+            "evidence": "All columns fill 0%–100% and the visible splits match the labeled 62/38, 41/59 and 25/75 shares."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The Titanic mosaic shows inside shares with class headcounts beneath."
+          }
+        },
+        "midnight": {
+          "mekko-shares": {
+            "answer": "yes",
+            "evidence": "All columns fill 0%–100% and the visible splits match the labeled 62/38, 41/59 and 25/75 shares."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The Titanic mosaic shows inside shares with class headcounts beneath."
+          }
+        },
+        "neutral": {
+          "mekko-shares": {
+            "answer": "yes",
+            "evidence": "All columns fill 0%–100% and the visible splits match the labeled 62/38, 41/59 and 25/75 shares."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The Titanic mosaic shows inside shares with class headcounts beneath."
+          }
+        },
+        "technical": {
+          "mekko-shares": {
+            "answer": "yes",
+            "evidence": "All columns fill 0%–100% and the visible splits match the labeled 62/38, 41/59 and 25/75 shares."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The Titanic mosaic shows inside shares with class headcounts beneath."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "mekko-shares",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "mekko-shares",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "mekko-shares",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "mekko-shares",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "mekko-shares",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "mekko-shares",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:d946dd6bb86e841ac23b5401f783df801070ba2a73ebc390568f00a908a73e55",
+      "checklist": "sha256:30e04b1704611a3d70a31495b26f111c94c63e87b2db0e8e692e636449e8a22b",
+      "images": {
+        "clinical": "sha256:590c7b499a9b2531c2a279b8a1aef128a15a70c6a2f151f1e59a159349eb6252",
+        "consulting": "sha256:db926d4c332e581618cdba7d68f9132eb6d66619d657b7443e14e0453f8f51eb",
+        "editorial": "sha256:0e912e4ec7d5a746028f6097e84a6662d46a7ac865088dd2f02636e6a9805c38",
+        "midnight": "sha256:02ac901050e22a92cb70a24c25a0a78241dde4d4d24d46eb103095b70ef980a2",
+        "neutral": "sha256:7ffefe8397baf984b67ca3515390dba36b6f57dcfbb5c42439f4f0304324df96",
+        "technical": "sha256:f38c0d50c775ae8748bfc1006f9b8a6e79eca90ce237e7439fefde0b9e5a1462"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Class names are centered under vertical stacks."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The measure is historical passenger survival by class."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Class names are centered under vertical stacks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Data appear in rectangles, with no line series."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The measure is historical passenger survival by class."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Class names are centered under vertical stacks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Data appear in rectangles, with no line series."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The measure is historical passenger survival by class."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Class names are centered under vertical stacks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Data appear in rectangles, with no line series."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The measure is historical passenger survival by class."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Class names are centered under vertical stacks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Data appear in rectangles, with no line series."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The measure is historical passenger survival by class."
+          }
+        },
+        "clinical": {
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The measure is historical passenger survival by class."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:d946dd6bb86e841ac23b5401f783df801070ba2a73ebc390568f00a908a73e55",
+      "checklist": "sha256:30e04b1704611a3d70a31495b26f111c94c63e87b2db0e8e692e636449e8a22b",
+      "images": {
+        "clinical": "sha256:590c7b499a9b2531c2a279b8a1aef128a15a70c6a2f151f1e59a159349eb6252",
+        "consulting": "sha256:db926d4c332e581618cdba7d68f9132eb6d66619d657b7443e14e0453f8f51eb",
+        "editorial": "sha256:0e912e4ec7d5a746028f6097e84a6662d46a7ac865088dd2f02636e6a9805c38",
+        "midnight": "sha256:02ac901050e22a92cb70a24c25a0a78241dde4d4d24d46eb103095b70ef980a2",
+        "neutral": "sha256:7ffefe8397baf984b67ca3515390dba36b6f57dcfbb5c42439f4f0304324df96",
+        "technical": "sha256:f38c0d50c775ae8748bfc1006f9b8a6e79eca90ce237e7439fefde0b9e5a1462"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All recorded counts and shares are positive."
+          }
+        },
+        "technical": {
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All recorded counts and shares are positive."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:d946dd6bb86e841ac23b5401f783df801070ba2a73ebc390568f00a908a73e55",
+      "checklist": "sha256:30e04b1704611a3d70a31495b26f111c94c63e87b2db0e8e692e636449e8a22b",
+      "images": {
+        "clinical": "sha256:590c7b499a9b2531c2a279b8a1aef128a15a70c6a2f151f1e59a159349eb6252",
+        "consulting": "sha256:db926d4c332e581618cdba7d68f9132eb6d66619d657b7443e14e0453f8f51eb",
+        "editorial": "sha256:0e912e4ec7d5a746028f6097e84a6662d46a7ac865088dd2f02636e6a9805c38",
+        "midnight": "sha256:02ac901050e22a92cb70a24c25a0a78241dde4d4d24d46eb103095b70ef980a2",
+        "neutral": "sha256:7ffefe8397baf984b67ca3515390dba36b6f57dcfbb5c42439f4f0304324df96",
+        "technical": "sha256:f38c0d50c775ae8748bfc1006f9b8a6e79eca90ce237e7439fefde0b9e5a1462"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The figures are survival outcome shares and class counts."
+          }
+        },
+        "consulting": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The figures are survival outcome shares and class counts."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All recorded counts and shares are positive."
+          }
+        },
+        "editorial": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The figures are survival outcome shares and class counts."
+          }
+        },
+        "midnight": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The figures are survival outcome shares and class counts."
+          }
+        },
+        "neutral": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The figures are survival outcome shares and class counts."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All recorded counts and shares are positive."
+          }
+        },
+        "technical": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The figures are survival outcome shares and class counts."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:d946dd6bb86e841ac23b5401f783df801070ba2a73ebc390568f00a908a73e55",
+      "checklist": "sha256:30e04b1704611a3d70a31495b26f111c94c63e87b2db0e8e692e636449e8a22b",
+      "images": {
+        "clinical": "sha256:590c7b499a9b2531c2a279b8a1aef128a15a70c6a2f151f1e59a159349eb6252",
+        "consulting": "sha256:db926d4c332e581618cdba7d68f9132eb6d66619d657b7443e14e0453f8f51eb",
+        "editorial": "sha256:0e912e4ec7d5a746028f6097e84a6662d46a7ac865088dd2f02636e6a9805c38",
+        "midnight": "sha256:02ac901050e22a92cb70a24c25a0a78241dde4d4d24d46eb103095b70ef980a2",
+        "neutral": "sha256:7ffefe8397baf984b67ca3515390dba36b6f57dcfbb5c42439f4f0304324df96",
+        "technical": "sha256:f38c0d50c775ae8748bfc1006f9b8a6e79eca90ce237e7439fefde0b9e5a1462"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Data appear in rectangles, with no line series."
+          }
+        },
+        "consulting": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Data appear in rectangles, with no line series."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:d946dd6bb86e841ac23b5401f783df801070ba2a73ebc390568f00a908a73e55",
+      "checklist": "sha256:30e04b1704611a3d70a31495b26f111c94c63e87b2db0e8e692e636449e8a22b",
+      "images": {
+        "clinical": "sha256:590c7b499a9b2531c2a279b8a1aef128a15a70c6a2f151f1e59a159349eb6252",
+        "consulting": "sha256:db926d4c332e581618cdba7d68f9132eb6d66619d657b7443e14e0453f8f51eb",
+        "editorial": "sha256:0e912e4ec7d5a746028f6097e84a6662d46a7ac865088dd2f02636e6a9805c38",
+        "midnight": "sha256:02ac901050e22a92cb70a24c25a0a78241dde4d4d24d46eb103095b70ef980a2",
+        "neutral": "sha256:7ffefe8397baf984b67ca3515390dba36b6f57dcfbb5c42439f4f0304324df96",
+        "technical": "sha256:f38c0d50c775ae8748bfc1006f9b8a6e79eca90ce237e7439fefde0b9e5a1462"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All recorded counts and shares are positive."
+          }
+        },
+        "midnight": {
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All recorded counts and shares are positive."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:d946dd6bb86e841ac23b5401f783df801070ba2a73ebc390568f00a908a73e55",
+      "checklist": "sha256:30e04b1704611a3d70a31495b26f111c94c63e87b2db0e8e692e636449e8a22b",
+      "images": {
+        "clinical": "sha256:590c7b499a9b2531c2a279b8a1aef128a15a70c6a2f151f1e59a159349eb6252",
+        "consulting": "sha256:db926d4c332e581618cdba7d68f9132eb6d66619d657b7443e14e0453f8f51eb",
+        "editorial": "sha256:0e912e4ec7d5a746028f6097e84a6662d46a7ac865088dd2f02636e6a9805c38",
+        "midnight": "sha256:02ac901050e22a92cb70a24c25a0a78241dde4d4d24d46eb103095b70ef980a2",
+        "neutral": "sha256:7ffefe8397baf984b67ca3515390dba36b6f57dcfbb5c42439f4f0304324df96",
+        "technical": "sha256:f38c0d50c775ae8748bfc1006f9b8a6e79eca90ce237e7439fefde0b9e5a1462"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The values are historical headcounts and outcome shares."
+          }
+        },
+        "consulting": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The values are historical headcounts and outcome shares."
+          }
+        },
+        "editorial": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The values are historical headcounts and outcome shares."
+          }
+        },
+        "midnight": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The values are historical headcounts and outcome shares."
+          }
+        },
+        "neutral": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The values are historical headcounts and outcome shares."
+          }
+        },
+        "technical": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The values are historical headcounts and outcome shares."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

@@ -41,10 +41,6 @@
         "answer": "yes",
         "evidence": "Subscribers still active is the phrase used in both title and scale label."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The colored marks are table cells."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark and slate row, column and note text sit on white."
@@ -91,10 +87,6 @@
         "answer": "yes",
         "evidence": "First paid matches the subtitle's first-paid month."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars have category labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark table labels are visible against white."
@@ -140,10 +132,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The legend repeats the heading's subscribers still active wording."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "This is a tabular cohort grid."
       },
       "label-contrast": {
         "answer": "yes",
@@ -291,10 +279,6 @@
         "answer": "yes",
         "evidence": "Subscribers still active is used consistently in the title, subtitle and key."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars appear beside the row names."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The cohort dates and headings are dark on the pale canvas."
@@ -360,5 +344,72 @@
       "percentOverDelta": 0,
       "maxChannelDelta": 0
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:55d6632ed4b4372f0810ea960164b92182b42dfadc41e83d050ee280b293e3fd",
+      "checklist": "sha256:cd942c82f732f5a90284e0eb50738180d08864b9b2f08041ff1b7af27dba41db",
+      "images": {
+        "clinical": "sha256:460a77b42301967d3da735b6bc70b19979594992fbe34be64c0724467d2fc7f9",
+        "consulting": "sha256:f0acbfe205dab4c65651fc85983504646727ed7bc7da168446fc44c14591c96f",
+        "editorial": "sha256:53eb0adfa62cb6d144990a34ed71b8d7466ada4fd3ebf86179425188d60d05b3",
+        "midnight": "sha256:80efd1560f65a49d168cc4e2e5409313242f077f34448a60fb585ece21ea579c",
+        "neutral": "sha256:77c09cb18f85ed99ec00480cd54e61ee6f73e9d9fc9780861e162313064e354a",
+        "technical": "sha256:6aee886c5e893c8bca244af8863b026e41939c3823400bd4ddaf072e93ad9079"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The colored marks are table cells."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars have category labels."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "This is a tabular cohort grid."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars appear beside the row names."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    }
+  ]
 }

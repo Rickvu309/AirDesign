@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:df36ff7675fab2f1597c4dadbfb9ed4cf4304c7b574d6feb62ffbb45e9f596e6",
+    "consulting": "sha256:b1fd315b6b266e3ae5ded247e88a014e758baf0b14246a3549ee9c46d5e182ca",
+    "editorial": "sha256:6a5ac9bb6681453d4e04559d9c47910f00c1f5f1f4ede65a159b4573a31cbd5a",
+    "midnight": "sha256:9aa770821b1f8dc363611743b745ae9114fd0f397989703557c28eb278046a2e",
+    "neutral": "sha256:9bcff86988cbace56bcaca3421ab7b21d79f532cbf0ad4b1c7b7c81c7bb0ca82",
+    "technical": "sha256:9bbad9d8c47b6390d7b96328affd7d99b871a47bbbe79a8312132d4b35d9e500"
+  },
   "answers": {
     "clinical": {
       "swim-lane-per-owner": {
@@ -33,17 +41,13 @@
         "answer": "yes",
         "evidence": "An oval labelled Start leads in and an oval labelled End closes the only path."
       },
-      "swim-decision-exits": {
-        "answer": "n/a",
-        "evidence": "No decision step in this flow."
-      },
-      "swim-marks-explained": {
-        "answer": "n/a",
-        "evidence": "No marked steps (no pain point or focus marks); only standard Start and End ovals."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark text on pale grey step boxes, well above 4.5:1."
+      },
+      "swim-decision-exits": {
+        "answer": "n/a",
+        "evidence": "No decision steps: the Customer, Store team and Finance lanes hold a single straight path of rectangles from Start through Returns the item, Checks, Logs, Refunds the card to End, with no branching or diamond."
       }
     },
     "consulting": {
@@ -71,17 +75,13 @@
         "answer": "yes",
         "evidence": "Start and End ovals mark the one path."
       },
-      "swim-decision-exits": {
-        "answer": "n/a",
-        "evidence": "No decision step."
-      },
-      "swim-marks-explained": {
-        "answer": "n/a",
-        "evidence": "No marked steps."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on light grey boxes."
+      },
+      "swim-marks-explained": {
+        "answer": "n/a",
+        "evidence": "No marked steps: the neutral grey lane headers and light grey task boxes, including the single-line 'Logs the return' and 'Sees the refund', all use one identical treatment with no highlighted step or legend."
       }
     },
     "editorial": {
@@ -109,17 +109,17 @@
         "answer": "yes",
         "evidence": "Start and End ovals mark the one path."
       },
-      "swim-decision-exits": {
-        "answer": "n/a",
-        "evidence": "No decision step."
-      },
-      "swim-marks-explained": {
-        "answer": "n/a",
-        "evidence": "No marked steps."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on beige boxes."
+      },
+      "swim-decision-exits": {
+        "answer": "n/a",
+        "evidence": "No decision steps: on the cream lanes the six task boxes link one after another, Checks the item then Logs the return in Store team, then Refunds the card, with a single outgoing arrow from each."
+      },
+      "swim-marks-explained": {
+        "answer": "n/a",
+        "evidence": "No marked steps: every task box shares the same beige fill and brown outline, and only the oval Start and End terminators differ, with no pain-point, system or focus highlight and no key."
       }
     },
     "midnight": {
@@ -147,17 +147,17 @@
         "answer": "yes",
         "evidence": "Start and End ovals mark the one path."
       },
-      "swim-decision-exits": {
-        "answer": "n/a",
-        "evidence": "No decision step."
-      },
-      "swim-marks-explained": {
-        "answer": "n/a",
-        "evidence": "No marked steps."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "White text on dark navy boxes."
+      },
+      "swim-decision-exits": {
+        "answer": "n/a",
+        "evidence": "No decision steps: the dark navy diagram is a single linear route, Returns the item dropping to Checks the item, across to Logs the return, down to Refunds the card and up to Sees the refund, with no yes/no split."
+      },
+      "swim-marks-explained": {
+        "answer": "n/a",
+        "evidence": "No marked steps: all five process boxes use the same slightly lighter navy fill with white text, so nothing is flagged as a pain point or system, and no legend appears."
       }
     },
     "neutral": {
@@ -185,17 +185,17 @@
         "answer": "yes",
         "evidence": "Start and End ovals mark the one path."
       },
-      "swim-decision-exits": {
-        "answer": "n/a",
-        "evidence": "No decision step."
-      },
-      "swim-marks-explained": {
-        "answer": "n/a",
-        "evidence": "No marked steps."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on very light grey boxes."
+      },
+      "swim-decision-exits": {
+        "answer": "n/a",
+        "evidence": "No decision steps: the light-grey lanes carry a sequence of five rectangles whose grey elbow arrows each leave one box and enter the next, ending at the End oval, with no question or branch."
+      },
+      "swim-marks-explained": {
+        "answer": "n/a",
+        "evidence": "No marked steps: Returns the item, Checks the item, Logs the return, Refunds the card and Sees the refund all share one pale-grey fill, so no step is singled out and no key is shown."
       }
     },
     "technical": {
@@ -223,70 +223,18 @@
         "answer": "yes",
         "evidence": "Start and End ovals mark the one path."
       },
-      "swim-decision-exits": {
-        "answer": "n/a",
-        "evidence": "No decision step."
-      },
-      "swim-marks-explained": {
-        "answer": "n/a",
-        "evidence": "No marked steps."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark navy text on pale blue-grey boxes."
+      },
+      "swim-decision-exits": {
+        "answer": "n/a",
+        "evidence": "No decision steps: the slate-blue connectors form one unbroken chain from Start through the Customer, Store team and Finance boxes back up to Sees the refund and End, and no node has two exits."
+      },
+      "swim-marks-explained": {
+        "answer": "n/a",
+        "evidence": "No marked steps: the pale blue-grey task boxes are visually identical, with no badge, accent colour or heavier outline on any step, so there is nothing for a key to explain."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:df36ff7675fab2f1597c4dadbfb9ed4cf4304c7b574d6feb62ffbb45e9f596e6",
-    "consulting": "sha256:b1fd315b6b266e3ae5ded247e88a014e758baf0b14246a3549ee9c46d5e182ca",
-    "editorial": "sha256:6a5ac9bb6681453d4e04559d9c47910f00c1f5f1f4ede65a159b4573a31cbd5a",
-    "midnight": "sha256:9aa770821b1f8dc363611743b745ae9114fd0f397989703557c28eb278046a2e",
-    "neutral": "sha256:9bcff86988cbace56bcaca3421ab7b21d79f532cbf0ad4b1c7b7c81c7bb0ca82",
-    "technical": "sha256:9bbad9d8c47b6390d7b96328affd7d99b871a47bbbe79a8312132d4b35d9e500"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:df36ff7675fab2f1597c4dadbfb9ed4cf4304c7b574d6feb62ffbb45e9f596e6",
-      "freshHash": "sha256:df36ff7675fab2f1597c4dadbfb9ed4cf4304c7b574d6feb62ffbb45e9f596e6",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:b1fd315b6b266e3ae5ded247e88a014e758baf0b14246a3549ee9c46d5e182ca",
-      "freshHash": "sha256:b1fd315b6b266e3ae5ded247e88a014e758baf0b14246a3549ee9c46d5e182ca",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:6a5ac9bb6681453d4e04559d9c47910f00c1f5f1f4ede65a159b4573a31cbd5a",
-      "freshHash": "sha256:6a5ac9bb6681453d4e04559d9c47910f00c1f5f1f4ede65a159b4573a31cbd5a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:9aa770821b1f8dc363611743b745ae9114fd0f397989703557c28eb278046a2e",
-      "freshHash": "sha256:9aa770821b1f8dc363611743b745ae9114fd0f397989703557c28eb278046a2e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:9bcff86988cbace56bcaca3421ab7b21d79f532cbf0ad4b1c7b7c81c7bb0ca82",
-      "freshHash": "sha256:9bcff86988cbace56bcaca3421ab7b21d79f532cbf0ad4b1c7b7c81c7bb0ca82",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:9bbad9d8c47b6390d7b96328affd7d99b871a47bbbe79a8312132d4b35d9e500",
-      "freshHash": "sha256:9bbad9d8c47b6390d7b96328affd7d99b871a47bbbe79a8312132d4b35d9e500",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -668,6 +616,158 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:5a95706e99dba02664ae83b8f7830b05bb16a2d290369d2c5824e3fd15fd62ad",
+      "checklist": "sha256:e9fd698bbd2e2c266c75f72509e57ed29ad021b61b85a191258a72e038947a8e",
+      "images": {
+        "clinical": "sha256:df36ff7675fab2f1597c4dadbfb9ed4cf4304c7b574d6feb62ffbb45e9f596e6",
+        "consulting": "sha256:b1fd315b6b266e3ae5ded247e88a014e758baf0b14246a3549ee9c46d5e182ca",
+        "editorial": "sha256:6a5ac9bb6681453d4e04559d9c47910f00c1f5f1f4ede65a159b4573a31cbd5a",
+        "midnight": "sha256:9aa770821b1f8dc363611743b745ae9114fd0f397989703557c28eb278046a2e",
+        "neutral": "sha256:9bcff86988cbace56bcaca3421ab7b21d79f532cbf0ad4b1c7b7c81c7bb0ca82",
+        "technical": "sha256:9bbad9d8c47b6390d7b96328affd7d99b871a47bbbe79a8312132d4b35d9e500"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "swim-decision-exits": {
+            "answer": "n/a",
+            "evidence": "No decision step."
+          }
+        },
+        "clinical": {
+          "swim-marks-explained": {
+            "answer": "n/a",
+            "evidence": "No marked steps (no pain point or focus marks); only standard Start and End ovals."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "swim-decision-exits",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        },
+        {
+          "style": "clinical",
+          "rule": "swim-marks-explained",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:5a95706e99dba02664ae83b8f7830b05bb16a2d290369d2c5824e3fd15fd62ad",
+      "checklist": "sha256:e9fd698bbd2e2c266c75f72509e57ed29ad021b61b85a191258a72e038947a8e",
+      "images": {
+        "clinical": "sha256:df36ff7675fab2f1597c4dadbfb9ed4cf4304c7b574d6feb62ffbb45e9f596e6",
+        "consulting": "sha256:b1fd315b6b266e3ae5ded247e88a014e758baf0b14246a3549ee9c46d5e182ca",
+        "editorial": "sha256:6a5ac9bb6681453d4e04559d9c47910f00c1f5f1f4ede65a159b4573a31cbd5a",
+        "midnight": "sha256:9aa770821b1f8dc363611743b745ae9114fd0f397989703557c28eb278046a2e",
+        "neutral": "sha256:9bcff86988cbace56bcaca3421ab7b21d79f532cbf0ad4b1c7b7c81c7bb0ca82",
+        "technical": "sha256:9bbad9d8c47b6390d7b96328affd7d99b871a47bbbe79a8312132d4b35d9e500"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "swim-decision-exits": {
+            "answer": "n/a",
+            "evidence": "No decision step in this flow."
+          }
+        },
+        "consulting": {
+          "swim-marks-explained": {
+            "answer": "n/a",
+            "evidence": "No marked steps."
+          }
+        },
+        "editorial": {
+          "swim-decision-exits": {
+            "answer": "n/a",
+            "evidence": "No decision step."
+          },
+          "swim-marks-explained": {
+            "answer": "n/a",
+            "evidence": "No marked steps."
+          }
+        },
+        "midnight": {
+          "swim-decision-exits": {
+            "answer": "n/a",
+            "evidence": "No decision step."
+          },
+          "swim-marks-explained": {
+            "answer": "n/a",
+            "evidence": "No marked steps."
+          }
+        },
+        "neutral": {
+          "swim-decision-exits": {
+            "answer": "n/a",
+            "evidence": "No decision step."
+          },
+          "swim-marks-explained": {
+            "answer": "n/a",
+            "evidence": "No marked steps."
+          }
+        },
+        "technical": {
+          "swim-decision-exits": {
+            "answer": "n/a",
+            "evidence": "No decision step."
+          },
+          "swim-marks-explained": {
+            "answer": "n/a",
+            "evidence": "No marked steps."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:df36ff7675fab2f1597c4dadbfb9ed4cf4304c7b574d6feb62ffbb45e9f596e6",
+      "freshHash": "sha256:df36ff7675fab2f1597c4dadbfb9ed4cf4304c7b574d6feb62ffbb45e9f596e6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:b1fd315b6b266e3ae5ded247e88a014e758baf0b14246a3549ee9c46d5e182ca",
+      "freshHash": "sha256:b1fd315b6b266e3ae5ded247e88a014e758baf0b14246a3549ee9c46d5e182ca",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:6a5ac9bb6681453d4e04559d9c47910f00c1f5f1f4ede65a159b4573a31cbd5a",
+      "freshHash": "sha256:6a5ac9bb6681453d4e04559d9c47910f00c1f5f1f4ede65a159b4573a31cbd5a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:9aa770821b1f8dc363611743b745ae9114fd0f397989703557c28eb278046a2e",
+      "freshHash": "sha256:9aa770821b1f8dc363611743b745ae9114fd0f397989703557c28eb278046a2e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:9bcff86988cbace56bcaca3421ab7b21d79f532cbf0ad4b1c7b7c81c7bb0ca82",
+      "freshHash": "sha256:9bcff86988cbace56bcaca3421ab7b21d79f532cbf0ad4b1c7b7c81c7bb0ca82",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:9bbad9d8c47b6390d7b96328affd7d99b871a47bbbe79a8312132d4b35d9e500",
+      "freshHash": "sha256:9bbad9d8c47b6390d7b96328affd7d99b871a47bbbe79a8312132d4b35d9e500",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

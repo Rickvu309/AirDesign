@@ -1,0 +1,488 @@
+{
+  "block": "keyboard-shortcuts",
+  "definition": "sha256:8e99429cc24d1dc2189302b9df9f91bc0cb30321d76d616c99854f8e5068bdd7",
+  "checklist": "sha256:403ae07773ef60c94e849fbc4d2d6b7a91ae285df72e1913eeb2f1619aed20e5",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:8ea4d99b136bf06a3dfd9eba3a7005366bb411024de3fc3de53c2af5708c52a0",
+    "consulting": "sha256:76ba67fea58b4145632e2a0a214b1b6cea15f9c42b0a50fdaad32890ea3d7f57",
+    "editorial": "sha256:24488c0356c06fc5c69b1dbed32806acf4a8e61e3018551c493d684da2a63f68",
+    "midnight": "sha256:e006ca4a5effc28ca888d748b1cc70ac889a75b2f95834f1082eadc4a6aad6d6",
+    "neutral": "sha256:8b047a635c95e609623a3e6938020091c1ca82c438e2bc7a267a4c9cae7eac78",
+    "technical": "sha256:7aa5c49c0fa98dcfd19044d0c24bb325d306820be9c02e6187b6763389947ad7"
+  },
+  "answers": {
+    "clinical": {
+      "shortcuts-few": {
+        "answer": "yes",
+        "evidence": "Each of the four groups (Edit, Move and select, Format, Formulas) contains exactly 3 shortcuts."
+      },
+      "shortcuts-grouped": {
+        "answer": "yes",
+        "evidence": "Shortcuts are organized into a 2x2 grid under four concise task headings: \"Edit\", \"Move and select\", \"Format\", and \"Formulas\"."
+      },
+      "shortcuts-action-named": {
+        "answer": "yes",
+        "evidence": "Every row states a clear, standalone verb phrase (e.g., \"Edit the active cell\", \"Open Paste Special\", \"Recalculate all workbooks\") clear without its heading."
+      },
+      "shortcuts-modifier-order": {
+        "answer": "yes",
+        "evidence": "Modifiers always precede the main key in fixed Ctrl -> Alt -> Shift order (\"Ctrl Alt V\", \"Ctrl Shift !\", \"Alt =\")."
+      },
+      "shortcuts-key-names": {
+        "answer": "yes",
+        "evidence": "All named keys use standard keyboard capitalization (\"Ctrl\", \"Alt\", \"Shift\", \"Spacebar\", \"End\", \"Page down\", \"F2\", \"F4\", \"F9\") with uppercase letters."
+      },
+      "shortcuts-together-or-in-turn": {
+        "answer": "yes",
+        "evidence": "Simultaneous chords appear as adjacent keycaps (\"Ctrl Alt V\"), while the sequential shortcut explicitly inserts \"then\" between steps (\"Alt H then A then C\")."
+      },
+      "shortcuts-one-platform": {
+        "answer": "yes",
+        "evidence": "Every shortcut uses Windows/PC keys exclusively (Ctrl, Alt, Spacebar, End, Page down) with no Mac Command or Option keys mixed in."
+      },
+      "shortcuts-keys-aligned": {
+        "answer": "yes",
+        "evidence": "Each row stays on a single line with its keycap group right-aligned to the column edge across Edit/Format on the left and Move/Formulas on the right."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark-slate group headings (Edit, Move and select, Format, Formulas) achieve high contrast against the pure white clinical background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each left-aligned action phrase sits on the same horizontal line separated by subtle row rules directly across from its keycap sequence."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain spreadsheet terms (\"active cell\", \"last cell\", \"next sheet\", \"sum\") are used uniformly throughout."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: the slide displays tabular shortcut rows with keycaps rather than horizontal bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate action labels and medium-slate \"then\" connectors remain clearly legible above 4.5:1 on the white slide."
+      },
+      "keycap-one-key": {
+        "answer": "yes",
+        "evidence": "Every individual key has its own bordered keycap, such as three separate caps for \"Ctrl Alt V\" and four caps for \"Alt H then A then C\"."
+      },
+      "keycap-same-height": {
+        "answer": "yes",
+        "evidence": "All keycaps share a uniform vertical height from single-character keys like \"1\" and \"!\" up to wide keys like \"Spacebar\" and \"Page down\"."
+      },
+      "keycap-square": {
+        "answer": "no",
+        "evidence": "Single-character keycaps shrink to glyph width without a square minimum width, leaving \"!\" and \"1\" visibly narrower than they are tall."
+      },
+      "keycap-centred": {
+        "answer": "yes",
+        "evidence": "Each key label sits centered horizontally and vertically within its rounded rectangular outline."
+      },
+      "keycap-reads-as-key": {
+        "answer": "yes",
+        "evidence": "Keycaps feature a crisp medium-dark slate border and pale gray interior tint on the white slide, reading clearly as physical keys."
+      },
+      "keycap-contrast": {
+        "answer": "yes",
+        "evidence": "Dark charcoal key text contrasts strongly against the pale tinted keycap fill."
+      }
+    },
+    "consulting": {
+      "shortcuts-few": {
+        "answer": "yes",
+        "evidence": "All four sections contain 3 selected shortcuts each, keeping every group concise."
+      },
+      "shortcuts-grouped": {
+        "answer": "yes",
+        "evidence": "Shortcuts are divided into four task-oriented sections: \"Edit\", \"Move and select\", \"Format\", and \"Formulas\"."
+      },
+      "shortcuts-action-named": {
+        "answer": "yes",
+        "evidence": "Each entry states a plain, self-contained action such as \"Fill down\", \"Go to the last cell\", or \"Cycle reference types\"."
+      },
+      "shortcuts-modifier-order": {
+        "answer": "yes",
+        "evidence": "Modifiers precede main keys in consistent Ctrl, Alt, Shift order across every multi-key entry."
+      },
+      "shortcuts-key-names": {
+        "answer": "yes",
+        "evidence": "Keys use standard capitalized names (\"Ctrl\", \"Shift\", \"Spacebar\", \"Page down\", \"End\", \"F2\", \"F4\", \"F9\") with no invented or lowercase names."
+      },
+      "shortcuts-together-or-in-turn": {
+        "answer": "yes",
+        "evidence": "Chords place keycaps directly adjacent (\"Ctrl Shift !\"), whereas sequential steps insert \"then\" between caps (\"Alt H then A then C\")."
+      },
+      "shortcuts-one-platform": {
+        "answer": "yes",
+        "evidence": "All shortcuts use Windows keyboard conventions (Ctrl, Alt, Page down) with zero Mac modifier mixing."
+      },
+      "shortcuts-keys-aligned": {
+        "answer": "yes",
+        "evidence": "Every shortcut occupies one horizontal row with its keycaps flush-right within its column."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Deep navy section headings stand out sharply against the white consulting slide background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Thin horizontal row dividers pair each action name cleanly with the keycaps on its right."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent, jargon-free spreadsheet phrasing appears across all twelve action descriptions."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: there are no horizontal bars in this two-column shortcut reference grid."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy action descriptions and medium-dark gray \"then\" words maintain strong contrast on white."
+      },
+      "keycap-one-key": {
+        "answer": "yes",
+        "evidence": "Multi-key shortcuts split cleanly into one keycap per key, including three caps for \"Ctrl Shift !\" and two for \"Ctrl Page down\"."
+      },
+      "keycap-same-height": {
+        "answer": "yes",
+        "evidence": "Every keycap box maintains identical height regardless of label width from \"!\" to \"Spacebar\"."
+      },
+      "keycap-square": {
+        "answer": "no",
+        "evidence": "The \"!\" and \"1\" keycaps are narrower horizontally than their vertical height instead of being at least square."
+      },
+      "keycap-centred": {
+        "answer": "yes",
+        "evidence": "All key names and symbols are centered evenly inside their rounded keycap borders."
+      },
+      "keycap-reads-as-key": {
+        "answer": "yes",
+        "evidence": "Each keycap has a distinct dark-gray outline and light-gray fill that separates cleanly from the white slide."
+      },
+      "keycap-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy-black key labels on light neutral gray keycaps easily surpass 4.5:1 contrast."
+      }
+    },
+    "editorial": {
+      "shortcuts-few": {
+        "answer": "yes",
+        "evidence": "Each group presents 3 curated shortcuts for a total of 12 across the slide."
+      },
+      "shortcuts-grouped": {
+        "answer": "yes",
+        "evidence": "Four short headings—\"Edit\", \"Move and select\", \"Format\", and \"Formulas\"—organize the shortcuts by task."
+      },
+      "shortcuts-action-named": {
+        "answer": "yes",
+        "evidence": "Plain action labels like \"Open Format Cells\" and \"Insert a sum\" are clear even without reading their section title."
+      },
+      "shortcuts-modifier-order": {
+        "answer": "yes",
+        "evidence": "All multi-key shortcuts lead with modifiers in fixed Ctrl -> Alt -> Shift order and end on the action key."
+      },
+      "shortcuts-key-names": {
+        "answer": "yes",
+        "evidence": "Standard capitalized key names (\"Ctrl\", \"Alt\", \"Shift\", \"Spacebar\", \"Page down\", \"End\", \"F2\"–\"F9\") are used throughout."
+      },
+      "shortcuts-together-or-in-turn": {
+        "answer": "yes",
+        "evidence": "Held chords sit side by side while the sequential ribbon shortcut separates keys with \"then\" (\"Alt H then A then C\")."
+      },
+      "shortcuts-one-platform": {
+        "answer": "yes",
+        "evidence": "All shortcuts belong consistently to Windows (Ctrl, Alt, Shift) without mixing Mac symbols or modifier names."
+      },
+      "shortcuts-keys-aligned": {
+        "answer": "yes",
+        "evidence": "Each row places one action and its keycaps on a single line, flush-right to its column boundary."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black group headings contrast strongly against the warm cream editorial backdrop."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Subtle warm horizontal rules tie each action description directly to its right-aligned keys."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Action descriptions rely on plain, uniform workbook terminology across all four groups."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: the layout consists of shortcut lists with keycaps, not horizontal bar charts."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark charcoal action text and muted dark warm-gray \"then\" text remain well above 4.5:1 on the cream background."
+      },
+      "keycap-one-key": {
+        "answer": "yes",
+        "evidence": "Each key is boxed individually, giving 3 boxes for \"Ctrl Alt V\" and 4 boxes for \"Alt H then A then C\"."
+      },
+      "keycap-same-height": {
+        "answer": "yes",
+        "evidence": "Short keys like \"=\" and \"!\" match the exact box height of \"Spacebar\" and \"Page down\"."
+      },
+      "keycap-square": {
+        "answer": "no",
+        "evidence": "Narrow single-character keycaps such as \"!\" and \"1\" are taller than they are wide."
+      },
+      "keycap-centred": {
+        "answer": "yes",
+        "evidence": "Key labels are centered both horizontally and vertically inside each warm-tinted box."
+      },
+      "keycap-reads-as-key": {
+        "answer": "yes",
+        "evidence": "A crisp dark brown-gray outline and warm beige-tinted fill clearly distinguish each keycap from the lighter cream canvas."
+      },
+      "keycap-contrast": {
+        "answer": "yes",
+        "evidence": "Dark charcoal key labels read sharply against the light warm-gray keycap interior."
+      }
+    },
+    "midnight": {
+      "shortcuts-few": {
+        "answer": "yes",
+        "evidence": "Three shortcuts appear in each of the four groups, avoiding an exhaustive dump."
+      },
+      "shortcuts-grouped": {
+        "answer": "yes",
+        "evidence": "Shortcuts are cleanly grouped under \"Edit\", \"Move and select\", \"Format\", and \"Formulas\"."
+      },
+      "shortcuts-action-named": {
+        "answer": "yes",
+        "evidence": "Each row uses a clear, self-sufficient action phrase such as \"Go to the next sheet\" or \"Apply the number format\"."
+      },
+      "shortcuts-modifier-order": {
+        "answer": "yes",
+        "evidence": "Modifiers always come first in fixed Ctrl -> Alt -> Shift order before the primary key."
+      },
+      "shortcuts-key-names": {
+        "answer": "yes",
+        "evidence": "Every key uses standard capitalized keyboard labels (\"Ctrl\", \"Alt\", \"Shift\", \"Spacebar\", \"Page down\", \"End\", \"F2\", \"F4\", \"F9\")."
+      },
+      "shortcuts-together-or-in-turn": {
+        "answer": "yes",
+        "evidence": "Simultaneous keys group tightly together while sequential keys are explicitly joined by \"then\" in \"Alt H then A then C\"."
+      },
+      "shortcuts-one-platform": {
+        "answer": "yes",
+        "evidence": "Windows keys are used throughout (Ctrl, Alt, Shift) without any unlabelled Mac Command or Option keys."
+      },
+      "shortcuts-keys-aligned": {
+        "answer": "yes",
+        "evidence": "All twelve rows fit on single lines with keycap sequences aligned to the right edge of each column."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Crisp white bold section headers contrast vividly against the dark midnight-navy slide background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Muted dark dividers anchor each white action label directly across from its bordered keycaps."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain, consistent terminology describes every command across all four groups."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: the slide shows rows of keyboard shortcuts rather than horizontal bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bright white action labels and light cool-gray \"then\" text maintain high contrast on the dark navy ground."
+      },
+      "keycap-one-key": {
+        "answer": "yes",
+        "evidence": "Every key in every shortcut sits inside its own separate rounded outline box."
+      },
+      "keycap-same-height": {
+        "answer": "yes",
+        "evidence": "All keycaps share a uniform height across single-symbol, function, and multi-word keys."
+      },
+      "keycap-square": {
+        "answer": "no",
+        "evidence": "The single-character keycaps \"!\" and \"1\" are noticeably narrower than their height."
+      },
+      "keycap-centred": {
+        "answer": "yes",
+        "evidence": "Every key label is centered evenly within its rounded keycap frame."
+      },
+      "keycap-reads-as-key": {
+        "answer": "yes",
+        "evidence": "Bright slate-gray keycap borders and elevated dark-slate fills stand out clearly from the darker midnight-navy background."
+      },
+      "keycap-contrast": {
+        "answer": "yes",
+        "evidence": "Crisp white key text contrasts strongly against the dark slate keycap interior."
+      }
+    },
+    "neutral": {
+      "shortcuts-few": {
+        "answer": "yes",
+        "evidence": "Each section limits its list to 3 high-value shortcuts."
+      },
+      "shortcuts-grouped": {
+        "answer": "yes",
+        "evidence": "Shortcuts are organized under four concise task titles: \"Edit\", \"Move and select\", \"Format\", and \"Formulas\"."
+      },
+      "shortcuts-action-named": {
+        "answer": "yes",
+        "evidence": "Every item clearly describes its effect on its own, such as \"Edit the active cell\" or \"Recalculate all workbooks\"."
+      },
+      "shortcuts-modifier-order": {
+        "answer": "yes",
+        "evidence": "Multi-key combinations consistently place modifiers first in Ctrl -> Alt -> Shift order."
+      },
+      "shortcuts-key-names": {
+        "answer": "yes",
+        "evidence": "Keys follow proper title/keyboard casing (\"Ctrl\", \"Alt\", \"Shift\", \"Spacebar\", \"End\", \"Page down\", \"F2\"–\"F9\")."
+      },
+      "shortcuts-together-or-in-turn": {
+        "answer": "yes",
+        "evidence": "Adjacent keycaps denote simultaneous presses while \"then\" distinguishes sequential keys in \"Alt H then A then C\"."
+      },
+      "shortcuts-one-platform": {
+        "answer": "yes",
+        "evidence": "Only Windows shortcuts are shown (Ctrl, Alt, Shift, Page down) with no cross-platform mixing."
+      },
+      "shortcuts-keys-aligned": {
+        "answer": "yes",
+        "evidence": "Each row holds one command and its keys on a single line, right-aligned within its column."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black group headings contrast strongly on the pure white neutral background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Row alignment and hairline dividers clearly connect each left label to its right-side keycaps."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Simple, uniform spreadsheet wording is used across all rows and headings."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: the slide contains shortcut tables rather than horizontal bar charts."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black action copy and medium-gray \"then\" words maintain clear AA contrast against white."
+      },
+      "keycap-one-key": {
+        "answer": "yes",
+        "evidence": "Every key is enclosed in its own cap, with separate boxes for \"Ctrl\", \"Alt\", and \"V\"."
+      },
+      "keycap-same-height": {
+        "answer": "yes",
+        "evidence": "All keycaps keep a uniform height across short symbols and long labels like \"Page down\"."
+      },
+      "keycap-square": {
+        "answer": "no",
+        "evidence": "Single-character caps \"!\" and \"1\" are visibly taller than they are wide."
+      },
+      "keycap-centred": {
+        "answer": "yes",
+        "evidence": "All key names sit centered vertically and horizontally inside their rounded rectangular frames."
+      },
+      "keycap-reads-as-key": {
+        "answer": "yes",
+        "evidence": "Medium-dark neutral gray outlines and subtle light-gray fills give every keycap a clear silhouette on white."
+      },
+      "keycap-contrast": {
+        "answer": "yes",
+        "evidence": "Black key text on pale gray keycap fills provides high contrast well above 4.5:1."
+      }
+    },
+    "technical": {
+      "shortcuts-few": {
+        "answer": "yes",
+        "evidence": "Each category contains exactly 3 shortcuts, keeping the reference compact."
+      },
+      "shortcuts-grouped": {
+        "answer": "yes",
+        "evidence": "Four short task headings (\"Edit\", \"Move and select\", \"Format\", \"Formulas\") group related commands."
+      },
+      "shortcuts-action-named": {
+        "answer": "yes",
+        "evidence": "Clear standalone action labels such as \"Select the column\" and \"Cycle reference types\" require no extra context."
+      },
+      "shortcuts-modifier-order": {
+        "answer": "yes",
+        "evidence": "Modifiers always precede the main key in fixed Ctrl -> Alt -> Shift sequence."
+      },
+      "shortcuts-key-names": {
+        "answer": "yes",
+        "evidence": "Keycaps use proper capitalized names (\"Ctrl\", \"Alt\", \"Shift\", \"Spacebar\", \"Page down\", \"End\", \"F2\", \"F4\", \"F9\")."
+      },
+      "shortcuts-together-or-in-turn": {
+        "answer": "yes",
+        "evidence": "Simultaneous chords appear as tight keycap groups while sequential presses use \"then\" (\"Alt H then A then C\")."
+      },
+      "shortcuts-one-platform": {
+        "answer": "yes",
+        "evidence": "All shortcuts adhere to Windows keys without mixing in Mac Command or Option keys."
+      },
+      "shortcuts-keys-aligned": {
+        "answer": "yes",
+        "evidence": "Each shortcut sits on one line with its keycaps neatly right-aligned to the column edge."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark navy section headings stand out sharply on the pale ice-gray technical background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Fine horizontal rules pair each command text directly with its keycaps across the row."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent plain spreadsheet terms appear across every action label and group heading."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: the grid presents keyboard shortcuts, not horizontal bar categories."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy action labels and slate-gray \"then\" connectors clear WCAG AA easily against the light cool-gray slide."
+      },
+      "keycap-one-key": {
+        "answer": "yes",
+        "evidence": "Every key is drawn inside its own individual rounded keycap box."
+      },
+      "keycap-same-height": {
+        "answer": "yes",
+        "evidence": "Keycap height remains constant across all keys from \"!\" to \"Spacebar\"."
+      },
+      "keycap-square": {
+        "answer": "no",
+        "evidence": "Single-character keycaps \"!\" and \"1\" lack a square minimum width and appear narrower than their height."
+      },
+      "keycap-centred": {
+        "answer": "yes",
+        "evidence": "Key labels are evenly centered within each cool-tinted keycap box."
+      },
+      "keycap-reads-as-key": {
+        "answer": "yes",
+        "evidence": "Dark slate-navy borders and cool gray fills clearly separate each keycap from the pale background."
+      },
+      "keycap-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy key names read crisply against the light slate keycap fill."
+      }
+    }
+  }
+}

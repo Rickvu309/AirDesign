@@ -1,0 +1,39 @@
+{
+  "block": "plan-table",
+  "definition": "sha256:e10ddb71cc074cf7d994baaab6c4ee96587355867687ae1589c37f71716bcd59",
+  "checklist": "sha256:0e2fdba011e27108f467b9a965ac3a685a33ba5820eaee6e141c902a9a91c277",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "technical": "sha256:cf8760bf16254bcfc6ec0835b26614c0f5b8be7870f86059f86b187d0acd49a0",
+    "editorial": "sha256:cfca782a33ea6e695fd3c6e333b7a087bed8ea19415207dbaa2485cfee57e47d",
+    "neutral": "sha256:f42ef7706d84df69935b90a628114afaa040c90802dcdd792604d1b8a8388392"
+  },
+  "answers": {
+    "editorial": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: cream-background table of four bold actions with owners Jonas, Ana, Lea, Ana and dates 15 Jan to 26 Feb, warm-grey headers."
+      }
+    },
+    "neutral": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: white table, grey header labels, black header rule and light row dividers; the last row 'Bring the launch plan to the board · Ana · 26 Feb' is text only."
+      }
+    },
+    "technical": {
+      "plan-status-defined": {
+        "answer": "n/a",
+        "evidence": "No status column: the table has only Action, Owner and 'Due, 2027' columns, e.g. 'Price the first ten store leases · Lea · 12 Feb'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a text table with bold left-aligned actions, owner names and due dates separated by thin rules under a dark header rule."
+      }
+    }
+  }
+}

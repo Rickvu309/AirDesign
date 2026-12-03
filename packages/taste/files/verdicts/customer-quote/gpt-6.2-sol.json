@@ -83,10 +83,6 @@
         "answer": "yes",
         "evidence": "The Christina Koch credit below the quote clearly identifies who is speaking and who appears in the single adjacent headshot."
       },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "The prose speaks of astronauts collectively and Koch speaks in the first person, leaving the credit as the sole identification of Koch."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The gray stroke beside the quotation is a vertical divider and there are no horizontal bars with labels."
@@ -128,10 +124,6 @@
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "The bold name and mission-role line attach to the single quote, and the nearby single portrait clearly belongs to the same speaker."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "The name and role identify the speaker only in the credit, while the quotation and header offer no second term for Koch specifically."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -175,10 +167,6 @@
         "answer": "yes",
         "evidence": "The left-aligned white name beneath the quotation tells the reader whose words and portrait are shown."
       },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "The header and quotation supply the mission context but the speaker is identified only in the two-line credit."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The light vertical divider separates the portrait and quote, with no horizontal bars or labels beside them."
@@ -220,10 +208,6 @@
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "The sole attribution directly below the quotation leaves the single pictured speaker clearly identified as Christina Koch."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "The heading refers to astronauts as a group and the quote says 'our', while the credit alone identifies the individual speaker."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -336,5 +320,72 @@
       "percentOverDelta": 0.00028935185185185184,
       "maxChannelDelta": 11
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:4412b69b2803286067ccff5a2ea92f22556670f28c375b63c0ef4e5d64dcab3a",
+      "checklist": "sha256:fb62da89ba9868d0bd607594fbdf8ed693710f68ab5e0bc55bfa17de55569bd2",
+      "images": {
+        "clinical": "sha256:d11b7dd634cbf852ffe3abd40c8f2ae62ef212d90cad60918ca730a271f03dcd",
+        "consulting": "sha256:fd57093733f7e7b935fad649f88ee57d53842fb56484305756f58ee174e13f52",
+        "editorial": "sha256:0463db51e03dc2ef5eced0673b11a59a1ee2fff315ac80430dca0616f9b2ba49",
+        "midnight": "sha256:2ad544b5f90082e1657a30f769d5bdc5aa1925aceef381760d83231323a5f319",
+        "neutral": "sha256:2f59aeb2deaec58775d744593c291c92a94b2272f52e2e688a4eb90c2c998392",
+        "technical": "sha256:f7fa6dc79bbdda50c8dfbd785c38f9c38f7ea5be43768afc410ba9c942677d02"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "The prose speaks of astronauts collectively and Koch speaks in the first person, leaving the credit as the sole identification of Koch."
+          }
+        },
+        "editorial": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "The name and role identify the speaker only in the credit, while the quotation and header offer no second term for Koch specifically."
+          }
+        },
+        "midnight": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "The header and quotation supply the mission context but the speaker is identified only in the two-line credit."
+          }
+        },
+        "neutral": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "The heading refers to astronauts as a group and the quote says 'our', while the credit alone identifies the individual speaker."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    }
+  ]
 }

@@ -1,0 +1,35 @@
+{
+  "block": "maturity-assessment",
+  "definition": "sha256:f8fbd255d02c5623abab1a9e9ad93f67ccd8155a197894b1ff25b963d8c1f136",
+  "checklist": "sha256:e1a50b03fb23ebad6564e28b076d7d08b5b0660c68d12910e6370af106a83801",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "consulting": "sha256:977d0ab22a33960e2cb8fa7bd675bec7c1835e7462df186eb30c13f681cd5265",
+    "midnight": "sha256:316485a09bcbd06565ab64c4880908784a526b2bc96371e392e6e07d9c960abd",
+    "technical": "sha256:525c842bb82bceeecbe26b14409eeaceb6b86678e5c7b58bd02f3b67c6feadcc"
+  },
+  "answers": {
+    "consulting": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a maturity table with seven practice rows across levels 1 Ad hoc to 5 Adaptive. Grey 'Current' tags and bright blue 'Target'/'Both' tags sit in the level columns."
+      }
+    },
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: on dark navy, rounded pills mark each row, dark 'Current' pills and periwinkle 'Target' pills (e.g. Service monitoring at 4 and 5). Row labels are white bold text."
+      }
+    },
+    "technical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a level grid with pale 'Current' chips and navy 'Target' chips, e.g. Release checks Current at 1 Ad hoc and Target at 4 Monitored, with the footnote 'Both = current and target'."
+      }
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "block": "myth-and-fact",
+  "definition": "sha256:5ef256a2aa0341cbd4eae0d55303cdeff9ebf5730af820421e25e2286868f814",
+  "checklist": "sha256:1a8eeda165d5e52e44624ff6169ffe7352c1294e0e8f15182d93a33fe5f10eab",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:cc5e3274beda267f483d3ff2d0edb1a79daeca6df36c3015ed518ec638baf9d0",
+    "consulting": "sha256:ad1c4cb7379d88ace6d3cc632b47625a67185acc13349b5174d26ec73201690f",
+    "editorial": "sha256:e68c2a7b1c38ba9a8a3c2cf2c6bb49a345f811991d5832ede45d988398d0f818",
+    "midnight": "sha256:66e90c2c96548783e83281a19aa2eddfc235037f02532ce5eac74a0a494c5344",
+    "neutral": "sha256:0c681253e959cce313703f7d74de07c85673412832989cd877f0b2d9b5498859",
+    "technical": "sha256:812c2b99bd54294f240803ef9a0132fcf28e6fd8d367a788f5ec1244e53f104a"
+  },
+  "answers": {
+    "clinical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the clinical slide shows a two-column 'Myth' and 'Fact' text table with four rows."
+      }
+    },
+    "consulting": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the consulting slide displays a four-row 'Myth' and 'Fact' text table with crisp horizontal dividers."
+      }
+    },
+    "editorial": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the editorial cream slide lays out four 'Myth' and 'Fact' text rows with no bar charts."
+      }
+    },
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the dark navy midnight slide renders a four-row 'Myth' and 'Fact' table with white text."
+      }
+    },
+    "neutral": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the neutral white slide shows a four-row 'Myth' and 'Fact' text table without horizontal bars."
+      }
+    },
+    "technical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the light slate technical slide displays a four-row 'Myth' and 'Fact' table with no bars."
+      }
+    }
+  },
+  "imageDiffs": {
+    "consulting": {
+      "judgedHash": "sha256:1ad9c25a43fa444cbcbb0d8f78b8319cff3296ca9fd037ce57b9a0ef83e89dcf",
+      "freshHash": "sha256:ad1c4cb7379d88ace6d3cc632b47625a67185acc13349b5174d26ec73201690f",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 33
+    },
+    "editorial": {
+      "judgedHash": "sha256:ec18ebfbc3703e23dcce179899f7dc85860b50ffab2b47c4c4574a4f3b65e51c",
+      "freshHash": "sha256:e68c2a7b1c38ba9a8a3c2cf2c6bb49a345f811991d5832ede45d988398d0f818",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 14
+    },
+    "midnight": {
+      "judgedHash": "sha256:01487a2db992be0ce141546e27a0879b33157f1321dba154e0f0e0e6e96a32b8",
+      "freshHash": "sha256:66e90c2c96548783e83281a19aa2eddfc235037f02532ce5eac74a0a494c5344",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 19
+    }
+  }
+}

@@ -6,7 +6,15 @@
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:cf8c6e7943da75e998887b72d8e8bdca8441bba4cb6765cd08f8a59ef22235f9",
+    "consulting": "sha256:ad91752479e05989d228653ecfa8892edebdecaa15bfe8df76f01d9719c75c58",
+    "editorial": "sha256:1258083f5e54cabb66c85d31581006adb681e35a44a2ea71115300b07441d207",
+    "midnight": "sha256:f6440575cba4fc64322fd87cf4aea854bc2988dcf43f3071319fa31ae1d8ba14",
+    "neutral": "sha256:6612d72cc3cf593212b0f240dcb1053a747981b95ce7666103e936c6dcae934c",
+    "technical": "sha256:8f96ddb8dd3f3dacfcd270d20246c06abb329a8a3a5b590e7f15736fa020930f"
+  },
   "answers": {
     "clinical": {
       "quiz-question-one-task": {
@@ -29,10 +37,6 @@
         "answer": "yes",
         "evidence": "The amounts increase from $64 to $96 to $100 to $120."
       },
-      "quiz-question-negative": {
-        "answer": "n/a",
-        "evidence": "The discount problem contains no negative instruction."
-      },
       "quiz-question-prompt-state": {
         "answer": "yes",
         "evidence": "Four short dollar amounts share one size, color and weight."
@@ -53,25 +57,25 @@
         "answer": "n/a",
         "evidence": "A–D identify candidate answers, with no steps or priority ranks."
       },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "The options are deliberately sorted by dollar value."
-      },
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The original-price question introduces the four choices above A."
       },
-      "list-item-terminators": {
-        "answer": "n/a",
-        "evidence": "There are four lettered options and no bullet items."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Letters mark each choice, with no icons."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark dollar amounts and blue-gray letters are readable against white."
+      },
+      "quiz-question-negative": {
+        "answer": "yes",
+        "evidence": "The bold two-line sans-serif stem asks for the jacket’s original price using the affirmative “What was.”"
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The compact four-row list ends each line at the last digit of $64, $96, $100, or $120."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The slate-blue markers are the sequential choice letters A. through D., with no pictograms in the option column."
       }
     },
     "consulting": {
@@ -95,10 +99,6 @@
         "answer": "yes",
         "evidence": "$64, $96, $100 and $120 are listed in ascending order."
       },
-      "quiz-question-negative": {
-        "answer": "n/a",
-        "evidence": "The stem asks directly for the original price and uses no NOT or EXCEPT."
-      },
       "quiz-question-prompt-state": {
         "answer": "yes",
         "evidence": "The answer rows use the same upright sans serif and none is highlighted."
@@ -119,25 +119,25 @@
         "answer": "n/a",
         "evidence": "The candidate prices are alternatives, with no priority ranks or steps."
       },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "The candidate prices follow ascending amount."
-      },
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The two-line question supplies the lead-in to the lettered list."
       },
-      "list-item-terminators": {
-        "answer": "n/a",
-        "evidence": "The candidates are lettered, with no bullet items."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Letter markers identify each choice without icons."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Gray letters and navy prices contrast against the white field."
+      },
+      "quiz-question-negative": {
+        "answer": "yes",
+        "evidence": "The serif stem on white gives a 20% discount and asks directly for the original price, with no negation."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Under the serif question, the dark option values are bare amounts, and the periods belong to the gray choice letters at the left."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The four gray A–D letters in the narrow left column distinguish the choices, and each uses the same period marker."
       }
     },
     "editorial": {
@@ -193,17 +193,17 @@
         "answer": "yes",
         "evidence": "The question ending in “original price?” introduces the answers."
       },
-      "list-item-terminators": {
-        "answer": "n/a",
-        "evidence": "No bullet items are shown in the choices."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Rows start with A–D letters rather than pictograms."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark prices and dark brown-gray letters remain distinct on cream."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Each of the four black amounts on the cream slide ends at its numeral, including the last option, $120."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The warm-gray choice letters are the sole leading markers before the figures on the ivory slide."
       }
     },
     "midnight": {
@@ -226,10 +226,6 @@
       "quiz-question-choice-order": {
         "answer": "yes",
         "evidence": "A through D give $64, $96, $100 and $120 in increasing order."
-      },
-      "quiz-question-negative": {
-        "answer": "n/a",
-        "evidence": "The visible prompt uses no negative wording."
       },
       "quiz-question-prompt-state": {
         "answer": "yes",
@@ -259,17 +255,21 @@
         "answer": "yes",
         "evidence": "The larger question immediately above the list supplies its context."
       },
-      "list-item-terminators": {
-        "answer": "n/a",
-        "evidence": "All rows carry letters instead of bullets."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No pictograms appear beside the answer rows."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "The white amounts and light slate letters remain clearly visible on dark navy."
+      },
+      "quiz-question-negative": {
+        "answer": "yes",
+        "evidence": "In the white stem on navy, “a jacket costs $80” is followed by a positive question about the original price."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The four white dollar amounts on navy have no punctuation after their final digits."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The blue-gray A., B., C., and D. identify the white price options using one marker format."
       }
     },
     "neutral": {
@@ -325,17 +325,17 @@
         "answer": "yes",
         "evidence": "The bold question leads directly into the four-option list."
       },
-      "list-item-terminators": {
-        "answer": "n/a",
-        "evidence": "The response markers are letters rather than bullets."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "The options have alphabetic labels and no icons."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "The prices are black and the letters dark gray against the white field."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "In the options beneath the bold question, each line stops at the price, starting with $64 and ending with $120."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The separated gray letter column assigns one alphabetical marker to each black price, with no alternate symbol."
       }
     },
     "technical": {
@@ -358,10 +358,6 @@
       "quiz-question-choice-order": {
         "answer": "yes",
         "evidence": "The four displayed values are sorted $64, $96, $100, $120."
-      },
-      "quiz-question-negative": {
-        "answer": "n/a",
-        "evidence": "There is no negative qualifier in the displayed question."
       },
       "quiz-question-prompt-state": {
         "answer": "yes",
@@ -391,70 +387,22 @@
         "answer": "yes",
         "evidence": "The prompt about the jacket appears above A and introduces all four choices."
       },
-      "list-item-terminators": {
-        "answer": "n/a",
-        "evidence": "The choices have A–D markers, with no bullet items."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "The row markers are letters only."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark navy values and dark slate letters stand out from the light blue-gray field."
+      },
+      "quiz-question-negative": {
+        "answer": "yes",
+        "evidence": "The compact navy stem on pale blue states the discounted price and asks for the original price without an exclusion."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The closely spaced four amounts on the pale-blue slide end with digits, including the third option, $100."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The tightly spaced choices use only slate-blue A–D labels, all with the same trailing period and alignment."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:cf8c6e7943da75e998887b72d8e8bdca8441bba4cb6765cd08f8a59ef22235f9",
-    "consulting": "sha256:ad91752479e05989d228653ecfa8892edebdecaa15bfe8df76f01d9719c75c58",
-    "editorial": "sha256:1258083f5e54cabb66c85d31581006adb681e35a44a2ea71115300b07441d207",
-    "midnight": "sha256:f6440575cba4fc64322fd87cf4aea854bc2988dcf43f3071319fa31ae1d8ba14",
-    "neutral": "sha256:6612d72cc3cf593212b0f240dcb1053a747981b95ce7666103e936c6dcae934c",
-    "technical": "sha256:8f96ddb8dd3f3dacfcd270d20246c06abb329a8a3a5b590e7f15736fa020930f"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:cf8c6e7943da75e998887b72d8e8bdca8441bba4cb6765cd08f8a59ef22235f9",
-      "freshHash": "sha256:cf8c6e7943da75e998887b72d8e8bdca8441bba4cb6765cd08f8a59ef22235f9",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:ad91752479e05989d228653ecfa8892edebdecaa15bfe8df76f01d9719c75c58",
-      "freshHash": "sha256:ad91752479e05989d228653ecfa8892edebdecaa15bfe8df76f01d9719c75c58",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:1258083f5e54cabb66c85d31581006adb681e35a44a2ea71115300b07441d207",
-      "freshHash": "sha256:1258083f5e54cabb66c85d31581006adb681e35a44a2ea71115300b07441d207",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:f6440575cba4fc64322fd87cf4aea854bc2988dcf43f3071319fa31ae1d8ba14",
-      "freshHash": "sha256:f6440575cba4fc64322fd87cf4aea854bc2988dcf43f3071319fa31ae1d8ba14",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:6612d72cc3cf593212b0f240dcb1053a747981b95ce7666103e936c6dcae934c",
-      "freshHash": "sha256:6612d72cc3cf593212b0f240dcb1053a747981b95ce7666103e936c6dcae934c",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:8f96ddb8dd3f3dacfcd270d20246c06abb329a8a3a5b590e7f15736fa020930f",
-      "freshHash": "sha256:8f96ddb8dd3f3dacfcd270d20246c06abb329a8a3a5b590e7f15736fa020930f",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -668,6 +616,182 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:17f9ea4eb92f9598aa64dd9ef06112898ffcfb62bcde8e7e3e71165819208488",
+      "checklist": "sha256:902480773073681edf8b66f89233d21e9ba1403a03ea4bcc925f74722628cd0d",
+      "images": {
+        "clinical": "sha256:cf8c6e7943da75e998887b72d8e8bdca8441bba4cb6765cd08f8a59ef22235f9",
+        "consulting": "sha256:ad91752479e05989d228653ecfa8892edebdecaa15bfe8df76f01d9719c75c58",
+        "editorial": "sha256:1258083f5e54cabb66c85d31581006adb681e35a44a2ea71115300b07441d207",
+        "midnight": "sha256:f6440575cba4fc64322fd87cf4aea854bc2988dcf43f3071319fa31ae1d8ba14",
+        "neutral": "sha256:6612d72cc3cf593212b0f240dcb1053a747981b95ce7666103e936c6dcae934c",
+        "technical": "sha256:8f96ddb8dd3f3dacfcd270d20246c06abb329a8a3a5b590e7f15736fa020930f"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "quiz-question-negative": {
+            "answer": "n/a",
+            "evidence": "The discount problem contains no negative instruction."
+          },
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "There are four lettered options and no bullet items."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Letters mark each choice, with no icons."
+          }
+        },
+        "consulting": {
+          "quiz-question-negative": {
+            "answer": "n/a",
+            "evidence": "The stem asks directly for the original price and uses no NOT or EXCEPT."
+          },
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "The candidates are lettered, with no bullet items."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Letter markers identify each choice without icons."
+          }
+        },
+        "editorial": {
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "No bullet items are shown in the choices."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Rows start with A–D letters rather than pictograms."
+          }
+        },
+        "midnight": {
+          "quiz-question-negative": {
+            "answer": "n/a",
+            "evidence": "The visible prompt uses no negative wording."
+          },
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "All rows carry letters instead of bullets."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No pictograms appear beside the answer rows."
+          }
+        },
+        "neutral": {
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "The response markers are letters rather than bullets."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "The options have alphabetic labels and no icons."
+          }
+        },
+        "technical": {
+          "quiz-question-negative": {
+            "answer": "n/a",
+            "evidence": "There is no negative qualifier in the displayed question."
+          },
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "The choices have A–D markers, with no bullet items."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "The row markers are letters only."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:17f9ea4eb92f9598aa64dd9ef06112898ffcfb62bcde8e7e3e71165819208488",
+      "checklist": "sha256:902480773073681edf8b66f89233d21e9ba1403a03ea4bcc925f74722628cd0d",
+      "images": {
+        "clinical": "sha256:cf8c6e7943da75e998887b72d8e8bdca8441bba4cb6765cd08f8a59ef22235f9",
+        "consulting": "sha256:ad91752479e05989d228653ecfa8892edebdecaa15bfe8df76f01d9719c75c58",
+        "editorial": "sha256:1258083f5e54cabb66c85d31581006adb681e35a44a2ea71115300b07441d207",
+        "midnight": "sha256:f6440575cba4fc64322fd87cf4aea854bc2988dcf43f3071319fa31ae1d8ba14",
+        "neutral": "sha256:6612d72cc3cf593212b0f240dcb1053a747981b95ce7666103e936c6dcae934c",
+        "technical": "sha256:8f96ddb8dd3f3dacfcd270d20246c06abb329a8a3a5b590e7f15736fa020930f"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "The options are deliberately sorted by dollar value."
+          }
+        },
+        "consulting": {
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "The candidate prices follow ascending amount."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "list-item-unordered",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-unordered",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:cf8c6e7943da75e998887b72d8e8bdca8441bba4cb6765cd08f8a59ef22235f9",
+      "freshHash": "sha256:cf8c6e7943da75e998887b72d8e8bdca8441bba4cb6765cd08f8a59ef22235f9",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:ad91752479e05989d228653ecfa8892edebdecaa15bfe8df76f01d9719c75c58",
+      "freshHash": "sha256:ad91752479e05989d228653ecfa8892edebdecaa15bfe8df76f01d9719c75c58",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:1258083f5e54cabb66c85d31581006adb681e35a44a2ea71115300b07441d207",
+      "freshHash": "sha256:1258083f5e54cabb66c85d31581006adb681e35a44a2ea71115300b07441d207",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:f6440575cba4fc64322fd87cf4aea854bc2988dcf43f3071319fa31ae1d8ba14",
+      "freshHash": "sha256:f6440575cba4fc64322fd87cf4aea854bc2988dcf43f3071319fa31ae1d8ba14",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:6612d72cc3cf593212b0f240dcb1053a747981b95ce7666103e936c6dcae934c",
+      "freshHash": "sha256:6612d72cc3cf593212b0f240dcb1053a747981b95ce7666103e936c6dcae934c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:8f96ddb8dd3f3dacfcd270d20246c06abb329a8a3a5b590e7f15736fa020930f",
+      "freshHash": "sha256:8f96ddb8dd3f3dacfcd270d20246c06abb329a8a3a5b590e7f15736fa020930f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

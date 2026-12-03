@@ -1,0 +1,28 @@
+{
+  "block": "pyramid",
+  "definition": "sha256:6abbba1867fc8fc7014606ea8f3a8d4c057fa447e31272c3dcc7300488311127",
+  "checklist": "sha256:cb23b201a22246ab9fe61f1653559326157d352bcb1a970b9d7dbf25778b593e",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "midnight": "sha256:4129581be8ee6038b40da08ea16a88d490c244144ea05d69483dc8080f7bb858",
+    "neutral": "sha256:3ec81ec09c65ba94526917e1f42f7fecea043b953a0374f4879310f1c6053747"
+  },
+  "answers": {
+    "midnight": {
+      "axis-horizontal": {
+        "answer": "n/a",
+        "evidence": "No tick labels: a midnight-navy slide pairs four blue pyramid tiers and right-hand client-count descriptions with an unticked upward arrow titled Assets per client rise to the top."
+      }
+    },
+    "neutral": {
+      "axis-horizontal": {
+        "answer": "n/a",
+        "evidence": "No tick labels: on a white background, four solid royal-blue trapezoids with white segment names sit beside an unmarked dark-gray vertical arrow and right-side asset range notes."
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "block": "swot",
+  "definition": "sha256:7e28c79e8ec15a1edc690fb895608b12510ea9640ada28e1dc6af31bc186e11f",
+  "checklist": "sha256:e4ead369e6a36ae147a0b738b3400edd9c220df827cd5418ba34120bc629ed17",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "consulting": "sha256:35f418cf2f78b57f052935377d57407be700f97c52bc284cdf9897b0160a8479",
+    "editorial": "sha256:a39b047cd0cb621c446716a2e4611a7e685151f9f9fec7612c428ace1ba55845",
+    "midnight": "sha256:5198add8d3d27e0fe878d414f06d7d4bd7e41bed23f1db514bc0f54f773c1d4a",
+    "technical": "sha256:5bf76de4696e484931fc1b3e10901aec3b56f6bd62d74a4d3155ca924427f3eb",
+    "clinical": "sha256:5beaee3fd864a004420bea4c110689a25187c74d1fa3b6016a0b812027cecc5d",
+    "neutral": "sha256:171df94653c2f484bf9c3361f1ec22a482e739973de07a899661424a0f91fab0"
+  },
+  "answers": {
+    "clinical": {
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icon-led list: items such as 'Lowest cost per mile' and 'Grants for new trucks' carry only small grey dot bullets under pale grey-blue quadrant headers, with no pictograms."
+      }
+    },
+    "consulting": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered items: four grey-header quadrants each hold three parallel bullet facts, such as 'Own fleet of 240 trucks' and 'On-time delivery at 92%' under Strengths, with no sequence or rank between them."
+      }
+    },
+    "editorial": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No sequence or rank: the beige-header Threats quadrant lists 'Diesel up 18% this year', 'A national rival nearby', 'A 7,000-driver shortage' as independent round-bullet facts that could be read in any order."
+      }
+    },
+    "midnight": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not an ordered list: on the dark navy slide the rounded Weaknesses card bullets 'One client, 34% of sales', 'No tracking after pickup', 'Driver turnover at 28%' are unranked peer findings."
+      }
+    },
+    "neutral": {
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Items are not icon-led: rounded white cards with light grey headers list text after uniform dark round bullets, e.g. 'No tracking after pickup', with no symbol variation."
+      }
+    },
+    "technical": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordering present: Opportunities shows small-dot bullets 'Port volume up 6% a year', 'Two rivals up for sale', 'Grants for new trucks', three unrelated openings with no step or rank sequence."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: every bullet in all four quadrants uses the same small plain dot marker before text like 'A 7,000-driver shortage'."
+      }
+    }
+  }
+}

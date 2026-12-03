@@ -1,0 +1,72 @@
+{
+  "block": "swot",
+  "definition": "sha256:7e28c79e8ec15a1edc690fb895608b12510ea9640ada28e1dc6af31bc186e11f",
+  "checklist": "sha256:e4ead369e6a36ae147a0b738b3400edd9c220df827cd5418ba34120bc629ed17",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "consulting": "sha256:35f418cf2f78b57f052935377d57407be700f97c52bc284cdf9897b0160a8479",
+    "editorial": "sha256:a39b047cd0cb621c446716a2e4611a7e685151f9f9fec7612c428ace1ba55845",
+    "midnight": "sha256:5198add8d3d27e0fe878d414f06d7d4bd7e41bed23f1db514bc0f54f773c1d4a",
+    "neutral": "sha256:171df94653c2f484bf9c3361f1ec22a482e739973de07a899661424a0f91fab0",
+    "technical": "sha256:5bf76de4696e484931fc1b3e10901aec3b56f6bd62d74a4d3155ca924427f3eb",
+    "clinical": "sha256:5beaee3fd864a004420bea4c110689a25187c74d1fa3b6016a0b812027cecc5d"
+  },
+  "answers": {
+    "clinical": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No items are in a sequence or rank order; the four gray-headed SWOT cards on white (`Strengths`, `Weaknesses`, `Opportunities`, `Threats`) list parallel unordered bullet points."
+      }
+    },
+    "consulting": {
+      "swot-position-not-plan": {
+        "answer": "yes",
+        "evidence": "In the consulting SWOT boxes, all twelve bullets state current facts and external conditions (e.g. 240 trucks, 28% turnover, grants for new trucks) without recommending actions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "In the consulting SWOT grid, every item across all four quadrants uses a uniform plain charcoal bullet dot."
+      }
+    },
+    "editorial": {
+      "swot-position-not-plan": {
+        "answer": "yes",
+        "evidence": "On the editorial slide, every bullet states factual internal metrics or market conditions rather than action plans."
+      }
+    },
+    "midnight": {
+      "swot-position-not-plan": {
+        "answer": "yes",
+        "evidence": "In the midnight SWOT grid, all bullets describe current operating metrics, risks, and market facts without prescribing next steps."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "All twelve entries across the four dark midnight SWOT cards are led by uniform plain white circular bullets."
+      }
+    },
+    "neutral": {
+      "swot-position-not-plan": {
+        "answer": "yes",
+        "evidence": "In the neutral SWOT layout, every bullet states a current position or external factor (such as diesel up 18% or two rivals up for sale) and omits action plans."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No items are in a sequence or rank order; the four rounded light-gray-headed SWOT cards on white hold parallel unordered bullet points."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Across the four rounded SWOT cards on white, all 12 bullet items (`Lowest cost per mile` through `A 7,000-driver shortage`) omit trailing semicolons, commas, and conjunctions."
+      }
+    },
+    "technical": {
+      "swot-position-not-plan": {
+        "answer": "yes",
+        "evidence": "In the technical SWOT grid, every bullet records only the business position and external environment without stating an action plan."
+      }
+    }
+  }
+}

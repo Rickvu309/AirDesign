@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:2a71e0411f5738e960d4a8cef463bf6132eece9c959a7ac7c0b242ab579fd847",
+    "consulting": "sha256:4e64c1020ab88b7f42731aeda6e1e9a8f861337f33e464d811572550dc4b519e",
+    "editorial": "sha256:f205cd048338f712ff05d4bdd0c804e37fcc18e4d6f59111ad97d5bf44305696",
+    "midnight": "sha256:a82512887653ae352fc3596903b28045a04f8b487da18afadd2be48d0394544a",
+    "neutral": "sha256:f70fad0df1bc71ead6819781d77bf84227cc3b6b6701cc39c864cf5f5d65cd3b",
+    "technical": "sha256:1773008d82d77793a6919ad12f16f5c4109b6d5bf5a9aa6e120b1316727b2a46"
+  },
   "answers": {
     "clinical": {
       "th-finding": {
@@ -37,33 +45,33 @@
         "answer": "yes",
         "evidence": "Each theme carries a count: 12 of 18, 9 of 18, 7 of 18 managers."
       },
-      "tag-short": {
-        "answer": "n/a",
-        "evidence": "No tags on the slide."
-      },
-      "tag-one-line": {
-        "answer": "n/a",
-        "evidence": "No tags on the slide."
-      },
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "No status tags."
-      },
-      "tag-visible-meaning": {
-        "answer": "n/a",
-        "evidence": "No tags."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "No tags."
-      },
-      "tag-contrast": {
-        "answer": "n/a",
-        "evidence": "No tags."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Bold dark theme headings on white."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "Each theme shows a bold title, a plain grey '12 of 18 managers' style count and a ruled quote; no tag or chip is drawn."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "No tag fill exists; the counts are plain text on white."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No status tag appears; the three themes have plain grey counts."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "No tags: the white slide has three dark bold headings with blue-grey counts and quoted lines in a humanist sans, each row beside a blue-grey rule."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "No status tags: the only short labels are the blue-grey '12 of 18 managers' style counts, which sit as unboxed text under each heading."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "No tags: the rows are heading, count and quote with a city attribution, all as plain text and none in a coloured status or category chip."
       }
     },
     "consulting": {
@@ -95,33 +103,33 @@
         "answer": "yes",
         "evidence": "Counts 12, 9, 7 of 18 managers."
       },
-      "tag-short": {
-        "answer": "n/a",
-        "evidence": "No tags."
-      },
-      "tag-one-line": {
-        "answer": "n/a",
-        "evidence": "No tags."
-      },
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "No tags."
-      },
-      "tag-visible-meaning": {
-        "answer": "n/a",
-        "evidence": "No tags."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "No tags."
-      },
-      "tag-contrast": {
-        "answer": "n/a",
-        "evidence": "No tags."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black bold headings on white."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "Counts such as '9 of 18 managers' are unboxed grey text, not tags."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated tag; the counts are unfilled grey text."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "No status tags: attributions read 'Store manager, Lyon', 'Lille' and 'Nantes' as plain grey text, and nothing carries a status wording in a pill."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "No tags: the white slide has three navy bold headings with grey counts such as '9 of 18 managers' and quotes set beside thin grey vertical rules."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "No tags: the white slide's left column is bold navy headings over grey counts and its right column is quotes, none of it in a coloured label shape."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "No tags: the only text is dark navy headings and quotes plus grey captions directly on the white slide, with no tag fill behind any text."
       }
     },
     "editorial": {
@@ -153,33 +161,33 @@
         "answer": "yes",
         "evidence": "'12 of 18 managers', '9 of 18', '7 of 18'."
       },
-      "tag-short": {
-        "answer": "n/a",
-        "evidence": "No tags."
-      },
-      "tag-one-line": {
-        "answer": "n/a",
-        "evidence": "No tags."
-      },
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "No tags."
-      },
-      "tag-visible-meaning": {
-        "answer": "n/a",
-        "evidence": "No tags."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "No tags."
-      },
-      "tag-contrast": {
-        "answer": "n/a",
-        "evidence": "No tags."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black headings on cream."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "Cream slide with plain count lines; there are no status tags."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "Each theme shows a bold finding, plain-text '12 of 18 managers' count and a ruled quote; no tag or chip is drawn."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No status tag appears on this cream theme slide, only plain counts like '9 of 18 managers'."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "No tags, so there is no tag text to measure; counts are plain grey text."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "No tags: the cream slide shows three bold finding headings with grey 'of 18 managers' counts, each beside a brown rule and a quoted store-manager line."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "No tags: only plain text sits on the cream background, namely headings like 'Managers need the rota two weeks ahead' and Lyon, Lille and Nantes quotes, with no filled pills."
       }
     },
     "midnight": {
@@ -211,33 +219,33 @@
         "answer": "yes",
         "evidence": "Counts 12, 9, 7 of 18 managers."
       },
-      "tag-short": {
-        "answer": "n/a",
-        "evidence": "No tags."
-      },
-      "tag-one-line": {
-        "answer": "n/a",
-        "evidence": "No tags."
-      },
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "No tags."
-      },
-      "tag-visible-meaning": {
-        "answer": "n/a",
-        "evidence": "No tags."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "No tags."
-      },
-      "tag-contrast": {
-        "answer": "n/a",
-        "evidence": "No tags."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White bold headings on near-black navy."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "Dark slide with three themes and quotes; counts such as '7 of 18 managers' are plain text, not tags."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "No tag present; counts are unboxed text lines."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag; only plain muted count lines."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "No status tags: Lyon, Lille and Nantes attributions are lighter grey plain text on navy, and no label in the slide states a status."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "No tags: the dark navy slide carries white headings, light grey counts and white quotes, with no pill or chip marking a status or category."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "No tags: all text is white or light grey set directly on the dark navy background, and no tag fill sits behind any wording."
       }
     },
     "neutral": {
@@ -269,33 +277,33 @@
         "answer": "yes",
         "evidence": "12, 9 and 7 of 18 managers shown."
       },
-      "tag-short": {
-        "answer": "n/a",
-        "evidence": "No tags."
-      },
-      "tag-one-line": {
-        "answer": "n/a",
-        "evidence": "No tags."
-      },
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "No tags."
-      },
-      "tag-visible-meaning": {
-        "answer": "n/a",
-        "evidence": "No tags."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "No tags."
-      },
-      "tag-contrast": {
-        "answer": "n/a",
-        "evidence": "No tags."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Black bold headings on white."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "White slide with themes, counts and quotes separated by a grey vertical rule; no tag."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "No tags, so nothing relies on fill colour."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "No status tags: each row ends with a grey 'Store manager' plus city caption, and no label pill holds a status adjective anywhere on the slide."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "No tags: black bold headings, grey 'x of 18 managers' counts and quoted lines in a neutral sans sit on white with a thin grey divider per row."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: the three rows repeat only a grey vertical rule and grey caption text, and none of them is a filled tag."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "No tags: the slide has black headings and quotes and mid-grey captions straight on white, with no coloured tag fill to measure text contrast against."
       }
     },
     "technical": {
@@ -327,86 +335,34 @@
         "answer": "yes",
         "evidence": "Counts 12, 9, 7 of 18 managers."
       },
-      "tag-short": {
-        "answer": "n/a",
-        "evidence": "No tags."
-      },
-      "tag-one-line": {
-        "answer": "n/a",
-        "evidence": "No tags."
-      },
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "No tags."
-      },
-      "tag-visible-meaning": {
-        "answer": "n/a",
-        "evidence": "No tags."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "No tags."
-      },
-      "tag-contrast": {
-        "answer": "n/a",
-        "evidence": "No tags."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy bold headings on near-white."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "Pale blue slide with plain counts beneath the themes; no tags."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "No status tags: only plain captions 'Store manager, Lyon', 'Lille' and 'Nantes' appear, set as unfilled slate text under each quote."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "No tags: the very light blue-white slide holds three bold slate headings, slate counts and quotes in a geometric sans, each row split by a slate rule."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "No tags: headings, counts like '7 of 18 managers' and quoted text are all unboxed slate type, with no filled badge for status or category."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: the three slate vertical rules repeat down the page, but they are divider lines and not filled tags."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "No tags: all text, dark slate headings and quotes with lighter slate counts, sits on the pale slide itself and no tag background exists."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:2a71e0411f5738e960d4a8cef463bf6132eece9c959a7ac7c0b242ab579fd847",
-    "consulting": "sha256:4e64c1020ab88b7f42731aeda6e1e9a8f861337f33e464d811572550dc4b519e",
-    "editorial": "sha256:f205cd048338f712ff05d4bdd0c804e37fcc18e4d6f59111ad97d5bf44305696",
-    "midnight": "sha256:a82512887653ae352fc3596903b28045a04f8b487da18afadd2be48d0394544a",
-    "neutral": "sha256:f70fad0df1bc71ead6819781d77bf84227cc3b6b6701cc39c864cf5f5d65cd3b",
-    "technical": "sha256:1773008d82d77793a6919ad12f16f5c4109b6d5bf5a9aa6e120b1316727b2a46"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:4f239d326c10418f56605b1a2f39819ae2f153e6a21648bc8a70c5c15de6ca9a",
-      "freshHash": "sha256:2a71e0411f5738e960d4a8cef463bf6132eece9c959a7ac7c0b242ab579fd847",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00009645061728395061,
-      "maxChannelDelta": 13
-    },
-    "consulting": {
-      "judgedHash": "sha256:66b427f080733cc6b7af6eba84b8b1753e1690dcdcf6d44f65ac0ebf1cd7b0e0",
-      "freshHash": "sha256:4e64c1020ab88b7f42731aeda6e1e9a8f861337f33e464d811572550dc4b519e",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00009645061728395061,
-      "maxChannelDelta": 14
-    },
-    "editorial": {
-      "judgedHash": "sha256:8dd058e0e8d01585fbebaad8f4a705e3c7697fde2524aa0fa59bfc1ff351187e",
-      "freshHash": "sha256:f205cd048338f712ff05d4bdd0c804e37fcc18e4d6f59111ad97d5bf44305696",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00019290123456790122,
-      "maxChannelDelta": 34
-    },
-    "midnight": {
-      "judgedHash": "sha256:a58c47c22ce7f0ee3e20d4a1fbf311e4e32ea1613e331a6654603d1507e781e2",
-      "freshHash": "sha256:a82512887653ae352fc3596903b28045a04f8b487da18afadd2be48d0394544a",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00019290123456790122,
-      "maxChannelDelta": 46
-    },
-    "neutral": {
-      "judgedHash": "sha256:390f166ab5a0628782f9127c3951a46d0a8518447047a209af70bc07d6584c69",
-      "freshHash": "sha256:f70fad0df1bc71ead6819781d77bf84227cc3b6b6701cc39c864cf5f5d65cd3b",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00019290123456790122,
-      "maxChannelDelta": 36
-    },
-    "technical": {
-      "judgedHash": "sha256:ebef10f05455013bba85c134fbe08c481bc48386dd4897438f702fb6afd5033c",
-      "freshHash": "sha256:1773008d82d77793a6919ad12f16f5c4109b6d5bf5a9aa6e120b1316727b2a46",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 5
     }
   },
   "history": [
@@ -644,6 +600,269 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:83b37871a93d26d04e0daeb9b00d80e6ae6d593cf25d332e585e6b5fd33d61e0",
+      "checklist": "sha256:976e6e2693380132b5064170bae991eddba5cbb30a9fa544451f324bd1382a36",
+      "images": {
+        "clinical": "sha256:2a71e0411f5738e960d4a8cef463bf6132eece9c959a7ac7c0b242ab579fd847",
+        "consulting": "sha256:4e64c1020ab88b7f42731aeda6e1e9a8f861337f33e464d811572550dc4b519e",
+        "editorial": "sha256:f205cd048338f712ff05d4bdd0c804e37fcc18e4d6f59111ad97d5bf44305696",
+        "midnight": "sha256:a82512887653ae352fc3596903b28045a04f8b487da18afadd2be48d0394544a",
+        "neutral": "sha256:f70fad0df1bc71ead6819781d77bf84227cc3b6b6701cc39c864cf5f5d65cd3b",
+        "technical": "sha256:1773008d82d77793a6919ad12f16f5c4109b6d5bf5a9aa6e120b1316727b2a46"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "tag-short": {
+            "answer": "n/a",
+            "evidence": "No tags on the slide."
+          },
+          "tag-contrast": {
+            "answer": "n/a",
+            "evidence": "No tags."
+          }
+        },
+        "consulting": {
+          "tag-short": {
+            "answer": "n/a",
+            "evidence": "No tags."
+          }
+        },
+        "editorial": {
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "No tags."
+          }
+        },
+        "technical": {
+          "tag-short": {
+            "answer": "n/a",
+            "evidence": "No tags."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:83b37871a93d26d04e0daeb9b00d80e6ae6d593cf25d332e585e6b5fd33d61e0",
+      "checklist": "sha256:976e6e2693380132b5064170bae991eddba5cbb30a9fa544451f324bd1382a36",
+      "images": {
+        "clinical": "sha256:2a71e0411f5738e960d4a8cef463bf6132eece9c959a7ac7c0b242ab579fd847",
+        "consulting": "sha256:4e64c1020ab88b7f42731aeda6e1e9a8f861337f33e464d811572550dc4b519e",
+        "editorial": "sha256:f205cd048338f712ff05d4bdd0c804e37fcc18e4d6f59111ad97d5bf44305696",
+        "midnight": "sha256:a82512887653ae352fc3596903b28045a04f8b487da18afadd2be48d0394544a",
+        "neutral": "sha256:f70fad0df1bc71ead6819781d77bf84227cc3b6b6701cc39c864cf5f5d65cd3b",
+        "technical": "sha256:1773008d82d77793a6919ad12f16f5c4109b6d5bf5a9aa6e120b1316727b2a46"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "No tags."
+          }
+        },
+        "consulting": {
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "No tags."
+          }
+        },
+        "editorial": {
+          "tag-short": {
+            "answer": "n/a",
+            "evidence": "No tags."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "No tags."
+          },
+          "tag-contrast": {
+            "answer": "n/a",
+            "evidence": "No tags."
+          }
+        },
+        "midnight": {
+          "tag-short": {
+            "answer": "n/a",
+            "evidence": "No tags."
+          },
+          "tag-one-line": {
+            "answer": "n/a",
+            "evidence": "No tags."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "No tags."
+          }
+        },
+        "neutral": {
+          "tag-short": {
+            "answer": "n/a",
+            "evidence": "No tags."
+          },
+          "tag-visible-meaning": {
+            "answer": "n/a",
+            "evidence": "No tags."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:83b37871a93d26d04e0daeb9b00d80e6ae6d593cf25d332e585e6b5fd33d61e0",
+      "checklist": "sha256:976e6e2693380132b5064170bae991eddba5cbb30a9fa544451f324bd1382a36",
+      "images": {
+        "clinical": "sha256:2a71e0411f5738e960d4a8cef463bf6132eece9c959a7ac7c0b242ab579fd847",
+        "consulting": "sha256:4e64c1020ab88b7f42731aeda6e1e9a8f861337f33e464d811572550dc4b519e",
+        "editorial": "sha256:f205cd048338f712ff05d4bdd0c804e37fcc18e4d6f59111ad97d5bf44305696",
+        "midnight": "sha256:a82512887653ae352fc3596903b28045a04f8b487da18afadd2be48d0394544a",
+        "neutral": "sha256:f70fad0df1bc71ead6819781d77bf84227cc3b6b6701cc39c864cf5f5d65cd3b",
+        "technical": "sha256:1773008d82d77793a6919ad12f16f5c4109b6d5bf5a9aa6e120b1316727b2a46"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "tag-one-line": {
+            "answer": "n/a",
+            "evidence": "No tags on the slide."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "No status tags."
+          },
+          "tag-visible-meaning": {
+            "answer": "n/a",
+            "evidence": "No tags."
+          }
+        },
+        "consulting": {
+          "tag-one-line": {
+            "answer": "n/a",
+            "evidence": "No tags."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "No tags."
+          },
+          "tag-visible-meaning": {
+            "answer": "n/a",
+            "evidence": "No tags."
+          },
+          "tag-contrast": {
+            "answer": "n/a",
+            "evidence": "No tags."
+          }
+        },
+        "editorial": {
+          "tag-one-line": {
+            "answer": "n/a",
+            "evidence": "No tags."
+          },
+          "tag-visible-meaning": {
+            "answer": "n/a",
+            "evidence": "No tags."
+          }
+        },
+        "midnight": {
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "No tags."
+          },
+          "tag-visible-meaning": {
+            "answer": "n/a",
+            "evidence": "No tags."
+          },
+          "tag-contrast": {
+            "answer": "n/a",
+            "evidence": "No tags."
+          }
+        },
+        "neutral": {
+          "tag-one-line": {
+            "answer": "n/a",
+            "evidence": "No tags."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "No tags."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "No tags."
+          },
+          "tag-contrast": {
+            "answer": "n/a",
+            "evidence": "No tags."
+          }
+        },
+        "technical": {
+          "tag-one-line": {
+            "answer": "n/a",
+            "evidence": "No tags."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "No tags."
+          },
+          "tag-visible-meaning": {
+            "answer": "n/a",
+            "evidence": "No tags."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "No tags."
+          },
+          "tag-contrast": {
+            "answer": "n/a",
+            "evidence": "No tags."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:4f239d326c10418f56605b1a2f39819ae2f153e6a21648bc8a70c5c15de6ca9a",
+      "freshHash": "sha256:2a71e0411f5738e960d4a8cef463bf6132eece9c959a7ac7c0b242ab579fd847",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 13
+    },
+    "consulting": {
+      "judgedHash": "sha256:66b427f080733cc6b7af6eba84b8b1753e1690dcdcf6d44f65ac0ebf1cd7b0e0",
+      "freshHash": "sha256:4e64c1020ab88b7f42731aeda6e1e9a8f861337f33e464d811572550dc4b519e",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 14
+    },
+    "editorial": {
+      "judgedHash": "sha256:8dd058e0e8d01585fbebaad8f4a705e3c7697fde2524aa0fa59bfc1ff351187e",
+      "freshHash": "sha256:f205cd048338f712ff05d4bdd0c804e37fcc18e4d6f59111ad97d5bf44305696",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00019290123456790122,
+      "maxChannelDelta": 34
+    },
+    "midnight": {
+      "judgedHash": "sha256:a58c47c22ce7f0ee3e20d4a1fbf311e4e32ea1613e331a6654603d1507e781e2",
+      "freshHash": "sha256:a82512887653ae352fc3596903b28045a04f8b487da18afadd2be48d0394544a",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00019290123456790122,
+      "maxChannelDelta": 46
+    },
+    "neutral": {
+      "judgedHash": "sha256:390f166ab5a0628782f9127c3951a46d0a8518447047a209af70bc07d6584c69",
+      "freshHash": "sha256:f70fad0df1bc71ead6819781d77bf84227cc3b6b6701cc39c864cf5f5d65cd3b",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00019290123456790122,
+      "maxChannelDelta": 36
+    },
+    "technical": {
+      "judgedHash": "sha256:ebef10f05455013bba85c134fbe08c481bc48386dd4897438f702fb6afd5033c",
+      "freshHash": "sha256:1773008d82d77793a6919ad12f16f5c4109b6d5bf5a9aa6e120b1316727b2a46",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    }
+  }
 }

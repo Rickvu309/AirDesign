@@ -1,0 +1,28 @@
+{
+  "block": "gantt",
+  "definition": "sha256:0d2458c575f4e611e9112d8a170e52696f294ee155e6ef98a8d67426e26cc8e8",
+  "checklist": "sha256:52593acabbcdfdec703babe4f3d6e9d5ab616c4552d87fc3b0a195a40d5d5e14",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:05122cee40159a0d798ce1c0252a74a3dac401e0b861bff079cdb5402fb48030",
+    "neutral": "sha256:68504c3b25297703029f8696fe17b6de04e6c8827177bb3e908a3dd0e9ba4049"
+  },
+  "answers": {
+    "clinical": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Task labels reuse the same plain words: 'Hire store crews' and 'Train store crews' share 'store crews', and 'Pilot plan approved' matches the group headings 'Prepare the pilot' and 'Run the pilot'."
+      }
+    },
+    "neutral": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Wording stays consistent: 'pilot' appears in 'Choose pilot stores' and both group heads, 'delivery' links 'Launch two-day delivery' and 'Measure delivery times', and the milestone reads plainly 'Go/no-go decision made'."
+      }
+    }
+  }
+}

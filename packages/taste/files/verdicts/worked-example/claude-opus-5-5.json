@@ -1,0 +1,60 @@
+{
+  "block": "worked-example",
+  "definition": "sha256:80020da85a4a76567abb369883adee65d60e78b9647b46816abc0ef819db6464",
+  "checklist": "sha256:cc8ce0bacb5522b4f86f5ddd713e74a4ce522661f27e0725cc78ab8a471d56ab",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:83af3f3b25f85f4c82e4883e1317d75c0b5ae36dc6b5089d4e09ad4f26eafc4b",
+    "consulting": "sha256:889bca928f19c4109e506e250beecba193e3e68de8d8028284ad315427f135f0",
+    "editorial": "sha256:b5b67eb961ac085cf75791326d48d58f4bb354acf5c6cf18513b124bfc337b3b",
+    "midnight": "sha256:a5c0bebe18e80c40dd46a2611b92d7402f3e3538581f353eeb71e7d62c7f4595",
+    "neutral": "sha256:fa86784851f4eb2ddb2c0791e6ec4b91ca29ffbeabb3c3a60a43be4adde78801",
+    "technical": "sha256:22504ed28e106773ce323ff530dd534097d284c467d498004fd7f245b53616f3"
+  },
+  "answers": {
+    "clinical": {
+      "worked-example-validity": {
+        "answer": "n/a",
+        "evidence": "No wrong step: steps 1-5 correctly go 5y + 10 = 3y + 6 + 8 to y = 2 (highlighted in a blue circle 5), and the check line confirms both sides equal 20."
+      }
+    },
+    "consulting": {
+      "worked-example-validity": {
+        "answer": "n/a",
+        "evidence": "No error presented: each serif-titled step is valid, e.g. step 3 '2y + 10 = 14' from 'Subtract 3y from both sides', ending at bold y = 2 with 'Check: 5(2 + 2) = 20 and 3(2 + 2) + 8 = 20'."
+      }
+    },
+    "editorial": {
+      "worked-example-validity": {
+        "answer": "n/a",
+        "evidence": "All steps are correct: 'Add 6 and 8' gives 3y + 14, then 2y = 4 and y = 2 marked by a rust circle 5; nothing is shown as a mistake for discussion."
+      }
+    },
+    "midnight": {
+      "worked-example-validity": {
+        "answer": "n/a",
+        "evidence": "No wrong step on the dark slide: grey-numbered steps 1-4 and a light-blue circle 5 at y = 2 follow valid algebra, and the white check line shows 20 on both sides."
+      }
+    },
+    "neutral": {
+      "worked-example-validity": {
+        "answer": "n/a",
+        "evidence": "The example has no deliberate error: step 4 '2y = 4' follows 'Subtract 10 from both sides' correctly, the answer y = 2 sits beside a blue circle 5, and the check verifies it."
+      }
+    },
+    "technical": {
+      "worked-example-validity": {
+        "answer": "n/a",
+        "evidence": "No wrong step: the derivation from 5(y + 2) = 3(y + 2) + 8 through '2y + 10 = 14' to y = 2 (navy circle 5) is valid, and the check line confirms 20 = 20."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the slide is a numbered list of five equation steps, each with a grey reason such as 'Divide both sides by 2' in a right column, and no bar chart."
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "block": "fishbone",
+  "definition": "sha256:24ed150562337f19e00d8535c61e50e3c131f39bcc6b08291aa58c0f79531c22",
+  "checklist": "sha256:fbcf132fcdab11eb2ba8e75b36d5b87235ab511d5fe1b0eb671455e6d5dfc601",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "editorial": "sha256:4ba12b4a345a47b141425844d2f72c1e3ebb0f2bd99b88f3d06a7332229c49b7"
+  },
+  "answers": {
+    "editorial": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Bone labels People, Process, Systems, Carriers are plain words that match their bullets (pickers and starters, checks, stock counts and printers, collection slots and routes) and the head's 'orders ship late'."
+      }
+    }
+  }
+}

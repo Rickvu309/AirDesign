@@ -304,3 +304,46 @@ assert.deepEqual(stored("gauge/remapped.json").images, { clinical: boundHash })
 rmSync(path.join(verdicts, "gauge", "remapped.json"))
 assert.throws(judgedOn(reworded), /gauge-clinical\.png changed beyond the pixel tolerance since it was judged/)
 assert.equal(existsSync(path.join(verdicts, "gauge", "remapped.json")), false)
+
+const reordered = { ...today, rules: [...moved.rules].reverse(), checklist: "sha256:reordered" }
+const sameSet = { ...today, rules: [...moved.rules], checklist: "sha256:same-set" }
+rmSync(judgeFolder, { recursive: true, force: true })
+freezeFixture([{ ...reordered, definition: today.definition }])
+writeJson(answerFile, {
+  "gauge-clinical.png": {
+    "gauge.rule": { answer: "yes", evidence: "The band label reads clearly on its fill." },
+    "gauge.gone": { answer: "yes", evidence: "The dropped rule's band reads clearly." },
+  },
+})
+const recordAs = (current) => () =>
+  recordAnswers({
+    folder: judgeFolder,
+    answersFile: answerFile,
+    vendor: "anthropic",
+    model: "reordered",
+    verdictsDir: verdicts,
+    answerIssues,
+    currentSheet: () => current,
+    dryRun: true,
+  })
+assert.equal(recordAs(sameSet)().problems.length, 0, "the same rules in another order ask the same questions")
+const onlyGone = { ...today, rules: [moved.rules[1]] }
+rmSync(judgeFolder, { recursive: true, force: true })
+freezeFixture([{ ...moved, definition: today.definition, asks: { clinical: ["gauge.gone"] } }])
+writeJson(answerFile, {
+  "gauge-clinical.png": { "gauge.gone": { answer: "yes", evidence: "The dropped rule's band reads clearly." } },
+})
+const gone = recordAnswers({
+  folder: judgeFolder,
+  answersFile: answerFile,
+  vendor: "anthropic",
+  model: "gone",
+  verdictsDir: verdicts,
+  answerIssues,
+  currentSheet: () => today,
+  dryRun: true,
+})
+assert.deepEqual(gone.skipped, [
+  { image: "gauge-clinical.png", rule: "gauge.gone", why: "the rule left the checklist" },
+])
+assert.equal(onlyGone.rules.length, 1)

@@ -6,16 +6,20 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:cb95ea5eb600e7ba3b93dd8a4cc1f85e48e39aaa4771bc0983fa67a7109f8c73",
+    "consulting": "sha256:f4b61003577d7e14205a3d582de7d03d0995578b988a52de0cc0615dbcdd49c0",
+    "editorial": "sha256:b173c7af894885fc519d49828572a65c3b483ca05f1fcc311c1a7b578c70e24f",
+    "midnight": "sha256:6e9bb1d5743426a0f134221c037a08103436e690fc147ddc59e373fd1ecd1b93",
+    "neutral": "sha256:9270f25f90fc7a4fddedf0a95b88e82c2feeabdcd6158c7b49261781cb3ba7fb",
+    "technical": "sha256:535b075bcbf1b2330d760c2e807d9154b015db5067658ba0dbe8623cf3b1bf68"
+  },
   "answers": {
     "clinical": {
       "pipeline-endpoints": {
         "answer": "yes",
         "evidence": "Source Claims portal enters, Sort claims processes, Destination Claims ledger receives the result."
-      },
-      "pipeline-parallel": {
-        "answer": "n/a",
-        "evidence": "The split carries different workloads, not regional or copy lanes."
       },
       "pipeline-branch-meaning": {
         "answer": "yes",
@@ -40,16 +44,16 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark text on pale grey and on light blue focus fill."
+      },
+      "pipeline-parallel": {
+        "answer": "yes",
+        "evidence": "Sort claims is the single shared input fanning by elbow arrows into two named branches (Routine claims, Check receipts and Flagged claims, Review exceptions), which both rejoin at Post decisions and then Claims ledger, so each branch destination is clear."
       }
     },
     "consulting": {
       "pipeline-endpoints": {
         "answer": "yes",
         "evidence": "Source Claims portal to Destination Claims ledger with processing between."
-      },
-      "pipeline-parallel": {
-        "answer": "n/a",
-        "evidence": "Branches are workload types, not regions or copies."
       },
       "pipeline-branch-meaning": {
         "answer": "yes",
@@ -74,16 +78,16 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark text on light grey and periwinkle focus fill."
+      },
+      "pipeline-parallel": {
+        "answer": "yes",
+        "evidence": "Claims portal feeds Sort claims, which splits into highlighted Routine claims and grey Flagged claims lanes; both converge on Post decisions then Claims ledger, naming the shared input and each branch's destination."
       }
     },
     "editorial": {
       "pipeline-endpoints": {
         "answer": "yes",
         "evidence": "Claims portal to Claims ledger with Sort claims and Post decisions between."
-      },
-      "pipeline-parallel": {
-        "answer": "n/a",
-        "evidence": "Branches are workload types."
       },
       "pipeline-branch-meaning": {
         "answer": "yes",
@@ -108,16 +112,16 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark text on beige and salmon fills."
+      },
+      "pipeline-parallel": {
+        "answer": "yes",
+        "evidence": "Sort claims on the cream slide branches to a terracotta Routine claims lane and a beige Flagged claims lane, each labelled, and both merge into Post decisions leading to Claims ledger."
       }
     },
     "midnight": {
       "pipeline-endpoints": {
         "answer": "yes",
         "evidence": "Source Claims portal to Destination Claims ledger, processing steps between."
-      },
-      "pipeline-parallel": {
-        "answer": "n/a",
-        "evidence": "Branches are workload types."
       },
       "pipeline-branch-meaning": {
         "answer": "yes",
@@ -142,16 +146,16 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "White text on dark and mid-blue fills."
+      },
+      "pipeline-parallel": {
+        "answer": "yes",
+        "evidence": "On the navy slide one Sort claims box feeds two labelled lanes (Routine claims / Check receipts, Flagged claims / Review exceptions) whose light arrows both land on Post decisions."
       }
     },
     "neutral": {
       "pipeline-endpoints": {
         "answer": "yes",
         "evidence": "Source Claims portal to Destination Claims ledger with steps between."
-      },
-      "pipeline-parallel": {
-        "answer": "n/a",
-        "evidence": "Branches are workload types."
       },
       "pipeline-branch-meaning": {
         "answer": "yes",
@@ -176,16 +180,16 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark text on pale grey and light blue."
+      },
+      "pipeline-parallel": {
+        "answer": "yes",
+        "evidence": "Source Claims portal and Sort claims are the shared input; two labelled branches, Routine claims (periwinkle) and Flagged claims, run in parallel and converge on Post decisions and Destination Claims ledger."
       }
     },
     "technical": {
       "pipeline-endpoints": {
         "answer": "yes",
         "evidence": "Source Claims portal in, Claims ledger out, steps between."
-      },
-      "pipeline-parallel": {
-        "answer": "n/a",
-        "evidence": "Branches are workload types."
       },
       "pipeline-branch-meaning": {
         "answer": "yes",
@@ -210,59 +214,11 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark text on pale and steel-blue fills."
+      },
+      "pipeline-parallel": {
+        "answer": "yes",
+        "evidence": "Navy elbow connectors split Sort claims into Routine claims and Flagged claims lanes and rejoin at Post decisions, ending at the Claims ledger destination, so shared input and branch endpoints are explicit."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:cb95ea5eb600e7ba3b93dd8a4cc1f85e48e39aaa4771bc0983fa67a7109f8c73",
-    "consulting": "sha256:f4b61003577d7e14205a3d582de7d03d0995578b988a52de0cc0615dbcdd49c0",
-    "editorial": "sha256:b173c7af894885fc519d49828572a65c3b483ca05f1fcc311c1a7b578c70e24f",
-    "midnight": "sha256:6e9bb1d5743426a0f134221c037a08103436e690fc147ddc59e373fd1ecd1b93",
-    "neutral": "sha256:9270f25f90fc7a4fddedf0a95b88e82c2feeabdcd6158c7b49261781cb3ba7fb",
-    "technical": "sha256:535b075bcbf1b2330d760c2e807d9154b015db5067658ba0dbe8623cf3b1bf68"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:cb95ea5eb600e7ba3b93dd8a4cc1f85e48e39aaa4771bc0983fa67a7109f8c73",
-      "freshHash": "sha256:cb95ea5eb600e7ba3b93dd8a4cc1f85e48e39aaa4771bc0983fa67a7109f8c73",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:f4b61003577d7e14205a3d582de7d03d0995578b988a52de0cc0615dbcdd49c0",
-      "freshHash": "sha256:f4b61003577d7e14205a3d582de7d03d0995578b988a52de0cc0615dbcdd49c0",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:b173c7af894885fc519d49828572a65c3b483ca05f1fcc311c1a7b578c70e24f",
-      "freshHash": "sha256:b173c7af894885fc519d49828572a65c3b483ca05f1fcc311c1a7b578c70e24f",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:6e9bb1d5743426a0f134221c037a08103436e690fc147ddc59e373fd1ecd1b93",
-      "freshHash": "sha256:6e9bb1d5743426a0f134221c037a08103436e690fc147ddc59e373fd1ecd1b93",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:9270f25f90fc7a4fddedf0a95b88e82c2feeabdcd6158c7b49261781cb3ba7fb",
-      "freshHash": "sha256:9270f25f90fc7a4fddedf0a95b88e82c2feeabdcd6158c7b49261781cb3ba7fb",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:535b075bcbf1b2330d760c2e807d9154b015db5067658ba0dbe8623cf3b1bf68",
-      "freshHash": "sha256:535b075bcbf1b2330d760c2e807d9154b015db5067658ba0dbe8623cf3b1bf68",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -812,6 +768,148 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:fdb5bc5ad454393f9830e9a75532467be6659f771da4e786bd4859830965ef54",
+      "checklist": "sha256:e720bcc2d8c0b5f1bc0ddf48deef1efc4421c64b6f3558ea849d60db55a0d0b9",
+      "images": {
+        "clinical": "sha256:cb95ea5eb600e7ba3b93dd8a4cc1f85e48e39aaa4771bc0983fa67a7109f8c73",
+        "consulting": "sha256:f4b61003577d7e14205a3d582de7d03d0995578b988a52de0cc0615dbcdd49c0",
+        "editorial": "sha256:b173c7af894885fc519d49828572a65c3b483ca05f1fcc311c1a7b578c70e24f",
+        "midnight": "sha256:6e9bb1d5743426a0f134221c037a08103436e690fc147ddc59e373fd1ecd1b93",
+        "neutral": "sha256:9270f25f90fc7a4fddedf0a95b88e82c2feeabdcd6158c7b49261781cb3ba7fb",
+        "technical": "sha256:535b075bcbf1b2330d760c2e807d9154b015db5067658ba0dbe8623cf3b1bf68"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "pipeline-parallel": {
+            "answer": "n/a",
+            "evidence": "Branches are workload types, not regions or copies."
+          }
+        },
+        "editorial": {
+          "pipeline-parallel": {
+            "answer": "n/a",
+            "evidence": "Branches are workload types."
+          }
+        },
+        "midnight": {
+          "pipeline-parallel": {
+            "answer": "n/a",
+            "evidence": "Branches are workload types."
+          }
+        },
+        "neutral": {
+          "pipeline-parallel": {
+            "answer": "n/a",
+            "evidence": "Branches are workload types."
+          }
+        },
+        "technical": {
+          "pipeline-parallel": {
+            "answer": "n/a",
+            "evidence": "Branches are workload types."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "pipeline-parallel",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        },
+        {
+          "style": "editorial",
+          "rule": "pipeline-parallel",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        },
+        {
+          "style": "midnight",
+          "rule": "pipeline-parallel",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        },
+        {
+          "style": "neutral",
+          "rule": "pipeline-parallel",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        },
+        {
+          "style": "technical",
+          "rule": "pipeline-parallel",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:fdb5bc5ad454393f9830e9a75532467be6659f771da4e786bd4859830965ef54",
+      "checklist": "sha256:e720bcc2d8c0b5f1bc0ddf48deef1efc4421c64b6f3558ea849d60db55a0d0b9",
+      "images": {
+        "clinical": "sha256:cb95ea5eb600e7ba3b93dd8a4cc1f85e48e39aaa4771bc0983fa67a7109f8c73",
+        "consulting": "sha256:f4b61003577d7e14205a3d582de7d03d0995578b988a52de0cc0615dbcdd49c0",
+        "editorial": "sha256:b173c7af894885fc519d49828572a65c3b483ca05f1fcc311c1a7b578c70e24f",
+        "midnight": "sha256:6e9bb1d5743426a0f134221c037a08103436e690fc147ddc59e373fd1ecd1b93",
+        "neutral": "sha256:9270f25f90fc7a4fddedf0a95b88e82c2feeabdcd6158c7b49261781cb3ba7fb",
+        "technical": "sha256:535b075bcbf1b2330d760c2e807d9154b015db5067658ba0dbe8623cf3b1bf68"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "pipeline-parallel": {
+            "answer": "n/a",
+            "evidence": "The split carries different workloads, not regional or copy lanes."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:cb95ea5eb600e7ba3b93dd8a4cc1f85e48e39aaa4771bc0983fa67a7109f8c73",
+      "freshHash": "sha256:cb95ea5eb600e7ba3b93dd8a4cc1f85e48e39aaa4771bc0983fa67a7109f8c73",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:f4b61003577d7e14205a3d582de7d03d0995578b988a52de0cc0615dbcdd49c0",
+      "freshHash": "sha256:f4b61003577d7e14205a3d582de7d03d0995578b988a52de0cc0615dbcdd49c0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:b173c7af894885fc519d49828572a65c3b483ca05f1fcc311c1a7b578c70e24f",
+      "freshHash": "sha256:b173c7af894885fc519d49828572a65c3b483ca05f1fcc311c1a7b578c70e24f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:6e9bb1d5743426a0f134221c037a08103436e690fc147ddc59e373fd1ecd1b93",
+      "freshHash": "sha256:6e9bb1d5743426a0f134221c037a08103436e690fc147ddc59e373fd1ecd1b93",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:9270f25f90fc7a4fddedf0a95b88e82c2feeabdcd6158c7b49261781cb3ba7fb",
+      "freshHash": "sha256:9270f25f90fc7a4fddedf0a95b88e82c2feeabdcd6158c7b49261781cb3ba7fb",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:535b075bcbf1b2330d760c2e807d9154b015db5067658ba0dbe8623cf3b1bf68",
+      "freshHash": "sha256:535b075bcbf1b2330d760c2e807d9154b015db5067658ba0dbe8623cf3b1bf68",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

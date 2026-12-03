@@ -1,0 +1,28 @@
+{
+  "block": "confusion-matrix",
+  "definition": "sha256:2b210571c0e2191c4a80da0b0f00fd57bd9a5041aca2b448c4897b26e821b530",
+  "checklist": "sha256:ffadec9671ccf97be4ca338407c04d0a81ff04ef9a0548b980d49749c799fb16",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "consulting": "sha256:082943de5a7da59ebec69ab4de5977523778344e40f6cf5be35babcfb7cd4007",
+    "neutral": "sha256:fe323c7f30ee2a1b7176bc0046567010b34fd192c99d4a745fb4a4bd605b2342"
+  },
+  "answers": {
+    "consulting": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: Billing, Returns, and Shipping label rows of a 3x3 blue-shaded confusion matrix rather than horizontal bars."
+      }
+    },
+    "neutral": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: row labels sit to the left of a 3x3 grid of count cells with no horizontal bars."
+      }
+    }
+  }
+}

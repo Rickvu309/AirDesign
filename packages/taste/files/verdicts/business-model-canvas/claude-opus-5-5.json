@@ -1,0 +1,46 @@
+{
+  "block": "business-model-canvas",
+  "definition": "sha256:040670ecf2a54a446f1efd68d326e0cf653a91ffc3a6ee7efd8436fd7eddebb5",
+  "checklist": "sha256:71ff2e011fd0854ffc6a9026b79f8dc287f26b5e7b0b0a3d4f818dd9c6506eb6",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:b26835a5cbab75f07432c6118042d8c441b7d19566e2cd4efefe8c8e53e827b4",
+    "consulting": "sha256:acb8aa73ba50e898240672adea5017802dd39cde210b2fb4507e6f5e20daf8a0",
+    "midnight": "sha256:bfd346e290971b55af79fe6cf54f111c494e88557ab530db612523f05e0e8604",
+    "neutral": "sha256:968048ef17034f55d9160dabcd0fba53787fe2a6990faad06911de302313852f"
+  },
+  "answers": {
+    "clinical": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered items: the nine canvas cells hold unranked peer lists, e.g. Key Partners 'Parts dealers', 'Bike shops', marked with plain round bullets."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: each cell uses small black round bullets before text such as 'Account manager' and 'Service reminders' on pale grey-blue cells."
+      }
+    },
+    "consulting": {
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icon-led list: items like 'Mechanics' and 'Vans' under Key Resources take only plain dot bullets on light grey cells, with Value Propositions marked by a blue outline instead."
+      }
+    },
+    "midnight": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: Revenue Streams 'Annual contracts', 'Parts sales' and Cost Structure 'Wages', 'Van leases', 'Spare parts' are unranked, shown with white dot bullets on navy rounded cells."
+      }
+    },
+    "neutral": {
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: every cell, from Key Partners to Revenue Streams, uses the same solid dot bullet before plain text, on light grey rounded cells with one blue-outlined Value Propositions cell."
+      }
+    }
+  }
+}

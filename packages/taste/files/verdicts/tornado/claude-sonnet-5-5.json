@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:37d15ffd2bd7aba7d63d2f3d10dfe12035bba7eedf006ac23fed40fcd4f3a221",
+    "consulting": "sha256:edfeb0a4d48019266c46f021155e2da8582fd01956d3b69b89dee3c9aeee6867",
+    "editorial": "sha256:463eb402dc3c14034d27fe65fd48fde73feb2af8f1d71ad32d1a266c673b889d",
+    "midnight": "sha256:7e560f7bf8c49c6a20f94895b97444a2f429060d3dd38850856e4b3b8628afa3",
+    "neutral": "sha256:ae2a95de30769953da5b31b5f392a3d7426a556fa63377291b30e81f5a465a12",
+    "technical": "sha256:0b5995b4f0da8f1d5cbde2756b42d0c209ec3c811765b7162d38f7a792eeeb83"
+  },
   "answers": {
     "clinical": {
       "tornado-one-at-time": {
@@ -45,10 +53,6 @@
         "answer": "yes",
         "evidence": "All labels horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Longest category Lung cancer risk coefficient fits on one line; none very long."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Row labels share a right edge at about x=453."
@@ -80,6 +84,10 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate grey on white, above 4.5:1."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Input names such as 'Mean log cancer incidence' and 'Lung cancer risk coefficient' are written in full on one line, right-aligned left of the blue and green bars."
       }
     },
     "consulting": {
@@ -119,10 +127,6 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Row labels right-aligned at about x=453."
@@ -154,6 +158,10 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey on white, about 5:1."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The five bold input labels, longest 'Lung cancer risk coefficient', stay complete on single lines beside the bright-blue and navy bars."
       }
     },
     "editorial": {
@@ -193,10 +201,6 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Lung cancer risk coefficient wraps to two lines but is not a very long name; nothing needed shortening."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Row labels, including the wrapped one, right-aligned at about x=453."
@@ -228,6 +232,10 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Warm grey on cream, around 4.7:1 or better."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "On cream, 'Lung cancer risk coefficient' wraps onto two lines ('Lung cancer / risk coefficient') without losing any words, so its meaning is intact."
       }
     },
     "midnight": {
@@ -267,10 +275,6 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Row labels right-aligned at about x=453."
@@ -302,6 +306,10 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Light grey-blue on navy, well above 4.5:1."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "On navy, the white bold labels including 'Mean log cancer incidence' are complete and unclipped."
       }
     },
     "neutral": {
@@ -341,10 +349,6 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Row labels right-aligned at about x=453."
@@ -376,6 +380,10 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey on white, about 5:1."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The five factor names are fully written on one line each beside the blue and teal bars, with no truncation."
       }
     },
     "technical": {
@@ -415,10 +423,6 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Row labels right-aligned at about x=453."
@@ -450,17 +454,66 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate grey on near-white, above 4.5:1."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "On pale lavender, labels like 'Lung cancer risk coefficient' and 'Log incidence uncertainty' appear whole beside navy and teal bars."
       }
     }
   },
-  "images": {
-    "clinical": "sha256:37d15ffd2bd7aba7d63d2f3d10dfe12035bba7eedf006ac23fed40fcd4f3a221",
-    "consulting": "sha256:edfeb0a4d48019266c46f021155e2da8582fd01956d3b69b89dee3c9aeee6867",
-    "editorial": "sha256:463eb402dc3c14034d27fe65fd48fde73feb2af8f1d71ad32d1a266c673b889d",
-    "midnight": "sha256:7e560f7bf8c49c6a20f94895b97444a2f429060d3dd38850856e4b3b8628afa3",
-    "neutral": "sha256:ae2a95de30769953da5b31b5f392a3d7426a556fa63377291b30e81f5a465a12",
-    "technical": "sha256:0b5995b4f0da8f1d5cbde2756b42d0c209ec3c811765b7162d38f7a792eeeb83"
-  },
+  "history": [
+    {
+      "definition": "sha256:24f0d8365a8dd9fed2db0cb076caa7b2d1e1856ef1468c8719b05a2817adbcf2",
+      "checklist": "sha256:f4a8c191a7c3ed8f4271b0cbac5fce887f5bd135693f06532ad1df346c0b215d",
+      "images": {
+        "clinical": "sha256:37d15ffd2bd7aba7d63d2f3d10dfe12035bba7eedf006ac23fed40fcd4f3a221",
+        "consulting": "sha256:edfeb0a4d48019266c46f021155e2da8582fd01956d3b69b89dee3c9aeee6867",
+        "editorial": "sha256:463eb402dc3c14034d27fe65fd48fde73feb2af8f1d71ad32d1a266c673b889d",
+        "midnight": "sha256:7e560f7bf8c49c6a20f94895b97444a2f429060d3dd38850856e4b3b8628afa3",
+        "neutral": "sha256:ae2a95de30769953da5b31b5f392a3d7426a556fa63377291b30e81f5a465a12",
+        "technical": "sha256:0b5995b4f0da8f1d5cbde2756b42d0c209ec3c811765b7162d38f7a792eeeb83"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Longest category Lung cancer risk coefficient fits on one line; none very long."
+          }
+        },
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long names."
+          }
+        },
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Lung cancer risk coefficient wraps to two lines but is not a very long name; nothing needed shortening."
+          }
+        },
+        "midnight": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long names."
+          }
+        },
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long names."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long names."
+          }
+        }
+      }
+    }
+  ],
   "imageDiffs": {
     "clinical": {
       "judgedHash": "sha256:37d15ffd2bd7aba7d63d2f3d10dfe12035bba7eedf006ac23fed40fcd4f3a221",

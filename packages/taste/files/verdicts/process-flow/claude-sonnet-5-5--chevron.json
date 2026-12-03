@@ -7,7 +7,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:8b65e03ee1320fc3ad9d5da1d06ffca90f83d8f37c58a46db153ad8f63b9bfd1",
+    "consulting": "sha256:379011f1366e51aff0df1c1f076c8c041af10c1f7e68dc235157e03c2af18515",
+    "editorial": "sha256:76b9a84bdab0c2ee8dbfb5714d7b910866ac574e60c2667eac993b26d7050e29",
+    "midnight": "sha256:efdbe0aeafcd1378f46c4870357d49823123ae164eb70841a483e80e14c4c000",
+    "neutral": "sha256:aed58c98dd42d980f5709dbe0e8fdbf02a20a17d2093b009380883e1a00f24aa",
+    "technical": "sha256:254782b0aaba887b23a9a5acce1eaaa3bea936325fa206b78581e1fd765c1d25"
+  },
   "answers": {
     "clinical": {
       "process-step-count": {
@@ -64,10 +72,6 @@
         "answer": "yes",
         "evidence": "Run tests is the vivid blue chevron; completed steps in pale periwinkle; pending steps light grey with dark legible text"
       },
-      "process-link-key": {
-        "answer": "n/a",
-        "evidence": "One link style only"
-      },
       "process-shared-row": {
         "answer": "yes",
         "evidence": "Five chevrons on one row at equal height, abutting"
@@ -75,6 +79,10 @@
       "process-detail-column": {
         "answer": "yes",
         "evidence": "Details sit under their own chevrons within width"
+      },
+      "process-link-key": {
+        "answer": "yes",
+        "evidence": "The five periwinkle, blue and grey chevrons abut each other with one identical arrow-point shape; no connector lines of mixed styles exist to explain."
       }
     },
     "editorial": {
@@ -98,10 +106,6 @@
         "answer": "yes",
         "evidence": "Run tests is the rust chevron with white text; completed steps salmon; pending steps pale beige with dark legible text"
       },
-      "process-link-key": {
-        "answer": "n/a",
-        "evidence": "One link style only"
-      },
       "process-shared-row": {
         "answer": "yes",
         "evidence": "Five chevrons on one row at equal height"
@@ -109,6 +113,10 @@
       "process-detail-column": {
         "answer": "yes",
         "evidence": "Details sit under their own chevrons; Draw water at each outlet ends at about x=431, inside its step"
+      },
+      "process-link-key": {
+        "answer": "n/a",
+        "evidence": "Five chevrons (Collect samples to Release report) in salmon, rust and beige carry their own direction; there are no separate link arrows or varying line styles, so no key is needed."
       }
     },
     "midnight": {
@@ -132,10 +140,6 @@
         "answer": "yes",
         "evidence": "Run tests is the bright blue chevron; completed steps mid navy-blue; pending steps dark navy yet with white legible text"
       },
-      "process-link-key": {
-        "answer": "n/a",
-        "evidence": "One link style only"
-      },
       "process-shared-row": {
         "answer": "yes",
         "evidence": "Five chevrons on one row at equal height, abutting"
@@ -143,6 +147,10 @@
       "process-detail-column": {
         "answer": "yes",
         "evidence": "Details sit under their own chevrons within width"
+      },
+      "process-link-key": {
+        "answer": "n/a",
+        "evidence": "No more than one link style: five chevron shapes, with Run tests highlighted in bright blue, carry the sequence, with no separate connector lines or arrows between them."
       }
     },
     "neutral": {
@@ -166,10 +174,6 @@
         "answer": "yes",
         "evidence": "Run tests is the strong blue chevron; earlier steps lavender; later steps very pale grey with dark legible text"
       },
-      "process-link-key": {
-        "answer": "n/a",
-        "evidence": "One link style only"
-      },
       "process-shared-row": {
         "answer": "yes",
         "evidence": "Five chevrons on one row at equal height"
@@ -177,6 +181,10 @@
       "process-detail-column": {
         "answer": "yes",
         "evidence": "Details sit under their own chevrons within width"
+      },
+      "process-link-key": {
+        "answer": "yes",
+        "evidence": "Sequence is carried by identical chevron arrowheads on the periwinkle, blue and light grey steps; there are no lines or alternative arrow styles to key."
       }
     },
     "technical": {
@@ -200,10 +208,6 @@
         "answer": "yes",
         "evidence": "Run tests is the deep blue chevron; earlier steps steel blue; later steps pale with dark legible text"
       },
-      "process-link-key": {
-        "answer": "n/a",
-        "evidence": "One link style only"
-      },
       "process-shared-row": {
         "answer": "yes",
         "evidence": "Five chevrons on one row at equal height"
@@ -214,14 +218,106 @@
       }
     }
   },
-  "images": {
-    "clinical": "sha256:8b65e03ee1320fc3ad9d5da1d06ffca90f83d8f37c58a46db153ad8f63b9bfd1",
-    "consulting": "sha256:379011f1366e51aff0df1c1f076c8c041af10c1f7e68dc235157e03c2af18515",
-    "editorial": "sha256:76b9a84bdab0c2ee8dbfb5714d7b910866ac574e60c2667eac993b26d7050e29",
-    "midnight": "sha256:efdbe0aeafcd1378f46c4870357d49823123ae164eb70841a483e80e14c4c000",
-    "neutral": "sha256:aed58c98dd42d980f5709dbe0e8fdbf02a20a17d2093b009380883e1a00f24aa",
-    "technical": "sha256:254782b0aaba887b23a9a5acce1eaaa3bea936325fa206b78581e1fd765c1d25"
-  },
+  "history": [
+    {
+      "definition": "sha256:8e234d074cafd86f6db74b07b06007bced4eeb745d657ca175f37a2d93c0d5ae",
+      "checklist": "sha256:f546140ffd5e6f85ed31a69faf54023feee043515444b90cfd7b0a4b1b5cc78a",
+      "images": {
+        "clinical": "sha256:8b65e03ee1320fc3ad9d5da1d06ffca90f83d8f37c58a46db153ad8f63b9bfd1",
+        "consulting": "sha256:379011f1366e51aff0df1c1f076c8c041af10c1f7e68dc235157e03c2af18515",
+        "editorial": "sha256:76b9a84bdab0c2ee8dbfb5714d7b910866ac574e60c2667eac993b26d7050e29",
+        "midnight": "sha256:efdbe0aeafcd1378f46c4870357d49823123ae164eb70841a483e80e14c4c000",
+        "neutral": "sha256:aed58c98dd42d980f5709dbe0e8fdbf02a20a17d2093b009380883e1a00f24aa",
+        "technical": "sha256:254782b0aaba887b23a9a5acce1eaaa3bea936325fa206b78581e1fd765c1d25"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "technical": {
+          "process-link-key": {
+            "answer": "n/a",
+            "evidence": "One link style only"
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "technical",
+          "rule": "process-link-key",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:8e234d074cafd86f6db74b07b06007bced4eeb745d657ca175f37a2d93c0d5ae",
+      "checklist": "sha256:f546140ffd5e6f85ed31a69faf54023feee043515444b90cfd7b0a4b1b5cc78a",
+      "images": {
+        "clinical": "sha256:8b65e03ee1320fc3ad9d5da1d06ffca90f83d8f37c58a46db153ad8f63b9bfd1",
+        "consulting": "sha256:379011f1366e51aff0df1c1f076c8c041af10c1f7e68dc235157e03c2af18515",
+        "editorial": "sha256:76b9a84bdab0c2ee8dbfb5714d7b910866ac574e60c2667eac993b26d7050e29",
+        "midnight": "sha256:efdbe0aeafcd1378f46c4870357d49823123ae164eb70841a483e80e14c4c000",
+        "neutral": "sha256:aed58c98dd42d980f5709dbe0e8fdbf02a20a17d2093b009380883e1a00f24aa",
+        "technical": "sha256:254782b0aaba887b23a9a5acce1eaaa3bea936325fa206b78581e1fd765c1d25"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "consulting": {
+          "process-link-key": {
+            "answer": "n/a",
+            "evidence": "One link style only"
+          }
+        },
+        "neutral": {
+          "process-link-key": {
+            "answer": "n/a",
+            "evidence": "One link style only"
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:8e234d074cafd86f6db74b07b06007bced4eeb745d657ca175f37a2d93c0d5ae",
+      "checklist": "sha256:f546140ffd5e6f85ed31a69faf54023feee043515444b90cfd7b0a4b1b5cc78a",
+      "images": {
+        "clinical": "sha256:8b65e03ee1320fc3ad9d5da1d06ffca90f83d8f37c58a46db153ad8f63b9bfd1",
+        "consulting": "sha256:379011f1366e51aff0df1c1f076c8c041af10c1f7e68dc235157e03c2af18515",
+        "editorial": "sha256:76b9a84bdab0c2ee8dbfb5714d7b910866ac574e60c2667eac993b26d7050e29",
+        "midnight": "sha256:efdbe0aeafcd1378f46c4870357d49823123ae164eb70841a483e80e14c4c000",
+        "neutral": "sha256:aed58c98dd42d980f5709dbe0e8fdbf02a20a17d2093b009380883e1a00f24aa",
+        "technical": "sha256:254782b0aaba887b23a9a5acce1eaaa3bea936325fa206b78581e1fd765c1d25"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "process-link-key": {
+            "answer": "n/a",
+            "evidence": "One link style only"
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:8e234d074cafd86f6db74b07b06007bced4eeb745d657ca175f37a2d93c0d5ae",
+      "checklist": "sha256:f546140ffd5e6f85ed31a69faf54023feee043515444b90cfd7b0a4b1b5cc78a",
+      "images": {
+        "clinical": "sha256:8b65e03ee1320fc3ad9d5da1d06ffca90f83d8f37c58a46db153ad8f63b9bfd1",
+        "consulting": "sha256:379011f1366e51aff0df1c1f076c8c041af10c1f7e68dc235157e03c2af18515",
+        "editorial": "sha256:76b9a84bdab0c2ee8dbfb5714d7b910866ac574e60c2667eac993b26d7050e29",
+        "midnight": "sha256:efdbe0aeafcd1378f46c4870357d49823123ae164eb70841a483e80e14c4c000",
+        "neutral": "sha256:aed58c98dd42d980f5709dbe0e8fdbf02a20a17d2093b009380883e1a00f24aa",
+        "technical": "sha256:254782b0aaba887b23a9a5acce1eaaa3bea936325fa206b78581e1fd765c1d25"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "process-link-key": {
+            "answer": "n/a",
+            "evidence": "One link style only"
+          }
+        }
+      }
+    }
+  ],
   "imageDiffs": {
     "clinical": {
       "judgedHash": "sha256:8b65e03ee1320fc3ad9d5da1d06ffca90f83d8f37c58a46db153ad8f63b9bfd1",

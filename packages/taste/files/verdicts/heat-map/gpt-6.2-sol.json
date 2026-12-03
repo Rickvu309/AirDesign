@@ -53,14 +53,6 @@
         "answer": "yes",
         "evidence": "All age, region and scale labels are horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Region names and age-band labels are short."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The marks are heat-map cells."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The dark row and column labels sit against white."
@@ -138,14 +130,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "The column and row labels read horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category appears."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels sit beside horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -225,14 +209,6 @@
         "answer": "yes",
         "evidence": "Age bands and regions are on horizontal baselines."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "South West and 75 and over are already short."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars in the grid."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The dark region and age labels sit directly on cream."
@@ -275,10 +251,6 @@
         "answer": "yes",
         "evidence": "Both 70% cells use the same bright blue despite their different positions."
       },
-      "heat-midpoint": {
-        "answer": "n/a",
-        "evidence": "The blue key increases in lightness without a neutral middle."
-      },
       "heat-values-readable": {
         "answer": "yes",
         "evidence": "The grid has an exact percentage in each cell."
@@ -290,10 +262,6 @@
       "heat-totals-apart": {
         "answer": "yes",
         "evidence": "The Overall amounts are bold on the unfilled navy canvas."
-      },
-      "heat-focus": {
-        "answer": "n/a",
-        "evidence": "No particular rows or columns are picked out by the headline."
       },
       "heat-size-limit": {
         "answer": "yes",
@@ -447,10 +415,6 @@
         "answer": "yes",
         "evidence": "The key covers all rows and the 70% cells match each other."
       },
-      "heat-midpoint": {
-        "answer": "n/a",
-        "evidence": "The slate-blue ramp is sequential."
-      },
       "heat-values-readable": {
         "answer": "yes",
         "evidence": "Numbers are printed in all regional and Overall cells."
@@ -482,10 +446,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All grid and key labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No age band or region name is very long."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -576,5 +536,153 @@
       "percentOverDelta": 0.00009645061728395061,
       "maxChannelDelta": 13
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:3f812cb260f4100dac5f959ec32e3548b9fe838883f09100b692469892e73082",
+      "checklist": "sha256:30c79ac40552d24c05e195f72c9247f4eb0e802666245ec8b0cf36f288a9d6dd",
+      "images": {
+        "clinical": "sha256:1c7a3fbc4a7eff9155237b927e2e7b288c9e487ab6ee3594ceab9fa6b1e40e89",
+        "consulting": "sha256:01e91cb2d8ae894889b8538b1fb4a653ad6231d436c958fc315158b76fcba05f",
+        "editorial": "sha256:9a6a298986fa6492a101865e78cf85a35eefc7e3b8535faab6ed5f29421d8571",
+        "midnight": "sha256:72b18b1be625eea90ab4a35609452468f248377a4e44e1d46dc6f16a27814746",
+        "neutral": "sha256:079efe0044714af32c4fe3bed81e19d5cf01394e1e350b85a63e154c911fde28",
+        "technical": "sha256:8d536404b53306ebf25164a24bb8797f1c3b452d4301c4e551d7a8d0353c15e0"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "heat-midpoint": {
+            "answer": "n/a",
+            "evidence": "The blue key increases in lightness without a neutral middle."
+          }
+        },
+        "technical": {
+          "heat-midpoint": {
+            "answer": "n/a",
+            "evidence": "The slate-blue ramp is sequential."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No age band or region name is very long."
+          }
+        },
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Region names and age-band labels are short."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The marks are heat-map cells."
+          }
+        },
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category appears."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels sit beside horizontal bars."
+          }
+        },
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "South West and 75 and over are already short."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars in the grid."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
+          "rule": "heat-midpoint",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "heat-midpoint",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:3f812cb260f4100dac5f959ec32e3548b9fe838883f09100b692469892e73082",
+      "checklist": "sha256:30c79ac40552d24c05e195f72c9247f4eb0e802666245ec8b0cf36f288a9d6dd",
+      "images": {
+        "clinical": "sha256:1c7a3fbc4a7eff9155237b927e2e7b288c9e487ab6ee3594ceab9fa6b1e40e89",
+        "consulting": "sha256:01e91cb2d8ae894889b8538b1fb4a653ad6231d436c958fc315158b76fcba05f",
+        "editorial": "sha256:9a6a298986fa6492a101865e78cf85a35eefc7e3b8535faab6ed5f29421d8571",
+        "midnight": "sha256:72b18b1be625eea90ab4a35609452468f248377a4e44e1d46dc6f16a27814746",
+        "neutral": "sha256:079efe0044714af32c4fe3bed81e19d5cf01394e1e350b85a63e154c911fde28",
+        "technical": "sha256:8d536404b53306ebf25164a24bb8797f1c3b452d4301c4e551d7a8d0353c15e0"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "heat-focus": {
+            "answer": "n/a",
+            "evidence": "No particular rows or columns are picked out by the headline."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
+          "rule": "heat-focus",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    }
+  ]
 }

@@ -45,10 +45,6 @@
         "answer": "n/a",
         "evidence": "All offering names fit in the legend, including Cadillac Lyriq 19 kW and Chevrolet Equinox EV."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The marks are numbered scatter points."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The scale and legend use dark text on white and the marker numbers are white on dark discs."
@@ -305,10 +301,6 @@
         "answer": "yes",
         "evidence": "The footer names U.S. EPA and DOE and their 2025 Fuel Economy Guide data."
       },
-      "positioning-map-05": {
-        "answer": "n/a",
-        "evidence": "The six numbered markers are separated and no point is shared."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "The Offerings key matches each marker number to a model, and both axes are named."
@@ -324,10 +316,6 @@
       "label-long-category": {
         "answer": "n/a",
         "evidence": "All six names are fully visible within the key at their printed lengths."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The exhibit uses numbered dots as marks."
       },
       "label-contrast": {
         "answer": "yes",
@@ -375,10 +363,6 @@
         "answer": "yes",
         "evidence": "The source cites measured vehicle data from the U.S. EPA and DOE's 2025 Fuel Economy Guide."
       },
-      "positioning-map-05": {
-        "answer": "n/a",
-        "evidence": "No two numbered dots share a center or overlap."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "The six numbers correspond to the Offerings key and both axes carry explicit captions."
@@ -394,10 +378,6 @@
       "label-long-category": {
         "answer": "n/a",
         "evidence": "All labels, including the full Chevrolet Equinox EV name, fit on single lines."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The scatterplot has circles and no horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -740,6 +720,79 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:dc3064a7dbd23aedd1d7b13b7291741c2c76df3566302bad5d5668e3e4c75ea8",
+      "checklist": "sha256:f02c329bb30c20657932a28d7092b61de8254f12e3e76990d21d321fd8e89522",
+      "images": {
+        "clinical": "sha256:ef0bcf55b4ee33d0f57e6128491741f935835af8aa7c0d6b374167b9fa54a360",
+        "consulting": "sha256:0bac9fad8ffd950301691f7a0d2c6da415e0e4f5a7f593fb1d137221319e1ba1",
+        "editorial": "sha256:1206feac8728aea4466aced1a8f33da0bba131167683500e2d78cc835fb0b048",
+        "midnight": "sha256:23c41cb2ff4a816d96ee9ae99405fdd25b1569ae0c5fe0ae6fd3d11f97189d36",
+        "neutral": "sha256:17e512a6729f7ba89eabf24fba267a1d36aefc6bcdb587672b7104f56fc26cee",
+        "technical": "sha256:7a01a987654e638bf5f6f280b844603943315e0bfa43c52f80ca82c5d7285f43"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "neutral": {
+          "positioning-map-05": {
+            "answer": "n/a",
+            "evidence": "The six numbered markers are separated and no point is shared."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The exhibit uses numbered dots as marks."
+          }
+        },
+        "technical": {
+          "positioning-map-05": {
+            "answer": "n/a",
+            "evidence": "No two numbered dots share a center or overlap."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The scatterplot has circles and no horizontal bars."
+          }
+        },
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The marks are numbered scatter points."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "neutral",
+          "rule": "positioning-map-05",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "positioning-map-05",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

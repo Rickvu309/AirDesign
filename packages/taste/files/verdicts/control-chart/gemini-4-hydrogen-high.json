@@ -1,0 +1,96 @@
+{
+  "block": "control-chart",
+  "definition": "sha256:2237028abdeaef11f96a89dc3d8abbf7578ebe7122418556ee2c6df02911f819",
+  "checklist": "sha256:f8ffd2ba8e64d61b8ca3e73409fcb298cadae4b2f47221394f6e34e35df9764a",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:a8bc0216312c39610bcc5c2aef190bdca10819f6af45b63fc2ac76a026f4b1a8",
+    "consulting": "sha256:779c31e3d099aa42bcd33f99f5bc420179cc2e90a6b89929b563e33174f0b5a6",
+    "editorial": "sha256:0235c9aa014d6bad9c25d71664b1f268069ddfee2db9ab79e5a56b1fe536cb93",
+    "midnight": "sha256:6d039ecb78d32675cc6f05efc77f66471730b64414adea3cd90f42ecd82d7807",
+    "neutral": "sha256:3bf6219162968e6bfe0dc96393d4e342d9188bd4c5d662440dfea56bb4186c3e",
+    "technical": "sha256:e45babc9d5c0149ac66f63fd0dec09e9bb85aae494d7bdea2a9cb378cad7d58c"
+  },
+  "answers": {
+    "clinical": {
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Clinical week labels W1–W12 and right-hand limit names read cleanly without clipping."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: the clinical SPC chart plots weekly points W1–W12 with horizontal limit lines and no bars."
+      }
+    },
+    "consulting": {
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Consulting x-axis ticks W1–W12 and two-line limit labels sit cleanly beside the plot."
+      },
+      "control-chart-limits": {
+        "answer": "n/a",
+        "evidence": "Only with warning limits: the consulting SPC chart draws only 3-sigma Upper control limit, Centre line, and Lower control limit, with no warning limits."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: this is a weekly W1–W12 line control chart with no horizontal bars."
+      }
+    },
+    "editorial": {
+      "control-chart-limits": {
+        "answer": "yes",
+        "evidence": "Editorial terracotta control chart on cream labels solid Upper/Lower control limits and the dotted Centre line on the right, with only 3-sigma limits drawn."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Editorial week codes W1–W12 and right-margin labels fit completely without truncation."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: the terracotta line on cream tracks weekly median wait times across W1–W12 with no horizontal bars."
+      }
+    },
+    "midnight": {
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Midnight light-gray labels W1–W12 and white right-hand limit labels remain crisp and unclipped."
+      },
+      "control-chart-limits": {
+        "answer": "n/a",
+        "evidence": "Only with warning limits: on dark navy, only Upper control limit, Centre line, and Lower control limit are plotted (3-sigma limits, no warning limits)."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: the midnight SPC chart uses a connected dot-line series over W1–W12 rather than horizontal bars."
+      }
+    },
+    "neutral": {
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Neutral week labels W1–W12 and right-side limit labels fit with clean whitespace."
+      },
+      "control-chart-limits": {
+        "answer": "n/a",
+        "evidence": "Only with warning limits: only one pair of 3-sigma control limits (Upper and Lower) and the dotted Centre line appear, with no warning limits."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: the neutral control chart plots weekly wait-time points along a line, with no horizontal bars."
+      }
+    },
+    "technical": {
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Technical labels W1–W12 and right-margin limit names stay crisp and unshortened."
+      },
+      "control-chart-limits": {
+        "answer": "n/a",
+        "evidence": "Only with warning limits: the cool-grey technical chart displays only Upper control limit, Centre line, and Lower control limit (no warning limits)."
+      }
+    }
+  }
+}

@@ -25,10 +25,6 @@
         "answer": "n/a",
         "evidence": "All five bubble outlines are separated."
       },
-      "bubble-map-secondary": {
-        "answer": "n/a",
-        "evidence": "All bubbles are blue and only size encodes volume."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "The Bristol label leads directly to the Bristol bubble."
@@ -41,14 +37,6 @@
         "answer": "yes",
         "evidence": "All city names read left to right."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The longest names, Glasgow and London, are short."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The marks are circles."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark city names contrast against white."
@@ -56,10 +44,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "City names are direct, and the separate key explains how to read size."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "Nothing is stacked."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -111,10 +95,6 @@
         "answer": "yes",
         "evidence": "The map and title connect the concentration to Hull and London in the east."
       },
-      "bubble-map-overlap": {
-        "answer": "n/a",
-        "evidence": "None of the five bubbles touches another."
-      },
       "bubble-map-secondary": {
         "answer": "n/a",
         "evidence": "One hue is shared by all bubbles."
@@ -134,10 +114,6 @@
       "label-long-category": {
         "answer": "n/a",
         "evidence": "All five place labels are short city names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no bars beside the place names."
       },
       "label-contrast": {
         "answer": "yes",
@@ -201,10 +177,6 @@
         "answer": "yes",
         "evidence": "The finding concerns how much goes through the two eastern hubs."
       },
-      "bubble-map-overlap": {
-        "answer": "n/a",
-        "evidence": "The five terracotta marks do not overlap."
-      },
       "bubble-map-secondary": {
         "answer": "n/a",
         "evidence": "Terracotta is used for every circle."
@@ -225,10 +197,6 @@
         "answer": "n/a",
         "evidence": "City names fit comfortably on one short line."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The lines are leaders for bubbles."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark label text stands out against cream."
@@ -236,10 +204,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "Direct city labels identify the sites and the size key supplies the magnitude scale."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacked marks are present."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -327,10 +291,6 @@
         "answer": "yes",
         "evidence": "The key explains size rather than repeating the direct city labels."
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "There are no stack categories."
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The navy space around the key has no border."
@@ -381,10 +341,6 @@
         "answer": "yes",
         "evidence": "The finding names Hull and London as the eastern concentration."
       },
-      "bubble-map-overlap": {
-        "answer": "n/a",
-        "evidence": "The nearest pair, Bristol and London, is separated."
-      },
       "bubble-map-secondary": {
         "answer": "n/a",
         "evidence": "The lavender-blue bubbles differ only in size."
@@ -404,10 +360,6 @@
       "label-long-category": {
         "answer": "n/a",
         "evidence": "The labels run from Hull to the short name Glasgow."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The map plots circles with leaders."
       },
       "label-contrast": {
         "answer": "yes",
@@ -475,10 +427,6 @@
         "answer": "n/a",
         "evidence": "The on-map circles have gaps between them."
       },
-      "bubble-map-secondary": {
-        "answer": "n/a",
-        "evidence": "The bubble fill hue is constant."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Belfast is linked to the Northern Ireland circle."
@@ -490,10 +438,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All city names and key entries are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No site uses a lengthy category name."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -600,5 +544,216 @@
       "percentOverDelta": 0,
       "maxChannelDelta": 0
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:6e8e37b53e43ec5315260f8bb4865178989e2fd63dd0bc4b2847a766ff759365",
+      "checklist": "sha256:cd7ea448541ef8063315485690c5b4c10d80f47d7a46723fe06bcc624d8e2df8",
+      "images": {
+        "clinical": "sha256:6bec4fd894c42e2caff4c373fc0969e1518d1c2adf663dab34cd9097cf024e26",
+        "consulting": "sha256:5917d6e9d0b98a2deff5f13f164f7542a5910154c75748601b7818b46c26f6e8",
+        "editorial": "sha256:e32854fb19ef40ff3078b9d069462344196acdc2b3fbeefb6c37137ce9c025bb",
+        "midnight": "sha256:9902e47909a3d53bac6df2ecc6d6b2f2baa3f1649dc36e35734d023572ea6f55",
+        "neutral": "sha256:b989edcd7183a5b978cda5f490c17d04d2d59575b03201cd3a4a1dff5a77ef25",
+        "technical": "sha256:f468e82d15a7649bb97fc9472778e5db8d953e1d0e061b04a94833e0ad04e255"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "bubble-map-overlap": {
+            "answer": "n/a",
+            "evidence": "None of the five bubbles touches another."
+          }
+        },
+        "clinical": {
+          "bubble-map-secondary": {
+            "answer": "n/a",
+            "evidence": "All bubbles are blue and only size encodes volume."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "bubble-map-overlap",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "bubble-map-secondary",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:6e8e37b53e43ec5315260f8bb4865178989e2fd63dd0bc4b2847a766ff759365",
+      "checklist": "sha256:cd7ea448541ef8063315485690c5b4c10d80f47d7a46723fe06bcc624d8e2df8",
+      "images": {
+        "clinical": "sha256:6bec4fd894c42e2caff4c373fc0969e1518d1c2adf663dab34cd9097cf024e26",
+        "consulting": "sha256:5917d6e9d0b98a2deff5f13f164f7542a5910154c75748601b7818b46c26f6e8",
+        "editorial": "sha256:e32854fb19ef40ff3078b9d069462344196acdc2b3fbeefb6c37137ce9c025bb",
+        "midnight": "sha256:9902e47909a3d53bac6df2ecc6d6b2f2baa3f1649dc36e35734d023572ea6f55",
+        "neutral": "sha256:b989edcd7183a5b978cda5f490c17d04d2d59575b03201cd3a4a1dff5a77ef25",
+        "technical": "sha256:f468e82d15a7649bb97fc9472778e5db8d953e1d0e061b04a94833e0ad04e255"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "bubble-map-overlap": {
+            "answer": "n/a",
+            "evidence": "The five terracotta marks do not overlap."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The lines are leaders for bubbles."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked marks are present."
+          }
+        },
+        "technical": {
+          "bubble-map-secondary": {
+            "answer": "n/a",
+            "evidence": "The bubble fill hue is constant."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No site uses a lengthy category name."
+          }
+        },
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The longest names, Glasgow and London, are short."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The marks are circles."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "Nothing is stacked."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no bars beside the place names."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The map plots circles with leaders."
+          }
+        },
+        "midnight": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "There are no stack categories."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "bubble-map-overlap",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "bubble-map-secondary",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:6e8e37b53e43ec5315260f8bb4865178989e2fd63dd0bc4b2847a766ff759365",
+      "checklist": "sha256:cd7ea448541ef8063315485690c5b4c10d80f47d7a46723fe06bcc624d8e2df8",
+      "images": {
+        "clinical": "sha256:6bec4fd894c42e2caff4c373fc0969e1518d1c2adf663dab34cd9097cf024e26",
+        "consulting": "sha256:5917d6e9d0b98a2deff5f13f164f7542a5910154c75748601b7818b46c26f6e8",
+        "editorial": "sha256:e32854fb19ef40ff3078b9d069462344196acdc2b3fbeefb6c37137ce9c025bb",
+        "midnight": "sha256:9902e47909a3d53bac6df2ecc6d6b2f2baa3f1649dc36e35734d023572ea6f55",
+        "neutral": "sha256:b989edcd7183a5b978cda5f490c17d04d2d59575b03201cd3a4a1dff5a77ef25",
+        "technical": "sha256:f468e82d15a7649bb97fc9472778e5db8d953e1d0e061b04a94833e0ad04e255"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "neutral": {
+          "bubble-map-overlap": {
+            "answer": "n/a",
+            "evidence": "The nearest pair, Bristol and London, is separated."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "neutral",
+          "rule": "bubble-map-overlap",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    }
+  ]
 }

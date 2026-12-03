@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:28c3765829bb5cb561533b044a09f9bc8ac3de40336d221c7d4bd881c0f11794",
+    "consulting": "sha256:f0e123c9b98f8c9d6e41292bee9a37c2e84f61a5adeb93dc17c0d71c6d36e505",
+    "editorial": "sha256:8bb68592c13f035b4b50c61653d39b5252d6ba9e249217ff2699f670553a4f3b",
+    "midnight": "sha256:7d783ca35ce60b4748dec5fbca849e66e72a298d7faa938ebbe34d3d0d88cf20",
+    "neutral": "sha256:599d527a282a5c4bb5d6ac36abd756855994a4ec178987b87ca58865d95d7809",
+    "technical": "sha256:b631f22c51bd31a5c2a7ed16f8d0b2fcb432269207d2d609421dacbaf51accb6"
+  },
   "answers": {
     "clinical": {
       "icon-grid-labelled": {
@@ -59,13 +67,13 @@
         "answer": "yes",
         "evidence": "Six columns evenly spaced from x=120 to x=1527, with icon, title and description at the same heights in every column (descriptions start at y=574)."
       },
-      "icon-grid-short": {
-        "answer": "yes",
-        "evidence": "Labels are at most 5 words and every description is a single sentence."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Very dark navy headline and labels on white; mid-grey descriptions look about 5.5:1 or better, enough for AA."
+      },
+      "icon-grid-short": {
+        "answer": "yes",
+        "evidence": "Six bold labels run 3 to 5 words ('Check the box is ready' is the longest at 5), each over a single-sentence description such as 'Pick a 30-minute window up to two days ahead.'"
       }
     },
     "editorial": {
@@ -89,13 +97,13 @@
         "answer": "yes",
         "evidence": "Columns sit at an even pitch (x=120, 401, 683, 964, 1245, 1527); icon, title and description start at the same y in each (descriptions at y=572), though column 4 runs one line longer."
       },
-      "icon-grid-short": {
-        "answer": "yes",
-        "evidence": "No label exceeds 5 words; each description is one sentence."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black headline and labels on cream; warm-grey descriptions look about 5:1 against the cream, enough for AA."
+      },
+      "icon-grid-short": {
+        "answer": "yes",
+        "evidence": "Labels on the cream slide are 3 to 5 words ('Book a gate slot', 'Check the box is ready'), and every description is one sentence; 'Upload them once; the gate reads them on arrival.' is one sentence joined by a semicolon."
       }
     },
     "midnight": {
@@ -149,13 +157,13 @@
         "answer": "yes",
         "evidence": "Six columns at an even pitch with icon, title and description in the same places (descriptions start at y=565); column 4 is one line longer but aligned."
       },
-      "icon-grid-short": {
-        "answer": "yes",
-        "evidence": "Longest label is 5 words ('Check the box is ready'); each description is one sentence."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black headline and labels on white; mid-grey descriptions look about 5.5:1, enough for AA."
+      },
+      "icon-grid-short": {
+        "answer": "yes",
+        "evidence": "All six labels stay at or under 5 words ('See the live queue', 'Get delay alerts'), each with one short sentence beneath, none running to a second sentence."
       }
     },
     "technical": {
@@ -187,58 +195,6 @@
         "answer": "yes",
         "evidence": "Dark navy headline and labels and slate descriptions (about 7:1) on a near-white blue-tinted background."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:28c3765829bb5cb561533b044a09f9bc8ac3de40336d221c7d4bd881c0f11794",
-    "consulting": "sha256:f0e123c9b98f8c9d6e41292bee9a37c2e84f61a5adeb93dc17c0d71c6d36e505",
-    "editorial": "sha256:8bb68592c13f035b4b50c61653d39b5252d6ba9e249217ff2699f670553a4f3b",
-    "midnight": "sha256:7d783ca35ce60b4748dec5fbca849e66e72a298d7faa938ebbe34d3d0d88cf20",
-    "neutral": "sha256:599d527a282a5c4bb5d6ac36abd756855994a4ec178987b87ca58865d95d7809",
-    "technical": "sha256:b631f22c51bd31a5c2a7ed16f8d0b2fcb432269207d2d609421dacbaf51accb6"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:28c3765829bb5cb561533b044a09f9bc8ac3de40336d221c7d4bd881c0f11794",
-      "freshHash": "sha256:28c3765829bb5cb561533b044a09f9bc8ac3de40336d221c7d4bd881c0f11794",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:f0e123c9b98f8c9d6e41292bee9a37c2e84f61a5adeb93dc17c0d71c6d36e505",
-      "freshHash": "sha256:f0e123c9b98f8c9d6e41292bee9a37c2e84f61a5adeb93dc17c0d71c6d36e505",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:8bb68592c13f035b4b50c61653d39b5252d6ba9e249217ff2699f670553a4f3b",
-      "freshHash": "sha256:8bb68592c13f035b4b50c61653d39b5252d6ba9e249217ff2699f670553a4f3b",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:7d783ca35ce60b4748dec5fbca849e66e72a298d7faa938ebbe34d3d0d88cf20",
-      "freshHash": "sha256:7d783ca35ce60b4748dec5fbca849e66e72a298d7faa938ebbe34d3d0d88cf20",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:599d527a282a5c4bb5d6ac36abd756855994a4ec178987b87ca58865d95d7809",
-      "freshHash": "sha256:599d527a282a5c4bb5d6ac36abd756855994a4ec178987b87ca58865d95d7809",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:b631f22c51bd31a5c2a7ed16f8d0b2fcb432269207d2d609421dacbaf51accb6",
-      "freshHash": "sha256:b631f22c51bd31a5c2a7ed16f8d0b2fcb432269207d2d609421dacbaf51accb6",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -428,6 +384,106 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:210559a723ee709c12ed91ac6d2faa37740c98179808cb2d37c00d968699b28e",
+      "checklist": "sha256:aeb2019a7ef277f1a38e8e27a515364e43480a0134521d24d96523c71ea1f897",
+      "images": {
+        "clinical": "sha256:28c3765829bb5cb561533b044a09f9bc8ac3de40336d221c7d4bd881c0f11794",
+        "consulting": "sha256:f0e123c9b98f8c9d6e41292bee9a37c2e84f61a5adeb93dc17c0d71c6d36e505",
+        "editorial": "sha256:8bb68592c13f035b4b50c61653d39b5252d6ba9e249217ff2699f670553a4f3b",
+        "midnight": "sha256:7d783ca35ce60b4748dec5fbca849e66e72a298d7faa938ebbe34d3d0d88cf20",
+        "neutral": "sha256:599d527a282a5c4bb5d6ac36abd756855994a4ec178987b87ca58865d95d7809",
+        "technical": "sha256:b631f22c51bd31a5c2a7ed16f8d0b2fcb432269207d2d609421dacbaf51accb6"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "icon-grid-short": {
+            "answer": "yes",
+            "evidence": "No label exceeds 5 words; each description is one sentence."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "icon-grid-short",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["gpt-6.2-sol", "hy4-flash-free"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:210559a723ee709c12ed91ac6d2faa37740c98179808cb2d37c00d968699b28e",
+      "checklist": "sha256:aeb2019a7ef277f1a38e8e27a515364e43480a0134521d24d96523c71ea1f897",
+      "images": {
+        "clinical": "sha256:28c3765829bb5cb561533b044a09f9bc8ac3de40336d221c7d4bd881c0f11794",
+        "consulting": "sha256:f0e123c9b98f8c9d6e41292bee9a37c2e84f61a5adeb93dc17c0d71c6d36e505",
+        "editorial": "sha256:8bb68592c13f035b4b50c61653d39b5252d6ba9e249217ff2699f670553a4f3b",
+        "midnight": "sha256:7d783ca35ce60b4748dec5fbca849e66e72a298d7faa938ebbe34d3d0d88cf20",
+        "neutral": "sha256:599d527a282a5c4bb5d6ac36abd756855994a4ec178987b87ca58865d95d7809",
+        "technical": "sha256:b631f22c51bd31a5c2a7ed16f8d0b2fcb432269207d2d609421dacbaf51accb6"
+      },
+      "date": "2026-11-30",
+      "answers": {
+        "consulting": {
+          "icon-grid-short": {
+            "answer": "yes",
+            "evidence": "Labels are at most 5 words and every description is a single sentence."
+          }
+        },
+        "neutral": {
+          "icon-grid-short": {
+            "answer": "yes",
+            "evidence": "Longest label is 5 words ('Check the box is ready'); each description is one sentence."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:28c3765829bb5cb561533b044a09f9bc8ac3de40336d221c7d4bd881c0f11794",
+      "freshHash": "sha256:28c3765829bb5cb561533b044a09f9bc8ac3de40336d221c7d4bd881c0f11794",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:f0e123c9b98f8c9d6e41292bee9a37c2e84f61a5adeb93dc17c0d71c6d36e505",
+      "freshHash": "sha256:f0e123c9b98f8c9d6e41292bee9a37c2e84f61a5adeb93dc17c0d71c6d36e505",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:8bb68592c13f035b4b50c61653d39b5252d6ba9e249217ff2699f670553a4f3b",
+      "freshHash": "sha256:8bb68592c13f035b4b50c61653d39b5252d6ba9e249217ff2699f670553a4f3b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:7d783ca35ce60b4748dec5fbca849e66e72a298d7faa938ebbe34d3d0d88cf20",
+      "freshHash": "sha256:7d783ca35ce60b4748dec5fbca849e66e72a298d7faa938ebbe34d3d0d88cf20",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:599d527a282a5c4bb5d6ac36abd756855994a4ec178987b87ca58865d95d7809",
+      "freshHash": "sha256:599d527a282a5c4bb5d6ac36abd756855994a4ec178987b87ca58865d95d7809",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:b631f22c51bd31a5c2a7ed16f8d0b2fcb432269207d2d609421dacbaf51accb6",
+      "freshHash": "sha256:b631f22c51bd31a5c2a7ed16f8d0b2fcb432269207d2d609421dacbaf51accb6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

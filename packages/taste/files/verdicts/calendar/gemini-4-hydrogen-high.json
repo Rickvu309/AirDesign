@@ -1,0 +1,21 @@
+{
+  "block": "calendar",
+  "definition": "sha256:c7627339dd246dbd8c543fccd30ea9343618df8a293bb19d475b7a580d466343",
+  "checklist": "sha256:e4394a292cd3a9d7f32f4c199e83c3609d835be76cd16b493e3fa9ded54528a7",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:448044137dab63ca9db11bee050d33ab9332a560195f37a062b96d2cbcb31c6a"
+  },
+  "answers": {
+    "clinical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The slide shows a September 2027 monthly grid (Mon–Sun) with events inside pale grey day cells and no horizontal bars."
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "block": "terminal-output",
+  "definition": "sha256:0de23691052431019af62bafa32edb3b9977b7bed29c7d95d37a7e1f195c0512",
+  "checklist": "sha256:b0c74acbd5befde1b2e31ab31b5d11dcff209becbc1fab70512b1f529751dbfa",
+  "judge": {
+    "vendor": "tencent",
+    "model": "hy4-flash-free"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "editorial": "sha256:4962da484c44c702344bd74f8ca9b1ffc3e13dd207a2f88cd740ff46401eec24",
+    "technical": "sha256:0b1ea9e33dd5bca9a9d589e6bfa53d5f899df04f6644dc2806fd215820ce9243"
+  },
+  "answers": {
+    "editorial": {
+      "terminal-output-prompt": {
+        "answer": "n/a",
+        "evidence": "No input/output shared panel: the beige strip holds one typed command '$ df --output=source,pcent,target --exclude-type=FILESYSTEM_TYPE', while the 'Filesystem Use% Mounted on' output table is a separate block below two lines of prose."
+      }
+    },
+    "technical": {
+      "terminal-output-prompt": {
+        "answer": "n/a",
+        "evidence": "Condition absent: only one command is typed, '$ df --output=source,pcent,target --exclude-type=FILESYSTEM_TYPE', in its own pale band, separated from the output rows such as '/dev/sda1 90% /' by explanatory text."
+      }
+    }
+  }
+}

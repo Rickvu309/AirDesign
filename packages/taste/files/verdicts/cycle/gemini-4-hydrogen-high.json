@@ -1,0 +1,56 @@
+{
+  "block": "cycle",
+  "definition": "sha256:df552b91604f9405f3f357b034c36546673c4f59e3bf15fc4ba526f3417fa3c0",
+  "checklist": "sha256:0c13e9f0f8bec7957b7ded0b5fe479c4fa9c9bcb02409b7eaef7feb2725c5656",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:776a0adfcdbb50638d517d2e1318c8c13fdf6f1a07ea00a2dc2239e592b841a5",
+    "consulting": "sha256:4140daf83f92418ccb27c8ad84de6005a335b968cccd410f335150a7f5d0b498",
+    "editorial": "sha256:dcd9d485eb2240b93d96184fb4309b994d9d7caf8aaf6f07af7e1e77663de0ea",
+    "midnight": "sha256:cc06dd522672237bc884474af5369a2f53c6b529082f60ffa169bf05b11e425d",
+    "neutral": "sha256:bab6fb1c982878994dfedfccbe9f0cbe0f8e26b8c3920551e9c5b253720d4f86",
+    "technical": "sha256:002b6d2f2acbd0c4dce080b1b5fb558b7569c581a51b931177240b6e6659ad6f"
+  },
+  "answers": {
+    "clinical": {
+      "cycle-colour-key": {
+        "answer": "yes",
+        "evidence": "All four outer step boxes share the same pale cool-grey fill and all four curved arcs share the same solid slate-blue line and arrowhead, while only the centre Growth flywheel hub is shaded sky-blue."
+      }
+    },
+    "consulting": {
+      "cycle-colour-key": {
+        "answer": "yes",
+        "evidence": "All four outer boxes use identical neutral light-grey fills and all four connecting arcs use identical solid dark-grey arrows, with only the central Growth flywheel box highlighted in periwinkle-blue."
+      }
+    },
+    "editorial": {
+      "cycle-colour-key": {
+        "answer": "yes",
+        "evidence": "On the cream background, all four outer nodes share the same warm beige fill and all four arcs share the same solid brown arrow style; only the central Growth flywheel box uses dusty terracotta."
+      }
+    },
+    "midnight": {
+      "cycle-colour-key": {
+        "answer": "yes",
+        "evidence": "On the midnight-navy background, the four perimeter step cards share one dark slate fill and the four curved arrows share one light-slate solid style; only the centre Growth flywheel hub is blue-tinted."
+      }
+    },
+    "neutral": {
+      "cycle-colour-key": {
+        "answer": "yes",
+        "evidence": "All four perimeter step boxes have the same cool off-white fill and all four curved arrows use the same solid charcoal stroke, with only the central Growth flywheel title box tinted soft periwinkle."
+      }
+    },
+    "technical": {
+      "cycle-colour-key": {
+        "answer": "yes",
+        "evidence": "On the pale cool-white slide, all four outer step boxes share an identical ice-grey fill and all four connecting arcs share one solid navy-slate arrow style, while only the centre hub is steel-blue."
+      }
+    }
+  }
+}

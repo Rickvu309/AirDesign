@@ -1,0 +1,53 @@
+{
+  "block": "lesson-plan",
+  "definition": "sha256:d077321e567e9a51430f75c141a8abe3366213ff8b508da4909cfd2a2a7232e3",
+  "checklist": "sha256:35520e5468aee64b9c664cd5b618cf9cf1c608cde7696bd0089dedbfd254e0ce",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:9c0242193efc514e9ca86314e816dbc7dbf8bc3476f0e415402f1e9e35faa8ff",
+    "consulting": "sha256:74d8e3cf0ec32c04c2220afd7351a3355ac04af8143c3747f4d7913bf836089d",
+    "editorial": "sha256:6ec163ca7ea3d2074d911436e5b582566ab7ca0831ab0e94c37b1ccbc602fd43",
+    "midnight": "sha256:f594d303e9220b9ef6b9f6e102f305c75f9aebda8bcbfcd0c6331839e7477559",
+    "neutral": "sha256:6321618827ff8ebf4d6e43bfd155136f107fc56d644f6600c959433ad9f5f2fd"
+  },
+  "answers": {
+    "clinical": {
+      "lesson-plan-session": {
+        "answer": "yes",
+        "evidence": "On white, the five Feedback workshop activities (5, 5, 25, 5, and 5 min) sum to 45 min, fitting exactly inside the 45 min total session length shown."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "A two-column table (Learning activity and Duration) on white lists five timed rows totaling 45 min, with no horizontal bars."
+      }
+    },
+    "consulting": {
+      "lesson-plan-session": {
+        "answer": "yes",
+        "evidence": "On white with grey headers, the five workshop segments (5, 5, 25, 5, and 5 min) total 45 min, matching the 45 min total stated at the foot of the table."
+      }
+    },
+    "editorial": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "On warm cream, five workshop activities and their minute durations form a ruled text table ending at 45 min total, with no horizontal bars."
+      }
+    },
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "On dark navy, the Feedback workshop agenda renders as a two-column duration table with white text and no horizontal bars."
+      }
+    },
+    "neutral": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The white neutral slide shows a plain two-column schedule table from 5 min to 45 min total, with no horizontal bars."
+      }
+    }
+  }
+}

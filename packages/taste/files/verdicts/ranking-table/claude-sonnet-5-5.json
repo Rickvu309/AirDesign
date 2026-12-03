@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:3415bb8b8f500a9c5d53ad61977c0ba30be79bcb7042326a4d774361f5bc56e7",
+    "consulting": "sha256:a0629f06844c867db5a20286f58e1ee0ac348cc906096cf187629fa323dde84f",
+    "editorial": "sha256:948ca3719466d612b16ae8903051e19ce9adf69dd8992020a9ae5b3804fca73e",
+    "midnight": "sha256:ad4ef98641bc62ee9b4453c94d0b5f5e0383e59af1b8acf44fe0118edc200cfb",
+    "neutral": "sha256:9b8aa3908f85cdc92296a363c327bf72aeb47d853c147f4fb200bab4b6b4d489",
+    "technical": "sha256:301dbba6f7ed2d8cfb4bf9ed0596b82fd3db0ec7de893f096d32c009d859d25a"
+  },
   "answers": {
     "clinical": {
       "rt-rank-order": {
@@ -37,10 +45,6 @@
         "answer": "yes",
         "evidence": "Bristol Cabot shows New instead of a change"
       },
-      "rt-uncertainty": {
-        "answer": "n/a",
-        "evidence": "Net sales is a reported figure, not an estimate"
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Store names identify each row"
@@ -48,10 +52,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Plain terms like Store, Rank, Net sales"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars"
       },
       "label-contrast": {
         "answer": "yes",
@@ -68,6 +68,14 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Dark value text on white"
+      },
+      "rt-uncertainty": {
+        "answer": "n/a",
+        "evidence": "No estimated measure in the header: Net sales 2025, £M is recorded sales, and the rows show ranks 1 to 8 with up, down and flat triangle markers."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: this is a plain ranked table of eight stores with rank, net sales and place-change arrows, and no bars are drawn."
       }
     },
     "consulting": {
@@ -99,10 +107,6 @@
         "answer": "yes",
         "evidence": "Bristol Cabot marked New"
       },
-      "rt-uncertainty": {
-        "answer": "n/a",
-        "evidence": "Not an estimate"
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Store names"
@@ -110,10 +114,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Plain terms"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars"
       },
       "label-contrast": {
         "answer": "yes",
@@ -130,6 +130,14 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Black on white"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Rank, store, sales and change columns in a ruled table; no horizontal bars."
+      },
+      "rt-uncertainty": {
+        "answer": "n/a",
+        "evidence": "No estimated measure in the header: Net sales 2025, £M is actual revenue, and the table lists eight stores ranked 1 to 8 with a Places since 2024 column."
       }
     },
     "editorial": {
@@ -161,10 +169,6 @@
         "answer": "yes",
         "evidence": "New against Bristol Cabot"
       },
-      "rt-uncertainty": {
-        "answer": "n/a",
-        "evidence": "Not an estimate"
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Store names"
@@ -172,10 +176,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Plain terms"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars"
       },
       "label-contrast": {
         "answer": "yes",
@@ -192,6 +192,14 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Near-black on cream"
+      },
+      "rt-uncertainty": {
+        "answer": "n/a",
+        "evidence": "The header measure is 'Net sales 2025, £M', a reported accounting total for eight stores (48.2 down to 27.1), not a survey score, rate or index estimate, and the table adds no range or close-rank note."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Cream table with bold ranks, store names and triangle markers; no bars are drawn."
       }
     },
     "midnight": {
@@ -223,10 +231,6 @@
         "answer": "yes",
         "evidence": "New against Bristol Cabot"
       },
-      "rt-uncertainty": {
-        "answer": "n/a",
-        "evidence": "Not an estimate"
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Store names"
@@ -234,10 +238,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Plain terms"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars"
       },
       "label-contrast": {
         "answer": "yes",
@@ -254,6 +254,14 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "White on dark navy"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark ruled table with white text and triangle markers; there are no bars."
+      },
+      "rt-uncertainty": {
+        "answer": "n/a",
+        "evidence": "Dark table ranked by 'Net sales 2025, £M', a reported total instead of an estimated measure, and it adds no range or close-rank note."
       }
     },
     "neutral": {
@@ -285,10 +293,6 @@
         "answer": "yes",
         "evidence": "New against Bristol Cabot"
       },
-      "rt-uncertainty": {
-        "answer": "n/a",
-        "evidence": "Not an estimate"
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Store names"
@@ -296,10 +300,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Plain terms"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars"
       },
       "label-contrast": {
         "answer": "yes",
@@ -316,6 +316,14 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Black on white"
+      },
+      "rt-uncertainty": {
+        "answer": "n/a",
+        "evidence": "The ranked column is 'Net sales 2025, £M', an actual sales figure rather than an estimated measure; the table shows no uncertainty note."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Plain white ranking table with numerals, store names and rank-change triangles; no bars."
       }
     },
     "technical": {
@@ -347,10 +355,6 @@
         "answer": "yes",
         "evidence": "New against Bristol Cabot"
       },
-      "rt-uncertainty": {
-        "answer": "n/a",
-        "evidence": "Not an estimate"
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Store names"
@@ -358,10 +362,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Plain terms"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars"
       },
       "label-contrast": {
         "answer": "yes",
@@ -378,59 +378,15 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Near-black on near-white"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Navy-text table with ruled rows; store names are plain cells and no bars are drawn."
+      },
+      "rt-uncertainty": {
+        "answer": "n/a",
+        "evidence": "No estimated measure in the header: Net sales 2025, £M is a reported figure per store, and the table shows ranks 1 to 8 with place-change arrows."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:3415bb8b8f500a9c5d53ad61977c0ba30be79bcb7042326a4d774361f5bc56e7",
-    "consulting": "sha256:a0629f06844c867db5a20286f58e1ee0ac348cc906096cf187629fa323dde84f",
-    "editorial": "sha256:948ca3719466d612b16ae8903051e19ce9adf69dd8992020a9ae5b3804fca73e",
-    "midnight": "sha256:ad4ef98641bc62ee9b4453c94d0b5f5e0383e59af1b8acf44fe0118edc200cfb",
-    "neutral": "sha256:9b8aa3908f85cdc92296a363c327bf72aeb47d853c147f4fb200bab4b6b4d489",
-    "technical": "sha256:301dbba6f7ed2d8cfb4bf9ed0596b82fd3db0ec7de893f096d32c009d859d25a"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:3415bb8b8f500a9c5d53ad61977c0ba30be79bcb7042326a4d774361f5bc56e7",
-      "freshHash": "sha256:3415bb8b8f500a9c5d53ad61977c0ba30be79bcb7042326a4d774361f5bc56e7",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:a0629f06844c867db5a20286f58e1ee0ac348cc906096cf187629fa323dde84f",
-      "freshHash": "sha256:a0629f06844c867db5a20286f58e1ee0ac348cc906096cf187629fa323dde84f",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:98b324bb018a30fee7f34c1e189c386294f388160a282fdf9f8c31237bc63fc4",
-      "freshHash": "sha256:948ca3719466d612b16ae8903051e19ce9adf69dd8992020a9ae5b3804fca73e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
-    },
-    "midnight": {
-      "judgedHash": "sha256:d64497f6dc278371b46bc735f50fd6cff8db08f914c22fdd7c34ad106a2363ab",
-      "freshHash": "sha256:ad4ef98641bc62ee9b4453c94d0b5f5e0383e59af1b8acf44fe0118edc200cfb",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00014467592592592592,
-      "maxChannelDelta": 13
-    },
-    "neutral": {
-      "judgedHash": "sha256:c667897532bc55189e2d05e2a1d2f75f0a88fe2069f6621c26433b860487a230",
-      "freshHash": "sha256:9b8aa3908f85cdc92296a363c327bf72aeb47d853c147f4fb200bab4b6b4d489",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 8
-    },
-    "technical": {
-      "judgedHash": "sha256:301dbba6f7ed2d8cfb4bf9ed0596b82fd3db0ec7de893f096d32c009d859d25a",
-      "freshHash": "sha256:301dbba6f7ed2d8cfb4bf9ed0596b82fd3db0ec7de893f096d32c009d859d25a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -812,6 +768,180 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:43de92829828f4e00d4b5c4bbff05530e39bb53904c9045af5d3267ad81e889d",
+      "checklist": "sha256:a33e7d2dcf7ae63526b4c01ab5d4ad4a6d2fd29bcbae0ef3ea8c4d24184d5e5f",
+      "images": {
+        "clinical": "sha256:3415bb8b8f500a9c5d53ad61977c0ba30be79bcb7042326a4d774361f5bc56e7",
+        "consulting": "sha256:a0629f06844c867db5a20286f58e1ee0ac348cc906096cf187629fa323dde84f",
+        "editorial": "sha256:948ca3719466d612b16ae8903051e19ce9adf69dd8992020a9ae5b3804fca73e",
+        "midnight": "sha256:ad4ef98641bc62ee9b4453c94d0b5f5e0383e59af1b8acf44fe0118edc200cfb",
+        "neutral": "sha256:9b8aa3908f85cdc92296a363c327bf72aeb47d853c147f4fb200bab4b6b4d489",
+        "technical": "sha256:301dbba6f7ed2d8cfb4bf9ed0596b82fd3db0ec7de893f096d32c009d859d25a"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "editorial": {
+          "rt-uncertainty": {
+            "answer": "n/a",
+            "evidence": "Not an estimate"
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          }
+        },
+        "neutral": {
+          "rt-uncertainty": {
+            "answer": "n/a",
+            "evidence": "Not an estimate"
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:43de92829828f4e00d4b5c4bbff05530e39bb53904c9045af5d3267ad81e889d",
+      "checklist": "sha256:a33e7d2dcf7ae63526b4c01ab5d4ad4a6d2fd29bcbae0ef3ea8c4d24184d5e5f",
+      "images": {
+        "clinical": "sha256:3415bb8b8f500a9c5d53ad61977c0ba30be79bcb7042326a4d774361f5bc56e7",
+        "consulting": "sha256:a0629f06844c867db5a20286f58e1ee0ac348cc906096cf187629fa323dde84f",
+        "editorial": "sha256:948ca3719466d612b16ae8903051e19ce9adf69dd8992020a9ae5b3804fca73e",
+        "midnight": "sha256:ad4ef98641bc62ee9b4453c94d0b5f5e0383e59af1b8acf44fe0118edc200cfb",
+        "neutral": "sha256:9b8aa3908f85cdc92296a363c327bf72aeb47d853c147f4fb200bab4b6b4d489",
+        "technical": "sha256:301dbba6f7ed2d8cfb4bf9ed0596b82fd3db0ec7de893f096d32c009d859d25a"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          }
+        },
+        "midnight": {
+          "rt-uncertainty": {
+            "answer": "n/a",
+            "evidence": "Not an estimate"
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:43de92829828f4e00d4b5c4bbff05530e39bb53904c9045af5d3267ad81e889d",
+      "checklist": "sha256:a33e7d2dcf7ae63526b4c01ab5d4ad4a6d2fd29bcbae0ef3ea8c4d24184d5e5f",
+      "images": {
+        "clinical": "sha256:3415bb8b8f500a9c5d53ad61977c0ba30be79bcb7042326a4d774361f5bc56e7",
+        "consulting": "sha256:a0629f06844c867db5a20286f58e1ee0ac348cc906096cf187629fa323dde84f",
+        "editorial": "sha256:948ca3719466d612b16ae8903051e19ce9adf69dd8992020a9ae5b3804fca73e",
+        "midnight": "sha256:ad4ef98641bc62ee9b4453c94d0b5f5e0383e59af1b8acf44fe0118edc200cfb",
+        "neutral": "sha256:9b8aa3908f85cdc92296a363c327bf72aeb47d853c147f4fb200bab4b6b4d489",
+        "technical": "sha256:301dbba6f7ed2d8cfb4bf9ed0596b82fd3db0ec7de893f096d32c009d859d25a"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "rt-uncertainty": {
+            "answer": "n/a",
+            "evidence": "Net sales is a reported figure, not an estimate"
+          }
+        },
+        "consulting": {
+          "rt-uncertainty": {
+            "answer": "n/a",
+            "evidence": "Not an estimate"
+          }
+        },
+        "technical": {
+          "rt-uncertainty": {
+            "answer": "n/a",
+            "evidence": "Not an estimate"
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:43de92829828f4e00d4b5c4bbff05530e39bb53904c9045af5d3267ad81e889d",
+      "checklist": "sha256:a33e7d2dcf7ae63526b4c01ab5d4ad4a6d2fd29bcbae0ef3ea8c4d24184d5e5f",
+      "images": {
+        "clinical": "sha256:3415bb8b8f500a9c5d53ad61977c0ba30be79bcb7042326a4d774361f5bc56e7",
+        "consulting": "sha256:a0629f06844c867db5a20286f58e1ee0ac348cc906096cf187629fa323dde84f",
+        "editorial": "sha256:948ca3719466d612b16ae8903051e19ce9adf69dd8992020a9ae5b3804fca73e",
+        "midnight": "sha256:ad4ef98641bc62ee9b4453c94d0b5f5e0383e59af1b8acf44fe0118edc200cfb",
+        "neutral": "sha256:9b8aa3908f85cdc92296a363c327bf72aeb47d853c147f4fb200bab4b6b4d489",
+        "technical": "sha256:301dbba6f7ed2d8cfb4bf9ed0596b82fd3db0ec7de893f096d32c009d859d25a"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:3415bb8b8f500a9c5d53ad61977c0ba30be79bcb7042326a4d774361f5bc56e7",
+      "freshHash": "sha256:3415bb8b8f500a9c5d53ad61977c0ba30be79bcb7042326a4d774361f5bc56e7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:a0629f06844c867db5a20286f58e1ee0ac348cc906096cf187629fa323dde84f",
+      "freshHash": "sha256:a0629f06844c867db5a20286f58e1ee0ac348cc906096cf187629fa323dde84f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:98b324bb018a30fee7f34c1e189c386294f388160a282fdf9f8c31237bc63fc4",
+      "freshHash": "sha256:948ca3719466d612b16ae8903051e19ce9adf69dd8992020a9ae5b3804fca73e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "midnight": {
+      "judgedHash": "sha256:d64497f6dc278371b46bc735f50fd6cff8db08f914c22fdd7c34ad106a2363ab",
+      "freshHash": "sha256:ad4ef98641bc62ee9b4453c94d0b5f5e0383e59af1b8acf44fe0118edc200cfb",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00014467592592592592,
+      "maxChannelDelta": 13
+    },
+    "neutral": {
+      "judgedHash": "sha256:c667897532bc55189e2d05e2a1d2f75f0a88fe2069f6621c26433b860487a230",
+      "freshHash": "sha256:9b8aa3908f85cdc92296a363c327bf72aeb47d853c147f4fb200bab4b6b4d489",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    },
+    "technical": {
+      "judgedHash": "sha256:301dbba6f7ed2d8cfb4bf9ed0596b82fd3db0ec7de893f096d32c009d859d25a",
+      "freshHash": "sha256:301dbba6f7ed2d8cfb4bf9ed0596b82fd3db0ec7de893f096d32c009d859d25a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

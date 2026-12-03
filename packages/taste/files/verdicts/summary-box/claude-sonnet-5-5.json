@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:d28153f7396437be233da3edd8d0d3dd0b8aa714b1110848179df942b5f5c0f6",
+    "consulting": "sha256:338d377066de46a58e7825c11893ddcb858f975cf9f0813325ffb7b3c536756c",
+    "editorial": "sha256:34f87263542b6b6896f05c9b5dea0a363ef51e5512bc31479c39882e76cafdfe",
+    "midnight": "sha256:4ca27e0f624828f7e3bcce47830ba273545e6d4dfc4284fd6b74e9d7faf28809",
+    "neutral": "sha256:100aaad2453b2176607f65361413360229bbeffd75cca228a63038387237acf3",
+    "technical": "sha256:2ace39753132fe34f095f00d7a3141c5ae3e22d115ffb194c59861abcd2a4a61"
+  },
   "answers": {
     "clinical": {
       "summary-box-01": {
@@ -33,10 +41,6 @@
         "answer": "yes",
         "evidence": "All three bullets are full declarative sentences with subject and verb."
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Bullets are not a sequence or ranking."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "Bullets used for unordered points."
@@ -49,13 +53,17 @@
         "answer": "yes",
         "evidence": "Bullets end in full stops, no semicolons, commas or conjunctions."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Plain bullets, not icon-led."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark text on white."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "The grey-headed box 'Approvals delay stock transfers' holds three dot bullets, no icons."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered content: three plain dot bullets sit in a grey-green-header box, each a separate supporting statement about transfer delays."
       }
     },
     "consulting": {
@@ -83,10 +91,6 @@
         "answer": "yes",
         "evidence": "Three full declarative sentences."
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Not sequential or ranked."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "Bullets."
@@ -99,13 +103,17 @@
         "answer": "yes",
         "evidence": "Full stops only."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Plain bullets."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-black on white."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "All three items use an identical small dark bullet beneath the light grey Approvals delay stock transfers header."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not an ordered list: three dot bullets under a grey 'Approvals delay stock transfers' header, a problem, evidence and ask set that reads in any order."
       }
     },
     "editorial": {
@@ -149,13 +157,13 @@
         "answer": "yes",
         "evidence": "Full stops only."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Plain bullets."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-black on cream."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: the boxed summary under Approvals delay stock transfers uses three plain round bullet dots."
       }
     },
     "midnight": {
@@ -183,10 +191,6 @@
         "answer": "yes",
         "evidence": "Three full declarative sentences."
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Not sequential."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "Bullets."
@@ -199,13 +203,17 @@
         "answer": "yes",
         "evidence": "Full stops only."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Plain bullets."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "White text on near-black navy."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Dark rounded box with three bullets giving separate facts, no stated order."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Plain white dots as markers; no icons."
       }
     },
     "neutral": {
@@ -233,10 +241,6 @@
         "answer": "yes",
         "evidence": "Three full declarative sentences."
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Not sequential."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "Bullets."
@@ -249,13 +253,17 @@
         "answer": "yes",
         "evidence": "Full stops only."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Plain bullets."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-black on white."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The rounded white box with a pale grey header has three bullets that all use the same black dot."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered items: the rounded-corner box lists three bullets with large dots, each a standalone point, and no step counting or ranking is implied."
       }
     },
     "technical": {
@@ -283,10 +291,6 @@
         "answer": "yes",
         "evidence": "Three full declarative sentences."
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Not sequential."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "Bullets."
@@ -299,66 +303,18 @@
         "answer": "yes",
         "evidence": "Full stops only."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Plain bullets."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark navy on near-white."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: the rounded pale box has three small dot bullets under a light blue header, no pictograms."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No sequence condition: the pale-blue-header box shows three small-dot bullets whose wording, not order, carries the summary, and none is numbered."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:d28153f7396437be233da3edd8d0d3dd0b8aa714b1110848179df942b5f5c0f6",
-    "consulting": "sha256:338d377066de46a58e7825c11893ddcb858f975cf9f0813325ffb7b3c536756c",
-    "editorial": "sha256:34f87263542b6b6896f05c9b5dea0a363ef51e5512bc31479c39882e76cafdfe",
-    "midnight": "sha256:4ca27e0f624828f7e3bcce47830ba273545e6d4dfc4284fd6b74e9d7faf28809",
-    "neutral": "sha256:100aaad2453b2176607f65361413360229bbeffd75cca228a63038387237acf3",
-    "technical": "sha256:2ace39753132fe34f095f00d7a3141c5ae3e22d115ffb194c59861abcd2a4a61"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:d28153f7396437be233da3edd8d0d3dd0b8aa714b1110848179df942b5f5c0f6",
-      "freshHash": "sha256:d28153f7396437be233da3edd8d0d3dd0b8aa714b1110848179df942b5f5c0f6",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:338d377066de46a58e7825c11893ddcb858f975cf9f0813325ffb7b3c536756c",
-      "freshHash": "sha256:338d377066de46a58e7825c11893ddcb858f975cf9f0813325ffb7b3c536756c",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:34f87263542b6b6896f05c9b5dea0a363ef51e5512bc31479c39882e76cafdfe",
-      "freshHash": "sha256:34f87263542b6b6896f05c9b5dea0a363ef51e5512bc31479c39882e76cafdfe",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:4ca27e0f624828f7e3bcce47830ba273545e6d4dfc4284fd6b74e9d7faf28809",
-      "freshHash": "sha256:4ca27e0f624828f7e3bcce47830ba273545e6d4dfc4284fd6b74e9d7faf28809",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:100aaad2453b2176607f65361413360229bbeffd75cca228a63038387237acf3",
-      "freshHash": "sha256:100aaad2453b2176607f65361413360229bbeffd75cca228a63038387237acf3",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:2ace39753132fe34f095f00d7a3141c5ae3e22d115ffb194c59861abcd2a4a61",
-      "freshHash": "sha256:2ace39753132fe34f095f00d7a3141c5ae3e22d115ffb194c59861abcd2a4a61",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -596,6 +552,174 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:539882557f7fbf908e6910ffe3f6a6633e7d7d767009437814ce2e7e759ee443",
+      "checklist": "sha256:9030aeaab631dbff92b6f9aa230261782dc808283614cd2b24791a3961ff54d0",
+      "images": {
+        "clinical": "sha256:d28153f7396437be233da3edd8d0d3dd0b8aa714b1110848179df942b5f5c0f6",
+        "consulting": "sha256:338d377066de46a58e7825c11893ddcb858f975cf9f0813325ffb7b3c536756c",
+        "editorial": "sha256:34f87263542b6b6896f05c9b5dea0a363ef51e5512bc31479c39882e76cafdfe",
+        "midnight": "sha256:4ca27e0f624828f7e3bcce47830ba273545e6d4dfc4284fd6b74e9d7faf28809",
+        "neutral": "sha256:100aaad2453b2176607f65361413360229bbeffd75cca228a63038387237acf3",
+        "technical": "sha256:2ace39753132fe34f095f00d7a3141c5ae3e22d115ffb194c59861abcd2a4a61"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "consulting": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Plain bullets."
+          }
+        },
+        "neutral": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Plain bullets."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:539882557f7fbf908e6910ffe3f6a6633e7d7d767009437814ce2e7e759ee443",
+      "checklist": "sha256:9030aeaab631dbff92b6f9aa230261782dc808283614cd2b24791a3961ff54d0",
+      "images": {
+        "clinical": "sha256:d28153f7396437be233da3edd8d0d3dd0b8aa714b1110848179df942b5f5c0f6",
+        "consulting": "sha256:338d377066de46a58e7825c11893ddcb858f975cf9f0813325ffb7b3c536756c",
+        "editorial": "sha256:34f87263542b6b6896f05c9b5dea0a363ef51e5512bc31479c39882e76cafdfe",
+        "midnight": "sha256:4ca27e0f624828f7e3bcce47830ba273545e6d4dfc4284fd6b74e9d7faf28809",
+        "neutral": "sha256:100aaad2453b2176607f65361413360229bbeffd75cca228a63038387237acf3",
+        "technical": "sha256:2ace39753132fe34f095f00d7a3141c5ae3e22d115ffb194c59861abcd2a4a61"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Plain bullets, not icon-led."
+          }
+        },
+        "midnight": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Not sequential."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Plain bullets."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:539882557f7fbf908e6910ffe3f6a6633e7d7d767009437814ce2e7e759ee443",
+      "checklist": "sha256:9030aeaab631dbff92b6f9aa230261782dc808283614cd2b24791a3961ff54d0",
+      "images": {
+        "clinical": "sha256:d28153f7396437be233da3edd8d0d3dd0b8aa714b1110848179df942b5f5c0f6",
+        "consulting": "sha256:338d377066de46a58e7825c11893ddcb858f975cf9f0813325ffb7b3c536756c",
+        "editorial": "sha256:34f87263542b6b6896f05c9b5dea0a363ef51e5512bc31479c39882e76cafdfe",
+        "midnight": "sha256:4ca27e0f624828f7e3bcce47830ba273545e6d4dfc4284fd6b74e9d7faf28809",
+        "neutral": "sha256:100aaad2453b2176607f65361413360229bbeffd75cca228a63038387237acf3",
+        "technical": "sha256:2ace39753132fe34f095f00d7a3141c5ae3e22d115ffb194c59861abcd2a4a61"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Plain bullets."
+          }
+        },
+        "technical": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Plain bullets."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:539882557f7fbf908e6910ffe3f6a6633e7d7d767009437814ce2e7e759ee443",
+      "checklist": "sha256:9030aeaab631dbff92b6f9aa230261782dc808283614cd2b24791a3961ff54d0",
+      "images": {
+        "clinical": "sha256:d28153f7396437be233da3edd8d0d3dd0b8aa714b1110848179df942b5f5c0f6",
+        "consulting": "sha256:338d377066de46a58e7825c11893ddcb858f975cf9f0813325ffb7b3c536756c",
+        "editorial": "sha256:34f87263542b6b6896f05c9b5dea0a363ef51e5512bc31479c39882e76cafdfe",
+        "midnight": "sha256:4ca27e0f624828f7e3bcce47830ba273545e6d4dfc4284fd6b74e9d7faf28809",
+        "neutral": "sha256:100aaad2453b2176607f65361413360229bbeffd75cca228a63038387237acf3",
+        "technical": "sha256:2ace39753132fe34f095f00d7a3141c5ae3e22d115ffb194c59861abcd2a4a61"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Bullets are not a sequence or ranking."
+          }
+        },
+        "consulting": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Not sequential or ranked."
+          }
+        },
+        "neutral": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Not sequential."
+          }
+        },
+        "technical": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Not sequential."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:d28153f7396437be233da3edd8d0d3dd0b8aa714b1110848179df942b5f5c0f6",
+      "freshHash": "sha256:d28153f7396437be233da3edd8d0d3dd0b8aa714b1110848179df942b5f5c0f6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:338d377066de46a58e7825c11893ddcb858f975cf9f0813325ffb7b3c536756c",
+      "freshHash": "sha256:338d377066de46a58e7825c11893ddcb858f975cf9f0813325ffb7b3c536756c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:34f87263542b6b6896f05c9b5dea0a363ef51e5512bc31479c39882e76cafdfe",
+      "freshHash": "sha256:34f87263542b6b6896f05c9b5dea0a363ef51e5512bc31479c39882e76cafdfe",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:4ca27e0f624828f7e3bcce47830ba273545e6d4dfc4284fd6b74e9d7faf28809",
+      "freshHash": "sha256:4ca27e0f624828f7e3bcce47830ba273545e6d4dfc4284fd6b74e9d7faf28809",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:100aaad2453b2176607f65361413360229bbeffd75cca228a63038387237acf3",
+      "freshHash": "sha256:100aaad2453b2176607f65361413360229bbeffd75cca228a63038387237acf3",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:2ace39753132fe34f095f00d7a3141c5ae3e22d115ffb194c59861abcd2a4a61",
+      "freshHash": "sha256:2ace39753132fe34f095f00d7a3141c5ae3e22d115ffb194c59861abcd2a4a61",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

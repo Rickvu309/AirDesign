@@ -1,0 +1,28 @@
+{
+  "block": "candlestick",
+  "definition": "sha256:26ccf516cadbda331f55f919fe9e7ca042f6473f153d95da4bff3bd4935b6dde",
+  "checklist": "sha256:69cc2a500b2d3d0461e975e2af626a88b0ee02455abdf5a1e24400dc4615a163",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:1fc38803dcba7f8c8126e74bede3f7419554625942a2bf03c6c9f1f8b04b7944",
+    "midnight": "sha256:218c5c6c517d39dd796321252b16917ff1b5d14918063f571be23303f0add896"
+  },
+  "answers": {
+    "clinical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: vertical hollow and filled blue candlesticks over a $48-$58 price axis, with date labels 2 Jun, 10 Jun, 18 Jun, 27 Jun along the bottom."
+      }
+    },
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels: on the dark slide, light-blue vertical candles (hollow up days, filled down days) rise from the ~$48.5 mid-June low, with only date ticks below the axis."
+      }
+    }
+  }
+}

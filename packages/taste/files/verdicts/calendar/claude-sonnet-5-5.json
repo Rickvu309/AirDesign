@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:448044137dab63ca9db11bee050d33ab9332a560195f37a062b96d2cbcb31c6a",
+    "consulting": "sha256:bd158939c79d8800d6d77359a9573bd0bf9f37213f8fff70f9f5d530fa0d5a9b",
+    "editorial": "sha256:74579052c08992592b0c1764b6fe420957c23fc5c1baa3c2e99818057daf2293",
+    "midnight": "sha256:5916957788416f0c3112232ba1c750b48499c1baea66733281112aa22bc591c3",
+    "neutral": "sha256:f8a38acf89e1f2cc514f74ee7615b7cfadb15e8714ce081048843c218c9c5021",
+    "technical": "sha256:7f21028486309352e06a51155aa8bf53e1bbff4a9ed451d7a25abe147a201526"
+  },
   "answers": {
     "clinical": {
       "calendar-week-order": {
@@ -41,10 +49,6 @@
         "answer": "yes",
         "evidence": "'Book drive' is worded identically in the cells and the footnote."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Blue 'Book drive' (about 6:1) and dark text on pale grey cells; footnote slate on white."
@@ -56,6 +60,10 @@
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Dark bold dates on light grey cells; high contrast."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "September 2027 month grid with day cells and event text (Book drive, Opening day); no horizontal bars with category labels beside them. The multi-day Book drive is shown as repeated text with a double-arrow glyph in cells, not bars."
       }
     },
     "consulting": {
@@ -91,10 +99,6 @@
         "answer": "yes",
         "evidence": "'Book drive' matches in cells and footnote."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Bright blue event text on light grey about 5:1; dark text elsewhere."
@@ -106,6 +110,10 @@
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Near-black dates on light grey cells."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "September 2027 grid of grey day cells with bright-blue Book drive and Opening day text; events are text in cells, not bars with labels beside them."
       }
     },
     "editorial": {
@@ -141,10 +149,6 @@
         "answer": "yes",
         "evidence": "'Book drive' same in cells and footnote."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Rust text on beige cells about 5:1; dark text elsewhere."
@@ -156,6 +160,10 @@
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Dark dates on beige cells."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Beige month grid with terracotta double-arrow Book drive text on 11, 12, 13; no horizontal bars."
       }
     },
     "midnight": {
@@ -191,10 +199,6 @@
         "answer": "yes",
         "evidence": "'Book drive' consistent."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light blue and white text on dark navy cells; footnote grey-blue about 5:1."
@@ -206,6 +210,10 @@
       "cell-contrast": {
         "answer": "yes",
         "evidence": "White dates on dark navy cells."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark navy calendar grid with light-blue event text; no horizontal bars next to category labels."
       }
     },
     "neutral": {
@@ -241,10 +249,6 @@
         "answer": "yes",
         "evidence": "'Book drive' consistent."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Blue event text on pale grey about 5.5:1."
@@ -256,6 +260,10 @@
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Near-black dates on pale grey cells."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Pale grey calendar cells with blue Opening day on the 22nd; no horizontal bars."
       }
     },
     "technical": {
@@ -291,10 +299,6 @@
         "answer": "yes",
         "evidence": "'Book drive' consistent."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Navy-blue event text on pale blue-grey about 7:1."
@@ -306,59 +310,11 @@
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Dark dates on pale blue-grey cells."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Blue-tinted calendar grid with navy event text and the footnote 11-13 Sep Book drive; no horizontal bars."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:448044137dab63ca9db11bee050d33ab9332a560195f37a062b96d2cbcb31c6a",
-    "consulting": "sha256:bd158939c79d8800d6d77359a9573bd0bf9f37213f8fff70f9f5d530fa0d5a9b",
-    "editorial": "sha256:74579052c08992592b0c1764b6fe420957c23fc5c1baa3c2e99818057daf2293",
-    "midnight": "sha256:5916957788416f0c3112232ba1c750b48499c1baea66733281112aa22bc591c3",
-    "neutral": "sha256:f8a38acf89e1f2cc514f74ee7615b7cfadb15e8714ce081048843c218c9c5021",
-    "technical": "sha256:7f21028486309352e06a51155aa8bf53e1bbff4a9ed451d7a25abe147a201526"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:448044137dab63ca9db11bee050d33ab9332a560195f37a062b96d2cbcb31c6a",
-      "freshHash": "sha256:448044137dab63ca9db11bee050d33ab9332a560195f37a062b96d2cbcb31c6a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:bd158939c79d8800d6d77359a9573bd0bf9f37213f8fff70f9f5d530fa0d5a9b",
-      "freshHash": "sha256:bd158939c79d8800d6d77359a9573bd0bf9f37213f8fff70f9f5d530fa0d5a9b",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:74579052c08992592b0c1764b6fe420957c23fc5c1baa3c2e99818057daf2293",
-      "freshHash": "sha256:74579052c08992592b0c1764b6fe420957c23fc5c1baa3c2e99818057daf2293",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:e91699290111668153e3624e5bc9ac52081ecb73aa1498d503a18f4cffda568f",
-      "freshHash": "sha256:5916957788416f0c3112232ba1c750b48499c1baea66733281112aa22bc591c3",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 4
-    },
-    "neutral": {
-      "judgedHash": "sha256:f8a38acf89e1f2cc514f74ee7615b7cfadb15e8714ce081048843c218c9c5021",
-      "freshHash": "sha256:f8a38acf89e1f2cc514f74ee7615b7cfadb15e8714ce081048843c218c9c5021",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:7f21028486309352e06a51155aa8bf53e1bbff4a9ed451d7a25abe147a201526",
-      "freshHash": "sha256:7f21028486309352e06a51155aa8bf53e1bbff4a9ed451d7a25abe147a201526",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -596,6 +552,116 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:c7627339dd246dbd8c543fccd30ea9343618df8a293bb19d475b7a580d466343",
+      "checklist": "sha256:e4394a292cd3a9d7f32f4c199e83c3609d835be76cd16b493e3fa9ded54528a7",
+      "images": {
+        "clinical": "sha256:448044137dab63ca9db11bee050d33ab9332a560195f37a062b96d2cbcb31c6a",
+        "consulting": "sha256:bd158939c79d8800d6d77359a9573bd0bf9f37213f8fff70f9f5d530fa0d5a9b",
+        "editorial": "sha256:74579052c08992592b0c1764b6fe420957c23fc5c1baa3c2e99818057daf2293",
+        "midnight": "sha256:5916957788416f0c3112232ba1c750b48499c1baea66733281112aa22bc591c3",
+        "neutral": "sha256:f8a38acf89e1f2cc514f74ee7615b7cfadb15e8714ce081048843c218c9c5021",
+        "technical": "sha256:7f21028486309352e06a51155aa8bf53e1bbff4a9ed451d7a25abe147a201526"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:c7627339dd246dbd8c543fccd30ea9343618df8a293bb19d475b7a580d466343",
+      "checklist": "sha256:e4394a292cd3a9d7f32f4c199e83c3609d835be76cd16b493e3fa9ded54528a7",
+      "images": {
+        "clinical": "sha256:448044137dab63ca9db11bee050d33ab9332a560195f37a062b96d2cbcb31c6a",
+        "consulting": "sha256:bd158939c79d8800d6d77359a9573bd0bf9f37213f8fff70f9f5d530fa0d5a9b",
+        "editorial": "sha256:74579052c08992592b0c1764b6fe420957c23fc5c1baa3c2e99818057daf2293",
+        "midnight": "sha256:5916957788416f0c3112232ba1c750b48499c1baea66733281112aa22bc591c3",
+        "neutral": "sha256:f8a38acf89e1f2cc514f74ee7615b7cfadb15e8714ce081048843c218c9c5021",
+        "technical": "sha256:7f21028486309352e06a51155aa8bf53e1bbff4a9ed451d7a25abe147a201526"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:448044137dab63ca9db11bee050d33ab9332a560195f37a062b96d2cbcb31c6a",
+      "freshHash": "sha256:448044137dab63ca9db11bee050d33ab9332a560195f37a062b96d2cbcb31c6a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:bd158939c79d8800d6d77359a9573bd0bf9f37213f8fff70f9f5d530fa0d5a9b",
+      "freshHash": "sha256:bd158939c79d8800d6d77359a9573bd0bf9f37213f8fff70f9f5d530fa0d5a9b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:64182f683c67644b4645103fc32746e6d774857cb0c4599e5df94d8a72e216ce",
+      "freshHash": "sha256:74579052c08992592b0c1764b6fe420957c23fc5c1baa3c2e99818057daf2293",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    },
+    "midnight": {
+      "judgedHash": "sha256:e91699290111668153e3624e5bc9ac52081ecb73aa1498d503a18f4cffda568f",
+      "freshHash": "sha256:5916957788416f0c3112232ba1c750b48499c1baea66733281112aa22bc591c3",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 4
+    },
+    "neutral": {
+      "judgedHash": "sha256:f8a38acf89e1f2cc514f74ee7615b7cfadb15e8714ce081048843c218c9c5021",
+      "freshHash": "sha256:f8a38acf89e1f2cc514f74ee7615b7cfadb15e8714ce081048843c218c9c5021",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:7f21028486309352e06a51155aa8bf53e1bbff4a9ed451d7a25abe147a201526",
+      "freshHash": "sha256:7f21028486309352e06a51155aa8bf53e1bbff4a9ed451d7a25abe147a201526",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

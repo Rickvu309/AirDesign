@@ -1,0 +1,89 @@
+{
+  "block": "profile",
+  "definition": "sha256:67ee0b06026ea5e93e46c5e9ff7c856990b2c707907828850e06db03e089ee48",
+  "checklist": "sha256:c817744e9a52ee8908c7ddc7dea1e8a556ea51207026b14bb1e36d60fa6c7b03",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:b8f46027d483a01b18fa14dfaa39d80e1bdcd8a4925aafeb20d5485de20590ee",
+    "consulting": "sha256:480f58bf193490a64067c2652de9dc062c571a501dd00dc292ffad87bc4f043f",
+    "editorial": "sha256:9b57df088596f2084fff3057abc327f36350b9db8562305fdbf97f9c7e000a32",
+    "midnight": "sha256:0abb291c69191ab7e79e703d6e76925fcf48fc16d9e289c35a9334f969fbad5e",
+    "neutral": "sha256:93e738692585a6b3eec3a1c154e29207c7d53bd90725bb5066a23feaa205e5bc",
+    "technical": "sha256:c5bcc2d00665afbc29dcef3d8272565327ec23c37736d54276ac3ef85dc18e23"
+  },
+  "answers": {
+    "clinical": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "On white, Christina Koch's role and five profile labels (Longest single flight through Selected by NASA) use plain terms that match each metric."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "On white, Christina Koch's circular portrait sits beside five key-value bio lines (Longest single flight through Selected by NASA), with no horizontal bars."
+      }
+    },
+    "consulting": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "On white with a serif name heading, the five plain-language labels directly correspond to the days, spacewalks, miles, and year shown."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "On white with a serif name heading, five astronaut profile facts sit beside Christina Koch's headshot, with no horizontal bars."
+      }
+    },
+    "editorial": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "On warm cream, plain labels such as Spacewalks and Farthest from Earth pair consistently with the Artemis II facts beside Christina Koch's photo."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "On warm cream, Christina Koch's circular photo accompanies five single-line profile statistics, with no horizontal bars."
+      }
+    },
+    "midnight": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "On dark navy, muted slate labels and bold white values describe Christina Koch's flight metrics in clear, consistent plain language."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "On dark navy, white text lists five career metrics beside Christina Koch's circular portrait, with no horizontal bars."
+      }
+    },
+    "neutral": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "On white, each grey profile label matches the plain-language quantity and Artemis II detail beside it."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "On white, a circular astronaut headshot pairs with five plain text key-value facts, with no horizontal bars."
+      }
+    },
+    "technical": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "On cool off-white, the five career-stat labels use direct plain terms that match the bold values next to them."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "On cool off-white, five text-only career rows appear to the right of Christina Koch's portrait, with no horizontal bars."
+      }
+    }
+  },
+  "imageDiffs": {
+    "editorial": {
+      "judgedHash": "sha256:6304d108d5352049e4c8a8b21924933e97858c5fc6ff8cd66d542d1d21425dca",
+      "freshHash": "sha256:9b57df088596f2084fff3057abc327f36350b9db8562305fdbf97f9c7e000a32",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 11
+    }
+  }
+}

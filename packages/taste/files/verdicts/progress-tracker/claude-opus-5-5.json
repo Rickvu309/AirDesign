@@ -1,0 +1,35 @@
+{
+  "block": "progress-tracker",
+  "definition": "sha256:c9c587e6f112d32cc943e7d9b6711501accbe9ae80cd326848aaa14daa6b0bac",
+  "checklist": "sha256:c7872cf286206647702dbafb76c9272614747cd9be8d3241df937ad1da01646a",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:ece2b62b562532e91476973e9f1ac76a847aba20c9d94662aa01032b09876d4e",
+    "editorial": "sha256:6f9ea7c7072f287cd9e993bc6ba6e9b7405cfc0d7dc2122890985c4b8cadceb3",
+    "neutral": "sha256:b9766005da548d65e64ef84bf5f449be9b64516760120370f8ce41d60a6aa716"
+  },
+  "answers": {
+    "clinical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside bars: a four-step stepper with check circles, a blue '3' circle and outlined '4' joined by thin connector lines; labels Diagnose/Design/Build/Roll out sit below the circles."
+      }
+    },
+    "editorial": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside bars: cream stepper 'Step 3 of 4' with a rust-filled '3' node; step names and statuses (Done, In progress, Not started) stack beneath each node."
+      }
+    },
+    "neutral": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside bars: horizontal stepper with two black check nodes, a royal-blue '3' node and connector rules; 'Build' is bold above grey 'In progress'."
+      }
+    }
+  }
+}

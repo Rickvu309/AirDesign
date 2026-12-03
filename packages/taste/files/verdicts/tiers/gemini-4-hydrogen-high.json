@@ -1,0 +1,92 @@
+{
+  "block": "tiers",
+  "definition": "sha256:99bcd71d92bdf15e4eb47ed98d62eba664a7670936fd4ee19792f842a14f3390",
+  "checklist": "sha256:c9c108ad6c7ee099f7bf8f84f304d6147943d2a6154a9d02619d7ed59267e59a",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:11538a0c9be374ca6642f30c8468b6861006aedfd6b35ced2a4294f22addda5f",
+    "consulting": "sha256:5162de1239ae665c70da7391f2dcee64eacb95418e58cb51806742be9197baa4",
+    "editorial": "sha256:0d0a2537acb7fd0e56014d9ebca322981df24e0c93dcf241a78e65c5db45bb1b",
+    "midnight": "sha256:e34b2559720ca9595b8c53b8e2c05a2f3784a12f7bf927bc2ca99b7106b0092b",
+    "neutral": "sha256:022612c92f0c228bbdfb79e6e9041864462aa590ad845794e20be3ad0673d0fe",
+    "technical": "sha256:5d7d06262986ef41fcd60af58a47c3f79d0b232c98a95409567e3bbc0c1c1c9d"
+  },
+  "answers": {
+    "clinical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the clinical slide presents three pricing tier cards ('Starter', 'Team', 'Enterprise') with bulleted feature lists."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No items in a sequence or rank order; each pricing card lists three unranked feature bullets under 'Includes' or 'Everything in ... plus'."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "All nine bullet items across Starter, Team, and Enterprise end cleanly without trailing semicolons, commas, or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items; every feature list across Starter, Team, and Enterprise uses plain circular bullet dots."
+      }
+    },
+    "consulting": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the consulting slide shows three pricing tier cards with a cobalt-bordered 'Team' card and bullet lists."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No items in a sequence or rank order; the three bulleted feature lists under Starter, Team, and Enterprise represent parallel plan features."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag; only a single 'Recommended' pill sits above 'Team' in the middle pricing card."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items; every feature item across Starter, Team, and Enterprise uses plain circular bullets."
+      }
+    },
+    "editorial": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the editorial cream slide displays three pricing cards with a terracotta-outlined 'Team' tier and no horizontal bars."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No items in a sequence or rank order; the editorial cream cards list unranked features under Starter, Team, and Enterprise."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "All nine feature bullets across Starter, Team, and Enterprise in the editorial cards end cleanly without trailing semicolons, commas, or conjunctions."
+      }
+    },
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the dark navy midnight slide presents three pricing tier cards with a periwinkle-highlighted 'Team' card."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items; on the dark navy cards, all feature items are prefixed by standard white circular bullets."
+      }
+    },
+    "neutral": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the neutral slide shows three rounded pricing cards ('Starter', 'Team', 'Enterprise') without horizontal bars."
+      }
+    },
+    "technical": {
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items; the technical pricing cards use simple circular bullets on all nine feature lines."
+      }
+    }
+  }
+}

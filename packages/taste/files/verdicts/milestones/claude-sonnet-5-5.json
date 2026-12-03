@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:24edd1a7f1fe30b56192317ed568e62854d6e73054a7ec34945df843fff956d0",
+    "consulting": "sha256:f37ff9dc5018d03663c32a932984ad3871b5ae2b138fd619f6bd9498641be0ae",
+    "editorial": "sha256:e676656606db16287d1e8c74ef21a825035698de4d2a811940ca1ccbf23eee61",
+    "midnight": "sha256:f3dd29490c4970ba8c6888386287dabe0c62babaad1cd8f1d4b095c482f35c3d",
+    "neutral": "sha256:d80907320f98d584153187c83e18b9ba188d30e024c2eea87e816a242cff32a8",
+    "technical": "sha256:9a771bdf850334d6de7a00ae1464dac731624ac4782aa03b2dede03656f66f9c"
+  },
   "answers": {
     "clinical": {
       "milestones-one-track": {
@@ -37,17 +45,17 @@
         "answer": "yes",
         "evidence": "Each label sits at its dot, with its name and its date next to the same marker, so the target is clear."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Labels use plain words such as Plan approved and First Nordic store opens; no other exhibit text to conflict."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars in this block, so the rule does not apply."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black label text and darker blue-grey dates on white are clearly above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Horizontal milestone line with six circle markers (Nov 2026 to Jun 2028) and labels above and below; no bars with category labels beside them."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Milestone names such as Plan approved, Pilot review, Board decides on Germany and First Nordic store opens are plain wording, each paired with a month-year date and one dot on the timeline."
       }
     },
     "consulting": {
@@ -83,13 +91,13 @@
         "answer": "yes",
         "evidence": "Plain wording such as 40 stores open in Benelux; no second term for the same thing."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars appear, so this does not apply."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy names and mid-grey dates on white read well above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Thin timeline rule with dot markers and event labels staggered above and below; no horizontal bars."
       }
     },
     "editorial": {
@@ -125,13 +133,13 @@
         "answer": "yes",
         "evidence": "Wording is plain, such as Pilot review and First German store opens."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars in this block."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black names and brown-grey dates on cream both look well over 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Cream slide with a line of six dot markers and date plus event labels; no horizontal bar chart."
       }
     },
     "midnight": {
@@ -167,13 +175,13 @@
         "answer": "yes",
         "evidence": "Plain terms such as Plan approved and Pilot review."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars appear."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White names and light grey-blue dates on dark navy are far above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark slide with a thin marker line and white-outlined circles; labels attach to markers, not to bars."
       }
     },
     "neutral": {
@@ -209,13 +217,13 @@
         "answer": "yes",
         "evidence": "Plain wording such as Board decides on Germany."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars, so it does not apply."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black names and mid-grey dates on white clear 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "White slide with a single milestone line and circle markers; no category labels beside horizontal bars."
       }
     },
     "technical": {
@@ -251,66 +259,14 @@
         "answer": "yes",
         "evidence": "Plain terms like First Nordic store opens throughout."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars shown."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy names and slate dates on the pale slide are well above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Pale slide with milestone dots on a line and alternating labels; no horizontal bars."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:24edd1a7f1fe30b56192317ed568e62854d6e73054a7ec34945df843fff956d0",
-    "consulting": "sha256:f37ff9dc5018d03663c32a932984ad3871b5ae2b138fd619f6bd9498641be0ae",
-    "editorial": "sha256:e676656606db16287d1e8c74ef21a825035698de4d2a811940ca1ccbf23eee61",
-    "midnight": "sha256:f3dd29490c4970ba8c6888386287dabe0c62babaad1cd8f1d4b095c482f35c3d",
-    "neutral": "sha256:d80907320f98d584153187c83e18b9ba188d30e024c2eea87e816a242cff32a8",
-    "technical": "sha256:9a771bdf850334d6de7a00ae1464dac731624ac4782aa03b2dede03656f66f9c"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:a63d6410be8b7fe6cd5628878ad5138090637564ddfa002fd5f3f08657e5a07a",
-      "freshHash": "sha256:24edd1a7f1fe30b56192317ed568e62854d6e73054a7ec34945df843fff956d0",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
-    },
-    "consulting": {
-      "judgedHash": "sha256:08ec5e6a3b7b933bf026ba7b389c162160c56fa0a887f575c5546d3d62e81185",
-      "freshHash": "sha256:f37ff9dc5018d03663c32a932984ad3871b5ae2b138fd619f6bd9498641be0ae",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
-    },
-    "editorial": {
-      "judgedHash": "sha256:ea8764dac8fec35a416b7f85ca27cd0d4c23e6089477f3464d09fca5ccfa3065",
-      "freshHash": "sha256:e676656606db16287d1e8c74ef21a825035698de4d2a811940ca1ccbf23eee61",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 6
-    },
-    "midnight": {
-      "judgedHash": "sha256:5a38de26f75d7b0fbfc12d7d59344746d9cb546f2417dfffc956b6034e6ac123",
-      "freshHash": "sha256:f3dd29490c4970ba8c6888386287dabe0c62babaad1cd8f1d4b095c482f35c3d",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 6
-    },
-    "neutral": {
-      "judgedHash": "sha256:6f76d3a806379b6adac4311ac3eb0ad7b666c7aa8ba2af3231cf5e50d5aa5afc",
-      "freshHash": "sha256:d80907320f98d584153187c83e18b9ba188d30e024c2eea87e816a242cff32a8",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 6
-    },
-    "technical": {
-      "judgedHash": "sha256:6782ecf4887fe2b378401db52ce0e2985ea18381ae6c8d7a6c54c1489166055b",
-      "freshHash": "sha256:9a771bdf850334d6de7a00ae1464dac731624ac4782aa03b2dede03656f66f9c",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
     }
   },
   "history": [
@@ -428,6 +384,122 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:58d2960d9e17ec6d5bddcdad04497dd04b8a7c8837767aab63c10112a2a34fc0",
+      "checklist": "sha256:b09380781f84a532a2caf2442febd401c66826d6e7a70863888e66b9e561a4dd",
+      "images": {
+        "clinical": "sha256:24edd1a7f1fe30b56192317ed568e62854d6e73054a7ec34945df843fff956d0",
+        "consulting": "sha256:f37ff9dc5018d03663c32a932984ad3871b5ae2b138fd619f6bd9498641be0ae",
+        "editorial": "sha256:e676656606db16287d1e8c74ef21a825035698de4d2a811940ca1ccbf23eee61",
+        "midnight": "sha256:f3dd29490c4970ba8c6888386287dabe0c62babaad1cd8f1d4b095c482f35c3d",
+        "neutral": "sha256:d80907320f98d584153187c83e18b9ba188d30e024c2eea87e816a242cff32a8",
+        "technical": "sha256:9a771bdf850334d6de7a00ae1464dac731624ac4782aa03b2dede03656f66f9c"
+      },
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars in this block, so the rule does not apply."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars appear, so this does not apply."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars in this block."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars appear."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars, so it does not apply."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars shown."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:58d2960d9e17ec6d5bddcdad04497dd04b8a7c8837767aab63c10112a2a34fc0",
+      "checklist": "sha256:b09380781f84a532a2caf2442febd401c66826d6e7a70863888e66b9e561a4dd",
+      "images": {
+        "clinical": "sha256:24edd1a7f1fe30b56192317ed568e62854d6e73054a7ec34945df843fff956d0",
+        "consulting": "sha256:f37ff9dc5018d03663c32a932984ad3871b5ae2b138fd619f6bd9498641be0ae",
+        "editorial": "sha256:e676656606db16287d1e8c74ef21a825035698de4d2a811940ca1ccbf23eee61",
+        "midnight": "sha256:f3dd29490c4970ba8c6888386287dabe0c62babaad1cd8f1d4b095c482f35c3d",
+        "neutral": "sha256:d80907320f98d584153187c83e18b9ba188d30e024c2eea87e816a242cff32a8",
+        "technical": "sha256:9a771bdf850334d6de7a00ae1464dac731624ac4782aa03b2dede03656f66f9c"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels use plain words such as Plan approved and First Nordic store opens; no other exhibit text to conflict."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:a63d6410be8b7fe6cd5628878ad5138090637564ddfa002fd5f3f08657e5a07a",
+      "freshHash": "sha256:24edd1a7f1fe30b56192317ed568e62854d6e73054a7ec34945df843fff956d0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "consulting": {
+      "judgedHash": "sha256:08ec5e6a3b7b933bf026ba7b389c162160c56fa0a887f575c5546d3d62e81185",
+      "freshHash": "sha256:f37ff9dc5018d03663c32a932984ad3871b5ae2b138fd619f6bd9498641be0ae",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "editorial": {
+      "judgedHash": "sha256:ea8764dac8fec35a416b7f85ca27cd0d4c23e6089477f3464d09fca5ccfa3065",
+      "freshHash": "sha256:e676656606db16287d1e8c74ef21a825035698de4d2a811940ca1ccbf23eee61",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    },
+    "midnight": {
+      "judgedHash": "sha256:5a38de26f75d7b0fbfc12d7d59344746d9cb546f2417dfffc956b6034e6ac123",
+      "freshHash": "sha256:f3dd29490c4970ba8c6888386287dabe0c62babaad1cd8f1d4b095c482f35c3d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    },
+    "neutral": {
+      "judgedHash": "sha256:6f76d3a806379b6adac4311ac3eb0ad7b666c7aa8ba2af3231cf5e50d5aa5afc",
+      "freshHash": "sha256:d80907320f98d584153187c83e18b9ba188d30e024c2eea87e816a242cff32a8",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    },
+    "technical": {
+      "judgedHash": "sha256:6782ecf4887fe2b378401db52ce0e2985ea18381ae6c8d7a6c54c1489166055b",
+      "freshHash": "sha256:9a771bdf850334d6de7a00ae1464dac731624ac4782aa03b2dede03656f66f9c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    }
+  }
 }

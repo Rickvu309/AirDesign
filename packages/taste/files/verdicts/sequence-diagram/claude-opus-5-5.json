@@ -1,0 +1,42 @@
+{
+  "block": "sequence-diagram",
+  "definition": "sha256:8cdc6480ecf5b577a589317a81899c301ed7820250661539934cd85e83bff949",
+  "checklist": "sha256:313c562c91a5022e30d77ffeebee5e1f39373a41692ef85b5cdebf31dc27f3e0",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "consulting": "sha256:10c45154bee75119642b12d9e4b85fdb0cc14b703ae8424af6a444381f2ec292",
+    "midnight": "sha256:15541e885b575511fe21fd78d3aea932742ff94de663c4d043d2a35a3f9dcabe",
+    "neutral": "sha256:f9a35f35477a9cf51c8af8b76d199b6386b483817819bfc3626ef7d41edb2d52",
+    "technical": "sha256:1e41becef2a39a0a0a322f57b3f27f1862f4c88d01f1128b89d78a134d517138"
+  },
+  "answers": {
+    "consulting": {
+      "sequence-diagram-fragments": {
+        "answer": "n/a",
+        "evidence": "No alt, opt or loop frame: four plain messages (Pay permit fee, Charge card, dashed Payment cleared reply, Email receipt) between Resident, Portal and Card service lifelines."
+      }
+    },
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the participants are rounded header boxes across the top and the only horizontal marks are message arrows with their labels centred above."
+      }
+    },
+    "neutral": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bar chart: three pale-grey rounded participant boxes over dashed lifelines, plus a bottom key of Synchronous call, Asynchronous message and Reply arrows."
+      }
+    },
+    "technical": {
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the only key explains arrow types (filled-head synchronous call, open-head asynchronous message, dashed reply), not stacked segments."
+      }
+    }
+  }
+}

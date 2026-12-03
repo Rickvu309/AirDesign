@@ -37,26 +37,6 @@
         "answer": "yes",
         "evidence": "The rows show 12, 9 and 7 out of 18 managers."
       },
-      "tag-short": {
-        "answer": "n/a",
-        "evidence": "Counts and roles appear as plain text without tags."
-      },
-      "tag-one-line": {
-        "answer": "n/a",
-        "evidence": "There are no badges to check for wrapping."
-      },
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "None of the findings includes a status tag."
-      },
-      "tag-visible-meaning": {
-        "answer": "n/a",
-        "evidence": "There is no tag fill or encoded category."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "No repeated status tag is visible."
-      },
       "tag-contrast": {
         "answer": "n/a",
         "evidence": "The counts are unboxed lines and there is no tag text."
@@ -99,26 +79,6 @@
         "answer": "n/a",
         "evidence": "The slide has plain text counts and attributions without tags."
       },
-      "tag-one-line": {
-        "answer": "n/a",
-        "evidence": "No tag is rendered."
-      },
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "The block has no status tags."
-      },
-      "tag-visible-meaning": {
-        "answer": "n/a",
-        "evidence": "No status or category is encoded in a tag."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "There are no repeated status tags."
-      },
-      "tag-contrast": {
-        "answer": "n/a",
-        "evidence": "There is no tag foreground or fill to assess."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark bold finding text stands out against the white canvas."
@@ -153,29 +113,9 @@
         "answer": "yes",
         "evidence": "The findings carry counts of 12 of 18, 9 of 18 and 7 of 18 managers."
       },
-      "tag-short": {
-        "answer": "n/a",
-        "evidence": "There are no tags in the cream exhibit."
-      },
       "tag-one-line": {
         "answer": "n/a",
         "evidence": "The counts are ordinary text lines and there is no tag."
-      },
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "The theme rows carry no status tags."
-      },
-      "tag-visible-meaning": {
-        "answer": "n/a",
-        "evidence": "The text rows have no category or status tags."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "There is no repeated status tag to compare."
-      },
-      "tag-contrast": {
-        "answer": "n/a",
-        "evidence": "There is no tag text in the exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -211,30 +151,6 @@
         "answer": "yes",
         "evidence": "The slate lines give multiple respondents for each theme, specifically 12, 9 and 7."
       },
-      "tag-short": {
-        "answer": "n/a",
-        "evidence": "The counts sit in plain text without a badge."
-      },
-      "tag-one-line": {
-        "answer": "n/a",
-        "evidence": "There are no tags on the dark exhibit."
-      },
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "No status is shown as a tag."
-      },
-      "tag-visible-meaning": {
-        "answer": "n/a",
-        "evidence": "There are no tagged categories or statuses."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "No status tag repeats across the three rows."
-      },
-      "tag-contrast": {
-        "answer": "n/a",
-        "evidence": "The findings use unboxed text throughout."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The theme heads are white against the dark navy canvas."
@@ -269,30 +185,6 @@
         "answer": "yes",
         "evidence": "The three counts are 12, 9 and 7 out of 18 managers, respectively."
       },
-      "tag-short": {
-        "answer": "n/a",
-        "evidence": "No tag labels are present."
-      },
-      "tag-one-line": {
-        "answer": "n/a",
-        "evidence": "The counts and attributions are unboxed text."
-      },
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "The interview themes have no status badges."
-      },
-      "tag-visible-meaning": {
-        "answer": "n/a",
-        "evidence": "No tag encodes a category or status."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "There are no repeated status tags to compare."
-      },
-      "tag-contrast": {
-        "answer": "n/a",
-        "evidence": "The exhibit contains no badge text."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The black theme headings stand out on white."
@@ -326,30 +218,6 @@
       "th-supported": {
         "answer": "yes",
         "evidence": "Each count under its heading reports support from more than one manager."
-      },
-      "tag-short": {
-        "answer": "n/a",
-        "evidence": "The blue counts are plain text without tags."
-      },
-      "tag-one-line": {
-        "answer": "n/a",
-        "evidence": "No tag is present to wrap."
-      },
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "The themes use no status tags."
-      },
-      "tag-visible-meaning": {
-        "answer": "n/a",
-        "evidence": "There are no tags encoding statuses or categories."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "There is no repeated status badge."
-      },
-      "tag-contrast": {
-        "answer": "n/a",
-        "evidence": "There are no tag fills or text."
       },
       "header-contrast": {
         "answer": "yes",
@@ -644,6 +512,444 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:83b37871a93d26d04e0daeb9b00d80e6ae6d593cf25d332e585e6b5fd33d61e0",
+      "checklist": "sha256:976e6e2693380132b5064170bae991eddba5cbb30a9fa544451f324bd1382a36",
+      "images": {
+        "clinical": "sha256:2a71e0411f5738e960d4a8cef463bf6132eece9c959a7ac7c0b242ab579fd847",
+        "consulting": "sha256:4e64c1020ab88b7f42731aeda6e1e9a8f861337f33e464d811572550dc4b519e",
+        "editorial": "sha256:f205cd048338f712ff05d4bdd0c804e37fcc18e4d6f59111ad97d5bf44305696",
+        "midnight": "sha256:a82512887653ae352fc3596903b28045a04f8b487da18afadd2be48d0394544a",
+        "neutral": "sha256:f70fad0df1bc71ead6819781d77bf84227cc3b6b6701cc39c864cf5f5d65cd3b",
+        "technical": "sha256:1773008d82d77793a6919ad12f16f5c4109b6d5bf5a9aa6e120b1316727b2a46"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "tag-short": {
+            "answer": "n/a",
+            "evidence": "There are no tags in the cream exhibit."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "There is no repeated status tag to compare."
+          }
+        },
+        "midnight": {
+          "tag-short": {
+            "answer": "n/a",
+            "evidence": "The counts sit in plain text without a badge."
+          }
+        },
+        "neutral": {
+          "tag-short": {
+            "answer": "n/a",
+            "evidence": "No tag labels are present."
+          }
+        },
+        "clinical": {
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "No repeated status tag is visible."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "tag-short",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-short",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-short",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "tag-consistent-colour",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-consistent-colour",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:83b37871a93d26d04e0daeb9b00d80e6ae6d593cf25d332e585e6b5fd33d61e0",
+      "checklist": "sha256:976e6e2693380132b5064170bae991eddba5cbb30a9fa544451f324bd1382a36",
+      "images": {
+        "clinical": "sha256:2a71e0411f5738e960d4a8cef463bf6132eece9c959a7ac7c0b242ab579fd847",
+        "consulting": "sha256:4e64c1020ab88b7f42731aeda6e1e9a8f861337f33e464d811572550dc4b519e",
+        "editorial": "sha256:f205cd048338f712ff05d4bdd0c804e37fcc18e4d6f59111ad97d5bf44305696",
+        "midnight": "sha256:a82512887653ae352fc3596903b28045a04f8b487da18afadd2be48d0394544a",
+        "neutral": "sha256:f70fad0df1bc71ead6819781d77bf84227cc3b6b6701cc39c864cf5f5d65cd3b",
+        "technical": "sha256:1773008d82d77793a6919ad12f16f5c4109b6d5bf5a9aa6e120b1316727b2a46"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "tag-one-line": {
+            "answer": "n/a",
+            "evidence": "There are no badges to check for wrapping."
+          }
+        },
+        "consulting": {
+          "tag-one-line": {
+            "answer": "n/a",
+            "evidence": "No tag is rendered."
+          }
+        },
+        "neutral": {
+          "tag-one-line": {
+            "answer": "n/a",
+            "evidence": "The counts and attributions are unboxed text."
+          }
+        },
+        "technical": {
+          "tag-one-line": {
+            "answer": "n/a",
+            "evidence": "No tag is present to wrap."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "There is no repeated status badge."
+          }
+        },
+        "midnight": {
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "No status is shown as a tag."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "tag-one-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-one-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-one-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "tag-one-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-status-phrase",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "tag-consistent-colour",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:83b37871a93d26d04e0daeb9b00d80e6ae6d593cf25d332e585e6b5fd33d61e0",
+      "checklist": "sha256:976e6e2693380132b5064170bae991eddba5cbb30a9fa544451f324bd1382a36",
+      "images": {
+        "clinical": "sha256:2a71e0411f5738e960d4a8cef463bf6132eece9c959a7ac7c0b242ab579fd847",
+        "consulting": "sha256:4e64c1020ab88b7f42731aeda6e1e9a8f861337f33e464d811572550dc4b519e",
+        "editorial": "sha256:f205cd048338f712ff05d4bdd0c804e37fcc18e4d6f59111ad97d5bf44305696",
+        "midnight": "sha256:a82512887653ae352fc3596903b28045a04f8b487da18afadd2be48d0394544a",
+        "neutral": "sha256:f70fad0df1bc71ead6819781d77bf84227cc3b6b6701cc39c864cf5f5d65cd3b",
+        "technical": "sha256:1773008d82d77793a6919ad12f16f5c4109b6d5bf5a9aa6e120b1316727b2a46"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "tag-one-line": {
+            "answer": "n/a",
+            "evidence": "There are no tags on the dark exhibit."
+          },
+          "tag-visible-meaning": {
+            "answer": "n/a",
+            "evidence": "There are no tagged categories or statuses."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "No status tag repeats across the three rows."
+          },
+          "tag-contrast": {
+            "answer": "n/a",
+            "evidence": "The findings use unboxed text throughout."
+          }
+        },
+        "clinical": {
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "None of the findings includes a status tag."
+          },
+          "tag-visible-meaning": {
+            "answer": "n/a",
+            "evidence": "There is no tag fill or encoded category."
+          }
+        },
+        "consulting": {
+          "tag-visible-meaning": {
+            "answer": "n/a",
+            "evidence": "No status or category is encoded in a tag."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "There are no repeated status tags."
+          },
+          "tag-contrast": {
+            "answer": "n/a",
+            "evidence": "There is no tag foreground or fill to assess."
+          }
+        },
+        "neutral": {
+          "tag-visible-meaning": {
+            "answer": "n/a",
+            "evidence": "No tag encodes a category or status."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "There are no repeated status tags to compare."
+          },
+          "tag-contrast": {
+            "answer": "n/a",
+            "evidence": "The exhibit contains no badge text."
+          }
+        },
+        "technical": {
+          "tag-visible-meaning": {
+            "answer": "n/a",
+            "evidence": "There are no tags encoding statuses or categories."
+          }
+        },
+        "editorial": {
+          "tag-contrast": {
+            "answer": "n/a",
+            "evidence": "There is no tag text in the exhibit."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
+          "rule": "tag-one-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "clinical",
+          "rule": "tag-status-phrase",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "clinical",
+          "rule": "tag-visible-meaning",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-visible-meaning",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-visible-meaning",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-visible-meaning",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "tag-visible-meaning",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-consistent-colour",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-consistent-colour",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-consistent-colour",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-contrast",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-contrast",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-contrast",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-contrast",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:83b37871a93d26d04e0daeb9b00d80e6ae6d593cf25d332e585e6b5fd33d61e0",
+      "checklist": "sha256:976e6e2693380132b5064170bae991eddba5cbb30a9fa544451f324bd1382a36",
+      "images": {
+        "clinical": "sha256:2a71e0411f5738e960d4a8cef463bf6132eece9c959a7ac7c0b242ab579fd847",
+        "consulting": "sha256:4e64c1020ab88b7f42731aeda6e1e9a8f861337f33e464d811572550dc4b519e",
+        "editorial": "sha256:f205cd048338f712ff05d4bdd0c804e37fcc18e4d6f59111ad97d5bf44305696",
+        "midnight": "sha256:a82512887653ae352fc3596903b28045a04f8b487da18afadd2be48d0394544a",
+        "neutral": "sha256:f70fad0df1bc71ead6819781d77bf84227cc3b6b6701cc39c864cf5f5d65cd3b",
+        "technical": "sha256:1773008d82d77793a6919ad12f16f5c4109b6d5bf5a9aa6e120b1316727b2a46"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "tag-short": {
+            "answer": "n/a",
+            "evidence": "Counts and roles appear as plain text without tags."
+          }
+        },
+        "technical": {
+          "tag-short": {
+            "answer": "n/a",
+            "evidence": "The blue counts are plain text without tags."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "The themes use no status tags."
+          },
+          "tag-contrast": {
+            "answer": "n/a",
+            "evidence": "There are no tag fills or text."
+          }
+        },
+        "consulting": {
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "The block has no status tags."
+          }
+        },
+        "editorial": {
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "The theme rows carry no status tags."
+          },
+          "tag-visible-meaning": {
+            "answer": "n/a",
+            "evidence": "The text rows have no category or status tags."
+          }
+        },
+        "neutral": {
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "The interview themes have no status badges."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "tag-short",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "tag-short",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-status-phrase",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-status-phrase",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-status-phrase",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "tag-status-phrase",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-visible-meaning",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "tag-contrast",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
     }
   ]
 }

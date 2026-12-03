@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:ddd1e41781c451612a6eee7a2d6c655ba21d6a110939aec5dd65b536c948f696",
+    "consulting": "sha256:690a6270f1455d0ab6211f411e6428b4d44f3912fe49b55ef453a787bdbd534f",
+    "editorial": "sha256:063232409b709a893083b7ebf82a8de85f121119d064389d2af81a7ad4a2fa24",
+    "midnight": "sha256:d09bb6af523f6ffb1858a9e44eedbfc585c072031a6822e27f3f8cfdd5b2a801",
+    "neutral": "sha256:12a8620adc07bdfc3e33dbb79d03d6c0a7c86f7d18b98c5af049626905e3cf12",
+    "technical": "sha256:4fc3151e3df0bece28cf82626e246cfba5948c46e13591903009031caacd79b3"
+  },
   "answers": {
     "clinical": {
       "gauge-one-measure": {
@@ -53,14 +61,6 @@
         "answer": "yes",
         "evidence": "Value, target and limit labels are all horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No category names; only numeric labels."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark 'Target 50.9%' and slate-grey limit labels on white."
@@ -80,6 +80,14 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title and slate subtitle on white."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the bold 48.2% sits inside a deep blue half-ring, labelled only by Target 50.9% and the 0.0% and 100.0% ends."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: one blue arc with a dark target tick, so there are no label boxes to align on a right edge."
       }
     },
     "consulting": {
@@ -98,10 +106,6 @@
       "gauge-context": {
         "answer": "yes",
         "evidence": "Tick mark on the arc plus 'Target 50.9%' caption and the 'short of target' headline."
-      },
-      "gauge-bands": {
-        "answer": "n/a",
-        "evidence": "No bands drawn on the arc."
       },
       "gauge-flat": {
         "answer": "yes",
@@ -127,14 +131,6 @@
         "answer": "yes",
         "evidence": "All labels horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No category names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark target label and mid-grey limit labels on white, above 4.5:1."
@@ -154,6 +150,18 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title and grey subtitle on white."
+      },
+      "gauge-bands": {
+        "answer": "n/a",
+        "evidence": "The half-donut has one blue filled arc to 48.2% on a gray track with a target tick at 50.9%; no poor/fair/good bands."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the half-ring gauge has only the end labels 0.0% and 100.0% and a short Target 50.9% note under the 48.2% value."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the measure is a single blue half-ring arc over a grey track, with no bars or category rows."
       }
     },
     "editorial": {
@@ -172,10 +180,6 @@
       "gauge-context": {
         "answer": "yes",
         "evidence": "Target tick on the arc and 'Target 50.9%' text under the value."
-      },
-      "gauge-bands": {
-        "answer": "n/a",
-        "evidence": "No bands appear, just fill and track."
       },
       "gauge-flat": {
         "answer": "yes",
@@ -201,14 +205,6 @@
         "answer": "yes",
         "evidence": "All text horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No category labels."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black target label and warm grey limit labels on cream clear 4.5:1."
@@ -228,6 +224,18 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title and warm grey subtitle on cream."
+      },
+      "gauge-bands": {
+        "answer": "n/a",
+        "evidence": "No poor, fair and good bands: the half-ring is one rust filled arc up to 48.2% and one pale grey remainder, with a single dark target tick at 50.9%."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: a single semicircle gauge labelled 48.2% with Target 50.9% and 0.0% and 100.0% end labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: a rust-coloured half-ring arc with a target tick on a cream slide, and only 0.0% and 100.0% end labels."
       }
     },
     "midnight": {
@@ -246,10 +254,6 @@
       "gauge-context": {
         "answer": "yes",
         "evidence": "White tick on the arc and 'Target 50.9%' under the value."
-      },
-      "gauge-bands": {
-        "answer": "n/a",
-        "evidence": "No bands on the arc."
       },
       "gauge-flat": {
         "answer": "yes",
@@ -275,14 +279,6 @@
         "answer": "yes",
         "evidence": "All labels horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No category names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White target label and light grey-blue limit labels on dark navy."
@@ -302,6 +298,18 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "White title and light grey subtitle on near-black navy."
+      },
+      "gauge-bands": {
+        "answer": "n/a",
+        "evidence": "Dark gauge has a light-blue value arc and slate remainder with a white target tick; no performance bands."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: a light-blue semicircular arc with a white target tick and a large 48.2%."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: a light-blue arc on dark navy carries a large white 48.2%, with only Target 50.9% and 0.0% and 100.0% as labels."
       }
     },
     "neutral": {
@@ -320,10 +328,6 @@
       "gauge-context": {
         "answer": "yes",
         "evidence": "Black tick past the fill end and 'Target 50.9%' caption."
-      },
-      "gauge-bands": {
-        "answer": "n/a",
-        "evidence": "No bands are drawn."
       },
       "gauge-flat": {
         "answer": "yes",
@@ -349,14 +353,6 @@
         "answer": "yes",
         "evidence": "All text horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No category names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark target text and mid-grey limit labels on white."
@@ -376,6 +372,18 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Black title and grey subtitle on white."
+      },
+      "gauge-bands": {
+        "answer": "n/a",
+        "evidence": "Blue arc against light-gray remainder and a black target line at 50.9%; no poor, fair or good bands."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: one blue half-ring gauge on white with 48.2% at its centre."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: a royal blue arc on white shows 48.2% in large sans type, with just short end labels and the Target 50.9% note."
       }
     },
     "technical": {
@@ -394,10 +402,6 @@
       "gauge-context": {
         "answer": "yes",
         "evidence": "Tick on the arc and 'Target 50.9%' under the value."
-      },
-      "gauge-bands": {
-        "answer": "n/a",
-        "evidence": "No bands on the arc."
       },
       "gauge-flat": {
         "answer": "yes",
@@ -423,14 +427,6 @@
         "answer": "yes",
         "evidence": "All labels horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No category names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark target text and slate limit labels on near-white."
@@ -450,17 +446,181 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy title and slate subtitle on near-white."
+      },
+      "gauge-bands": {
+        "answer": "n/a",
+        "evidence": "Navy value arc on a pale gray track with a dark target tick at 50.9%; no poor/fair/good bands."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: a navy half-ring gauge with a dark target tick and endpoints 0.0% and 100.0%."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: a dark navy arc on a pale blue-white slide has only 0.0% and 100.0% ends and a short Target 50.9% line."
       }
     }
   },
-  "images": {
-    "clinical": "sha256:ddd1e41781c451612a6eee7a2d6c655ba21d6a110939aec5dd65b536c948f696",
-    "consulting": "sha256:690a6270f1455d0ab6211f411e6428b4d44f3912fe49b55ef453a787bdbd534f",
-    "editorial": "sha256:063232409b709a893083b7ebf82a8de85f121119d064389d2af81a7ad4a2fa24",
-    "midnight": "sha256:d09bb6af523f6ffb1858a9e44eedbfc585c072031a6822e27f3f8cfdd5b2a801",
-    "neutral": "sha256:12a8620adc07bdfc3e33dbb79d03d6c0a7c86f7d18b98c5af049626905e3cf12",
-    "technical": "sha256:4fc3151e3df0bece28cf82626e246cfba5948c46e13591903009031caacd79b3"
-  },
+  "history": [
+    {
+      "definition": "sha256:4b0dafea04e82c3fa151285faaea7dc0b05fa59efb5d6ff813c5f3588b620646",
+      "checklist": "sha256:16124244e85ed21beff1d8000c9ff2354287ec2be7a9ce40abbf0c5a30811d6e",
+      "images": {
+        "clinical": "sha256:ddd1e41781c451612a6eee7a2d6c655ba21d6a110939aec5dd65b536c948f696",
+        "consulting": "sha256:690a6270f1455d0ab6211f411e6428b4d44f3912fe49b55ef453a787bdbd534f",
+        "editorial": "sha256:063232409b709a893083b7ebf82a8de85f121119d064389d2af81a7ad4a2fa24",
+        "midnight": "sha256:d09bb6af523f6ffb1858a9e44eedbfc585c072031a6822e27f3f8cfdd5b2a801",
+        "neutral": "sha256:12a8620adc07bdfc3e33dbb79d03d6c0a7c86f7d18b98c5af049626905e3cf12",
+        "technical": "sha256:4fc3151e3df0bece28cf82626e246cfba5948c46e13591903009031caacd79b3"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "consulting": {
+          "gauge-bands": {
+            "answer": "n/a",
+            "evidence": "No bands drawn on the arc."
+          }
+        },
+        "midnight": {
+          "gauge-bands": {
+            "answer": "n/a",
+            "evidence": "No bands on the arc."
+          }
+        },
+        "neutral": {
+          "gauge-bands": {
+            "answer": "n/a",
+            "evidence": "No bands are drawn."
+          }
+        },
+        "technical": {
+          "gauge-bands": {
+            "answer": "n/a",
+            "evidence": "No bands on the arc."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:4b0dafea04e82c3fa151285faaea7dc0b05fa59efb5d6ff813c5f3588b620646",
+      "checklist": "sha256:16124244e85ed21beff1d8000c9ff2354287ec2be7a9ce40abbf0c5a30811d6e",
+      "images": {
+        "clinical": "sha256:ddd1e41781c451612a6eee7a2d6c655ba21d6a110939aec5dd65b536c948f696",
+        "consulting": "sha256:690a6270f1455d0ab6211f411e6428b4d44f3912fe49b55ef453a787bdbd534f",
+        "editorial": "sha256:063232409b709a893083b7ebf82a8de85f121119d064389d2af81a7ad4a2fa24",
+        "midnight": "sha256:d09bb6af523f6ffb1858a9e44eedbfc585c072031a6822e27f3f8cfdd5b2a801",
+        "neutral": "sha256:12a8620adc07bdfc3e33dbb79d03d6c0a7c86f7d18b98c5af049626905e3cf12",
+        "technical": "sha256:4fc3151e3df0bece28cf82626e246cfba5948c46e13591903009031caacd79b3"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "gauge-bands": {
+            "answer": "n/a",
+            "evidence": "No bands appear, just fill and track."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:4b0dafea04e82c3fa151285faaea7dc0b05fa59efb5d6ff813c5f3588b620646",
+      "checklist": "sha256:16124244e85ed21beff1d8000c9ff2354287ec2be7a9ce40abbf0c5a30811d6e",
+      "images": {
+        "clinical": "sha256:ddd1e41781c451612a6eee7a2d6c655ba21d6a110939aec5dd65b536c948f696",
+        "consulting": "sha256:690a6270f1455d0ab6211f411e6428b4d44f3912fe49b55ef453a787bdbd534f",
+        "editorial": "sha256:063232409b709a893083b7ebf82a8de85f121119d064389d2af81a7ad4a2fa24",
+        "midnight": "sha256:d09bb6af523f6ffb1858a9e44eedbfc585c072031a6822e27f3f8cfdd5b2a801",
+        "neutral": "sha256:12a8620adc07bdfc3e33dbb79d03d6c0a7c86f7d18b98c5af049626905e3cf12",
+        "technical": "sha256:4fc3151e3df0bece28cf82626e246cfba5948c46e13591903009031caacd79b3"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No category labels."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:4b0dafea04e82c3fa151285faaea7dc0b05fa59efb5d6ff813c5f3588b620646",
+      "checklist": "sha256:16124244e85ed21beff1d8000c9ff2354287ec2be7a9ce40abbf0c5a30811d6e",
+      "images": {
+        "clinical": "sha256:ddd1e41781c451612a6eee7a2d6c655ba21d6a110939aec5dd65b536c948f696",
+        "consulting": "sha256:690a6270f1455d0ab6211f411e6428b4d44f3912fe49b55ef453a787bdbd534f",
+        "editorial": "sha256:063232409b709a893083b7ebf82a8de85f121119d064389d2af81a7ad4a2fa24",
+        "midnight": "sha256:d09bb6af523f6ffb1858a9e44eedbfc585c072031a6822e27f3f8cfdd5b2a801",
+        "neutral": "sha256:12a8620adc07bdfc3e33dbb79d03d6c0a7c86f7d18b98c5af049626905e3cf12",
+        "technical": "sha256:4fc3151e3df0bece28cf82626e246cfba5948c46e13591903009031caacd79b3"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No category names; only numeric labels."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No category names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "midnight": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No category names."
+          }
+        },
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No category names."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No category names."
+          }
+        }
+      }
+    }
+  ],
   "imageDiffs": {
     "clinical": {
       "judgedHash": "sha256:7d3ab1c0eafe02f0fef80f47c841857e34df9e6f6362b4642a0c967814c3cb48",

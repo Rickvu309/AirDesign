@@ -41,10 +41,6 @@
         "answer": "yes",
         "evidence": "The marker text uses plain wording such as First Nordic store opens, with no separate exhibit prose visible."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The gray line carries point markers and there are no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark names and slate dates are clearly visible on the near-white canvas."
@@ -82,10 +78,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Labels such as Pilot review use ordinary terms, and no accompanying prose uses another name."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are circles along a track and no bars with category labels."
       },
       "label-contrast": {
         "answer": "yes",
@@ -125,10 +117,6 @@
         "answer": "yes",
         "evidence": "Board decides on Germany is stated directly and no secondary prose gives the event a different name."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The timeline has a connecting rule and circles, with no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The near-black names and brown-gray dates stand out from the cream background."
@@ -166,10 +154,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The slide uses direct event names such as Plan approved and shows no competing exhibit wording."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The line joins white points and carries no bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -209,10 +193,6 @@
         "answer": "yes",
         "evidence": "The event labels use phrases such as First German store opens and no separate prose appears."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The line shows discrete points and there are no labeled horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black names and darker gray dates contrast with the near-white slide."
@@ -250,10 +230,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Pilot review and the other names use plain wording, and the image has no accompanying prose."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The exhibit shows circles on a track with no bar categories."
       },
       "label-contrast": {
         "answer": "yes",
@@ -428,6 +404,95 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:58d2960d9e17ec6d5bddcdad04497dd04b8a7c8837767aab63c10112a2a34fc0",
+      "checklist": "sha256:b09380781f84a532a2caf2442febd401c66826d6e7a70863888e66b9e561a4dd",
+      "images": {
+        "clinical": "sha256:24edd1a7f1fe30b56192317ed568e62854d6e73054a7ec34945df843fff956d0",
+        "consulting": "sha256:f37ff9dc5018d03663c32a932984ad3871b5ae2b138fd619f6bd9498641be0ae",
+        "editorial": "sha256:e676656606db16287d1e8c74ef21a825035698de4d2a811940ca1ccbf23eee61",
+        "midnight": "sha256:f3dd29490c4970ba8c6888386287dabe0c62babaad1cd8f1d4b095c482f35c3d",
+        "neutral": "sha256:d80907320f98d584153187c83e18b9ba188d30e024c2eea87e816a242cff32a8",
+        "technical": "sha256:9a771bdf850334d6de7a00ae1464dac731624ac4782aa03b2dede03656f66f9c"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The gray line carries point markers and there are no horizontal bars."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are circles along a track and no bars with category labels."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The timeline has a connecting rule and circles, with no horizontal bars."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The line joins white points and carries no bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The line shows discrete points and there are no labeled horizontal bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The exhibit shows circles on a track with no bar categories."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

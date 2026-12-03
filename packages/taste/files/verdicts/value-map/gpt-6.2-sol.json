@@ -25,10 +25,6 @@
         "answer": "n/a",
         "evidence": "The key orders shades of one blue from low to high."
       },
-      "value-map-one-period-change": {
-        "answer": "n/a",
-        "evidence": "The subtitle dates the map to 2025 alone."
-      },
       "header-present": {
         "answer": "yes",
         "evidence": "‘Working from home peaks in South East England’ sits above the map."
@@ -64,10 +60,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "Key heading and range labels read horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The key uses compact percentage ranges and ‘No data’."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -151,14 +143,6 @@
         "answer": "yes",
         "evidence": "All key and exhibit labels run left to right."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "There are no very long category labels on the map or key."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars are shown."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The key’s words and percentages are near-black on white."
@@ -192,10 +176,6 @@
       "value-map-bands": {
         "answer": "yes",
         "evidence": "Five labelled peach-to-brown ranges rise from 15.0–19.9% to 35.0–40.0%, plus a separate no-data entry."
-      },
-      "value-map-midpoint": {
-        "answer": "n/a",
-        "evidence": "A sequential warm ramp encodes increasing shares."
       },
       "value-map-one-period-change": {
         "answer": "n/a",
@@ -241,10 +221,6 @@
         "answer": "n/a",
         "evidence": "The category labels are short ranges and ‘No data’."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no labelled horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black key text stands out on cream."
@@ -283,10 +259,6 @@
         "answer": "n/a",
         "evidence": "The blue shades progress from dark to light along one sequence."
       },
-      "value-map-one-period-change": {
-        "answer": "n/a",
-        "evidence": "The subtitle names 2025 and no other data year."
-      },
       "header-present": {
         "answer": "yes",
         "evidence": "A large white headline identifies the finding."
@@ -322,10 +294,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "The key text and all header lines read horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No unusually long categorical names appear."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -495,14 +463,6 @@
         "answer": "yes",
         "evidence": "Headers and key labels read horizontally."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category labels are used."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars appear."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy legend type stands out against pale blue-grey."
@@ -576,5 +536,172 @@
       "percentOverDelta": 0,
       "maxChannelDelta": 0
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:361a47d6ace266db7572c8522650d9c549ffa239da52e0670bbd3af6b9b3c9fa",
+      "checklist": "sha256:3c5621aafa6577eac606739cc93e273d201a837ba8e08e493cc59c89c8fccab4",
+      "images": {
+        "clinical": "sha256:c7e0180dee6a368d067fc814ef4495ddba8ed9481252aa84c9a4724a5f9914c8",
+        "consulting": "sha256:d87202e078f65f7acbe5248f0dfbb8b2c09bf817b6ec0578c53fd8d0904e39cc",
+        "editorial": "sha256:06fc892e978fc5f57e5af023889e3933cb6cb0caf4efd79ed9c9e634b022a1a2",
+        "midnight": "sha256:d246d8ef0444cda778550fc469777090ee370050978e8c3f1c3ede393751c065",
+        "neutral": "sha256:8a33083a5ad55dc459d3055ed5c8f69dafc0a69be3d4e608b11964625ac53e06",
+        "technical": "sha256:b3acaa0fa05a9770cbaff52cc90d29ce82619fe80035e8b03d0bbe24f3e56f5f"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-map-one-period-change": {
+            "answer": "n/a",
+            "evidence": "The subtitle dates the map to 2025 alone."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "value-map-one-period-change",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:361a47d6ace266db7572c8522650d9c549ffa239da52e0670bbd3af6b9b3c9fa",
+      "checklist": "sha256:3c5621aafa6577eac606739cc93e273d201a837ba8e08e493cc59c89c8fccab4",
+      "images": {
+        "clinical": "sha256:c7e0180dee6a368d067fc814ef4495ddba8ed9481252aa84c9a4724a5f9914c8",
+        "consulting": "sha256:d87202e078f65f7acbe5248f0dfbb8b2c09bf817b6ec0578c53fd8d0904e39cc",
+        "editorial": "sha256:06fc892e978fc5f57e5af023889e3933cb6cb0caf4efd79ed9c9e634b022a1a2",
+        "midnight": "sha256:d246d8ef0444cda778550fc469777090ee370050978e8c3f1c3ede393751c065",
+        "neutral": "sha256:8a33083a5ad55dc459d3055ed5c8f69dafc0a69be3d4e608b11964625ac53e06",
+        "technical": "sha256:b3acaa0fa05a9770cbaff52cc90d29ce82619fe80035e8b03d0bbe24f3e56f5f"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "value-map-one-period-change": {
+            "answer": "n/a",
+            "evidence": "The subtitle names 2025 and no other data year."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No unusually long categorical names appear."
+          }
+        },
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The key uses compact percentage ranges and ‘No data’."
+          }
+        },
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There are no very long category labels on the map or key."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars are shown."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category labels are used."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars appear."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no labelled horizontal bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
+          "rule": "value-map-one-period-change",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:361a47d6ace266db7572c8522650d9c549ffa239da52e0670bbd3af6b9b3c9fa",
+      "checklist": "sha256:3c5621aafa6577eac606739cc93e273d201a837ba8e08e493cc59c89c8fccab4",
+      "images": {
+        "clinical": "sha256:c7e0180dee6a368d067fc814ef4495ddba8ed9481252aa84c9a4724a5f9914c8",
+        "consulting": "sha256:d87202e078f65f7acbe5248f0dfbb8b2c09bf817b6ec0578c53fd8d0904e39cc",
+        "editorial": "sha256:06fc892e978fc5f57e5af023889e3933cb6cb0caf4efd79ed9c9e634b022a1a2",
+        "midnight": "sha256:d246d8ef0444cda778550fc469777090ee370050978e8c3f1c3ede393751c065",
+        "neutral": "sha256:8a33083a5ad55dc459d3055ed5c8f69dafc0a69be3d4e608b11964625ac53e06",
+        "technical": "sha256:b3acaa0fa05a9770cbaff52cc90d29ce82619fe80035e8b03d0bbe24f3e56f5f"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "value-map-midpoint": {
+            "answer": "n/a",
+            "evidence": "A sequential warm ramp encodes increasing shares."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "value-map-midpoint",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    }
+  ]
 }

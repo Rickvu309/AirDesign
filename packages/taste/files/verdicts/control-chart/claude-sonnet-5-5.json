@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:a8bc0216312c39610bcc5c2aef190bdca10819f6af45b63fc2ac76a026f4b1a8",
+    "consulting": "sha256:779c31e3d099aa42bcd33f99f5bc420179cc2e90a6b89929b563e33174f0b5a6",
+    "editorial": "sha256:0235c9aa014d6bad9c25d71664b1f268069ddfee2db9ab79e5a56b1fe536cb93",
+    "midnight": "sha256:6d039ecb78d32675cc6f05efc77f66471730b64414adea3cd90f42ecd82d7807",
+    "neutral": "sha256:3bf6219162968e6bfe0dc96393d4e342d9188bd4c5d662440dfea56bb4186c3e",
+    "technical": "sha256:e45babc9d5c0149ac66f63fd0dec09e9bb85aae494d7bdea2a9cb378cad7d58c"
+  },
   "answers": {
     "clinical": {
       "control-chart-time": {
@@ -40,14 +48,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All tick, line and callout text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names; limit labels wrap over two lines but stay clear."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -84,6 +84,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate source text on white about 6:1."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "X-axis categories are W1 to W12 and right labels Upper control limit, Centre line, Lower control limit wrap onto two lines in full; nothing truncated."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a blue connected-dot line over W1-W12 with a red outlier at W4 and control limit lines, no bar rows."
       }
     },
     "consulting": {
@@ -94,10 +102,6 @@
       "control-chart-centre": {
         "answer": "yes",
         "evidence": "Dotted centre line and upper and lower control limit lines, each named at right."
-      },
-      "control-chart-limits": {
-        "answer": "n/a",
-        "evidence": "No warning limits drawn, control limits only."
       },
       "control-chart-signal": {
         "answer": "yes",
@@ -118,14 +122,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -162,6 +158,18 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey on white about 5.7:1."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Week labels W1 to W12 are short; the limit labels wrap on two lines but stay complete, with the royal-blue series unlabeled otherwise."
+      },
+      "control-chart-limits": {
+        "answer": "n/a",
+        "evidence": "No warning limits: only grey Upper control limit and Lower control limit lines plus a dotted Centre line, labelled at the right; no separate warning lines."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a line with dots over W1 to W12 and a red W4 outlier, with week labels under the x axis."
       }
     },
     "editorial": {
@@ -172,10 +180,6 @@
       "control-chart-centre": {
         "answer": "yes",
         "evidence": "Dotted centre line and control limit lines named at right."
-      },
-      "control-chart-limits": {
-        "answer": "n/a",
-        "evidence": "No warning limits."
       },
       "control-chart-signal": {
         "answer": "yes",
@@ -196,14 +200,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long categories."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -240,6 +236,18 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey on cream about 5:1."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "W1 to W12 axis labels are short, and the right-hand labels for the limits wrap fully without clipping."
+      },
+      "control-chart-limits": {
+        "answer": "n/a",
+        "evidence": "Only Upper control limit, Centre line and Lower control limit are drawn (3 sigma limits, split at W8); no separate warning limits appear."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a rust-coloured line with dots over W1 to W12, a crimson W4 outlier and limit lines, no bars with labels beside them."
       }
     },
     "midnight": {
@@ -250,10 +258,6 @@
       "control-chart-centre": {
         "answer": "yes",
         "evidence": "Dotted white centre line and named upper and lower control limit lines."
-      },
-      "control-chart-limits": {
-        "answer": "n/a",
-        "evidence": "No warning limits."
       },
       "control-chart-signal": {
         "answer": "yes",
@@ -274,14 +278,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long categories."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -318,6 +314,18 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Light grey-blue on navy above 7:1."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Week labels W1 to W12 and the wrapped Upper/Lower control limit labels are fully visible in white."
+      },
+      "control-chart-limits": {
+        "answer": "n/a",
+        "evidence": "No warning limits: on the dark slide only Upper control limit, Lower control limit and Centre line are drawn and named; no inner warning lines."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a light-blue dotted line chart with a coral W4 point; week labels W1-W12 run along the bottom."
       }
     },
     "neutral": {
@@ -328,10 +336,6 @@
       "control-chart-centre": {
         "answer": "yes",
         "evidence": "Dotted centre line and named upper and lower control limits."
-      },
-      "control-chart-limits": {
-        "answer": "n/a",
-        "evidence": "No warning limits."
       },
       "control-chart-signal": {
         "answer": "yes",
@@ -352,14 +356,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long categories."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -396,6 +392,18 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey on white about 5.5:1."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Categories W1 to W12 are short and the limit names wrap on two lines but remain complete."
+      },
+      "control-chart-limits": {
+        "answer": "n/a",
+        "evidence": "No warning limits: only two grey control limit lines per phase and a dotted centre line, with Upper/Lower control limit and Centre line named at the right."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a blue line chart with a large red dot at W4 and a W8 phase divider, category labels W1-W12 below the plot."
       }
     },
     "technical": {
@@ -406,10 +414,6 @@
       "control-chart-centre": {
         "answer": "yes",
         "evidence": "Dotted centre line and named control limits."
-      },
-      "control-chart-limits": {
-        "answer": "n/a",
-        "evidence": "No warning limits."
       },
       "control-chart-signal": {
         "answer": "yes",
@@ -430,14 +434,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long categories."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -474,59 +470,19 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate on near-white above 7:1."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "W1 to W12 axis labels are short, and the limit labels at the right are whole, wrapped across two lines."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Control chart of weekly waits W1-W12 with right-hand limit labels; no horizontal bars."
+      },
+      "control-chart-limits": {
+        "answer": "n/a",
+        "evidence": "No warning limits: the navy line sits between one upper and one lower control limit per phase, named at right with Centre line; no second pair of limits."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:a8bc0216312c39610bcc5c2aef190bdca10819f6af45b63fc2ac76a026f4b1a8",
-    "consulting": "sha256:779c31e3d099aa42bcd33f99f5bc420179cc2e90a6b89929b563e33174f0b5a6",
-    "editorial": "sha256:0235c9aa014d6bad9c25d71664b1f268069ddfee2db9ab79e5a56b1fe536cb93",
-    "midnight": "sha256:6d039ecb78d32675cc6f05efc77f66471730b64414adea3cd90f42ecd82d7807",
-    "neutral": "sha256:3bf6219162968e6bfe0dc96393d4e342d9188bd4c5d662440dfea56bb4186c3e",
-    "technical": "sha256:e45babc9d5c0149ac66f63fd0dec09e9bb85aae494d7bdea2a9cb378cad7d58c"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:a8bc0216312c39610bcc5c2aef190bdca10819f6af45b63fc2ac76a026f4b1a8",
-      "freshHash": "sha256:a8bc0216312c39610bcc5c2aef190bdca10819f6af45b63fc2ac76a026f4b1a8",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:779c31e3d099aa42bcd33f99f5bc420179cc2e90a6b89929b563e33174f0b5a6",
-      "freshHash": "sha256:779c31e3d099aa42bcd33f99f5bc420179cc2e90a6b89929b563e33174f0b5a6",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:0235c9aa014d6bad9c25d71664b1f268069ddfee2db9ab79e5a56b1fe536cb93",
-      "freshHash": "sha256:0235c9aa014d6bad9c25d71664b1f268069ddfee2db9ab79e5a56b1fe536cb93",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:6d039ecb78d32675cc6f05efc77f66471730b64414adea3cd90f42ecd82d7807",
-      "freshHash": "sha256:6d039ecb78d32675cc6f05efc77f66471730b64414adea3cd90f42ecd82d7807",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:3bf6219162968e6bfe0dc96393d4e342d9188bd4c5d662440dfea56bb4186c3e",
-      "freshHash": "sha256:3bf6219162968e6bfe0dc96393d4e342d9188bd4c5d662440dfea56bb4186c3e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:e45babc9d5c0149ac66f63fd0dec09e9bb85aae494d7bdea2a9cb378cad7d58c",
-      "freshHash": "sha256:e45babc9d5c0149ac66f63fd0dec09e9bb85aae494d7bdea2a9cb378cad7d58c",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -908,6 +864,191 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:2237028abdeaef11f96a89dc3d8abbf7578ebe7122418556ee2c6df02911f819",
+      "checklist": "sha256:f8ffd2ba8e64d61b8ca3e73409fcb298cadae4b2f47221394f6e34e35df9764a",
+      "images": {
+        "clinical": "sha256:a8bc0216312c39610bcc5c2aef190bdca10819f6af45b63fc2ac76a026f4b1a8",
+        "consulting": "sha256:779c31e3d099aa42bcd33f99f5bc420179cc2e90a6b89929b563e33174f0b5a6",
+        "editorial": "sha256:0235c9aa014d6bad9c25d71664b1f268069ddfee2db9ab79e5a56b1fe536cb93",
+        "midnight": "sha256:6d039ecb78d32675cc6f05efc77f66471730b64414adea3cd90f42ecd82d7807",
+        "neutral": "sha256:3bf6219162968e6bfe0dc96393d4e342d9188bd4c5d662440dfea56bb4186c3e",
+        "technical": "sha256:e45babc9d5c0149ac66f63fd0dec09e9bb85aae494d7bdea2a9cb378cad7d58c"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names; limit labels wrap over two lines but stay clear."
+          }
+        },
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names."
+          }
+        },
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long categories."
+          }
+        },
+        "midnight": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long categories."
+          }
+        },
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long categories."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long categories."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:2237028abdeaef11f96a89dc3d8abbf7578ebe7122418556ee2c6df02911f819",
+      "checklist": "sha256:f8ffd2ba8e64d61b8ca3e73409fcb298cadae4b2f47221394f6e34e35df9764a",
+      "images": {
+        "clinical": "sha256:a8bc0216312c39610bcc5c2aef190bdca10819f6af45b63fc2ac76a026f4b1a8",
+        "consulting": "sha256:779c31e3d099aa42bcd33f99f5bc420179cc2e90a6b89929b563e33174f0b5a6",
+        "editorial": "sha256:0235c9aa014d6bad9c25d71664b1f268069ddfee2db9ab79e5a56b1fe536cb93",
+        "midnight": "sha256:6d039ecb78d32675cc6f05efc77f66471730b64414adea3cd90f42ecd82d7807",
+        "neutral": "sha256:3bf6219162968e6bfe0dc96393d4e342d9188bd4c5d662440dfea56bb4186c3e",
+        "technical": "sha256:e45babc9d5c0149ac66f63fd0dec09e9bb85aae494d7bdea2a9cb378cad7d58c"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "control-chart-limits": {
+            "answer": "n/a",
+            "evidence": "No warning limits."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:2237028abdeaef11f96a89dc3d8abbf7578ebe7122418556ee2c6df02911f819",
+      "checklist": "sha256:f8ffd2ba8e64d61b8ca3e73409fcb298cadae4b2f47221394f6e34e35df9764a",
+      "images": {
+        "clinical": "sha256:a8bc0216312c39610bcc5c2aef190bdca10819f6af45b63fc2ac76a026f4b1a8",
+        "consulting": "sha256:779c31e3d099aa42bcd33f99f5bc420179cc2e90a6b89929b563e33174f0b5a6",
+        "editorial": "sha256:0235c9aa014d6bad9c25d71664b1f268069ddfee2db9ab79e5a56b1fe536cb93",
+        "midnight": "sha256:6d039ecb78d32675cc6f05efc77f66471730b64414adea3cd90f42ecd82d7807",
+        "neutral": "sha256:3bf6219162968e6bfe0dc96393d4e342d9188bd4c5d662440dfea56bb4186c3e",
+        "technical": "sha256:e45babc9d5c0149ac66f63fd0dec09e9bb85aae494d7bdea2a9cb378cad7d58c"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "consulting": {
+          "control-chart-limits": {
+            "answer": "n/a",
+            "evidence": "No warning limits drawn, control limits only."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "midnight": {
+          "control-chart-limits": {
+            "answer": "n/a",
+            "evidence": "No warning limits."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "neutral": {
+          "control-chart-limits": {
+            "answer": "n/a",
+            "evidence": "No warning limits."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "technical": {
+          "control-chart-limits": {
+            "answer": "n/a",
+            "evidence": "No warning limits."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:a8bc0216312c39610bcc5c2aef190bdca10819f6af45b63fc2ac76a026f4b1a8",
+      "freshHash": "sha256:a8bc0216312c39610bcc5c2aef190bdca10819f6af45b63fc2ac76a026f4b1a8",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:779c31e3d099aa42bcd33f99f5bc420179cc2e90a6b89929b563e33174f0b5a6",
+      "freshHash": "sha256:779c31e3d099aa42bcd33f99f5bc420179cc2e90a6b89929b563e33174f0b5a6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:0235c9aa014d6bad9c25d71664b1f268069ddfee2db9ab79e5a56b1fe536cb93",
+      "freshHash": "sha256:0235c9aa014d6bad9c25d71664b1f268069ddfee2db9ab79e5a56b1fe536cb93",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:6d039ecb78d32675cc6f05efc77f66471730b64414adea3cd90f42ecd82d7807",
+      "freshHash": "sha256:6d039ecb78d32675cc6f05efc77f66471730b64414adea3cd90f42ecd82d7807",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:3bf6219162968e6bfe0dc96393d4e342d9188bd4c5d662440dfea56bb4186c3e",
+      "freshHash": "sha256:3bf6219162968e6bfe0dc96393d4e342d9188bd4c5d662440dfea56bb4186c3e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:e45babc9d5c0149ac66f63fd0dec09e9bb85aae494d7bdea2a9cb378cad7d58c",
+      "freshHash": "sha256:e45babc9d5c0149ac66f63fd0dec09e9bb85aae494d7bdea2a9cb378cad7d58c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

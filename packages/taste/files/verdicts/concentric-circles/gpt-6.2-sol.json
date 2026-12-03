@@ -45,10 +45,6 @@
         "answer": "yes",
         "evidence": "The labels use plain market terms, and the accompanying focus and scale notes give no competing names."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The exhibit contains circles and no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The inner blue fill gives the dark ring text 5.55:1 contrast, and the scale note on white measures 6.37:1."
@@ -90,10 +86,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "‘UK van market’, ‘Fleet leasing’ and ‘Small fleets’ are plain descriptions, and the notes introduce no alternate category wording."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars beside the category labels."
       },
       "label-contrast": {
         "answer": "yes",
@@ -137,10 +129,6 @@
         "answer": "yes",
         "evidence": "The market names are plain descriptions, and the only extra text marks the focus and explains scale."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The labelled shapes are circles, and no bars appear."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on the deepest terracotta fill measures 6.50:1, and the scale note on the cream canvas measures 5.98:1."
@@ -182,10 +170,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The labels name the market and its segments in ordinary language, with the notes limited to focus and scale."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars are present in the dark chart."
       },
       "label-contrast": {
         "answer": "yes",
@@ -229,10 +213,6 @@
         "answer": "yes",
         "evidence": "The names use straightforward market language, and the focus and scale notes contain no alternate category names."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The image shows no horizontal bars to align labels against."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The dark inner-circle text measures 7.12:1 against its blue fill, and the grey scale note measures 5.96:1 against white."
@@ -263,10 +243,6 @@
         "answer": "yes",
         "evidence": "The Small fleets outline is heavier than the other two, and ‘Our focus’ sits beneath its £0.9bn value."
       },
-      "conc-influence-stated": {
-        "answer": "yes",
-        "evidence": "The chart nests smaller segments within the larger market and depicts no direction of influence."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Each name sits directly above its amount within the same region."
@@ -274,10 +250,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The categories are named plainly as UK van market, Fleet leasing and Small fleets, and the notes use no conflicting terms."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars appear beside the ring labels."
       },
       "label-contrast": {
         "answer": "yes",
@@ -452,6 +424,124 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:d6f0ee7405785e1c3072df32b5a8facbacb207fbffb37a7982411c6b84489ae4",
+      "checklist": "sha256:4b6294afec9b97f6003f90f69b6c0d8e327eaa319a640a92865da9f133fe376c",
+      "images": {
+        "clinical": "sha256:4e586afe1898f47d525c6a64530fdd2ff28dc7ae9e2b8a6326a1f137a78d0663",
+        "consulting": "sha256:e50172b5a73f4d2cfe15a4c11c9574473e73fb4f00a061a4d9dc5c7d2ac63d28",
+        "editorial": "sha256:f908db899f7793c31ec0e7b722ee6644f827935dd9f36d4895a19a6a698bf4a0",
+        "midnight": "sha256:4db112e8784f6809fea3ab5e2bb27c388f131ed2cda0cd4f2e1ef0fcedc434b4",
+        "neutral": "sha256:acebc975542462790dce2b57926c8700b4d6ac3ffbe251ae5399db1c78356172",
+        "technical": "sha256:056cc0ec18f7596ff7dcbf930203ca715f63997d44b07b960cd4e6bd75e43cfa"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The exhibit contains circles and no horizontal bars."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars beside the category labels."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The labelled shapes are circles, and no bars appear."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars are present in the dark chart."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The image shows no horizontal bars to align labels against."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars appear beside the ring labels."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:d6f0ee7405785e1c3072df32b5a8facbacb207fbffb37a7982411c6b84489ae4",
+      "checklist": "sha256:4b6294afec9b97f6003f90f69b6c0d8e327eaa319a640a92865da9f133fe376c",
+      "images": {
+        "clinical": "sha256:4e586afe1898f47d525c6a64530fdd2ff28dc7ae9e2b8a6326a1f137a78d0663",
+        "consulting": "sha256:e50172b5a73f4d2cfe15a4c11c9574473e73fb4f00a061a4d9dc5c7d2ac63d28",
+        "editorial": "sha256:f908db899f7793c31ec0e7b722ee6644f827935dd9f36d4895a19a6a698bf4a0",
+        "midnight": "sha256:4db112e8784f6809fea3ab5e2bb27c388f131ed2cda0cd4f2e1ef0fcedc434b4",
+        "neutral": "sha256:acebc975542462790dce2b57926c8700b4d6ac3ffbe251ae5399db1c78356172",
+        "technical": "sha256:056cc0ec18f7596ff7dcbf930203ca715f63997d44b07b960cd4e6bd75e43cfa"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "technical": {
+          "conc-influence-stated": {
+            "answer": "yes",
+            "evidence": "The chart nests smaller segments within the larger market and depicts no direction of influence."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "technical",
+          "rule": "conc-influence-stated",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

@@ -41,18 +41,6 @@
         "answer": "yes",
         "evidence": "Dark text on the pale cards clears WCAG AA."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "There are no chart labels; the column headings name the products directly."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "There is no chart label term to compare with exhibit text."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars or bar-side labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on the pale cards clears WCAG AA."
@@ -69,21 +57,9 @@
         "answer": "yes",
         "evidence": "Current is a descriptive status word."
       },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "The word Current states the status; fill colour is not needed to read it."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "Only one status tag appears, so there is no second colour to compare."
-      },
       "tag-contrast": {
         "answer": "yes",
         "evidence": "White Current text on the blue tag clears WCAG AA."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "There is no table and no empty spacer rows or columns."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -123,18 +99,6 @@
         "answer": "yes",
         "evidence": "Near-black text on the light gray cards clears WCAG AA."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "There are no chart labels; the column headings name the products directly."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "There is no chart label term to compare with exhibit text."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars or bar-side labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on the light gray cards clears WCAG AA."
@@ -151,21 +115,9 @@
         "answer": "yes",
         "evidence": "Current is a descriptive status word."
       },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "The word Current states the status; fill colour is not needed to read it."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "Only one status tag appears, so there is no second colour to compare."
-      },
       "tag-contrast": {
         "answer": "yes",
         "evidence": "White Current text on the blue tag clears WCAG AA."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "There is no table and no empty spacer rows or columns."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -205,18 +157,6 @@
         "answer": "yes",
         "evidence": "Dark text on the cream cards clears WCAG AA."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "There are no chart labels; the column headings name the products directly."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "There is no chart label term to compare with exhibit text."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars or bar-side labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on the cream cards clears WCAG AA."
@@ -233,21 +173,9 @@
         "answer": "yes",
         "evidence": "Current is a descriptive status word."
       },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "The word Current states the status; fill colour is not needed to read it."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "Only one status tag appears, so there is no second colour to compare."
-      },
       "tag-contrast": {
         "answer": "yes",
         "evidence": "White Current text on the rust tag clears WCAG AA."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "There is no table and no empty spacer rows or columns."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -287,18 +215,6 @@
         "answer": "yes",
         "evidence": "Light text on the dark cards clears WCAG AA."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "There are no chart labels; the column headings name the products directly."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "There is no chart label term to compare with exhibit text."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars or bar-side labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light text on the dark cards clears WCAG AA."
@@ -315,21 +231,9 @@
         "answer": "yes",
         "evidence": "Current is a descriptive status word."
       },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "The word Current states the status; fill colour is not needed to read it."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "Only one status tag appears, so there is no second colour to compare."
-      },
       "tag-contrast": {
         "answer": "yes",
         "evidence": "Dark Current text on the light-blue tag clears WCAG AA."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "There is no table and no empty spacer rows or columns."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -369,18 +273,6 @@
         "answer": "yes",
         "evidence": "Dark text on the pale cards clears WCAG AA."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "There are no chart labels; the column headings name the products directly."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "There is no chart label term to compare with exhibit text."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars or bar-side labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on the pale cards clears WCAG AA."
@@ -397,21 +289,9 @@
         "answer": "yes",
         "evidence": "Current is a descriptive status word."
       },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "The word Current states the status; fill colour is not needed to read it."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "Only one status tag appears, so there is no second colour to compare."
-      },
       "tag-contrast": {
         "answer": "yes",
         "evidence": "White Current text on the blue tag clears WCAG AA."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "There is no table and no empty spacer rows or columns."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -451,18 +331,6 @@
         "answer": "yes",
         "evidence": "Dark text on the very pale cards clears WCAG AA."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "There are no chart labels; the column headings name the products directly."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "There is no chart label term to compare with exhibit text."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars or bar-side labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on the very pale cards clears WCAG AA."
@@ -479,10 +347,6 @@
         "answer": "yes",
         "evidence": "Current is a descriptive status word."
       },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "The word Current states the status; fill colour is not needed to read it."
-      },
       "tag-consistent-colour": {
         "answer": "yes",
         "evidence": "Only one status tag appears, so there is no second colour to compare."
@@ -490,10 +354,6 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "White Current text on the blue tag clears WCAG AA."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "There is no table and no empty spacer rows or columns."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -1004,6 +864,414 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:2c50937587b6c337fad12e773ed35e76725d1f717b3336588017489465bf0173",
+      "checklist": "sha256:b2ea3898d275ddf1fcf5286725f558d7171adcfedbbaab03ef45fb3a9c430967",
+      "images": {
+        "clinical": "sha256:5184988eeb4a9589bd32b5d3defc99be1eba3785a2b0c7c01abca03e9ed3d3ef",
+        "consulting": "sha256:be2f028083bb4b1ba30bd8f930521edf41e3bd15f5295b4d900731ed9e5d0f14",
+        "editorial": "sha256:47859e4452538f799159cb3c764131ead26280e7a6853083fd04602e2fb1a7d7",
+        "midnight": "sha256:d9f6c00a6922918db3e548e8775ad9bf1ca488f89f45e0f9469269c724b96fa2",
+        "neutral": "sha256:af2e0391dce42a9e790c0b72f1d564bb14ccb8748af682b60c92f9712d6d0b83",
+        "technical": "sha256:ee6f7695fc0873d5f99fe56646c80b0e327f3ccb6a222dec2d86f78e8ba1d7b3"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "There are no chart labels; the column headings name the products directly."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "There is no chart label term to compare with exhibit text."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "The word Current states the status; fill colour is not needed to read it."
+          },
+          "tag-consistent-colour": {
+            "answer": "yes",
+            "evidence": "Only one status tag appears, so there is no second colour to compare."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "There is no table and no empty spacer rows or columns."
+          }
+        },
+        "consulting": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "There are no chart labels; the column headings name the products directly."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "There is no chart label term to compare with exhibit text."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "The word Current states the status; fill colour is not needed to read it."
+          },
+          "tag-consistent-colour": {
+            "answer": "yes",
+            "evidence": "Only one status tag appears, so there is no second colour to compare."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "There is no table and no empty spacer rows or columns."
+          }
+        },
+        "editorial": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "There are no chart labels; the column headings name the products directly."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "There is no chart label term to compare with exhibit text."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "The word Current states the status; fill colour is not needed to read it."
+          },
+          "tag-consistent-colour": {
+            "answer": "yes",
+            "evidence": "Only one status tag appears, so there is no second colour to compare."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "There is no table and no empty spacer rows or columns."
+          }
+        },
+        "midnight": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "There are no chart labels; the column headings name the products directly."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "There is no chart label term to compare with exhibit text."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "The word Current states the status; fill colour is not needed to read it."
+          },
+          "tag-consistent-colour": {
+            "answer": "yes",
+            "evidence": "Only one status tag appears, so there is no second colour to compare."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "There is no table and no empty spacer rows or columns."
+          }
+        },
+        "neutral": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "There are no chart labels; the column headings name the products directly."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "There is no chart label term to compare with exhibit text."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "The word Current states the status; fill colour is not needed to read it."
+          },
+          "tag-consistent-colour": {
+            "answer": "yes",
+            "evidence": "Only one status tag appears, so there is no second colour to compare."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "There is no table and no empty spacer rows or columns."
+          }
+        },
+        "technical": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "There are no chart labels; the column headings name the products directly."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "There is no chart label term to compare with exhibit text."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "The word Current states the status; fill colour is not needed to read it."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "There is no table and no empty spacer rows or columns."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "clinical",
+          "rule": "tag-visible-meaning",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-visible-meaning",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-visible-meaning",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-visible-meaning",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-visible-meaning",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "technical",
+          "rule": "tag-visible-meaning",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "clinical",
+          "rule": "tag-consistent-colour",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-consistent-colour",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-consistent-colour",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-consistent-colour",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-consistent-colour",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "clinical",
+          "rule": "cell-spacers",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "consulting",
+          "rule": "cell-spacers",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "editorial",
+          "rule": "cell-spacers",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "midnight",
+          "rule": "cell-spacers",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "neutral",
+          "rule": "cell-spacers",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "technical",
+          "rule": "cell-spacers",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:2c50937587b6c337fad12e773ed35e76725d1f717b3336588017489465bf0173",
+      "checklist": "sha256:b2ea3898d275ddf1fcf5286725f558d7171adcfedbbaab03ef45fb3a9c430967",
+      "images": {
+        "clinical": "sha256:5184988eeb4a9589bd32b5d3defc99be1eba3785a2b0c7c01abca03e9ed3d3ef",
+        "consulting": "sha256:be2f028083bb4b1ba30bd8f930521edf41e3bd15f5295b4d900731ed9e5d0f14",
+        "editorial": "sha256:47859e4452538f799159cb3c764131ead26280e7a6853083fd04602e2fb1a7d7",
+        "midnight": "sha256:d9f6c00a6922918db3e548e8775ad9bf1ca488f89f45e0f9469269c724b96fa2",
+        "neutral": "sha256:af2e0391dce42a9e790c0b72f1d564bb14ccb8748af682b60c92f9712d6d0b83",
+        "technical": "sha256:ee6f7695fc0873d5f99fe56646c80b0e327f3ccb6a222dec2d86f78e8ba1d7b3"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars or bar-side labels."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars or bar-side labels."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars or bar-side labels."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars or bar-side labels."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars or bar-side labels."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars or bar-side labels."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

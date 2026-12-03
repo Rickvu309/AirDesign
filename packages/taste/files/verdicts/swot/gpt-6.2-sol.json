@@ -6,7 +6,15 @@
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:5beaee3fd864a004420bea4c110689a25187c74d1fa3b6016a0b812027cecc5d",
+    "consulting": "sha256:35f418cf2f78b57f052935377d57407be700f97c52bc284cdf9897b0160a8479",
+    "editorial": "sha256:a39b047cd0cb621c446716a2e4611a7e685151f9f9fec7612c428ace1ba55845",
+    "midnight": "sha256:5198add8d3d27e0fe878d414f06d7d4bd7e41bed23f1db514bc0f54f773c1d4a",
+    "neutral": "sha256:171df94653c2f484bf9c3361f1ec22a482e739973de07a899661424a0f91fab0",
+    "technical": "sha256:5bf76de4696e484931fc1b3e10901aec3b56f6bd62d74a4d3155ca924427f3eb"
+  },
   "answers": {
     "clinical": {
       "swot-four-groups": {
@@ -24,10 +32,6 @@
       "swot-pairs-stay-together": {
         "answer": "yes",
         "evidence": "The upper pair is internal and the lower pair is external."
-      },
-      "swot-helpful-and-harmful-sides": {
-        "answer": "n/a",
-        "evidence": "The grid shows no explicit polarity axis."
       },
       "swot-refined-not-raw": {
         "answer": "yes",
@@ -57,14 +61,6 @@
         "answer": "yes",
         "evidence": "A shaded heading introduces each group."
       },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No bullet ends with a comma, semicolon or conjunction."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Only ordinary bullet dots appear."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark navy bullets and wording sit on white."
@@ -72,6 +68,14 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "The blue subject line stands on white."
+      },
+      "swot-helpful-and-harmful-sides": {
+        "answer": "yes",
+        "evidence": "The center gutter leaves Strengths over Opportunities on the left and Weaknesses over Threats on the right, in the light blue-gray grid."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The dot before the 92% on-time metric in Strengths matches the dots before the items under Weaknesses."
       }
     },
     "consulting": {
@@ -91,17 +95,9 @@
         "answer": "yes",
         "evidence": "Each pair occupies one row."
       },
-      "swot-helpful-and-harmful-sides": {
-        "answer": "n/a",
-        "evidence": "The four gray bands have no explicit polarity mark."
-      },
       "swot-refined-not-raw": {
         "answer": "yes",
         "evidence": "There are three concise strategic observations per category."
-      },
-      "swot-position-not-plan": {
-        "answer": "yes",
-        "evidence": "The panels state operating and market facts without prescribing responses."
       },
       "swot-subject-named": {
         "answer": "yes",
@@ -127,10 +123,6 @@
         "answer": "yes",
         "evidence": "The entries end directly on words or figures, without separators."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Only standard bullets serve as markers."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark navy bullets stand on white."
@@ -138,6 +130,18 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Vivid blue title lettering sits on white."
+      },
+      "swot-helpful-and-harmful-sides": {
+        "answer": "yes",
+        "evidence": "The two left-side gray headings read Strengths and Opportunities. The right-side gray headings read Weaknesses and Threats."
+      },
+      "swot-position-not-plan": {
+        "answer": "yes",
+        "evidence": "The Opportunities card states port volume growth, rivals listed for sale and grants available. No response to these conditions is stated."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The navy dot beside each of the three Threats items matches the marks in the other square-cornered quadrants."
       }
     },
     "editorial": {
@@ -157,17 +161,9 @@
         "answer": "yes",
         "evidence": "The upper row is internal and the lower row is external."
       },
-      "swot-helpful-and-harmful-sides": {
-        "answer": "n/a",
-        "evidence": "No helpful or harmful axis is marked."
-      },
       "swot-refined-not-raw": {
         "answer": "yes",
         "evidence": "The four groups have three compact points each."
-      },
-      "swot-position-not-plan": {
-        "answer": "yes",
-        "evidence": "No tracking after pickup and Grants for new trucks describe existing conditions."
       },
       "swot-subject-named": {
         "answer": "yes",
@@ -189,14 +185,6 @@
         "answer": "yes",
         "evidence": "A bold group name appears above each list."
       },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "Each bullet ends directly on its fact without trailing punctuation."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Plain dots mark the entries."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-black bullets and copy stand on cream."
@@ -204,6 +192,14 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "The rust title stands on pale cream."
+      },
+      "swot-helpful-and-harmful-sides": {
+        "answer": "yes",
+        "evidence": "The beige panels place the cost and fleet advantages above port growth and grant opportunities on the left, with both risk panels on the right."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The two cream lower cards use the same solid black bullets for both Grants for new trucks and A 7,000-driver shortage."
       }
     },
     "midnight": {
@@ -223,17 +219,9 @@
         "answer": "yes",
         "evidence": "Internal factors share the top and external factors share the bottom."
       },
-      "swot-helpful-and-harmful-sides": {
-        "answer": "n/a",
-        "evidence": "The four dark cards have no marked polarity axis."
-      },
       "swot-refined-not-raw": {
         "answer": "yes",
         "evidence": "Each panel has three one-line observations."
-      },
-      "swot-position-not-plan": {
-        "answer": "yes",
-        "evidence": "Diesel prices and client concentration are stated as conditions."
       },
       "swot-subject-named": {
         "answer": "yes",
@@ -259,10 +247,6 @@
         "answer": "yes",
         "evidence": "The entries end on content words or numbers without separators."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Only ordinary bullets appear."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "White bullets and copy sit on navy."
@@ -270,6 +254,18 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "The light-blue caption is distinct on navy."
+      },
+      "swot-helpful-and-harmful-sides": {
+        "answer": "yes",
+        "evidence": "The two rounded navy panels on the left contain Strengths and Opportunities, and the two on the right contain Weaknesses and Threats."
+      },
+      "swot-position-not-plan": {
+        "answer": "yes",
+        "evidence": "The dark slide describes conditions such as 28% driver turnover and 18% higher diesel prices. Its bullets end with the position assessment."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The white dots used by the three Strengths entries also mark the three Weaknesses entries on the navy ground."
       }
     },
     "neutral": {
@@ -289,17 +285,9 @@
         "answer": "yes",
         "evidence": "The two rows keep company and market pairs together."
       },
-      "swot-helpful-and-harmful-sides": {
-        "answer": "n/a",
-        "evidence": "No polarity mark identifies the columns."
-      },
       "swot-refined-not-raw": {
         "answer": "yes",
         "evidence": "All four groups are limited to three concise bullets."
-      },
-      "swot-position-not-plan": {
-        "answer": "yes",
-        "evidence": "Two rivals up for sale states a condition without calling for acquisition."
       },
       "swot-subject-named": {
         "answer": "yes",
@@ -309,10 +297,6 @@
         "answer": "yes",
         "evidence": "All bullets use brief descriptive fragments."
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "There are no steps or ranks in the cells."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "Each item starts with a round bullet."
@@ -321,14 +305,6 @@
         "answer": "yes",
         "evidence": "Each list is headed by its category name."
       },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "The client bullet has an internal comma and no item ends with one."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "The markers are standard dots."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-black bullet text stands on white."
@@ -336,6 +312,18 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Blue lettering stands on white."
+      },
+      "swot-helpful-and-harmful-sides": {
+        "answer": "yes",
+        "evidence": "The left rounded column pairs Strengths with Opportunities and the right rounded column pairs Weaknesses with Threats."
+      },
+      "swot-position-not-plan": {
+        "answer": "yes",
+        "evidence": "The grid lists the 240-truck fleet, one client's share of sales and surrounding market conditions. No follow-up steps appear."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "All lists use the same round black bullet in the white card bodies, including the concentration figure of 34% and the port growth figure of 6%."
       }
     },
     "technical": {
@@ -355,17 +343,9 @@
         "answer": "yes",
         "evidence": "The internal pair shares the first row and the external pair the second."
       },
-      "swot-helpful-and-harmful-sides": {
-        "answer": "n/a",
-        "evidence": "The grid has no explicit polarity separator."
-      },
       "swot-refined-not-raw": {
         "answer": "yes",
         "evidence": "Each panel is limited to three short factors."
-      },
-      "swot-position-not-plan": {
-        "answer": "yes",
-        "evidence": "The bullets list conditions without instructions."
       },
       "swot-subject-named": {
         "answer": "yes",
@@ -391,10 +371,6 @@
         "answer": "yes",
         "evidence": "No bullet ends with a conjunction, comma or semicolon."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "All markers are conventional bullets."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Navy list text stands on pale blue-gray."
@@ -402,59 +378,19 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark blue subject line stands on the pale canvas."
+      },
+      "swot-helpful-and-harmful-sides": {
+        "answer": "yes",
+        "evidence": "Across the gutter in the icy blue grid, helpful factors occupy the left column and harmful factors the right, each in its named quadrant."
+      },
+      "swot-position-not-plan": {
+        "answer": "yes",
+        "evidence": "The bullets include the lowest cost per mile, 92% on-time delivery and a 7,000-driver shortage. They report conditions and offer no action steps."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The navy dot at “No tracking after pickup” matches the dot at “Two rivals up for sale” in the differently named quadrant."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:5beaee3fd864a004420bea4c110689a25187c74d1fa3b6016a0b812027cecc5d",
-    "consulting": "sha256:35f418cf2f78b57f052935377d57407be700f97c52bc284cdf9897b0160a8479",
-    "editorial": "sha256:a39b047cd0cb621c446716a2e4611a7e685151f9f9fec7612c428ace1ba55845",
-    "midnight": "sha256:5198add8d3d27e0fe878d414f06d7d4bd7e41bed23f1db514bc0f54f773c1d4a",
-    "neutral": "sha256:171df94653c2f484bf9c3361f1ec22a482e739973de07a899661424a0f91fab0",
-    "technical": "sha256:5bf76de4696e484931fc1b3e10901aec3b56f6bd62d74a4d3155ca924427f3eb"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:5beaee3fd864a004420bea4c110689a25187c74d1fa3b6016a0b812027cecc5d",
-      "freshHash": "sha256:5beaee3fd864a004420bea4c110689a25187c74d1fa3b6016a0b812027cecc5d",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:35f418cf2f78b57f052935377d57407be700f97c52bc284cdf9897b0160a8479",
-      "freshHash": "sha256:35f418cf2f78b57f052935377d57407be700f97c52bc284cdf9897b0160a8479",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:a39b047cd0cb621c446716a2e4611a7e685151f9f9fec7612c428ace1ba55845",
-      "freshHash": "sha256:a39b047cd0cb621c446716a2e4611a7e685151f9f9fec7612c428ace1ba55845",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:5198add8d3d27e0fe878d414f06d7d4bd7e41bed23f1db514bc0f54f773c1d4a",
-      "freshHash": "sha256:5198add8d3d27e0fe878d414f06d7d4bd7e41bed23f1db514bc0f54f773c1d4a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:171df94653c2f484bf9c3361f1ec22a482e739973de07a899661424a0f91fab0",
-      "freshHash": "sha256:171df94653c2f484bf9c3361f1ec22a482e739973de07a899661424a0f91fab0",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:5bf76de4696e484931fc1b3e10901aec3b56f6bd62d74a4d3155ca924427f3eb",
-      "freshHash": "sha256:5bf76de4696e484931fc1b3e10901aec3b56f6bd62d74a4d3155ca924427f3eb",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -668,6 +604,269 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:7e28c79e8ec15a1edc690fb895608b12510ea9640ada28e1dc6af31bc186e11f",
+      "checklist": "sha256:e4ead369e6a36ae147a0b738b3400edd9c220df827cd5418ba34120bc629ed17",
+      "images": {
+        "clinical": "sha256:5beaee3fd864a004420bea4c110689a25187c74d1fa3b6016a0b812027cecc5d",
+        "consulting": "sha256:35f418cf2f78b57f052935377d57407be700f97c52bc284cdf9897b0160a8479",
+        "editorial": "sha256:a39b047cd0cb621c446716a2e4611a7e685151f9f9fec7612c428ace1ba55845",
+        "midnight": "sha256:5198add8d3d27e0fe878d414f06d7d4bd7e41bed23f1db514bc0f54f773c1d4a",
+        "neutral": "sha256:171df94653c2f484bf9c3361f1ec22a482e739973de07a899661424a0f91fab0",
+        "technical": "sha256:5bf76de4696e484931fc1b3e10901aec3b56f6bd62d74a4d3155ca924427f3eb"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "swot-helpful-and-harmful-sides": {
+            "answer": "n/a",
+            "evidence": "The grid shows no explicit polarity axis."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Only ordinary bullet dots appear."
+          }
+        },
+        "consulting": {
+          "swot-helpful-and-harmful-sides": {
+            "answer": "n/a",
+            "evidence": "The four gray bands have no explicit polarity mark."
+          },
+          "swot-position-not-plan": {
+            "answer": "yes",
+            "evidence": "The panels state operating and market facts without prescribing responses."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Only standard bullets serve as markers."
+          }
+        },
+        "editorial": {
+          "swot-helpful-and-harmful-sides": {
+            "answer": "n/a",
+            "evidence": "No helpful or harmful axis is marked."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Plain dots mark the entries."
+          }
+        },
+        "midnight": {
+          "swot-helpful-and-harmful-sides": {
+            "answer": "n/a",
+            "evidence": "The four dark cards have no marked polarity axis."
+          },
+          "swot-position-not-plan": {
+            "answer": "yes",
+            "evidence": "Diesel prices and client concentration are stated as conditions."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Only ordinary bullets appear."
+          }
+        },
+        "neutral": {
+          "swot-helpful-and-harmful-sides": {
+            "answer": "n/a",
+            "evidence": "No polarity mark identifies the columns."
+          },
+          "swot-position-not-plan": {
+            "answer": "yes",
+            "evidence": "Two rivals up for sale states a condition without calling for acquisition."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "The markers are standard dots."
+          }
+        },
+        "technical": {
+          "swot-helpful-and-harmful-sides": {
+            "answer": "n/a",
+            "evidence": "The grid has no explicit polarity separator."
+          },
+          "swot-position-not-plan": {
+            "answer": "yes",
+            "evidence": "The bullets list conditions without instructions."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "All markers are conventional bullets."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:7e28c79e8ec15a1edc690fb895608b12510ea9640ada28e1dc6af31bc186e11f",
+      "checklist": "sha256:e4ead369e6a36ae147a0b738b3400edd9c220df827cd5418ba34120bc629ed17",
+      "images": {
+        "clinical": "sha256:5beaee3fd864a004420bea4c110689a25187c74d1fa3b6016a0b812027cecc5d",
+        "consulting": "sha256:35f418cf2f78b57f052935377d57407be700f97c52bc284cdf9897b0160a8479",
+        "editorial": "sha256:a39b047cd0cb621c446716a2e4611a7e685151f9f9fec7612c428ace1ba55845",
+        "midnight": "sha256:5198add8d3d27e0fe878d414f06d7d4bd7e41bed23f1db514bc0f54f773c1d4a",
+        "neutral": "sha256:171df94653c2f484bf9c3361f1ec22a482e739973de07a899661424a0f91fab0",
+        "technical": "sha256:5bf76de4696e484931fc1b3e10901aec3b56f6bd62d74a4d3155ca924427f3eb"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "swot-position-not-plan": {
+            "answer": "yes",
+            "evidence": "No tracking after pickup and Grants for new trucks describe existing conditions."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "swot-position-not-plan",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:7e28c79e8ec15a1edc690fb895608b12510ea9640ada28e1dc6af31bc186e11f",
+      "checklist": "sha256:e4ead369e6a36ae147a0b738b3400edd9c220df827cd5418ba34120bc629ed17",
+      "images": {
+        "clinical": "sha256:5beaee3fd864a004420bea4c110689a25187c74d1fa3b6016a0b812027cecc5d",
+        "consulting": "sha256:35f418cf2f78b57f052935377d57407be700f97c52bc284cdf9897b0160a8479",
+        "editorial": "sha256:a39b047cd0cb621c446716a2e4611a7e685151f9f9fec7612c428ace1ba55845",
+        "midnight": "sha256:5198add8d3d27e0fe878d414f06d7d4bd7e41bed23f1db514bc0f54f773c1d4a",
+        "neutral": "sha256:171df94653c2f484bf9c3361f1ec22a482e739973de07a899661424a0f91fab0",
+        "technical": "sha256:5bf76de4696e484931fc1b3e10901aec3b56f6bd62d74a4d3155ca924427f3eb"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "neutral": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "The client bullet has an internal comma and no item ends with one."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "neutral",
+          "rule": "list-item-terminators",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:7e28c79e8ec15a1edc690fb895608b12510ea9640ada28e1dc6af31bc186e11f",
+      "checklist": "sha256:e4ead369e6a36ae147a0b738b3400edd9c220df827cd5418ba34120bc629ed17",
+      "images": {
+        "clinical": "sha256:5beaee3fd864a004420bea4c110689a25187c74d1fa3b6016a0b812027cecc5d",
+        "consulting": "sha256:35f418cf2f78b57f052935377d57407be700f97c52bc284cdf9897b0160a8479",
+        "editorial": "sha256:a39b047cd0cb621c446716a2e4611a7e685151f9f9fec7612c428ace1ba55845",
+        "midnight": "sha256:5198add8d3d27e0fe878d414f06d7d4bd7e41bed23f1db514bc0f54f773c1d4a",
+        "neutral": "sha256:171df94653c2f484bf9c3361f1ec22a482e739973de07a899661424a0f91fab0",
+        "technical": "sha256:5bf76de4696e484931fc1b3e10901aec3b56f6bd62d74a4d3155ca924427f3eb"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No bullet ends with a comma, semicolon or conjunction."
+          }
+        },
+        "editorial": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Each bullet ends directly on its fact without trailing punctuation."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "list-item-terminators",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-terminators",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:7e28c79e8ec15a1edc690fb895608b12510ea9640ada28e1dc6af31bc186e11f",
+      "checklist": "sha256:e4ead369e6a36ae147a0b738b3400edd9c220df827cd5418ba34120bc629ed17",
+      "images": {
+        "clinical": "sha256:5beaee3fd864a004420bea4c110689a25187c74d1fa3b6016a0b812027cecc5d",
+        "consulting": "sha256:35f418cf2f78b57f052935377d57407be700f97c52bc284cdf9897b0160a8479",
+        "editorial": "sha256:a39b047cd0cb621c446716a2e4611a7e685151f9f9fec7612c428ace1ba55845",
+        "midnight": "sha256:5198add8d3d27e0fe878d414f06d7d4bd7e41bed23f1db514bc0f54f773c1d4a",
+        "neutral": "sha256:171df94653c2f484bf9c3361f1ec22a482e739973de07a899661424a0f91fab0",
+        "technical": "sha256:5bf76de4696e484931fc1b3e10901aec3b56f6bd62d74a4d3155ca924427f3eb"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "neutral": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "There are no steps or ranks in the cells."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "neutral",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:5beaee3fd864a004420bea4c110689a25187c74d1fa3b6016a0b812027cecc5d",
+      "freshHash": "sha256:5beaee3fd864a004420bea4c110689a25187c74d1fa3b6016a0b812027cecc5d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:35f418cf2f78b57f052935377d57407be700f97c52bc284cdf9897b0160a8479",
+      "freshHash": "sha256:35f418cf2f78b57f052935377d57407be700f97c52bc284cdf9897b0160a8479",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:a39b047cd0cb621c446716a2e4611a7e685151f9f9fec7612c428ace1ba55845",
+      "freshHash": "sha256:a39b047cd0cb621c446716a2e4611a7e685151f9f9fec7612c428ace1ba55845",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:5198add8d3d27e0fe878d414f06d7d4bd7e41bed23f1db514bc0f54f773c1d4a",
+      "freshHash": "sha256:5198add8d3d27e0fe878d414f06d7d4bd7e41bed23f1db514bc0f54f773c1d4a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:171df94653c2f484bf9c3361f1ec22a482e739973de07a899661424a0f91fab0",
+      "freshHash": "sha256:171df94653c2f484bf9c3361f1ec22a482e739973de07a899661424a0f91fab0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:5bf76de4696e484931fc1b3e10901aec3b56f6bd62d74a4d3155ca924427f3eb",
+      "freshHash": "sha256:5bf76de4696e484931fc1b3e10901aec3b56f6bd62d74a4d3155ca924427f3eb",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

@@ -33,10 +33,6 @@
         "answer": "yes",
         "evidence": "The lines stop around the end markers with clear space before the names and ranks."
       },
-      "bump-entries-exits": {
-        "answer": "n/a",
-        "evidence": "All seven channels have a mark in each of the five years."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Channel names and ranks line up with their end markers."
@@ -48,10 +44,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "Years, ranks and channel names are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All seven short channel names fit."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -127,14 +119,6 @@
         "answer": "yes",
         "evidence": "Years and all endpoint labels remain horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Website and all other channel names fit fully."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Ranks are shown by connected dots."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The navy and dark gray labels sit on white."
@@ -205,10 +189,6 @@
         "answer": "yes",
         "evidence": "All names, ranks and years read horizontally."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Full channel names fit."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The names label ranked trajectories."
@@ -267,10 +247,6 @@
         "answer": "yes",
         "evidence": "The path endpoints leave open space before both sets of rank digits."
       },
-      "bump-entries-exits": {
-        "answer": "n/a",
-        "evidence": "No channel starts or ends between the first and fifth year columns."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Ranks and names sit level with the corresponding endpoints."
@@ -282,14 +258,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All channel, rank and year labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The short channel names fit at both ends."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The categories are rank paths."
       },
       "label-contrast": {
         "answer": "yes",
@@ -361,14 +329,6 @@
         "answer": "yes",
         "evidence": "Year and channel text, as well as rank digits, is horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The channel names fit without shortening."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Channels label rank paths."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark gray and charcoal type contrasts with white."
@@ -423,10 +383,6 @@
         "answer": "yes",
         "evidence": "Clear gutters separate both sets of endpoints from their text."
       },
-      "bump-entries-exits": {
-        "answer": "n/a",
-        "evidence": "Each channel persists across 2021–2025."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Each name and rank lines up with its neighbouring marker."
@@ -438,10 +394,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "Years, ranks and labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The full channel names fit at their endpoints."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -788,6 +740,178 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:f80483cc7671c9f0f487911767857f6304d9fd4c928b8d6829f7f6e3155c30de",
+      "checklist": "sha256:7af0eb098bc621a3106e4ad8225da6a8872a12d438bc90ba56822e8ed05f5997",
+      "images": {
+        "clinical": "sha256:2894de499d89806c3f39f6c3b9868169218c3d715d48e89331dbb2f200841bde",
+        "consulting": "sha256:8acf58633817f242edf8f0f095f079e043852944a192b18359555e56f0103eb0",
+        "editorial": "sha256:b863c6c130cc7058d8e492519c563f79139a089bd4d54c279f66fcda8db97654",
+        "midnight": "sha256:cf40d9e1b257045771cfd908a892e7b2faa377ec66d0ae03b8281c964d63c116",
+        "neutral": "sha256:5205c92a9d17689ad005e548d5e099f768c3e398c90afda93d6efc14a8f89112",
+        "technical": "sha256:4583962bcdcadda3f53cb0e5e63593563f3ca4d0080816544833362ba02cd001"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "bump-entries-exits": {
+            "answer": "n/a",
+            "evidence": "All seven channels have a mark in each of the five years."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All seven short channel names fit."
+          }
+        },
+        "midnight": {
+          "bump-entries-exits": {
+            "answer": "n/a",
+            "evidence": "No channel starts or ends between the first and fifth year columns."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The short channel names fit at both ends."
+          }
+        },
+        "technical": {
+          "bump-entries-exits": {
+            "answer": "n/a",
+            "evidence": "Each channel persists across 2021–2025."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The full channel names fit at their endpoints."
+          }
+        },
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Website and all other channel names fit fully."
+          }
+        },
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Full channel names fit."
+          }
+        },
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The channel names fit without shortening."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "bump-entries-exits",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "bump-entries-exits",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "bump-entries-exits",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:f80483cc7671c9f0f487911767857f6304d9fd4c928b8d6829f7f6e3155c30de",
+      "checklist": "sha256:7af0eb098bc621a3106e4ad8225da6a8872a12d438bc90ba56822e8ed05f5997",
+      "images": {
+        "clinical": "sha256:2894de499d89806c3f39f6c3b9868169218c3d715d48e89331dbb2f200841bde",
+        "consulting": "sha256:8acf58633817f242edf8f0f095f079e043852944a192b18359555e56f0103eb0",
+        "editorial": "sha256:b863c6c130cc7058d8e492519c563f79139a089bd4d54c279f66fcda8db97654",
+        "midnight": "sha256:cf40d9e1b257045771cfd908a892e7b2faa377ec66d0ae03b8281c964d63c116",
+        "neutral": "sha256:5205c92a9d17689ad005e548d5e099f768c3e398c90afda93d6efc14a8f89112",
+        "technical": "sha256:4583962bcdcadda3f53cb0e5e63593563f3ca4d0080816544833362ba02cd001"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Ranks are shown by connected dots."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The categories are rank paths."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Channels label rank paths."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

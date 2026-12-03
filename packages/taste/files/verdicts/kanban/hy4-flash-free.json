@@ -45,10 +45,6 @@
         "answer": "yes",
         "evidence": "Headers use the plain board terms To do, In progress, In review and Done."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "This board has no horizontal bars or bar-side labels to align."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy text on the white slide and pale gray card fills is far above 4.5:1."
@@ -68,10 +64,6 @@
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The word Blocked states the status without needing the blue fill."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "Only one Blocked tag appears, so there is no repeated tag whose colour could differ."
       },
       "tag-contrast": {
         "answer": "yes",
@@ -114,10 +106,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The labels use the same everyday words as the board: To do, In progress, In review, Done."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars or bar labels are shown."
       },
       "label-contrast": {
         "answer": "yes",
@@ -185,10 +173,6 @@
         "answer": "yes",
         "evidence": "Headers use plain terms To do, In progress, In review and Done."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars or bar-side labels appear in this board."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark brown text on the cream background and beige card fills is comfortably legible."
@@ -254,10 +238,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Column labels are the plain terms To do, In progress, In review and Done."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars or bar labels here."
       },
       "label-contrast": {
         "answer": "yes",
@@ -325,10 +305,6 @@
         "answer": "yes",
         "evidence": "Headers use the plain-language states To do, In progress, In review, Done."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars or aligned bar labels appear."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on the white slide and pale gray rounded cards meets AA."
@@ -394,10 +370,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The labels remain plain To do, In progress, In review and Done."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no bars or bar labels in this technical-styled board."
       },
       "label-contrast": {
         "answer": "yes",
@@ -644,6 +616,124 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:1ffb87f7bf4b67f5ce94758040b605ac25a2035ed3e81c6bd3f8ff7e14e5c8ea",
+      "checklist": "sha256:5502652566875470e36a52d4953a65c273c4742264d04a07bc1f08ea16ba9e6b",
+      "images": {
+        "clinical": "sha256:3c7de1de4349c29dd6db703e0e67ea62135d9234e2dd018971cdfec746e5e138",
+        "consulting": "sha256:8a9b65f86b6f772e08b03e45a579aa0399e1dfd4f19744bf17181973a2eee77c",
+        "editorial": "sha256:319bdd89b14fb68e567b32bc4cdc6b62f7ca85bd86d8a46280c2d179932c6d96",
+        "midnight": "sha256:b0417a7a9f4414b52578ea4c22685736963b4fa50d32edac393d240e3b11c814",
+        "neutral": "sha256:5abe6ded3bde22482bb0448f4cc37ef586b2f693cf9a2f207898104c54b211f7",
+        "technical": "sha256:7e0aa5da65c91b04e967f4c07ef02e9c29733fabca4c290cb65f25e4227832c9"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "This board has no horizontal bars or bar-side labels to align."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars or bar labels are shown."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars or bar-side labels appear in this board."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars or bar labels here."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars or aligned bar labels appear."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no bars or bar labels in this technical-styled board."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:1ffb87f7bf4b67f5ce94758040b605ac25a2035ed3e81c6bd3f8ff7e14e5c8ea",
+      "checklist": "sha256:5502652566875470e36a52d4953a65c273c4742264d04a07bc1f08ea16ba9e6b",
+      "images": {
+        "clinical": "sha256:3c7de1de4349c29dd6db703e0e67ea62135d9234e2dd018971cdfec746e5e138",
+        "consulting": "sha256:8a9b65f86b6f772e08b03e45a579aa0399e1dfd4f19744bf17181973a2eee77c",
+        "editorial": "sha256:319bdd89b14fb68e567b32bc4cdc6b62f7ca85bd86d8a46280c2d179932c6d96",
+        "midnight": "sha256:b0417a7a9f4414b52578ea4c22685736963b4fa50d32edac393d240e3b11c814",
+        "neutral": "sha256:5abe6ded3bde22482bb0448f4cc37ef586b2f693cf9a2f207898104c54b211f7",
+        "technical": "sha256:7e0aa5da65c91b04e967f4c07ef02e9c29733fabca4c290cb65f25e4227832c9"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "tag-consistent-colour": {
+            "answer": "yes",
+            "evidence": "Only one Blocked tag appears, so there is no repeated tag whose colour could differ."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "tag-consistent-colour",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

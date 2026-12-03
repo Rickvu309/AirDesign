@@ -2,528 +2,1295 @@
   "block": "list",
   "variant": "number",
   "definition": "sha256:c1f4da71f20c6a7016d266c5a4c96a201889a4ee6b06f26a51301f10cb27ce1f",
-  "checklist": "sha256:ca0bfa92f8c40e9f4802ca4ae523519dc86613a00b3ef49a9e10cd5b9303f366",
+  "checklist": "sha256:3e3410561c39d28c7f32ada91aad322a236d5f5fca2cdd0a1d39173949820836",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
   "date": "2026-12-02",
-  "answers": {
-    "clinical": {
-      "list-length": {
-        "answer": "yes",
-        "evidence": "There are five complaint rows, marked 1 through 5."
-      },
-      "list-flat": {
-        "answer": "yes",
-        "evidence": "All five markers line up in one column and there are no nested entries."
-      },
-      "list-similar-lengths": {
-        "answer": "yes",
-        "evidence": "Complaint labels range from three words in Slow postal returns to five in Late replies from live chat, and each has a percentage."
-      },
-      "list-varied-starts": {
-        "answer": "yes",
-        "evidence": "The opening words are Unclear, Slow, Different, Hard-to-find and Late, with no leading articles."
-      },
-      "list-no-argument": {
-        "answer": "yes",
-        "evidence": "The entries name complaints and show their shares without making any causal claims."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The percentages appear as text in a ranked list, with no statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a ranked text list with a descriptive heading and no finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The slide shows a numbered list and no ONS-style chart headline."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Top complaints heads the text list and there is no ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The heading is followed immediately by item 1, with no statistical chart or subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The slide shows complaints and percentages with no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The heading concerns shares of customer interviews, with no IBCS reporting exhibit."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The bold dark blue heading sits directly on a nearly white background."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Each row uses an adjective-led noun phrase followed by a centered dot and a percentage."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Ranks 1 to 5 follow the descending shares 42%, 35%, 28%, 21% and 14%."
-      },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "The order matters because 42% is ranked first and 14% is ranked fifth."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Top complaints by share of customer interviews introduces the rows immediately below it."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The complaint phrases are numbered ranks with no GOV.UK-style bullets."
-      },
-      "list-item-terminators": {
-        "answer": "n/a",
-        "evidence": "The five rows are numbered and each ends in a percentage, so there are no bullet items to check."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Numerals mark the rows and the dots only separate the labels from their percentages."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "The ranks, complaint text and percentages are all dark blue on the same nearly white surface."
-      }
-    },
-    "consulting": {
-      "list-length": {
-        "answer": "yes",
-        "evidence": "Five numbered lines run from Unclear delivery dates to Late replies from live chat."
-      },
-      "list-flat": {
-        "answer": "yes",
-        "evidence": "The numerals share one left edge and the complaint text starts at a uniform indent."
-      },
-      "list-similar-lengths": {
-        "answer": "yes",
-        "evidence": "Slow postal returns has three words, and the five-word labels for app prices and live chat are the longest."
-      },
-      "list-varied-starts": {
-        "answer": "yes",
-        "evidence": "The five entries begin with Unclear, Slow, Different, Hard-to-find and Late."
-      },
-      "list-no-argument": {
-        "answer": "yes",
-        "evidence": "Each line pairs a complaint with its share and the lines do not explain one complaint through another."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The serif heading sits over ranked text rows with no statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "A descriptive heading labels the ranked list, and there is no finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "There is no ONS-style chart in the list of five percentages."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The serif title is a list heading, with no ONS-style chart below it."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The first ranked complaint follows the heading directly and there is no chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The content is five complaints and shares, with no architecture diagram to title."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The exhibit ranks customer complaints by interview share and contains no IBCS financial reporting."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The large dark navy serif title stands out against the white background."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Phrases such as Unclear delivery dates and Slow postal returns use modifiers before plural nouns, followed by shares in the same position."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "The large numerals 1 through 5 mark the complaints in highest-to-lowest interview share."
-      },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "The top complaint is explicitly ranked above four complaints with lower shares."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "The heading above rank 1 tells the reader that the rows are top complaints measured by interview share."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "These are numbered data entries rather than a GOV.UK-style bullet list."
-      },
-      "list-item-terminators": {
-        "answer": "n/a",
-        "evidence": "All five entries are marked by rank numerals, with the percentages at the ends of the rows."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "The only leading marks are rank numerals and each centered dot appears within a row."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "The dark navy row text, including the ranks and shares, appears on solid white."
-      }
-    },
-    "editorial": {
-      "list-length": {
-        "answer": "yes",
-        "evidence": "The heading is followed by five entries, ending at entry 5."
-      },
-      "list-flat": {
-        "answer": "yes",
-        "evidence": "Every complaint begins at the same text inset and none has a subitem."
-      },
-      "list-similar-lengths": {
-        "answer": "yes",
-        "evidence": "The labels occupy one line each and range from three to five words before the shares."
-      },
-      "list-varied-starts": {
-        "answer": "yes",
-        "evidence": "Unclear, Slow, Different, Hard-to-find and Late are five different beginnings without articles."
-      },
-      "list-no-argument": {
-        "answer": "yes",
-        "evidence": "The five lines identify issues such as app prices and loyalty points without explaining why they occur."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The large serif heading introduces a list of text percentages and there is no statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The slide displays a descriptive heading and a ranking in text, with no finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The serif line titles a numbered list rather than an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The complaint ranking is presented as five text lines with no ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The space between the heading and the first row contains no subtitle, and the shares are presented as a list."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The slide contains no diagram elements and the heading identifies a complaint ranking."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The percentages measure shares of customer interviews, with no IBCS exhibit."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The near-black serif heading has a light cream background behind every word."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Five adjectival noun phrases end in a centered dot followed by the interview share."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Unclear delivery dates is numbered 1 at 42% and Late replies from live chat is numbered 5 at 14%, with the intervening ranks in descending order."
-      },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "The row sequence represents a descending ranking by percentage."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "The title above the list names both the subject, top complaints, and the basis, share of interviews."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The five lines are ranked by numerals and there is no GOV.UK-style bullet list."
-      },
-      "list-item-terminators": {
-        "answer": "n/a",
-        "evidence": "The numbered rows end at their percentage values and there are no bullet items."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "The rows begin with 1 through 5 and have no leading icons."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black numerals, labels and percentages are legible against the pale cream field."
-      }
-    },
-    "midnight": {
-      "list-length": {
-        "answer": "yes",
-        "evidence": "The dark slide shows five complaint rows labeled 1 to 5."
-      },
-      "list-flat": {
-        "answer": "yes",
-        "evidence": "All five rows stay on the same indentation level and no line has a child entry."
-      },
-      "list-similar-lengths": {
-        "answer": "yes",
-        "evidence": "The shortest complaint labels have three words and the app-price and live-chat labels have five each."
-      },
-      "list-varied-starts": {
-        "answer": "yes",
-        "evidence": "The visible row starts are Unclear, Slow, Different, Hard-to-find and Late."
-      },
-      "list-no-argument": {
-        "answer": "yes",
-        "evidence": "Each item gives a complaint and its observed share, with no causal links among complaints."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The white heading labels a text ranking and there is no statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The main line describes the ranking measure above a list, with no finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "There is no ONS-style chart accompanying the white headline."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Top complaints introduces five numbered rows and there is no ONS-style chart title to assess."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The heading goes straight into the numbered entries, with no statistical chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "There is no C4 diagram, only the heading and complaint ranks."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The heading describes interview share and no IBCS reporting exhibit appears."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The heading is bright white against a uniform deep navy field."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Every row follows the pattern of a modified plural noun phrase and a percentage separated by a dot."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "White numerals 1 to 5 precede successively lower percentages, starting at 42% and ending at 14%."
-      },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "The data descend by interview share and the order communicates which complaints are most common."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "The bright bold line above the ranks identifies them as top complaints by share of customer interviews."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The short complaint labels sit in a numbered ranking with no GOV.UK-style bullets."
-      },
-      "list-item-terminators": {
-        "answer": "n/a",
-        "evidence": "Each numbered line ends with a percentage and none is a bullet item."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "The white entry markers are rank numerals, with no icon set present."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "The bright numerals, complaint labels and percentage values all sit on the deep navy background."
-      }
-    },
-    "neutral": {
-      "list-length": {
-        "answer": "yes",
-        "evidence": "There are five lines of complaints beneath the bold title."
-      },
-      "list-flat": {
-        "answer": "yes",
-        "evidence": "The numbers form one column and each label starts at the same horizontal position."
-      },
-      "list-similar-lengths": {
-        "answer": "yes",
-        "evidence": "Slow postal returns has three words and Different prices in the app has five, with no longer label in the list."
-      },
-      "list-varied-starts": {
-        "answer": "yes",
-        "evidence": "Unclear, Slow, Different, Hard-to-find and Late open the rows without repetition or leading articles."
-      },
-      "list-no-argument": {
-        "answer": "yes",
-        "evidence": "Unclear dates, slow returns and the other entries stand on their own as complaints with shares."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The slide uses a heading followed by ranked lines of text and no chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The heading labels the complaint ranking and there is no separate finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The bold heading belongs to a numbered list, with no ONS-style chart on the slide."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The title labels the numbered interview shares and there is no ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "There is only one heading before the first complaint and no chart with a subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The slide shows a ranked list of complaints and no C4 diagram type or scope applies."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The subject is customer complaint frequency in interviews and there is no IBCS report."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Heavy near-black heading text appears directly on an almost-white background."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "The entries all name an issue with an adjective-led noun phrase and then give its percentage."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Rank 1 shows 42%, and ranks 2 through 5 show 35%, 28%, 21% and 14% in order."
-      },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "The ranking has a meaningful first and last based on the displayed shares."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "A single bold heading introduces the topic and measure before the first number."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The display uses numbered complaint fragments and has no GOV.UK-style bullet items."
-      },
-      "list-item-terminators": {
-        "answer": "n/a",
-        "evidence": "The visible entries are ranks followed by percentages, with no bullet items."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Only ordinal markers precede the labels, and the dots separate text from values."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "The near-black list text and rank numerals stand out against the same almost-white ground."
-      }
-    },
-    "technical": {
-      "list-length": {
-        "answer": "yes",
-        "evidence": "Five numbered rows fit beneath the heading, with the last row marked 5."
-      },
-      "list-flat": {
-        "answer": "yes",
-        "evidence": "All five complaint lines share a common left alignment with no second tier."
-      },
-      "list-similar-lengths": {
-        "answer": "yes",
-        "evidence": "The shortest labels have three words and the longest have five, with one percentage attached to each."
-      },
-      "list-varied-starts": {
-        "answer": "yes",
-        "evidence": "The labels begin with Unclear, Slow, Different, Hard-to-find and Late, each used once."
-      },
-      "list-no-argument": {
-        "answer": "yes",
-        "evidence": "The compact rows give issue names and frequencies without cause-and-effect explanations."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The heading introduces five numbered text entries and no statistical chart is drawn."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The slide uses a topic heading for a complaint ranking, with no finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The slide contains a ranked list and no ONS-style chart headline."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "There is no ONS-style chart title in the exhibit of ordered text rows."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "Only the main heading appears above the ranked rows, with no statistical chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The percentages are attached to complaint labels and there is no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The heading reports the share of customer interviews and no IBCS exhibit is shown."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The bold dark navy heading appears on a very pale blue-gray background."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Each entry has the same grammar and data pattern, a modified complaint noun phrase followed by its share."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "The rank numerals match the descending percentages across all five rows, from delivery dates at 42% to chat replies at 14%."
-      },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "The layout ranks complaints from the highest percentage to the lowest, so position is meaningful."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "The line immediately above number 1 names the rows as top complaints by interview share."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "Numerals lead the complaint lines and there is no GOV.UK-style bullet treatment."
-      },
-      "list-item-terminators": {
-        "answer": "n/a",
-        "evidence": "The lines are marked by rank, and the last visible character of each is a percent sign."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Rank numerals lead the lines, and the centered dots serve only as value separators."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "The row numbers, labels and percentages use dark navy on very pale blue-gray."
-      }
+  "answers": {},
+  "images": {},
+  "history": [
+    {
+      "definition": "sha256:c1f4da71f20c6a7016d266c5a4c96a201889a4ee6b06f26a51301f10cb27ce1f",
+      "checklist": "sha256:ca0bfa92f8c40e9f4802ca4ae523519dc86613a00b3ef49a9e10cd5b9303f366",
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "list-length": {
+            "answer": "yes",
+            "evidence": "There are five complaint rows, marked 1 through 5."
+          },
+          "list-flat": {
+            "answer": "yes",
+            "evidence": "All five markers line up in one column and there are no nested entries."
+          },
+          "list-similar-lengths": {
+            "answer": "yes",
+            "evidence": "Complaint labels range from three words in Slow postal returns to five in Late replies from live chat, and each has a percentage."
+          },
+          "list-varied-starts": {
+            "answer": "yes",
+            "evidence": "The opening words are Unclear, Slow, Different, Hard-to-find and Late, with no leading articles."
+          },
+          "list-no-argument": {
+            "answer": "yes",
+            "evidence": "The entries name complaints and show their shares without making any causal claims."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The percentages appear as text in a ranked list, with no statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a ranked text list with a descriptive heading and no finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The slide shows a numbered list and no ONS-style chart headline."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Top complaints heads the text list and there is no ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The heading is followed immediately by item 1, with no statistical chart or subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The slide shows complaints and percentages with no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The heading concerns shares of customer interviews, with no IBCS reporting exhibit."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold dark blue heading sits directly on a nearly white background."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Each row uses an adjective-led noun phrase followed by a centered dot and a percentage."
+          },
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "Ranks 1 to 5 follow the descending shares 42%, 35%, 28%, 21% and 14%."
+          },
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "The order matters because 42% is ranked first and 14% is ranked fifth."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Top complaints by share of customer interviews introduces the rows immediately below it."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The complaint phrases are numbered ranks with no GOV.UK-style bullets."
+          },
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "The five rows are numbered and each ends in a percentage, so there are no bullet items to check."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Numerals mark the rows and the dots only separate the labels from their percentages."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "The ranks, complaint text and percentages are all dark blue on the same nearly white surface."
+          }
+        },
+        "consulting": {
+          "list-length": {
+            "answer": "yes",
+            "evidence": "Five numbered lines run from Unclear delivery dates to Late replies from live chat."
+          },
+          "list-flat": {
+            "answer": "yes",
+            "evidence": "The numerals share one left edge and the complaint text starts at a uniform indent."
+          },
+          "list-similar-lengths": {
+            "answer": "yes",
+            "evidence": "Slow postal returns has three words, and the five-word labels for app prices and live chat are the longest."
+          },
+          "list-varied-starts": {
+            "answer": "yes",
+            "evidence": "The five entries begin with Unclear, Slow, Different, Hard-to-find and Late."
+          },
+          "list-no-argument": {
+            "answer": "yes",
+            "evidence": "Each line pairs a complaint with its share and the lines do not explain one complaint through another."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The serif heading sits over ranked text rows with no statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "A descriptive heading labels the ranked list, and there is no finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "There is no ONS-style chart in the list of five percentages."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The serif title is a list heading, with no ONS-style chart below it."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The first ranked complaint follows the heading directly and there is no chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The content is five complaints and shares, with no architecture diagram to title."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The exhibit ranks customer complaints by interview share and contains no IBCS financial reporting."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The large dark navy serif title stands out against the white background."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Phrases such as Unclear delivery dates and Slow postal returns use modifiers before plural nouns, followed by shares in the same position."
+          },
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "The large numerals 1 through 5 mark the complaints in highest-to-lowest interview share."
+          },
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "The top complaint is explicitly ranked above four complaints with lower shares."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The heading above rank 1 tells the reader that the rows are top complaints measured by interview share."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "These are numbered data entries rather than a GOV.UK-style bullet list."
+          },
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "All five entries are marked by rank numerals, with the percentages at the ends of the rows."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "The only leading marks are rank numerals and each centered dot appears within a row."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "The dark navy row text, including the ranks and shares, appears on solid white."
+          }
+        },
+        "editorial": {
+          "list-length": {
+            "answer": "yes",
+            "evidence": "The heading is followed by five entries, ending at entry 5."
+          },
+          "list-flat": {
+            "answer": "yes",
+            "evidence": "Every complaint begins at the same text inset and none has a subitem."
+          },
+          "list-similar-lengths": {
+            "answer": "yes",
+            "evidence": "The labels occupy one line each and range from three to five words before the shares."
+          },
+          "list-varied-starts": {
+            "answer": "yes",
+            "evidence": "Unclear, Slow, Different, Hard-to-find and Late are five different beginnings without articles."
+          },
+          "list-no-argument": {
+            "answer": "yes",
+            "evidence": "The five lines identify issues such as app prices and loyalty points without explaining why they occur."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The large serif heading introduces a list of text percentages and there is no statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The slide displays a descriptive heading and a ranking in text, with no finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The serif line titles a numbered list rather than an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The complaint ranking is presented as five text lines with no ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The space between the heading and the first row contains no subtitle, and the shares are presented as a list."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The slide contains no diagram elements and the heading identifies a complaint ranking."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The percentages measure shares of customer interviews, with no IBCS exhibit."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black serif heading has a light cream background behind every word."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Five adjectival noun phrases end in a centered dot followed by the interview share."
+          },
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "Unclear delivery dates is numbered 1 at 42% and Late replies from live chat is numbered 5 at 14%, with the intervening ranks in descending order."
+          },
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "The row sequence represents a descending ranking by percentage."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The title above the list names both the subject, top complaints, and the basis, share of interviews."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The five lines are ranked by numerals and there is no GOV.UK-style bullet list."
+          },
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "The numbered rows end at their percentage values and there are no bullet items."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "The rows begin with 1 through 5 and have no leading icons."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black numerals, labels and percentages are legible against the pale cream field."
+          }
+        },
+        "midnight": {
+          "list-length": {
+            "answer": "yes",
+            "evidence": "The dark slide shows five complaint rows labeled 1 to 5."
+          },
+          "list-flat": {
+            "answer": "yes",
+            "evidence": "All five rows stay on the same indentation level and no line has a child entry."
+          },
+          "list-similar-lengths": {
+            "answer": "yes",
+            "evidence": "The shortest complaint labels have three words and the app-price and live-chat labels have five each."
+          },
+          "list-varied-starts": {
+            "answer": "yes",
+            "evidence": "The visible row starts are Unclear, Slow, Different, Hard-to-find and Late."
+          },
+          "list-no-argument": {
+            "answer": "yes",
+            "evidence": "Each item gives a complaint and its observed share, with no causal links among complaints."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The white heading labels a text ranking and there is no statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The main line describes the ranking measure above a list, with no finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "There is no ONS-style chart accompanying the white headline."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Top complaints introduces five numbered rows and there is no ONS-style chart title to assess."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The heading goes straight into the numbered entries, with no statistical chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "There is no C4 diagram, only the heading and complaint ranks."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The heading describes interview share and no IBCS reporting exhibit appears."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The heading is bright white against a uniform deep navy field."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Every row follows the pattern of a modified plural noun phrase and a percentage separated by a dot."
+          },
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "White numerals 1 to 5 precede successively lower percentages, starting at 42% and ending at 14%."
+          },
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "The data descend by interview share and the order communicates which complaints are most common."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The bright bold line above the ranks identifies them as top complaints by share of customer interviews."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The short complaint labels sit in a numbered ranking with no GOV.UK-style bullets."
+          },
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "Each numbered line ends with a percentage and none is a bullet item."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "The white entry markers are rank numerals, with no icon set present."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "The bright numerals, complaint labels and percentage values all sit on the deep navy background."
+          }
+        },
+        "neutral": {
+          "list-length": {
+            "answer": "yes",
+            "evidence": "There are five lines of complaints beneath the bold title."
+          },
+          "list-flat": {
+            "answer": "yes",
+            "evidence": "The numbers form one column and each label starts at the same horizontal position."
+          },
+          "list-similar-lengths": {
+            "answer": "yes",
+            "evidence": "Slow postal returns has three words and Different prices in the app has five, with no longer label in the list."
+          },
+          "list-varied-starts": {
+            "answer": "yes",
+            "evidence": "Unclear, Slow, Different, Hard-to-find and Late open the rows without repetition or leading articles."
+          },
+          "list-no-argument": {
+            "answer": "yes",
+            "evidence": "Unclear dates, slow returns and the other entries stand on their own as complaints with shares."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The slide uses a heading followed by ranked lines of text and no chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The heading labels the complaint ranking and there is no separate finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The bold heading belongs to a numbered list, with no ONS-style chart on the slide."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The title labels the numbered interview shares and there is no ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "There is only one heading before the first complaint and no chart with a subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The slide shows a ranked list of complaints and no C4 diagram type or scope applies."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The subject is customer complaint frequency in interviews and there is no IBCS report."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Heavy near-black heading text appears directly on an almost-white background."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "The entries all name an issue with an adjective-led noun phrase and then give its percentage."
+          },
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "Rank 1 shows 42%, and ranks 2 through 5 show 35%, 28%, 21% and 14% in order."
+          },
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "The ranking has a meaningful first and last based on the displayed shares."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "A single bold heading introduces the topic and measure before the first number."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The display uses numbered complaint fragments and has no GOV.UK-style bullet items."
+          },
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "The visible entries are ranks followed by percentages, with no bullet items."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Only ordinal markers precede the labels, and the dots separate text from values."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black list text and rank numerals stand out against the same almost-white ground."
+          }
+        },
+        "technical": {
+          "list-length": {
+            "answer": "yes",
+            "evidence": "Five numbered rows fit beneath the heading, with the last row marked 5."
+          },
+          "list-flat": {
+            "answer": "yes",
+            "evidence": "All five complaint lines share a common left alignment with no second tier."
+          },
+          "list-similar-lengths": {
+            "answer": "yes",
+            "evidence": "The shortest labels have three words and the longest have five, with one percentage attached to each."
+          },
+          "list-varied-starts": {
+            "answer": "yes",
+            "evidence": "The labels begin with Unclear, Slow, Different, Hard-to-find and Late, each used once."
+          },
+          "list-no-argument": {
+            "answer": "yes",
+            "evidence": "The compact rows give issue names and frequencies without cause-and-effect explanations."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The heading introduces five numbered text entries and no statistical chart is drawn."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The slide uses a topic heading for a complaint ranking, with no finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The slide contains a ranked list and no ONS-style chart headline."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "There is no ONS-style chart title in the exhibit of ordered text rows."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "Only the main heading appears above the ranked rows, with no statistical chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The percentages are attached to complaint labels and there is no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The heading reports the share of customer interviews and no IBCS exhibit is shown."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold dark navy heading appears on a very pale blue-gray background."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Each entry has the same grammar and data pattern, a modified complaint noun phrase followed by its share."
+          },
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "The rank numerals match the descending percentages across all five rows, from delivery dates at 42% to chat replies at 14%."
+          },
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "The layout ranks complaints from the highest percentage to the lowest, so position is meaningful."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The line immediately above number 1 names the rows as top complaints by interview share."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "Numerals lead the complaint lines and there is no GOV.UK-style bullet treatment."
+          },
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "The lines are marked by rank, and the last visible character of each is a percent sign."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Rank numerals lead the lines, and the centered dots serve only as value separators."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "The row numbers, labels and percentages use dark navy on very pale blue-gray."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "list-length",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-flat",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-similar-lengths",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-varied-starts",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-no-argument",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-present",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-finding",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-length",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-front-loaded",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-statistical-context",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-scope",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-financial-subject",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-parallel",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-numbering",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-unordered",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-lead-in",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-one-sentence",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-terminators",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-length",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-flat",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-similar-lengths",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-varied-starts",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-no-argument",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-present",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-finding",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-length",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-front-loaded",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-statistical-context",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-scope",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-financial-subject",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-parallel",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-numbering",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-unordered",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-lead-in",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-one-sentence",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-terminators",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-length",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-flat",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-similar-lengths",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-varied-starts",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-no-argument",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-present",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-finding",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-length",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-front-loaded",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-statistical-context",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-scope",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-financial-subject",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-parallel",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-numbering",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-unordered",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-lead-in",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-one-sentence",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-terminators",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-length",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-flat",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-similar-lengths",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-varied-starts",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-no-argument",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-present",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-finding",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-length",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-front-loaded",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-statistical-context",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-scope",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-financial-subject",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-parallel",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-numbering",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-unordered",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-lead-in",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-one-sentence",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-terminators",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-length",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-flat",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-similar-lengths",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-varied-starts",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-no-argument",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-present",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-finding",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-length",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-front-loaded",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-statistical-context",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-scope",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-financial-subject",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-parallel",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-numbering",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-unordered",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-lead-in",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-one-sentence",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-terminators",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-length",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-flat",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-similar-lengths",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-varied-starts",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-no-argument",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-present",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-finding",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-length",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-front-loaded",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-statistical-context",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-scope",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-financial-subject",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-parallel",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-numbering",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-unordered",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-lead-in",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-one-sentence",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-terminators",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

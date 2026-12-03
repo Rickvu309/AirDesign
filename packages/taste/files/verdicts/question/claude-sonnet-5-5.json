@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:ca20838810a8230b2ee3f11e3e6e8052f54546655b62bf966c5986b828d04d2f",
+    "consulting": "sha256:f2565077face138f35934ff76253b8e4c5394f77dde1f2aabcb9606bdd589203",
+    "editorial": "sha256:036a6d8f0b29eaaf75a6e0bfaf280e7706194eec4fdd6252c4a7a2a2a863c527",
+    "midnight": "sha256:89440113e38bcd7dda8b29559e24c1cd8337a158857326d185c58c367e879021",
+    "neutral": "sha256:6fef002a4ff523bd02ad3bd45ecab4c934fe5a6be7116b1d184d87a7a7b0ac18",
+    "technical": "sha256:424930c158a93b165bbb79ae4ac9ffd483adb1eb78723ca6ffeabc47f66a8bd7"
+  },
   "answers": {
     "clinical": {
       "q-one": {
@@ -45,21 +53,21 @@
         "answer": "yes",
         "evidence": "Near-black slate headline on white is far above 3:1, and the mid slate follow-up on white reads about 6:1."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "No chart labels on this slide; the only labelled thing is the follow-up, which clearly describes the survey."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No exhibit text to disagree with; the follow-up uses the same word 'exporters' that the headline implies with 'exports'."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars or bar labels on this slide."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate grey follow-up on white is comfortably above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Text-only question slide on white; no bars."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "Condition absent: no exhibit with labels. Slide shows only the large bold question 'What would double our exports by 2030?' and the subtitle 'We asked 40 exporters what stands in their way' on white; no chart or labelled figure."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "Condition absent: no labelled exhibit. Only a two-line bold headline question and one grey subtitle line; nothing is labelled."
       }
     },
     "consulting": {
@@ -99,21 +107,21 @@
         "answer": "yes",
         "evidence": "Dark navy headline on white is very high contrast and the mid grey follow-up on white is roughly 5.7:1."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "No chart labels; the follow-up plainly names what it describes, a survey of 40 exporters."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No exhibit text on the slide that could use a different term."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars on this slide."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey follow-up on white is above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "Condition absent: no exhibit shows labels. Serif navy headline question over a grey subtitle on white; no graphic or labelled element."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "Condition absent: no labelled exhibit. Slide is only the serif question 'What would double our exports by 2030?' and subtitle about asking 40 exporters."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside bars: a large serif two-line question on white with a grey subtitle about 40 exporters."
       }
     },
     "editorial": {
@@ -153,21 +161,21 @@
         "answer": "yes",
         "evidence": "Near-black serif on cream is very high contrast; the brown-grey follow-up on cream reads around 5.5:1."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "No chart labels; the one supporting line clearly says what the asking was about."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No exhibit text to conflict with."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars or bar labels on this slide."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Brown-grey follow-up on the cream background looks above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "Condition absent: no exhibit with labels. Cream slide with large dark serif question and a brown-grey subtitle; no chart or figure."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "Condition absent: no labelled exhibit. Only the serif headline question and the subtitle line on cream."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars appear: a big dark serif question on cream with a brown-grey one-line subtitle underneath."
       }
     },
     "midnight": {
@@ -207,21 +215,21 @@
         "answer": "yes",
         "evidence": "White headline on near-black navy is well above 7:1, and the pale blue-grey follow-up on navy is roughly 6:1."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "No chart labels; the follow-up line is a plain description of the survey."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No accompanying exhibit text that could differ."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars on this slide."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light blue-grey follow-up on dark navy is comfortably above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "Condition absent: no exhibit with labels. Dark navy slide with white sans question and blue-grey subtitle; no graphic content."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "Condition absent: no labelled exhibit. The slide is a white headline question and one subtitle line on navy, nothing else."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars with category labels: a white sans question fills two lines on a dark navy ground above a muted blue subtitle."
       }
     },
     "neutral": {
@@ -261,21 +269,21 @@
         "answer": "yes",
         "evidence": "Near-black on white for the headline and mid grey (about 6:1) on white for the follow-up."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "No chart labels; the follow-up clearly says what was asked."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No exhibit text on the slide to compare against."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars on this slide."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey follow-up on white is above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "Condition absent: no exhibit shows labels. White slide with near-black sans headline question and grey subtitle; no chart, diagram or callouts."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "Condition absent: no labelled exhibit. Only the two-line question and subtitle text appear."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No labelled bar rows: a heavy near-black two-line question sits left on white with a grey subtitle beneath."
       }
     },
     "technical": {
@@ -315,74 +323,22 @@
         "answer": "yes",
         "evidence": "Dark navy on very pale blue-white is very high contrast; slate follow-up reads around 7:1."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "No chart labels; the follow-up plainly names the survey of exporters."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No exhibit text to disagree with."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars on this slide."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate follow-up on the pale background clears 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "Condition absent: no exhibit with labels. Pale blue-white slide with heavy navy question text and a slate subtitle; no figure or labelled element."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "Condition absent: no labelled exhibit. The slide is two lines of bold headline plus a subtitle, with no labelled graphic."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars exist: a bold navy two-line question on a pale blue-white ground with a slate subtitle."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:ca20838810a8230b2ee3f11e3e6e8052f54546655b62bf966c5986b828d04d2f",
-    "consulting": "sha256:f2565077face138f35934ff76253b8e4c5394f77dde1f2aabcb9606bdd589203",
-    "editorial": "sha256:036a6d8f0b29eaaf75a6e0bfaf280e7706194eec4fdd6252c4a7a2a2a863c527",
-    "midnight": "sha256:89440113e38bcd7dda8b29559e24c1cd8337a158857326d185c58c367e879021",
-    "neutral": "sha256:6fef002a4ff523bd02ad3bd45ecab4c934fe5a6be7116b1d184d87a7a7b0ac18",
-    "technical": "sha256:424930c158a93b165bbb79ae4ac9ffd483adb1eb78723ca6ffeabc47f66a8bd7"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:0e2d5d414256e9bdc75673d074af9783126eceb6bf30f27a55b7ca8bfa51d163",
-      "freshHash": "sha256:ca20838810a8230b2ee3f11e3e6e8052f54546655b62bf966c5986b828d04d2f",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00009645061728395061,
-      "maxChannelDelta": 13
-    },
-    "consulting": {
-      "judgedHash": "sha256:6cb7230aefe243ab48d661924e5c46307ac37a18835e32c582958069242e76c0",
-      "freshHash": "sha256:f2565077face138f35934ff76253b8e4c5394f77dde1f2aabcb9606bdd589203",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00009645061728395061,
-      "maxChannelDelta": 14
-    },
-    "editorial": {
-      "judgedHash": "sha256:655151a334b900c6dd577167f95ca30ff74d4c80bde7e5e8b8612b90461934ec",
-      "freshHash": "sha256:036a6d8f0b29eaaf75a6e0bfaf280e7706194eec4fdd6252c4a7a2a2a863c527",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 21
-    },
-    "midnight": {
-      "judgedHash": "sha256:1d3a92ba9424c7f0ff1dfd05bd83577c470668ff24af04ec27c0e74340319bf5",
-      "freshHash": "sha256:89440113e38bcd7dda8b29559e24c1cd8337a158857326d185c58c367e879021",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00009645061728395061,
-      "maxChannelDelta": 18
-    },
-    "neutral": {
-      "judgedHash": "sha256:28d8d0d230a23f8ed14d5e01bb144186c88a310a01faf058117641e5aec9fb18",
-      "freshHash": "sha256:6fef002a4ff523bd02ad3bd45ecab4c934fe5a6be7116b1d184d87a7a7b0ac18",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 19
-    },
-    "technical": {
-      "judgedHash": "sha256:f194d5ecaca4ca3334612377c014d2cd4c619d0c9d72f03a942ff98f859017f8",
-      "freshHash": "sha256:424930c158a93b165bbb79ae4ac9ffd483adb1eb78723ca6ffeabc47f66a8bd7",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 5
     }
   },
   "history": [
@@ -668,6 +624,266 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:827e88d58e1b430c34f6cce46325013917d85453e03dee4b9c0acb5517feda2a",
+      "checklist": "sha256:0eb6d90e38d13942738a09369325e417235fcb4f69b1845d674a424e5b633c9b",
+      "images": {
+        "clinical": "sha256:ca20838810a8230b2ee3f11e3e6e8052f54546655b62bf966c5986b828d04d2f",
+        "consulting": "sha256:f2565077face138f35934ff76253b8e4c5394f77dde1f2aabcb9606bdd589203",
+        "editorial": "sha256:036a6d8f0b29eaaf75a6e0bfaf280e7706194eec4fdd6252c4a7a2a2a863c527",
+        "midnight": "sha256:89440113e38bcd7dda8b29559e24c1cd8337a158857326d185c58c367e879021",
+        "neutral": "sha256:6fef002a4ff523bd02ad3bd45ecab4c934fe5a6be7116b1d184d87a7a7b0ac18",
+        "technical": "sha256:424930c158a93b165bbb79ae4ac9ffd483adb1eb78723ca6ffeabc47f66a8bd7"
+      },
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "No exhibit text to disagree with; the follow-up uses the same word 'exporters' that the headline implies with 'exports'."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:827e88d58e1b430c34f6cce46325013917d85453e03dee4b9c0acb5517feda2a",
+      "checklist": "sha256:0eb6d90e38d13942738a09369325e417235fcb4f69b1845d674a424e5b633c9b",
+      "images": {
+        "clinical": "sha256:ca20838810a8230b2ee3f11e3e6e8052f54546655b62bf966c5986b828d04d2f",
+        "consulting": "sha256:f2565077face138f35934ff76253b8e4c5394f77dde1f2aabcb9606bdd589203",
+        "editorial": "sha256:036a6d8f0b29eaaf75a6e0bfaf280e7706194eec4fdd6252c4a7a2a2a863c527",
+        "midnight": "sha256:89440113e38bcd7dda8b29559e24c1cd8337a158857326d185c58c367e879021",
+        "neutral": "sha256:6fef002a4ff523bd02ad3bd45ecab4c934fe5a6be7116b1d184d87a7a7b0ac18",
+        "technical": "sha256:424930c158a93b165bbb79ae4ac9ffd483adb1eb78723ca6ffeabc47f66a8bd7"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "No chart labels on this slide; the only labelled thing is the follow-up, which clearly describes the survey."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars or bar labels on this slide."
+          }
+        },
+        "consulting": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "No chart labels; the follow-up plainly names what it describes, a survey of 40 exporters."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "No exhibit text on the slide that could use a different term."
+          }
+        },
+        "editorial": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "No chart labels; the one supporting line clearly says what the asking was about."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "No exhibit text to conflict with."
+          }
+        },
+        "midnight": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "No chart labels; the follow-up line is a plain description of the survey."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "No accompanying exhibit text that could differ."
+          }
+        },
+        "neutral": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "No chart labels; the follow-up clearly says what was asked."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "No exhibit text on the slide to compare against."
+          }
+        },
+        "technical": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "No chart labels; the follow-up plainly names the survey of exporters."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "No exhibit text to disagree with."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:827e88d58e1b430c34f6cce46325013917d85453e03dee4b9c0acb5517feda2a",
+      "checklist": "sha256:0eb6d90e38d13942738a09369325e417235fcb4f69b1845d674a424e5b633c9b",
+      "images": {
+        "clinical": "sha256:ca20838810a8230b2ee3f11e3e6e8052f54546655b62bf966c5986b828d04d2f",
+        "consulting": "sha256:f2565077face138f35934ff76253b8e4c5394f77dde1f2aabcb9606bdd589203",
+        "editorial": "sha256:036a6d8f0b29eaaf75a6e0bfaf280e7706194eec4fdd6252c4a7a2a2a863c527",
+        "midnight": "sha256:89440113e38bcd7dda8b29559e24c1cd8337a158857326d185c58c367e879021",
+        "neutral": "sha256:6fef002a4ff523bd02ad3bd45ecab4c934fe5a6be7116b1d184d87a7a7b0ac18",
+        "technical": "sha256:424930c158a93b165bbb79ae4ac9ffd483adb1eb78723ca6ffeabc47f66a8bd7"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-plain-terms": {
+            "answer": "no",
+            "evidence": "The slide is only a large question 'What would double our exports by 2030?' with a subtitle; it has no label and no exhibit text, so the expected shared term is missing."
+          },
+          "label-identifies-target": {
+            "answer": "no",
+            "evidence": "The slide is a bold two-line question 'What would double our exports by 2030?' plus a subtitle; there is no label naming any item, so the rule's expected feature is missing."
+          }
+        },
+        "consulting": {
+          "label-identifies-target": {
+            "answer": "no",
+            "evidence": "Serif headline question and one grey subtitle line only; no label that names a thing."
+          },
+          "label-plain-terms": {
+            "answer": "no",
+            "evidence": "No label and no exhibit exist on this question slide, only 'What would double our exports by 2030?' and 'We asked 40 exporters...', so there is nothing to compare."
+          }
+        },
+        "editorial": {
+          "label-identifies-target": {
+            "answer": "no",
+            "evidence": "Cream slide with a large serif question and a subtitle; no label is present."
+          },
+          "label-plain-terms": {
+            "answer": "no",
+            "evidence": "There is no label or exhibit text to match terms against; only the question and its subtitle."
+          }
+        },
+        "midnight": {
+          "label-identifies-target": {
+            "answer": "no",
+            "evidence": "White question on navy with a muted subtitle; no label naming a target."
+          },
+          "label-plain-terms": {
+            "answer": "no",
+            "evidence": "No label or exhibit exists beside the question, so no shared term can be shown."
+          }
+        },
+        "neutral": {
+          "label-identifies-target": {
+            "answer": "no",
+            "evidence": "Bold black question over a grey subtitle on white; no label."
+          },
+          "label-plain-terms": {
+            "answer": "no",
+            "evidence": "Only a headline question and subtitle; no label and no accompanying exhibit text."
+          }
+        },
+        "technical": {
+          "label-identifies-target": {
+            "answer": "no",
+            "evidence": "Heavy sans two-line question on pale blue with a slate subtitle; no label present."
+          },
+          "label-plain-terms": {
+            "answer": "no",
+            "evidence": "No label or exhibit text, just question and subtitle."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:827e88d58e1b430c34f6cce46325013917d85453e03dee4b9c0acb5517feda2a",
+      "checklist": "sha256:0eb6d90e38d13942738a09369325e417235fcb4f69b1845d674a424e5b633c9b",
+      "images": {
+        "clinical": "sha256:ca20838810a8230b2ee3f11e3e6e8052f54546655b62bf966c5986b828d04d2f",
+        "consulting": "sha256:f2565077face138f35934ff76253b8e4c5394f77dde1f2aabcb9606bdd589203",
+        "editorial": "sha256:036a6d8f0b29eaaf75a6e0bfaf280e7706194eec4fdd6252c4a7a2a2a863c527",
+        "midnight": "sha256:89440113e38bcd7dda8b29559e24c1cd8337a158857326d185c58c367e879021",
+        "neutral": "sha256:6fef002a4ff523bd02ad3bd45ecab4c934fe5a6be7116b1d184d87a7a7b0ac18",
+        "technical": "sha256:424930c158a93b165bbb79ae4ac9ffd483adb1eb78723ca6ffeabc47f66a8bd7"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars on this slide."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars or bar labels on this slide."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars on this slide."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars on this slide."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars on this slide."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:0e2d5d414256e9bdc75673d074af9783126eceb6bf30f27a55b7ca8bfa51d163",
+      "freshHash": "sha256:ca20838810a8230b2ee3f11e3e6e8052f54546655b62bf966c5986b828d04d2f",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 13
+    },
+    "consulting": {
+      "judgedHash": "sha256:6cb7230aefe243ab48d661924e5c46307ac37a18835e32c582958069242e76c0",
+      "freshHash": "sha256:f2565077face138f35934ff76253b8e4c5394f77dde1f2aabcb9606bdd589203",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 14
+    },
+    "editorial": {
+      "judgedHash": "sha256:655151a334b900c6dd577167f95ca30ff74d4c80bde7e5e8b8612b90461934ec",
+      "freshHash": "sha256:036a6d8f0b29eaaf75a6e0bfaf280e7706194eec4fdd6252c4a7a2a2a863c527",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 21
+    },
+    "midnight": {
+      "judgedHash": "sha256:1d3a92ba9424c7f0ff1dfd05bd83577c470668ff24af04ec27c0e74340319bf5",
+      "freshHash": "sha256:89440113e38bcd7dda8b29559e24c1cd8337a158857326d185c58c367e879021",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 18
+    },
+    "neutral": {
+      "judgedHash": "sha256:28d8d0d230a23f8ed14d5e01bb144186c88a310a01faf058117641e5aec9fb18",
+      "freshHash": "sha256:6fef002a4ff523bd02ad3bd45ecab4c934fe5a6be7116b1d184d87a7a7b0ac18",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 19
+    },
+    "technical": {
+      "judgedHash": "sha256:f194d5ecaca4ca3334612377c014d2cd4c619d0c9d72f03a942ff98f859017f8",
+      "freshHash": "sha256:424930c158a93b165bbb79ae4ac9ffd483adb1eb78723ca6ffeabc47f66a8bd7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    }
+  }
 }

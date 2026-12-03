@@ -6,16 +6,20 @@
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:1739b5f81eece370c37bd846e26d34ab06666315851bae75041d5856b4300dbf",
+    "consulting": "sha256:69b4d9c660d78cc73fd37606d0a7acaf9a72a480bb783fb575114240b6fa3010",
+    "editorial": "sha256:1a00d254f843067b7962bd083756a56b911cb3b3ece1f940ea73e7013fa25731",
+    "midnight": "sha256:79d815e246bfdaed49f88b2e7fef70a2343e0a4d4f0b9c72900fd462687fd52e",
+    "neutral": "sha256:cfe2cb134d1b8c85be0866df5eb491e1c8a89fb06522b4f132088da9ec552d0b",
+    "technical": "sha256:54d2eabf8e4010b3ec292a0fc12162b63a0cd59322f5cb261657df9ad4984e1a"
+  },
   "answers": {
     "clinical": {
       "glossary-01": {
         "answer": "yes",
         "evidence": "Each of the eight bold terms has its own definition to the right."
-      },
-      "glossary-02": {
-        "answer": "yes",
-        "evidence": "The Missed slot definition explicitly puts the arrival after the window and grace period."
       },
       "glossary-03": {
         "answer": "yes",
@@ -40,16 +44,16 @@
       "cell-contrast": {
         "answer": "yes",
         "evidence": "The navy terms and definitions contrast clearly against white."
+      },
+      "glossary-02": {
+        "answer": "yes",
+        "evidence": "In the compact two-column table, “ETA” and “Estimated time of arrival at the destination” share the fifth row."
       }
     },
     "consulting": {
       "glossary-01": {
         "answer": "yes",
         "evidence": "The Term and Definition columns give a direct one-to-one pairing, including Handoff and its load-transfer definition."
-      },
-      "glossary-02": {
-        "answer": "yes",
-        "evidence": "The closing definition connects a missed slot with both the booking window and the grace period."
       },
       "glossary-03": {
         "answer": "yes",
@@ -74,16 +78,16 @@
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Dark navy entries and dark column labels are clearly legible on white."
+      },
+      "glossary-02": {
+        "answer": "yes",
+        "evidence": "In the white table with the dark-blue header rule, the last row ties “Missed slot” to an arrival after the window and grace period."
       }
     },
     "editorial": {
       "glossary-01": {
         "answer": "yes",
         "evidence": "Every bold term is matched with a definition on the same ruled row."
-      },
-      "glossary-02": {
-        "answer": "yes",
-        "evidence": "The wording of Missed slot makes its relationship to the window and grace period explicit."
       },
       "glossary-03": {
         "answer": "yes",
@@ -108,16 +112,16 @@
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Dark term and definition text clearly separates from cream."
+      },
+      "glossary-02": {
+        "answer": "yes",
+        "evidence": "On the cream slide, “Grace period” is defined as extra time that still counts as on time, and “Missed slot” names what occurs after it."
       }
     },
     "midnight": {
       "glossary-01": {
         "answer": "yes",
         "evidence": "All eight white term labels pair with definitions on the same rows."
-      },
-      "glossary-02": {
-        "answer": "yes",
-        "evidence": "Missed slot is defined as an arrival after the window and grace period, explicitly linking those rows."
       },
       "glossary-03": {
         "answer": "yes",
@@ -142,16 +146,16 @@
       "cell-contrast": {
         "answer": "yes",
         "evidence": "White terms and definitions are sharply visible against dark navy."
+      },
+      "glossary-02": {
+        "answer": "yes",
+        "evidence": "The white “ETA” entry and its spelled-out meaning are paired on one line between slate row dividers."
       }
     },
     "neutral": {
       "glossary-01": {
         "answer": "yes",
         "evidence": "The two columns pair every visible term with its own written definition."
-      },
-      "glossary-02": {
-        "answer": "yes",
-        "evidence": "The entry for Missed slot explains its relation to the window and grace period rather than just naming them."
       },
       "glossary-03": {
         "answer": "yes",
@@ -176,16 +180,16 @@
       "cell-contrast": {
         "answer": "yes",
         "evidence": "The black terms and definitions have clear contrast against white."
+      },
+      "glossary-02": {
+        "answer": "yes",
+        "evidence": "The white table defines “Booking window” as the agreed arrival period and references that window in the “Missed slot” definition."
       }
     },
     "technical": {
       "glossary-01": {
         "answer": "yes",
         "evidence": "Each navy term lines up with a unique definition, such as Handoff with a load transfer between carriers."
-      },
-      "glossary-02": {
-        "answer": "yes",
-        "evidence": "The Missed slot entry specifies how its timing relates to the window and grace period."
       },
       "glossary-03": {
         "answer": "yes",
@@ -210,59 +214,11 @@
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Dark navy type in both columns is clear on pale blue-gray."
+      },
+      "glossary-02": {
+        "answer": "yes",
+        "evidence": "In the pale-blue table, the bottom navy “Missed slot” row explicitly links the term to both the window and the separately defined grace period."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:1739b5f81eece370c37bd846e26d34ab06666315851bae75041d5856b4300dbf",
-    "consulting": "sha256:69b4d9c660d78cc73fd37606d0a7acaf9a72a480bb783fb575114240b6fa3010",
-    "editorial": "sha256:1a00d254f843067b7962bd083756a56b911cb3b3ece1f940ea73e7013fa25731",
-    "midnight": "sha256:79d815e246bfdaed49f88b2e7fef70a2343e0a4d4f0b9c72900fd462687fd52e",
-    "neutral": "sha256:cfe2cb134d1b8c85be0866df5eb491e1c8a89fb06522b4f132088da9ec552d0b",
-    "technical": "sha256:54d2eabf8e4010b3ec292a0fc12162b63a0cd59322f5cb261657df9ad4984e1a"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:1739b5f81eece370c37bd846e26d34ab06666315851bae75041d5856b4300dbf",
-      "freshHash": "sha256:1739b5f81eece370c37bd846e26d34ab06666315851bae75041d5856b4300dbf",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:69b4d9c660d78cc73fd37606d0a7acaf9a72a480bb783fb575114240b6fa3010",
-      "freshHash": "sha256:69b4d9c660d78cc73fd37606d0a7acaf9a72a480bb783fb575114240b6fa3010",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:1a00d254f843067b7962bd083756a56b911cb3b3ece1f940ea73e7013fa25731",
-      "freshHash": "sha256:1a00d254f843067b7962bd083756a56b911cb3b3ece1f940ea73e7013fa25731",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:79d815e246bfdaed49f88b2e7fef70a2343e0a4d4f0b9c72900fd462687fd52e",
-      "freshHash": "sha256:79d815e246bfdaed49f88b2e7fef70a2343e0a4d4f0b9c72900fd462687fd52e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:cfe2cb134d1b8c85be0866df5eb491e1c8a89fb06522b4f132088da9ec552d0b",
-      "freshHash": "sha256:cfe2cb134d1b8c85be0866df5eb491e1c8a89fb06522b4f132088da9ec552d0b",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:54d2eabf8e4010b3ec292a0fc12162b63a0cd59322f5cb261657df9ad4984e1a",
-      "freshHash": "sha256:54d2eabf8e4010b3ec292a0fc12162b63a0cd59322f5cb261657df9ad4984e1a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -572,6 +528,101 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:691dfcf56061ba4961dcb54685753eedecc8e88253f1aff9bfee4178cf8bde91",
+      "checklist": "sha256:ffba28fb3a8165edc1c6c5c8db605a2099a6132beef1343723ca068ed85a42f1",
+      "images": {
+        "clinical": "sha256:1739b5f81eece370c37bd846e26d34ab06666315851bae75041d5856b4300dbf",
+        "consulting": "sha256:69b4d9c660d78cc73fd37606d0a7acaf9a72a480bb783fb575114240b6fa3010",
+        "editorial": "sha256:1a00d254f843067b7962bd083756a56b911cb3b3ece1f940ea73e7013fa25731",
+        "midnight": "sha256:79d815e246bfdaed49f88b2e7fef70a2343e0a4d4f0b9c72900fd462687fd52e",
+        "neutral": "sha256:cfe2cb134d1b8c85be0866df5eb491e1c8a89fb06522b4f132088da9ec552d0b",
+        "technical": "sha256:54d2eabf8e4010b3ec292a0fc12162b63a0cd59322f5cb261657df9ad4984e1a"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "glossary-02": {
+            "answer": "yes",
+            "evidence": "The Missed slot definition explicitly puts the arrival after the window and grace period."
+          }
+        },
+        "consulting": {
+          "glossary-02": {
+            "answer": "yes",
+            "evidence": "The closing definition connects a missed slot with both the booking window and the grace period."
+          }
+        },
+        "editorial": {
+          "glossary-02": {
+            "answer": "yes",
+            "evidence": "The wording of Missed slot makes its relationship to the window and grace period explicit."
+          }
+        },
+        "midnight": {
+          "glossary-02": {
+            "answer": "yes",
+            "evidence": "Missed slot is defined as an arrival after the window and grace period, explicitly linking those rows."
+          }
+        },
+        "neutral": {
+          "glossary-02": {
+            "answer": "yes",
+            "evidence": "The entry for Missed slot explains its relation to the window and grace period rather than just naming them."
+          }
+        },
+        "technical": {
+          "glossary-02": {
+            "answer": "yes",
+            "evidence": "The Missed slot entry specifies how its timing relates to the window and grace period."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:1739b5f81eece370c37bd846e26d34ab06666315851bae75041d5856b4300dbf",
+      "freshHash": "sha256:1739b5f81eece370c37bd846e26d34ab06666315851bae75041d5856b4300dbf",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:69b4d9c660d78cc73fd37606d0a7acaf9a72a480bb783fb575114240b6fa3010",
+      "freshHash": "sha256:69b4d9c660d78cc73fd37606d0a7acaf9a72a480bb783fb575114240b6fa3010",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:1a00d254f843067b7962bd083756a56b911cb3b3ece1f940ea73e7013fa25731",
+      "freshHash": "sha256:1a00d254f843067b7962bd083756a56b911cb3b3ece1f940ea73e7013fa25731",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:79d815e246bfdaed49f88b2e7fef70a2343e0a4d4f0b9c72900fd462687fd52e",
+      "freshHash": "sha256:79d815e246bfdaed49f88b2e7fef70a2343e0a4d4f0b9c72900fd462687fd52e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:cfe2cb134d1b8c85be0866df5eb491e1c8a89fb06522b4f132088da9ec552d0b",
+      "freshHash": "sha256:cfe2cb134d1b8c85be0866df5eb491e1c8a89fb06522b4f132088da9ec552d0b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:54d2eabf8e4010b3ec292a0fc12162b63a0cd59322f5cb261657df9ad4984e1a",
+      "freshHash": "sha256:54d2eabf8e4010b3ec292a0fc12162b63a0cd59322f5cb261657df9ad4984e1a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

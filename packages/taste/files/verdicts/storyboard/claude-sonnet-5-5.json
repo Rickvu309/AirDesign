@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:90f9d778e1fa73bd26e2646645a2c4c7f871d005f1465ec674a769b82ff2ba7f",
+    "consulting": "sha256:79c4c881dcde2933cd0cf6cad7a55abc4334dbf048a85e2598a9f9e4f8d859a8",
+    "editorial": "sha256:50726efa26d6362a793bb531691cd3ffd22481c2b0a8668f91fdb3b733705c01",
+    "midnight": "sha256:3d6b44de205c4b9b449ccbb33b87c884b3c79796ed16adab03d8933ed25d52fd",
+    "neutral": "sha256:9c4f836c03818a4a2c338920afa8a4fd69b2473e1bf8cbb3806e1134872200ee",
+    "technical": "sha256:c585c801663cec4b95201ddc2d364f8ba2934939b5d1ca5939385c9c4a61888c"
+  },
   "answers": {
     "clinical": {
       "storyboard-01": {
@@ -37,14 +45,6 @@
         "answer": "yes",
         "evidence": "Each caption sits directly under its photo beside its number, so it is clear which frame it names."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Captions use plain words like quay crane, carrier, stacker and tractor, consistent with the title wording; there is no separate exhibit text."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars in this storyboard."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate grey captions on white and white digits on dark discs are clearly legible."
@@ -52,6 +52,14 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black bold title on white and slate captions are above the required contrast."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Two-by-two photo frames (quay crane, carrier, stacker, tractor) each captioned with a numbered disc; no horizontal bars."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Numbered captions (quay crane lifts the container ashore, stacker lifts it into storage, tractor takes it to the gate) reuse the headline's plain words container and gate for the same things."
       }
     },
     "consulting": {
@@ -87,10 +95,6 @@
         "answer": "yes",
         "evidence": "Captions use plain terms such as quay crane, carrier, stacker, tractor, in line with the title."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars are present."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Mid-grey captions on white are readable and white numerals on navy discs are high contrast."
@@ -98,6 +102,10 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy bold title on white has strong contrast."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Four numbered port photos with captions in a grid; no bars."
       }
     },
     "editorial": {
@@ -133,10 +141,6 @@
         "answer": "yes",
         "evidence": "Plain terms such as quay crane, carrier, stacker and tractor are used consistently with the title."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no bars in this layout."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Brown-grey captions on cream are readable by eye and white digits on black discs are crisp."
@@ -144,6 +148,10 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black bold title on cream has strong contrast."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Cream slide with four numbered photo panels and sentence captions; no horizontal bars."
       }
     },
     "midnight": {
@@ -179,10 +187,6 @@
         "answer": "yes",
         "evidence": "Captions use plain words such as quay crane, carrier, stacker, tractor, matching the title's wording."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars are present."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light grey-blue captions on dark navy are clearly legible, and dark digits on white discs are high contrast."
@@ -190,6 +194,10 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "White bold title on dark navy has very high contrast."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark slide with four photos and white numbered discs beside captions; no bars."
       }
     },
     "neutral": {
@@ -225,10 +233,6 @@
         "answer": "yes",
         "evidence": "Plain terms such as quay crane, carrier, stacker, tractor are used and match the title."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars appear."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Mid-grey captions on white are readable and white numerals on black discs are crisp."
@@ -236,6 +240,10 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Black bold title on white has maximum contrast."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "White slide with four numbered photo captions; no horizontal bars."
       }
     },
     "technical": {
@@ -271,10 +279,6 @@
         "answer": "yes",
         "evidence": "Captions use plain terms like quay crane, carrier, stacker, tractor, in line with the title."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars are in this layout."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate captions on an off-white background are legible and white digits on navy discs are high contrast."
@@ -282,59 +286,11 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy bold title on near-white has strong contrast."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Pale slide with four photos and navy numbered discs, the first caption wrapping to two lines; no bars."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:90f9d778e1fa73bd26e2646645a2c4c7f871d005f1465ec674a769b82ff2ba7f",
-    "consulting": "sha256:79c4c881dcde2933cd0cf6cad7a55abc4334dbf048a85e2598a9f9e4f8d859a8",
-    "editorial": "sha256:50726efa26d6362a793bb531691cd3ffd22481c2b0a8668f91fdb3b733705c01",
-    "midnight": "sha256:3d6b44de205c4b9b449ccbb33b87c884b3c79796ed16adab03d8933ed25d52fd",
-    "neutral": "sha256:9c4f836c03818a4a2c338920afa8a4fd69b2473e1bf8cbb3806e1134872200ee",
-    "technical": "sha256:c585c801663cec4b95201ddc2d364f8ba2934939b5d1ca5939385c9c4a61888c"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:f22a3f344f6289b94d285feb05080a6aa80e500f241fb0436a8ad05ebf48d131",
-      "freshHash": "sha256:90f9d778e1fa73bd26e2646645a2c4c7f871d005f1465ec674a769b82ff2ba7f",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
-    },
-    "consulting": {
-      "judgedHash": "sha256:2355c97cc23b5397a5346a21afedfaaf003f7ba0f5d0730ae3b2035f3c9aca00",
-      "freshHash": "sha256:79c4c881dcde2933cd0cf6cad7a55abc4334dbf048a85e2598a9f9e4f8d859a8",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 8
-    },
-    "editorial": {
-      "judgedHash": "sha256:66f788c8f787b1aab025a04616b5d51151e3c3afa56a96ae553c5aa84709c5e7",
-      "freshHash": "sha256:50726efa26d6362a793bb531691cd3ffd22481c2b0a8668f91fdb3b733705c01",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 27
-    },
-    "midnight": {
-      "judgedHash": "sha256:12e8401b1c2430a53a5daf2242e5ad4cced83037b15ea27d8c2e15600c25961d",
-      "freshHash": "sha256:3d6b44de205c4b9b449ccbb33b87c884b3c79796ed16adab03d8933ed25d52fd",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 39
-    },
-    "neutral": {
-      "judgedHash": "sha256:5010b04d9c6437611946cac6e27e53c6c9a19f6ac75514ad5246cfca2dbe0fc2",
-      "freshHash": "sha256:9c4f836c03818a4a2c338920afa8a4fd69b2473e1bf8cbb3806e1134872200ee",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 29
-    },
-    "technical": {
-      "judgedHash": "sha256:5f2f12d35dc96d38e2dfb290fa10ab27a4e299def945333451dc1c604b677c81",
-      "freshHash": "sha256:c585c801663cec4b95201ddc2d364f8ba2934939b5d1ca5939385c9c4a61888c",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
     }
   },
   "history": [
@@ -620,6 +576,122 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:b4091d68a0af2471c3bb1359d4193a7de466c4ec4997a1ef6594898007491eee",
+      "checklist": "sha256:c7f4417607c4e0f80d68075ef833e8b10ba3509ee477f7f990b2fa5a1e470ac6",
+      "images": {
+        "clinical": "sha256:90f9d778e1fa73bd26e2646645a2c4c7f871d005f1465ec674a769b82ff2ba7f",
+        "consulting": "sha256:79c4c881dcde2933cd0cf6cad7a55abc4334dbf048a85e2598a9f9e4f8d859a8",
+        "editorial": "sha256:50726efa26d6362a793bb531691cd3ffd22481c2b0a8668f91fdb3b733705c01",
+        "midnight": "sha256:3d6b44de205c4b9b449ccbb33b87c884b3c79796ed16adab03d8933ed25d52fd",
+        "neutral": "sha256:9c4f836c03818a4a2c338920afa8a4fd69b2473e1bf8cbb3806e1134872200ee",
+        "technical": "sha256:c585c801663cec4b95201ddc2d364f8ba2934939b5d1ca5939385c9c4a61888c"
+      },
+      "date": "2026-12-01",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars in this storyboard."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars are present."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no bars in this layout."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars are present."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars appear."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars are in this layout."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:b4091d68a0af2471c3bb1359d4193a7de466c4ec4997a1ef6594898007491eee",
+      "checklist": "sha256:c7f4417607c4e0f80d68075ef833e8b10ba3509ee477f7f990b2fa5a1e470ac6",
+      "images": {
+        "clinical": "sha256:90f9d778e1fa73bd26e2646645a2c4c7f871d005f1465ec674a769b82ff2ba7f",
+        "consulting": "sha256:79c4c881dcde2933cd0cf6cad7a55abc4334dbf048a85e2598a9f9e4f8d859a8",
+        "editorial": "sha256:50726efa26d6362a793bb531691cd3ffd22481c2b0a8668f91fdb3b733705c01",
+        "midnight": "sha256:3d6b44de205c4b9b449ccbb33b87c884b3c79796ed16adab03d8933ed25d52fd",
+        "neutral": "sha256:9c4f836c03818a4a2c338920afa8a4fd69b2473e1bf8cbb3806e1134872200ee",
+        "technical": "sha256:c585c801663cec4b95201ddc2d364f8ba2934939b5d1ca5939385c9c4a61888c"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Captions use plain words like quay crane, carrier, stacker and tractor, consistent with the title wording; there is no separate exhibit text."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:f22a3f344f6289b94d285feb05080a6aa80e500f241fb0436a8ad05ebf48d131",
+      "freshHash": "sha256:90f9d778e1fa73bd26e2646645a2c4c7f871d005f1465ec674a769b82ff2ba7f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "consulting": {
+      "judgedHash": "sha256:2355c97cc23b5397a5346a21afedfaaf003f7ba0f5d0730ae3b2035f3c9aca00",
+      "freshHash": "sha256:79c4c881dcde2933cd0cf6cad7a55abc4334dbf048a85e2598a9f9e4f8d859a8",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    },
+    "editorial": {
+      "judgedHash": "sha256:66f788c8f787b1aab025a04616b5d51151e3c3afa56a96ae553c5aa84709c5e7",
+      "freshHash": "sha256:50726efa26d6362a793bb531691cd3ffd22481c2b0a8668f91fdb3b733705c01",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 27
+    },
+    "midnight": {
+      "judgedHash": "sha256:12e8401b1c2430a53a5daf2242e5ad4cced83037b15ea27d8c2e15600c25961d",
+      "freshHash": "sha256:3d6b44de205c4b9b449ccbb33b87c884b3c79796ed16adab03d8933ed25d52fd",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 39
+    },
+    "neutral": {
+      "judgedHash": "sha256:5010b04d9c6437611946cac6e27e53c6c9a19f6ac75514ad5246cfca2dbe0fc2",
+      "freshHash": "sha256:9c4f836c03818a4a2c338920afa8a4fd69b2473e1bf8cbb3806e1134872200ee",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 29
+    },
+    "technical": {
+      "judgedHash": "sha256:5f2f12d35dc96d38e2dfb290fa10ab27a4e299def945333451dc1c604b677c81",
+      "freshHash": "sha256:c585c801663cec4b95201ddc2d364f8ba2934939b5d1ca5939385c9c4a61888c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    }
+  }
 }

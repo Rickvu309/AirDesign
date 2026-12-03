@@ -1,0 +1,21 @@
+{
+  "block": "kpi-with-trend",
+  "definition": "sha256:5232d243d01646c3b1c57a46c530dce53982a5f60285a60aae0986a302805f5b",
+  "checklist": "sha256:adc8287b1826df89ded012f556ade3982a734ad1ac2eb51f1b333982b22ec305",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "midnight": "sha256:36c5f35f92c55b57eb0aea931d461188774bc4662dea61b1a4da17a9746b3657"
+  },
+  "answers": {
+    "midnight": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the three region labels are short (North America, Europe, Asia-Pacific) and sit in full above 96.1%, 90.2% and 91.0% with sparklines from Q1 2023 to Q2 2025."
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "block": "bubble",
+  "definition": "sha256:231cdaa9710c00374542cd4af092930fe258fc1c0dc5e8f7bc83c9cdccd836c6",
+  "checklist": "sha256:6ac385b5c5d9e3a48e6ec0b3de215ca85056e202c0c5870f6ea9af6a1f654196",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "midnight": "sha256:529657839d258862750b5724a9408cc5e4114681f894845855f3ceaa49253b11",
+    "technical": "sha256:5250f0754b2499275b241492389468abbbe54a79680167191b09fedae314f1af"
+  },
+  "answers": {
+    "midnight": {
+      "bubble-overlap-visible": {
+        "answer": "n/a",
+        "evidence": "No overlapping bubbles: ten separate bubbles (two periwinkle for Devices 380 and Cloud 420, eight slate gray) sit spaced apart across the midnight-navy plot."
+      }
+    },
+    "technical": {
+      "bubble-overlap-visible": {
+        "answer": "n/a",
+        "evidence": "No overlapping bubbles: on a pale cool-gray technical canvas, two deep navy bubbles (Devices 380 and Cloud 420) and eight light-gray bubbles sit cleanly separated."
+      }
+    }
+  }
+}

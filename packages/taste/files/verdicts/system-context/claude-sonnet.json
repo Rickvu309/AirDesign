@@ -49,10 +49,6 @@
         "answer": "yes",
         "evidence": "Each node has a short responsibility line, e.g. Tracks book loans."
       },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "No containers or components shown, so no technology needed."
-      },
       "node-shape": {
         "answer": "yes",
         "evidence": "Tinted box vs plain box and person icon are all explained in the key."
@@ -135,10 +131,6 @@
         "answer": "yes",
         "evidence": "Short description line on every node."
       },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "No container or component nodes in this diagram."
-      },
       "node-shape": {
         "answer": "yes",
         "evidence": "Tint, border and icon meanings are listed in the key."
@@ -166,10 +158,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Terms match the box names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -221,10 +209,6 @@
         "answer": "yes",
         "evidence": "Each box has a short description."
       },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "No containers or components."
-      },
       "node-shape": {
         "answer": "yes",
         "evidence": "Tinted vs plain boxes and icon explained in key."
@@ -252,10 +236,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Same terms as box names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -307,10 +287,6 @@
         "answer": "yes",
         "evidence": "Description line on every node."
       },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "No container or component nodes."
-      },
       "node-shape": {
         "answer": "yes",
         "evidence": "Key explains tint, icon and arrow."
@@ -338,10 +314,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Terms match box names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -393,10 +365,6 @@
         "answer": "yes",
         "evidence": "Description on every node."
       },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "No containers or components."
-      },
       "node-shape": {
         "answer": "yes",
         "evidence": "Key explains tint and icon."
@@ -424,10 +392,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Terms match box names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -479,10 +443,6 @@
         "answer": "yes",
         "evidence": "Short description on each node."
       },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "No container or component nodes."
-      },
       "node-shape": {
         "answer": "yes",
         "evidence": "Key explains tint, icon, arrow."
@@ -510,10 +470,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Terms match box names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -836,6 +792,185 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:c43fafd516e6a431dda4b153e65617b84d73900979bee5e2271e2a98df19f81c",
+      "checklist": "sha256:2b9bdfdc7bde7ff5d85cb813d68a5a0229a8a40ad07a19e2f472985bc0d556d9",
+      "images": {
+        "clinical": "sha256:86bdc592d4d58e54ce2f291c53b77e95ba8498e6e56adc8ed7a59514478df928",
+        "consulting": "sha256:e48e2890e0a288626c77c35f9080b7a6e37cbcc0ba2ed0723295387bc2f963cf",
+        "editorial": "sha256:8c4763b15a7ae704b643b9d9f067f6098193163d23c6677d27c59ef84364161d",
+        "midnight": "sha256:d486a666d273a7a5bf222c2b91c1a5ded6d6145cf4b0136649d3c74ead0c145e",
+        "neutral": "sha256:8426e16c365be1e7a2ad7d0dd57873f102449683caa95bce8eaf7370842c46d7",
+        "technical": "sha256:92f5da5dff0fefb75923c48812b94d0d06b17d340af4a32a2ce72a50014f8dea"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "No container or component nodes in this diagram."
+          }
+        },
+        "editorial": {
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "No containers or components."
+          }
+        },
+        "neutral": {
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "No containers or components."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "node-technology",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        },
+        {
+          "style": "editorial",
+          "rule": "node-technology",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        },
+        {
+          "style": "neutral",
+          "rule": "node-technology",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:c43fafd516e6a431dda4b153e65617b84d73900979bee5e2271e2a98df19f81c",
+      "checklist": "sha256:2b9bdfdc7bde7ff5d85cb813d68a5a0229a8a40ad07a19e2f472985bc0d556d9",
+      "images": {
+        "clinical": "sha256:86bdc592d4d58e54ce2f291c53b77e95ba8498e6e56adc8ed7a59514478df928",
+        "consulting": "sha256:e48e2890e0a288626c77c35f9080b7a6e37cbcc0ba2ed0723295387bc2f963cf",
+        "editorial": "sha256:8c4763b15a7ae704b643b9d9f067f6098193163d23c6677d27c59ef84364161d",
+        "midnight": "sha256:d486a666d273a7a5bf222c2b91c1a5ded6d6145cf4b0136649d3c74ead0c145e",
+        "neutral": "sha256:8426e16c365be1e7a2ad7d0dd57873f102449683caa95bce8eaf7370842c46d7",
+        "technical": "sha256:92f5da5dff0fefb75923c48812b94d0d06b17d340af4a32a2ce72a50014f8dea"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "No container or component nodes."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars."
+          }
+        },
+        "technical": {
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "No container or component nodes."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
+          "rule": "node-technology",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "node-technology",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:c43fafd516e6a431dda4b153e65617b84d73900979bee5e2271e2a98df19f81c",
+      "checklist": "sha256:2b9bdfdc7bde7ff5d85cb813d68a5a0229a8a40ad07a19e2f472985bc0d556d9",
+      "images": {
+        "clinical": "sha256:86bdc592d4d58e54ce2f291c53b77e95ba8498e6e56adc8ed7a59514478df928",
+        "consulting": "sha256:e48e2890e0a288626c77c35f9080b7a6e37cbcc0ba2ed0723295387bc2f963cf",
+        "editorial": "sha256:8c4763b15a7ae704b643b9d9f067f6098193163d23c6677d27c59ef84364161d",
+        "midnight": "sha256:d486a666d273a7a5bf222c2b91c1a5ded6d6145cf4b0136649d3c74ead0c145e",
+        "neutral": "sha256:8426e16c365be1e7a2ad7d0dd57873f102449683caa95bce8eaf7370842c46d7",
+        "technical": "sha256:92f5da5dff0fefb75923c48812b94d0d06b17d340af4a32a2ce72a50014f8dea"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "No containers or components shown, so no technology needed."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "node-technology",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high", "hy4-flash-free"]
+        }
+      ]
     }
   ]
 }

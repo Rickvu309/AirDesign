@@ -1,0 +1,84 @@
+{
+  "block": "bubble-map",
+  "definition": "sha256:6e8e37b53e43ec5315260f8bb4865178989e2fd63dd0bc4b2847a766ff759365",
+  "checklist": "sha256:cd7ea448541ef8063315485690c5b4c10d80f47d7a46723fe06bcc624d8e2df8",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:6bec4fd894c42e2caff4c373fc0969e1518d1c2adf663dab34cd9097cf024e26",
+    "consulting": "sha256:5917d6e9d0b98a2deff5f13f164f7542a5910154c75748601b7818b46c26f6e8",
+    "editorial": "sha256:e32854fb19ef40ff3078b9d069462344196acdc2b3fbeefb6c37137ce9c025bb",
+    "neutral": "sha256:b989edcd7183a5b978cda5f490c17d04d2d59575b03201cd3a4a1dff5a77ef25",
+    "technical": "sha256:f468e82d15a7649bb97fc9472778e5db8d953e1d0e061b04a94833e0ad04e255",
+    "midnight": "sha256:9902e47909a3d53bac6df2ecc6d6b2f2baa3f1649dc36e35734d023572ea6f55"
+  },
+  "answers": {
+    "clinical": {
+      "bubble-map-secondary": {
+        "answer": "n/a",
+        "evidence": "Only with colour encoding a second measure: all five circles (Glasgow, Belfast, Hull, Bristol, London) use one uniform steel-blue fill encoding only parcel volume by area."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Only with a very long category name: Glasgow, Belfast, Hull, Bristol, and London are short one-word city names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: the clinical map uses leader-line city labels around proportional circles, not horizontal bars."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "Only with a stack with a separate key: the key displays three proportional circle sizes (80, 20, 5) rather than stacked segments."
+      }
+    },
+    "consulting": {
+      "bubble-map-overlap": {
+        "answer": "n/a",
+        "evidence": "Only with overlapping circles: the five periwinkle hub circles (Glasgow, Belfast, Hull, Bristol, London) sit far apart across the UK map with no overlap."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: the consulting UK map attaches leader lines from city names to circular markers."
+      }
+    },
+    "editorial": {
+      "bubble-map-overlap": {
+        "answer": "n/a",
+        "evidence": "Only with overlapping circles: the five tan hub circles (Glasgow, Belfast, Hull, Bristol, London) are spread across the UK map with no overlap."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: this proportional-circle map connects city names via horizontal leader lines to map circles."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "Only with a stack with a separate key: the map's key ('Parcels, millions': 80, 20, 5) shows circle sizes rather than stacked segments."
+      }
+    },
+    "midnight": {
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "Only with a stack with a separate key: on dark navy, the size key shows three ringed circles (80, 20, 5) with no stacked bars."
+      }
+    },
+    "neutral": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: city names flank a UK map with leader lines, not horizontal bars."
+      }
+    },
+    "technical": {
+      "bubble-map-secondary": {
+        "answer": "n/a",
+        "evidence": "Only with colour encoding a second measure: all five circles use a uniform slate-blue fill encoding only parcel volume by circle area."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Only with a very long category name: all five hub labels are single-word city names (Glasgow, Belfast, Hull, Bristol, London)."
+      }
+    }
+  }
+}

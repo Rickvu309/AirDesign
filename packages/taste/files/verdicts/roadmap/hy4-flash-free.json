@@ -1,360 +1,875 @@
 {
   "block": "roadmap",
   "definition": "sha256:fe0c5171376fe60e93dad4bffd8f9b45576dbc8d427ab05eb08ce2c15123c62f",
-  "checklist": "sha256:19b1aff78edd0dc767bbee6dfae14e1e9ea7c95ccbf16aa6d05d2fbb2be5a36d",
+  "checklist": "sha256:1bbd7738d761065adf6c69bb4b0e134ec53fb4c8b7fed24f3eb3a88497a61681",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"
   },
   "date": "2026-11-30",
-  "answers": {
-    "clinical": {
-      "roadmap-common-time": {
-        "answer": "yes",
-        "evidence": "All four workstream rows sit under one Q1 2027-to-Q2 2028 quarter header, so the same quarter can be traced vertically down the chart."
-      },
-      "roadmap-workstream-membership": {
-        "answer": "yes",
-        "evidence": "Each bar sits inside a shaded band with its workstream named at the left, for example 'Pilot in the Nordics' inside the 'Open new markets' band."
-      },
-      "roadmap-parallel-work": {
-        "answer": "yes",
-        "evidence": "Overlapping bars are separated into subrows: 'Click and collect' sits below the 'Rebuild the app'/'Loyalty programme' row, and 'Self-checkout' below 'Energy retrofit'."
-      },
-      "roadmap-milestone-timing": {
-        "answer": "yes",
-        "evidence": "Three dark circles on a separate line labelled 'Milestones' sit at the Q2 2027, Q4 2027 and Q2 2028 positions, visually distinct from the light bars."
-      },
-      "roadmap-period-grouping": {
-        "answer": "yes",
-        "evidence": "The header has only one level of periods, the six quarter labels, with no broader period above them whose boundaries could be misaligned."
-      },
-      "roadmap-strategic-ux-scope": {
-        "answer": "yes",
-        "evidence": "The four themes — Open new markets, Grow online sales, Cut delivery times, Lower store costs — name outcomes a reader understands at a glance."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each row label sits immediately left of the bars it names, so 'Cut delivery times' clearly names that band's activities."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Labels use the same plain wording as the activity text, for example 'Open in Germany' in the bar and 'First German store' in the milestone caption."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every piece of text I saw — quarter headers, row names, bar labels and milestone captions — is set horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The longest category name, 'Lower store costs', is short enough to be shown in full and is not cut short or obscured."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The four row labels are right-aligned and end at the same position just before the first bar in each band."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Nothing marks this as a UK government chart — there is no government branding — and the category labels appear in a sans serif face in any case."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "This is not a technical figure and no abbreviation is invented to fit a label; only the ordinary quarter forms Q1 to Q4 appear."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy text reads clearly against the pale blue bars and light grey bands, and the dark milestone marks stand out on the white background."
-      }
-    },
-    "consulting": {
-      "roadmap-common-time": {
-        "answer": "yes",
-        "evidence": "All four bands share the single Q1 2027-to-Q2 2028 quarter header across the top, allowing a quarter to be read straight down."
-      },
-      "roadmap-workstream-membership": {
-        "answer": "yes",
-        "evidence": "Each lavender bar lies in its own shaded row with the workstream name printed at the left, such as 'Open in Benelux' under 'Open new markets'."
-      },
-      "roadmap-parallel-work": {
-        "answer": "yes",
-        "evidence": "Where bars overlap in time they occupy different levels: 'Click and collect' is in a subrow under the two 'Grow online sales' bars, and 'Self-checkout' under 'Energy retrofit'."
-      },
-      "roadmap-milestone-timing": {
-        "answer": "yes",
-        "evidence": "The three dark milestone circles on their own labelled line fall at distinct period positions and are clearly separate from the lavender duration bars."
-      },
-      "roadmap-period-grouping": {
-        "answer": "yes",
-        "evidence": "Only one tier of periods is shown, the quarter labels, so there is no broader period above them to check for boundary alignment."
-      },
-      "roadmap-strategic-ux-scope": {
-        "answer": "yes",
-        "evidence": "The row themes state plain outcomes such as 'Grow online sales' and 'Cut delivery times' that are obvious at a glance."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The left-hand labels clearly name their rows, with 'Lower store costs' directly beside the band holding 'Energy retrofit' and 'Self-checkout'."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The same everyday terms are used throughout, for instance 'Open in Germany' in the bar and 'First German store' at the milestone."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text in the image, including the quarter header and the activity names inside the bars, runs horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No category name is long enough to need shortening; even 'Cut delivery times' is displayed fully and legibly."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The four row labels stop at a common right edge before the bars begin."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "There is no UK government identity in the image, so the condition does not apply, and the labels look sans serif regardless."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No figure-specific abbreviation is introduced; the header uses only the familiar Q1, Q2, Q3 and Q4 forms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on the light lavender bars and the pale grey bands is comfortably readable, as are the dark milestone captions on white."
-      }
-    },
-    "editorial": {
-      "roadmap-common-time": {
-        "answer": "yes",
-        "evidence": "One quarter header from Q1 2027 through Q2 2028 governs all four workstream rows, so the same period lines up vertically."
-      },
-      "roadmap-workstream-membership": {
-        "answer": "yes",
-        "evidence": "Every tan bar sits within a band carrying its workstream name on the left, for example 'Same-day delivery' inside 'Cut delivery times'."
-      },
-      "roadmap-parallel-work": {
-        "answer": "yes",
-        "evidence": "The tandem activities are split across levels: 'Click and collect' appears in a second subrow while 'Self-checkout' sits below 'Energy retrofit', keeping overlaps visible."
-      },
-      "roadmap-milestone-timing": {
-        "answer": "yes",
-        "evidence": "Three solid dark circles on a separate 'Milestones' line mark the pilot review, the Germany decision and the first German store, distinct from the tan bars."
-      },
-      "roadmap-period-grouping": {
-        "answer": "yes",
-        "evidence": "The header presents only six quarter labels with no higher-level period above them, so there is no grouping boundary to put out of line."
-      },
-      "roadmap-strategic-ux-scope": {
-        "answer": "yes",
-        "evidence": "The four named themes describe recognisable business outcomes rather than internal tasks, so they read at a glance."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each left-hand label is positioned right next to the band it describes, leaving no doubt what 'Grow online sales' refers to."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The exhibit keeps one plain term per thing, as in 'Open in Germany' and 'Board decides on Germany' rather than a different coined name."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Quarter labels, band names, bar captions and milestone captions are all horizontal in the image."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "All category names, including 'Grow online sales', are short enough to appear unabridged and retain their meaning."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The four row labels are aligned to a single right edge just before the bars start."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "This is an editorial-styled roadmap with no UK government marking, so the sans-serif requirement for such charts does not apply."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The image is not a technical figure and invents no abbreviation; the only short forms are the ordinary quarter labels."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark charcoal text is legible on the tan bars and cream bands, and the milestone captions read clearly against the light background."
-      }
-    },
-    "midnight": {
-      "roadmap-common-time": {
-        "answer": "yes",
-        "evidence": "All four rows share the single labelled Q1 2027-to-Q2 2028 timeline, so a period can be followed vertically through the dark chart."
-      },
-      "roadmap-workstream-membership": {
-        "answer": "yes",
-        "evidence": "Each blue bar is contained in a darker band with its workstream named on the left, such as 'Open in Germany' within 'Open new markets'."
-      },
-      "roadmap-parallel-work": {
-        "answer": "yes",
-        "evidence": "Overlapping work is placed in separate levels, with 'Click and collect' in a subrow and 'Self-checkout' in its own subrow below 'Energy retrofit'."
-      },
-      "roadmap-milestone-timing": {
-        "answer": "yes",
-        "evidence": "The three white milestone circles sit on a distinct 'Milestones' line under the bars, positioned at the pilot, decision and store-opening periods."
-      },
-      "roadmap-period-grouping": {
-        "answer": "yes",
-        "evidence": "The header contains just the quarter labels, with no broader period drawn above them whose boundaries could conflict."
-      },
-      "roadmap-strategic-ux-scope": {
-        "answer": "yes",
-        "evidence": "Themes like 'Open new markets' and 'Lower store costs' state outcomes the audience can grasp immediately."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each white row label sits to the left of the bars it names, for example 'Cut delivery times' beside its three bars."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The wording stays plain and consistent, with 'Open in Germany' in the bar and 'First German store' at the milestone."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every label visible, including the quarter header and the milestone captions, is set horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "None of the category names is very long; 'Lower store costs' is shown in full without its meaning being obscured."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The four row labels end at a shared right edge directly before the bars in the dark bands."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "There is no UK government chart here, and the labels appear in a clean sans serif face on the dark background."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No new abbreviation is invented for a label; only the standard Q1 to Q4 quarter labels are used."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White text stands out strongly against the mid-blue bars and the very dark navy bands, and light labels read clearly on the dark background."
-      }
-    },
-    "neutral": {
-      "roadmap-common-time": {
-        "answer": "yes",
-        "evidence": "The single Q1 2027 to Q2 2028 quarter header spans the chart and every workstream row follows its gridlines."
-      },
-      "roadmap-workstream-membership": {
-        "answer": "yes",
-        "evidence": "Each pale blue bar lies in a named band, with 'Map new routes', 'Open two hubs' and 'Same-day delivery' clearly under 'Cut delivery times'."
-      },
-      "roadmap-parallel-work": {
-        "answer": "yes",
-        "evidence": "Concurrent activities are separated vertically: 'Click and collect' occupies a subrow and 'Self-checkout' a subrow beneath 'Energy retrofit'."
-      },
-      "roadmap-milestone-timing": {
-        "answer": "yes",
-        "evidence": "Dark circular milestone markers on a separate line align with the quarter grid and read as events apart from the bars."
-      },
-      "roadmap-period-grouping": {
-        "answer": "yes",
-        "evidence": "Only one level of periods appears in the header, the quarters, so no broader-to-smaller boundary alignment is at issue."
-      },
-      "roadmap-strategic-ux-scope": {
-        "answer": "yes",
-        "evidence": "The workstream names are outcome statements such as 'Grow online sales' and 'Lower store costs', easily understood at a glance."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Every left-side label is placed beside the band it names, so the reader can tell exactly which bars it describes."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The same plain terms carry through the exhibit, with 'Open in Germany' and 'First German store' naming the same place consistently."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text I saw — headers, row names, bar labels and milestone captions — is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The category names are brief and shown in full, so none requires shortening that could hide its meaning."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The row labels are right-aligned to a common edge before the bars, rather than each being positioned independently."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Nothing identifies this as a UK government chart, and the category labels appear sans serif in any case."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviation is minted to make a label fit; just the familiar Q1 to Q4 quarter notation is present."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on the pale blue bars and light grey bands is high in contrast, as are the dark milestone labels on white."
-      }
-    },
-    "technical": {
-      "roadmap-common-time": {
-        "answer": "yes",
-        "evidence": "All four workstreams are plotted against one quarter header from Q1 2027 to Q2 2028, letting the reader trace a period down the rows."
-      },
-      "roadmap-workstream-membership": {
-        "answer": "yes",
-        "evidence": "Every blue-grey bar sits in a named band, for example 'Self-checkout' within the 'Lower store costs' band."
-      },
-      "roadmap-parallel-work": {
-        "answer": "yes",
-        "evidence": "Overlap is made visible by placing 'Click and collect' in a subrow below the 'Grow online sales' bars and 'Self-checkout' below 'Energy retrofit'."
-      },
-      "roadmap-milestone-timing": {
-        "answer": "yes",
-        "evidence": "The three dark circles on the line marked 'Milestones' align with the quarter positions and are visually distinct from the coloured bars."
-      },
-      "roadmap-period-grouping": {
-        "answer": "yes",
-        "evidence": "The header shows a single tier of quarter labels with no larger period above them, so grouping boundaries do not come into play."
-      },
-      "roadmap-strategic-ux-scope": {
-        "answer": "yes",
-        "evidence": "The themes name clear outcomes such as 'Open new markets' and 'Cut delivery times' that are understandable at a glance."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each label is adjacent to the row it names, so 'Grow online sales' unambiguously identifies the bars in that band."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Label wording matches the exhibit's plain language, as in 'Open in Germany' alongside 'Board decides on Germany'."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The quarter header, row labels, bar captions and milestone captions are all horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No category name is very long, and 'Lower store costs' is written out fully without losing meaning."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The four row labels share a right edge just before the bars begin in each band."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The image is not a UK government chart, so this rule does not apply, and the labels are in a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The figure uses no freshly invented abbreviation; only the conventional Q1 to Q4 quarter labels appear."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark characters remain clearly readable on the muted blue bars and pale bands, with strong contrast for the milestone text too."
-      }
+  "answers": {},
+  "images": {},
+  "history": [
+    {
+      "definition": "sha256:fe0c5171376fe60e93dad4bffd8f9b45576dbc8d427ab05eb08ce2c15123c62f",
+      "checklist": "sha256:19b1aff78edd0dc767bbee6dfae14e1e9ea7c95ccbf16aa6d05d2fbb2be5a36d",
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "roadmap-common-time": {
+            "answer": "yes",
+            "evidence": "All four workstream rows sit under one Q1 2027-to-Q2 2028 quarter header, so the same quarter can be traced vertically down the chart."
+          },
+          "roadmap-workstream-membership": {
+            "answer": "yes",
+            "evidence": "Each bar sits inside a shaded band with its workstream named at the left, for example 'Pilot in the Nordics' inside the 'Open new markets' band."
+          },
+          "roadmap-parallel-work": {
+            "answer": "yes",
+            "evidence": "Overlapping bars are separated into subrows: 'Click and collect' sits below the 'Rebuild the app'/'Loyalty programme' row, and 'Self-checkout' below 'Energy retrofit'."
+          },
+          "roadmap-milestone-timing": {
+            "answer": "yes",
+            "evidence": "Three dark circles on a separate line labelled 'Milestones' sit at the Q2 2027, Q4 2027 and Q2 2028 positions, visually distinct from the light bars."
+          },
+          "roadmap-period-grouping": {
+            "answer": "yes",
+            "evidence": "The header has only one level of periods, the six quarter labels, with no broader period above them whose boundaries could be misaligned."
+          },
+          "roadmap-strategic-ux-scope": {
+            "answer": "yes",
+            "evidence": "The four themes — Open new markets, Grow online sales, Cut delivery times, Lower store costs — name outcomes a reader understands at a glance."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each row label sits immediately left of the bars it names, so 'Cut delivery times' clearly names that band's activities."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels use the same plain wording as the activity text, for example 'Open in Germany' in the bar and 'First German store' in the milestone caption."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every piece of text I saw — quarter headers, row names, bar labels and milestone captions — is set horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The longest category name, 'Lower store costs', is short enough to be shown in full and is not cut short or obscured."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The four row labels are right-aligned and end at the same position just before the first bar in each band."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Nothing marks this as a UK government chart — there is no government branding — and the category labels appear in a sans serif face in any case."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "This is not a technical figure and no abbreviation is invented to fit a label; only the ordinary quarter forms Q1 to Q4 appear."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text reads clearly against the pale blue bars and light grey bands, and the dark milestone marks stand out on the white background."
+          }
+        },
+        "consulting": {
+          "roadmap-common-time": {
+            "answer": "yes",
+            "evidence": "All four bands share the single Q1 2027-to-Q2 2028 quarter header across the top, allowing a quarter to be read straight down."
+          },
+          "roadmap-workstream-membership": {
+            "answer": "yes",
+            "evidence": "Each lavender bar lies in its own shaded row with the workstream name printed at the left, such as 'Open in Benelux' under 'Open new markets'."
+          },
+          "roadmap-parallel-work": {
+            "answer": "yes",
+            "evidence": "Where bars overlap in time they occupy different levels: 'Click and collect' is in a subrow under the two 'Grow online sales' bars, and 'Self-checkout' under 'Energy retrofit'."
+          },
+          "roadmap-milestone-timing": {
+            "answer": "yes",
+            "evidence": "The three dark milestone circles on their own labelled line fall at distinct period positions and are clearly separate from the lavender duration bars."
+          },
+          "roadmap-period-grouping": {
+            "answer": "yes",
+            "evidence": "Only one tier of periods is shown, the quarter labels, so there is no broader period above them to check for boundary alignment."
+          },
+          "roadmap-strategic-ux-scope": {
+            "answer": "yes",
+            "evidence": "The row themes state plain outcomes such as 'Grow online sales' and 'Cut delivery times' that are obvious at a glance."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The left-hand labels clearly name their rows, with 'Lower store costs' directly beside the band holding 'Energy retrofit' and 'Self-checkout'."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The same everyday terms are used throughout, for instance 'Open in Germany' in the bar and 'First German store' at the milestone."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text in the image, including the quarter header and the activity names inside the bars, runs horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No category name is long enough to need shortening; even 'Cut delivery times' is displayed fully and legibly."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The four row labels stop at a common right edge before the bars begin."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "There is no UK government identity in the image, so the condition does not apply, and the labels look sans serif regardless."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No figure-specific abbreviation is introduced; the header uses only the familiar Q1, Q2, Q3 and Q4 forms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on the light lavender bars and the pale grey bands is comfortably readable, as are the dark milestone captions on white."
+          }
+        },
+        "editorial": {
+          "roadmap-common-time": {
+            "answer": "yes",
+            "evidence": "One quarter header from Q1 2027 through Q2 2028 governs all four workstream rows, so the same period lines up vertically."
+          },
+          "roadmap-workstream-membership": {
+            "answer": "yes",
+            "evidence": "Every tan bar sits within a band carrying its workstream name on the left, for example 'Same-day delivery' inside 'Cut delivery times'."
+          },
+          "roadmap-parallel-work": {
+            "answer": "yes",
+            "evidence": "The tandem activities are split across levels: 'Click and collect' appears in a second subrow while 'Self-checkout' sits below 'Energy retrofit', keeping overlaps visible."
+          },
+          "roadmap-milestone-timing": {
+            "answer": "yes",
+            "evidence": "Three solid dark circles on a separate 'Milestones' line mark the pilot review, the Germany decision and the first German store, distinct from the tan bars."
+          },
+          "roadmap-period-grouping": {
+            "answer": "yes",
+            "evidence": "The header presents only six quarter labels with no higher-level period above them, so there is no grouping boundary to put out of line."
+          },
+          "roadmap-strategic-ux-scope": {
+            "answer": "yes",
+            "evidence": "The four named themes describe recognisable business outcomes rather than internal tasks, so they read at a glance."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each left-hand label is positioned right next to the band it describes, leaving no doubt what 'Grow online sales' refers to."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The exhibit keeps one plain term per thing, as in 'Open in Germany' and 'Board decides on Germany' rather than a different coined name."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Quarter labels, band names, bar captions and milestone captions are all horizontal in the image."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "All category names, including 'Grow online sales', are short enough to appear unabridged and retain their meaning."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The four row labels are aligned to a single right edge just before the bars start."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "This is an editorial-styled roadmap with no UK government marking, so the sans-serif requirement for such charts does not apply."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The image is not a technical figure and invents no abbreviation; the only short forms are the ordinary quarter labels."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark charcoal text is legible on the tan bars and cream bands, and the milestone captions read clearly against the light background."
+          }
+        },
+        "midnight": {
+          "roadmap-common-time": {
+            "answer": "yes",
+            "evidence": "All four rows share the single labelled Q1 2027-to-Q2 2028 timeline, so a period can be followed vertically through the dark chart."
+          },
+          "roadmap-workstream-membership": {
+            "answer": "yes",
+            "evidence": "Each blue bar is contained in a darker band with its workstream named on the left, such as 'Open in Germany' within 'Open new markets'."
+          },
+          "roadmap-parallel-work": {
+            "answer": "yes",
+            "evidence": "Overlapping work is placed in separate levels, with 'Click and collect' in a subrow and 'Self-checkout' in its own subrow below 'Energy retrofit'."
+          },
+          "roadmap-milestone-timing": {
+            "answer": "yes",
+            "evidence": "The three white milestone circles sit on a distinct 'Milestones' line under the bars, positioned at the pilot, decision and store-opening periods."
+          },
+          "roadmap-period-grouping": {
+            "answer": "yes",
+            "evidence": "The header contains just the quarter labels, with no broader period drawn above them whose boundaries could conflict."
+          },
+          "roadmap-strategic-ux-scope": {
+            "answer": "yes",
+            "evidence": "Themes like 'Open new markets' and 'Lower store costs' state outcomes the audience can grasp immediately."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each white row label sits to the left of the bars it names, for example 'Cut delivery times' beside its three bars."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The wording stays plain and consistent, with 'Open in Germany' in the bar and 'First German store' at the milestone."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every label visible, including the quarter header and the milestone captions, is set horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "None of the category names is very long; 'Lower store costs' is shown in full without its meaning being obscured."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The four row labels end at a shared right edge directly before the bars in the dark bands."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "There is no UK government chart here, and the labels appear in a clean sans serif face on the dark background."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No new abbreviation is invented for a label; only the standard Q1 to Q4 quarter labels are used."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White text stands out strongly against the mid-blue bars and the very dark navy bands, and light labels read clearly on the dark background."
+          }
+        },
+        "neutral": {
+          "roadmap-common-time": {
+            "answer": "yes",
+            "evidence": "The single Q1 2027 to Q2 2028 quarter header spans the chart and every workstream row follows its gridlines."
+          },
+          "roadmap-workstream-membership": {
+            "answer": "yes",
+            "evidence": "Each pale blue bar lies in a named band, with 'Map new routes', 'Open two hubs' and 'Same-day delivery' clearly under 'Cut delivery times'."
+          },
+          "roadmap-parallel-work": {
+            "answer": "yes",
+            "evidence": "Concurrent activities are separated vertically: 'Click and collect' occupies a subrow and 'Self-checkout' a subrow beneath 'Energy retrofit'."
+          },
+          "roadmap-milestone-timing": {
+            "answer": "yes",
+            "evidence": "Dark circular milestone markers on a separate line align with the quarter grid and read as events apart from the bars."
+          },
+          "roadmap-period-grouping": {
+            "answer": "yes",
+            "evidence": "Only one level of periods appears in the header, the quarters, so no broader-to-smaller boundary alignment is at issue."
+          },
+          "roadmap-strategic-ux-scope": {
+            "answer": "yes",
+            "evidence": "The workstream names are outcome statements such as 'Grow online sales' and 'Lower store costs', easily understood at a glance."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Every left-side label is placed beside the band it names, so the reader can tell exactly which bars it describes."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The same plain terms carry through the exhibit, with 'Open in Germany' and 'First German store' naming the same place consistently."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text I saw — headers, row names, bar labels and milestone captions — is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The category names are brief and shown in full, so none requires shortening that could hide its meaning."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The row labels are right-aligned to a common edge before the bars, rather than each being positioned independently."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Nothing identifies this as a UK government chart, and the category labels appear sans serif in any case."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviation is minted to make a label fit; just the familiar Q1 to Q4 quarter notation is present."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on the pale blue bars and light grey bands is high in contrast, as are the dark milestone labels on white."
+          }
+        },
+        "technical": {
+          "roadmap-common-time": {
+            "answer": "yes",
+            "evidence": "All four workstreams are plotted against one quarter header from Q1 2027 to Q2 2028, letting the reader trace a period down the rows."
+          },
+          "roadmap-workstream-membership": {
+            "answer": "yes",
+            "evidence": "Every blue-grey bar sits in a named band, for example 'Self-checkout' within the 'Lower store costs' band."
+          },
+          "roadmap-parallel-work": {
+            "answer": "yes",
+            "evidence": "Overlap is made visible by placing 'Click and collect' in a subrow below the 'Grow online sales' bars and 'Self-checkout' below 'Energy retrofit'."
+          },
+          "roadmap-milestone-timing": {
+            "answer": "yes",
+            "evidence": "The three dark circles on the line marked 'Milestones' align with the quarter positions and are visually distinct from the coloured bars."
+          },
+          "roadmap-period-grouping": {
+            "answer": "yes",
+            "evidence": "The header shows a single tier of quarter labels with no larger period above them, so grouping boundaries do not come into play."
+          },
+          "roadmap-strategic-ux-scope": {
+            "answer": "yes",
+            "evidence": "The themes name clear outcomes such as 'Open new markets' and 'Cut delivery times' that are understandable at a glance."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each label is adjacent to the row it names, so 'Grow online sales' unambiguously identifies the bars in that band."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Label wording matches the exhibit's plain language, as in 'Open in Germany' alongside 'Board decides on Germany'."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The quarter header, row labels, bar captions and milestone captions are all horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No category name is very long, and 'Lower store costs' is written out fully without losing meaning."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The four row labels share a right edge just before the bars begin in each band."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The image is not a UK government chart, so this rule does not apply, and the labels are in a sans serif face."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The figure uses no freshly invented abbreviation; only the conventional Q1 to Q4 quarter labels appear."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark characters remain clearly readable on the muted blue bars and pale bands, with strong contrast for the milestone text too."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "roadmap-common-time",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "roadmap-workstream-membership",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "roadmap-parallel-work",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "roadmap-milestone-timing",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "roadmap-period-grouping",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "roadmap-strategic-ux-scope",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-sans-serif",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-new-abbreviations",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "roadmap-common-time",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "roadmap-workstream-membership",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "roadmap-parallel-work",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "roadmap-milestone-timing",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "roadmap-period-grouping",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "roadmap-strategic-ux-scope",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-sans-serif",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-new-abbreviations",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "roadmap-common-time",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "roadmap-workstream-membership",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "roadmap-parallel-work",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "roadmap-milestone-timing",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "roadmap-period-grouping",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "roadmap-strategic-ux-scope",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-sans-serif",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-new-abbreviations",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "roadmap-common-time",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "roadmap-workstream-membership",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "roadmap-parallel-work",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "roadmap-milestone-timing",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "roadmap-period-grouping",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "roadmap-strategic-ux-scope",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-sans-serif",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-new-abbreviations",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "roadmap-common-time",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "roadmap-workstream-membership",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "roadmap-parallel-work",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "roadmap-milestone-timing",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "roadmap-period-grouping",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "roadmap-strategic-ux-scope",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-sans-serif",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-new-abbreviations",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "roadmap-common-time",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "roadmap-workstream-membership",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "roadmap-parallel-work",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "roadmap-milestone-timing",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "roadmap-period-grouping",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "roadmap-strategic-ux-scope",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-sans-serif",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-new-abbreviations",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

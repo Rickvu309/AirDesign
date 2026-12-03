@@ -41,14 +41,6 @@
         "answer": "yes",
         "evidence": "The city names and numerical ticks are horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All six city names are short."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "City names are below vertical whiskers."
-      },
       "label-new-abbreviations": {
         "answer": "yes",
         "evidence": "The note confines standard n notation to the sample-size statement and spells out confidence intervals."
@@ -189,10 +181,6 @@
         "answer": "yes",
         "evidence": "All labels and ticks are horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The axis lists short city names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The city labels sit beneath point estimates."
@@ -262,10 +250,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "The dates in the prose, city names and score ticks are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Every city is named with one short word."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -337,10 +321,6 @@
         "answer": "yes",
         "evidence": "The tick labels, city labels and notes are all horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The city labels fit at full length."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The marks are vertical dot intervals without horizontal bars."
@@ -410,10 +390,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All city names and value ticks are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All city names are short."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -740,6 +716,112 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:95df898e94c5c3e0077ad6f8e451b3e6eecaa5ffa9f734a7b7f52bfce34e1d9d",
+      "checklist": "sha256:77c04dd3e1d31f6af7a7d31991cccfbdb475323089dfaf130b46a861454b5af7",
+      "images": {
+        "clinical": "sha256:53b92ebfc693e3c0c90771dd18d59d5ec522a34d8992e6708060d101ad67672c",
+        "consulting": "sha256:9c7c19c855d025f3521a246d0e1f36dbcbb4e68f88d5543aad765f5db0a03804",
+        "editorial": "sha256:78de7c1f0aabd12f7ecdc65b8d4f2817a862edeea0d67bcfeadf0a2ac8606841",
+        "midnight": "sha256:d669e5c3dd73e1de2870aad8b9f518b63ae5e54a922404a33ea4708e5ff00e3a",
+        "neutral": "sha256:a72529404178066f753907a2e7ea2583b9b15a1bf7aa0bfa223c766b7f14476f",
+        "technical": "sha256:38655f3dd4d0b4b5a87cf123dd2a20b148cd2a52de1fb0d0bbccf28a00d5a089"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All six city names are short."
+          }
+        },
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The axis lists short city names."
+          }
+        },
+        "midnight": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Every city is named with one short word."
+          }
+        },
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The city labels fit at full length."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All city names are short."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:95df898e94c5c3e0077ad6f8e451b3e6eecaa5ffa9f734a7b7f52bfce34e1d9d",
+      "checklist": "sha256:77c04dd3e1d31f6af7a7d31991cccfbdb475323089dfaf130b46a861454b5af7",
+      "images": {
+        "clinical": "sha256:53b92ebfc693e3c0c90771dd18d59d5ec522a34d8992e6708060d101ad67672c",
+        "consulting": "sha256:9c7c19c855d025f3521a246d0e1f36dbcbb4e68f88d5543aad765f5db0a03804",
+        "editorial": "sha256:78de7c1f0aabd12f7ecdc65b8d4f2817a862edeea0d67bcfeadf0a2ac8606841",
+        "midnight": "sha256:d669e5c3dd73e1de2870aad8b9f518b63ae5e54a922404a33ea4708e5ff00e3a",
+        "neutral": "sha256:a72529404178066f753907a2e7ea2583b9b15a1bf7aa0bfa223c766b7f14476f",
+        "technical": "sha256:38655f3dd4d0b4b5a87cf123dd2a20b148cd2a52de1fb0d0bbccf28a00d5a089"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "City names are below vertical whiskers."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

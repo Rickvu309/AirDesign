@@ -1,0 +1,21 @@
+{
+  "block": "number-with-picture",
+  "definition": "sha256:d7ce73400434782a665ca3f1c69682505fc1579532c0aaea77b2cbe85c9cb5d4",
+  "checklist": "sha256:dbea0447d20efd283726fc0d193738a628f200f59dc6a51dbaaec399d2211005",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "neutral": "sha256:196de32bf90b4c1ed1271fee0cb9f0c3b9ef016634a73a684323ea44313bfce5"
+  },
+  "answers": {
+    "neutral": {
+      "npic-clear-subject": {
+        "answer": "yes",
+        "evidence": "The large black '62%' figure and its caption sit on the plain white right half of the slide beside the photograph, staying completely clear of the yellow Valmet straddle carrier and red container on the left."
+      }
+    }
+  }
+}

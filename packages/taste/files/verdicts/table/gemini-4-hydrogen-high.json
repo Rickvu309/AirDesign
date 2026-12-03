@@ -1,0 +1,28 @@
+{
+  "block": "table",
+  "definition": "sha256:140405ad4a11bb88e1d53d793bd9ef84096025d8099412026b153c10b66e7134",
+  "checklist": "sha256:484d81f7589801ba7813ac2ad99db2b9b29af6ae26fe40f40dd6ec827a134c05",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "midnight": "sha256:80850fb9d6e52ee031ae928f2cf2066f3817fe0066af339b96992dcec803169e",
+    "neutral": "sha256:0f8db8b616079a8a0269dc69156cf73ef88ce3f8c8588151ee2116c770b5c107"
+  },
+  "answers": {
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: on dark navy, Enterprise through Online label rows of a four-column data table with no horizontal bars."
+      }
+    },
+    "neutral": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: the neutral segment table places text and numbers in four aligned columns without horizontal bars."
+      }
+    }
+  }
+}

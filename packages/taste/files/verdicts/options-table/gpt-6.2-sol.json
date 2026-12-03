@@ -49,10 +49,6 @@
         "answer": "yes",
         "evidence": "The Customer data label uses the same plain data-ownership language as Held by us and Held by the partner."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "This matrix has no horizontal bars to label."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The dark Criterion label and navy row labels are distinct against white."
@@ -122,10 +118,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Delivery risk is expressed in the cells as High, Medium and Low with explanations."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are table cells with circular symbols and no horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -197,10 +189,6 @@
         "answer": "yes",
         "evidence": "The row named Cost over five years plainly describes the three dollar amounts it accompanies."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The exhibit consists of table rows and has no horizontal bar labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Bold near-black labels and the dark brown Criterion label stand out on the cream field."
@@ -270,10 +258,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The plain labels match the cells, as when Customer data introduces who holds the data."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The coloured marks are circular icons within a table, with no bars present."
       },
       "label-contrast": {
         "answer": "yes",
@@ -345,10 +329,6 @@
         "answer": "yes",
         "evidence": "The Full, Shared and None entries use plain wording for the control named in Control of the roadmap."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The display uses a matrix with icon marks and has no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark headings are distinct on the white and pale grey surfaces."
@@ -418,10 +398,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Time to launch uses plain terms and is paired with month counts throughout the row."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The figure is a table and contains no horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -788,6 +764,95 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:a3782e4d350ece70f1014a80ee6de5dc22f74288c80d070bc0f5fb55f6bf65db",
+      "checklist": "sha256:946ad6b627885b9a56cee38e1c66280606051b7d0b39544327e5fb51e14bfda3",
+      "images": {
+        "clinical": "sha256:6b12efcad03c280a676e865c047fba3cfab4c43746798323dc63eff27e059b14",
+        "consulting": "sha256:95db73ef3dc3fd24973bc0da1efb2e54179148fa2086d47c9264e5b0fb09d087",
+        "editorial": "sha256:47e09a1fc2577e0458a2a3155197b7fa1fa4b7a845ecd04ad8ef4397f044aad4",
+        "midnight": "sha256:3e23228e691931fe40a94bc0251f954e8d5c5843c92f0fd2218d84b4aed42437",
+        "neutral": "sha256:300e303d9e00c31f2143d8ca374e3fda0fe9f3ae08be26382bad81fc8cae0f1f",
+        "technical": "sha256:abab68db043ca9a7e71344f48334ea2f9742a13b9dc0bc7541d57968869db4df"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "This matrix has no horizontal bars to label."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are table cells with circular symbols and no horizontal bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The exhibit consists of table rows and has no horizontal bar labels."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The coloured marks are circular icons within a table, with no bars present."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The display uses a matrix with icon marks and has no horizontal bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The figure is a table and contains no horizontal bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

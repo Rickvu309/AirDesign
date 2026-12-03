@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:e8119ed800204542cecfc1d6f94480e6591d117e26f805542784a2435bd7002b",
+    "consulting": "sha256:a74a7533903de845c1e1028d54d5efdd21bb5171a72c9237c932531c4ef7cba6",
+    "editorial": "sha256:3e581946c04b6d74578f929afc87af7dcaad93a01af446b4b9c3e617f796f7ad",
+    "midnight": "sha256:25d63d9d143750482c21c83513e8798e1996e957fde892419a4a6a237b4c146e",
+    "neutral": "sha256:7f572c2a03daeb0bae6d8b307ec196ff1818f31f4fac93f369c5e27de4d10bfe",
+    "technical": "sha256:fefc036f3df90c004eb9b1060c72a28fbacc1399bc175d7b538d821dd69f22ee"
+  },
   "answers": {
     "clinical": {
       "press-mentions-attributed": {
@@ -45,13 +53,13 @@
         "answer": "yes",
         "evidence": "Labels are plain outlet names and the header calls them outlets."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars; labels share a centre line per column."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark bold labels on white have very high contrast."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Seven outlet names (NPR, Al Jazeera, Astronomy, Space.com, Scientific American, CBC News, CTV News) sit centred in two columns beside headline quotes; they are not beside horizontal bars."
       }
     },
     "consulting": {
@@ -91,13 +99,13 @@
         "answer": "yes",
         "evidence": "Labels are plain outlet names, and the title calls them outlets."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars are present, so the rule does not apply."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy labels on white are high contrast."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Outlet names are bold text beside quoted headlines in two columns; no bars are drawn."
       }
     },
     "editorial": {
@@ -137,13 +145,13 @@
         "answer": "yes",
         "evidence": "Plain outlet names, matching the title's word outlets."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars appear, so the rule does not apply."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels on off-white have high contrast."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Cream slide with outlet names beside headline quotes; no horizontal bars."
       }
     },
     "midnight": {
@@ -183,13 +191,13 @@
         "answer": "yes",
         "evidence": "Tiles carry plain outlet names, consistent with the title's outlets."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars are present, so the rule does not apply."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark bold names on near-white tiles are high contrast."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Each outlet name sits in a white rounded tile next to its quote; the tiles are name badges rather than bars."
       }
     },
     "neutral": {
@@ -229,13 +237,13 @@
         "answer": "yes",
         "evidence": "Plain outlet names, matching the title's outlets."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars are present, so the rule does not apply."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black bold labels on white are high contrast."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Plain outlet names beside quoted headlines; no horizontal bars."
       }
     },
     "technical": {
@@ -275,66 +283,14 @@
         "answer": "yes",
         "evidence": "Plain outlet names consistent with the title's outlets."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars are present, so the rule does not apply."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark bold labels on near-white are high contrast."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Pale slide with outlet names and quotes in two columns; no bars."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:e8119ed800204542cecfc1d6f94480e6591d117e26f805542784a2435bd7002b",
-    "consulting": "sha256:a74a7533903de845c1e1028d54d5efdd21bb5171a72c9237c932531c4ef7cba6",
-    "editorial": "sha256:3e581946c04b6d74578f929afc87af7dcaad93a01af446b4b9c3e617f796f7ad",
-    "midnight": "sha256:25d63d9d143750482c21c83513e8798e1996e957fde892419a4a6a237b4c146e",
-    "neutral": "sha256:7f572c2a03daeb0bae6d8b307ec196ff1818f31f4fac93f369c5e27de4d10bfe",
-    "technical": "sha256:fefc036f3df90c004eb9b1060c72a28fbacc1399bc175d7b538d821dd69f22ee"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:e8119ed800204542cecfc1d6f94480e6591d117e26f805542784a2435bd7002b",
-      "freshHash": "sha256:e8119ed800204542cecfc1d6f94480e6591d117e26f805542784a2435bd7002b",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:a74a7533903de845c1e1028d54d5efdd21bb5171a72c9237c932531c4ef7cba6",
-      "freshHash": "sha256:a74a7533903de845c1e1028d54d5efdd21bb5171a72c9237c932531c4ef7cba6",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:3e581946c04b6d74578f929afc87af7dcaad93a01af446b4b9c3e617f796f7ad",
-      "freshHash": "sha256:3e581946c04b6d74578f929afc87af7dcaad93a01af446b4b9c3e617f796f7ad",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:25d63d9d143750482c21c83513e8798e1996e957fde892419a4a6a237b4c146e",
-      "freshHash": "sha256:25d63d9d143750482c21c83513e8798e1996e957fde892419a4a6a237b4c146e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:7f572c2a03daeb0bae6d8b307ec196ff1818f31f4fac93f369c5e27de4d10bfe",
-      "freshHash": "sha256:7f572c2a03daeb0bae6d8b307ec196ff1818f31f4fac93f369c5e27de4d10bfe",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:fefc036f3df90c004eb9b1060c72a28fbacc1399bc175d7b538d821dd69f22ee",
-      "freshHash": "sha256:fefc036f3df90c004eb9b1060c72a28fbacc1399bc175d7b538d821dd69f22ee",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -620,6 +576,101 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:06a0431a5a2e177879cd4d4b433b93c8069be36867522a9f16f28feebd785be9",
+      "checklist": "sha256:6f2f4f1d97159b56f5f8a906642d92e4097fa83a7e4884a70e5791b7a67808dd",
+      "images": {
+        "clinical": "sha256:e8119ed800204542cecfc1d6f94480e6591d117e26f805542784a2435bd7002b",
+        "consulting": "sha256:a74a7533903de845c1e1028d54d5efdd21bb5171a72c9237c932531c4ef7cba6",
+        "editorial": "sha256:3e581946c04b6d74578f929afc87af7dcaad93a01af446b4b9c3e617f796f7ad",
+        "midnight": "sha256:25d63d9d143750482c21c83513e8798e1996e957fde892419a4a6a237b4c146e",
+        "neutral": "sha256:7f572c2a03daeb0bae6d8b307ec196ff1818f31f4fac93f369c5e27de4d10bfe",
+        "technical": "sha256:fefc036f3df90c004eb9b1060c72a28fbacc1399bc175d7b538d821dd69f22ee"
+      },
+      "date": "2026-12-01",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars; labels share a centre line per column."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars are present, so the rule does not apply."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars appear, so the rule does not apply."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars are present, so the rule does not apply."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars are present, so the rule does not apply."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars are present, so the rule does not apply."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:e8119ed800204542cecfc1d6f94480e6591d117e26f805542784a2435bd7002b",
+      "freshHash": "sha256:e8119ed800204542cecfc1d6f94480e6591d117e26f805542784a2435bd7002b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:a74a7533903de845c1e1028d54d5efdd21bb5171a72c9237c932531c4ef7cba6",
+      "freshHash": "sha256:a74a7533903de845c1e1028d54d5efdd21bb5171a72c9237c932531c4ef7cba6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:3e581946c04b6d74578f929afc87af7dcaad93a01af446b4b9c3e617f796f7ad",
+      "freshHash": "sha256:3e581946c04b6d74578f929afc87af7dcaad93a01af446b4b9c3e617f796f7ad",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:25d63d9d143750482c21c83513e8798e1996e957fde892419a4a6a237b4c146e",
+      "freshHash": "sha256:25d63d9d143750482c21c83513e8798e1996e957fde892419a4a6a237b4c146e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:7f572c2a03daeb0bae6d8b307ec196ff1818f31f4fac93f369c5e27de4d10bfe",
+      "freshHash": "sha256:7f572c2a03daeb0bae6d8b307ec196ff1818f31f4fac93f369c5e27de4d10bfe",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:fefc036f3df90c004eb9b1060c72a28fbacc1399bc175d7b538d821dd69f22ee",
+      "freshHash": "sha256:fefc036f3df90c004eb9b1060c72a28fbacc1399bc175d7b538d821dd69f22ee",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

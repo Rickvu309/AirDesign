@@ -26,10 +26,6 @@
         "answer": "yes",
         "evidence": "The Died wedge starts at twelve o'clock and runs clockwise to the smaller Survived wedge."
       },
-      "pie-direct-names": {
-        "answer": "yes",
-        "evidence": "Leaders connect Survived and Died to their wedges on opposite sides of the pie."
-      },
       "pie-values": {
         "answer": "yes",
         "evidence": "32.3% and 67.7% are printed beside their wedges."
@@ -54,14 +50,6 @@
         "answer": "yes",
         "evidence": "The Died slice is 67.7%, approximately two thirds."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The Titanic chart has no ONS framing."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The chart is presented as an unbranded historical exhibit."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle states survival outcomes for all 2,201 people aboard Titanic in April 1912."
@@ -73,10 +61,6 @@
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The footer identifies the British Board of Trade inquiry (1912) and Titanic table in R datasets."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The historical chart has no ONS framing."
       },
       "source-line-left-aligned": {
         "answer": "n/a",
@@ -104,10 +88,6 @@
         "answer": "yes",
         "evidence": "The Died wedge starts at twelve o'clock and runs clockwise to the smaller Survived wedge."
       },
-      "pie-direct-names": {
-        "answer": "yes",
-        "evidence": "Leaders connect Survived and Died to their wedges on opposite sides of the pie."
-      },
       "pie-values": {
         "answer": "yes",
         "evidence": "32.3% and 67.7% are printed beside their wedges."
@@ -132,14 +112,6 @@
         "answer": "yes",
         "evidence": "The Died slice is 67.7%, approximately two thirds."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The Titanic chart has no ONS framing."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The chart is presented as an unbranded historical exhibit."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle states survival outcomes for all 2,201 people aboard Titanic in April 1912."
@@ -151,14 +123,6 @@
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The footer identifies the British Board of Trade inquiry (1912) and Titanic table in R datasets."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The historical chart has no ONS framing."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The Titanic attribution appears without ONS framing."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -181,10 +145,6 @@
       "pie-order": {
         "answer": "yes",
         "evidence": "The Died wedge starts at twelve o'clock and runs clockwise to the smaller Survived wedge."
-      },
-      "pie-direct-names": {
-        "answer": "yes",
-        "evidence": "Leaders connect Survived and Died to their wedges on opposite sides of the pie."
       },
       "pie-values": {
         "answer": "yes",
@@ -210,14 +170,6 @@
         "answer": "yes",
         "evidence": "The Died slice is 67.7%, approximately two thirds."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The Titanic chart has no ONS framing."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The chart is presented as an unbranded historical exhibit."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle states survival outcomes for all 2,201 people aboard Titanic in April 1912."
@@ -229,10 +181,6 @@
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The footer identifies the British Board of Trade inquiry (1912) and Titanic table in R datasets."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The historical chart has no ONS framing."
       },
       "source-line-left-aligned": {
         "answer": "n/a",
@@ -260,10 +208,6 @@
         "answer": "yes",
         "evidence": "The Died wedge starts at twelve o'clock and runs clockwise to the smaller Survived wedge."
       },
-      "pie-direct-names": {
-        "answer": "yes",
-        "evidence": "Leaders connect Survived and Died to their wedges on opposite sides of the pie."
-      },
       "pie-values": {
         "answer": "yes",
         "evidence": "32.3% and 67.7% are printed beside their wedges."
@@ -288,14 +232,6 @@
         "answer": "yes",
         "evidence": "The Died slice is 67.7%, approximately two thirds."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The Titanic chart has no ONS framing."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The chart is presented as an unbranded historical exhibit."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle states survival outcomes for all 2,201 people aboard Titanic in April 1912."
@@ -307,14 +243,6 @@
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The footer identifies the British Board of Trade inquiry (1912) and Titanic table in R datasets."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The historical chart has no ONS framing."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The Titanic attribution appears without ONS framing."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -337,10 +265,6 @@
       "pie-order": {
         "answer": "yes",
         "evidence": "The Died wedge starts at twelve o'clock and runs clockwise to the smaller Survived wedge."
-      },
-      "pie-direct-names": {
-        "answer": "yes",
-        "evidence": "Leaders connect Survived and Died to their wedges on opposite sides of the pie."
       },
       "pie-values": {
         "answer": "yes",
@@ -366,14 +290,6 @@
         "answer": "yes",
         "evidence": "The Died slice is 67.7%, approximately two thirds."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The Titanic chart has no ONS framing."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The chart is presented as an unbranded historical exhibit."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle states survival outcomes for all 2,201 people aboard Titanic in April 1912."
@@ -385,14 +301,6 @@
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The footer identifies the British Board of Trade inquiry (1912) and Titanic table in R datasets."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The historical chart has no ONS framing."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The Titanic attribution appears without ONS framing."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -415,10 +323,6 @@
       "pie-order": {
         "answer": "yes",
         "evidence": "The Died wedge starts at twelve o'clock and runs clockwise to the smaller Survived wedge."
-      },
-      "pie-direct-names": {
-        "answer": "yes",
-        "evidence": "Leaders connect Survived and Died to their wedges on opposite sides of the pie."
       },
       "pie-values": {
         "answer": "yes",
@@ -444,14 +348,6 @@
         "answer": "yes",
         "evidence": "The Died slice is 67.7%, approximately two thirds."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The Titanic chart has no ONS framing."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The chart is presented as an unbranded historical exhibit."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle states survival outcomes for all 2,201 people aboard Titanic in April 1912."
@@ -463,10 +359,6 @@
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The footer identifies the British Board of Trade inquiry (1912) and Titanic table in R datasets."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The historical chart has no ONS framing."
       },
       "source-line-left-aligned": {
         "answer": "n/a",
@@ -789,6 +681,334 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:e8accce50399faf58b17e806a27182bdc3d4c20a8aedfd611f71f44e31bbfd55",
+      "checklist": "sha256:8a985cd41d698336cefdf95671fca73a82178ab4d797dd3ffec6bf27d79e44c2",
+      "images": {
+        "clinical": "sha256:a2acb166baef247d4f39fb6f7ef091e821263c63b8c9dc3a4003d9c07d4f04af",
+        "consulting": "sha256:a9d82da2f9008db2f9d8468d9fb60526c6728abc9e73c5be279a15b53a22ac34",
+        "editorial": "sha256:cdf74214b4e4ac3e0796b7e443c34c5803a2942fbd9d316df255f0409a1f3c8e",
+        "midnight": "sha256:47a5bb12201b8165c587777eada039ce69abb81534ec1bd44881e4e83b237626",
+        "neutral": "sha256:6db8187bbe1b43315517fd506cc99a7f19dc7ffe22d2951bd3bbb3b934ab7835",
+        "technical": "sha256:dd8f64bc740481583bd160a4f649f7a2413f752c6fc821f5f55c7e369628b349"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "pie-direct-names": {
+            "answer": "yes",
+            "evidence": "Leaders connect Survived and Died to their wedges on opposite sides of the pie."
+          }
+        },
+        "consulting": {
+          "pie-direct-names": {
+            "answer": "yes",
+            "evidence": "Leaders connect Survived and Died to their wedges on opposite sides of the pie."
+          }
+        },
+        "editorial": {
+          "pie-direct-names": {
+            "answer": "yes",
+            "evidence": "Leaders connect Survived and Died to their wedges on opposite sides of the pie."
+          }
+        },
+        "midnight": {
+          "pie-direct-names": {
+            "answer": "yes",
+            "evidence": "Leaders connect Survived and Died to their wedges on opposite sides of the pie."
+          }
+        },
+        "neutral": {
+          "pie-direct-names": {
+            "answer": "yes",
+            "evidence": "Leaders connect Survived and Died to their wedges on opposite sides of the pie."
+          }
+        },
+        "technical": {
+          "pie-direct-names": {
+            "answer": "yes",
+            "evidence": "Leaders connect Survived and Died to their wedges on opposite sides of the pie."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "pie-direct-names",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "pie-direct-names",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "pie-direct-names",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "pie-direct-names",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "pie-direct-names",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "pie-direct-names",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:e8accce50399faf58b17e806a27182bdc3d4c20a8aedfd611f71f44e31bbfd55",
+      "checklist": "sha256:8a985cd41d698336cefdf95671fca73a82178ab4d797dd3ffec6bf27d79e44c2",
+      "images": {
+        "clinical": "sha256:a2acb166baef247d4f39fb6f7ef091e821263c63b8c9dc3a4003d9c07d4f04af",
+        "consulting": "sha256:a9d82da2f9008db2f9d8468d9fb60526c6728abc9e73c5be279a15b53a22ac34",
+        "editorial": "sha256:cdf74214b4e4ac3e0796b7e443c34c5803a2942fbd9d316df255f0409a1f3c8e",
+        "midnight": "sha256:47a5bb12201b8165c587777eada039ce69abb81534ec1bd44881e4e83b237626",
+        "neutral": "sha256:6db8187bbe1b43315517fd506cc99a7f19dc7ffe22d2951bd3bbb3b934ab7835",
+        "technical": "sha256:dd8f64bc740481583bd160a4f649f7a2413f752c6fc821f5f55c7e369628b349"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The Titanic chart has no ONS framing."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The chart is presented as an unbranded historical exhibit."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The historical chart has no ONS framing."
+          }
+        },
+        "consulting": {
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The Titanic chart has no ONS framing."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The chart is presented as an unbranded historical exhibit."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The historical chart has no ONS framing."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The Titanic attribution appears without ONS framing."
+          }
+        },
+        "editorial": {
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The Titanic chart has no ONS framing."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The chart is presented as an unbranded historical exhibit."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The historical chart has no ONS framing."
+          }
+        },
+        "midnight": {
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The Titanic chart has no ONS framing."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The chart is presented as an unbranded historical exhibit."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The historical chart has no ONS framing."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The Titanic attribution appears without ONS framing."
+          }
+        },
+        "neutral": {
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The Titanic chart has no ONS framing."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The chart is presented as an unbranded historical exhibit."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The historical chart has no ONS framing."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The Titanic attribution appears without ONS framing."
+          }
+        },
+        "technical": {
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The Titanic chart has no ONS framing."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The chart is presented as an unbranded historical exhibit."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The historical chart has no ONS framing."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "header-length",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "header-length",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "header-length",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "header-length",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "header-length",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "header-length",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "header-front-loaded",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "header-front-loaded",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "header-front-loaded",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "header-front-loaded",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "header-front-loaded",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "header-front-loaded",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-below",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-below",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-below",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-below",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-below",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-below",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-left-aligned",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-left-aligned",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-left-aligned",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

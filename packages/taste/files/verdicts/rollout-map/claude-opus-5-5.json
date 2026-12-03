@@ -1,0 +1,28 @@
+{
+  "block": "rollout-map",
+  "definition": "sha256:5d18f89165609c88245d3ec4322490cba6eef4be55b38e6399b9cc8e1e9fbbe9",
+  "checklist": "sha256:7a7a8a9bc32ea64631dc630b80cf858af7360b4763e05882ce4fadd5c6cf1b2f",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "midnight": "sha256:18d046c01efd994ec549404189b821bdf528a519c7c754f14319843cfaa4593c",
+    "clinical": "sha256:4996f9bef9d7ce3dd94e77984ae602f5482738513d46983566c8641f40fd09ca"
+  },
+  "answers": {
+    "clinical": {
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: a UK region map shaded pale to dark blue by phase, with a separate legend listing Phase 1 Mar 2027 to Phase 4 Dec 2027, a dashed 'Date to confirm' swatch and a pin."
+      }
+    },
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: dark UK choropleth in four blue shades with leader-line labels such as 'Scotland · 4' and 'London · 1', plus a Launch schedule legend."
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "block": "kanban",
+  "definition": "sha256:1ffb87f7bf4b67f5ce94758040b605ac25a2035ed3e81c6bd3f8ff7e14e5c8ea",
+  "checklist": "sha256:5502652566875470e36a52d4953a65c273c4742264d04a07bc1f08ea16ba9e6b",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:3c7de1de4349c29dd6db703e0e67ea62135d9234e2dd018971cdfec746e5e138"
+  },
+  "answers": {
+    "clinical": {
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: the only tag on the board is a single blue 'Blocked' chip on Jonas's 'Lease the delivery vans' card; the other five cards show only an owner name."
+      }
+    }
+  }
+}

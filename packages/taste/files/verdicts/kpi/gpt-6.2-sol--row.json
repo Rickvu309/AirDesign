@@ -42,10 +42,6 @@
         "answer": "yes",
         "evidence": "Each label names what the value immediately above measures."
       },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No separate text restates the metric names outside the tiles."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The only horizontal lines are rules above the tiles."
@@ -92,10 +88,6 @@
         "answer": "n/a",
         "evidence": "The exhibit only has metric labels and their plan comparisons."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars sit beside labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark measure labels and gray plan text contrast against white."
@@ -133,10 +125,6 @@
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Named measures align under their specific values."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No heading or prose repeats any metric under another term."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -179,10 +167,6 @@
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Nordics quarterly revenue clearly identifies $18M in the center tile."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "There is no accompanying prose naming the same three measures."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -230,10 +214,6 @@
         "answer": "n/a",
         "evidence": "Each metric appears only in its own label."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bar category labels appear."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black names and dark gray vs-plan lines sit on white."
@@ -271,10 +251,6 @@
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "41%, $18M and 92% have directly paired metric labels."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "The comparison lines give deltas but do not restate the metric names."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -337,5 +313,130 @@
       "percentOverDelta": 0.00009645061728395061,
       "maxChannelDelta": 13
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:9c2c27a20cd52b06cdd20021e6e8ece8d1b2aaae309982d8b4f3595ea94f6e14",
+      "checklist": "sha256:9e6938a23d51612289c3f55dcc992aa9c6735b8effdfc4e628c222eec29d97d5",
+      "images": {
+        "clinical": "sha256:efea5d5dd8923b91936e080015cd9970a5162face0b1cf0a4c2e6b0f6d91eb65",
+        "consulting": "sha256:28a3155c9cbd67564a29f78b6beae6c63e07023aca01e477e40477a0af045cc1",
+        "editorial": "sha256:c3fbc8493bd8bd4e282550719b85c74eba0293dbcd3da3c27827ef33324ffcaa",
+        "midnight": "sha256:aa5dedd65c2d2c78f4bf754f9605ffb33ef155ab0e672c7ee3c18a561dca250b",
+        "neutral": "sha256:dac3a9bd10585ee4e0745e889e4bc9c70d9e13e9c682709960cc7c7c528ab9c5",
+        "technical": "sha256:f8fb4a47701fda880228b17c45ba931b32a47300bd0beae86be1ab7b9af0eb4b"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No separate text restates the metric names outside the tiles."
+          }
+        },
+        "editorial": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No heading or prose repeats any metric under another term."
+          }
+        },
+        "midnight": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "There is no accompanying prose naming the same three measures."
+          }
+        },
+        "technical": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "The comparison lines give deltas but do not restate the metric names."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:9c2c27a20cd52b06cdd20021e6e8ece8d1b2aaae309982d8b4f3595ea94f6e14",
+      "checklist": "sha256:9e6938a23d51612289c3f55dcc992aa9c6735b8effdfc4e628c222eec29d97d5",
+      "images": {
+        "clinical": "sha256:efea5d5dd8923b91936e080015cd9970a5162face0b1cf0a4c2e6b0f6d91eb65",
+        "consulting": "sha256:28a3155c9cbd67564a29f78b6beae6c63e07023aca01e477e40477a0af045cc1",
+        "editorial": "sha256:c3fbc8493bd8bd4e282550719b85c74eba0293dbcd3da3c27827ef33324ffcaa",
+        "midnight": "sha256:aa5dedd65c2d2c78f4bf754f9605ffb33ef155ab0e672c7ee3c18a561dca250b",
+        "neutral": "sha256:dac3a9bd10585ee4e0745e889e4bc9c70d9e13e9c682709960cc7c7c528ab9c5",
+        "technical": "sha256:f8fb4a47701fda880228b17c45ba931b32a47300bd0beae86be1ab7b9af0eb4b"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars sit beside labels."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:9c2c27a20cd52b06cdd20021e6e8ece8d1b2aaae309982d8b4f3595ea94f6e14",
+      "checklist": "sha256:9e6938a23d51612289c3f55dcc992aa9c6735b8effdfc4e628c222eec29d97d5",
+      "images": {
+        "clinical": "sha256:efea5d5dd8923b91936e080015cd9970a5162face0b1cf0a4c2e6b0f6d91eb65",
+        "consulting": "sha256:28a3155c9cbd67564a29f78b6beae6c63e07023aca01e477e40477a0af045cc1",
+        "editorial": "sha256:c3fbc8493bd8bd4e282550719b85c74eba0293dbcd3da3c27827ef33324ffcaa",
+        "midnight": "sha256:aa5dedd65c2d2c78f4bf754f9605ffb33ef155ab0e672c7ee3c18a561dca250b",
+        "neutral": "sha256:dac3a9bd10585ee4e0745e889e4bc9c70d9e13e9c682709960cc7c7c528ab9c5",
+        "technical": "sha256:f8fb4a47701fda880228b17c45ba931b32a47300bd0beae86be1ab7b9af0eb4b"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bar category labels appear."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    }
+  ]
 }

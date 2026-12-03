@@ -183,7 +183,7 @@ export async function restamp(judgedAt) {
     .map((file) => ({ file, verdict: JSON.parse(readFileSync(path.join(repo, file), "utf8")) }))
   const { imageHash } = await packageBuild(repo, "@airdesign/taste", "testing/verdict-evidence.js")
   const unbound = filed.filter(({ verdict }) =>
-    todayOf(verdict).styles.some((style) => !imageHash(verdict.images?.[style])),
+    Object.keys(verdict.answers).some((style) => !imageHash(verdict.images?.[style])),
   )
   const behind = filed.filter(({ verdict }) => {
     const now = todayOf(verdict)

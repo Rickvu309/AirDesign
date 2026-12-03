@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:044e8597f8a98d0457eea8ae23f9325fb4fee1323ab9c6c78ab3570d9a87e215",
+    "consulting": "sha256:1fd52e80fe2ed50c37dabaa71ed71bbb9c07c0104f6014d4366f356bd3de070c",
+    "editorial": "sha256:ca515a7ce12dc14dede1408d3c1676b7c021acc52c05fe58ec2e7c075859f902",
+    "midnight": "sha256:0cd9e5cc7523eb773af93db8d0771bb12e426f63c4880fc84c9d68bed9016a73",
+    "neutral": "sha256:398c85cefb4524656b6adbb64f7d0a74f23943610271ca14422a7b019014319a",
+    "technical": "sha256:9972c01e2dbd81902644cc4a46b79907bef6967e0934d1a0b114fdad2cc10de9"
+  },
   "answers": {
     "clinical": {
       "quote-wall-one-point": {
@@ -49,10 +57,6 @@
         "answer": "yes",
         "evidence": "Roles are plain words (Commander, Pilot, Mission specialist) and the header's 'crew' matches the quotes' 'crewmates'."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Role text measures about 5.75:1 (#4c6272 on #f0f4f5); names are darker."
@@ -64,6 +68,10 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Source text about 6.37:1 on white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Four grey quote cards with small portraits, a blue vertical rule and speaker names; the rules are quote accents, not horizontal bars beside labels."
       }
     },
     "consulting": {
@@ -107,10 +115,6 @@
         "answer": "yes",
         "evidence": "Plain role words; 'crew' in header matches 'crewmates' in quote."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey role text about 5.11:1 on #f0f0f0 card."
@@ -122,6 +126,10 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey source text about 5.83:1 on white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Light-grey quote cards with portraits and grey vertical rules beside the quotes; no horizontal bars."
       }
     },
     "editorial": {
@@ -165,10 +173,6 @@
         "answer": "yes",
         "evidence": "Roles in plain words; terms agree with the header and quotes."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Role text about 5.21:1 (#6b5d52 on #efe8dd), above 4.5:1."
@@ -180,6 +184,10 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Source text about 5.98:1 on the cream background."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Four beige quote cards with small portraits, a brown vertical rule and speaker names (Reid Wiseman, Christina Koch, Victor Glover, Jeremy Hansen); no horizontal bars."
       }
     },
     "midnight": {
@@ -223,10 +231,6 @@
         "answer": "yes",
         "evidence": "Plain role words, consistent with the header's 'crew'."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light grey role text about 6.31:1 on the #1a2438 card."
@@ -238,6 +242,10 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Source text about 7.35:1 on the dark background."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark rounded quote cards with a light vertical rule next to each quote; no horizontal bars."
       }
     },
     "neutral": {
@@ -281,10 +289,6 @@
         "answer": "yes",
         "evidence": "Plain role terms consistent with the header wording."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Role text about 5.41:1 on the #f2f4f7 card."
@@ -296,6 +300,10 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Source text about 5.96:1 on white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Soft grey rounded quote cards with portraits and grey rules; no horizontal bars with labels."
       }
     },
     "technical": {
@@ -339,10 +347,6 @@
         "answer": "yes",
         "evidence": "Plain roles; wording matches the header."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Role text about 6.71:1 on the #eef2f8 card."
@@ -354,59 +358,11 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Source text about 7.22:1 on the pale background."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Pale blue quote cards with navy vertical rules; no horizontal bars."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:044e8597f8a98d0457eea8ae23f9325fb4fee1323ab9c6c78ab3570d9a87e215",
-    "consulting": "sha256:1fd52e80fe2ed50c37dabaa71ed71bbb9c07c0104f6014d4366f356bd3de070c",
-    "editorial": "sha256:ca515a7ce12dc14dede1408d3c1676b7c021acc52c05fe58ec2e7c075859f902",
-    "midnight": "sha256:0cd9e5cc7523eb773af93db8d0771bb12e426f63c4880fc84c9d68bed9016a73",
-    "neutral": "sha256:398c85cefb4524656b6adbb64f7d0a74f23943610271ca14422a7b019014319a",
-    "technical": "sha256:9972c01e2dbd81902644cc4a46b79907bef6967e0934d1a0b114fdad2cc10de9"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:5e3f3e0bcca914780a9eabc0c054b1bc7134563b5b345d1a3eaf14a3f29c001f",
-      "freshHash": "sha256:044e8597f8a98d0457eea8ae23f9325fb4fee1323ab9c6c78ab3570d9a87e215",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 4
-    },
-    "consulting": {
-      "judgedHash": "sha256:1fd52e80fe2ed50c37dabaa71ed71bbb9c07c0104f6014d4366f356bd3de070c",
-      "freshHash": "sha256:1fd52e80fe2ed50c37dabaa71ed71bbb9c07c0104f6014d4366f356bd3de070c",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:36214d14e87f0fe215915dd1490ab04e9566524d973aea09a3fb549f9fae377d",
-      "freshHash": "sha256:ca515a7ce12dc14dede1408d3c1676b7c021acc52c05fe58ec2e7c075859f902",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 3
-    },
-    "midnight": {
-      "judgedHash": "sha256:da2320d05db9c2247337a3a648940bae6fecd1b353ccc2017bf74e836c9e3ebc",
-      "freshHash": "sha256:0cd9e5cc7523eb773af93db8d0771bb12e426f63c4880fc84c9d68bed9016a73",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 3
-    },
-    "neutral": {
-      "judgedHash": "sha256:a968b00ff48b4db78e6bfbcf59645baf557d5a50cd9f0bcffbff1c47cb7304f0",
-      "freshHash": "sha256:398c85cefb4524656b6adbb64f7d0a74f23943610271ca14422a7b019014319a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 4
-    },
-    "technical": {
-      "judgedHash": "sha256:9972c01e2dbd81902644cc4a46b79907bef6967e0934d1a0b114fdad2cc10de9",
-      "freshHash": "sha256:9972c01e2dbd81902644cc4a46b79907bef6967e0934d1a0b114fdad2cc10de9",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -788,6 +744,116 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:2d1316cd00936051d8e396a7f71ae8f959d12e9566e6f1cb0488a8d01cffa9ca",
+      "checklist": "sha256:0b3870aaca8df6910216b929979cc5683417b960663378321150e1edcbd2fb53",
+      "images": {
+        "clinical": "sha256:044e8597f8a98d0457eea8ae23f9325fb4fee1323ab9c6c78ab3570d9a87e215",
+        "consulting": "sha256:1fd52e80fe2ed50c37dabaa71ed71bbb9c07c0104f6014d4366f356bd3de070c",
+        "editorial": "sha256:ca515a7ce12dc14dede1408d3c1676b7c021acc52c05fe58ec2e7c075859f902",
+        "midnight": "sha256:0cd9e5cc7523eb773af93db8d0771bb12e426f63c4880fc84c9d68bed9016a73",
+        "neutral": "sha256:398c85cefb4524656b6adbb64f7d0a74f23943610271ca14422a7b019014319a",
+        "technical": "sha256:9972c01e2dbd81902644cc4a46b79907bef6967e0934d1a0b114fdad2cc10de9"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:2d1316cd00936051d8e396a7f71ae8f959d12e9566e6f1cb0488a8d01cffa9ca",
+      "checklist": "sha256:0b3870aaca8df6910216b929979cc5683417b960663378321150e1edcbd2fb53",
+      "images": {
+        "clinical": "sha256:044e8597f8a98d0457eea8ae23f9325fb4fee1323ab9c6c78ab3570d9a87e215",
+        "consulting": "sha256:1fd52e80fe2ed50c37dabaa71ed71bbb9c07c0104f6014d4366f356bd3de070c",
+        "editorial": "sha256:ca515a7ce12dc14dede1408d3c1676b7c021acc52c05fe58ec2e7c075859f902",
+        "midnight": "sha256:0cd9e5cc7523eb773af93db8d0771bb12e426f63c4880fc84c9d68bed9016a73",
+        "neutral": "sha256:398c85cefb4524656b6adbb64f7d0a74f23943610271ca14422a7b019014319a",
+        "technical": "sha256:9972c01e2dbd81902644cc4a46b79907bef6967e0934d1a0b114fdad2cc10de9"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:5e3f3e0bcca914780a9eabc0c054b1bc7134563b5b345d1a3eaf14a3f29c001f",
+      "freshHash": "sha256:044e8597f8a98d0457eea8ae23f9325fb4fee1323ab9c6c78ab3570d9a87e215",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 4
+    },
+    "consulting": {
+      "judgedHash": "sha256:1fd52e80fe2ed50c37dabaa71ed71bbb9c07c0104f6014d4366f356bd3de070c",
+      "freshHash": "sha256:1fd52e80fe2ed50c37dabaa71ed71bbb9c07c0104f6014d4366f356bd3de070c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:36214d14e87f0fe215915dd1490ab04e9566524d973aea09a3fb549f9fae377d",
+      "freshHash": "sha256:ca515a7ce12dc14dede1408d3c1676b7c021acc52c05fe58ec2e7c075859f902",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 3
+    },
+    "midnight": {
+      "judgedHash": "sha256:da2320d05db9c2247337a3a648940bae6fecd1b353ccc2017bf74e836c9e3ebc",
+      "freshHash": "sha256:0cd9e5cc7523eb773af93db8d0771bb12e426f63c4880fc84c9d68bed9016a73",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 3
+    },
+    "neutral": {
+      "judgedHash": "sha256:a968b00ff48b4db78e6bfbcf59645baf557d5a50cd9f0bcffbff1c47cb7304f0",
+      "freshHash": "sha256:398c85cefb4524656b6adbb64f7d0a74f23943610271ca14422a7b019014319a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 4
+    },
+    "technical": {
+      "judgedHash": "sha256:9972c01e2dbd81902644cc4a46b79907bef6967e0934d1a0b114fdad2cc10de9",
+      "freshHash": "sha256:9972c01e2dbd81902644cc4a46b79907bef6967e0934d1a0b114fdad2cc10de9",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

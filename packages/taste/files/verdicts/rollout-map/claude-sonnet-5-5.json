@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:4996f9bef9d7ce3dd94e77984ae602f5482738513d46983566c8641f40fd09ca",
+    "consulting": "sha256:26773a2c76813674376658085fa174c1ac5d9cebb316de188caf82578c989e97",
+    "editorial": "sha256:72fb4e65c04b3a0de7eec1f8a1fb8923eb05ba66a8ddf83a77c246c8d0089bbc",
+    "midnight": "sha256:18d046c01efd994ec549404189b821bdf528a519c7c754f14319843cfaa4593c",
+    "neutral": "sha256:71d88fbd96e9d33e5088c6003d7c900e61c5a31c2bcce56a29cdf99ea9285014",
+    "technical": "sha256:3ce17a7cc4afcb200c6edfd35807a7756e88144f4763866de79d013fc9b0dd23"
+  },
   "answers": {
     "clinical": {
       "rollout-map-scope": {
@@ -41,10 +49,6 @@
         "answer": "yes",
         "evidence": "Labels use region name and phase number, matching Phase 1-4 in the key."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on white background."
@@ -56,10 +60,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "Key is needed because region labels give only a phase number, not the launch month."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "Not a stack."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -80,6 +80,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate grey source text on white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "UK choropleth map with leader-line callouts such as Scotland · 4 and London · 1; labels point at regions and are not beside horizontal bars."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "Launch schedule legend lists Phase 1-4 blue swatches for map fills, a dashed Date to confirm swatch and a London pin; the map is a choropleth, not a stack of segments."
       }
     },
     "consulting": {
@@ -115,10 +123,6 @@
         "answer": "yes",
         "evidence": "Region and phase number match the key's Phase wording."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black labels on white."
@@ -130,10 +134,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "Key needed for launch months; labels carry only phase number."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "Not a stack."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -154,6 +154,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey source text on white at about 5.7:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "UK region map in bright blue ramp with callout labels joined by leader lines; no horizontal bars."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The Launch schedule legend lists Phase 1 to Phase 4 swatches for map fills; there is no stacked bar whose segments the key would need to follow."
       }
     },
     "editorial": {
@@ -189,10 +197,6 @@
         "answer": "yes",
         "evidence": "Region plus phase number match key."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black labels on cream."
@@ -204,10 +208,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "Key needed for launch months."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "Not a stack."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -228,6 +228,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Brown-grey on cream, about 5.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Terracotta UK map with region callouts via leader lines; no horizontal bars beside labels."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "Terracotta Phase 1-4 swatches key the map shading; there is no stacked bar or stacked segments."
       }
     },
     "midnight": {
@@ -263,10 +271,6 @@
         "answer": "yes",
         "evidence": "Region plus phase number match key."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White labels on dark navy."
@@ -278,10 +282,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "Key needed for launch months."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "Not a stack."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -302,6 +302,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Light grey-blue on navy, about 7:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "Phase 1-4 legend belongs to map fills (dark to light blue), not to a stack of segments."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark UK map with white callout labels (Scotland · 4, London · 1) joined to regions by leader lines; no horizontal bars."
       }
     },
     "neutral": {
@@ -337,10 +345,6 @@
         "answer": "yes",
         "evidence": "Region plus phase number match key."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black labels on white."
@@ -352,10 +356,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "Key needed for launch months."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "Not a stack."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -376,6 +376,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey on white, about 6:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Blue UK map with leader-line callouts; no horizontal bars with category labels."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "Phase 1-4 blue legend belongs to filled UK regions, not to a stack with segments."
       }
     },
     "technical": {
@@ -411,10 +419,6 @@
         "answer": "yes",
         "evidence": "Region plus phase number match key."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels on pale background."
@@ -426,10 +430,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "Key needed for launch months."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "Not a stack."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -450,59 +450,15 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate grey on near-white, above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Navy-ramp UK map with callout labels on leader lines; no horizontal bars."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "Navy Phase 1-4 swatches describe region fills on a map; no stacked chart exists."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:4996f9bef9d7ce3dd94e77984ae602f5482738513d46983566c8641f40fd09ca",
-    "consulting": "sha256:26773a2c76813674376658085fa174c1ac5d9cebb316de188caf82578c989e97",
-    "editorial": "sha256:72fb4e65c04b3a0de7eec1f8a1fb8923eb05ba66a8ddf83a77c246c8d0089bbc",
-    "midnight": "sha256:18d046c01efd994ec549404189b821bdf528a519c7c754f14319843cfaa4593c",
-    "neutral": "sha256:71d88fbd96e9d33e5088c6003d7c900e61c5a31c2bcce56a29cdf99ea9285014",
-    "technical": "sha256:3ce17a7cc4afcb200c6edfd35807a7756e88144f4763866de79d013fc9b0dd23"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:4996f9bef9d7ce3dd94e77984ae602f5482738513d46983566c8641f40fd09ca",
-      "freshHash": "sha256:4996f9bef9d7ce3dd94e77984ae602f5482738513d46983566c8641f40fd09ca",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:26773a2c76813674376658085fa174c1ac5d9cebb316de188caf82578c989e97",
-      "freshHash": "sha256:26773a2c76813674376658085fa174c1ac5d9cebb316de188caf82578c989e97",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:72fb4e65c04b3a0de7eec1f8a1fb8923eb05ba66a8ddf83a77c246c8d0089bbc",
-      "freshHash": "sha256:72fb4e65c04b3a0de7eec1f8a1fb8923eb05ba66a8ddf83a77c246c8d0089bbc",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:18d046c01efd994ec549404189b821bdf528a519c7c754f14319843cfaa4593c",
-      "freshHash": "sha256:18d046c01efd994ec549404189b821bdf528a519c7c754f14319843cfaa4593c",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:71d88fbd96e9d33e5088c6003d7c900e61c5a31c2bcce56a29cdf99ea9285014",
-      "freshHash": "sha256:71d88fbd96e9d33e5088c6003d7c900e61c5a31c2bcce56a29cdf99ea9285014",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:6f447750962db1504fe0b80576ec5dbfe96145518183a3831301893c6e217b9e",
-      "freshHash": "sha256:3ce17a7cc4afcb200c6edfd35807a7756e88144f4763866de79d013fc9b0dd23",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 6
     }
   },
   "history": [
@@ -932,6 +888,150 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:5d18f89165609c88245d3ec4322490cba6eef4be55b38e6399b9cc8e1e9fbbe9",
+      "checklist": "sha256:7a7a8a9bc32ea64631dc630b80cf858af7360b4763e05882ce4fadd5c6cf1b2f",
+      "images": {
+        "clinical": "sha256:4996f9bef9d7ce3dd94e77984ae602f5482738513d46983566c8641f40fd09ca",
+        "consulting": "sha256:26773a2c76813674376658085fa174c1ac5d9cebb316de188caf82578c989e97",
+        "editorial": "sha256:72fb4e65c04b3a0de7eec1f8a1fb8923eb05ba66a8ddf83a77c246c8d0089bbc",
+        "midnight": "sha256:18d046c01efd994ec549404189b821bdf528a519c7c754f14319843cfaa4593c",
+        "neutral": "sha256:71d88fbd96e9d33e5088c6003d7c900e61c5a31c2bcce56a29cdf99ea9285014",
+        "technical": "sha256:3ce17a7cc4afcb200c6edfd35807a7756e88144f4763866de79d013fc9b0dd23"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "Not a stack."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "midnight": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "Not a stack."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:5d18f89165609c88245d3ec4322490cba6eef4be55b38e6399b9cc8e1e9fbbe9",
+      "checklist": "sha256:7a7a8a9bc32ea64631dc630b80cf858af7360b4763e05882ce4fadd5c6cf1b2f",
+      "images": {
+        "clinical": "sha256:4996f9bef9d7ce3dd94e77984ae602f5482738513d46983566c8641f40fd09ca",
+        "consulting": "sha256:26773a2c76813674376658085fa174c1ac5d9cebb316de188caf82578c989e97",
+        "editorial": "sha256:72fb4e65c04b3a0de7eec1f8a1fb8923eb05ba66a8ddf83a77c246c8d0089bbc",
+        "midnight": "sha256:18d046c01efd994ec549404189b821bdf528a519c7c754f14319843cfaa4593c",
+        "neutral": "sha256:71d88fbd96e9d33e5088c6003d7c900e61c5a31c2bcce56a29cdf99ea9285014",
+        "technical": "sha256:3ce17a7cc4afcb200c6edfd35807a7756e88144f4763866de79d013fc9b0dd23"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "Not a stack."
+          }
+        },
+        "editorial": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "Not a stack."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "neutral": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "Not a stack."
+          }
+        },
+        "technical": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "Not a stack."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:4996f9bef9d7ce3dd94e77984ae602f5482738513d46983566c8641f40fd09ca",
+      "freshHash": "sha256:4996f9bef9d7ce3dd94e77984ae602f5482738513d46983566c8641f40fd09ca",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:26773a2c76813674376658085fa174c1ac5d9cebb316de188caf82578c989e97",
+      "freshHash": "sha256:26773a2c76813674376658085fa174c1ac5d9cebb316de188caf82578c989e97",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:72fb4e65c04b3a0de7eec1f8a1fb8923eb05ba66a8ddf83a77c246c8d0089bbc",
+      "freshHash": "sha256:72fb4e65c04b3a0de7eec1f8a1fb8923eb05ba66a8ddf83a77c246c8d0089bbc",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:18d046c01efd994ec549404189b821bdf528a519c7c754f14319843cfaa4593c",
+      "freshHash": "sha256:18d046c01efd994ec549404189b821bdf528a519c7c754f14319843cfaa4593c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:71d88fbd96e9d33e5088c6003d7c900e61c5a31c2bcce56a29cdf99ea9285014",
+      "freshHash": "sha256:71d88fbd96e9d33e5088c6003d7c900e61c5a31c2bcce56a29cdf99ea9285014",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:6f447750962db1504fe0b80576ec5dbfe96145518183a3831301893c6e217b9e",
+      "freshHash": "sha256:3ce17a7cc4afcb200c6edfd35807a7756e88144f4763866de79d013fc9b0dd23",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    }
+  }
 }

@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:c5203c40d1a8e98e2f82043b89544bd85614f387abd14827873580a894ca1862",
+    "consulting": "sha256:10c45154bee75119642b12d9e4b85fdb0cc14b703ae8424af6a444381f2ec292",
+    "editorial": "sha256:5a5b87696f01d9bd041f8962764f18cd1fb20cc3745fbf3f44ba494b5ae1b96c",
+    "midnight": "sha256:15541e885b575511fe21fd78d3aea932742ff94de663c4d043d2a35a3f9dcabe",
+    "neutral": "sha256:f9a35f35477a9cf51c8af8b76d199b6386b483817819bfc3626ef7d41edb2d52",
+    "technical": "sha256:1e41becef2a39a0a0a322f57b3f27f1862f4c88d01f1128b89d78a134d517138"
+  },
   "answers": {
     "clinical": {
       "sequence-diagram-lifelines": {
@@ -41,10 +49,6 @@
         "answer": "yes",
         "evidence": "Terms such as 'receipt' and 'payment cleared' match the title wording."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-new-abbreviations": {
         "answer": "yes",
         "evidence": "No abbreviations."
@@ -65,10 +69,6 @@
         "answer": "yes",
         "evidence": "Key explains arrow notation that direct labels cannot name; it is one short row."
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacked chart."
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "Key row sits free with no enclosing box."
@@ -80,6 +80,14 @@
       "legend-contrast": {
         "answer": "yes",
         "evidence": "Dark text and slate sample arrows on white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Blue-grey sequence diagram of three participants and arrows; no horizontal bars with labels."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The key under the diagram lists arrow notation, not stack segments."
       }
     },
     "consulting": {
@@ -99,10 +107,6 @@
         "answer": "yes",
         "evidence": "Filled head for sync calls, open head for Email receipt, dashed for the reply, as the key says."
       },
-      "sequence-diagram-fragments": {
-        "answer": "n/a",
-        "evidence": "No fragments drawn."
-      },
       "sequence-diagram-scope": {
         "answer": "yes",
         "evidence": "One permit payment interaction with 3 participants and 4 messages."
@@ -114,10 +118,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Wording matches the title."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -139,10 +139,6 @@
         "answer": "yes",
         "evidence": "Key is needed to decode arrowheads and dashing; compact single row."
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack."
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "No box around the key."
@@ -154,6 +150,18 @@
       "legend-contrast": {
         "answer": "yes",
         "evidence": "Dark text and grey arrows on white."
+      },
+      "sequence-diagram-fragments": {
+        "answer": "n/a",
+        "evidence": "The grey-header sequence shows four plain messages between Resident, Portal and Card service; no alt, opt or loop frame is drawn."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: three grey lifeline header boxes (Resident, Portal, Card service) sit across the top with thin horizontal message arrows between lifelines."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the bottom key lists arrow styles (Synchronous call, Asynchronous message, Reply) for the four message arrows, not stacked segments."
       }
     },
     "editorial": {
@@ -173,10 +181,6 @@
         "answer": "yes",
         "evidence": "Filled, open and dashed arrows follow the key."
       },
-      "sequence-diagram-fragments": {
-        "answer": "n/a",
-        "evidence": "No frames."
-      },
       "sequence-diagram-scope": {
         "answer": "yes",
         "evidence": "Single interaction, 3 participants, 4 messages."
@@ -188,10 +192,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Consistent plain wording."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -213,10 +213,6 @@
         "answer": "yes",
         "evidence": "Key decodes arrow styles that labels do not."
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack."
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "No box around key."
@@ -228,6 +224,18 @@
       "legend-contrast": {
         "answer": "yes",
         "evidence": "Dark text on cream."
+      },
+      "sequence-diagram-fragments": {
+        "answer": "n/a",
+        "evidence": "Cream sequence of Resident, Portal and Card service with four plain messages (Pay permit fee, Charge card, Payment cleared, Email receipt); no alt, opt or loop frame is drawn."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Participant header boxes sit on dashed lifelines with message arrows between them; there are no horizontal bars with category labels."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The key beneath lists arrow styles (Synchronous call, Asynchronous message, Reply), not the segments of a stack, so no stack with a separate key exists."
       }
     },
     "midnight": {
@@ -247,10 +255,6 @@
         "answer": "yes",
         "evidence": "Filled, open and dashed heads match the key."
       },
-      "sequence-diagram-fragments": {
-        "answer": "n/a",
-        "evidence": "No frames."
-      },
       "sequence-diagram-scope": {
         "answer": "yes",
         "evidence": "One interaction with 3 participants and 4 messages."
@@ -262,10 +266,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Plain wording consistent with the title."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -287,10 +287,6 @@
         "answer": "yes",
         "evidence": "Key explains arrow notation that cannot be labelled directly."
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack."
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "No frame around key."
@@ -302,6 +298,18 @@
       "legend-contrast": {
         "answer": "yes",
         "evidence": "Light text and arrows on dark navy."
+      },
+      "sequence-diagram-fragments": {
+        "answer": "n/a",
+        "evidence": "The dark rounded-header sequence shows four plain messages between Resident, Portal and Card service; no alt, opt or loop frame is drawn."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: rounded dark-slate participant pills (Resident, Portal, Card service) head three dashed lifelines crossed by four thin message arrows."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the strip under the lifelines explains line styles (solid arrow, open arrow, dashed Reply arrow) rather than segments of any stacked bar."
       }
     },
     "neutral": {
@@ -321,10 +329,6 @@
         "answer": "yes",
         "evidence": "Filled sync, open async, dashed reply as keyed."
       },
-      "sequence-diagram-fragments": {
-        "answer": "n/a",
-        "evidence": "No frames."
-      },
       "sequence-diagram-scope": {
         "answer": "yes",
         "evidence": "One interaction, 3 participants, 4 messages."
@@ -336,10 +340,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Plain terms match the title."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -361,10 +361,6 @@
         "answer": "yes",
         "evidence": "Key is needed to read arrow styles."
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack."
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "No box around key."
@@ -376,6 +372,18 @@
       "legend-contrast": {
         "answer": "yes",
         "evidence": "Dark text on white."
+      },
+      "sequence-diagram-fragments": {
+        "answer": "n/a",
+        "evidence": "Rounded-header sequence with four straight messages and no alt, opt or loop interaction frame."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The bottom key explains three arrow types only; nothing is a stacked bar with segments."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "White slide with rounded participant headers and message arrows; no bars with labels."
       }
     },
     "technical": {
@@ -395,10 +403,6 @@
         "answer": "yes",
         "evidence": "Filled, open and dashed heads match the key."
       },
-      "sequence-diagram-fragments": {
-        "answer": "n/a",
-        "evidence": "No frames."
-      },
       "sequence-diagram-scope": {
         "answer": "yes",
         "evidence": "One permit payment interaction, 3 participants, 4 messages."
@@ -410,10 +414,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Plain terms consistent with the title."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -435,10 +435,6 @@
         "answer": "yes",
         "evidence": "Key decodes arrow notation."
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack."
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "No box around key."
@@ -450,59 +446,19 @@
       "legend-contrast": {
         "answer": "yes",
         "evidence": "Dark text and arrows on near-white."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "Pale slide with the same arrow-style key (Synchronous call, Asynchronous message, Reply); no stack segments."
+      },
+      "sequence-diagram-fragments": {
+        "answer": "n/a",
+        "evidence": "No alt, opt or loop frames: the diagram has only four message arrows between Resident, Portal and Card service, with a legend row for call, message and reply arrow styles."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the slide shows Resident, Portal and Card service boxes over dashed lifelines, with message labels centred above horizontal arrows."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:c5203c40d1a8e98e2f82043b89544bd85614f387abd14827873580a894ca1862",
-    "consulting": "sha256:10c45154bee75119642b12d9e4b85fdb0cc14b703ae8424af6a444381f2ec292",
-    "editorial": "sha256:5a5b87696f01d9bd041f8962764f18cd1fb20cc3745fbf3f44ba494b5ae1b96c",
-    "midnight": "sha256:15541e885b575511fe21fd78d3aea932742ff94de663c4d043d2a35a3f9dcabe",
-    "neutral": "sha256:f9a35f35477a9cf51c8af8b76d199b6386b483817819bfc3626ef7d41edb2d52",
-    "technical": "sha256:1e41becef2a39a0a0a322f57b3f27f1862f4c88d01f1128b89d78a134d517138"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:c5203c40d1a8e98e2f82043b89544bd85614f387abd14827873580a894ca1862",
-      "freshHash": "sha256:c5203c40d1a8e98e2f82043b89544bd85614f387abd14827873580a894ca1862",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:10c45154bee75119642b12d9e4b85fdb0cc14b703ae8424af6a444381f2ec292",
-      "freshHash": "sha256:10c45154bee75119642b12d9e4b85fdb0cc14b703ae8424af6a444381f2ec292",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:5739f18e02e02fb160bee279e394548e637edfe28ed8bfcaeeda80df566ab96e",
-      "freshHash": "sha256:5a5b87696f01d9bd041f8962764f18cd1fb20cc3745fbf3f44ba494b5ae1b96c",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 34
-    },
-    "midnight": {
-      "judgedHash": "sha256:ff879d36c81168c8805ea1df454d0e0a453e2570a1bc20aed572e9f6cd609cbc",
-      "freshHash": "sha256:15541e885b575511fe21fd78d3aea932742ff94de663c4d043d2a35a3f9dcabe",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 39
-    },
-    "neutral": {
-      "judgedHash": "sha256:234cb58c18d6a11cf33bcdcdd76e62d590b98e80f2ea5af9ad984ea7e3bfc00c",
-      "freshHash": "sha256:f9a35f35477a9cf51c8af8b76d199b6386b483817819bfc3626ef7d41edb2d52",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 36
-    },
-    "technical": {
-      "judgedHash": "sha256:c02abaf07e1a04b322282fa9f9285297324ad43eb2d3b3926916f3448cf6eade",
-      "freshHash": "sha256:1e41becef2a39a0a0a322f57b3f27f1862f4c88d01f1128b89d78a134d517138",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
     }
   },
   "history": [
@@ -980,6 +936,215 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:8cdc6480ecf5b577a589317a81899c301ed7820250661539934cd85e83bff949",
+      "checklist": "sha256:313c562c91a5022e30d77ffeebee5e1f39373a41692ef85b5cdebf31dc27f3e0",
+      "images": {
+        "clinical": "sha256:c5203c40d1a8e98e2f82043b89544bd85614f387abd14827873580a894ca1862",
+        "consulting": "sha256:10c45154bee75119642b12d9e4b85fdb0cc14b703ae8424af6a444381f2ec292",
+        "editorial": "sha256:5a5b87696f01d9bd041f8962764f18cd1fb20cc3745fbf3f44ba494b5ae1b96c",
+        "midnight": "sha256:15541e885b575511fe21fd78d3aea932742ff94de663c4d043d2a35a3f9dcabe",
+        "neutral": "sha256:f9a35f35477a9cf51c8af8b76d199b6386b483817819bfc3626ef7d41edb2d52",
+        "technical": "sha256:1e41becef2a39a0a0a322f57b3f27f1862f4c88d01f1128b89d78a134d517138"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked chart."
+          }
+        },
+        "editorial": {
+          "sequence-diagram-fragments": {
+            "answer": "n/a",
+            "evidence": "No frames."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack."
+          }
+        },
+        "neutral": {
+          "sequence-diagram-fragments": {
+            "answer": "n/a",
+            "evidence": "No frames."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:8cdc6480ecf5b577a589317a81899c301ed7820250661539934cd85e83bff949",
+      "checklist": "sha256:313c562c91a5022e30d77ffeebee5e1f39373a41692ef85b5cdebf31dc27f3e0",
+      "images": {
+        "clinical": "sha256:c5203c40d1a8e98e2f82043b89544bd85614f387abd14827873580a894ca1862",
+        "consulting": "sha256:10c45154bee75119642b12d9e4b85fdb0cc14b703ae8424af6a444381f2ec292",
+        "editorial": "sha256:5a5b87696f01d9bd041f8962764f18cd1fb20cc3745fbf3f44ba494b5ae1b96c",
+        "midnight": "sha256:15541e885b575511fe21fd78d3aea932742ff94de663c4d043d2a35a3f9dcabe",
+        "neutral": "sha256:f9a35f35477a9cf51c8af8b76d199b6386b483817819bfc3626ef7d41edb2d52",
+        "technical": "sha256:1e41becef2a39a0a0a322f57b3f27f1862f4c88d01f1128b89d78a134d517138"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "sequence-diagram-fragments": {
+            "answer": "n/a",
+            "evidence": "No fragments drawn."
+          }
+        },
+        "midnight": {
+          "sequence-diagram-fragments": {
+            "answer": "n/a",
+            "evidence": "No frames."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "technical": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:8cdc6480ecf5b577a589317a81899c301ed7820250661539934cd85e83bff949",
+      "checklist": "sha256:313c562c91a5022e30d77ffeebee5e1f39373a41692ef85b5cdebf31dc27f3e0",
+      "images": {
+        "clinical": "sha256:c5203c40d1a8e98e2f82043b89544bd85614f387abd14827873580a894ca1862",
+        "consulting": "sha256:10c45154bee75119642b12d9e4b85fdb0cc14b703ae8424af6a444381f2ec292",
+        "editorial": "sha256:5a5b87696f01d9bd041f8962764f18cd1fb20cc3745fbf3f44ba494b5ae1b96c",
+        "midnight": "sha256:15541e885b575511fe21fd78d3aea932742ff94de663c4d043d2a35a3f9dcabe",
+        "neutral": "sha256:f9a35f35477a9cf51c8af8b76d199b6386b483817819bfc3626ef7d41edb2d52",
+        "technical": "sha256:1e41becef2a39a0a0a322f57b3f27f1862f4c88d01f1128b89d78a134d517138"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "technical": {
+          "sequence-diagram-fragments": {
+            "answer": "n/a",
+            "evidence": "No frames."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:8cdc6480ecf5b577a589317a81899c301ed7820250661539934cd85e83bff949",
+      "checklist": "sha256:313c562c91a5022e30d77ffeebee5e1f39373a41692ef85b5cdebf31dc27f3e0",
+      "images": {
+        "clinical": "sha256:c5203c40d1a8e98e2f82043b89544bd85614f387abd14827873580a894ca1862",
+        "consulting": "sha256:10c45154bee75119642b12d9e4b85fdb0cc14b703ae8424af6a444381f2ec292",
+        "editorial": "sha256:5a5b87696f01d9bd041f8962764f18cd1fb20cc3745fbf3f44ba494b5ae1b96c",
+        "midnight": "sha256:15541e885b575511fe21fd78d3aea932742ff94de663c4d043d2a35a3f9dcabe",
+        "neutral": "sha256:f9a35f35477a9cf51c8af8b76d199b6386b483817819bfc3626ef7d41edb2d52",
+        "technical": "sha256:1e41becef2a39a0a0a322f57b3f27f1862f4c88d01f1128b89d78a134d517138"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:8cdc6480ecf5b577a589317a81899c301ed7820250661539934cd85e83bff949",
+      "checklist": "sha256:313c562c91a5022e30d77ffeebee5e1f39373a41692ef85b5cdebf31dc27f3e0",
+      "images": {
+        "clinical": "sha256:c5203c40d1a8e98e2f82043b89544bd85614f387abd14827873580a894ca1862",
+        "consulting": "sha256:10c45154bee75119642b12d9e4b85fdb0cc14b703ae8424af6a444381f2ec292",
+        "editorial": "sha256:5a5b87696f01d9bd041f8962764f18cd1fb20cc3745fbf3f44ba494b5ae1b96c",
+        "midnight": "sha256:15541e885b575511fe21fd78d3aea932742ff94de663c4d043d2a35a3f9dcabe",
+        "neutral": "sha256:f9a35f35477a9cf51c8af8b76d199b6386b483817819bfc3626ef7d41edb2d52",
+        "technical": "sha256:1e41becef2a39a0a0a322f57b3f27f1862f4c88d01f1128b89d78a134d517138"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:c5203c40d1a8e98e2f82043b89544bd85614f387abd14827873580a894ca1862",
+      "freshHash": "sha256:c5203c40d1a8e98e2f82043b89544bd85614f387abd14827873580a894ca1862",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:10c45154bee75119642b12d9e4b85fdb0cc14b703ae8424af6a444381f2ec292",
+      "freshHash": "sha256:10c45154bee75119642b12d9e4b85fdb0cc14b703ae8424af6a444381f2ec292",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:5739f18e02e02fb160bee279e394548e637edfe28ed8bfcaeeda80df566ab96e",
+      "freshHash": "sha256:5a5b87696f01d9bd041f8962764f18cd1fb20cc3745fbf3f44ba494b5ae1b96c",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 34
+    },
+    "midnight": {
+      "judgedHash": "sha256:ff879d36c81168c8805ea1df454d0e0a453e2570a1bc20aed572e9f6cd609cbc",
+      "freshHash": "sha256:15541e885b575511fe21fd78d3aea932742ff94de663c4d043d2a35a3f9dcabe",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 39
+    },
+    "neutral": {
+      "judgedHash": "sha256:234cb58c18d6a11cf33bcdcdd76e62d590b98e80f2ea5af9ad984ea7e3bfc00c",
+      "freshHash": "sha256:f9a35f35477a9cf51c8af8b76d199b6386b483817819bfc3626ef7d41edb2d52",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 36
+    },
+    "technical": {
+      "judgedHash": "sha256:c02abaf07e1a04b322282fa9f9285297324ad43eb2d3b3926916f3448cf6eade",
+      "freshHash": "sha256:1e41becef2a39a0a0a322f57b3f27f1862f4c88d01f1128b89d78a134d517138",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    }
+  }
 }

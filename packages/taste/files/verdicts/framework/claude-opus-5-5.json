@@ -1,0 +1,73 @@
+{
+  "block": "framework",
+  "definition": "sha256:5a60f94af9314fcf684e7759f98e5b363f17f7b6e884421c0dc2a97eb1f0de86",
+  "checklist": "sha256:2ceccc54701de8f0c2267e3ec16c94f4ad1f4b1c73af7782112239f5555516b8",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:a9166a0fd3fe46bacf0202233188bb870402d4d70535abaa365f3644b7b72b87",
+    "editorial": "sha256:c4d3ecee5a8587c4a8d802b75235961285944808e2096378f33cb4831e459df3",
+    "neutral": "sha256:8e5b1c8105b26133d4d7938c6827c42600b3dcd574a312471b4cbb29dfa24ef5",
+    "consulting": "sha256:78b98c516a16c382e721982e3334d586433da28c46bdb6e91a65c45f7eaba40e",
+    "technical": "sha256:576bb12e9462bff90735960df129f7227bbafdd8afa4c9fe6e3b7dfe80f70c7f"
+  },
+  "answers": {
+    "clinical": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered: six PESTLE cards (Political to Environmental) in a 3x2 grid are parallel categories, each with two dot-bulleted facts like 'A £7,500 grant covers each install until 2028'; no sequence or rank is implied."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons: card headers are bold text on grey-green bands and every fact is led by a small dark dot bullet, e.g. '• Grid carbon falls each year'."
+      }
+    },
+    "consulting": {
+      "framework-cross-cutting-apart": {
+        "answer": "n/a",
+        "evidence": "No spanning element: Political, Economic, Social, Technological, Legal and Environmental are six same-size boxes in a 3x2 grid, with no band running across them."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons: bold headers on grey bands and small dot bullets only, e.g. '• Most installs need no planning permission' in the Legal card."
+      }
+    },
+    "editorial": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "PESTLE factors are unordered peers: six cream-headed cards with rust title 'PESTLE: what drives UK heat pump demand to 2028', each listing two round-bulleted facts without any order."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icon-led list: the twelve facts all use black round bullets and the headers 'Political', 'Economic' etc. are plain bold words with no symbols."
+      }
+    },
+    "neutral": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered items: six rounded cards with light grey header bands hold parallel PESTLE factors; bullets such as 'Owners worry about noise and space' are unranked observations."
+      },
+      "framework-cross-cutting-apart": {
+        "answer": "n/a",
+        "evidence": "No element spans the others: all six cards are equal-width peers in two rows of three; there is no enabler or foundation band, only the blue title line above the grid."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on items: each of the two bullets per card is a plain black dot, e.g. under Technological '• New units heat water to 70°C', with blue text only in the title."
+      }
+    },
+    "technical": {
+      "framework-cross-cutting-apart": {
+        "answer": "n/a",
+        "evidence": "No element spans the others: six equal pale blue-grey header cards sit in two rows; the top row is taller because of the wrapped Political bullet, but no foundation or enabler band crosses them."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icon-led list: small dot bullets lead each fact, e.g. '• A £7,500 grant covers each install until 2028' wrapping onto two lines, and card headers are plain bold text."
+      }
+    }
+  }
+}

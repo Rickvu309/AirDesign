@@ -1,0 +1,21 @@
+{
+  "block": "summary-box",
+  "definition": "sha256:539882557f7fbf908e6910ffe3f6a6633e7d7d767009437814ce2e7e759ee443",
+  "checklist": "sha256:9030aeaab631dbff92b6f9aa230261782dc808283614cd2b24791a3961ff54d0",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "neutral": "sha256:100aaad2453b2176607f65361413360229bbeffd75cca228a63038387237acf3"
+  },
+  "answers": {
+    "neutral": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Condition absent (items in a sequence or rank order): the 'Approvals delay stock transfers' summary card lists three unordered bullet points (current delay, stalled count, proposed trial) without a sequence or ranking."
+      }
+    }
+  }
+}

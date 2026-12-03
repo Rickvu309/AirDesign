@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:62fe880358987e4e511c29f11c46160484ff7a352bc3dbca818ecca0461d8981",
+    "consulting": "sha256:0a3d721be2daa615e60ad79f939d3407ce4758945e45c10f3b6353c6c06d1898",
+    "editorial": "sha256:cca12895d0d57da6e245f0fcf9aa4ab4d35d695b9794b622cfea52d6caad2284",
+    "midnight": "sha256:f896bde1335fd76741e71a0497539daa6f068c73717749237d81058479921ff1",
+    "neutral": "sha256:80388c09037f60d6a8688b8bfee7420e0f12758578688760fd58b633de67e96f",
+    "technical": "sha256:70f0a71d9c2673f0fb2ff1269dc663bf7ec532fff42e115b4ea9d0f3f23482fd"
+  },
   "answers": {
     "clinical": {
       "radar-common-scale": {
@@ -45,14 +53,6 @@
         "answer": "yes",
         "evidence": "All spoke labels and the profile labels are horizontal text."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name; the longest, Appointment access, is two short words."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Radar chart, no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark grey labels and the blue North label are clearly dark on white, well above 4.5:1."
@@ -72,6 +72,14 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black bold title and slate-grey subtitle on white; both clearly legible, subtitle above 4.5:1."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Hexagon axes are labelled Referral closure, Discharge, Appointment access, Intake, Assessment, Follow-up, the longest being two words, all complete around the cobalt North polygon."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Hexagonal radar of North (solid blue) and South (dashed) with axis names around the rim; no horizontal bars."
       }
     },
     "consulting": {
@@ -111,14 +119,6 @@
         "answer": "yes",
         "evidence": "All label text is horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names present."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Radar chart, no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy labels on white; vivid blue North label on white is clearly readable above 4.5:1."
@@ -138,6 +138,14 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy title on white and mid-grey subtitle (about #666) on white, legible and above 4.5:1."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The six axis labels (e.g. Appointment access, Referral closure) are short and shown in full beside the bright-blue North polygon."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Hexagonal radar with axis names (Follow-up, Referral closure, Appointment access...) around the rim; no horizontal bars."
       }
     },
     "editorial": {
@@ -177,14 +185,6 @@
         "answer": "yes",
         "evidence": "All text horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Radar chart, no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black labels on cream; the dark rust North label on cream reads clearly, roughly 5:1 or better."
@@ -204,6 +204,14 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Black title and warm grey subtitle on cream, both legible; subtitle appears above 4.5:1."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "On cream, the rust North polygon has axis labels like Appointment access and Referral closure printed whole, not truncated."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Rust North polygon versus dashed South polygon with rim labels; no horizontal bars."
       }
     },
     "midnight": {
@@ -243,14 +251,6 @@
         "answer": "yes",
         "evidence": "All text horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Radar chart, no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White labels and light-blue North label on very dark navy, high contrast."
@@ -270,6 +270,14 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "White title and light grey-blue subtitle on dark navy; both clearly above 4.5:1."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "On navy, white axis labels Referral closure, Discharge, Appointment access and the rest are complete and uncut."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark radar with light-blue North and white dashed South; axis labels sit around the hexagon, not beside bars."
       }
     },
     "neutral": {
@@ -309,14 +317,6 @@
         "answer": "yes",
         "evidence": "All labels horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Radar chart, no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black labels on white; medium blue North label on white is readable at about 5:1 or more."
@@ -336,6 +336,14 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Black title and grey subtitle on white, both legible; subtitle above 4.5:1."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The six axis names, the longest Appointment access, sit fully outside the blue polygon with no ellipsis."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the slide shows a hexagonal radar with North (blue solid) and South (dashed black) polygons and axis labels around the hexagon."
       }
     },
     "technical": {
@@ -375,14 +383,6 @@
         "answer": "yes",
         "evidence": "All label text is horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Radar chart, no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy labels and deep blue North label on near-white, high contrast."
@@ -402,17 +402,151 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy title and slate subtitle on near-white, both above 4.5:1."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "On pale lavender, labels such as Appointment access and Referral closure around the navy polygon are short and complete."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the labels Referral closure, Discharge, Appointment access, Intake, Assessment and Follow-up sit around the hexagon ends of six spokes."
       }
     }
   },
-  "images": {
-    "clinical": "sha256:62fe880358987e4e511c29f11c46160484ff7a352bc3dbca818ecca0461d8981",
-    "consulting": "sha256:0a3d721be2daa615e60ad79f939d3407ce4758945e45c10f3b6353c6c06d1898",
-    "editorial": "sha256:cca12895d0d57da6e245f0fcf9aa4ab4d35d695b9794b622cfea52d6caad2284",
-    "midnight": "sha256:f896bde1335fd76741e71a0497539daa6f068c73717749237d81058479921ff1",
-    "neutral": "sha256:80388c09037f60d6a8688b8bfee7420e0f12758578688760fd58b633de67e96f",
-    "technical": "sha256:70f0a71d9c2673f0fb2ff1269dc663bf7ec532fff42e115b4ea9d0f3f23482fd"
-  },
+  "history": [
+    {
+      "definition": "sha256:4ed534840e859e675eb083200a49a13eb48d0866e614199fc0a84f4073d8cb91",
+      "checklist": "sha256:b8cef8206d9dc68182d5332f8e90b4c2d3c394035381a159228f1b5c863dae9d",
+      "images": {
+        "clinical": "sha256:62fe880358987e4e511c29f11c46160484ff7a352bc3dbca818ecca0461d8981",
+        "consulting": "sha256:0a3d721be2daa615e60ad79f939d3407ce4758945e45c10f3b6353c6c06d1898",
+        "editorial": "sha256:cca12895d0d57da6e245f0fcf9aa4ab4d35d695b9794b622cfea52d6caad2284",
+        "midnight": "sha256:f896bde1335fd76741e71a0497539daa6f068c73717749237d81058479921ff1",
+        "neutral": "sha256:80388c09037f60d6a8688b8bfee7420e0f12758578688760fd58b633de67e96f",
+        "technical": "sha256:70f0a71d9c2673f0fb2ff1269dc663bf7ec532fff42e115b4ea9d0f3f23482fd"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name; the longest, Appointment access, is two short words."
+          }
+        },
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names present."
+          }
+        },
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name."
+          }
+        },
+        "midnight": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names."
+          }
+        },
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category names."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:4ed534840e859e675eb083200a49a13eb48d0866e614199fc0a84f4073d8cb91",
+      "checklist": "sha256:b8cef8206d9dc68182d5332f8e90b4c2d3c394035381a159228f1b5c863dae9d",
+      "images": {
+        "clinical": "sha256:62fe880358987e4e511c29f11c46160484ff7a352bc3dbca818ecca0461d8981",
+        "consulting": "sha256:0a3d721be2daa615e60ad79f939d3407ce4758945e45c10f3b6353c6c06d1898",
+        "editorial": "sha256:cca12895d0d57da6e245f0fcf9aa4ab4d35d695b9794b622cfea52d6caad2284",
+        "midnight": "sha256:f896bde1335fd76741e71a0497539daa6f068c73717749237d81058479921ff1",
+        "neutral": "sha256:80388c09037f60d6a8688b8bfee7420e0f12758578688760fd58b633de67e96f",
+        "technical": "sha256:70f0a71d9c2673f0fb2ff1269dc663bf7ec532fff42e115b4ea9d0f3f23482fd"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Radar chart, no horizontal bars."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Radar chart, no horizontal bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Radar chart, no horizontal bars."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Radar chart, no horizontal bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:4ed534840e859e675eb083200a49a13eb48d0866e614199fc0a84f4073d8cb91",
+      "checklist": "sha256:b8cef8206d9dc68182d5332f8e90b4c2d3c394035381a159228f1b5c863dae9d",
+      "images": {
+        "clinical": "sha256:62fe880358987e4e511c29f11c46160484ff7a352bc3dbca818ecca0461d8981",
+        "consulting": "sha256:0a3d721be2daa615e60ad79f939d3407ce4758945e45c10f3b6353c6c06d1898",
+        "editorial": "sha256:cca12895d0d57da6e245f0fcf9aa4ab4d35d695b9794b622cfea52d6caad2284",
+        "midnight": "sha256:f896bde1335fd76741e71a0497539daa6f068c73717749237d81058479921ff1",
+        "neutral": "sha256:80388c09037f60d6a8688b8bfee7420e0f12758578688760fd58b633de67e96f",
+        "technical": "sha256:70f0a71d9c2673f0fb2ff1269dc663bf7ec532fff42e115b4ea9d0f3f23482fd"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Radar chart, no horizontal bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:4ed534840e859e675eb083200a49a13eb48d0866e614199fc0a84f4073d8cb91",
+      "checklist": "sha256:b8cef8206d9dc68182d5332f8e90b4c2d3c394035381a159228f1b5c863dae9d",
+      "images": {
+        "clinical": "sha256:62fe880358987e4e511c29f11c46160484ff7a352bc3dbca818ecca0461d8981",
+        "consulting": "sha256:0a3d721be2daa615e60ad79f939d3407ce4758945e45c10f3b6353c6c06d1898",
+        "editorial": "sha256:cca12895d0d57da6e245f0fcf9aa4ab4d35d695b9794b622cfea52d6caad2284",
+        "midnight": "sha256:f896bde1335fd76741e71a0497539daa6f068c73717749237d81058479921ff1",
+        "neutral": "sha256:80388c09037f60d6a8688b8bfee7420e0f12758578688760fd58b633de67e96f",
+        "technical": "sha256:70f0a71d9c2673f0fb2ff1269dc663bf7ec532fff42e115b4ea9d0f3f23482fd"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Radar chart, no horizontal bars."
+          }
+        }
+      }
+    }
+  ],
   "imageDiffs": {
     "clinical": {
       "judgedHash": "sha256:62fe880358987e4e511c29f11c46160484ff7a352bc3dbca818ecca0461d8981",

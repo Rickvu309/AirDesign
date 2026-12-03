@@ -1,0 +1,272 @@
+{
+  "block": "roadmap",
+  "definition": "sha256:fe0c5171376fe60e93dad4bffd8f9b45576dbc8d427ab05eb08ce2c15123c62f",
+  "checklist": "sha256:1bbd7738d761065adf6c69bb4b0e134ec53fb4c8b7fed24f3eb3a88497a61681",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:c4736ccce94193712f8c8b602772e2b212d5a82fd3c9cc4780ce90a9ae9797bd",
+    "consulting": "sha256:558fa6d4165f33243cce38ee0124f671f6b162f359e54ec4ce2fdbb84bfb454f",
+    "editorial": "sha256:9941a8e6ba4ca213b200641b95c6cdd991dd89c948d80a0868ce31271f3d3f2c",
+    "midnight": "sha256:c182973a9b0cdc9f7a6a52584cdaa287022ce934971c4d9b23edffa8c339e384",
+    "neutral": "sha256:de46295559ed233c0a16b9651e15a2c6923a0ff203b6d86a8d527bc8e8a1cd91",
+    "technical": "sha256:3f8a70bcdbfda01024bc0df5f3a039a09e80aa26401b7690d303353e397da8f7"
+  },
+  "answers": {
+    "clinical": {
+      "roadmap-common-time": {
+        "answer": "yes",
+        "evidence": "One shared left-to-right timeline header (\"Q1 2027\" through \"Q2\" 2028) spans above all four workstreams and the Milestones line, backed by vertical quarter gridlines."
+      },
+      "roadmap-workstream-membership": {
+        "answer": "yes",
+        "evidence": "Each initiative bar sits clearly inside one of four pale-gray shaded workstream bands separated by white horizontal dividers (\"Open new markets\" through \"Lower store costs\")."
+      },
+      "roadmap-parallel-work": {
+        "answer": "yes",
+        "evidence": "Overlapping work occupies dedicated subrows: \"Click and collect\" sits on a second subrow beneath \"Rebuild the app\" and \"Loyalty programme\", and \"Self-checkout\" sits below \"Energy retrofit\"."
+      },
+      "roadmap-milestone-timing": {
+        "answer": "yes",
+        "evidence": "Three dark circular milestone dots sit on a bottom \"Milestones\" line—distinct from the steel-blue bars—aligned vertically to the end of Pilot in Q2, late Q4 before Germany launch, and end of Q2 2028."
+      },
+      "roadmap-period-grouping": {
+        "answer": "n/a",
+        "evidence": "Only with broader periods above smaller periods: the timeline header has a single row of six quarter labels without a broader year row above them."
+      },
+      "roadmap-strategic-ux-scope": {
+        "answer": "n/a",
+        "evidence": "Only with a UX roadmap: this roadmap covers retail expansion and store operations (markets, online sales, delivery hubs, store energy and checkout), not UX strategy."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Workstream titles label each band on the left, initiative names sit inside each bar, quarters center over columns, and milestone labels sit right beneath each dot."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain business terms align across bars and milestones (e.g., \"Pilot in the Nordics\" / \"Pilot review\", \"Open in Germany\" / \"Board decides on Germany\" / \"First German store\")."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "All four workstream labels and \"Milestones\" on the left of the horizontal timeline bars are right-aligned to a crisp shared right edge."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bar text on soft sky-blue bars, dark slate workstream names on pale gray tracks, and dark quarter/milestone labels on white all exceed AA contrast."
+      }
+    },
+    "consulting": {
+      "roadmap-common-time": {
+        "answer": "yes",
+        "evidence": "All four tracks and the Milestones axis align vertically beneath a single left-to-right quarter header running from Q1 2027 to Q2 2028."
+      },
+      "roadmap-workstream-membership": {
+        "answer": "yes",
+        "evidence": "Every periwinkle bar is enclosed within one distinct neutral-gray workstream band separated by crisp white borders."
+      },
+      "roadmap-parallel-work": {
+        "answer": "yes",
+        "evidence": "Concurrent initiatives split onto second subrows inside \"Grow online sales\" (\"Click and collect\") and \"Lower store costs\" (\"Self-checkout\") so overlaps are unobstructed."
+      },
+      "roadmap-milestone-timing": {
+        "answer": "yes",
+        "evidence": "Circular black markers on the bottom \"Milestones\" track contrast clearly with duration bars and line up vertically with Q2 end, late Q4, and Q2 2028 end."
+      },
+      "roadmap-period-grouping": {
+        "answer": "n/a",
+        "evidence": "Only with broader periods above smaller periods: only one row of quarterly column headers is present, with no broader period row above."
+      },
+      "roadmap-strategic-ux-scope": {
+        "answer": "n/a",
+        "evidence": "Only with a UX roadmap: the exhibit charts retail market expansion and store operations rather than UX themes."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Left-side headings name each band, labels sit directly inside each bar, and milestone captions sit centered under their dots."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Simple operational language stays consistent between bars and milestone captions across the entire chart."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Workstream category labels beside the horizontal bar tracks share a clean vertical right edge flush with the Q1 2027 start line."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text inside pastel periwinkle bars, dark labels on light gray bands, and dark gray quarter headers on white all meet AA contrast."
+      }
+    },
+    "editorial": {
+      "roadmap-common-time": {
+        "answer": "yes",
+        "evidence": "A unified horizontal header (Q1 2027 to Q2 2028) and vertical column hairlines align all workstreams and milestones onto one shared time scale."
+      },
+      "roadmap-workstream-membership": {
+        "answer": "yes",
+        "evidence": "Beige-shaded track bands with cream dividers group every dusty-rose bar cleanly under its named workstream."
+      },
+      "roadmap-parallel-work": {
+        "answer": "yes",
+        "evidence": "Parallel initiatives in \"Grow online sales\" and \"Lower store costs\" expand onto two subrows so overlapping durations remain fully visible."
+      },
+      "roadmap-milestone-timing": {
+        "answer": "yes",
+        "evidence": "Three solid charcoal circular markers on the \"Milestones\" line read distinctly from the rectangular bars and align vertically to their exact trigger points."
+      },
+      "roadmap-period-grouping": {
+        "answer": "n/a",
+        "evidence": "Only with broader periods above smaller periods: the timeline header shows a single tier of six quarters with no parent period header."
+      },
+      "roadmap-strategic-ux-scope": {
+        "answer": "n/a",
+        "evidence": "Only with a UX roadmap: the workstreams represent business expansion, e-commerce, logistics, and store cost initiatives rather than UX work."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Row titles align on the left of each band, bar names sit inside the rose bars, and milestone descriptions sit directly beneath each dot."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent everyday phrasing ties bars and milestones together cleanly (\"Open in Germany\", \"Board decides on Germany\", \"First German store\")."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Every workstream label (\"Open new markets\" through \"Lower store costs\" and \"Milestones\") is right-aligned to a uniform right edge."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text inside muted sand-rose bars, dark workstream names on beige bands, and dark brown-gray quarter labels on warm cream all maintain high contrast."
+      }
+    },
+    "midnight": {
+      "roadmap-common-time": {
+        "answer": "yes",
+        "evidence": "Six quarter columns from Q1 2027 to Q2 2028 span left to right across the top with dark subtle gridlines linking all bands and milestones."
+      },
+      "roadmap-workstream-membership": {
+        "answer": "yes",
+        "evidence": "Dark slate track bands separated by crisp horizontal dividers unambiguously assign every slate-blue bar to its workstream."
+      },
+      "roadmap-parallel-work": {
+        "answer": "yes",
+        "evidence": "\"Click and collect\" and \"Self-checkout\" sit on second subrows below concurrent initiatives so overlapping spans never collide."
+      },
+      "roadmap-milestone-timing": {
+        "answer": "yes",
+        "evidence": "Bright white circular dots on the bottom \"Milestones\" axis stand apart from the blue bars and align vertically with Q2 end, late Q4, and Q2 2028 end."
+      },
+      "roadmap-period-grouping": {
+        "answer": "n/a",
+        "evidence": "Only with broader periods above smaller periods: only a single row of quarter headings appears above the chart."
+      },
+      "roadmap-strategic-ux-scope": {
+        "answer": "n/a",
+        "evidence": "Only with a UX roadmap: this is a retail market and operations roadmap rather than a UX roadmap."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "White workstream labels name each band, white initiative text sits inside each bar, and white milestone labels sit directly under their dots."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "All labels use consistent plain business English across bars and milestone callouts."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "All left-hand workstream labels and \"Milestones\" share an aligned right edge directly beside the Q1 2027 timeline start."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Crisp white text inside medium-dark slate-blue bars, white workstream labels on dark slate tracks, and light gray quarter headers on midnight navy all pass WCAG AA."
+      }
+    },
+    "neutral": {
+      "roadmap-common-time": {
+        "answer": "yes",
+        "evidence": "A single left-to-right timeline of six quarters aligns all four workstream rows and the bottom milestone line vertically."
+      },
+      "roadmap-workstream-membership": {
+        "answer": "yes",
+        "evidence": "Each light-gray band has clear top/bottom boundaries enclosing all bars belonging to that workstream."
+      },
+      "roadmap-parallel-work": {
+        "answer": "yes",
+        "evidence": "Overlapping bars in \"Grow online sales\" and \"Lower store costs\" occupy distinct second subrows so every overlap period is clear."
+      },
+      "roadmap-milestone-timing": {
+        "answer": "yes",
+        "evidence": "Three black circular milestone markers on the dedicated bottom line read separately from rectangular bars and match their target quarters."
+      },
+      "roadmap-period-grouping": {
+        "answer": "n/a",
+        "evidence": "Only with broader periods above smaller periods: the header consists solely of six quarter labels in one row."
+      },
+      "roadmap-strategic-ux-scope": {
+        "answer": "n/a",
+        "evidence": "Only with a UX roadmap: the chart plans European store expansion, online retail, logistics, and cost reductions rather than UX work."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Workstream titles anchor each track on the left, bar text sits directly within each bar, and milestone labels sit right under their markers."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain, uniform wording connects bars and milestones consistently across the slide."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Left-side workstream labels and \"Milestones\" are right-aligned to share a clean vertical right edge."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text inside soft periwinkle bars, dark labels on pale gray tracks, and dark headers on white all meet AA contrast."
+      }
+    },
+    "technical": {
+      "roadmap-common-time": {
+        "answer": "yes",
+        "evidence": "One left-to-right quarter axis (Q1 2027 to Q2 2028) with crisp vertical column hairlines runs uniformly across every workstream and the milestones track."
+      },
+      "roadmap-workstream-membership": {
+        "answer": "yes",
+        "evidence": "Light cool-gray track bands and white horizontal dividers clearly map each steel-blue bar to its named workstream."
+      },
+      "roadmap-parallel-work": {
+        "answer": "yes",
+        "evidence": "Simultaneous bars stack onto separate subrows in \"Grow online sales\" and \"Lower store costs\", keeping overlapping quarters unobstructed."
+      },
+      "roadmap-milestone-timing": {
+        "answer": "yes",
+        "evidence": "Dark navy circular dots on the \"Milestones\" line stand visually apart from horizontal bars and align vertically with their exact periods."
+      },
+      "roadmap-period-grouping": {
+        "answer": "n/a",
+        "evidence": "Only with broader periods above smaller periods: the timeline uses a single row of quarterly headers with no broader period row above."
+      },
+      "roadmap-strategic-ux-scope": {
+        "answer": "n/a",
+        "evidence": "Only with a UX roadmap: the roadmap covers market expansion, online sales, delivery hubs, and store operations rather than UX."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Every band title, bar label, column header, and milestone caption sits cleanly on or beside its target element."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain operational vocabulary stays consistent across workstreams, bars, and milestone names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The four workstream category labels and \"Milestones\" share an exact right-aligned edge beside the horizontal bar grid."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on cool steel-blue bars, dark navy workstream titles on cool gray bands, and dark slate quarter headers on pale ice-gray all clear WCAG AA."
+      }
+    }
+  }
+}

@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:3c7de1de4349c29dd6db703e0e67ea62135d9234e2dd018971cdfec746e5e138",
+    "consulting": "sha256:8a9b65f86b6f772e08b03e45a579aa0399e1dfd4f19744bf17181973a2eee77c",
+    "editorial": "sha256:319bdd89b14fb68e567b32bc4cdc6b62f7ca85bd86d8a46280c2d179932c6d96",
+    "midnight": "sha256:b0417a7a9f4414b52578ea4c22685736963b4fa50d32edac393d240e3b11c814",
+    "neutral": "sha256:5abe6ded3bde22482bb0448f4cc37ef586b2f693cf9a2f207898104c54b211f7",
+    "technical": "sha256:7e0aa5da65c91b04e967f4c07ef02e9c29733fabca4c290cb65f25e4227832c9"
+  },
   "answers": {
     "clinical": {
       "kanban-states": {
@@ -41,14 +49,6 @@
         "answer": "yes",
         "evidence": "Each bold header sits directly over its own column of cards, so it is clear what each names."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Headers use everyday words (To do, In review, Done) and there is no other exhibit text using different terms."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars in this board, so the rule does not apply."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black header text on pale grey-blue, and slate owner names on the light card fill, both read clearly."
@@ -76,6 +76,14 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "Bold white text on a deep blue fill is high contrast."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Four columns (To do, In progress: 2 of 3, In review, Done) of grey task cards with owner names and a Blocked tag; cards are not horizontal bars with labels."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Column heads To do, In progress: 2 of 3, In review, Done and the solid blue Blocked tag on Lease the delivery vans are plain words, and no card text uses a rival term for them."
       }
     },
     "consulting": {
@@ -111,14 +119,6 @@
         "answer": "yes",
         "evidence": "Column headers sit on grey bars directly above their cards, so each clearly names its column."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain workflow words are used and no second exhibit text competes with them."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars are present, so it is not applicable."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black header text on light grey and mid-grey owner names on the grey card both look comfortably readable."
@@ -146,6 +146,14 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "White bold text on a saturated blue fill has strong contrast."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Kanban cards in four bordered columns with a bright blue Blocked tag; no horizontal bar chart."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "On the grey-card board the bright blue Blocked chip next to Jonas and the four column titles use everyday status words; the 2 of 3 count reads as plain progress on the middle column."
       }
     },
     "editorial": {
@@ -181,14 +189,6 @@
         "answer": "yes",
         "evidence": "Each beige header bar names the column of cards beneath it."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Simple everyday terms, with no competing exhibit wording."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars here."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark brown-black headers on beige, and brown-grey owner names on the beige card, remain readable."
@@ -216,6 +216,14 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "White text on a dark rust-orange fill reads cleanly."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Beige kanban cards in four columns with a terracotta Blocked tag; no bars with category labels."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The rust Blocked tag beside Jonas and the beige column headers (To do, In progress: 2 of 3, In review, Done) name states in plain terms with no jargon synonym on the cards."
       }
     },
     "midnight": {
@@ -243,21 +251,9 @@
         "answer": "yes",
         "evidence": "Four columns with at most two cards each."
       },
-      "kanban-not-roadmap": {
-        "answer": "yes",
-        "evidence": "No dates or horizons; it shows where each task stands now."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "White header text on the slightly lighter navy bar clearly names each column."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Common words (To do, In review, Done) and no differing exhibit text."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars are drawn."
       },
       "label-contrast": {
         "answer": "yes",
@@ -286,6 +282,18 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "Dark navy text on a light periwinkle pill has strong contrast."
+      },
+      "kanban-not-roadmap": {
+        "answer": "yes",
+        "evidence": "Four status columns (To do, In progress: 2 of 3, In review, Done) hold cards with owners (Lea, Ana, Jonas) and a 'Blocked' tag on 'Lease the delivery vans'; there are no dates or time horizons, so it shows current work state."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark rounded cards in four columns with a light-blue Blocked pill; no horizontal bars."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Dark rounded cards under To do, In progress: 2 of 3, In review and Done, with a light blue pill reading Blocked; each state is a plain word matching its card use."
       }
     },
     "neutral": {
@@ -325,10 +333,6 @@
         "answer": "yes",
         "evidence": "Plain terms only, with no other wording to conflict."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no bars on this slide."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black headers on light grey and mid-grey owner names on pale grey cards are clear."
@@ -356,6 +360,10 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "White text on a medium-dark blue pill reads well."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Light grey rounded cards in four columns with a blue Blocked pill; no horizontal bars beside labels."
       }
     },
     "technical": {
@@ -395,10 +403,6 @@
         "answer": "yes",
         "evidence": "Ordinary workflow terms, with nothing else in the exhibit to contradict them."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars are drawn."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy text on very pale blue-grey, and slate owner names, have solid contrast."
@@ -426,59 +430,11 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "Bold white text on a deep blue fill is high contrast."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Pale blue kanban cards in four columns with a navy Blocked tag; no horizontal bars."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:3c7de1de4349c29dd6db703e0e67ea62135d9234e2dd018971cdfec746e5e138",
-    "consulting": "sha256:8a9b65f86b6f772e08b03e45a579aa0399e1dfd4f19744bf17181973a2eee77c",
-    "editorial": "sha256:319bdd89b14fb68e567b32bc4cdc6b62f7ca85bd86d8a46280c2d179932c6d96",
-    "midnight": "sha256:b0417a7a9f4414b52578ea4c22685736963b4fa50d32edac393d240e3b11c814",
-    "neutral": "sha256:5abe6ded3bde22482bb0448f4cc37ef586b2f693cf9a2f207898104c54b211f7",
-    "technical": "sha256:7e0aa5da65c91b04e967f4c07ef02e9c29733fabca4c290cb65f25e4227832c9"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:3c7de1de4349c29dd6db703e0e67ea62135d9234e2dd018971cdfec746e5e138",
-      "freshHash": "sha256:3c7de1de4349c29dd6db703e0e67ea62135d9234e2dd018971cdfec746e5e138",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:8a9b65f86b6f772e08b03e45a579aa0399e1dfd4f19744bf17181973a2eee77c",
-      "freshHash": "sha256:8a9b65f86b6f772e08b03e45a579aa0399e1dfd4f19744bf17181973a2eee77c",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:319bdd89b14fb68e567b32bc4cdc6b62f7ca85bd86d8a46280c2d179932c6d96",
-      "freshHash": "sha256:319bdd89b14fb68e567b32bc4cdc6b62f7ca85bd86d8a46280c2d179932c6d96",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:b0417a7a9f4414b52578ea4c22685736963b4fa50d32edac393d240e3b11c814",
-      "freshHash": "sha256:b0417a7a9f4414b52578ea4c22685736963b4fa50d32edac393d240e3b11c814",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:5abe6ded3bde22482bb0448f4cc37ef586b2f693cf9a2f207898104c54b211f7",
-      "freshHash": "sha256:5abe6ded3bde22482bb0448f4cc37ef586b2f693cf9a2f207898104c54b211f7",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:7e0aa5da65c91b04e967f4c07ef02e9c29733fabca4c290cb65f25e4227832c9",
-      "freshHash": "sha256:7e0aa5da65c91b04e967f4c07ef02e9c29733fabca4c290cb65f25e4227832c9",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -644,6 +600,169 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:1ffb87f7bf4b67f5ce94758040b605ac25a2035ed3e81c6bd3f8ff7e14e5c8ea",
+      "checklist": "sha256:5502652566875470e36a52d4953a65c273c4742264d04a07bc1f08ea16ba9e6b",
+      "images": {
+        "clinical": "sha256:3c7de1de4349c29dd6db703e0e67ea62135d9234e2dd018971cdfec746e5e138",
+        "consulting": "sha256:8a9b65f86b6f772e08b03e45a579aa0399e1dfd4f19744bf17181973a2eee77c",
+        "editorial": "sha256:319bdd89b14fb68e567b32bc4cdc6b62f7ca85bd86d8a46280c2d179932c6d96",
+        "midnight": "sha256:b0417a7a9f4414b52578ea4c22685736963b4fa50d32edac393d240e3b11c814",
+        "neutral": "sha256:5abe6ded3bde22482bb0448f4cc37ef586b2f693cf9a2f207898104c54b211f7",
+        "technical": "sha256:7e0aa5da65c91b04e967f4c07ef02e9c29733fabca4c290cb65f25e4227832c9"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "kanban-not-roadmap": {
+            "answer": "yes",
+            "evidence": "No dates or horizons; it shows where each task stands now."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
+          "rule": "kanban-not-roadmap",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["gpt-6.2-sol", "hy4-flash-free"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:1ffb87f7bf4b67f5ce94758040b605ac25a2035ed3e81c6bd3f8ff7e14e5c8ea",
+      "checklist": "sha256:5502652566875470e36a52d4953a65c273c4742264d04a07bc1f08ea16ba9e6b",
+      "images": {
+        "clinical": "sha256:3c7de1de4349c29dd6db703e0e67ea62135d9234e2dd018971cdfec746e5e138",
+        "consulting": "sha256:8a9b65f86b6f772e08b03e45a579aa0399e1dfd4f19744bf17181973a2eee77c",
+        "editorial": "sha256:319bdd89b14fb68e567b32bc4cdc6b62f7ca85bd86d8a46280c2d179932c6d96",
+        "midnight": "sha256:b0417a7a9f4414b52578ea4c22685736963b4fa50d32edac393d240e3b11c814",
+        "neutral": "sha256:5abe6ded3bde22482bb0448f4cc37ef586b2f693cf9a2f207898104c54b211f7",
+        "technical": "sha256:7e0aa5da65c91b04e967f4c07ef02e9c29733fabca4c290cb65f25e4227832c9"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars in this board, so the rule does not apply."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars are present, so it is not applicable."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars here."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars are drawn."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no bars on this slide."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars are drawn."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:1ffb87f7bf4b67f5ce94758040b605ac25a2035ed3e81c6bd3f8ff7e14e5c8ea",
+      "checklist": "sha256:5502652566875470e36a52d4953a65c273c4742264d04a07bc1f08ea16ba9e6b",
+      "images": {
+        "clinical": "sha256:3c7de1de4349c29dd6db703e0e67ea62135d9234e2dd018971cdfec746e5e138",
+        "consulting": "sha256:8a9b65f86b6f772e08b03e45a579aa0399e1dfd4f19744bf17181973a2eee77c",
+        "editorial": "sha256:319bdd89b14fb68e567b32bc4cdc6b62f7ca85bd86d8a46280c2d179932c6d96",
+        "midnight": "sha256:b0417a7a9f4414b52578ea4c22685736963b4fa50d32edac393d240e3b11c814",
+        "neutral": "sha256:5abe6ded3bde22482bb0448f4cc37ef586b2f693cf9a2f207898104c54b211f7",
+        "technical": "sha256:7e0aa5da65c91b04e967f4c07ef02e9c29733fabca4c290cb65f25e4227832c9"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Headers use everyday words (To do, In review, Done) and there is no other exhibit text using different terms."
+          }
+        },
+        "consulting": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain workflow words are used and no second exhibit text competes with them."
+          }
+        },
+        "editorial": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Simple everyday terms, with no competing exhibit wording."
+          }
+        },
+        "midnight": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Common words (To do, In review, Done) and no differing exhibit text."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:3c7de1de4349c29dd6db703e0e67ea62135d9234e2dd018971cdfec746e5e138",
+      "freshHash": "sha256:3c7de1de4349c29dd6db703e0e67ea62135d9234e2dd018971cdfec746e5e138",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:8a9b65f86b6f772e08b03e45a579aa0399e1dfd4f19744bf17181973a2eee77c",
+      "freshHash": "sha256:8a9b65f86b6f772e08b03e45a579aa0399e1dfd4f19744bf17181973a2eee77c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:319bdd89b14fb68e567b32bc4cdc6b62f7ca85bd86d8a46280c2d179932c6d96",
+      "freshHash": "sha256:319bdd89b14fb68e567b32bc4cdc6b62f7ca85bd86d8a46280c2d179932c6d96",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:b0417a7a9f4414b52578ea4c22685736963b4fa50d32edac393d240e3b11c814",
+      "freshHash": "sha256:b0417a7a9f4414b52578ea4c22685736963b4fa50d32edac393d240e3b11c814",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:5abe6ded3bde22482bb0448f4cc37ef586b2f693cf9a2f207898104c54b211f7",
+      "freshHash": "sha256:5abe6ded3bde22482bb0448f4cc37ef586b2f693cf9a2f207898104c54b211f7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:7e0aa5da65c91b04e967f4c07ef02e9c29733fabca4c290cb65f25e4227832c9",
+      "freshHash": "sha256:7e0aa5da65c91b04e967f4c07ef02e9c29733fabca4c290cb65f25e4227832c9",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

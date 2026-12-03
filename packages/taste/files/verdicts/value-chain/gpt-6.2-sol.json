@@ -6,7 +6,15 @@
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:378082e0d167cb893950591f5f30bfe0a768fbd78a24bf696e53d7191a33ff10",
+    "consulting": "sha256:55a7235296ed99b6201797f288f2c6f71ffb5596eb24ccda51b56e4c79ca9def",
+    "editorial": "sha256:5d5765f83292184720f4a4f86eecbbae12f76d2502cf6b9b53fdfbad6d9a024f",
+    "midnight": "sha256:f60940ba595fada244b1d585f02de917effb5b872a0c0d352c4ddc8ab356ccd3",
+    "neutral": "sha256:cd3bb745c09e525fd7102d950849ec80b60af96be16e2b008532708173f84866",
+    "technical": "sha256:c3e91a3930b56e7c6f1fe32898f8566d43792599c4dd4fd01127d8aea487627d"
+  },
   "answers": {
     "clinical": {
       "vc-input-to-end-user": {
@@ -73,13 +81,13 @@
         "answer": "yes",
         "evidence": "Each bullet ends on a word such as farms, brokers or households without a trailing separator."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Plain dots mark the bullets and no icons lead them."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark list text is on a near-white slide."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Under the powder-blue Growing chevron, the smallholder and estate rows use identical dark round bullets, as do the other stages."
       }
     },
     "consulting": {
@@ -147,13 +155,13 @@
         "answer": "yes",
         "evidence": "The descriptions have no trailing commas, semicolons or conjunctions."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "All markers are plain bullets and there are no item icons."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "The stage bullets are dark text on white."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Both the 6% Exporting list and the 60% Retailing list use the same small navy dot beneath their differently colored chevrons."
       }
     },
     "editorial": {
@@ -221,13 +229,13 @@
         "answer": "yes",
         "evidence": "Even when an item wraps, it ends without a trailing conjunction, comma or semicolon."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "The entries use standard dots with no icons."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "The list text is near-black on the warm off-white background."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The black dot for the wrapped Commercial roasters item matches the one for the single-line Specialists item under the peach Roasting step."
       }
     },
     "midnight": {
@@ -295,13 +303,13 @@
         "answer": "yes",
         "evidence": "The examples end on full words without trailing separators or conjunctions."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "The list markers are ordinary dots and no item icons appear."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "The near-white examples contrast with the deep navy background."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The white bullets under the bright blue Retailing chevron match the bullets under muted Growing, including the one marking the wrapped family-farm line."
       }
     },
     "neutral": {
@@ -365,17 +373,13 @@
         "answer": "yes",
         "evidence": "A stage label and bold share line introduce the examples beneath each chevron."
       },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "The bullet text ends without a trailing conjunction or separator."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "The eight bullets have dot markers and no item icons."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "The examples use very dark text against white."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The broker and co-op rows under Exporting have matching black round bullets on white, repeated in the adjacent Roasting list."
       }
     },
     "technical": {
@@ -443,66 +447,14 @@
         "answer": "yes",
         "evidence": "All bullet items end on their final words with no trailing separators or conjunctions."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "There are standard bullet dots and no icons on the examples."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Navy bullet text appears against the very pale blue-gray slide background."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The wrapped Smallholders item and the Estates item each start with one tiny navy dot, the same marker seen beneath the dark-blue Retailing step."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:378082e0d167cb893950591f5f30bfe0a768fbd78a24bf696e53d7191a33ff10",
-    "consulting": "sha256:55a7235296ed99b6201797f288f2c6f71ffb5596eb24ccda51b56e4c79ca9def",
-    "editorial": "sha256:5d5765f83292184720f4a4f86eecbbae12f76d2502cf6b9b53fdfbad6d9a024f",
-    "midnight": "sha256:f60940ba595fada244b1d585f02de917effb5b872a0c0d352c4ddc8ab356ccd3",
-    "neutral": "sha256:cd3bb745c09e525fd7102d950849ec80b60af96be16e2b008532708173f84866",
-    "technical": "sha256:c3e91a3930b56e7c6f1fe32898f8566d43792599c4dd4fd01127d8aea487627d"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:378082e0d167cb893950591f5f30bfe0a768fbd78a24bf696e53d7191a33ff10",
-      "freshHash": "sha256:378082e0d167cb893950591f5f30bfe0a768fbd78a24bf696e53d7191a33ff10",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:55a7235296ed99b6201797f288f2c6f71ffb5596eb24ccda51b56e4c79ca9def",
-      "freshHash": "sha256:55a7235296ed99b6201797f288f2c6f71ffb5596eb24ccda51b56e4c79ca9def",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:5d5765f83292184720f4a4f86eecbbae12f76d2502cf6b9b53fdfbad6d9a024f",
-      "freshHash": "sha256:5d5765f83292184720f4a4f86eecbbae12f76d2502cf6b9b53fdfbad6d9a024f",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:f60940ba595fada244b1d585f02de917effb5b872a0c0d352c4ddc8ab356ccd3",
-      "freshHash": "sha256:f60940ba595fada244b1d585f02de917effb5b872a0c0d352c4ddc8ab356ccd3",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:cd3bb745c09e525fd7102d950849ec80b60af96be16e2b008532708173f84866",
-      "freshHash": "sha256:cd3bb745c09e525fd7102d950849ec80b60af96be16e2b008532708173f84866",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:c3e91a3930b56e7c6f1fe32898f8566d43792599c4dd4fd01127d8aea487627d",
-      "freshHash": "sha256:c3e91a3930b56e7c6f1fe32898f8566d43792599c4dd4fd01127d8aea487627d",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -644,6 +596,130 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:57df29d10a22d32780a740de761a547bfe8684f0154f885722cd91510fdf7e93",
+      "checklist": "sha256:46d5e91be46ab1c557e1be59d479e0b3c2a8eb1ef2ee7c36d3f3b5df6d8276da",
+      "images": {
+        "clinical": "sha256:378082e0d167cb893950591f5f30bfe0a768fbd78a24bf696e53d7191a33ff10",
+        "consulting": "sha256:55a7235296ed99b6201797f288f2c6f71ffb5596eb24ccda51b56e4c79ca9def",
+        "editorial": "sha256:5d5765f83292184720f4a4f86eecbbae12f76d2502cf6b9b53fdfbad6d9a024f",
+        "midnight": "sha256:f60940ba595fada244b1d585f02de917effb5b872a0c0d352c4ddc8ab356ccd3",
+        "neutral": "sha256:cd3bb745c09e525fd7102d950849ec80b60af96be16e2b008532708173f84866",
+        "technical": "sha256:c3e91a3930b56e7c6f1fe32898f8566d43792599c4dd4fd01127d8aea487627d"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Plain dots mark the bullets and no icons lead them."
+          }
+        },
+        "consulting": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "All markers are plain bullets and there are no item icons."
+          }
+        },
+        "editorial": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "The entries use standard dots with no icons."
+          }
+        },
+        "midnight": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "The list markers are ordinary dots and no item icons appear."
+          }
+        },
+        "neutral": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "The eight bullets have dot markers and no item icons."
+          }
+        },
+        "technical": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "There are standard bullet dots and no icons on the examples."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:57df29d10a22d32780a740de761a547bfe8684f0154f885722cd91510fdf7e93",
+      "checklist": "sha256:46d5e91be46ab1c557e1be59d479e0b3c2a8eb1ef2ee7c36d3f3b5df6d8276da",
+      "images": {
+        "clinical": "sha256:378082e0d167cb893950591f5f30bfe0a768fbd78a24bf696e53d7191a33ff10",
+        "consulting": "sha256:55a7235296ed99b6201797f288f2c6f71ffb5596eb24ccda51b56e4c79ca9def",
+        "editorial": "sha256:5d5765f83292184720f4a4f86eecbbae12f76d2502cf6b9b53fdfbad6d9a024f",
+        "midnight": "sha256:f60940ba595fada244b1d585f02de917effb5b872a0c0d352c4ddc8ab356ccd3",
+        "neutral": "sha256:cd3bb745c09e525fd7102d950849ec80b60af96be16e2b008532708173f84866",
+        "technical": "sha256:c3e91a3930b56e7c6f1fe32898f8566d43792599c4dd4fd01127d8aea487627d"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "neutral": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "The bullet text ends without a trailing conjunction or separator."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "neutral",
+          "rule": "list-item-terminators",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:378082e0d167cb893950591f5f30bfe0a768fbd78a24bf696e53d7191a33ff10",
+      "freshHash": "sha256:378082e0d167cb893950591f5f30bfe0a768fbd78a24bf696e53d7191a33ff10",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:55a7235296ed99b6201797f288f2c6f71ffb5596eb24ccda51b56e4c79ca9def",
+      "freshHash": "sha256:55a7235296ed99b6201797f288f2c6f71ffb5596eb24ccda51b56e4c79ca9def",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:5d5765f83292184720f4a4f86eecbbae12f76d2502cf6b9b53fdfbad6d9a024f",
+      "freshHash": "sha256:5d5765f83292184720f4a4f86eecbbae12f76d2502cf6b9b53fdfbad6d9a024f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:f60940ba595fada244b1d585f02de917effb5b872a0c0d352c4ddc8ab356ccd3",
+      "freshHash": "sha256:f60940ba595fada244b1d585f02de917effb5b872a0c0d352c4ddc8ab356ccd3",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:cd3bb745c09e525fd7102d950849ec80b60af96be16e2b008532708173f84866",
+      "freshHash": "sha256:cd3bb745c09e525fd7102d950849ec80b60af96be16e2b008532708173f84866",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:c3e91a3930b56e7c6f1fe32898f8566d43792599c4dd4fd01127d8aea487627d",
+      "freshHash": "sha256:c3e91a3930b56e7c6f1fe32898f8566d43792599c4dd4fd01127d8aea487627d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

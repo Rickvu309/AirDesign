@@ -7,7 +7,15 @@
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:8b65e03ee1320fc3ad9d5da1d06ffca90f83d8f37c58a46db153ad8f63b9bfd1",
+    "consulting": "sha256:379011f1366e51aff0df1c1f076c8c041af10c1f7e68dc235157e03c2af18515",
+    "editorial": "sha256:76b9a84bdab0c2ee8dbfb5714d7b910866ac574e60c2667eac993b26d7050e29",
+    "midnight": "sha256:efdbe0aeafcd1378f46c4870357d49823123ae164eb70841a483e80e14c4c000",
+    "neutral": "sha256:aed58c98dd42d980f5709dbe0e8fdbf02a20a17d2093b009380883e1a00f24aa",
+    "technical": "sha256:254782b0aaba887b23a9a5acce1eaaa3bea936325fa206b78581e1fd765c1d25"
+  },
   "answers": {
     "clinical": {
       "process-step-count": {
@@ -30,10 +38,6 @@
         "answer": "yes",
         "evidence": "Run tests is saturated blue, completed steps share pale blue, and pending steps retain dark text."
       },
-      "process-link-key": {
-        "answer": "n/a",
-        "evidence": "One chevron style carries every join."
-      },
       "process-shared-row": {
         "answer": "yes",
         "evidence": "The five equal-height chevrons share top and bottom edges and point into the next position."
@@ -41,6 +45,10 @@
       "process-detail-column": {
         "answer": "yes",
         "evidence": "Match bottle IDs to sites stays in the column under Log samples, as the other details do under their steps."
+      },
+      "process-link-key": {
+        "answer": "yes",
+        "evidence": "The joins are identical white V-shaped gaps between the powder-blue, deep-blue and pale process steps. No additional arrow or line treatment connects steps."
       }
     },
     "consulting": {
@@ -63,10 +71,6 @@
       "process-current-step": {
         "answer": "yes",
         "evidence": "Vivid blue singles out Run tests, lavender marks the two earlier steps, and the light-gray steps have dark labels."
-      },
-      "process-link-key": {
-        "answer": "n/a",
-        "evidence": "The spaces between steps repeat the same directional shape."
       },
       "process-shared-row": {
         "answer": "yes",
@@ -98,10 +102,6 @@
         "answer": "yes",
         "evidence": "Rust highlights Run tests, muted terracotta marks earlier steps, and the beige pending steps carry dark labels."
       },
-      "process-link-key": {
-        "answer": "n/a",
-        "evidence": "Every transition uses the same chevron tip and notch."
-      },
       "process-shared-row": {
         "answer": "yes",
         "evidence": "All five steps have the same top and bottom alignment and point to the next slot."
@@ -109,6 +109,10 @@
       "process-detail-column": {
         "answer": "yes",
         "evidence": "Measure lead and copper remains below Run tests and clear of the adjacent Verify results column."
+      },
+      "process-link-key": {
+        "answer": "yes",
+        "evidence": "The colored steps from peach Collect samples to beige Release report all point right with the same tip shape and matching cream gaps."
       }
     },
     "midnight": {
@@ -132,10 +136,6 @@
         "answer": "yes",
         "evidence": "Bright blue singles out Run tests, the earlier steps use medium blue, and the dark pending steps retain white lettering."
       },
-      "process-link-key": {
-        "answer": "n/a",
-        "evidence": "The gaps all use one repeated chevron connection."
-      },
       "process-shared-row": {
         "answer": "yes",
         "evidence": "The chevrons have one height and form a single row of tips aimed into the next notch."
@@ -143,6 +143,10 @@
       "process-detail-column": {
         "answer": "yes",
         "evidence": "The wrapped site leads line remains in the Release report column, and the other captions stay below their own steps."
+      },
+      "process-link-key": {
+        "answer": "yes",
+        "evidence": "The bright blue Run tests step and its muted neighbors meet through matching navy V-shaped gaps. Direction comes from the repeated right-facing points."
       }
     },
     "neutral": {
@@ -166,10 +170,6 @@
         "answer": "yes",
         "evidence": "Royal blue emphasizes Run tests, periwinkle marks the preceding steps, and pending labels stay dark on light gray."
       },
-      "process-link-key": {
-        "answer": "n/a",
-        "evidence": "There is one repeated connector shape between the steps."
-      },
       "process-shared-row": {
         "answer": "yes",
         "evidence": "The five chevrons share the same height and horizontal alignment, with each pointing toward its neighbor."
@@ -177,6 +177,10 @@
       "process-detail-column": {
         "answer": "yes",
         "evidence": "Draw water at each outlet and the four other explanations stay within their respective step columns."
+      },
+      "process-link-key": {
+        "answer": "yes",
+        "evidence": "Each gap follows the right-pointing chevron shape, including the one from light gray Verify results to light gray Release report. The colors belong to the step fills."
       }
     },
     "technical": {
@@ -200,10 +204,6 @@
         "answer": "yes",
         "evidence": "Dark blue distinguishes Run tests, slate blue marks completed steps, and dark text keeps both pending steps legible."
       },
-      "process-link-key": {
-        "answer": "n/a",
-        "evidence": "The links are all implied by the same chevron profile."
-      },
       "process-shared-row": {
         "answer": "yes",
         "evidence": "All five step shapes line up at the same height and aim toward the following step."
@@ -211,17 +211,89 @@
       "process-detail-column": {
         "answer": "yes",
         "evidence": "Even the wrapped Measure lead and copper detail remains inside the width beneath Run tests."
+      },
+      "process-link-key": {
+        "answer": "yes",
+        "evidence": "All five steps in the pale blue row use the same right-facing tips, with no separate line or arrow between the sampler, test and reporting stages."
       }
     }
   },
-  "images": {
-    "clinical": "sha256:8b65e03ee1320fc3ad9d5da1d06ffca90f83d8f37c58a46db153ad8f63b9bfd1",
-    "consulting": "sha256:379011f1366e51aff0df1c1f076c8c041af10c1f7e68dc235157e03c2af18515",
-    "editorial": "sha256:76b9a84bdab0c2ee8dbfb5714d7b910866ac574e60c2667eac993b26d7050e29",
-    "midnight": "sha256:efdbe0aeafcd1378f46c4870357d49823123ae164eb70841a483e80e14c4c000",
-    "neutral": "sha256:aed58c98dd42d980f5709dbe0e8fdbf02a20a17d2093b009380883e1a00f24aa",
-    "technical": "sha256:254782b0aaba887b23a9a5acce1eaaa3bea936325fa206b78581e1fd765c1d25"
-  },
+  "history": [
+    {
+      "definition": "sha256:8e234d074cafd86f6db74b07b06007bced4eeb745d657ca175f37a2d93c0d5ae",
+      "checklist": "sha256:f546140ffd5e6f85ed31a69faf54023feee043515444b90cfd7b0a4b1b5cc78a",
+      "images": {
+        "clinical": "sha256:8b65e03ee1320fc3ad9d5da1d06ffca90f83d8f37c58a46db153ad8f63b9bfd1",
+        "consulting": "sha256:379011f1366e51aff0df1c1f076c8c041af10c1f7e68dc235157e03c2af18515",
+        "editorial": "sha256:76b9a84bdab0c2ee8dbfb5714d7b910866ac574e60c2667eac993b26d7050e29",
+        "midnight": "sha256:efdbe0aeafcd1378f46c4870357d49823123ae164eb70841a483e80e14c4c000",
+        "neutral": "sha256:aed58c98dd42d980f5709dbe0e8fdbf02a20a17d2093b009380883e1a00f24aa",
+        "technical": "sha256:254782b0aaba887b23a9a5acce1eaaa3bea936325fa206b78581e1fd765c1d25"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "process-link-key": {
+            "answer": "n/a",
+            "evidence": "One chevron style carries every join."
+          }
+        },
+        "editorial": {
+          "process-link-key": {
+            "answer": "n/a",
+            "evidence": "Every transition uses the same chevron tip and notch."
+          }
+        },
+        "midnight": {
+          "process-link-key": {
+            "answer": "n/a",
+            "evidence": "The gaps all use one repeated chevron connection."
+          }
+        },
+        "neutral": {
+          "process-link-key": {
+            "answer": "n/a",
+            "evidence": "There is one repeated connector shape between the steps."
+          }
+        },
+        "technical": {
+          "process-link-key": {
+            "answer": "n/a",
+            "evidence": "The links are all implied by the same chevron profile."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:8e234d074cafd86f6db74b07b06007bced4eeb745d657ca175f37a2d93c0d5ae",
+      "checklist": "sha256:f546140ffd5e6f85ed31a69faf54023feee043515444b90cfd7b0a4b1b5cc78a",
+      "images": {
+        "clinical": "sha256:8b65e03ee1320fc3ad9d5da1d06ffca90f83d8f37c58a46db153ad8f63b9bfd1",
+        "consulting": "sha256:379011f1366e51aff0df1c1f076c8c041af10c1f7e68dc235157e03c2af18515",
+        "editorial": "sha256:76b9a84bdab0c2ee8dbfb5714d7b910866ac574e60c2667eac993b26d7050e29",
+        "midnight": "sha256:efdbe0aeafcd1378f46c4870357d49823123ae164eb70841a483e80e14c4c000",
+        "neutral": "sha256:aed58c98dd42d980f5709dbe0e8fdbf02a20a17d2093b009380883e1a00f24aa",
+        "technical": "sha256:254782b0aaba887b23a9a5acce1eaaa3bea936325fa206b78581e1fd765c1d25"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "process-link-key": {
+            "answer": "n/a",
+            "evidence": "The spaces between steps repeat the same directional shape."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "process-link-key",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    }
+  ],
   "imageDiffs": {
     "clinical": {
       "judgedHash": "sha256:8b65e03ee1320fc3ad9d5da1d06ffca90f83d8f37c58a46db153ad8f63b9bfd1",

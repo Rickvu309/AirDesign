@@ -1,0 +1,49 @@
+{
+  "block": "critical-path",
+  "definition": "sha256:1130abafae496d2f33686c33edc77b3d25b2f08a764799150ba36760d605cad2",
+  "checklist": "sha256:54c9136c0931b7cf5b00225a3a63262a8a406620faf4b30e7a66df7fe9bcc4fb",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:f328e0dd754076df656882911072e5f45d7bf04d6e76b3bef6928aecbc458250",
+    "editorial": "sha256:db58030217e5f10aac22c3735f65d406748729f40abf5551a9f5ee76182906a4",
+    "midnight": "sha256:71c8617acb701a76625386fbe80a70041bbcb152cd773a7d65f556ea8076f94b",
+    "neutral": "sha256:09dc36deffbbef65cc1966399860e5c2f1881a4379d8cda98b8fff798b223430",
+    "technical": "sha256:6a3dc691c4b928a2670d538b9589bc1899be38f0b65d61b4a7e6ece5d2945591"
+  },
+  "answers": {
+    "clinical": {
+      "critical-path-schedule-basis": {
+        "answer": "yes",
+        "evidence": "Below the light-blue path, the right-hand note reads 'From start · Working days (Mon–Fri)'. The highlighted 4-, 8-, 7- and 5-day tasks sum to the 24-day finish."
+      }
+    },
+    "editorial": {
+      "critical-path-schedule-basis": {
+        "answer": "yes",
+        "evidence": "The rust-highlighted switchgear route leads to '24 days', and the bottom-right note on the cream canvas defines those as Monday-to-Friday working days counted from start."
+      }
+    },
+    "midnight": {
+      "critical-path-schedule-basis": {
+        "answer": "yes",
+        "evidence": "The white footer on navy specifies 'From start · Working days (Mon–Fri)'. The blue switchgear path feeds directly into the 5-day Commission plant box."
+      }
+    },
+    "neutral": {
+      "critical-path-schedule-basis": {
+        "answer": "yes",
+        "evidence": "The footer on the white slide sets one Monday-to-Friday calendar. The grey training and safety branch and blue switchgear branch show only task durations before they join."
+      }
+    },
+    "technical": {
+      "critical-path-schedule-basis": {
+        "answer": "yes",
+        "evidence": "The slate-blue diagram places 'From start · Working days (Mon–Fri)' directly below the Finish side, where the pale finish card gives 24 days."
+      }
+    }
+  }
+}

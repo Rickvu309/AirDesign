@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:2278eb5f488abd188222c2752da5e64ec5415ad24cceaba737fab5103b237891",
+    "consulting": "sha256:d92254bf60af57f11394d7c37082f4fa5f73c8273881cc4eb6c5104474b37e6e",
+    "editorial": "sha256:b86fbaa93e1e5fe8ffb6a75913c7995bacfe942dea1c944ddad5fff223bed318",
+    "midnight": "sha256:d5fad49d1b31b49b52b03e8730e59e433e724515bee93c9a074b04738d938e8b",
+    "neutral": "sha256:5dcb3f954d9d521bb4389b840296c4f02d50a3feae4e7d997d0ce1824d829095",
+    "technical": "sha256:148ad240580f4eb500f90c81c0f61aa3a66906736c9bc6064a5a90b3e359c851"
+  },
   "answers": {
     "clinical": {
       "gap-analysis-01": {
@@ -41,10 +49,6 @@
         "answer": "yes",
         "evidence": "All depot labels and tick numbers are horizontal"
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Longest category is 'Central', already short"
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Harbor, North, Central and East labels end at the same right edge next to the axis"
@@ -60,10 +64,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "Bars carry only values, so the Current and Target key is needed to name the two series"
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacked bars"
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -92,6 +92,14 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title on white, subtitle slate at 6.4:1"
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Depot category names are single short words (Harbor, North, Central, East); none is long."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The Current/Target key labels paired side-by-side bars per depot, which are clustered rather than stacked."
       }
     },
     "consulting": {
@@ -127,10 +135,6 @@
         "answer": "yes",
         "evidence": "All labels horizontal"
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names"
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The four depot names end at one right edge"
@@ -146,10 +150,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "Bars show values only, so the key names Current and Target"
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacks"
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -178,6 +178,14 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black navy title and grey subtitle at 5.8:1"
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Categories Harbor, North, Central, East are each one short word, so no long name needs shortening."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "Current and Target appear as separate paired bars for each depot, not as stacked segments."
       }
     },
     "editorial": {
@@ -213,10 +221,6 @@
         "answer": "yes",
         "evidence": "All labels horizontal"
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names"
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Depot names share a right edge"
@@ -232,10 +236,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "Bars carry only values, so a key naming Current and Target is needed"
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacks"
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -264,6 +264,14 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title and warm grey subtitle at 6.0:1 on cream"
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "Terracotta Current and grey Target bars are paired per depot, not stacked, so the key has no stack to follow."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the depot labels are Harbor, North, Central and East, single short words beside the paired rust and grey bars."
       }
     },
     "midnight": {
@@ -299,10 +307,6 @@
         "answer": "yes",
         "evidence": "All labels horizontal"
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names"
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Depot names share a right edge"
@@ -318,10 +322,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "Bars carry only values, so a key is needed for Current and Target"
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacks"
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -350,6 +350,14 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "White title and grey subtitle at 7.4:1 on dark navy"
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Dark chart with four one-word depot labels (Harbor, North, Central, East); nothing long."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "Dark chart with Current and Target as paired bars per depot; no stacked segments."
       }
     },
     "neutral": {
@@ -385,10 +393,6 @@
         "answer": "yes",
         "evidence": "All labels horizontal"
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names"
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Depot names share a right edge"
@@ -404,10 +408,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "Bars carry only values, so a key is needed for Current and Target"
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacks"
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -436,6 +436,14 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Black title and grey subtitle at 6.0:1 on white"
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Category labels are the short single words Harbor, North, Central, East."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The key (Current, Target) labels paired side-by-side bars per depot, which are clustered rather than stacked segments."
       }
     },
     "technical": {
@@ -471,10 +479,6 @@
         "answer": "yes",
         "evidence": "All labels horizontal"
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names"
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Depot names share a right edge"
@@ -490,10 +494,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "Bars carry only values, so a key is needed for Current and Target"
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacks"
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -522,59 +522,15 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy title and slate subtitle at 7.2:1 on near-white"
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Category labels Harbor, North, Central, East are one short word each."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "Navy Current and grey Target bars sit as a pair per depot rather than as a stack."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:2278eb5f488abd188222c2752da5e64ec5415ad24cceaba737fab5103b237891",
-    "consulting": "sha256:d92254bf60af57f11394d7c37082f4fa5f73c8273881cc4eb6c5104474b37e6e",
-    "editorial": "sha256:b86fbaa93e1e5fe8ffb6a75913c7995bacfe942dea1c944ddad5fff223bed318",
-    "midnight": "sha256:d5fad49d1b31b49b52b03e8730e59e433e724515bee93c9a074b04738d938e8b",
-    "neutral": "sha256:5dcb3f954d9d521bb4389b840296c4f02d50a3feae4e7d997d0ce1824d829095",
-    "technical": "sha256:148ad240580f4eb500f90c81c0f61aa3a66906736c9bc6064a5a90b3e359c851"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:a2394645f950159ed90e7398d41aa0079356032fd927d7c9b6eff7cd9d07bc3f",
-      "freshHash": "sha256:2278eb5f488abd188222c2752da5e64ec5415ad24cceaba737fab5103b237891",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 14
-    },
-    "consulting": {
-      "judgedHash": "sha256:5ae5be07dcfde8b4118d166474987ef6aa9c9a2e2a4225684117a6276f0b114e",
-      "freshHash": "sha256:d92254bf60af57f11394d7c37082f4fa5f73c8273881cc4eb6c5104474b37e6e",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 16
-    },
-    "editorial": {
-      "judgedHash": "sha256:81c0fa64a01126962a57c3c99ab9be8f6d6ad7bbef3f726ef6235c3fd158150c",
-      "freshHash": "sha256:b86fbaa93e1e5fe8ffb6a75913c7995bacfe942dea1c944ddad5fff223bed318",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 21
-    },
-    "midnight": {
-      "judgedHash": "sha256:8bee3f05f80e4e6bb5ded4c0c3c254692e1ffa2b36c9f51b221cee94052cc6d0",
-      "freshHash": "sha256:d5fad49d1b31b49b52b03e8730e59e433e724515bee93c9a074b04738d938e8b",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00014467592592592592,
-      "maxChannelDelta": 26
-    },
-    "neutral": {
-      "judgedHash": "sha256:9d9aa693c80c1adb2539ba832bfc6766a20bb8ecd4ef314019adeaf709ba3671",
-      "freshHash": "sha256:5dcb3f954d9d521bb4389b840296c4f02d50a3feae4e7d997d0ce1824d829095",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 22
-    },
-    "technical": {
-      "judgedHash": "sha256:148ad240580f4eb500f90c81c0f61aa3a66906736c9bc6064a5a90b3e359c851",
-      "freshHash": "sha256:148ad240580f4eb500f90c81c0f61aa3a66906736c9bc6064a5a90b3e359c851",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -932,6 +888,163 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:cff9f86000d496a9d4af31a15fd1eeff0cee77fa94240142041588907ac8a379",
+      "checklist": "sha256:16335a6fa73366e29b86f72b92f5d5b1910d3edcbac5e2e577d18655f8f76dea",
+      "images": {
+        "clinical": "sha256:2278eb5f488abd188222c2752da5e64ec5415ad24cceaba737fab5103b237891",
+        "consulting": "sha256:d92254bf60af57f11394d7c37082f4fa5f73c8273881cc4eb6c5104474b37e6e",
+        "editorial": "sha256:b86fbaa93e1e5fe8ffb6a75913c7995bacfe942dea1c944ddad5fff223bed318",
+        "midnight": "sha256:d5fad49d1b31b49b52b03e8730e59e433e724515bee93c9a074b04738d938e8b",
+        "neutral": "sha256:5dcb3f954d9d521bb4389b840296c4f02d50a3feae4e7d997d0ce1824d829095",
+        "technical": "sha256:148ad240580f4eb500f90c81c0f61aa3a66906736c9bc6064a5a90b3e359c851"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Longest category is 'Central', already short"
+          }
+        },
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names"
+          }
+        },
+        "midnight": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names"
+          }
+        },
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names"
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacks"
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:cff9f86000d496a9d4af31a15fd1eeff0cee77fa94240142041588907ac8a379",
+      "checklist": "sha256:16335a6fa73366e29b86f72b92f5d5b1910d3edcbac5e2e577d18655f8f76dea",
+      "images": {
+        "clinical": "sha256:2278eb5f488abd188222c2752da5e64ec5415ad24cceaba737fab5103b237891",
+        "consulting": "sha256:d92254bf60af57f11394d7c37082f4fa5f73c8273881cc4eb6c5104474b37e6e",
+        "editorial": "sha256:b86fbaa93e1e5fe8ffb6a75913c7995bacfe942dea1c944ddad5fff223bed318",
+        "midnight": "sha256:d5fad49d1b31b49b52b03e8730e59e433e724515bee93c9a074b04738d938e8b",
+        "neutral": "sha256:5dcb3f954d9d521bb4389b840296c4f02d50a3feae4e7d997d0ce1824d829095",
+        "technical": "sha256:148ad240580f4eb500f90c81c0f61aa3a66906736c9bc6064a5a90b3e359c851"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked bars"
+          }
+        },
+        "consulting": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacks"
+          }
+        },
+        "editorial": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacks"
+          }
+        },
+        "midnight": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacks"
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names"
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacks"
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:cff9f86000d496a9d4af31a15fd1eeff0cee77fa94240142041588907ac8a379",
+      "checklist": "sha256:16335a6fa73366e29b86f72b92f5d5b1910d3edcbac5e2e577d18655f8f76dea",
+      "images": {
+        "clinical": "sha256:2278eb5f488abd188222c2752da5e64ec5415ad24cceaba737fab5103b237891",
+        "consulting": "sha256:d92254bf60af57f11394d7c37082f4fa5f73c8273881cc4eb6c5104474b37e6e",
+        "editorial": "sha256:b86fbaa93e1e5fe8ffb6a75913c7995bacfe942dea1c944ddad5fff223bed318",
+        "midnight": "sha256:d5fad49d1b31b49b52b03e8730e59e433e724515bee93c9a074b04738d938e8b",
+        "neutral": "sha256:5dcb3f954d9d521bb4389b840296c4f02d50a3feae4e7d997d0ce1824d829095",
+        "technical": "sha256:148ad240580f4eb500f90c81c0f61aa3a66906736c9bc6064a5a90b3e359c851"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names"
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:a2394645f950159ed90e7398d41aa0079356032fd927d7c9b6eff7cd9d07bc3f",
+      "freshHash": "sha256:2278eb5f488abd188222c2752da5e64ec5415ad24cceaba737fab5103b237891",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 14
+    },
+    "consulting": {
+      "judgedHash": "sha256:5ae5be07dcfde8b4118d166474987ef6aa9c9a2e2a4225684117a6276f0b114e",
+      "freshHash": "sha256:d92254bf60af57f11394d7c37082f4fa5f73c8273881cc4eb6c5104474b37e6e",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 16
+    },
+    "editorial": {
+      "judgedHash": "sha256:81c0fa64a01126962a57c3c99ab9be8f6d6ad7bbef3f726ef6235c3fd158150c",
+      "freshHash": "sha256:b86fbaa93e1e5fe8ffb6a75913c7995bacfe942dea1c944ddad5fff223bed318",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 21
+    },
+    "midnight": {
+      "judgedHash": "sha256:8bee3f05f80e4e6bb5ded4c0c3c254692e1ffa2b36c9f51b221cee94052cc6d0",
+      "freshHash": "sha256:d5fad49d1b31b49b52b03e8730e59e433e724515bee93c9a074b04738d938e8b",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00014467592592592592,
+      "maxChannelDelta": 26
+    },
+    "neutral": {
+      "judgedHash": "sha256:9d9aa693c80c1adb2539ba832bfc6766a20bb8ecd4ef314019adeaf709ba3671",
+      "freshHash": "sha256:5dcb3f954d9d521bb4389b840296c4f02d50a3feae4e7d997d0ce1824d829095",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 22
+    },
+    "technical": {
+      "judgedHash": "sha256:148ad240580f4eb500f90c81c0f61aa3a66906736c9bc6064a5a90b3e359c851",
+      "freshHash": "sha256:148ad240580f4eb500f90c81c0f61aa3a66906736c9bc6064a5a90b3e359c851",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

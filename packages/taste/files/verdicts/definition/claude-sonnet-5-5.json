@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:c947f4a8eeef16dd815be34c2446bcb65d696693ca4eeb5f320eac569aa3a75e",
+    "consulting": "sha256:0a157377ba16faee0dd370195380eeb97cab1f06af58755d7aab1710e323f9be",
+    "editorial": "sha256:298893659dd81b1af553f27ee71d55a9498bf74086d8a0c7da3cde962fe0c21e",
+    "midnight": "sha256:f9f856386e43ba3faf8ccbeaa2253a5accdd36ca2607f4fd826740664b46e4c5",
+    "neutral": "sha256:c0c370efff6bcb5367c2c136c08d8e0d873965fa1f3d8d6a01a4977339440d2e",
+    "technical": "sha256:ae784dce6b814d83210ffe1494bae0d93e9f8808e40dc956024038938209b028"
+  },
   "answers": {
     "clinical": {
       "def-term-first": {
@@ -25,10 +33,6 @@
         "answer": "yes",
         "evidence": "It says it is a measure of revenue kept, and what sets it apart: same customers, after upgrades, downgrades and cancellations, no new customers."
       },
-      "def-source": {
-        "answer": "yes",
-        "evidence": "Small line 'Our working definition' says it is the company's own, so no outside source is needed."
-      },
       "def-alone": {
         "answer": "yes",
         "evidence": "Only this term and meaning on the white slide; no chart, table or list."
@@ -41,21 +45,25 @@
         "answer": "yes",
         "evidence": "Near-black slate text on white, and the slate grey sub-lines still clear about 6:1."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "'Net revenue retention' directly under NRR makes clear what the term stands for."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The expansion 'Net revenue retention' and the meaning's 'recurring revenue' use consistent plain words."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars on this slide."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey sub-lines on white remain above 4.5:1."
+      },
+      "def-source": {
+        "answer": "n/a",
+        "evidence": "NRR is defined in the slide's own words and captioned 'Our working definition'; no outside body, standard or author supplies the meaning."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Text-only definition of NRR with a grey 'Net revenue retention' line and 'Our working definition' caption; no bars at all."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "Condition absent: no exhibit with labels. The slide is white with only the term NRR, its expansion 'Net revenue retention', a three-line definition paragraph and the caption 'Our working definition', all left-aligned text; no chart, diagram or callout labels."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "Condition absent: no exhibit with labels. Only a stacked text definition in a clinical white/slate-grey style (bold NRR, grey expansion, body paragraph, small caption); nothing is labelled."
       }
     },
     "consulting": {
@@ -91,21 +99,21 @@
         "answer": "yes",
         "evidence": "Dark navy text on white, and the mid grey sub-lines still read near 5.7:1."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "'Net revenue retention' under the NRR heading says exactly what is being defined."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Expansion and meaning use the same plain words about revenue and customers."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars on this slide."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey labels on white are around 5.7:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Serif NRR term over a three-line definition on white; there is no chart or bar."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "Condition absent: no exhibit shows labels. The slide shows a serif 'NRR' heading, 'Net revenue retention' subtitle, a three-line definition paragraph and 'Our working definition' caption on white; no figure with labelled parts."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "Condition absent: no labelled exhibit. Just serif term, grey expansion, sans body text and a caption in a consulting look; no labels attached to any graphic."
       }
     },
     "editorial": {
@@ -125,10 +133,6 @@
         "answer": "yes",
         "evidence": "Says it measures retained revenue and sets itself apart by the same customers, after upgrades, downgrades and cancellations, with no new customers."
       },
-      "def-source": {
-        "answer": "yes",
-        "evidence": "The line 'Our working definition' shows it is the author's own wording, no outside source to cite."
-      },
       "def-alone": {
         "answer": "yes",
         "evidence": "The definition is the only thing on the cream slide."
@@ -141,21 +145,25 @@
         "answer": "yes",
         "evidence": "Near-black text on cream and warm grey sub-lines (about 5.5:1) all pass AA."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "'Net revenue retention' under NRR names what the term means."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The expansion and meaning use the same plain words."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Warm grey labels on cream sit above 4.5:1."
+      },
+      "def-source": {
+        "answer": "n/a",
+        "evidence": "Cream slide with serif NRR heading, a plain definition and the caption 'Our working definition'; the definition is the company's own, not borrowed."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Cream slide with a serif NRR heading and a three-line definition paragraph; no horizontal bars."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "Condition absent: no exhibit with labels. Cream background carries only the serif term NRR, 'Net revenue retention', the definition paragraph and the 'Our working definition' caption; no chart or diagram."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No exhibit with labels: the slide is a text-only definition, bold serif NRR, grey Net revenue retention subtitle, a three-line explanation and an Our working definition note."
       }
     },
     "midnight": {
@@ -175,10 +183,6 @@
         "answer": "yes",
         "evidence": "It says it measures retained recurring revenue and what differs: same customers, net of upgrades, downgrades and cancellations, no new customers."
       },
-      "def-source": {
-        "answer": "yes",
-        "evidence": "'Our working definition' marks the wording as the speaker's own, no outside source to name."
-      },
       "def-alone": {
         "answer": "yes",
         "evidence": "Only the definition appears on the dark navy slide."
@@ -191,21 +195,25 @@
         "answer": "yes",
         "evidence": "White text on near-black navy, and the pale blue-grey sub-lines on navy are roughly 6:1."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "'Net revenue retention' beneath NRR says what it stands for."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Expansion and meaning share plain revenue and customer words."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars on this slide."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light blue-grey labels on dark navy are above 4.5:1."
+      },
+      "def-source": {
+        "answer": "n/a",
+        "evidence": "White-on-navy definition of NRR captioned 'Our working definition'; no external source is implied."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "White-on-navy NRR heading, subtitle and definition text only; no bars or category labels."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "Condition absent: no exhibit with labels. Dark navy slide with white NRR, grey-blue expansion, white definition paragraph and caption; text only, no labelled graphic."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "Condition absent: no labels on an exhibit. The midnight slide shows only light text on dark navy: term, expansion, definition and caption."
       }
     },
     "neutral": {
@@ -225,10 +233,6 @@
         "answer": "yes",
         "evidence": "States it measures retained revenue and sets it apart: same customers, after upgrades, downgrades and cancellations, with no new customers."
       },
-      "def-source": {
-        "answer": "yes",
-        "evidence": "'Our working definition' shows it is the author's own wording, so no outside source applies."
-      },
       "def-alone": {
         "answer": "yes",
         "evidence": "No chart, table or list on the white slide, just the definition."
@@ -241,21 +245,25 @@
         "answer": "yes",
         "evidence": "Near-black text on white, and mid grey sub-lines still around 6:1."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "'Net revenue retention' under NRR makes the target clear."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Expansion and meaning use consistent plain words."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey labels on white clear 4.5:1."
+      },
+      "def-source": {
+        "answer": "n/a",
+        "evidence": "Bold NRR, grey expansion and a three-line definition, with 'Our working definition' as the caption; the meaning is internal."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "Condition absent: no exhibit shows labels. White slide with bold sans NRR, grey 'Net revenue retention', a three-line definition and a small caption; no chart or labelled figure."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "Condition absent: no labelled exhibit. Neutral white slide is a plain text definition block; nothing carries a label."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the slide is a left-aligned NRR term, its expansion and a three-line definition paragraph."
       }
     },
     "technical": {
@@ -275,10 +283,6 @@
         "answer": "yes",
         "evidence": "It names what it measures (retained recurring revenue) and what sets it apart: same customers, net of upgrades, downgrades, cancellations, no new customers."
       },
-      "def-source": {
-        "answer": "yes",
-        "evidence": "'Our working definition' marks it as in-house, so there is no outside source to name."
-      },
       "def-alone": {
         "answer": "yes",
         "evidence": "Nothing but the definition on the pale blue-white slide."
@@ -291,74 +295,26 @@
         "answer": "yes",
         "evidence": "Dark navy on very pale background, and slate sub-lines around 7:1."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "'Net revenue retention' under NRR names the thing defined."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The expansion and the meaning share plain terms."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars on this slide."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate labels on pale blue-white are above 4.5:1."
+      },
+      "def-source": {
+        "answer": "n/a",
+        "evidence": "Pale blue slide defining NRR in house terms ('Our working definition'); nothing borrowed from an outside body."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Pale blue-white slide with NRR, its expansion and a three-line definition; no bars."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "Condition absent: no exhibit with labels. Pale blue-white slide shows bold NRR, 'Net revenue retention', the definition paragraph and caption in a tight technical sans; no labelled diagram."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "Condition absent: no labelled exhibit. Technical-style slide holds only the term, expansion, paragraph and caption as text."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:c947f4a8eeef16dd815be34c2446bcb65d696693ca4eeb5f320eac569aa3a75e",
-    "consulting": "sha256:0a157377ba16faee0dd370195380eeb97cab1f06af58755d7aab1710e323f9be",
-    "editorial": "sha256:298893659dd81b1af553f27ee71d55a9498bf74086d8a0c7da3cde962fe0c21e",
-    "midnight": "sha256:f9f856386e43ba3faf8ccbeaa2253a5accdd36ca2607f4fd826740664b46e4c5",
-    "neutral": "sha256:c0c370efff6bcb5367c2c136c08d8e0d873965fa1f3d8d6a01a4977339440d2e",
-    "technical": "sha256:ae784dce6b814d83210ffe1494bae0d93e9f8808e40dc956024038938209b028"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:c947f4a8eeef16dd815be34c2446bcb65d696693ca4eeb5f320eac569aa3a75e",
-      "freshHash": "sha256:c947f4a8eeef16dd815be34c2446bcb65d696693ca4eeb5f320eac569aa3a75e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:0a157377ba16faee0dd370195380eeb97cab1f06af58755d7aab1710e323f9be",
-      "freshHash": "sha256:0a157377ba16faee0dd370195380eeb97cab1f06af58755d7aab1710e323f9be",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:3306d9703b01ac3e375102b417385d055ad94f3f8d6d3bdb04ab1903d81946e7",
-      "freshHash": "sha256:298893659dd81b1af553f27ee71d55a9498bf74086d8a0c7da3cde962fe0c21e",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 21
-    },
-    "midnight": {
-      "judgedHash": "sha256:6d63b64f99de255e2adbfd4796cbc01596dc567ce83fdd4958bfa8bb9c3556d8",
-      "freshHash": "sha256:f9f856386e43ba3faf8ccbeaa2253a5accdd36ca2607f4fd826740664b46e4c5",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00009645061728395061,
-      "maxChannelDelta": 18
-    },
-    "neutral": {
-      "judgedHash": "sha256:ff86751079214db8b6b88ab0954b099a176eae78b6bfd3e4d98b2c7d0eb8ce3e",
-      "freshHash": "sha256:c0c370efff6bcb5367c2c136c08d8e0d873965fa1f3d8d6a01a4977339440d2e",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 19
-    },
-    "technical": {
-      "judgedHash": "sha256:c5379e3bd59543894f2dc3fa7bbf24ce34b835dd91bbb2fb09a2845c364e7095",
-      "freshHash": "sha256:ae784dce6b814d83210ffe1494bae0d93e9f8808e40dc956024038938209b028",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 5
     }
   },
   "history": [
@@ -644,6 +600,253 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:e71bf9f9749e577dea7c2b01031d5f7315b97ca9758f6cbf2ef8e99eaa6ca603",
+      "checklist": "sha256:f9e30ca184a7b8ef2f47ce12747093408e8877859f5578714afa628f55e98991",
+      "images": {
+        "clinical": "sha256:c947f4a8eeef16dd815be34c2446bcb65d696693ca4eeb5f320eac569aa3a75e",
+        "consulting": "sha256:0a157377ba16faee0dd370195380eeb97cab1f06af58755d7aab1710e323f9be",
+        "editorial": "sha256:298893659dd81b1af553f27ee71d55a9498bf74086d8a0c7da3cde962fe0c21e",
+        "midnight": "sha256:f9f856386e43ba3faf8ccbeaa2253a5accdd36ca2607f4fd826740664b46e4c5",
+        "neutral": "sha256:c0c370efff6bcb5367c2c136c08d8e0d873965fa1f3d8d6a01a4977339440d2e",
+        "technical": "sha256:ae784dce6b814d83210ffe1494bae0d93e9f8808e40dc956024038938209b028"
+      },
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "def-source": {
+            "answer": "yes",
+            "evidence": "Small line 'Our working definition' says it is the company's own, so no outside source is needed."
+          }
+        },
+        "editorial": {
+          "def-source": {
+            "answer": "yes",
+            "evidence": "The line 'Our working definition' shows it is the author's own wording, no outside source to cite."
+          }
+        },
+        "midnight": {
+          "def-source": {
+            "answer": "yes",
+            "evidence": "'Our working definition' marks the wording as the speaker's own, no outside source to name."
+          }
+        },
+        "neutral": {
+          "def-source": {
+            "answer": "yes",
+            "evidence": "'Our working definition' shows it is the author's own wording, so no outside source applies."
+          }
+        },
+        "technical": {
+          "def-source": {
+            "answer": "yes",
+            "evidence": "'Our working definition' marks it as in-house, so there is no outside source to name."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:e71bf9f9749e577dea7c2b01031d5f7315b97ca9758f6cbf2ef8e99eaa6ca603",
+      "checklist": "sha256:f9e30ca184a7b8ef2f47ce12747093408e8877859f5578714afa628f55e98991",
+      "images": {
+        "clinical": "sha256:c947f4a8eeef16dd815be34c2446bcb65d696693ca4eeb5f320eac569aa3a75e",
+        "consulting": "sha256:0a157377ba16faee0dd370195380eeb97cab1f06af58755d7aab1710e323f9be",
+        "editorial": "sha256:298893659dd81b1af553f27ee71d55a9498bf74086d8a0c7da3cde962fe0c21e",
+        "midnight": "sha256:f9f856386e43ba3faf8ccbeaa2253a5accdd36ca2607f4fd826740664b46e4c5",
+        "neutral": "sha256:c0c370efff6bcb5367c2c136c08d8e0d873965fa1f3d8d6a01a4977339440d2e",
+        "technical": "sha256:ae784dce6b814d83210ffe1494bae0d93e9f8808e40dc956024038938209b028"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars on this slide."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars on this slide."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars on this slide."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars on this slide."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:e71bf9f9749e577dea7c2b01031d5f7315b97ca9758f6cbf2ef8e99eaa6ca603",
+      "checklist": "sha256:f9e30ca184a7b8ef2f47ce12747093408e8877859f5578714afa628f55e98991",
+      "images": {
+        "clinical": "sha256:c947f4a8eeef16dd815be34c2446bcb65d696693ca4eeb5f320eac569aa3a75e",
+        "consulting": "sha256:0a157377ba16faee0dd370195380eeb97cab1f06af58755d7aab1710e323f9be",
+        "editorial": "sha256:298893659dd81b1af553f27ee71d55a9498bf74086d8a0c7da3cde962fe0c21e",
+        "midnight": "sha256:f9f856386e43ba3faf8ccbeaa2253a5accdd36ca2607f4fd826740664b46e4c5",
+        "neutral": "sha256:c0c370efff6bcb5367c2c136c08d8e0d873965fa1f3d8d6a01a4977339440d2e",
+        "technical": "sha256:ae784dce6b814d83210ffe1494bae0d93e9f8808e40dc956024038938209b028"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'Net revenue retention' directly under NRR makes clear what the term stands for."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The expansion 'Net revenue retention' and the meaning's 'recurring revenue' use consistent plain words."
+          }
+        },
+        "consulting": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'Net revenue retention' under the NRR heading says exactly what is being defined."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Expansion and meaning use the same plain words about revenue and customers."
+          }
+        },
+        "editorial": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'Net revenue retention' under NRR names what the term means."
+          }
+        },
+        "midnight": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'Net revenue retention' beneath NRR says what it stands for."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Expansion and meaning share plain revenue and customer words."
+          }
+        },
+        "neutral": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'Net revenue retention' under NRR makes the target clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Expansion and meaning use consistent plain words."
+          }
+        },
+        "technical": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'Net revenue retention' under NRR names the thing defined."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The expansion and the meaning share plain terms."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:e71bf9f9749e577dea7c2b01031d5f7315b97ca9758f6cbf2ef8e99eaa6ca603",
+      "checklist": "sha256:f9e30ca184a7b8ef2f47ce12747093408e8877859f5578714afa628f55e98991",
+      "images": {
+        "clinical": "sha256:c947f4a8eeef16dd815be34c2446bcb65d696693ca4eeb5f320eac569aa3a75e",
+        "consulting": "sha256:0a157377ba16faee0dd370195380eeb97cab1f06af58755d7aab1710e323f9be",
+        "editorial": "sha256:298893659dd81b1af553f27ee71d55a9498bf74086d8a0c7da3cde962fe0c21e",
+        "midnight": "sha256:f9f856386e43ba3faf8ccbeaa2253a5accdd36ca2607f4fd826740664b46e4c5",
+        "neutral": "sha256:c0c370efff6bcb5367c2c136c08d8e0d873965fa1f3d8d6a01a4977339440d2e",
+        "technical": "sha256:ae784dce6b814d83210ffe1494bae0d93e9f8808e40dc956024038938209b028"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The expansion and meaning use the same plain words."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:e71bf9f9749e577dea7c2b01031d5f7315b97ca9758f6cbf2ef8e99eaa6ca603",
+      "checklist": "sha256:f9e30ca184a7b8ef2f47ce12747093408e8877859f5578714afa628f55e98991",
+      "images": {
+        "clinical": "sha256:c947f4a8eeef16dd815be34c2446bcb65d696693ca4eeb5f320eac569aa3a75e",
+        "consulting": "sha256:0a157377ba16faee0dd370195380eeb97cab1f06af58755d7aab1710e323f9be",
+        "editorial": "sha256:298893659dd81b1af553f27ee71d55a9498bf74086d8a0c7da3cde962fe0c21e",
+        "midnight": "sha256:f9f856386e43ba3faf8ccbeaa2253a5accdd36ca2607f4fd826740664b46e4c5",
+        "neutral": "sha256:c0c370efff6bcb5367c2c136c08d8e0d873965fa1f3d8d6a01a4977339440d2e",
+        "technical": "sha256:ae784dce6b814d83210ffe1494bae0d93e9f8808e40dc956024038938209b028"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:c947f4a8eeef16dd815be34c2446bcb65d696693ca4eeb5f320eac569aa3a75e",
+      "freshHash": "sha256:c947f4a8eeef16dd815be34c2446bcb65d696693ca4eeb5f320eac569aa3a75e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:0a157377ba16faee0dd370195380eeb97cab1f06af58755d7aab1710e323f9be",
+      "freshHash": "sha256:0a157377ba16faee0dd370195380eeb97cab1f06af58755d7aab1710e323f9be",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:3306d9703b01ac3e375102b417385d055ad94f3f8d6d3bdb04ab1903d81946e7",
+      "freshHash": "sha256:298893659dd81b1af553f27ee71d55a9498bf74086d8a0c7da3cde962fe0c21e",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 21
+    },
+    "midnight": {
+      "judgedHash": "sha256:6d63b64f99de255e2adbfd4796cbc01596dc567ce83fdd4958bfa8bb9c3556d8",
+      "freshHash": "sha256:f9f856386e43ba3faf8ccbeaa2253a5accdd36ca2607f4fd826740664b46e4c5",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 18
+    },
+    "neutral": {
+      "judgedHash": "sha256:ff86751079214db8b6b88ab0954b099a176eae78b6bfd3e4d98b2c7d0eb8ce3e",
+      "freshHash": "sha256:c0c370efff6bcb5367c2c136c08d8e0d873965fa1f3d8d6a01a4977339440d2e",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 19
+    },
+    "technical": {
+      "judgedHash": "sha256:c5379e3bd59543894f2dc3fa7bbf24ce34b835dd91bbb2fb09a2845c364e7095",
+      "freshHash": "sha256:ae784dce6b814d83210ffe1494bae0d93e9f8808e40dc956024038938209b028",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    }
+  }
 }

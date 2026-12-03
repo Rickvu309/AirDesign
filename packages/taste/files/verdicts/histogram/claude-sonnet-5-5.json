@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:e67d1b431092b08fd6b7ce77be5b7e0503332145f57d6fb19e6f231d9bc4b5dc",
+    "consulting": "sha256:c84779541b7b13185606c8aac5bda54948a2df601369c36d31332bfa434d533e",
+    "editorial": "sha256:3da4f863fc35880afd2b55596699ad82f85b93a04c3ee30d4a85ba2bdfd33517",
+    "midnight": "sha256:99256da4381fbd7d5396f839bce181141bd975be4ed0a734d17905039938c026",
+    "neutral": "sha256:5d6a4e5d2110d2de41721b34249105f9c58f85839db71f64b293dd84304ad93e",
+    "technical": "sha256:924398413fc5f9fb8c324bd4eeedeebda3fa3bfc86bb5d5cef6ea82e3a64148a"
+  },
   "answers": {
     "clinical": {
       "histogram-equal-bins": {
@@ -53,14 +61,6 @@
         "answer": "yes",
         "evidence": "All tick, value and axis text is horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Categories are short numeric bin edges."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Columns are vertical; no horizontal-bar category labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate tick and axis text on white above 4.5:1."
@@ -88,6 +88,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate source text on white about 6:1."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the x-axis ticks are bare numbers 0, 2, 4 ... 12, 14 and 16+ under grey columns with blue tail columns; the axis title is not a category."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: nine vertical columns rise from one baseline with percentage labels above them, and there are no category labels beside bars."
       }
     },
     "consulting": {
@@ -135,14 +143,6 @@
         "answer": "yes",
         "evidence": "All text horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Only short numeric edges."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Vertical columns only."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey tick text on white about 5.7:1."
@@ -170,6 +170,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey on white about 5.7:1."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the ticks under the vertical columns are short numbers 0 to 14 and 16+, with the last three columns in bright blue."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: grey and bright blue columns stand vertically on a baseline, labelled by percentages above and week ticks below, not by labels at their side."
       }
     },
     "editorial": {
@@ -217,14 +225,6 @@
         "answer": "yes",
         "evidence": "All text horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short numeric edges."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Vertical columns only."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey ticks on cream about 5:1."
@@ -252,6 +252,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey on cream about 5:1."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the x-axis shows only numeric ticks 0, 2 ... 14, 16+ beneath warm grey columns, with three rust columns at the tail."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: warm grey and rust vertical columns with percentage labels on top, so there are no category labels beside horizontal bars."
       }
     },
     "midnight": {
@@ -299,14 +307,6 @@
         "answer": "yes",
         "evidence": "All text horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short numeric edges."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Vertical columns only."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light grey-blue ticks on navy above 7:1."
@@ -334,6 +334,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Light grey-blue on navy above 7:1."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the dark slide's x-axis has only short numeric ticks 0 to 14 and 16+ under slate columns, with three light blue tail columns."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: slate and light blue vertical columns sit on a baseline with values above them, and no labels stand beside bars."
       }
     },
     "neutral": {
@@ -381,14 +389,6 @@
         "answer": "yes",
         "evidence": "All text horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short numeric edges."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Vertical columns only."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey ticks on white about 5.5:1."
@@ -416,6 +416,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey on white about 5.5:1."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The x-axis uses numeric week bins (0, 2, 4 ... 16+) and an axis title 'Weeks from first notice to payment'; no long category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: light grey vertical columns with three royal blue tail columns share a baseline, and the only labels are values above and numeric ticks below."
       }
     },
     "technical": {
@@ -463,14 +471,6 @@
         "answer": "yes",
         "evidence": "All text horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short numeric edges."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Vertical columns only."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate ticks on near-white above 7:1."
@@ -498,59 +498,15 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate on near-white above 7:1."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: ticks are the numbers 0, 2, 4 ... 14, 16+ under pale grey-blue columns, with the last three in dark navy."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the nine columns are vertical on a pale slide, with percentage labels above and numeric ticks below, not labels beside bars."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:e67d1b431092b08fd6b7ce77be5b7e0503332145f57d6fb19e6f231d9bc4b5dc",
-    "consulting": "sha256:c84779541b7b13185606c8aac5bda54948a2df601369c36d31332bfa434d533e",
-    "editorial": "sha256:3da4f863fc35880afd2b55596699ad82f85b93a04c3ee30d4a85ba2bdfd33517",
-    "midnight": "sha256:99256da4381fbd7d5396f839bce181141bd975be4ed0a734d17905039938c026",
-    "neutral": "sha256:5d6a4e5d2110d2de41721b34249105f9c58f85839db71f64b293dd84304ad93e",
-    "technical": "sha256:924398413fc5f9fb8c324bd4eeedeebda3fa3bfc86bb5d5cef6ea82e3a64148a"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:28ea870a2dce2510888859aac9b1022cb8fa4eac02a2c41fb32a9a5a5ccb72e3",
-      "freshHash": "sha256:e67d1b431092b08fd6b7ce77be5b7e0503332145f57d6fb19e6f231d9bc4b5dc",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 5
-    },
-    "consulting": {
-      "judgedHash": "sha256:b03787948448d6b6dd8f842bd1cda8b9eaed2c5b9cd9a8ed5ae8367d6a1c883b",
-      "freshHash": "sha256:c84779541b7b13185606c8aac5bda54948a2df601369c36d31332bfa434d533e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 5
-    },
-    "editorial": {
-      "judgedHash": "sha256:d2e05a238b0eaafc2b49fe304a1f93891ee54b3825094f880e41eed479c47991",
-      "freshHash": "sha256:3da4f863fc35880afd2b55596699ad82f85b93a04c3ee30d4a85ba2bdfd33517",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
-    },
-    "midnight": {
-      "judgedHash": "sha256:a8c0b1650b146569c8d963a5ef7b7f463650b7bc0ab12cad636ff7b473c7c834",
-      "freshHash": "sha256:99256da4381fbd7d5396f839bce181141bd975be4ed0a734d17905039938c026",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 6
-    },
-    "neutral": {
-      "judgedHash": "sha256:439c2ebd4f6e7234320887aad076c64cb03ab797b916005b6c15b84b605c5244",
-      "freshHash": "sha256:5d6a4e5d2110d2de41721b34249105f9c58f85839db71f64b293dd84304ad93e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 8
-    },
-    "technical": {
-      "judgedHash": "sha256:3668db64acc2b94c0ba6b4a1c77dcf6754ee562a4966fc1db121f24ddb16d374",
-      "freshHash": "sha256:924398413fc5f9fb8c324bd4eeedeebda3fa3bfc86bb5d5cef6ea82e3a64148a",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00038580246913580245,
-      "maxChannelDelta": 26
     }
   },
   "history": [
@@ -956,6 +912,142 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:3e5e5e4901773271f6827cae3dad54e781a869af9be0dd07042e7b14eb6fa03b",
+      "checklist": "sha256:5fe5bf857b3c37d98d47d2aeeeaa7113df31c6a62b179cf43406fcbc60ed14c4",
+      "images": {
+        "clinical": "sha256:e67d1b431092b08fd6b7ce77be5b7e0503332145f57d6fb19e6f231d9bc4b5dc",
+        "consulting": "sha256:c84779541b7b13185606c8aac5bda54948a2df601369c36d31332bfa434d533e",
+        "editorial": "sha256:3da4f863fc35880afd2b55596699ad82f85b93a04c3ee30d4a85ba2bdfd33517",
+        "midnight": "sha256:99256da4381fbd7d5396f839bce181141bd975be4ed0a734d17905039938c026",
+        "neutral": "sha256:5d6a4e5d2110d2de41721b34249105f9c58f85839db71f64b293dd84304ad93e",
+        "technical": "sha256:924398413fc5f9fb8c324bd4eeedeebda3fa3bfc86bb5d5cef6ea82e3a64148a"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short numeric edges."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:3e5e5e4901773271f6827cae3dad54e781a869af9be0dd07042e7b14eb6fa03b",
+      "checklist": "sha256:5fe5bf857b3c37d98d47d2aeeeaa7113df31c6a62b179cf43406fcbc60ed14c4",
+      "images": {
+        "clinical": "sha256:e67d1b431092b08fd6b7ce77be5b7e0503332145f57d6fb19e6f231d9bc4b5dc",
+        "consulting": "sha256:c84779541b7b13185606c8aac5bda54948a2df601369c36d31332bfa434d533e",
+        "editorial": "sha256:3da4f863fc35880afd2b55596699ad82f85b93a04c3ee30d4a85ba2bdfd33517",
+        "midnight": "sha256:99256da4381fbd7d5396f839bce181141bd975be4ed0a734d17905039938c026",
+        "neutral": "sha256:5d6a4e5d2110d2de41721b34249105f9c58f85839db71f64b293dd84304ad93e",
+        "technical": "sha256:924398413fc5f9fb8c324bd4eeedeebda3fa3bfc86bb5d5cef6ea82e3a64148a"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Categories are short numeric bin edges."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Columns are vertical; no horizontal-bar category labels."
+          }
+        },
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Only short numeric edges."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Vertical columns only."
+          }
+        },
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short numeric edges."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Vertical columns only."
+          }
+        },
+        "midnight": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short numeric edges."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Vertical columns only."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Vertical columns only."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short numeric edges."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Vertical columns only."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:28ea870a2dce2510888859aac9b1022cb8fa4eac02a2c41fb32a9a5a5ccb72e3",
+      "freshHash": "sha256:e67d1b431092b08fd6b7ce77be5b7e0503332145f57d6fb19e6f231d9bc4b5dc",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    },
+    "consulting": {
+      "judgedHash": "sha256:b03787948448d6b6dd8f842bd1cda8b9eaed2c5b9cd9a8ed5ae8367d6a1c883b",
+      "freshHash": "sha256:c84779541b7b13185606c8aac5bda54948a2df601369c36d31332bfa434d533e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    },
+    "editorial": {
+      "judgedHash": "sha256:d2e05a238b0eaafc2b49fe304a1f93891ee54b3825094f880e41eed479c47991",
+      "freshHash": "sha256:3da4f863fc35880afd2b55596699ad82f85b93a04c3ee30d4a85ba2bdfd33517",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "midnight": {
+      "judgedHash": "sha256:a8c0b1650b146569c8d963a5ef7b7f463650b7bc0ab12cad636ff7b473c7c834",
+      "freshHash": "sha256:99256da4381fbd7d5396f839bce181141bd975be4ed0a734d17905039938c026",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    },
+    "neutral": {
+      "judgedHash": "sha256:439c2ebd4f6e7234320887aad076c64cb03ab797b916005b6c15b84b605c5244",
+      "freshHash": "sha256:5d6a4e5d2110d2de41721b34249105f9c58f85839db71f64b293dd84304ad93e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    },
+    "technical": {
+      "judgedHash": "sha256:3668db64acc2b94c0ba6b4a1c77dcf6754ee562a4966fc1db121f24ddb16d374",
+      "freshHash": "sha256:924398413fc5f9fb8c324bd4eeedeebda3fa3bfc86bb5d5cef6ea82e3a64148a",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00038580246913580245,
+      "maxChannelDelta": 26
+    }
+  }
 }

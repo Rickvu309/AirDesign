@@ -1,0 +1,29 @@
+{
+  "block": "list",
+  "variant": "bullet",
+  "definition": "sha256:f3c6771ad83c2576d5167e82c6acb9fd177729919ba69fececb12add0ccd2640",
+  "checklist": "sha256:3e3410561c39d28c7f32ada91aad322a236d5f5fca2cdd0a1d39173949820836",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "neutral": "sha256:67215ee4ab0d8ffaa0b4c8ba6cd81699fd3ae7c394c26a743ec9edfc32256dc0",
+    "technical": "sha256:3ff815b514a8d924dbd39ed0481689583a33f10d218da8f9bbe8d0c3adc4da29"
+  },
+  "answers": {
+    "neutral": {
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "All five bullet items ('...until checkout', '...in a store', '...on the shelf', '...at checkout', '...save an order') end cleanly without trailing semicolons, commas, or conjunctions."
+      }
+    },
+    "technical": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Condition absent (items in a sequence or rank order): on the cool off-white slide, the five bulleted interview frictions have no sequential or ranked order."
+      }
+    }
+  }
+}

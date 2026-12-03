@@ -1,0 +1,42 @@
+{
+  "block": "spectrum",
+  "definition": "sha256:6394d05075df603872aed6d985b465fbfe4188e5b376161d639a7757d196ce79",
+  "checklist": "sha256:aaefb842913fe13bacbd1f41c762107bf7789acb4a9c9884d95904b9a939ab9f",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "editorial": "sha256:34f2ea2200f973805e30c1823b574bd94eeb101fd141a0cb4fd05fa5bdefd512",
+    "neutral": "sha256:0d7ad3830170368628590f4e4747129940c5eb032c340a765244c0a624b23393",
+    "technical": "sha256:53ef613b48220b9ea832c810dcdf0f4b19b695e75297de8b5f2e08fdb7d9edeb",
+    "midnight": "sha256:932168c4ef4cb0b0a52323a0ff82eed1be64b9b133cc2f0c82bc6126add5cf74"
+  },
+  "answers": {
+    "editorial": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the editorial slide shows a single horizontal continuum bar ('Manual' to 'Automated') with five dot stops and descriptions underneath."
+      }
+    },
+    "midnight": {
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag; the dark navy spectrum shows only a single 'Current' pill beneath 'Rule-based triage'."
+      }
+    },
+    "neutral": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the neutral slide shows a five-stop horizontal spectrum band with text descriptions below each point and a cobalt 'Current' pill."
+      }
+    },
+    "technical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the technical slide lays out a horizontal spectrum strip from 'Manual' to 'Automated' with five dot markers and labels below."
+      }
+    }
+  }
+}

@@ -53,14 +53,6 @@
         "answer": "yes",
         "evidence": "Edge labels, axis name and percentages run horizontally."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The bins have numeric edge labels."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The chart has vertical columns."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark slate ticks and axis text are on white."
@@ -134,14 +126,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "The individual percentages and axis text are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The bins use short numbers."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -217,14 +201,6 @@
         "answer": "yes",
         "evidence": "The numbers and axis caption are horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "There are no long categorical names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The marks are columns."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The axis caption and numbers appear in dark brown-grey on cream."
@@ -298,14 +274,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "The ticks, percentages and axis caption are level."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The time bins are numbered."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The chart uses vertical columns."
       },
       "label-contrast": {
         "answer": "yes",
@@ -385,10 +353,6 @@
         "answer": "n/a",
         "evidence": "There are only numeric time thresholds."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The dark axis text stands out against white."
@@ -462,14 +426,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "The percentages, edge labels and axis title all read horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The intervals have short numeric labels."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The plot has vertical columns."
       },
       "label-contrast": {
         "answer": "yes",
@@ -956,6 +912,145 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:3e5e5e4901773271f6827cae3dad54e781a869af9be0dd07042e7b14eb6fa03b",
+      "checklist": "sha256:5fe5bf857b3c37d98d47d2aeeeaa7113df31c6a62b179cf43406fcbc60ed14c4",
+      "images": {
+        "clinical": "sha256:e67d1b431092b08fd6b7ce77be5b7e0503332145f57d6fb19e6f231d9bc4b5dc",
+        "consulting": "sha256:c84779541b7b13185606c8aac5bda54948a2df601369c36d31332bfa434d533e",
+        "editorial": "sha256:3da4f863fc35880afd2b55596699ad82f85b93a04c3ee30d4a85ba2bdfd33517",
+        "midnight": "sha256:99256da4381fbd7d5396f839bce181141bd975be4ed0a734d17905039938c026",
+        "neutral": "sha256:5d6a4e5d2110d2de41721b34249105f9c58f85839db71f64b293dd84304ad93e",
+        "technical": "sha256:924398413fc5f9fb8c324bd4eeedeebda3fa3bfc86bb5d5cef6ea82e3a64148a"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The bins have numeric edge labels."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The chart has vertical columns."
+          }
+        },
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The bins use short numbers."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars."
+          }
+        },
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There are no long categorical names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The marks are columns."
+          }
+        },
+        "midnight": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The time bins are numbered."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The chart uses vertical columns."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The intervals have short numeric labels."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The plot has vertical columns."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

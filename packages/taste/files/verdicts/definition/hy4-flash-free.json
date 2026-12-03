@@ -48,14 +48,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "No chart label is present to compare with exhibit text."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars or bar labels."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "There is no chart label text to assess."
       }
     },
     "consulting": {
@@ -74,10 +66,6 @@
       "def-class-and-difference": {
         "answer": "yes",
         "evidence": "It defines a measure of revenue kept from the same customers and distinguishes it by listing upgrades, downgrades and cancellations."
-      },
-      "def-source": {
-        "answer": "yes",
-        "evidence": "No outside body is cited, so there is no external source to name; 'Our working definition' is shown."
       },
       "def-alone": {
         "answer": "yes",
@@ -98,14 +86,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "No chart label needs matching to exhibit wording."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars or side labels are shown."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "No label text is present to judge."
       }
     },
     "editorial": {
@@ -148,14 +128,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "No labelled exhibit is present."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bar labels are shown."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "No label text appears to check."
       }
     },
     "midnight": {
@@ -198,14 +170,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "There is no chart label to compare with other text."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bar labels appear."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "No label text is present to assess."
       }
     },
     "neutral": {
@@ -248,14 +212,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "No chart label is present to match."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars with labels are present."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "No label text is shown to judge."
       }
     },
     "technical": {
@@ -298,14 +254,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "No chart label is present to compare with exhibit wording."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bar-side labels are shown."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "There is no chart label to assess."
       }
     }
   },
@@ -644,6 +592,230 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:e71bf9f9749e577dea7c2b01031d5f7315b97ca9758f6cbf2ef8e99eaa6ca603",
+      "checklist": "sha256:f9e30ca184a7b8ef2f47ce12747093408e8877859f5578714afa628f55e98991",
+      "images": {
+        "clinical": "sha256:c947f4a8eeef16dd815be34c2446bcb65d696693ca4eeb5f320eac569aa3a75e",
+        "consulting": "sha256:0a157377ba16faee0dd370195380eeb97cab1f06af58755d7aab1710e323f9be",
+        "editorial": "sha256:298893659dd81b1af553f27ee71d55a9498bf74086d8a0c7da3cde962fe0c21e",
+        "midnight": "sha256:f9f856386e43ba3faf8ccbeaa2253a5accdd36ca2607f4fd826740664b46e4c5",
+        "neutral": "sha256:c0c370efff6bcb5367c2c136c08d8e0d873965fa1f3d8d6a01a4977339440d2e",
+        "technical": "sha256:ae784dce6b814d83210ffe1494bae0d93e9f8808e40dc956024038938209b028"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "There is no chart label text to assess."
+          }
+        },
+        "consulting": {
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "No label text is present to judge."
+          }
+        },
+        "editorial": {
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "No label text appears to check."
+          }
+        },
+        "midnight": {
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "No label text is present to assess."
+          }
+        },
+        "neutral": {
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "No label text is shown to judge."
+          }
+        },
+        "technical": {
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "There is no chart label to assess."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:e71bf9f9749e577dea7c2b01031d5f7315b97ca9758f6cbf2ef8e99eaa6ca603",
+      "checklist": "sha256:f9e30ca184a7b8ef2f47ce12747093408e8877859f5578714afa628f55e98991",
+      "images": {
+        "clinical": "sha256:c947f4a8eeef16dd815be34c2446bcb65d696693ca4eeb5f320eac569aa3a75e",
+        "consulting": "sha256:0a157377ba16faee0dd370195380eeb97cab1f06af58755d7aab1710e323f9be",
+        "editorial": "sha256:298893659dd81b1af553f27ee71d55a9498bf74086d8a0c7da3cde962fe0c21e",
+        "midnight": "sha256:f9f856386e43ba3faf8ccbeaa2253a5accdd36ca2607f4fd826740664b46e4c5",
+        "neutral": "sha256:c0c370efff6bcb5367c2c136c08d8e0d873965fa1f3d8d6a01a4977339440d2e",
+        "technical": "sha256:ae784dce6b814d83210ffe1494bae0d93e9f8808e40dc956024038938209b028"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars or bar labels."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars or side labels are shown."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bar labels are shown."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bar labels appear."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bar-side labels are shown."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:e71bf9f9749e577dea7c2b01031d5f7315b97ca9758f6cbf2ef8e99eaa6ca603",
+      "checklist": "sha256:f9e30ca184a7b8ef2f47ce12747093408e8877859f5578714afa628f55e98991",
+      "images": {
+        "clinical": "sha256:c947f4a8eeef16dd815be34c2446bcb65d696693ca4eeb5f320eac569aa3a75e",
+        "consulting": "sha256:0a157377ba16faee0dd370195380eeb97cab1f06af58755d7aab1710e323f9be",
+        "editorial": "sha256:298893659dd81b1af553f27ee71d55a9498bf74086d8a0c7da3cde962fe0c21e",
+        "midnight": "sha256:f9f856386e43ba3faf8ccbeaa2253a5accdd36ca2607f4fd826740664b46e4c5",
+        "neutral": "sha256:c0c370efff6bcb5367c2c136c08d8e0d873965fa1f3d8d6a01a4977339440d2e",
+        "technical": "sha256:ae784dce6b814d83210ffe1494bae0d93e9f8808e40dc956024038938209b028"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars with labels are present."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:e71bf9f9749e577dea7c2b01031d5f7315b97ca9758f6cbf2ef8e99eaa6ca603",
+      "checklist": "sha256:f9e30ca184a7b8ef2f47ce12747093408e8877859f5578714afa628f55e98991",
+      "images": {
+        "clinical": "sha256:c947f4a8eeef16dd815be34c2446bcb65d696693ca4eeb5f320eac569aa3a75e",
+        "consulting": "sha256:0a157377ba16faee0dd370195380eeb97cab1f06af58755d7aab1710e323f9be",
+        "editorial": "sha256:298893659dd81b1af553f27ee71d55a9498bf74086d8a0c7da3cde962fe0c21e",
+        "midnight": "sha256:f9f856386e43ba3faf8ccbeaa2253a5accdd36ca2607f4fd826740664b46e4c5",
+        "neutral": "sha256:c0c370efff6bcb5367c2c136c08d8e0d873965fa1f3d8d6a01a4977339440d2e",
+        "technical": "sha256:ae784dce6b814d83210ffe1494bae0d93e9f8808e40dc956024038938209b028"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "def-source": {
+            "answer": "yes",
+            "evidence": "No outside body is cited, so there is no external source to name; 'Our working definition' is shown."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "def-source",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "block": "treemap",
+  "definition": "sha256:4cc57a9ffaf8f0eab8e6f256fbf54e3caf78a52f6e3bbefe182c95cbfa29e868",
+  "checklist": "sha256:aa6375b42f7a6d5bdcc0eac847aebed06d9987448d7ef2be8f01f1cfaaabb5d0",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "technical": "sha256:6c02880cab3e877711aeab9a13e14c2dd871dece548ed49c264c2c2624f283cf"
+  },
+  "answers": {
+    "technical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a treemap of seven state tiles with name and value top-left inside each tile, Alaska 566 in dark blue."
+      }
+    }
+  }
+}

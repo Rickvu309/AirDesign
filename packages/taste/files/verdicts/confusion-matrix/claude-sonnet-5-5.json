@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:517799e479506805e2b35cba437b378388b6e2bafe3a8d88c2afdbf7da440d08",
+    "consulting": "sha256:082943de5a7da59ebec69ab4de5977523778344e40f6cf5be35babcfb7cd4007",
+    "editorial": "sha256:03867926c8ec8bc8a03bbbe5c219b0c8e3f4b1b4e3f574595f41179ec65d80e3",
+    "midnight": "sha256:07632a6e901a09832597ccff1aa80250c12583300b8c68541f75a493899f0d52",
+    "neutral": "sha256:fe323c7f30ee2a1b7176bc0046567010b34fd192c99d4a745fb4a4bd605b2342",
+    "technical": "sha256:a705e529552300f8c7ad3e87036492464bb050233fffdccead0440a163cd3272"
+  },
   "answers": {
     "clinical": {
       "confusion-matrix-axes": {
@@ -37,10 +45,6 @@
         "answer": "yes",
         "evidence": "'Actual class', 'Predicted class' and 'Count' match the title's 'misread' and subtitle's 'tickets'."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars; a matrix grid."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark class labels on white."
@@ -52,6 +56,10 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title and slate subtitle on white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "3x3 blue matrix with Billing/Returns/Shipping row labels beside cells (780, 20, 0...); cells, not horizontal bars."
       }
     },
     "consulting": {
@@ -83,10 +91,6 @@
         "answer": "yes",
         "evidence": "'Actual class', 'Predicted class', 'Count' are plain and consistent."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark class labels on white."
@@ -98,6 +102,10 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title, grey subtitle on white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a 3x3 grid of blue count cells with row names Billing, Returns, Shipping left-aligned at the grid's left edge."
       }
     },
     "editorial": {
@@ -129,10 +137,6 @@
         "answer": "yes",
         "evidence": "'Actual class', 'Predicted class', 'Count' are plain and consistent."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black class labels on cream."
@@ -144,6 +148,10 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title, warm grey subtitle on cream."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Terracotta confusion matrix; row labels sit beside square cells, no horizontal bars."
       }
     },
     "midnight": {
@@ -175,10 +183,6 @@
         "answer": "yes",
         "evidence": "'Actual class', 'Predicted class', 'Count' are plain and consistent."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White class labels on dark navy."
@@ -190,6 +194,10 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "White title, light grey-blue subtitle on dark navy."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark matrix with Actual class rows and Predicted class columns; there are no horizontal bars."
       }
     },
     "neutral": {
@@ -221,10 +229,6 @@
         "answer": "yes",
         "evidence": "'Actual class', 'Predicted class', 'Count' are plain and consistent."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark class labels on white."
@@ -236,6 +240,10 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title, grey subtitle on white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a 3x3 matrix of bordered blue cells (780, 720, 650 on the diagonal) with row names in a left column, not beside bars."
       }
     },
     "technical": {
@@ -267,10 +275,6 @@
         "answer": "yes",
         "evidence": "'Actual class', 'Predicted class', 'Count' are plain and consistent."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark class labels on near-white."
@@ -282,17 +286,81 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Navy title, slate subtitle on near-white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Count matrix with 780/720/650 diagonal cells and a four-step key; no horizontal bars."
       }
     }
   },
-  "images": {
-    "clinical": "sha256:517799e479506805e2b35cba437b378388b6e2bafe3a8d88c2afdbf7da440d08",
-    "consulting": "sha256:082943de5a7da59ebec69ab4de5977523778344e40f6cf5be35babcfb7cd4007",
-    "editorial": "sha256:03867926c8ec8bc8a03bbbe5c219b0c8e3f4b1b4e3f574595f41179ec65d80e3",
-    "midnight": "sha256:07632a6e901a09832597ccff1aa80250c12583300b8c68541f75a493899f0d52",
-    "neutral": "sha256:fe323c7f30ee2a1b7176bc0046567010b34fd192c99d4a745fb4a4bd605b2342",
-    "technical": "sha256:a705e529552300f8c7ad3e87036492464bb050233fffdccead0440a163cd3272"
-  },
+  "history": [
+    {
+      "definition": "sha256:2b210571c0e2191c4a80da0b0f00fd57bd9a5041aca2b448c4897b26e821b530",
+      "checklist": "sha256:ffadec9671ccf97be4ca338407c04d0a81ff04ef9a0548b980d49749c799fb16",
+      "images": {
+        "clinical": "sha256:517799e479506805e2b35cba437b378388b6e2bafe3a8d88c2afdbf7da440d08",
+        "consulting": "sha256:082943de5a7da59ebec69ab4de5977523778344e40f6cf5be35babcfb7cd4007",
+        "editorial": "sha256:03867926c8ec8bc8a03bbbe5c219b0c8e3f4b1b4e3f574595f41179ec65d80e3",
+        "midnight": "sha256:07632a6e901a09832597ccff1aa80250c12583300b8c68541f75a493899f0d52",
+        "neutral": "sha256:fe323c7f30ee2a1b7176bc0046567010b34fd192c99d4a745fb4a4bd605b2342",
+        "technical": "sha256:a705e529552300f8c7ad3e87036492464bb050233fffdccead0440a163cd3272"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars; a matrix grid."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:2b210571c0e2191c4a80da0b0f00fd57bd9a5041aca2b448c4897b26e821b530",
+      "checklist": "sha256:ffadec9671ccf97be4ca338407c04d0a81ff04ef9a0548b980d49749c799fb16",
+      "images": {
+        "clinical": "sha256:517799e479506805e2b35cba437b378388b6e2bafe3a8d88c2afdbf7da440d08",
+        "consulting": "sha256:082943de5a7da59ebec69ab4de5977523778344e40f6cf5be35babcfb7cd4007",
+        "editorial": "sha256:03867926c8ec8bc8a03bbbe5c219b0c8e3f4b1b4e3f574595f41179ec65d80e3",
+        "midnight": "sha256:07632a6e901a09832597ccff1aa80250c12583300b8c68541f75a493899f0d52",
+        "neutral": "sha256:fe323c7f30ee2a1b7176bc0046567010b34fd192c99d4a745fb4a4bd605b2342",
+        "technical": "sha256:a705e529552300f8c7ad3e87036492464bb050233fffdccead0440a163cd3272"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        }
+      }
+    }
+  ],
   "imageDiffs": {
     "clinical": {
       "judgedHash": "sha256:517799e479506805e2b35cba437b378388b6e2bafe3a8d88c2afdbf7da440d08",

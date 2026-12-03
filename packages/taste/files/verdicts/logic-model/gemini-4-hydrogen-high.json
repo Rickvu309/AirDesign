@@ -1,0 +1,80 @@
+{
+  "block": "logic-model",
+  "definition": "sha256:b2bd813b693da2f5fab0aa57d53a152cdd566d1767b7f7763323d5e1285a73d4",
+  "checklist": "sha256:a77f6f7d58ea392660b628e974b30183e9502df6bf0183f5fc2f527b6f614761",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:11d6d992b5b602f9c8bd77bc916b0e437e22e1dd015bfee18331871e76b3bc3b",
+    "consulting": "sha256:71cfb8251f99cace806e175746dc25f73717b2aa74c5f757f8c92a6a5799074b",
+    "editorial": "sha256:d8476ffc9debd5147e6b92af60d3ed8cbfdcfcceeb9c797c05fb93a8a7eb3541",
+    "midnight": "sha256:f4b277364b68ef3e87aaeb7f7ac0303d9d04fc2eb3e8567adc2b8abb004737c7",
+    "neutral": "sha256:87e99fb23ddb85e010a4d228dce0a39f68e12748df5cc8a1444e766a44fc354c",
+    "technical": "sha256:5633af35da65b92dfbdb4a799665b9d3a961249e6a2bb5ba0bfb4eed390bd5e6"
+  },
+  "answers": {
+    "clinical": {
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "With pale-grey Planned work headers and cobalt-blue Intended results headers on white, all five stage boxes use plain uniform black bullet dots."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels appear; the white slide shows five horizontal flow cards (`Inputs` through `Impact`, the last three with clinical-blue headers) above a full-width `Assumptions` card."
+      }
+    },
+    "consulting": {
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "With serif title, light-grey Planned work headers, and royal-blue Intended results headers, every bullet across Inputs through Impact is an identical plain dot."
+      }
+    },
+    "editorial": {
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "On the cream slide with beige Planned work headers and burnt-sienna Intended results headers, all five boxes use consistent plain dark bullet dots."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Across the five warm-tan and terracotta-headed stage boxes (`Inputs` through `Impact`) on a cream background, all 9 bullet items (`Energy advisers` to `Less fuel poverty`) avoid trailing semicolons, commas, and conjunctions."
+      }
+    },
+    "midnight": {
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "On the dark navy slide with slate-grey Planned work headers and bright blue Intended results headers, all list items use uniform white round bullets."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Across the five rounded dark-navy cards (`Outputs`, `Outcomes`, `Impact` highlighted in periwinkle blue), all 9 white bullet items omit trailing semicolons, commas, and conjunctions."
+      }
+    },
+    "neutral": {
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "With rounded off-white Planned work headers and medium-blue Intended results headers on white, all five boxes use plain circular black bullets."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No list items are in a sequence or rank order; within each of the five boxes (`Inputs`, `Activities`, `Outputs`, `Outcomes`, `Impact`), the 1–2 circular bullet items represent parallel resources or results."
+      }
+    },
+    "technical": {
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "On the faint icy canvas with cool-grey Planned work headers and deep-cobalt Intended results headers, every item uses a uniform plain dark bullet dot."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels exist; the pale cool-gray slide connects five flow cards (`Outputs`, `Outcomes`, `Impact` with deep-navy headers) via arrows above an `Assumptions` bar."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "On the pale cool-gray slide with deep-navy-headed result cards (`Outputs`, `Outcomes`, `Impact`), all 9 bullet items avoid trailing semicolons, commas, and conjunctions."
+      }
+    }
+  }
+}

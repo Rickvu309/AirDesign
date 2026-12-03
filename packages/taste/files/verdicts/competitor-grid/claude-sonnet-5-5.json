@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:01b1024e2fb9bd39b02c8f1ae08f69dfca311a6c8ae2a20d17f9d775671f4a58",
+    "consulting": "sha256:6d1f3b990c610f40859b946448d73c3b17fc7c1faae0ceab2abd745ce463b3d2",
+    "editorial": "sha256:b00d715a30afc0e47fe5cb4c55f70a1585f4326c506486b673027f099e48a2c5",
+    "midnight": "sha256:525cac58fee79b1967dac09b6be8c2a3220a82b6b2976a4d47dd962903593296",
+    "neutral": "sha256:008e1404943feab6aaf68584676775fd7e8374f897dad9649529e9348b0b1735",
+    "technical": "sha256:4b48aea093ccf27eab1d9c021da0c98bb28226f9afaa76e590c8e02cdbcdf9cf"
+  },
   "answers": {
     "clinical": {
       "cg-competitor-rows": {
@@ -45,10 +53,6 @@
         "answer": "yes",
         "evidence": "Plain terms like Per seat, Self-serve, Regions"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark names on white; slate headers about 7:1"
@@ -65,10 +69,6 @@
         "answer": "yes",
         "evidence": "Marks are symbols that need one compact key"
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacks"
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "Key has no enclosing box"
@@ -80,6 +80,14 @@
       "legend-contrast": {
         "answer": "yes",
         "evidence": "Slate key text on white above 4.5:1"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "A five-company table (Ours, Northwind, Contoso, Fabrikam, Tailspin) with Harvey-ball cells in blue; no horizontal bars exist."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The key above the table (Yes, Partly, No, Not known) explains Harvey-ball symbols; there is no stacked bar whose segments it would map to."
       }
     },
     "consulting": {
@@ -119,10 +127,6 @@
         "answer": "yes",
         "evidence": "Plain terms"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black names, grey headers about 5.7:1 on white"
@@ -139,10 +143,6 @@
         "answer": "yes",
         "evidence": "Symbols need a key"
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacks"
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "No box"
@@ -154,6 +154,14 @@
       "legend-contrast": {
         "answer": "yes",
         "evidence": "Grey key text on white about 5.7:1"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "A five-company table with bright blue circle ratings in the Self-serve column; no horizontal bars."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the legend only maps blue circle glyphs to Yes, Partly, No and Not known for the Self-serve column of the grid."
       }
     },
     "editorial": {
@@ -193,10 +201,6 @@
         "answer": "yes",
         "evidence": "Plain terms"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on cream; brown-grey headers around 5:1"
@@ -213,10 +217,6 @@
         "answer": "yes",
         "evidence": "Symbols need a key"
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacks"
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "No box"
@@ -228,6 +228,14 @@
       "legend-contrast": {
         "answer": "yes",
         "evidence": "Brown-grey key text on cream around 4.8:1"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Terracotta table with bold company names in a column and symbol cells; no horizontal bars."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the top legend explains Yes, Partly, No and Not known circle glyphs used in the Self-serve column of a rust-coloured table."
       }
     },
     "midnight": {
@@ -267,10 +275,6 @@
         "answer": "yes",
         "evidence": "Plain terms"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White text and grey-blue heads on dark navy"
@@ -287,10 +291,6 @@
         "answer": "yes",
         "evidence": "Symbols need a key"
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacks"
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "No box"
@@ -302,6 +302,14 @@
       "legend-contrast": {
         "answer": "yes",
         "evidence": "Light grey-blue key text on navy"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark table with company names in a column and light-blue circles; there are no bars."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the legend decodes blue filled, half and empty circles in the Self-serve column of a five-row company table."
       }
     },
     "neutral": {
@@ -341,10 +349,6 @@
         "answer": "yes",
         "evidence": "Plain terms"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black and mid-grey on white"
@@ -361,10 +365,6 @@
         "answer": "yes",
         "evidence": "Symbols need a key"
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacks"
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "No box"
@@ -376,6 +376,14 @@
       "legend-contrast": {
         "answer": "yes",
         "evidence": "Grey key text on white above 4.5:1"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Plain table with five company rows and a Self-serve circle column; no horizontal bars."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The four-item key at top left describes circle symbols in the table; no stack exists."
       }
     },
     "technical": {
@@ -415,10 +423,6 @@
         "answer": "yes",
         "evidence": "Plain terms"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black and slate on near-white"
@@ -435,10 +439,6 @@
         "answer": "yes",
         "evidence": "Symbols need a key"
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacks"
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "No box"
@@ -450,59 +450,15 @@
       "legend-contrast": {
         "answer": "yes",
         "evidence": "Slate key text on near-white above 4.5:1"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Navy-accent table with company names, numbers and circle marks; no bars beside labels."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The key above the header explains the circle marks only; there is no stack."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:01b1024e2fb9bd39b02c8f1ae08f69dfca311a6c8ae2a20d17f9d775671f4a58",
-    "consulting": "sha256:6d1f3b990c610f40859b946448d73c3b17fc7c1faae0ceab2abd745ce463b3d2",
-    "editorial": "sha256:b00d715a30afc0e47fe5cb4c55f70a1585f4326c506486b673027f099e48a2c5",
-    "midnight": "sha256:525cac58fee79b1967dac09b6be8c2a3220a82b6b2976a4d47dd962903593296",
-    "neutral": "sha256:008e1404943feab6aaf68584676775fd7e8374f897dad9649529e9348b0b1735",
-    "technical": "sha256:4b48aea093ccf27eab1d9c021da0c98bb28226f9afaa76e590c8e02cdbcdf9cf"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:41a8e9bcb71125400a0c75da69fa0ac9bec3c28daa326703225062a331dc22d5",
-      "freshHash": "sha256:01b1024e2fb9bd39b02c8f1ae08f69dfca311a6c8ae2a20d17f9d775671f4a58",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 14
-    },
-    "consulting": {
-      "judgedHash": "sha256:2b5947e3050c270856c50b6bcacf88dca7568504a942c8a837aca3dfd747520e",
-      "freshHash": "sha256:6d1f3b990c610f40859b946448d73c3b17fc7c1faae0ceab2abd745ce463b3d2",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 16
-    },
-    "editorial": {
-      "judgedHash": "sha256:03c5d521bc239e312c375dfc7c9a09e81eaaf55cdd56eb4d412362371d62ec65",
-      "freshHash": "sha256:b00d715a30afc0e47fe5cb4c55f70a1585f4326c506486b673027f099e48a2c5",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 21
-    },
-    "midnight": {
-      "judgedHash": "sha256:3448e1d71d4093ab3aea74505800e3fc1813f0485f7b6f63018e858c4494c227",
-      "freshHash": "sha256:525cac58fee79b1967dac09b6be8c2a3220a82b6b2976a4d47dd962903593296",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00014467592592592592,
-      "maxChannelDelta": 26
-    },
-    "neutral": {
-      "judgedHash": "sha256:23f005fc155865af4c914528eb0c1179d0f3a8debcc1215d4344411be5d5f0b8",
-      "freshHash": "sha256:008e1404943feab6aaf68584676775fd7e8374f897dad9649529e9348b0b1735",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 22
-    },
-    "technical": {
-      "judgedHash": "sha256:4b48aea093ccf27eab1d9c021da0c98bb28226f9afaa76e590c8e02cdbcdf9cf",
-      "freshHash": "sha256:4b48aea093ccf27eab1d9c021da0c98bb28226f9afaa76e590c8e02cdbcdf9cf",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -788,6 +744,163 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:d696a35165fc17aacbbf53def4aa9ba22ab8d05db3155036205bef8d7353bd03",
+      "checklist": "sha256:eeb09c245a593acd9253c44d11431bf3669b5b74eb88c184273fcc69c0a2c2d0",
+      "images": {
+        "clinical": "sha256:01b1024e2fb9bd39b02c8f1ae08f69dfca311a6c8ae2a20d17f9d775671f4a58",
+        "consulting": "sha256:6d1f3b990c610f40859b946448d73c3b17fc7c1faae0ceab2abd745ce463b3d2",
+        "editorial": "sha256:b00d715a30afc0e47fe5cb4c55f70a1585f4326c506486b673027f099e48a2c5",
+        "midnight": "sha256:525cac58fee79b1967dac09b6be8c2a3220a82b6b2976a4d47dd962903593296",
+        "neutral": "sha256:008e1404943feab6aaf68584676775fd7e8374f897dad9649529e9348b0b1735",
+        "technical": "sha256:4b48aea093ccf27eab1d9c021da0c98bb28226f9afaa76e590c8e02cdbcdf9cf"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars"
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacks"
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacks"
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:d696a35165fc17aacbbf53def4aa9ba22ab8d05db3155036205bef8d7353bd03",
+      "checklist": "sha256:eeb09c245a593acd9253c44d11431bf3669b5b74eb88c184273fcc69c0a2c2d0",
+      "images": {
+        "clinical": "sha256:01b1024e2fb9bd39b02c8f1ae08f69dfca311a6c8ae2a20d17f9d775671f4a58",
+        "consulting": "sha256:6d1f3b990c610f40859b946448d73c3b17fc7c1faae0ceab2abd745ce463b3d2",
+        "editorial": "sha256:b00d715a30afc0e47fe5cb4c55f70a1585f4326c506486b673027f099e48a2c5",
+        "midnight": "sha256:525cac58fee79b1967dac09b6be8c2a3220a82b6b2976a4d47dd962903593296",
+        "neutral": "sha256:008e1404943feab6aaf68584676775fd7e8374f897dad9649529e9348b0b1735",
+        "technical": "sha256:4b48aea093ccf27eab1d9c021da0c98bb28226f9afaa76e590c8e02cdbcdf9cf"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          }
+        },
+        "neutral": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacks"
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:d696a35165fc17aacbbf53def4aa9ba22ab8d05db3155036205bef8d7353bd03",
+      "checklist": "sha256:eeb09c245a593acd9253c44d11431bf3669b5b74eb88c184273fcc69c0a2c2d0",
+      "images": {
+        "clinical": "sha256:01b1024e2fb9bd39b02c8f1ae08f69dfca311a6c8ae2a20d17f9d775671f4a58",
+        "consulting": "sha256:6d1f3b990c610f40859b946448d73c3b17fc7c1faae0ceab2abd745ce463b3d2",
+        "editorial": "sha256:b00d715a30afc0e47fe5cb4c55f70a1585f4326c506486b673027f099e48a2c5",
+        "midnight": "sha256:525cac58fee79b1967dac09b6be8c2a3220a82b6b2976a4d47dd962903593296",
+        "neutral": "sha256:008e1404943feab6aaf68584676775fd7e8374f897dad9649529e9348b0b1735",
+        "technical": "sha256:4b48aea093ccf27eab1d9c021da0c98bb28226f9afaa76e590c8e02cdbcdf9cf"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacks"
+          }
+        },
+        "editorial": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacks"
+          }
+        },
+        "midnight": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacks"
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:41a8e9bcb71125400a0c75da69fa0ac9bec3c28daa326703225062a331dc22d5",
+      "freshHash": "sha256:01b1024e2fb9bd39b02c8f1ae08f69dfca311a6c8ae2a20d17f9d775671f4a58",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 14
+    },
+    "consulting": {
+      "judgedHash": "sha256:2b5947e3050c270856c50b6bcacf88dca7568504a942c8a837aca3dfd747520e",
+      "freshHash": "sha256:6d1f3b990c610f40859b946448d73c3b17fc7c1faae0ceab2abd745ce463b3d2",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 16
+    },
+    "editorial": {
+      "judgedHash": "sha256:03c5d521bc239e312c375dfc7c9a09e81eaaf55cdd56eb4d412362371d62ec65",
+      "freshHash": "sha256:b00d715a30afc0e47fe5cb4c55f70a1585f4326c506486b673027f099e48a2c5",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 21
+    },
+    "midnight": {
+      "judgedHash": "sha256:3448e1d71d4093ab3aea74505800e3fc1813f0485f7b6f63018e858c4494c227",
+      "freshHash": "sha256:525cac58fee79b1967dac09b6be8c2a3220a82b6b2976a4d47dd962903593296",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00014467592592592592,
+      "maxChannelDelta": 26
+    },
+    "neutral": {
+      "judgedHash": "sha256:23f005fc155865af4c914528eb0c1179d0f3a8debcc1215d4344411be5d5f0b8",
+      "freshHash": "sha256:008e1404943feab6aaf68584676775fd7e8374f897dad9649529e9348b0b1735",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 22
+    },
+    "technical": {
+      "judgedHash": "sha256:4b48aea093ccf27eab1d9c021da0c98bb28226f9afaa76e590c8e02cdbcdf9cf",
+      "freshHash": "sha256:4b48aea093ccf27eab1d9c021da0c98bb28226f9afaa76e590c8e02cdbcdf9cf",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

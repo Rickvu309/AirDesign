@@ -1,0 +1,313 @@
+{
+  "block": "list",
+  "variant": "number",
+  "definition": "sha256:c1f4da71f20c6a7016d266c5a4c96a201889a4ee6b06f26a51301f10cb27ce1f",
+  "checklist": "sha256:3e3410561c39d28c7f32ada91aad322a236d5f5fca2cdd0a1d39173949820836",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:0b5a36af90db0d67fae882e28ac71d9dff1ca5fc1083833b4ba1312603181423",
+    "consulting": "sha256:344fabe672aa23ab5d16df2ace9eeae26496950dd30764da4eb1e24367ffcce3",
+    "editorial": "sha256:544edf8515861dfa501b39f7921022732b2225f0bea141b6dabb9b4cdb46d22c",
+    "midnight": "sha256:5209791c4f30dbfc10b122d30dfa06b6df755c0316a15c537a9e5d5d17f49ab1",
+    "neutral": "sha256:12f47710674f75b1936941c36e0a09de7737541e0ade653d2c295ec3bbabeb33",
+    "technical": "sha256:bd514ae420d107491a77ab9198efb48f7300f9b28ac7eed78551b7e744feec83"
+  },
+  "answers": {
+    "clinical": {
+      "list-length": {
+        "answer": "yes",
+        "evidence": "The numbered list contains 5 items, cleanly within the two-to-seven guideline."
+      },
+      "list-flat": {
+        "answer": "yes",
+        "evidence": "All 5 items sit at a single flat indentation level with no sub-items."
+      },
+      "list-similar-lengths": {
+        "answer": "yes",
+        "evidence": "Items range tightly from 3 to 5 words plus percentage (\"Slow postal returns · 35%\" to \"Different prices in the app · 28%\"), all under 1.4x the shortest length."
+      },
+      "list-varied-starts": {
+        "answer": "yes",
+        "evidence": "Each item opens with a different adjective (\"Unclear\", \"Slow\", \"Different\", \"Hard-to-find\", \"Late\") with no leading articles."
+      },
+      "list-no-argument": {
+        "answer": "yes",
+        "evidence": "Every line is a brief noun phrase paired with its share, free of causal reasoning or multi-sentence arguments."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold dark-slate heading \"Top complaints by share of customer interviews\" contrasts strongly on the pure white clinical background."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All 5 entries share one parallel pattern: modifier + complaint noun phrase + middot + percentage."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Items are explicitly ranked from highest share (42%) down to lowest (14%) and numbered 1. through 5. to show rank order."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The bold lead-in heading \"Top complaints by share of customer interviews\" introduces the five ranked items directly above."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "Only with bullet items: this is a numbered list (1.–5.) rather than a bulleted list."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Only with icons on list items: items use sequential numbers (1.–5.) with no icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark charcoal-slate numerals and item copy sit on pure white with contrast well above 4.5:1."
+      }
+    },
+    "consulting": {
+      "list-length": {
+        "answer": "yes",
+        "evidence": "Five numbered items appear beneath the heading."
+      },
+      "list-flat": {
+        "answer": "yes",
+        "evidence": "The list stays strictly one level deep with uniform left alignment."
+      },
+      "list-similar-lengths": {
+        "answer": "yes",
+        "evidence": "All five single-line items are comparable in length (25–34 characters), with none approaching twice the shortest."
+      },
+      "list-varied-starts": {
+        "answer": "yes",
+        "evidence": "Entries start with five distinct words—\"Unclear\", \"Slow\", \"Different\", \"Hard-to-find\", \"Late\"—without leading articles."
+      },
+      "list-no-argument": {
+        "answer": "yes",
+        "evidence": "Concise complaint labels plus percentages contain zero cause-and-effect prose."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold dark-navy serif heading reads crisply against the pure white consulting canvas."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Every item follows the same \"[Adjective] [noun phrase] · [share]%\" grammar."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Sequential numbers 1. through 5. match the descending share ranking from 42% to 14%."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "A bold serif lead-in title directly introduces the numbered complaints below it."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "Only with bullet items: the list uses ordered numbers 1.–5. rather than bullets."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Only with icons on list items: sequential numerals lead each item instead of icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy sans-serif items and numbers maintain strong AA contrast on white."
+      }
+    },
+    "editorial": {
+      "list-length": {
+        "answer": "yes",
+        "evidence": "Exactly 5 numbered complaints are shown."
+      },
+      "list-flat": {
+        "answer": "yes",
+        "evidence": "All five items occupy a single flat level with no nested sub-bullets."
+      },
+      "list-similar-lengths": {
+        "answer": "yes",
+        "evidence": "Each entry fits neatly on one short line of 25–34 characters, well within a 2x length ratio."
+      },
+      "list-varied-starts": {
+        "answer": "yes",
+        "evidence": "Each item opens with a unique descriptor (\"Unclear\", \"Slow\", \"Different\", \"Hard-to-find\", \"Late\") and omits articles."
+      },
+      "list-no-argument": {
+        "answer": "yes",
+        "evidence": "Short noun phrases paired with percentages avoid explanatory sentences or causal claims."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold near-black serif heading contrasts strongly on the warm cream editorial background."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All five lines follow parallel noun-phrase-plus-percentage construction."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Numbers 1. to 5. reflect the strict descending rank order (42%, 35%, 28%, 21%, 14%)."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "\"Top complaints by share of customer interviews\" serves as a clear lead-in heading above item 1."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Only with icons on list items: plain numerals mark each row with no icons present."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Charcoal sans-serif items and numerals read clearly against the light warm-ivory canvas."
+      }
+    },
+    "midnight": {
+      "list-length": {
+        "answer": "yes",
+        "evidence": "Five items make up the ranked list."
+      },
+      "list-flat": {
+        "answer": "yes",
+        "evidence": "The list is strictly one level deep with no sub-levels."
+      },
+      "list-similar-lengths": {
+        "answer": "yes",
+        "evidence": "All five entries are single-line phrases of closely matched length (shortest 25 chars, longest 34 chars)."
+      },
+      "list-varied-starts": {
+        "answer": "yes",
+        "evidence": "Every item starts with a distinct word (\"Unclear\", \"Slow\", \"Different\", \"Hard-to-find\", \"Late\") with articles dropped."
+      },
+      "list-no-argument": {
+        "answer": "yes",
+        "evidence": "Items list concise complaint topics and shares with no causal prose."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bright white bold sans-serif heading text contrasts sharply against the deep midnight-navy slide."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Every entry mirrors the same adjective + complaint noun phrase + middot + percentage structure."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Ordered numerals 1.–5. track the descending frequency ranking from 42% down to 14%."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The bold heading \"Top complaints by share of customer interviews\" introduces the numbered list directly."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "Only with bullet items: entries use sequential numbers 1.–5. rather than bullets."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Only with icons on list items: items use numeric markers only, with no icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Crisp white item text and numerals stand out cleanly against the dark navy background."
+      }
+    },
+    "neutral": {
+      "list-length": {
+        "answer": "yes",
+        "evidence": "The list presents 5 ranked items."
+      },
+      "list-flat": {
+        "answer": "yes",
+        "evidence": "One flat list level appears with no indented sub-items."
+      },
+      "list-similar-lengths": {
+        "answer": "yes",
+        "evidence": "All five entries span 3–5 words plus a percentage, keeping line lengths highly uniform."
+      },
+      "list-varied-starts": {
+        "answer": "yes",
+        "evidence": "Every row begins with a different opening word (\"Unclear\", \"Slow\", \"Different\", \"Hard-to-find\", \"Late\") and no leading \"The\" or \"A\"."
+      },
+      "list-no-argument": {
+        "answer": "yes",
+        "evidence": "Items state topic-and-share pairs without cause-and-effect explanations."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold heading text stands out cleanly on the pure white neutral background."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All five items share identical grammatical structure ending in \"· XX%\"."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Numbering 1. through 5. clearly expresses the descending rank from 42% to 14%."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The bold title \"Top complaints by share of customer interviews\" introduces the five items immediately below."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "Only with bullet items: the list uses ordered numbers 1.–5., not bullet markers."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Only with icons on list items: items are prefixed by plain numerals with no icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black list text and numbers contrast strongly against the white slide surface."
+      }
+    },
+    "technical": {
+      "list-length": {
+        "answer": "yes",
+        "evidence": "Five numbered entries appear on the slide."
+      },
+      "list-flat": {
+        "answer": "yes",
+        "evidence": "Items sit at a single flat hierarchy level."
+      },
+      "list-similar-lengths": {
+        "answer": "yes",
+        "evidence": "Each entry takes one brief line of 25–34 characters with tight visual balance."
+      },
+      "list-no-argument": {
+        "answer": "yes",
+        "evidence": "Each entry gives only a complaint label and percentage, containing no causal argument."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold dark-navy heading reads clearly against the pale ice-gray technical surface."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All five lines consistently pair a modified noun phrase with a middot and percentage."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Numbers 1. to 5. encode the strict descending rank order (42% down to 14%)."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "\"Top complaints by share of customer interviews\" sits directly above item 1 as a bold lead-in."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "Only with bullet items: this list is numbered 1.–5. rather than bulleted."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Only with icons on list items: items use numbers 1.–5. with no icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy-charcoal copy and numbers easily surpass AA contrast on the pale cool-gray background."
+      }
+    }
+  }
+}

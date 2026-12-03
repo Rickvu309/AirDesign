@@ -1,0 +1,80 @@
+{
+  "block": "api-example",
+  "definition": "sha256:8670c8b90e61d3978bf8b2b0c372b98c19cdb9486a1d10d5f4ee9b624a92653d",
+  "checklist": "sha256:197e104008acd021afdec39baefec36e3f83cd5edaec26a5ba4888c2e136dc8d",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:c83dc3918f18e93b8aa4afb0a353da04488b0050aae30db58358c2d015157389",
+    "consulting": "sha256:d21c4097080a47d145b3d3357f7e9e2d4520becbace008d3a26a699f8ee8e81c",
+    "editorial": "sha256:fc2adebc7c5108517307bd620f89f7c28389dd8bd2d8292849c3941b7e7b7a74",
+    "midnight": "sha256:f8cc6d3d76a2f5d174db4a9afed97dd2f20e8ebbd6a9e38ab74b04de6d1b544e",
+    "neutral": "sha256:a5c7e0a3683bce7c97b2548a18a46949104110032749ffcc008612f9ebc42485",
+    "technical": "sha256:0485f6714be0479b9c936acb9302530d2fe950a61e8543d04a940f7d1d2e94b0"
+  },
+  "answers": {
+    "clinical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Two grey code panels (Request POST /v1/shipping-quotes and Response 200 OK) with JSON and side notes; no horizontal bars with labels."
+      },
+      "api-example-error-case": {
+        "answer": "n/a",
+        "evidence": "Only a Response 200 OK block with priceCents 650 and deliveryDays 3 is shown on the grey panel; no error response or error status code."
+      }
+    },
+    "consulting": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Serif-headed slide with request and response JSON blocks on grey panels; no bars."
+      },
+      "api-example-error-case": {
+        "answer": "n/a",
+        "evidence": "The serif-titled slide pairs a POST request with a 200 OK success response; there is no error response."
+      }
+    },
+    "editorial": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Beige request/response code panels with the optional-field note wrapping to four lines; no horizontal bars."
+      },
+      "api-example-error-case": {
+        "answer": "n/a",
+        "evidence": "Beige panels show the POST /v1/shipping-quotes request and a 200 OK response only; no error case."
+      }
+    },
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark rounded code panels showing the shipping-quote request and response; no bars."
+      },
+      "api-example-error-case": {
+        "answer": "n/a",
+        "evidence": "Dark panels show a request and a Response 200 OK; no error status or error body appears."
+      }
+    },
+    "neutral": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Light grey rounded JSON panels with annotations; no horizontal bars beside labels."
+      },
+      "api-example-error-case": {
+        "answer": "n/a",
+        "evidence": "Grey rounded panels show request and 200 OK response; no error response is presented."
+      }
+    },
+    "technical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Pale blue code panels with request and response JSON and a Counts business days note; no bars."
+      },
+      "api-example-error-case": {
+        "answer": "n/a",
+        "evidence": "Pale blue panels with a request and a 200 OK response; no error status code appears."
+      }
+    }
+  }
+}

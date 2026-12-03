@@ -41,10 +41,6 @@
         "answer": "yes",
         "evidence": "The title and first caption both say container, and the last caption repeats gate from the title."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The grid contains photos and no horizontal bars or bar labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The dark blue-gray captions stand out on white and the badge digits are white on dark blue."
@@ -86,10 +82,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The first and last captions repeat the title's terms container and gate, and the intervening captions refer to the container as it."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The rectangular panels are photographs, with no bar series or bar category labels."
       },
       "label-contrast": {
         "answer": "yes",
@@ -133,10 +125,6 @@
         "answer": "yes",
         "evidence": "Container and gate appear in the heading and recur in the captions for steps 1 and 4."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The layout uses two rows of photo panels and there are no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The captions are dark brown against cream and the light sequence digits stand out against black."
@@ -178,10 +166,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The headline and captions use container and gate consistently, with it referring to the container in the later steps."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The exhibit consists of photographs without any horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -225,10 +209,6 @@
         "answer": "yes",
         "evidence": "The captions use container and gate for the same things those terms name in the headline."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "None of the four photos is a horizontal bar plot and no bar labels appear."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark gray text is clearly visible on white, and the numbers are white against black circles."
@@ -270,10 +250,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The title and captions use container and gate consistently, while the middle steps describe what happens to the container."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are four photo panels and no horizontal bars to align category labels with."
       },
       "label-contrast": {
         "answer": "yes",
@@ -620,6 +596,95 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:b4091d68a0af2471c3bb1359d4193a7de466c4ec4997a1ef6594898007491eee",
+      "checklist": "sha256:c7f4417607c4e0f80d68075ef833e8b10ba3509ee477f7f990b2fa5a1e470ac6",
+      "images": {
+        "clinical": "sha256:90f9d778e1fa73bd26e2646645a2c4c7f871d005f1465ec674a769b82ff2ba7f",
+        "consulting": "sha256:79c4c881dcde2933cd0cf6cad7a55abc4334dbf048a85e2598a9f9e4f8d859a8",
+        "editorial": "sha256:50726efa26d6362a793bb531691cd3ffd22481c2b0a8668f91fdb3b733705c01",
+        "midnight": "sha256:3d6b44de205c4b9b449ccbb33b87c884b3c79796ed16adab03d8933ed25d52fd",
+        "neutral": "sha256:9c4f836c03818a4a2c338920afa8a4fd69b2473e1bf8cbb3806e1134872200ee",
+        "technical": "sha256:c585c801663cec4b95201ddc2d364f8ba2934939b5d1ca5939385c9c4a61888c"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The grid contains photos and no horizontal bars or bar labels."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The rectangular panels are photographs, with no bar series or bar category labels."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The layout uses two rows of photo panels and there are no horizontal bars."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The exhibit consists of photographs without any horizontal bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "None of the four photos is a horizontal bar plot and no bar labels appear."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are four photo panels and no horizontal bars to align category labels with."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

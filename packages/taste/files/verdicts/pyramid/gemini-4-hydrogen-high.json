@@ -1,0 +1,128 @@
+{
+  "block": "pyramid",
+  "definition": "sha256:6abbba1867fc8fc7014606ea8f3a8d4c057fa447e31272c3dcc7300488311127",
+  "checklist": "sha256:cb23b201a22246ab9fe61f1653559326157d352bcb1a970b9d7dbf25778b593e",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:7e4566088bfd5019a17cbe413ed392880f4cc5776bdbc5ba2b0a84f304e23aad",
+    "consulting": "sha256:134f3e5b8a582b195e9de5a0e429a08efce4b0443a66b594fe37e753cf5e57a2",
+    "editorial": "sha256:25958eaf740312d1ef179b98cd4fa77d72d2672a0658a51baceb886345beff0f",
+    "midnight": "sha256:4129581be8ee6038b40da08ea16a88d490c244144ea05d69483dc8080f7bb858",
+    "neutral": "sha256:3ec81ec09c65ba94526917e1f42f7fecea043b953a0374f4879310f1c6053747",
+    "technical": "sha256:acd099f2bfcf5d86d56aebc8b19cb158dd50954a88b2eab5e9c7577498e73275"
+  },
+  "answers": {
+    "clinical": {
+      "axis-same-scale": {
+        "answer": "n/a",
+        "evidence": "No comparable panels are present; the white clinical slide shows a single four-tier dark-blue pyramid (`Private clients` down to `Everyday clients`)."
+      },
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "No linear numeric scale with tick marks is drawn; the left side of the clinical-blue pyramid has only an unscaled directional arrow labeled `Assets per client rise to the top`."
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "No time axis exists; the single upward arrow on the clinical white slide denotes client asset level (`Assets per client rise to the top`), not time."
+      },
+      "axis-horizontal": {
+        "answer": "n/a",
+        "evidence": "No tick labels appear anywhere; the vertical arrow beside the clinical-blue pyramid has only its top caption `Assets per client rise to the top`."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels beside them appear; the white slide pairs four stacked clinical-blue trapezoids with right-side tier metrics (`$1M or more invested · 2,100 clients`, etc.)."
+      }
+    },
+    "consulting": {
+      "axis-same-scale": {
+        "answer": "n/a",
+        "evidence": "No comparable panels exist; the consulting white slide displays one vivid-blue four-tier pyramid."
+      },
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "No linear numeric scale or ticks exist; the left side of the vivid-blue pyramid shows only an ungraduated upward arrow."
+      },
+      "axis-horizontal": {
+        "answer": "n/a",
+        "evidence": "No tick labels are present; only the horizontal label `Assets per client rise to the top` sits beside the arrowhead of the vivid-blue pyramid's axis."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels exist; the consulting slide presents four stacked vivid-blue trapezoids and right-hand tier annotations."
+      }
+    },
+    "editorial": {
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "No linear numeric scale is present; the warm-cream slide pairs a terracotta four-tier pyramid with a single ungraduated vertical arrow."
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "No time axis is shown; the vertical arrow beside the terracotta pyramid indicates rising assets per client rather than chronological time."
+      },
+      "axis-horizontal": {
+        "answer": "n/a",
+        "evidence": "No tick labels appear on the warm-cream slide; the lone arrow on the left carries only its top descriptor `Assets per client rise to the top`."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels exist; the editorial slide displays four stacked terracotta trapezoids with tier stats on the right."
+      },
+      "axis-same-scale": {
+        "answer": "n/a",
+        "evidence": "There are no comparable panels; the warm-cream slide shows a single four-tier terracotta pyramid (`Private clients` down to `Everyday clients`) with one upward arrow (`Assets per client rise to the top`)."
+      }
+    },
+    "midnight": {
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "No time axis is drawn; on the deep-navy slide, the light vertical arrow beside the periwinkle pyramid indicates rising client assets."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels exist; the midnight slide stacks four periwinkle trapezoids beside right-aligned client statistics."
+      },
+      "axis-same-scale": {
+        "answer": "n/a",
+        "evidence": "There are no comparable panels; the deep-navy slide displays one four-tier periwinkle-blue pyramid beside a single left-side vertical arrow and right-side tier counts."
+      }
+    },
+    "neutral": {
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "No linear numeric scale or tick intervals exist; the white slide draws only an unscaled directional arrow beside the royal-blue pyramid."
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "No time axis exists; the upward arrow beside the royal-blue pyramid encodes wealth tier progression (`Assets per client rise to the top`)."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels appear; the neutral slide stacks four royal-blue trapezoid tiers with right-side tier counts."
+      },
+      "axis-same-scale": {
+        "answer": "n/a",
+        "evidence": "There are no comparable panels; the white slide presents a single bright-blue four-tier pyramid with one upward trend arrow on the left and tier descriptions on the right."
+      }
+    },
+    "technical": {
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "No time axis exists; on the pale cool-gray slide, the vertical navy arrow beside the pyramid represents assets per client."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels appear; the technical slide stacks four deep-navy trapezoids with tier counts on the right."
+      },
+      "axis-same-scale": {
+        "answer": "n/a",
+        "evidence": "There are no comparable panels; the pale-gray slide renders a single deep-navy four-tier pyramid with one upward vertical arrow and one column of tier metrics."
+      }
+    }
+  }
+}

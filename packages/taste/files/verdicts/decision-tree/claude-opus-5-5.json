@@ -1,0 +1,21 @@
+{
+  "block": "decision-tree",
+  "definition": "sha256:a24a154a4d671d6ceaaf95afbbadeda1f95f854cf4757b3cc0162511b0638b14",
+  "checklist": "sha256:1d5fb70951b9f2f46937c76e51ff5a5f6e8ec626e28f28cb7cd9ea7d7c7150c1",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "consulting": "sha256:836bd04920315c1cb30e7b449b8670f40aebc57d36db17b901b4311004cd631e"
+  },
+  "answers": {
+    "consulting": {
+      "dtree-outcomes-explained": {
+        "answer": "n/a",
+        "evidence": "Outcomes do not differ: all nine end boxes, Board approval through Manager approval, share one periwinkle fill and rectangular shape, while questions sit in grey boxes."
+      }
+    }
+  }
+}

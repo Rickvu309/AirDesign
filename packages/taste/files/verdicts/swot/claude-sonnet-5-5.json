@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:5beaee3fd864a004420bea4c110689a25187c74d1fa3b6016a0b812027cecc5d",
+    "consulting": "sha256:35f418cf2f78b57f052935377d57407be700f97c52bc284cdf9897b0160a8479",
+    "editorial": "sha256:a39b047cd0cb621c446716a2e4611a7e685151f9f9fec7612c428ace1ba55845",
+    "midnight": "sha256:5198add8d3d27e0fe878d414f06d7d4bd7e41bed23f1db514bc0f54f773c1d4a",
+    "neutral": "sha256:171df94653c2f484bf9c3361f1ec22a482e739973de07a899661424a0f91fab0",
+    "technical": "sha256:5bf76de4696e484931fc1b3e10901aec3b56f6bd62d74a4d3155ca924427f3eb"
+  },
   "answers": {
     "clinical": {
       "swot-four-groups": {
@@ -24,10 +32,6 @@
       "swot-pairs-stay-together": {
         "answer": "yes",
         "evidence": "Internal pair forms the top row and external pair the bottom row of a 2x2 grid"
-      },
-      "swot-helpful-and-harmful-sides": {
-        "answer": "yes",
-        "evidence": "Strengths and Opportunities share the left column; Weaknesses and Threats share the right, though no axis labels them"
       },
       "swot-refined-not-raw": {
         "answer": "yes",
@@ -61,10 +65,6 @@
         "answer": "yes",
         "evidence": "No trailing semicolons, commas or conjunctions"
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Plain bullets, no icon-led list"
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark slate text on white panel bodies"
@@ -72,6 +72,14 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Blue (about #0b5cb5) on white, well above 4.5:1"
+      },
+      "swot-helpful-and-harmful-sides": {
+        "answer": "yes",
+        "evidence": "Left column holds Strengths over Opportunities and right column holds Weaknesses over Threats, so helpful items share one side and harmful items the other."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Westport Haulage SWOT quadrants (pale grey headers with a blue title) list plain round bullets such as 'Lowest cost per mile' and 'Diesel up 18% this year'; no icons lead any item."
       }
     },
     "consulting": {
@@ -91,17 +99,9 @@
         "answer": "yes",
         "evidence": "Internal pair is the top row, external pair the bottom row"
       },
-      "swot-helpful-and-harmful-sides": {
-        "answer": "yes",
-        "evidence": "S and O in the left column, W and T in the right column"
-      },
       "swot-refined-not-raw": {
         "answer": "yes",
         "evidence": "Three short, quantified points per group"
-      },
-      "swot-position-not-plan": {
-        "answer": "yes",
-        "evidence": "No actions shown"
       },
       "swot-subject-named": {
         "answer": "yes",
@@ -110,10 +110,6 @@
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "Short noun-phrase items in each panel"
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Items not ranked or sequential"
       },
       "list-item-unordered": {
         "answer": "yes",
@@ -127,10 +123,6 @@
         "answer": "yes",
         "evidence": "No trailing punctuation"
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No icons"
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on white"
@@ -138,6 +130,18 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Bright blue on white, about 5.7:1"
+      },
+      "swot-helpful-and-harmful-sides": {
+        "answer": "yes",
+        "evidence": "Strengths and Opportunities stack in the left column, Weaknesses and Threats in the right, giving helpful versus harmful sides."
+      },
+      "swot-position-not-plan": {
+        "answer": "yes",
+        "evidence": "Items are facts about Westport Haulage (Own fleet of 240 trucks, Diesel up 18% this year); no action or recommendation line appears."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not an ordered list: the four grey-headed quadrants (Strengths, Weaknesses, Opportunities, Threats) hold plain round-bulleted points such as 'Own fleet of 240 trucks' with no sequence or ranking."
       }
     },
     "editorial": {
@@ -157,17 +161,9 @@
         "answer": "yes",
         "evidence": "Internal pair top row, external pair bottom row"
       },
-      "swot-helpful-and-harmful-sides": {
-        "answer": "yes",
-        "evidence": "S and O left, W and T right"
-      },
       "swot-refined-not-raw": {
         "answer": "yes",
         "evidence": "Three short points per group"
-      },
-      "swot-position-not-plan": {
-        "answer": "yes",
-        "evidence": "No actions"
       },
       "swot-subject-named": {
         "answer": "yes",
@@ -177,10 +173,6 @@
         "answer": "yes",
         "evidence": "Short noun-phrase items"
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Items not ranked or sequential"
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "Bullets mark entries"
@@ -193,10 +185,6 @@
         "answer": "yes",
         "evidence": "No trailing punctuation"
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No icons"
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on cream"
@@ -204,6 +192,22 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Rust on cream, about 5.4:1"
+      },
+      "swot-helpful-and-harmful-sides": {
+        "answer": "yes",
+        "evidence": "On the cream slide Strengths over Opportunities sit left and Weaknesses over Threats sit right, so helpful and harmful factors are on opposite sides."
+      },
+      "swot-position-not-plan": {
+        "answer": "yes",
+        "evidence": "Bullets only describe the position (One client, 34% of sales; Grants for new trucks); no what-to-do statement is shown."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The same dark round bullet precedes every item in all four beige-headed cards."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not an ordered list: the beige-headed quadrants carry unranked bullets like 'Two rivals up for sale', so no order exists for numbers to show."
       }
     },
     "midnight": {
@@ -223,17 +227,9 @@
         "answer": "yes",
         "evidence": "Internal pair top row, external pair bottom row"
       },
-      "swot-helpful-and-harmful-sides": {
-        "answer": "yes",
-        "evidence": "S and O left, W and T right"
-      },
       "swot-refined-not-raw": {
         "answer": "yes",
         "evidence": "Three short points per group"
-      },
-      "swot-position-not-plan": {
-        "answer": "yes",
-        "evidence": "No actions"
       },
       "swot-subject-named": {
         "answer": "yes",
@@ -242,10 +238,6 @@
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "Short noun-phrase items"
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Items not ranked or sequential"
       },
       "list-item-unordered": {
         "answer": "yes",
@@ -259,10 +251,6 @@
         "answer": "yes",
         "evidence": "No trailing punctuation"
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No icons"
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "White text on near-black navy"
@@ -270,6 +258,22 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Bright blue on dark navy, above 4.5:1"
+      },
+      "swot-helpful-and-harmful-sides": {
+        "answer": "yes",
+        "evidence": "Dark rounded cards put Strengths and Opportunities in the left column and Weaknesses and Threats in the right column."
+      },
+      "swot-position-not-plan": {
+        "answer": "yes",
+        "evidence": "All twelve lines are observations such as Driver turnover at 28% and A 7,000-driver shortage; none proposes action."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Every list item carries the identical white round bullet across the four navy cards."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not an ordered list: the dark rounded quadrants hold parallel unranked bullets such as 'Diesel up 18% this year', each quadrant an independent category."
       }
     },
     "neutral": {
@@ -289,17 +293,9 @@
         "answer": "yes",
         "evidence": "Internal pair top row, external pair bottom row"
       },
-      "swot-helpful-and-harmful-sides": {
-        "answer": "yes",
-        "evidence": "S and O left, W and T right"
-      },
       "swot-refined-not-raw": {
         "answer": "yes",
         "evidence": "Three short points per group"
-      },
-      "swot-position-not-plan": {
-        "answer": "yes",
-        "evidence": "No actions"
       },
       "swot-subject-named": {
         "answer": "yes",
@@ -308,10 +304,6 @@
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "Short noun-phrase items"
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Items not ranked or sequential"
       },
       "list-item-unordered": {
         "answer": "yes",
@@ -325,10 +317,6 @@
         "answer": "yes",
         "evidence": "No trailing punctuation"
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No icons"
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on white"
@@ -336,6 +324,22 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Blue on white, above 4.5:1"
+      },
+      "swot-helpful-and-harmful-sides": {
+        "answer": "yes",
+        "evidence": "Left column pairs Strengths with Opportunities and right column pairs Weaknesses with Threats, separating helpful from harmful."
+      },
+      "swot-position-not-plan": {
+        "answer": "yes",
+        "evidence": "Lines state position only (Two rivals up for sale, No tracking after pickup) and nothing says what to do about them."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Westport Haulage SWOT quadrants (rounded white cards with a blue title) list plain round bullets such as 'Lowest cost per mile' and 'Diesel up 18% this year'; no icons lead any item."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not an ordered list: rounded white cards under Threats list 'A 7,000-driver shortage' and two peers as unranked bullets, with no sequential meaning."
       }
     },
     "technical": {
@@ -355,17 +359,9 @@
         "answer": "yes",
         "evidence": "Internal pair top row, external pair bottom row"
       },
-      "swot-helpful-and-harmful-sides": {
-        "answer": "yes",
-        "evidence": "S and O left, W and T right"
-      },
       "swot-refined-not-raw": {
         "answer": "yes",
         "evidence": "Three short points per group"
-      },
-      "swot-position-not-plan": {
-        "answer": "yes",
-        "evidence": "No actions"
       },
       "swot-subject-named": {
         "answer": "yes",
@@ -375,10 +371,6 @@
         "answer": "yes",
         "evidence": "Short noun-phrase items"
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Items not ranked or sequential"
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "Bullets mark entries"
@@ -391,10 +383,6 @@
         "answer": "yes",
         "evidence": "No trailing punctuation"
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No icons"
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on off-white"
@@ -402,59 +390,23 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Navy-blue on off-white, above 4.5:1"
+      },
+      "swot-helpful-and-harmful-sides": {
+        "answer": "yes",
+        "evidence": "Strengths and Opportunities occupy the left column of pale blue-grey cards, Weaknesses and Threats the right column."
+      },
+      "swot-position-not-plan": {
+        "answer": "yes",
+        "evidence": "Each bullet is a fact about the position (Port volume up 6% a year, On-time delivery at 92%); no plan or action is stated."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Westport Haulage SWOT quadrants (light header strips with a navy title) list plain round bullets such as 'Lowest cost per mile' and 'Diesel up 18% this year'; no icons lead any item."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not an ordered list: small-dot bullets under Weaknesses, e.g. 'No tracking after pickup', are unranked facts in a 2x2 grid, not steps."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:5beaee3fd864a004420bea4c110689a25187c74d1fa3b6016a0b812027cecc5d",
-    "consulting": "sha256:35f418cf2f78b57f052935377d57407be700f97c52bc284cdf9897b0160a8479",
-    "editorial": "sha256:a39b047cd0cb621c446716a2e4611a7e685151f9f9fec7612c428ace1ba55845",
-    "midnight": "sha256:5198add8d3d27e0fe878d414f06d7d4bd7e41bed23f1db514bc0f54f773c1d4a",
-    "neutral": "sha256:171df94653c2f484bf9c3361f1ec22a482e739973de07a899661424a0f91fab0",
-    "technical": "sha256:5bf76de4696e484931fc1b3e10901aec3b56f6bd62d74a4d3155ca924427f3eb"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:5beaee3fd864a004420bea4c110689a25187c74d1fa3b6016a0b812027cecc5d",
-      "freshHash": "sha256:5beaee3fd864a004420bea4c110689a25187c74d1fa3b6016a0b812027cecc5d",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:35f418cf2f78b57f052935377d57407be700f97c52bc284cdf9897b0160a8479",
-      "freshHash": "sha256:35f418cf2f78b57f052935377d57407be700f97c52bc284cdf9897b0160a8479",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:a39b047cd0cb621c446716a2e4611a7e685151f9f9fec7612c428ace1ba55845",
-      "freshHash": "sha256:a39b047cd0cb621c446716a2e4611a7e685151f9f9fec7612c428ace1ba55845",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:5198add8d3d27e0fe878d414f06d7d4bd7e41bed23f1db514bc0f54f773c1d4a",
-      "freshHash": "sha256:5198add8d3d27e0fe878d414f06d7d4bd7e41bed23f1db514bc0f54f773c1d4a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:171df94653c2f484bf9c3361f1ec22a482e739973de07a899661424a0f91fab0",
-      "freshHash": "sha256:171df94653c2f484bf9c3361f1ec22a482e739973de07a899661424a0f91fab0",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:5bf76de4696e484931fc1b3e10901aec3b56f6bd62d74a4d3155ca924427f3eb",
-      "freshHash": "sha256:5bf76de4696e484931fc1b3e10901aec3b56f6bd62d74a4d3155ca924427f3eb",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -668,6 +620,272 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:7e28c79e8ec15a1edc690fb895608b12510ea9640ada28e1dc6af31bc186e11f",
+      "checklist": "sha256:e4ead369e6a36ae147a0b738b3400edd9c220df827cd5418ba34120bc629ed17",
+      "images": {
+        "clinical": "sha256:5beaee3fd864a004420bea4c110689a25187c74d1fa3b6016a0b812027cecc5d",
+        "consulting": "sha256:35f418cf2f78b57f052935377d57407be700f97c52bc284cdf9897b0160a8479",
+        "editorial": "sha256:a39b047cd0cb621c446716a2e4611a7e685151f9f9fec7612c428ace1ba55845",
+        "midnight": "sha256:5198add8d3d27e0fe878d414f06d7d4bd7e41bed23f1db514bc0f54f773c1d4a",
+        "neutral": "sha256:171df94653c2f484bf9c3361f1ec22a482e739973de07a899661424a0f91fab0",
+        "technical": "sha256:5bf76de4696e484931fc1b3e10901aec3b56f6bd62d74a4d3155ca924427f3eb"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "swot-position-not-plan": {
+            "answer": "yes",
+            "evidence": "No actions shown"
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons"
+          }
+        },
+        "midnight": {
+          "swot-position-not-plan": {
+            "answer": "yes",
+            "evidence": "No actions"
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons"
+          }
+        },
+        "neutral": {
+          "swot-position-not-plan": {
+            "answer": "yes",
+            "evidence": "No actions"
+          }
+        },
+        "technical": {
+          "swot-position-not-plan": {
+            "answer": "yes",
+            "evidence": "No actions"
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "swot-position-not-plan",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        },
+        {
+          "style": "midnight",
+          "rule": "swot-position-not-plan",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        },
+        {
+          "style": "neutral",
+          "rule": "swot-position-not-plan",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        },
+        {
+          "style": "technical",
+          "rule": "swot-position-not-plan",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:7e28c79e8ec15a1edc690fb895608b12510ea9640ada28e1dc6af31bc186e11f",
+      "checklist": "sha256:e4ead369e6a36ae147a0b738b3400edd9c220df827cd5418ba34120bc629ed17",
+      "images": {
+        "clinical": "sha256:5beaee3fd864a004420bea4c110689a25187c74d1fa3b6016a0b812027cecc5d",
+        "consulting": "sha256:35f418cf2f78b57f052935377d57407be700f97c52bc284cdf9897b0160a8479",
+        "editorial": "sha256:a39b047cd0cb621c446716a2e4611a7e685151f9f9fec7612c428ace1ba55845",
+        "midnight": "sha256:5198add8d3d27e0fe878d414f06d7d4bd7e41bed23f1db514bc0f54f773c1d4a",
+        "neutral": "sha256:171df94653c2f484bf9c3361f1ec22a482e739973de07a899661424a0f91fab0",
+        "technical": "sha256:5bf76de4696e484931fc1b3e10901aec3b56f6bd62d74a4d3155ca924427f3eb"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "swot-helpful-and-harmful-sides": {
+            "answer": "yes",
+            "evidence": "Strengths and Opportunities share the left column; Weaknesses and Threats share the right, though no axis labels them"
+          }
+        },
+        "consulting": {
+          "swot-helpful-and-harmful-sides": {
+            "answer": "yes",
+            "evidence": "S and O in the left column, W and T in the right column"
+          }
+        },
+        "editorial": {
+          "swot-helpful-and-harmful-sides": {
+            "answer": "yes",
+            "evidence": "S and O left, W and T right"
+          },
+          "swot-position-not-plan": {
+            "answer": "yes",
+            "evidence": "No actions"
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons"
+          }
+        },
+        "midnight": {
+          "swot-helpful-and-harmful-sides": {
+            "answer": "yes",
+            "evidence": "S and O left, W and T right"
+          }
+        },
+        "neutral": {
+          "swot-helpful-and-harmful-sides": {
+            "answer": "yes",
+            "evidence": "S and O left, W and T right"
+          }
+        },
+        "technical": {
+          "swot-helpful-and-harmful-sides": {
+            "answer": "yes",
+            "evidence": "S and O left, W and T right"
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:7e28c79e8ec15a1edc690fb895608b12510ea9640ada28e1dc6af31bc186e11f",
+      "checklist": "sha256:e4ead369e6a36ae147a0b738b3400edd9c220df827cd5418ba34120bc629ed17",
+      "images": {
+        "clinical": "sha256:5beaee3fd864a004420bea4c110689a25187c74d1fa3b6016a0b812027cecc5d",
+        "consulting": "sha256:35f418cf2f78b57f052935377d57407be700f97c52bc284cdf9897b0160a8479",
+        "editorial": "sha256:a39b047cd0cb621c446716a2e4611a7e685151f9f9fec7612c428ace1ba55845",
+        "midnight": "sha256:5198add8d3d27e0fe878d414f06d7d4bd7e41bed23f1db514bc0f54f773c1d4a",
+        "neutral": "sha256:171df94653c2f484bf9c3361f1ec22a482e739973de07a899661424a0f91fab0",
+        "technical": "sha256:5bf76de4696e484931fc1b3e10901aec3b56f6bd62d74a4d3155ca924427f3eb"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Plain bullets, no icon-led list"
+          }
+        },
+        "neutral": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons"
+          }
+        },
+        "technical": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons"
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:7e28c79e8ec15a1edc690fb895608b12510ea9640ada28e1dc6af31bc186e11f",
+      "checklist": "sha256:e4ead369e6a36ae147a0b738b3400edd9c220df827cd5418ba34120bc629ed17",
+      "images": {
+        "clinical": "sha256:5beaee3fd864a004420bea4c110689a25187c74d1fa3b6016a0b812027cecc5d",
+        "consulting": "sha256:35f418cf2f78b57f052935377d57407be700f97c52bc284cdf9897b0160a8479",
+        "editorial": "sha256:a39b047cd0cb621c446716a2e4611a7e685151f9f9fec7612c428ace1ba55845",
+        "midnight": "sha256:5198add8d3d27e0fe878d414f06d7d4bd7e41bed23f1db514bc0f54f773c1d4a",
+        "neutral": "sha256:171df94653c2f484bf9c3361f1ec22a482e739973de07a899661424a0f91fab0",
+        "technical": "sha256:5bf76de4696e484931fc1b3e10901aec3b56f6bd62d74a4d3155ca924427f3eb"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Items not ranked or sequential"
+          }
+        },
+        "editorial": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Items not ranked or sequential"
+          }
+        },
+        "midnight": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Items not ranked or sequential"
+          }
+        },
+        "neutral": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Items not ranked or sequential"
+          }
+        },
+        "technical": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Items not ranked or sequential"
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:5beaee3fd864a004420bea4c110689a25187c74d1fa3b6016a0b812027cecc5d",
+      "freshHash": "sha256:5beaee3fd864a004420bea4c110689a25187c74d1fa3b6016a0b812027cecc5d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:35f418cf2f78b57f052935377d57407be700f97c52bc284cdf9897b0160a8479",
+      "freshHash": "sha256:35f418cf2f78b57f052935377d57407be700f97c52bc284cdf9897b0160a8479",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:a39b047cd0cb621c446716a2e4611a7e685151f9f9fec7612c428ace1ba55845",
+      "freshHash": "sha256:a39b047cd0cb621c446716a2e4611a7e685151f9f9fec7612c428ace1ba55845",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:5198add8d3d27e0fe878d414f06d7d4bd7e41bed23f1db514bc0f54f773c1d4a",
+      "freshHash": "sha256:5198add8d3d27e0fe878d414f06d7d4bd7e41bed23f1db514bc0f54f773c1d4a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:171df94653c2f484bf9c3361f1ec22a482e739973de07a899661424a0f91fab0",
+      "freshHash": "sha256:171df94653c2f484bf9c3361f1ec22a482e739973de07a899661424a0f91fab0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:5bf76de4696e484931fc1b3e10901aec3b56f6bd62d74a4d3155ca924427f3eb",
+      "freshHash": "sha256:5bf76de4696e484931fc1b3e10901aec3b56f6bd62d74a4d3155ca924427f3eb",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

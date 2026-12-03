@@ -1,0 +1,68 @@
+{
+  "block": "feature-matrix",
+  "definition": "sha256:f22f5a8b2e6be707b9878d54d6f795c88a670739de9e678aa205737195ff0b5a",
+  "checklist": "sha256:77450be4ca64bfdaa00f91831ed927f840e976abe2423d6bf2302831ab720a46",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:189b8523c938de4ab1522339114dc1978a48a74af351a35a0dc57ab2b81a6a96",
+    "midnight": "sha256:7da80414eac48674faad504dc8bcae3c0f131e9d4d297e25c6cd8504bbc65245",
+    "technical": "sha256:7cef1ef87f545ae947444b097a46734a2d68c48552a853be07941f058df08d6d",
+    "consulting": "sha256:20bddccbd909d60e8e8efd4ead5bbd4088b0cdc40bf1595d34ec60bc747450af",
+    "editorial": "sha256:65eead932ae417cdc928155da2d27346f9038291d2bcdeee6bc86db94432b2c8",
+    "neutral": "sha256:1f28e3b0ae2b7825f62d4ab0cb5968e97d15b32490558e85fccb82c42ac3c4c1"
+  },
+  "answers": {
+    "clinical": {
+      "fm-feature-groups": {
+        "answer": "n/a",
+        "evidence": "No more than ten features; the matrix lists 8 feature rows ('Offline editing' through 'Public API') across five products."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the slide shows an eight-row feature matrix table with Harvey-ball icons for Ledger, Atlas, Beacon, Corvus, and Meridian."
+      }
+    },
+    "consulting": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the consulting feature matrix displays 8 feature rows and cobalt Harvey-ball columns without horizontal bars."
+      }
+    },
+    "editorial": {
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key; the legend above the editorial matrix labels standalone terracotta Harvey-ball states ('Has', 'Partly', 'Lacks', 'Not known'), not a stacked chart."
+      }
+    },
+    "midnight": {
+      "fm-feature-groups": {
+        "answer": "n/a",
+        "evidence": "No more than ten features; the dark navy feature matrix contains 8 feature rows from 'Offline editing' to 'Public API'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the midnight slide renders a matrix table with periwinkle Harvey-ball indicators and no horizontal bars."
+      }
+    },
+    "neutral": {
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key; the neutral slide's top legend maps cobalt circle icons ('Has', 'Partly', 'Lacks', 'Not known') to individual feature cells rather than stacked segments."
+      }
+    },
+    "technical": {
+      "fm-feature-groups": {
+        "answer": "n/a",
+        "evidence": "No more than ten features; the technical feature matrix shows 8 feature rows ('Offline editing' to 'Public API')."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key; the key above the table explains standalone circular icons ('Has', 'Partly', 'Lacks', 'Not known') in matrix cells rather than stacked segments."
+      }
+    }
+  }
+}

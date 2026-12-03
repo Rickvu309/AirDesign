@@ -1,0 +1,42 @@
+{
+  "block": "how-it-works",
+  "definition": "sha256:2751d1d1420d2a79c959da5fb33b9479bb099b922e0113b2c106f3f85e7b0073",
+  "checklist": "sha256:b12b5a6e9c728e71d563770d7db1834f0870f8dcdfe29ee118148fe8367dbb4e",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:efba44adfe6a6f97fb3dc3a76c8c2518c0b8a9d963ecafcd89918dead28dec40",
+    "neutral": "sha256:55507e5329c2a2bd4b3754aae014ad92b82914ef0fd0291c98502546138bcf43",
+    "consulting": "sha256:e02c8926c1b839779a8cca3d682b95ff48ecb34834ba9a2309f6c76465c35d51",
+    "midnight": "sha256:64c67bd35b3414c02e4cdbb4fd31f5668baf98a09d0a831e280d9962959f95ac"
+  },
+  "answers": {
+    "clinical": {
+      "how-it-works-icon-inside-its-step": {
+        "answer": "yes",
+        "evidence": "In the clinical style on white, each of the four steps carries a dark slate numbered circle (1 to 4) directly above its own label rather than pictorial icons."
+      }
+    },
+    "consulting": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels appear; the white consulting slide shows four dark-navy numbered circles (`1` to `4`) linked by a thin horizontal line above `Pay by card`, `Earn cashback`, `Watch it add up`, and `Get paid monthly`."
+      }
+    },
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels exist; the deep-navy slide displays four white numbered circles (`1` to `4`) connected by a horizontal line above white step titles."
+      }
+    },
+    "neutral": {
+      "how-it-works-step-ceiling": {
+        "answer": "yes",
+        "evidence": "The horizontal layout on white shows four numbered steps (1 Pay by card through 4 Get paid monthly), staying within the five-step ceiling."
+      }
+    }
+  }
+}

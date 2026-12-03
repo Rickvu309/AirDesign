@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:63bfde6fca5d65c8357b8404d4f79bbb4ad823fea61764d982a1c8033ac3264f",
+    "consulting": "sha256:fb5a8b8369e8fe527fbea86ebbce5fc499fa73aed5862ea093b4ce3211e3a3c0",
+    "editorial": "sha256:0243bc94312dd1b18f5638c9a8bd268b8de2b3aae8bbe21944bc4ec36febd647",
+    "midnight": "sha256:e4be65b41f8c7169cdca3357be8af6952ed7f27187b70b5e9850515ed2f0b34a",
+    "neutral": "sha256:cd0cf71f6db14c68ff0a7d1ba0cf396eeec8fe11257c766cc00c1ed5343f5251",
+    "technical": "sha256:673d2490b77b7ddc9ac0d917000b6063b7e23372a8766ec06b276891c7ef2d7b"
+  },
   "answers": {
     "clinical": {
       "timeline-one-axis": {
@@ -45,10 +53,6 @@
         "answer": "yes",
         "evidence": "Plain verbs and places; no conflicting terms."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark bold titles and slate-grey detail text on white exceed 4.5:1."
@@ -56,6 +60,10 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Essential text is dark on white, above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Six dots on a thin line with quarter, title and description columns below (Q1 2027 to Q2 2028); no horizontal bars."
       }
     },
     "consulting": {
@@ -95,10 +103,6 @@
         "answer": "yes",
         "evidence": "Plain wording throughout."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Navy bold titles and grey detail text on white pass 4.5:1."
@@ -106,6 +110,10 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Essential text is dark on white, above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dot timeline with large bold titles split over two lines per milestone; no bars."
       }
     },
     "editorial": {
@@ -145,10 +153,6 @@
         "answer": "yes",
         "evidence": "Plain terms, nothing conflicting."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black titles and warm grey detail on cream exceed 4.5:1."
@@ -156,6 +160,10 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark text on cream, above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Cream slide with six dots on a rule and stacked quarter/title/description text; no horizontal bars."
       }
     },
     "midnight": {
@@ -195,10 +203,6 @@
         "answer": "yes",
         "evidence": "Plain wording throughout."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White titles and light blue-grey detail on dark navy exceed 4.5:1."
@@ -206,6 +210,10 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Light text on dark navy, above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark slide with white dots on a thin line and text columns; no bars."
       }
     },
     "neutral": {
@@ -245,10 +253,6 @@
         "answer": "yes",
         "evidence": "Plain terms."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black titles and grey detail on white exceed 4.5:1."
@@ -256,6 +260,10 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark text on white, above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "White timeline of six dot markers with milestone text below; no horizontal bars with labels."
       }
     },
     "technical": {
@@ -295,10 +303,6 @@
         "answer": "yes",
         "evidence": "Plain wording."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy titles and slate detail on off-white exceed 4.5:1."
@@ -306,59 +310,11 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark text on off-white, above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Pale timeline with navy dots and milestone text columns; no horizontal bars."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:63bfde6fca5d65c8357b8404d4f79bbb4ad823fea61764d982a1c8033ac3264f",
-    "consulting": "sha256:fb5a8b8369e8fe527fbea86ebbce5fc499fa73aed5862ea093b4ce3211e3a3c0",
-    "editorial": "sha256:0243bc94312dd1b18f5638c9a8bd268b8de2b3aae8bbe21944bc4ec36febd647",
-    "midnight": "sha256:e4be65b41f8c7169cdca3357be8af6952ed7f27187b70b5e9850515ed2f0b34a",
-    "neutral": "sha256:cd0cf71f6db14c68ff0a7d1ba0cf396eeec8fe11257c766cc00c1ed5343f5251",
-    "technical": "sha256:673d2490b77b7ddc9ac0d917000b6063b7e23372a8766ec06b276891c7ef2d7b"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:b2d3fc7fdc079e2956a238716733f0d1ce373c0768e89c9cfe500020b11866aa",
-      "freshHash": "sha256:63bfde6fca5d65c8357b8404d4f79bbb4ad823fea61764d982a1c8033ac3264f",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 9
-    },
-    "consulting": {
-      "judgedHash": "sha256:1edcf18e12ad910d6dd80e5d15f220c2d8101eeff8649b77e52f21d1916a6f17",
-      "freshHash": "sha256:fb5a8b8369e8fe527fbea86ebbce5fc499fa73aed5862ea093b4ce3211e3a3c0",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 10
-    },
-    "editorial": {
-      "judgedHash": "sha256:aedaf861250f9e26b776df80a26df7937fcbb6c9ea37f1e8cb753f739d79f801",
-      "freshHash": "sha256:0243bc94312dd1b18f5638c9a8bd268b8de2b3aae8bbe21944bc4ec36febd647",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00033757716049382714,
-      "maxChannelDelta": 31
-    },
-    "midnight": {
-      "judgedHash": "sha256:86aa3df6f75c320141b3a4a4214122efd19c27ada8c1ed1e1ccc9bc2bf292aff",
-      "freshHash": "sha256:e4be65b41f8c7169cdca3357be8af6952ed7f27187b70b5e9850515ed2f0b34a",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00033757716049382714,
-      "maxChannelDelta": 39
-    },
-    "neutral": {
-      "judgedHash": "sha256:467a6bf1a855219ee2ea8836d654617a9dc435031146fcc06a10c5037e6f88a5",
-      "freshHash": "sha256:cd0cf71f6db14c68ff0a7d1ba0cf396eeec8fe11257c766cc00c1ed5343f5251",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00033757716049382714,
-      "maxChannelDelta": 29
-    },
-    "technical": {
-      "judgedHash": "sha256:fa88fbd8a120a92361e4be6f2ca3c41afe9a710ff73a439af548873d020d13ac",
-      "freshHash": "sha256:673d2490b77b7ddc9ac0d917000b6063b7e23372a8766ec06b276891c7ef2d7b",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00014467592592592592,
-      "maxChannelDelta": 23
     }
   },
   "history": [
@@ -644,6 +600,101 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:f42198e4a052c6db9162b131288fc9c315715360601a6a7caa896aeeac022166",
+      "checklist": "sha256:16512de130ab8da5829ca365e07fd8c598fda3378d9ee6a7f635caadfce74d7f",
+      "images": {
+        "clinical": "sha256:63bfde6fca5d65c8357b8404d4f79bbb4ad823fea61764d982a1c8033ac3264f",
+        "consulting": "sha256:fb5a8b8369e8fe527fbea86ebbce5fc499fa73aed5862ea093b4ce3211e3a3c0",
+        "editorial": "sha256:0243bc94312dd1b18f5638c9a8bd268b8de2b3aae8bbe21944bc4ec36febd647",
+        "midnight": "sha256:e4be65b41f8c7169cdca3357be8af6952ed7f27187b70b5e9850515ed2f0b34a",
+        "neutral": "sha256:cd0cf71f6db14c68ff0a7d1ba0cf396eeec8fe11257c766cc00c1ed5343f5251",
+        "technical": "sha256:673d2490b77b7ddc9ac0d917000b6063b7e23372a8766ec06b276891c7ef2d7b"
+      },
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:b2d3fc7fdc079e2956a238716733f0d1ce373c0768e89c9cfe500020b11866aa",
+      "freshHash": "sha256:63bfde6fca5d65c8357b8404d4f79bbb4ad823fea61764d982a1c8033ac3264f",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 9
+    },
+    "consulting": {
+      "judgedHash": "sha256:1edcf18e12ad910d6dd80e5d15f220c2d8101eeff8649b77e52f21d1916a6f17",
+      "freshHash": "sha256:fb5a8b8369e8fe527fbea86ebbce5fc499fa73aed5862ea093b4ce3211e3a3c0",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 10
+    },
+    "editorial": {
+      "judgedHash": "sha256:aedaf861250f9e26b776df80a26df7937fcbb6c9ea37f1e8cb753f739d79f801",
+      "freshHash": "sha256:0243bc94312dd1b18f5638c9a8bd268b8de2b3aae8bbe21944bc4ec36febd647",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00033757716049382714,
+      "maxChannelDelta": 31
+    },
+    "midnight": {
+      "judgedHash": "sha256:86aa3df6f75c320141b3a4a4214122efd19c27ada8c1ed1e1ccc9bc2bf292aff",
+      "freshHash": "sha256:e4be65b41f8c7169cdca3357be8af6952ed7f27187b70b5e9850515ed2f0b34a",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00033757716049382714,
+      "maxChannelDelta": 39
+    },
+    "neutral": {
+      "judgedHash": "sha256:467a6bf1a855219ee2ea8836d654617a9dc435031146fcc06a10c5037e6f88a5",
+      "freshHash": "sha256:cd0cf71f6db14c68ff0a7d1ba0cf396eeec8fe11257c766cc00c1ed5343f5251",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00033757716049382714,
+      "maxChannelDelta": 29
+    },
+    "technical": {
+      "judgedHash": "sha256:fa88fbd8a120a92361e4be6f2ca3c41afe9a710ff73a439af548873d020d13ac",
+      "freshHash": "sha256:673d2490b77b7ddc9ac0d917000b6063b7e23372a8766ec06b276891c7ef2d7b",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00014467592592592592,
+      "maxChannelDelta": 23
+    }
+  }
 }

@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:e1f0a544b9826954e272cbf6e1832d22fb77d638958d2e7dee7cc9d610dcbe8b",
+    "consulting": "sha256:9154050f9129c26d73fe377030d27adde898b00e964b9fc0f82c0927b6d17ca1",
+    "editorial": "sha256:ba67e659fff7b4b499bd74aa4e24e43f8ed2a0fd4d7f003ddf7ad27c8f3f5a58",
+    "midnight": "sha256:595c44e3c2fb478d4e97de16bb69ccdf91548ca5e5b18b5bfa8e62d8105f1831",
+    "neutral": "sha256:692e2cd5d88c020834a2b5a018950864e025a6d3d98e1eb544f1c2c7e4447ba4",
+    "technical": "sha256:1f9f3fa1d097418fa2d9b50fa4163638f824adc8503d19bb383b8227521c0423"
+  },
   "answers": {
     "clinical": {
       "survival-curve-steps": {
@@ -20,10 +28,6 @@
       "survival-curve-scale": {
         "answer": "yes",
         "evidence": "Falling curves on a 0% to 100% axis."
-      },
-      "survival-curve-uncertainty": {
-        "answer": "n/a",
-        "evidence": "No confidence bands or error bars drawn."
       },
       "survival-curve-group-identity": {
         "answer": "yes",
@@ -48,14 +52,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Only short group names; no very long category name."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -88,6 +84,18 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate grey source text on white, readable above 4.5:1."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Series names 'Standard therapy' and 'Test therapy' are written in full at the right of the curves and in the risk table, not shortened."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Kaplan-Meier step curves with a number-at-risk table; no horizontal bars."
+      },
+      "survival-curve-uncertainty": {
+        "answer": "n/a",
+        "evidence": "No uncertainty bands or bars: the figure has only a solid blue and a dashed black step curve with censoring ticks and a number-at-risk table."
       }
     },
     "consulting": {
@@ -102,10 +110,6 @@
       "survival-curve-scale": {
         "answer": "yes",
         "evidence": "Axis from 0% to 100%."
-      },
-      "survival-curve-uncertainty": {
-        "answer": "n/a",
-        "evidence": "No bands or error bars."
       },
       "survival-curve-group-identity": {
         "answer": "yes",
@@ -130,14 +134,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -170,6 +166,18 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey source text on white, about 5:1."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "'Standard therapy' and 'Test therapy' labels beside the curve ends and in the number-at-risk table appear in full."
+      },
+      "survival-curve-uncertainty": {
+        "answer": "n/a",
+        "evidence": "No uncertainty bands or bars: two bare step curves, solid blue Standard therapy and dashed black Test therapy, with only vertical censoring ticks and a number-at-risk table."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels: the chart is a Kaplan-Meier step plot with the row labels Standard therapy and Test therapy belonging to a number-at-risk table."
       }
     },
     "editorial": {
@@ -184,10 +192,6 @@
       "survival-curve-scale": {
         "answer": "yes",
         "evidence": "0% to 100% axis."
-      },
-      "survival-curve-uncertainty": {
-        "answer": "n/a",
-        "evidence": "No uncertainty bands drawn."
       },
       "survival-curve-group-identity": {
         "answer": "yes",
@@ -212,14 +216,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -252,6 +248,18 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Warm grey on cream, legible and about 4.7:1 or better."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The two group names and the 'Number at risk' row labels are written out in full, with no ellipsis."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Survival curves with 69/58/50 at-risk numbers beneath; no horizontal bars."
+      },
+      "survival-curve-uncertainty": {
+        "answer": "n/a",
+        "evidence": "No uncertainty bands or bars: the rust Standard therapy and dashed black Test therapy are plain step lines with censoring ticks and a number-at-risk table."
       }
     },
     "midnight": {
@@ -266,10 +274,6 @@
       "survival-curve-scale": {
         "answer": "yes",
         "evidence": "0% to 100%."
-      },
-      "survival-curve-uncertainty": {
-        "answer": "n/a",
-        "evidence": "No bands or bars."
       },
       "survival-curve-group-identity": {
         "answer": "yes",
@@ -294,14 +298,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -334,6 +330,18 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Light grey-blue on navy, high contrast."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "White labels 'Standard therapy' and 'Test therapy' appear fully at the line ends and in the risk table."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark survival chart with step lines and a risk table; no horizontal bars."
+      },
+      "survival-curve-uncertainty": {
+        "answer": "n/a",
+        "evidence": "No uncertainty bands or bars: on the dark navy slide a solid light-blue and a dashed white step curve run alone, with only small censoring ticks and a number-at-risk table below."
       }
     },
     "neutral": {
@@ -348,10 +356,6 @@
       "survival-curve-scale": {
         "answer": "yes",
         "evidence": "0% to 100%."
-      },
-      "survival-curve-uncertainty": {
-        "answer": "n/a",
-        "evidence": "No uncertainty bands."
       },
       "survival-curve-group-identity": {
         "answer": "yes",
@@ -376,14 +380,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -416,6 +412,18 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey on white, about 5:1."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Series labels 'Standard therapy' and 'Test therapy' are complete beside the lines and in the number-at-risk table."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels: white slide with two Kaplan-Meier step curves (solid blue, dashed black) and a number-at-risk table whose row labels are text, not bar labels."
+      },
+      "survival-curve-uncertainty": {
+        "answer": "n/a",
+        "evidence": "No uncertainty bands or bars: a solid blue and a dashed black step line with a risk table below and no interval shading."
       }
     },
     "technical": {
@@ -430,10 +438,6 @@
       "survival-curve-scale": {
         "answer": "yes",
         "evidence": "0% to 100%."
-      },
-      "survival-curve-uncertainty": {
-        "answer": "n/a",
-        "evidence": "No bands or bars."
       },
       "survival-curve-group-identity": {
         "answer": "yes",
@@ -458,14 +462,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -498,17 +494,204 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate grey on near-white, above 4.5:1."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The labels 'Standard therapy' and 'Test therapy' are written fully at the right edge and in the risk table rows."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Navy standard curve and dashed test curve with direct labels; no horizontal bars."
+      },
+      "survival-curve-uncertainty": {
+        "answer": "n/a",
+        "evidence": "No uncertainty bands or bars: pale-blue slide with a solid navy and a dashed dark step curve, no shaded interval, only censoring ticks and the at-risk table."
       }
     }
   },
-  "images": {
-    "clinical": "sha256:e1f0a544b9826954e272cbf6e1832d22fb77d638958d2e7dee7cc9d610dcbe8b",
-    "consulting": "sha256:9154050f9129c26d73fe377030d27adde898b00e964b9fc0f82c0927b6d17ca1",
-    "editorial": "sha256:ba67e659fff7b4b499bd74aa4e24e43f8ed2a0fd4d7f003ddf7ad27c8f3f5a58",
-    "midnight": "sha256:595c44e3c2fb478d4e97de16bb69ccdf91548ca5e5b18b5bfa8e62d8105f1831",
-    "neutral": "sha256:692e2cd5d88c020834a2b5a018950864e025a6d3d98e1eb544f1c2c7e4447ba4",
-    "technical": "sha256:1f9f3fa1d097418fa2d9b50fa4163638f824adc8503d19bb383b8227521c0423"
-  },
+  "history": [
+    {
+      "definition": "sha256:57c8c056d0f48fd12679a499fe820d740a0e8e4c9de79353231e41571d1128ea",
+      "checklist": "sha256:a2f94b902415946f4b7c289f2d99dd0ba9bd06a137201df7a8097d55abddba79",
+      "images": {
+        "clinical": "sha256:e1f0a544b9826954e272cbf6e1832d22fb77d638958d2e7dee7cc9d610dcbe8b",
+        "consulting": "sha256:9154050f9129c26d73fe377030d27adde898b00e964b9fc0f82c0927b6d17ca1",
+        "editorial": "sha256:ba67e659fff7b4b499bd74aa4e24e43f8ed2a0fd4d7f003ddf7ad27c8f3f5a58",
+        "midnight": "sha256:595c44e3c2fb478d4e97de16bb69ccdf91548ca5e5b18b5bfa8e62d8105f1831",
+        "neutral": "sha256:692e2cd5d88c020834a2b5a018950864e025a6d3d98e1eb544f1c2c7e4447ba4",
+        "technical": "sha256:1f9f3fa1d097418fa2d9b50fa4163638f824adc8503d19bb383b8227521c0423"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Only short group names; no very long category name."
+          }
+        },
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names."
+          }
+        },
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category names."
+          }
+        },
+        "midnight": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names."
+          }
+        },
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:57c8c056d0f48fd12679a499fe820d740a0e8e4c9de79353231e41571d1128ea",
+      "checklist": "sha256:a2f94b902415946f4b7c289f2d99dd0ba9bd06a137201df7a8097d55abddba79",
+      "images": {
+        "clinical": "sha256:e1f0a544b9826954e272cbf6e1832d22fb77d638958d2e7dee7cc9d610dcbe8b",
+        "consulting": "sha256:9154050f9129c26d73fe377030d27adde898b00e964b9fc0f82c0927b6d17ca1",
+        "editorial": "sha256:ba67e659fff7b4b499bd74aa4e24e43f8ed2a0fd4d7f003ddf7ad27c8f3f5a58",
+        "midnight": "sha256:595c44e3c2fb478d4e97de16bb69ccdf91548ca5e5b18b5bfa8e62d8105f1831",
+        "neutral": "sha256:692e2cd5d88c020834a2b5a018950864e025a6d3d98e1eb544f1c2c7e4447ba4",
+        "technical": "sha256:1f9f3fa1d097418fa2d9b50fa4163638f824adc8503d19bb383b8227521c0423"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:57c8c056d0f48fd12679a499fe820d740a0e8e4c9de79353231e41571d1128ea",
+      "checklist": "sha256:a2f94b902415946f4b7c289f2d99dd0ba9bd06a137201df7a8097d55abddba79",
+      "images": {
+        "clinical": "sha256:e1f0a544b9826954e272cbf6e1832d22fb77d638958d2e7dee7cc9d610dcbe8b",
+        "consulting": "sha256:9154050f9129c26d73fe377030d27adde898b00e964b9fc0f82c0927b6d17ca1",
+        "editorial": "sha256:ba67e659fff7b4b499bd74aa4e24e43f8ed2a0fd4d7f003ddf7ad27c8f3f5a58",
+        "midnight": "sha256:595c44e3c2fb478d4e97de16bb69ccdf91548ca5e5b18b5bfa8e62d8105f1831",
+        "neutral": "sha256:692e2cd5d88c020834a2b5a018950864e025a6d3d98e1eb544f1c2c7e4447ba4",
+        "technical": "sha256:1f9f3fa1d097418fa2d9b50fa4163638f824adc8503d19bb383b8227521c0423"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "survival-curve-uncertainty": {
+            "answer": "n/a",
+            "evidence": "No bands or error bars."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "midnight": {
+          "survival-curve-uncertainty": {
+            "answer": "n/a",
+            "evidence": "No bands or bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "technical": {
+          "survival-curve-uncertainty": {
+            "answer": "n/a",
+            "evidence": "No bands or bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:57c8c056d0f48fd12679a499fe820d740a0e8e4c9de79353231e41571d1128ea",
+      "checklist": "sha256:a2f94b902415946f4b7c289f2d99dd0ba9bd06a137201df7a8097d55abddba79",
+      "images": {
+        "clinical": "sha256:e1f0a544b9826954e272cbf6e1832d22fb77d638958d2e7dee7cc9d610dcbe8b",
+        "consulting": "sha256:9154050f9129c26d73fe377030d27adde898b00e964b9fc0f82c0927b6d17ca1",
+        "editorial": "sha256:ba67e659fff7b4b499bd74aa4e24e43f8ed2a0fd4d7f003ddf7ad27c8f3f5a58",
+        "midnight": "sha256:595c44e3c2fb478d4e97de16bb69ccdf91548ca5e5b18b5bfa8e62d8105f1831",
+        "neutral": "sha256:692e2cd5d88c020834a2b5a018950864e025a6d3d98e1eb544f1c2c7e4447ba4",
+        "technical": "sha256:1f9f3fa1d097418fa2d9b50fa4163638f824adc8503d19bb383b8227521c0423"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "survival-curve-uncertainty": {
+            "answer": "n/a",
+            "evidence": "No confidence bands or error bars drawn."
+          }
+        },
+        "neutral": {
+          "survival-curve-uncertainty": {
+            "answer": "n/a",
+            "evidence": "No uncertainty bands."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:57c8c056d0f48fd12679a499fe820d740a0e8e4c9de79353231e41571d1128ea",
+      "checklist": "sha256:a2f94b902415946f4b7c289f2d99dd0ba9bd06a137201df7a8097d55abddba79",
+      "images": {
+        "clinical": "sha256:e1f0a544b9826954e272cbf6e1832d22fb77d638958d2e7dee7cc9d610dcbe8b",
+        "consulting": "sha256:9154050f9129c26d73fe377030d27adde898b00e964b9fc0f82c0927b6d17ca1",
+        "editorial": "sha256:ba67e659fff7b4b499bd74aa4e24e43f8ed2a0fd4d7f003ddf7ad27c8f3f5a58",
+        "midnight": "sha256:595c44e3c2fb478d4e97de16bb69ccdf91548ca5e5b18b5bfa8e62d8105f1831",
+        "neutral": "sha256:692e2cd5d88c020834a2b5a018950864e025a6d3d98e1eb544f1c2c7e4447ba4",
+        "technical": "sha256:1f9f3fa1d097418fa2d9b50fa4163638f824adc8503d19bb383b8227521c0423"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "survival-curve-uncertainty": {
+            "answer": "n/a",
+            "evidence": "No uncertainty bands drawn."
+          }
+        }
+      }
+    }
+  ],
   "imageDiffs": {
     "clinical": {
       "judgedHash": "sha256:e1f0a544b9826954e272cbf6e1832d22fb77d638958d2e7dee7cc9d610dcbe8b",

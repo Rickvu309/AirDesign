@@ -1,0 +1,50 @@
+{
+  "block": "ranking-table",
+  "definition": "sha256:43de92829828f4e00d4b5c4bbff05530e39bb53904c9045af5d3267ad81e889d",
+  "checklist": "sha256:a33e7d2dcf7ae63526b4c01ab5d4ad4a6d2fd29bcbae0ef3ea8c4d24184d5e5f",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:3415bb8b8f500a9c5d53ad61977c0ba30be79bcb7042326a4d774361f5bc56e7",
+    "consulting": "sha256:a0629f06844c867db5a20286f58e1ee0ac348cc906096cf187629fa323dde84f",
+    "midnight": "sha256:ad4ef98641bc62ee9b4453c94d0b5f5e0383e59af1b8acf44fe0118edc200cfb",
+    "editorial": "sha256:948ca3719466d612b16ae8903051e19ce9adf69dd8992020a9ae5b3804fca73e"
+  },
+  "answers": {
+    "clinical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a plain table with Rank, Store, a right-aligned 'Net sales 2025, £M' number column and a 'Places since 2024' arrow column."
+      },
+      "rt-uncertainty": {
+        "answer": "n/a",
+        "evidence": "No estimate in the header: 'Net sales 2025, £M' is a booked sales figure in pounds, shown as 48.2 down to 27.1, not a survey score, rate or index."
+      }
+    },
+    "consulting": {
+      "rt-uncertainty": {
+        "answer": "n/a",
+        "evidence": "No estimate in the header: the measure is actual net sales in £M (e.g. 45.9 for Manchester Arndale), a reported total rather than an estimated score."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: eight rows from Leeds Briggate to Edinburgh Princes with only numbers, small triangle markers and a bold 'New' for Bristol Cabot."
+      }
+    },
+    "editorial": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: on cream, the table shows bold rank numbers, store names, sales figures and black triangles such as '▼ 2' for Birmingham Bullring."
+      }
+    },
+    "midnight": {
+      "rt-uncertainty": {
+        "answer": "n/a",
+        "evidence": "No estimate in the header: the white-on-navy header reads 'Net sales 2025, £M', a revenue amount; the ranks follow the values 48.2 to 27.1 with large white arrow markers."
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "block": "box-plot",
+  "definition": "sha256:299c2435fa6ba5d573bc499c4e3442b18ddc8e0c46f20c7b47b876d17e740d95",
+  "checklist": "sha256:635a13d54fc48a7e5248a246b108737f6d53ed2957f161032008f7128d214a0a",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "editorial": "sha256:9c7c9dbb90475e76996dcc99476ded1e5f3b29089255008fd4c5f24b5cc79a09"
+  },
+  "answers": {
+    "editorial": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the four processes are short, Laser, Ultrasonic, Resistance and the longest, Tungsten arc, all shown in full under their boxes."
+      }
+    }
+  }
+}

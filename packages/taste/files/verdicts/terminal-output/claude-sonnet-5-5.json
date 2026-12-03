@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:fa01ab77d3c3e03bedb47a28b715ea2dda4771f3e115db58d6b1bba0efb26ede",
+    "consulting": "sha256:78e2a652e4ed27242435af39a7a0ae0d2196f7565efa241cd9a9cfafa2cc9f8a",
+    "editorial": "sha256:4962da484c44c702344bd74f8ca9b1ffc3e13dd207a2f88cd740ff46401eec24",
+    "midnight": "sha256:38efcb16c93a6f41bfd5ecc394ae18537c13001fc0c419ae6a6a59ee00f17864",
+    "neutral": "sha256:b3a49922347ccb7bcd732e91e7670994f05395fd6d98c9dad3cdf6a65f3a3766",
+    "technical": "sha256:0b1ea9e33dd5bca9a9d589e6bfa53d5f899df04f6644dc2806fd215820ce9243"
+  },
   "answers": {
     "clinical": {
       "terminal-output-input-output": {
@@ -49,13 +57,13 @@
         "answer": "yes",
         "evidence": "'Use%' is the same term in the column heading and the closing sentence."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark mono text on #eff3f4 panel and white; lead-in line is about 6.37:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Light grey command and output boxes with df lines of monospace text; Use% values are text, no bars."
       }
     },
     "consulting": {
@@ -79,10 +87,6 @@
         "answer": "yes",
         "evidence": "A line of three periods '...' marks the gap after the header row."
       },
-      "terminal-output-continuations": {
-        "answer": "n/a",
-        "evidence": "Single-line command, so no continuation."
-      },
       "terminal-output-placeholders": {
         "answer": "yes",
         "evidence": "FILESYSTEM_TYPE in upper-case code type, explained in the next line, no callouts on the code."
@@ -99,13 +103,17 @@
         "answer": "yes",
         "evidence": "'Use%' matches between heading and closing line."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on light grey; lead-in is about 5.83:1 on white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Serif headline over a grey command box and an output table of filesystems and Use% as monospace text; Use% values are text, not bars."
+      },
+      "terminal-output-continuations": {
+        "answer": "n/a",
+        "evidence": "The serif-titled slide shows the df command on a single line ($ df --output=source,pcent,target --exclude-type=FILESYSTEM_TYPE); it does not run over several lines."
       }
     },
     "editorial": {
@@ -149,13 +157,13 @@
         "answer": "yes",
         "evidence": "'Use%' is used the same in heading and prose."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on beige panel; lead-in line about 5.98:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Beige code blocks with df output listing /dev/sda1 90%; plain monospace text, no bars."
       }
     },
     "midnight": {
@@ -179,10 +187,6 @@
         "answer": "yes",
         "evidence": "Line of three periods ('...') after the header marks omitted lines."
       },
-      "terminal-output-continuations": {
-        "answer": "n/a",
-        "evidence": "Single-line command."
-      },
       "terminal-output-placeholders": {
         "answer": "yes",
         "evidence": "FILESYSTEM_TYPE in code type, explained in the next sentence."
@@ -199,13 +203,17 @@
         "answer": "yes",
         "evidence": "'Use%' same in heading and prose."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light text on navy panel; grey lead-in is about 7.35:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark rounded code panels list filesystem rows as text; no horizontal bars."
+      },
+      "terminal-output-continuations": {
+        "answer": "n/a",
+        "evidence": "No command over several lines: the single '$ df --output=source,pcent,target --exclude-type=FILESYSTEM_TYPE' line fits on one row of the dark command box, with the output table in a separate box below."
       }
     },
     "neutral": {
@@ -249,13 +257,13 @@
         "answer": "yes",
         "evidence": "'Use%' consistent between heading and prose."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on light grey panel; lead-in about 5.96:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Light rounded code panels with the df output; percentages are text, no horizontal bars."
       }
     },
     "technical": {
@@ -279,10 +287,6 @@
         "answer": "yes",
         "evidence": "A line of three periods below the heading row marks the cut."
       },
-      "terminal-output-continuations": {
-        "answer": "n/a",
-        "evidence": "One-line command."
-      },
       "terminal-output-placeholders": {
         "answer": "yes",
         "evidence": "FILESYSTEM_TYPE set in code type and explained in the next line."
@@ -299,66 +303,18 @@
         "answer": "yes",
         "evidence": "'Use%' same in heading and prose."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on pale panel; lead-in about 7.22:1."
+      },
+      "terminal-output-continuations": {
+        "answer": "n/a",
+        "evidence": "The pale blue slide shows the df command on one unbroken line, so no continuation characters are needed."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Pale code panels with a Filesystem, Use%, Mounted on listing; no horizontal bars."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:fa01ab77d3c3e03bedb47a28b715ea2dda4771f3e115db58d6b1bba0efb26ede",
-    "consulting": "sha256:78e2a652e4ed27242435af39a7a0ae0d2196f7565efa241cd9a9cfafa2cc9f8a",
-    "editorial": "sha256:4962da484c44c702344bd74f8ca9b1ffc3e13dd207a2f88cd740ff46401eec24",
-    "midnight": "sha256:38efcb16c93a6f41bfd5ecc394ae18537c13001fc0c419ae6a6a59ee00f17864",
-    "neutral": "sha256:b3a49922347ccb7bcd732e91e7670994f05395fd6d98c9dad3cdf6a65f3a3766",
-    "technical": "sha256:0b1ea9e33dd5bca9a9d589e6bfa53d5f899df04f6644dc2806fd215820ce9243"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:42f7f0586c67dd58764383fd0e7667ecd37af4bb166850f2b99f853ead9fa4ca",
-      "freshHash": "sha256:fa01ab77d3c3e03bedb47a28b715ea2dda4771f3e115db58d6b1bba0efb26ede",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 5
-    },
-    "consulting": {
-      "judgedHash": "sha256:87c4e4b02ff42ae9c45a14328c3cfcc951e9db4523c410021fbaf13db172f6c8",
-      "freshHash": "sha256:78e2a652e4ed27242435af39a7a0ae0d2196f7565efa241cd9a9cfafa2cc9f8a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 5
-    },
-    "editorial": {
-      "judgedHash": "sha256:7bec7f74309c2d04ed8618316c4cf32b083eaf99350edf845fb211d8a29f5400",
-      "freshHash": "sha256:4962da484c44c702344bd74f8ca9b1ffc3e13dd207a2f88cd740ff46401eec24",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 6
-    },
-    "midnight": {
-      "judgedHash": "sha256:26cbc13c6165078a557a995ba7ac1dbd91ed873c93bb97e0e937805305d1c9c4",
-      "freshHash": "sha256:38efcb16c93a6f41bfd5ecc394ae18537c13001fc0c419ae6a6a59ee00f17864",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 4
-    },
-    "neutral": {
-      "judgedHash": "sha256:9f983c8437714f5f3eec0f3617700cd4dc100307a1315950d01d8468f13b17ec",
-      "freshHash": "sha256:b3a49922347ccb7bcd732e91e7670994f05395fd6d98c9dad3cdf6a65f3a3766",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 5
-    },
-    "technical": {
-      "judgedHash": "sha256:6be4ad7b4558532e88f15723c3fdee81720c8a93918caa46ddaf3a2f4f6305e6",
-      "freshHash": "sha256:0b1ea9e33dd5bca9a9d589e6bfa53d5f899df04f6644dc2806fd215820ce9243",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00024112654320987653,
-      "maxChannelDelta": 23
     }
   },
   "history": [
@@ -644,6 +600,147 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:0de23691052431019af62bafa32edb3b9977b7bed29c7d95d37a7e1f195c0512",
+      "checklist": "sha256:b0c74acbd5befde1b2e31ab31b5d11dcff209becbc1fab70512b1f529751dbfa",
+      "images": {
+        "clinical": "sha256:fa01ab77d3c3e03bedb47a28b715ea2dda4771f3e115db58d6b1bba0efb26ede",
+        "consulting": "sha256:78e2a652e4ed27242435af39a7a0ae0d2196f7565efa241cd9a9cfafa2cc9f8a",
+        "editorial": "sha256:4962da484c44c702344bd74f8ca9b1ffc3e13dd207a2f88cd740ff46401eec24",
+        "midnight": "sha256:38efcb16c93a6f41bfd5ecc394ae18537c13001fc0c419ae6a6a59ee00f17864",
+        "neutral": "sha256:b3a49922347ccb7bcd732e91e7670994f05395fd6d98c9dad3cdf6a65f3a3766",
+        "technical": "sha256:0b1ea9e33dd5bca9a9d589e6bfa53d5f899df04f6644dc2806fd215820ce9243"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:0de23691052431019af62bafa32edb3b9977b7bed29c7d95d37a7e1f195c0512",
+      "checklist": "sha256:b0c74acbd5befde1b2e31ab31b5d11dcff209becbc1fab70512b1f529751dbfa",
+      "images": {
+        "clinical": "sha256:fa01ab77d3c3e03bedb47a28b715ea2dda4771f3e115db58d6b1bba0efb26ede",
+        "consulting": "sha256:78e2a652e4ed27242435af39a7a0ae0d2196f7565efa241cd9a9cfafa2cc9f8a",
+        "editorial": "sha256:4962da484c44c702344bd74f8ca9b1ffc3e13dd207a2f88cd740ff46401eec24",
+        "midnight": "sha256:38efcb16c93a6f41bfd5ecc394ae18537c13001fc0c419ae6a6a59ee00f17864",
+        "neutral": "sha256:b3a49922347ccb7bcd732e91e7670994f05395fd6d98c9dad3cdf6a65f3a3766",
+        "technical": "sha256:0b1ea9e33dd5bca9a9d589e6bfa53d5f899df04f6644dc2806fd215820ce9243"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "consulting": {
+          "terminal-output-continuations": {
+            "answer": "n/a",
+            "evidence": "Single-line command, so no continuation."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "technical": {
+          "terminal-output-continuations": {
+            "answer": "n/a",
+            "evidence": "One-line command."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:0de23691052431019af62bafa32edb3b9977b7bed29c7d95d37a7e1f195c0512",
+      "checklist": "sha256:b0c74acbd5befde1b2e31ab31b5d11dcff209becbc1fab70512b1f529751dbfa",
+      "images": {
+        "clinical": "sha256:fa01ab77d3c3e03bedb47a28b715ea2dda4771f3e115db58d6b1bba0efb26ede",
+        "consulting": "sha256:78e2a652e4ed27242435af39a7a0ae0d2196f7565efa241cd9a9cfafa2cc9f8a",
+        "editorial": "sha256:4962da484c44c702344bd74f8ca9b1ffc3e13dd207a2f88cd740ff46401eec24",
+        "midnight": "sha256:38efcb16c93a6f41bfd5ecc394ae18537c13001fc0c419ae6a6a59ee00f17864",
+        "neutral": "sha256:b3a49922347ccb7bcd732e91e7670994f05395fd6d98c9dad3cdf6a65f3a3766",
+        "technical": "sha256:0b1ea9e33dd5bca9a9d589e6bfa53d5f899df04f6644dc2806fd215820ce9243"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "terminal-output-continuations": {
+            "answer": "n/a",
+            "evidence": "Single-line command."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:42f7f0586c67dd58764383fd0e7667ecd37af4bb166850f2b99f853ead9fa4ca",
+      "freshHash": "sha256:fa01ab77d3c3e03bedb47a28b715ea2dda4771f3e115db58d6b1bba0efb26ede",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    },
+    "consulting": {
+      "judgedHash": "sha256:87c4e4b02ff42ae9c45a14328c3cfcc951e9db4523c410021fbaf13db172f6c8",
+      "freshHash": "sha256:78e2a652e4ed27242435af39a7a0ae0d2196f7565efa241cd9a9cfafa2cc9f8a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    },
+    "editorial": {
+      "judgedHash": "sha256:7bec7f74309c2d04ed8618316c4cf32b083eaf99350edf845fb211d8a29f5400",
+      "freshHash": "sha256:4962da484c44c702344bd74f8ca9b1ffc3e13dd207a2f88cd740ff46401eec24",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    },
+    "midnight": {
+      "judgedHash": "sha256:26cbc13c6165078a557a995ba7ac1dbd91ed873c93bb97e0e937805305d1c9c4",
+      "freshHash": "sha256:38efcb16c93a6f41bfd5ecc394ae18537c13001fc0c419ae6a6a59ee00f17864",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 4
+    },
+    "neutral": {
+      "judgedHash": "sha256:9f983c8437714f5f3eec0f3617700cd4dc100307a1315950d01d8468f13b17ec",
+      "freshHash": "sha256:b3a49922347ccb7bcd732e91e7670994f05395fd6d98c9dad3cdf6a65f3a3766",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    },
+    "technical": {
+      "judgedHash": "sha256:6be4ad7b4558532e88f15723c3fdee81720c8a93918caa46ddaf3a2f4f6305e6",
+      "freshHash": "sha256:0b1ea9e33dd5bca9a9d589e6bfa53d5f899df04f6644dc2806fd215820ce9243",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00024112654320987653,
+      "maxChannelDelta": 23
+    }
+  }
 }

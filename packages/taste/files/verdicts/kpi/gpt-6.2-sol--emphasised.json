@@ -18,10 +18,6 @@
         "answer": "yes",
         "evidence": "The percentage sign is part of the displayed 41%."
       },
-      "kpi-consistent": {
-        "answer": "n/a",
-        "evidence": "One KPI has one value and label, with no peer tile to compare."
-      },
       "kpi-focal": {
         "answer": "yes",
         "evidence": "The oversized bold blue percentage sits above the two smaller lines."
@@ -42,10 +38,6 @@
         "answer": "yes",
         "evidence": "The line under the number identifies gross margin and its Nordic scope."
       },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "The comparison line gives benchmarks but does not use a second name for gross margin."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The KPI is a typographic stack with no horizontal bars."
@@ -63,10 +55,6 @@
       "kpi-unit": {
         "answer": "yes",
         "evidence": "The large serif number has a percent symbol attached."
-      },
-      "kpi-consistent": {
-        "answer": "n/a",
-        "evidence": "Only one value-and-label pair appears in this block."
       },
       "kpi-focal": {
         "answer": "yes",
@@ -88,10 +76,6 @@
         "answer": "yes",
         "evidence": "The black label immediately below 41% tells what and where it measures."
       },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "There is a single name for the measure and the supporting line only gives comparisons."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The thin rule above the number is a divider and there are no data bars."
@@ -109,10 +93,6 @@
       "kpi-unit": {
         "answer": "yes",
         "evidence": "The rust value reads 41% including its unit."
-      },
-      "kpi-consistent": {
-        "answer": "n/a",
-        "evidence": "There are no other KPI pairs to check alongside the rust 41%."
       },
       "kpi-focal": {
         "answer": "yes",
@@ -134,14 +114,6 @@
         "answer": "yes",
         "evidence": "The label explains that the 41% refers to Nordic gross margin."
       },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "The support contains benchmarks without another term for the measure itself."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars in the KPI tile."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The dark label, brown-gray support and large rust numeral all stand out from cream."
@@ -155,10 +127,6 @@
       "kpi-unit": {
         "answer": "yes",
         "evidence": "The value ends with a percent sign in the same light blue."
-      },
-      "kpi-consistent": {
-        "answer": "n/a",
-        "evidence": "There is just one KPI tile, so cross-tile styles cannot differ here."
       },
       "kpi-focal": {
         "answer": "yes",
@@ -179,10 +147,6 @@
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "The label gives the measure and region for the only main value."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No prose uses an alternate term for gross margin. The third line only compares benchmarks."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -230,10 +194,6 @@
         "answer": "n/a",
         "evidence": "The measure is named only on the label and the supporting line gives comparisons."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There is no horizontal bar chart in the block."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The navy label and dark gray support contrast with near-white, and the large blue numeric text stands out."
@@ -247,10 +207,6 @@
       "kpi-unit": {
         "answer": "yes",
         "evidence": "41% is printed with the unit attached to the value."
-      },
-      "kpi-consistent": {
-        "answer": "n/a",
-        "evidence": "Only one KPI is visible, with no peer styling to check."
       },
       "kpi-focal": {
         "answer": "yes",
@@ -271,10 +227,6 @@
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "The line between the value and comparisons identifies the 41% as gross margin in the Nordics."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No accompanying phrase renames the measure. The final line is just a benchmark comparison."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -453,6 +405,201 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:39e1763023d135a791acbff8829f35ee5b122f2ae3cdb5aa750e62f3d6247508",
+      "checklist": "sha256:9e6938a23d51612289c3f55dcc992aa9c6735b8effdfc4e628c222eec29d97d5",
+      "images": {
+        "clinical": "sha256:635275cbd8bf95f5ad64ceaed9bc362f1f02cad0eb8e2e29d81cd937a9a2d95d",
+        "consulting": "sha256:4929fc9233e7ea99dca215284f62c6ffda03fbd22bfa3fe1aeddebc3cc8dd9f4",
+        "editorial": "sha256:14ec0df09c62622d70409b8136f3f9e859d2c3fe62f8087117425b44054b4a08",
+        "midnight": "sha256:2665ad5735ded8190f5d9cdadc3cd7878ec8e12dcd470540798527955fff437c",
+        "neutral": "sha256:1dcf03e9656433fa62d9ae1deb27199567e6dfe1a7b0638a26f0af8682f3cc24",
+        "technical": "sha256:fe114be5b6844c7576e99d0715ee12d8c1cef5f4c8ba1f2ff242b51e444031a0"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "The comparison line gives benchmarks but does not use a second name for gross margin."
+          }
+        },
+        "consulting": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "There is a single name for the measure and the supporting line only gives comparisons."
+          }
+        },
+        "editorial": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "The support contains benchmarks without another term for the measure itself."
+          }
+        },
+        "midnight": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No prose uses an alternate term for gross margin. The third line only compares benchmarks."
+          }
+        },
+        "technical": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No accompanying phrase renames the measure. The final line is just a benchmark comparison."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:39e1763023d135a791acbff8829f35ee5b122f2ae3cdb5aa750e62f3d6247508",
+      "checklist": "sha256:9e6938a23d51612289c3f55dcc992aa9c6735b8effdfc4e628c222eec29d97d5",
+      "images": {
+        "clinical": "sha256:635275cbd8bf95f5ad64ceaed9bc362f1f02cad0eb8e2e29d81cd937a9a2d95d",
+        "consulting": "sha256:4929fc9233e7ea99dca215284f62c6ffda03fbd22bfa3fe1aeddebc3cc8dd9f4",
+        "editorial": "sha256:14ec0df09c62622d70409b8136f3f9e859d2c3fe62f8087117425b44054b4a08",
+        "midnight": "sha256:2665ad5735ded8190f5d9cdadc3cd7878ec8e12dcd470540798527955fff437c",
+        "neutral": "sha256:1dcf03e9656433fa62d9ae1deb27199567e6dfe1a7b0638a26f0af8682f3cc24",
+        "technical": "sha256:fe114be5b6844c7576e99d0715ee12d8c1cef5f4c8ba1f2ff242b51e444031a0"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars in the KPI tile."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There is no horizontal bar chart in the block."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:39e1763023d135a791acbff8829f35ee5b122f2ae3cdb5aa750e62f3d6247508",
+      "checklist": "sha256:9e6938a23d51612289c3f55dcc992aa9c6735b8effdfc4e628c222eec29d97d5",
+      "images": {
+        "clinical": "sha256:635275cbd8bf95f5ad64ceaed9bc362f1f02cad0eb8e2e29d81cd937a9a2d95d",
+        "consulting": "sha256:4929fc9233e7ea99dca215284f62c6ffda03fbd22bfa3fe1aeddebc3cc8dd9f4",
+        "editorial": "sha256:14ec0df09c62622d70409b8136f3f9e859d2c3fe62f8087117425b44054b4a08",
+        "midnight": "sha256:2665ad5735ded8190f5d9cdadc3cd7878ec8e12dcd470540798527955fff437c",
+        "neutral": "sha256:1dcf03e9656433fa62d9ae1deb27199567e6dfe1a7b0638a26f0af8682f3cc24",
+        "technical": "sha256:fe114be5b6844c7576e99d0715ee12d8c1cef5f4c8ba1f2ff242b51e444031a0"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "kpi-consistent": {
+            "answer": "n/a",
+            "evidence": "One KPI has one value and label, with no peer tile to compare."
+          }
+        },
+        "consulting": {
+          "kpi-consistent": {
+            "answer": "n/a",
+            "evidence": "Only one value-and-label pair appears in this block."
+          }
+        },
+        "editorial": {
+          "kpi-consistent": {
+            "answer": "n/a",
+            "evidence": "There are no other KPI pairs to check alongside the rust 41%."
+          }
+        },
+        "midnight": {
+          "kpi-consistent": {
+            "answer": "n/a",
+            "evidence": "There is just one KPI tile, so cross-tile styles cannot differ here."
+          }
+        },
+        "technical": {
+          "kpi-consistent": {
+            "answer": "n/a",
+            "evidence": "Only one KPI is visible, with no peer styling to check."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "kpi-consistent",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "kpi-consistent",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "kpi-consistent",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "kpi-consistent",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "kpi-consistent",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

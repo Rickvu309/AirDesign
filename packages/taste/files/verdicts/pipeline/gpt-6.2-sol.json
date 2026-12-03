@@ -6,16 +6,20 @@
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:cb95ea5eb600e7ba3b93dd8a4cc1f85e48e39aaa4771bc0983fa67a7109f8c73",
+    "consulting": "sha256:f4b61003577d7e14205a3d582de7d03d0995578b988a52de0cc0615dbcdd49c0",
+    "editorial": "sha256:b173c7af894885fc519d49828572a65c3b483ca05f1fcc311c1a7b578c70e24f",
+    "midnight": "sha256:6e9bb1d5743426a0f134221c037a08103436e690fc147ddc59e373fd1ecd1b93",
+    "neutral": "sha256:9270f25f90fc7a4fddedf0a95b88e82c2feeabdcd6158c7b49261781cb3ba7fb",
+    "technical": "sha256:535b075bcbf1b2330d760c2e807d9154b015db5067658ba0dbe8623cf3b1bf68"
+  },
   "answers": {
     "clinical": {
       "pipeline-endpoints": {
         "answer": "yes",
         "evidence": "Claims portal feeds sort, check or review, post, then Claims ledger."
-      },
-      "pipeline-parallel": {
-        "answer": "n/a",
-        "evidence": "The two paths carry claim types, without regional copies."
       },
       "pipeline-branch-meaning": {
         "answer": "yes",
@@ -40,16 +44,16 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark text contrasts with pale gray and blue."
+      },
+      "pipeline-parallel": {
+        "answer": "yes",
+        "evidence": "Claims portal feeds Sort claims. The arrow out of blue Check receipts and the arrow out of pale Review exceptions both enter Post decisions before Claims ledger."
       }
     },
     "consulting": {
       "pipeline-endpoints": {
         "answer": "yes",
         "evidence": "The portal supplies claims that the named actions process before the ledger."
-      },
-      "pipeline-parallel": {
-        "answer": "n/a",
-        "evidence": "The fork is a workload split with no region or replica."
       },
       "pipeline-branch-meaning": {
         "answer": "yes",
@@ -74,16 +78,16 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black labels are clear on gray and lilac."
+      },
+      "pipeline-parallel": {
+        "answer": "yes",
+        "evidence": "Below the serif headline, the gray sorting stage splits the Claims portal input into routine and flagged boxes. Both return to the path labeled Destination, Claims ledger."
       }
     },
     "editorial": {
       "pipeline-endpoints": {
         "answer": "yes",
         "evidence": "Claims portal leads through the named actions to Claims ledger."
-      },
-      "pipeline-parallel": {
-        "answer": "n/a",
-        "evidence": "The paths separate workloads without regions or copies."
       },
       "pipeline-branch-meaning": {
         "answer": "yes",
@@ -108,16 +112,16 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark stage text is clear on cream and muted rust."
+      },
+      "pipeline-parallel": {
+        "answer": "yes",
+        "evidence": "The beige Claims portal is labeled Source, and brown elbows from both the terracotta routine lane and the flagged lane enter Post decisions, then Claims ledger."
       }
     },
     "midnight": {
       "pipeline-endpoints": {
         "answer": "yes",
         "evidence": "Claims move from the portal through the sort and branch actions to the ledger."
-      },
-      "pipeline-parallel": {
-        "answer": "n/a",
-        "evidence": "The two routes serve different workloads without duplicate copies or regions."
       },
       "pipeline-branch-meaning": {
         "answer": "yes",
@@ -142,16 +146,16 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "White text reads clearly on both navy and dark blue."
+      },
+      "pipeline-parallel": {
+        "answer": "yes",
+        "evidence": "Light arrows trace input from the navy Claims portal through sorting and both branches, then into the same Post decisions box and onward to Claims ledger."
       }
     },
     "neutral": {
       "pipeline-endpoints": {
         "answer": "yes",
         "evidence": "The Claims portal supplies sorting, processing and posting before the claims reach the ledger."
-      },
-      "pipeline-parallel": {
-        "answer": "n/a",
-        "evidence": "The branches are workload classes without replicas or regions."
       },
       "pipeline-branch-meaning": {
         "answer": "yes",
@@ -176,16 +180,16 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Black text stands out on gray and periwinkle."
+      },
+      "pipeline-parallel": {
+        "answer": "yes",
+        "evidence": "The Source and Destination cards name Claims portal and Claims ledger. The blue routine route and gray flagged route connect to the same posting step."
       }
     },
     "technical": {
       "pipeline-endpoints": {
         "answer": "yes",
         "evidence": "Portal input, named processing stages and ledger destination connect visibly."
-      },
-      "pipeline-parallel": {
-        "answer": "n/a",
-        "evidence": "The fork is by workload without regional or duplicate routes."
       },
       "pipeline-branch-meaning": {
         "answer": "yes",
@@ -210,59 +214,11 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Navy text stands out on blue-gray and the darker focus fill."
+      },
+      "pipeline-parallel": {
+        "answer": "yes",
+        "evidence": "Slate connectors on the icy canvas show Claims portal feeding Sort claims, then the upper receipt check and lower exception review, both visibly routed to Claims ledger via Post decisions."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:cb95ea5eb600e7ba3b93dd8a4cc1f85e48e39aaa4771bc0983fa67a7109f8c73",
-    "consulting": "sha256:f4b61003577d7e14205a3d582de7d03d0995578b988a52de0cc0615dbcdd49c0",
-    "editorial": "sha256:b173c7af894885fc519d49828572a65c3b483ca05f1fcc311c1a7b578c70e24f",
-    "midnight": "sha256:6e9bb1d5743426a0f134221c037a08103436e690fc147ddc59e373fd1ecd1b93",
-    "neutral": "sha256:9270f25f90fc7a4fddedf0a95b88e82c2feeabdcd6158c7b49261781cb3ba7fb",
-    "technical": "sha256:535b075bcbf1b2330d760c2e807d9154b015db5067658ba0dbe8623cf3b1bf68"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:cb95ea5eb600e7ba3b93dd8a4cc1f85e48e39aaa4771bc0983fa67a7109f8c73",
-      "freshHash": "sha256:cb95ea5eb600e7ba3b93dd8a4cc1f85e48e39aaa4771bc0983fa67a7109f8c73",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:f4b61003577d7e14205a3d582de7d03d0995578b988a52de0cc0615dbcdd49c0",
-      "freshHash": "sha256:f4b61003577d7e14205a3d582de7d03d0995578b988a52de0cc0615dbcdd49c0",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:b173c7af894885fc519d49828572a65c3b483ca05f1fcc311c1a7b578c70e24f",
-      "freshHash": "sha256:b173c7af894885fc519d49828572a65c3b483ca05f1fcc311c1a7b578c70e24f",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:6e9bb1d5743426a0f134221c037a08103436e690fc147ddc59e373fd1ecd1b93",
-      "freshHash": "sha256:6e9bb1d5743426a0f134221c037a08103436e690fc147ddc59e373fd1ecd1b93",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:9270f25f90fc7a4fddedf0a95b88e82c2feeabdcd6158c7b49261781cb3ba7fb",
-      "freshHash": "sha256:9270f25f90fc7a4fddedf0a95b88e82c2feeabdcd6158c7b49261781cb3ba7fb",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:535b075bcbf1b2330d760c2e807d9154b015db5067658ba0dbe8623cf3b1bf68",
-      "freshHash": "sha256:535b075bcbf1b2330d760c2e807d9154b015db5067658ba0dbe8623cf3b1bf68",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -812,6 +768,101 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:fdb5bc5ad454393f9830e9a75532467be6659f771da4e786bd4859830965ef54",
+      "checklist": "sha256:e720bcc2d8c0b5f1bc0ddf48deef1efc4421c64b6f3558ea849d60db55a0d0b9",
+      "images": {
+        "clinical": "sha256:cb95ea5eb600e7ba3b93dd8a4cc1f85e48e39aaa4771bc0983fa67a7109f8c73",
+        "consulting": "sha256:f4b61003577d7e14205a3d582de7d03d0995578b988a52de0cc0615dbcdd49c0",
+        "editorial": "sha256:b173c7af894885fc519d49828572a65c3b483ca05f1fcc311c1a7b578c70e24f",
+        "midnight": "sha256:6e9bb1d5743426a0f134221c037a08103436e690fc147ddc59e373fd1ecd1b93",
+        "neutral": "sha256:9270f25f90fc7a4fddedf0a95b88e82c2feeabdcd6158c7b49261781cb3ba7fb",
+        "technical": "sha256:535b075bcbf1b2330d760c2e807d9154b015db5067658ba0dbe8623cf3b1bf68"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "pipeline-parallel": {
+            "answer": "n/a",
+            "evidence": "The two paths carry claim types, without regional copies."
+          }
+        },
+        "consulting": {
+          "pipeline-parallel": {
+            "answer": "n/a",
+            "evidence": "The fork is a workload split with no region or replica."
+          }
+        },
+        "editorial": {
+          "pipeline-parallel": {
+            "answer": "n/a",
+            "evidence": "The paths separate workloads without regions or copies."
+          }
+        },
+        "midnight": {
+          "pipeline-parallel": {
+            "answer": "n/a",
+            "evidence": "The two routes serve different workloads without duplicate copies or regions."
+          }
+        },
+        "neutral": {
+          "pipeline-parallel": {
+            "answer": "n/a",
+            "evidence": "The branches are workload classes without replicas or regions."
+          }
+        },
+        "technical": {
+          "pipeline-parallel": {
+            "answer": "n/a",
+            "evidence": "The fork is by workload without regional or duplicate routes."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:cb95ea5eb600e7ba3b93dd8a4cc1f85e48e39aaa4771bc0983fa67a7109f8c73",
+      "freshHash": "sha256:cb95ea5eb600e7ba3b93dd8a4cc1f85e48e39aaa4771bc0983fa67a7109f8c73",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:f4b61003577d7e14205a3d582de7d03d0995578b988a52de0cc0615dbcdd49c0",
+      "freshHash": "sha256:f4b61003577d7e14205a3d582de7d03d0995578b988a52de0cc0615dbcdd49c0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:b173c7af894885fc519d49828572a65c3b483ca05f1fcc311c1a7b578c70e24f",
+      "freshHash": "sha256:b173c7af894885fc519d49828572a65c3b483ca05f1fcc311c1a7b578c70e24f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:6e9bb1d5743426a0f134221c037a08103436e690fc147ddc59e373fd1ecd1b93",
+      "freshHash": "sha256:6e9bb1d5743426a0f134221c037a08103436e690fc147ddc59e373fd1ecd1b93",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:9270f25f90fc7a4fddedf0a95b88e82c2feeabdcd6158c7b49261781cb3ba7fb",
+      "freshHash": "sha256:9270f25f90fc7a4fddedf0a95b88e82c2feeabdcd6158c7b49261781cb3ba7fb",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:535b075bcbf1b2330d760c2e807d9154b015db5067658ba0dbe8623cf3b1bf68",
+      "freshHash": "sha256:535b075bcbf1b2330d760c2e807d9154b015db5067658ba0dbe8623cf3b1bf68",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

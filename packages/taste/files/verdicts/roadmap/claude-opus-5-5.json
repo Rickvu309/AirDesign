@@ -1,0 +1,268 @@
+{
+  "block": "roadmap",
+  "definition": "sha256:fe0c5171376fe60e93dad4bffd8f9b45576dbc8d427ab05eb08ce2c15123c62f",
+  "checklist": "sha256:1bbd7738d761065adf6c69bb4b0e134ec53fb4c8b7fed24f3eb3a88497a61681",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:c4736ccce94193712f8c8b602772e2b212d5a82fd3c9cc4780ce90a9ae9797bd",
+    "consulting": "sha256:558fa6d4165f33243cce38ee0124f671f6b162f359e54ec4ce2fdbb84bfb454f",
+    "editorial": "sha256:9941a8e6ba4ca213b200641b95c6cdd991dd89c948d80a0868ce31271f3d3f2c",
+    "midnight": "sha256:c182973a9b0cdc9f7a6a52584cdaa287022ce934971c4d9b23edffa8c339e384",
+    "neutral": "sha256:de46295559ed233c0a16b9651e15a2c6923a0ff203b6d86a8d527bc8e8a1cd91",
+    "technical": "sha256:3f8a70bcdbfda01024bc0df5f3a039a09e80aa26401b7690d303353e397da8f7"
+  },
+  "answers": {
+    "clinical": {
+      "roadmap-common-time": {
+        "answer": "yes",
+        "evidence": "One header row Q1 2027, Q2, Q3, Q4, Q1 2028, Q2 runs left to right above all four bands, with faint vertical column lines visible in empty band space (e.g. at x≈697 and x≈1567)."
+      },
+      "roadmap-workstream-membership": {
+        "answer": "yes",
+        "evidence": "Four pale grey bands separated by white gaps, labelled Open new markets, Grow online sales, Cut delivery times, Lower store costs; each light-blue bar sits inside one band."
+      },
+      "roadmap-parallel-work": {
+        "answer": "yes",
+        "evidence": "Click and collect (Q3 2027-Q1 2028) gets its own subrow under Rebuild the app and Loyalty programme; Self-checkout sits in a second subrow below Energy retrofit where they overlap in Q4."
+      },
+      "roadmap-milestone-timing": {
+        "answer": "yes",
+        "evidence": "Separate Milestones row with dark dots on a thin line: Pilot review near end of Q2 where Pilot in the Nordics ends, Board decides on Germany in late Q4 before Open in Germany starts, First German store at end of Q2 2028."
+      },
+      "roadmap-period-grouping": {
+        "answer": "n/a",
+        "evidence": "No broader period row above smaller ones: a single quarter header with the year written inside 'Q1 2027' and 'Q1 2028'."
+      },
+      "roadmap-strategic-ux-scope": {
+        "answer": "n/a",
+        "evidence": "Not a UX roadmap: a retail business plan with themes like Open new markets and Cut delivery times and bars such as Open two hubs."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Workstream names sit at the left of each band, activity names are inside their bars, and milestone names sit centred under their dots."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Milestone wording matches the bars: 'Pilot review' for 'Pilot in the Nordics', 'Board decides on Germany' and 'First German store' for 'Open in Germany'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Bold workstream labels and 'Milestones' are right-aligned to a common edge at x≈455, just left of the bar area starting at x≈480."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Measured dark text (33,43,50) on light-blue bars (167,198,227) 8.12:1, slate quarter labels on white 6.37:1, workstream labels on grey band 13.02:1."
+      }
+    },
+    "consulting": {
+      "roadmap-common-time": {
+        "answer": "yes",
+        "evidence": "Quarter header from Q1 2027 to Q2 2028 spans the full chart width; thin vertical dividers show in blank areas of the Grow online sales and Lower store costs bands, so a quarter can be traced down."
+      },
+      "roadmap-workstream-membership": {
+        "answer": "yes",
+        "evidence": "Light grey (240,240,240) bands for the four workstreams, white gaps between them; periwinkle bars like Map new routes and Same-day delivery sit inside the Cut delivery times band."
+      },
+      "roadmap-parallel-work": {
+        "answer": "yes",
+        "evidence": "Overlapping work is split into subrows: Click and collect below the Rebuild the app/Loyalty programme row, and Self-checkout below Energy retrofit, with the Q4 overlap visible."
+      },
+      "roadmap-milestone-timing": {
+        "answer": "yes",
+        "evidence": "Three near-black dots on a grey line in a dedicated Milestones row, at x≈878 (late Q2 2027), ≈1313 (late Q4) and ≈1748 (late Q2 2028); round dots read as events, unlike the long periwinkle bars."
+      },
+      "roadmap-period-grouping": {
+        "answer": "n/a",
+        "evidence": "Header has only one tier: quarter labels Q1 2027 to Q2, with no year band above them."
+      },
+      "roadmap-strategic-ux-scope": {
+        "answer": "n/a",
+        "evidence": "Not a UX roadmap: business workstreams such as Grow online sales and Lower store costs, with bars like Energy retrofit."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bar's name is set left-aligned inside that bar; row labels sit opposite their band's first row; milestone names sit under their dots."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain business phrases throughout, and 'First German store' echoes the 'Open in Germany' bar it follows."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "'Open new markets', 'Grow online sales', 'Cut delivery times', 'Lower store costs' and 'Milestones' all end at the same right edge x≈455."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Measured near-black (5,28,44) on periwinkle bars (177,191,244) 9.62:1, grey quarter labels on white 5.83:1, row labels on grey band 15.24:1."
+      }
+    },
+    "editorial": {
+      "roadmap-common-time": {
+        "answer": "yes",
+        "evidence": "A single quarter axis Q1 2027 to Q2 2028 sits above all bands on the cream page; faint column lines in the beige bands continue each quarter downward."
+      },
+      "roadmap-workstream-membership": {
+        "answer": "yes",
+        "evidence": "Beige (239,232,221) bands per workstream with cream gaps; tan bars such as Open in Benelux and Energy retrofit sit within one band each."
+      },
+      "roadmap-parallel-work": {
+        "answer": "yes",
+        "evidence": "Grow online sales uses two subrows so Click and collect does not hide under Rebuild the app; Lower store costs stacks Self-checkout under Energy retrofit."
+      },
+      "roadmap-milestone-timing": {
+        "answer": "yes",
+        "evidence": "Near-black dots on a thin rule in the Milestones row at late Q2 2027, late Q4 2027 and late Q2 2028, visually distinct from the tan bars above."
+      },
+      "roadmap-strategic-ux-scope": {
+        "answer": "n/a",
+        "evidence": "Not a UX roadmap: a retail expansion roadmap with workstreams like Open new markets and bars like Pilot in the Nordics."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Activity names sit inside their tan bars, workstream names at the band's left, and milestone names below each dot."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Board decides on Germany' and 'First German store' use the same Germany wording as the 'Open in Germany' bar."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Workstream labels and 'Milestones' are right-aligned to a shared edge at x≈455 before the bars begin at x≈480."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Measured dark (35,31,28) on tan bars (217,185,165) 8.90:1, brown quarter labels on cream 5.98:1, row labels on beige band 13.44:1."
+      }
+    },
+    "midnight": {
+      "roadmap-common-time": {
+        "answer": "yes",
+        "evidence": "Grey-blue quarter header Q1 2027 to Q2 2028 spans all rows on the navy slide; darker vertical column lines show through the band gaps, e.g. under Q2 and Q1 2028."
+      },
+      "roadmap-workstream-membership": {
+        "answer": "yes",
+        "evidence": "Dark navy (26,36,56) bands per workstream separated by darker gaps; steel-blue bars sit inside one band each, labelled in white at left."
+      },
+      "roadmap-parallel-work": {
+        "answer": "yes",
+        "evidence": "Click and collect is in a second subrow in Grow online sales and Self-checkout in a second subrow in Lower store costs, so their overlaps with neighbouring bars show."
+      },
+      "roadmap-milestone-timing": {
+        "answer": "yes",
+        "evidence": "White dots on a thin line in the Milestones row at late Q2 2027, late Q4 and late Q2 2028; bright round dots stand apart from the steel-blue bars."
+      },
+      "roadmap-period-grouping": {
+        "answer": "n/a",
+        "evidence": "No broader period tier: only one header row of quarters with years inside the Q1 labels."
+      },
+      "roadmap-strategic-ux-scope": {
+        "answer": "n/a",
+        "evidence": "Not a UX roadmap: business themes like Cut delivery times with bars like Open two hubs."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "White bar names are inside their bars, white bold workstream labels sit at left of their band, milestone names under the white dots."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Pilot review' links to 'Pilot in the Nordics' and the two Germany milestones reuse the word from 'Open in Germany'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "White bold row labels from 'Open new markets' to 'Milestones' share a right edge at x≈455."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Measured near-white (244,246,250) on steel-blue bars (50,72,116) 8.39:1, grey-blue quarter labels on navy 7.35:1, row labels on band 14.34:1."
+      }
+    },
+    "neutral": {
+      "roadmap-common-time": {
+        "answer": "yes",
+        "evidence": "Shared quarter header Q1 2027-Q2 2028 above all bands; light vertical lines in the pale grey bands (e.g. x≈697, x≈914, x≈1567) carry quarters down."
+      },
+      "roadmap-workstream-membership": {
+        "answer": "yes",
+        "evidence": "Pale grey (242,244,247) bands with white gaps; lavender-blue bars like Rebuild the app and Loyalty programme sit inside the Grow online sales band."
+      },
+      "roadmap-parallel-work": {
+        "answer": "yes",
+        "evidence": "Click and collect in its own subrow from Q3 2027 to Q1 2028 overlaps the bars above it visibly; Self-checkout subrow overlaps Energy retrofit in Q4."
+      },
+      "roadmap-milestone-timing": {
+        "answer": "yes",
+        "evidence": "Black dots on a thin grey line in the Milestones row at x≈878, ≈1313, ≈1748, aligned to late Q2 2027, late Q4 and late Q2 2028, separate from the bars."
+      },
+      "roadmap-period-grouping": {
+        "answer": "n/a",
+        "evidence": "Single header tier of quarters only; years appear within 'Q1 2027' and 'Q1 2028' rather than as a band above."
+      },
+      "roadmap-strategic-ux-scope": {
+        "answer": "n/a",
+        "evidence": "Not a UX roadmap: retail workstreams such as Open new markets with bars like Same-day delivery."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names are inside each lavender bar, workstream labels at left of each band, milestone labels centred under dots."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Milestones use the same plain terms as the bars ('Germany', 'Pilot', 'store')."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Bold black row labels and 'Milestones' align to one right edge at x≈455."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Measured near-black (22,25,29) on lavender bars (183,197,236) 10.25:1, grey quarter labels on white 5.96:1, row labels on band 16.00:1."
+      }
+    },
+    "technical": {
+      "roadmap-common-time": {
+        "answer": "yes",
+        "evidence": "Quarter axis Q1 2027 to Q2 2028 spans the chart once; band rows are slightly shorter here but column lines in empty band space still let a quarter be traced down."
+      },
+      "roadmap-workstream-membership": {
+        "answer": "yes",
+        "evidence": "Pale blue-grey (238,242,248) bands with gaps; dusty blue bars such as Map new routes, Open two hubs, Same-day delivery sit in the Cut delivery times band."
+      },
+      "roadmap-parallel-work": {
+        "answer": "yes",
+        "evidence": "Two subrows in Grow online sales (Click and collect below) and in Lower store costs (Self-checkout below Energy retrofit) keep overlaps visible."
+      },
+      "roadmap-milestone-timing": {
+        "answer": "yes",
+        "evidence": "Navy dots on a thin line at y≈686 in the Milestones row, at late Q2 2027, late Q4 and late Q2 2028; dots read as events apart from the bars."
+      },
+      "roadmap-period-grouping": {
+        "answer": "n/a",
+        "evidence": "No broader period row: the header is one line of quarters, Q1 2027 through Q2."
+      },
+      "roadmap-strategic-ux-scope": {
+        "answer": "n/a",
+        "evidence": "Not a UX roadmap: a business roadmap with themes like Lower store costs and bars like Self-checkout."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bar names inside the dusty-blue bars, bold navy workstream labels left of bands, milestone names under dots."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Board decides on Germany' and 'First German store' use the same Germany term as 'Open in Germany'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Row labels 'Open new markets' to 'Milestones' share a right edge at x≈455."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Measured navy (21,30,50) on dusty-blue bars (177,193,221) 9.13:1, slate quarter labels on (248,250,255) 7.22:1, row labels on band 14.79:1."
+      }
+    }
+  }
+}

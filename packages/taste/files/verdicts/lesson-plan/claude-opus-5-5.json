@@ -1,0 +1,35 @@
+{
+  "block": "lesson-plan",
+  "definition": "sha256:d077321e567e9a51430f75c141a8abe3366213ff8b508da4909cfd2a2a7232e3",
+  "checklist": "sha256:35520e5468aee64b9c664cd5b618cf9cf1c608cde7696bd0089dedbfd254e0ce",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:9c0242193efc514e9ca86314e816dbc7dbf8bc3476f0e415402f1e9e35faa8ff",
+    "midnight": "sha256:f594d303e9220b9ef6b9f6e102f305c75f9aebda8bcbfcd0c6331839e7477559",
+    "consulting": "sha256:74d8e3cf0ec32c04c2220afd7351a3355ac04af8143c3747f4d7913bf836089d"
+  },
+  "answers": {
+    "clinical": {
+      "lesson-plan-time-scales": {
+        "answer": "n/a",
+        "evidence": "No clock or elapsed times: the table shows only a Duration column (5, 5, 25, 5, 5 min) and a bold '45 min total', with no start times."
+      }
+    },
+    "consulting": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: activities like 'Submit an exit ticket with feedback for a new case' are table rows beside right-aligned minute values, with no bar chart."
+      }
+    },
+    "midnight": {
+      "lesson-plan-time-scales": {
+        "answer": "n/a",
+        "evidence": "Only activity lengths appear: on navy, the right column lists durations such as '25 min' for paired practice, with no time-of-day or running-elapsed column."
+      }
+    }
+  }
+}

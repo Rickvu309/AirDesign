@@ -1,0 +1,128 @@
+{
+  "block": "budget-table",
+  "definition": "sha256:b946e546b9d98d44c75f303086149c799309bedf87c5c174c755e5b624e69252",
+  "checklist": "sha256:20bafd73f56309d5bd5c209875227611b2fe723c3d3a23c7c874b5170397f40f",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "consulting": "sha256:637f62675be64bd22a1ef1a0435d86eb1df2247d57fda28c44987dd8da4b8ab7",
+    "midnight": "sha256:4632ae44a049c7a7c4cd8e2afc3991e6cef2edc9c990332f5b97224c60e54f5f",
+    "neutral": "sha256:b42a25ae0510b0c4129b1d62e6f7c41e9b4aaa8edeab9a57bc7c3425a13817ae",
+    "clinical": "sha256:b0246a04d529ed55d81e5b9a9241257c78541279f8d64a77ab1cb52f23976269",
+    "editorial": "sha256:ec3dfb7c823e6e816947d57fb8e4c3930a17f006bf7442309bfd2238ab94d2d9",
+    "technical": "sha256:efb204d818dfe61422d5e85a4543583fcf7070568a60a4993cc06e901fea9758"
+  },
+  "answers": {
+    "clinical": {
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The clinical white table displays numeric spend cells under cool blue-grey year headers, with no horizontal bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "Values such as 1,200, 450, 600, and 120 sit in tabular grid columns rather than vertical IBCS columns."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The slide contains only the four-year budget table and estimate footnote in cool blue-slate text, with no line chart."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Row categories sit in the left column of the clinical grid table with thin grey dividers, with no horizontal bars."
+      }
+    },
+    "consulting": {
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "On white, the consulting budget table contains only positive dollar figures (120 to 4,130e) and one em-dash for 2029 Store fit-out, with no negative values."
+      },
+      "budget-table-group-subtotals": {
+        "answer": "n/a",
+        "evidence": "Four flat cost lines (Store fit-out, Crew hiring and training, Delivery vans, Software licences) run straight to the bold Total row on white, with no grouped rows."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The slide presents a five-row numeric table across 2027, 2028, 2029, and Total columns with slate-blue headers on white, with no horizontal bars."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The table lists plain spend figures and e-marked estimates (160e, 420e, 740e, 4,130e) on white, with no variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Only a ruled financial table ($ thousand) and an estimate note appear on white, with no line chart."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Cost row names sit left-aligned inside a five-row table with slate-blue column headers on white, with no horizontal bars."
+      }
+    },
+    "editorial": {
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The warm-cream budget table shows text and numbers across four columns, with no horizontal bars."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "Annual figures on the cream background include an em-dash for 2029 Store fit-out and e-suffixed estimates, with no variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The cream slide holds only the ruled cost table and estimate note, with no line chart."
+      }
+    },
+    "midnight": {
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "On dark navy, every cost cell and total (120 to 4,130e) is positive aside from an em-dash in 2029 Store fit-out, with no negative values."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "On the dark-navy slide, light-grey and white figures populate a numeric table, with no horizontal bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "Spend totals are arranged in tabular year columns on dark navy, with no vertical columns."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The dark-navy slide renders only a five-row budget table and footnote, with no line chart."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Row titles sit on the left side of a dark-navy tabular layout with subtle horizontal rules, with no horizontal bars."
+      }
+    },
+    "neutral": {
+      "budget-table-group-subtotals": {
+        "answer": "n/a",
+        "evidence": "The four ungrouped expense rows lead directly to one Total row separated by a black horizontal rule on white, with no grouped rows."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Figures from 120 to 4,130e are shown strictly in tabular cells with grey headers on white, with no horizontal bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "Annual figures under 2027, 2028, 2029, and Total appear as right-aligned text in table columns on white, with no vertical columns."
+      }
+    },
+    "technical": {
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The cool ice-tinted slide shows a numeric budget grid with dark-slate headers, with no horizontal bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "Figures appear in four right-aligned table columns on cool off-white, with no vertical columns."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Cost categories occupy the left text column of the technical table on cool off-white, with no horizontal bars."
+      }
+    }
+  }
+}

@@ -42,18 +42,6 @@
         "answer": "n/a",
         "evidence": "The chart shows annual counts in millions, with varying totals."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The marks are vertical stacks."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "These columns show public passenger statistics without IBCS framing."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "There are no variance marks."
-      },
       "value-label-selective-line": {
         "answer": "n/a",
         "evidence": "There is no line series."
@@ -61,10 +49,6 @@
       "value-label-negative-format": {
         "answer": "n/a",
         "evidence": "No IBCS report or negative values appear."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The annual passenger counts are outside IBCS reporting."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -82,14 +66,6 @@
         "answer": "yes",
         "evidence": "Years, quarters and numbers are horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The years and conventional quarter labels are short."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Labels accompany vertical columns."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark quarter text and slate years stand on white."
@@ -102,21 +78,9 @@
         "answer": "yes",
         "evidence": "The blue Jul–Sep value is largest in every annual column."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The AirPassengers exhibit has no ONS framing."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS-style publication is indicated."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle gives international airline passengers by quarter, 1956–1960, in millions."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The measure is passenger volume in a public exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -125,14 +89,6 @@
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source names Box, Jenkins and Reinsel and the AirPassengers series in R datasets."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "No ONS-style chart is indicated."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The exhibit has no ONS framing."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -168,17 +124,9 @@
         "answer": "n/a",
         "evidence": "All segment amounts are above zero."
       },
-      "stack-hundred": {
-        "answer": "n/a",
-        "evidence": "The unequal columns use millions of passengers."
-      },
       "value-label-exterior-bar": {
         "answer": "n/a",
         "evidence": "The chart contains no horizontal bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The column totals belong to a historical passenger series without IBCS framing."
       },
       "value-label-variance": {
         "answer": "n/a",
@@ -191,10 +139,6 @@
       "value-label-negative-format": {
         "answer": "n/a",
         "evidence": "No negative value or IBCS reporting context appears."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The counts sit in a general statistical chart outside IBCS."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -212,14 +156,6 @@
         "answer": "yes",
         "evidence": "The printed labels are all horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The chart uses compact year and month-range labels."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bar labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black quarter and dark-grey year labels are on white."
@@ -232,21 +168,9 @@
         "answer": "yes",
         "evidence": "The blue Jul–Sep segment has the highest count in all five years."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No ONS framing accompanies the passenger series."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The chart has no ONS publication context."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "International airline passengers by quarter, 1956–1960 and millions are specified."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS scenario in this passenger-volume title."
       },
       "header-contrast": {
         "answer": "yes",
@@ -255,14 +179,6 @@
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The attribution names the AirPassengers series, R datasets and Box, Jenkins and Reinsel."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "No ONS exhibit is indicated."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The source belongs to a chart without ONS framing."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -298,33 +214,9 @@
         "answer": "n/a",
         "evidence": "The component amounts are all positive."
       },
-      "stack-hundred": {
-        "answer": "n/a",
-        "evidence": "The headline and axis context describe varying counts in millions."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The bars are vertical."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The columns represent a statistical series without an IBCS reporting context."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No separate variance mark is drawn."
-      },
       "value-label-selective-line": {
         "answer": "n/a",
         "evidence": "No line series is drawn."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "This passenger chart has no negative values or IBCS framing."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS report or scenario."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -342,14 +234,6 @@
         "answer": "yes",
         "evidence": "Year and quarter names and numerical labels are horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No category name is lengthy."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The categories belong to a vertical stack chart."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Quarter labels are dark and the year labels brown-grey on pale cream."
@@ -362,21 +246,9 @@
         "answer": "yes",
         "evidence": "The rust segment has the highest numeric value in each of the five annual stacks."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "There is no ONS framing on the historical passenger series."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS-style chart is identified."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle specifies international airline passengers, quarterly timing during 1956–1960 and millions."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The chart reports passenger volume without financial reporting."
       },
       "header-contrast": {
         "answer": "yes",
@@ -385,14 +257,6 @@
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The citation identifies the AirPassengers series in R and names the three authors."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The chart has no ONS framing."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "There is no identified ONS-style standalone exhibit."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -424,22 +288,6 @@
         "answer": "yes",
         "evidence": "The labels at right align vertically with the segments of the last column."
       },
-      "stack-negative": {
-        "answer": "n/a",
-        "evidence": "No quarterly passenger count is negative."
-      },
-      "stack-hundred": {
-        "answer": "n/a",
-        "evidence": "The five heights encode totals in millions."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The plot uses vertical stacks."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Annual passenger counts have no IBCS reporting context on the slide."
-      },
       "value-label-variance": {
         "answer": "n/a",
         "evidence": "There are count labels without variance marks."
@@ -447,14 +295,6 @@
       "value-label-selective-line": {
         "answer": "n/a",
         "evidence": "The chart shows no line series."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The chart shows positive counts in a general-audience exhibit."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The historical passenger counts are outside IBCS reporting."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -472,10 +312,6 @@
         "answer": "yes",
         "evidence": "Quarter and year labels read left to right on horizontal baselines."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The categories are short dates and calendar ranges."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The chart has no horizontal bars."
@@ -492,21 +328,9 @@
         "answer": "yes",
         "evidence": "Light blue Jul–Sep values 1.17, 1.34, 1.4, 1.57 and 1.74 are the largest within their columns."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No ONS context accompanies the airline passenger data."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS-style publication is indicated."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle states international airline passengers by quarter, 1956–1960 and millions."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The chart contains no IBCS report."
       },
       "header-contrast": {
         "answer": "yes",
@@ -515,14 +339,6 @@
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The line names Box, Jenkins and Reinsel and the AirPassengers series in R datasets."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "No ONS context is visible."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The passenger exhibit has no ONS framing."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -554,26 +370,6 @@
         "answer": "yes",
         "evidence": "The four names sit to the right at the heights of their 1960 segments."
       },
-      "stack-negative": {
-        "answer": "n/a",
-        "evidence": "All displayed portions are positive."
-      },
-      "stack-hundred": {
-        "answer": "n/a",
-        "evidence": "Totals vary in millions of passengers."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The marks are vertical columns."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The column totals are in a historical public chart without an IBCS scenario."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The numbers label levels instead of variances."
-      },
       "value-label-selective-line": {
         "answer": "n/a",
         "evidence": "No line-series marks are shown."
@@ -581,10 +377,6 @@
       "value-label-negative-format": {
         "answer": "n/a",
         "evidence": "Only positive counts appear without IBCS framing."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No IBCS reporting context appears."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -602,14 +394,6 @@
         "answer": "yes",
         "evidence": "All text labels have horizontal baselines."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The chart uses year numerals and compact month ranges."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Categories are for vertical columns."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark quarter and grey year labels appear on white."
@@ -622,21 +406,9 @@
         "answer": "yes",
         "evidence": "July to September is the largest displayed quarter in each annual stack."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No ONS framing accompanies the AirPassengers exhibit."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The historical series is outside an indicated ONS publication context."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle identifies the international passenger measure, date range, quarterly breakdown and millions unit."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title is about a public passenger count without financial reporting."
       },
       "header-contrast": {
         "answer": "yes",
@@ -645,10 +417,6 @@
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source names AirPassengers (R datasets) and Box, Jenkins and Reinsel."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "No ONS exhibit is identified."
       },
       "source-line-left-aligned": {
         "answer": "n/a",
@@ -688,18 +456,6 @@
         "answer": "n/a",
         "evidence": "There are no negative quarter segments."
       },
-      "stack-hundred": {
-        "answer": "n/a",
-        "evidence": "The displayed totals in millions differ by year."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The chart uses vertical stacks."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No IBCS scenario appears in this public volume chart."
-      },
       "value-label-variance": {
         "answer": "n/a",
         "evidence": "The marks give direct volumes without deltas."
@@ -707,14 +463,6 @@
       "value-label-selective-line": {
         "answer": "n/a",
         "evidence": "The marks do not form an IBCS line series."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The public statistical series contains positive amounts."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "This passenger series is outside IBCS reporting."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -732,14 +480,6 @@
         "answer": "yes",
         "evidence": "Year names, ranges and figures are all horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The categories are brief year and month ranges."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no categories beside horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark quarter and year labels sit on pale grey."
@@ -752,21 +492,9 @@
         "answer": "yes",
         "evidence": "The navy segment has the highest passenger count of the four quarters in all five years."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The chart has no ONS framing."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The passenger dataset appears without ONS publishing context."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives international airline passengers by quarter for 1956–1960 in millions."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title describes seasonal travel volume without a financial scenario."
       },
       "header-contrast": {
         "answer": "yes",
@@ -775,14 +503,6 @@
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The attribution identifies the authors and the AirPassengers series in R datasets."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "There is no ONS chart framing."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "No ONS standalone chart is indicated."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -981,6 +701,806 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:5d5770130e1e6444e5f6d82d1c5b81470264e8d2753600b0cdad2810a347ae26",
+      "checklist": "sha256:458bfab0d5c6cd6e295697027a8500ae29e7b58d53a86d514acbfdbfb1a1da82",
+      "images": {
+        "clinical": "sha256:56275248e20609a0affa3712e62238111348b655c2f76a18620d9a0cec358203",
+        "consulting": "sha256:4052a91ca877ea9099409765a458a9198882c149c891fb2773b1d19993834f28",
+        "editorial": "sha256:8d13ae1fc5b55364cd0565df0764860a879c88ae754df8b5f3329095f651945a",
+        "midnight": "sha256:f74244ccf0a0f4a1dc5440740329d5f29ece8e90891f34fa5abad1b4851d0a94",
+        "neutral": "sha256:572570dbd3c494a9b505e4bd5ce7c34fc313f032b150770ff00672c16674586b",
+        "technical": "sha256:c7bdd5fcfb7e75bda05d927e319b14186b2539838da57b1b234e0641a34c6f3a"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "stack-negative": {
+            "answer": "n/a",
+            "evidence": "No quarterly passenger count is negative."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Annual passenger counts have no IBCS reporting context on the slide."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The chart shows positive counts in a general-audience exhibit."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The historical passenger counts are outside IBCS reporting."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The categories are short dates and calendar ranges."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "No ONS context accompanies the airline passenger data."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS-style publication is indicated."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The chart contains no IBCS report."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "No ONS context is visible."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The passenger exhibit has no ONS framing."
+          }
+        },
+        "neutral": {
+          "stack-negative": {
+            "answer": "n/a",
+            "evidence": "All displayed portions are positive."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The column totals are in a historical public chart without an IBCS scenario."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No IBCS reporting context appears."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The chart uses year numerals and compact month ranges."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "No ONS framing accompanies the AirPassengers exhibit."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The historical series is outside an indicated ONS publication context."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title is about a public passenger count without financial reporting."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "No ONS exhibit is identified."
+          }
+        },
+        "clinical": {
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "These columns show public passenger statistics without IBCS framing."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The annual passenger counts are outside IBCS reporting."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The years and conventional quarter labels are short."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The AirPassengers exhibit has no ONS framing."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS-style publication is indicated."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The measure is passenger volume in a public exhibit."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "No ONS-style chart is indicated."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no ONS framing."
+          }
+        },
+        "consulting": {
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The column totals belong to a historical passenger series without IBCS framing."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The counts sit in a general statistical chart outside IBCS."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The chart uses compact year and month-range labels."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "No ONS framing accompanies the passenger series."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The chart has no ONS publication context."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS scenario in this passenger-volume title."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "No ONS exhibit is indicated."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The source belongs to a chart without ONS framing."
+          }
+        },
+        "editorial": {
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The columns represent a statistical series without an IBCS reporting context."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "This passenger chart has no negative values or IBCS framing."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS report or scenario."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No category name is lengthy."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "There is no ONS framing on the historical passenger series."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS-style chart is identified."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The chart reports passenger volume without financial reporting."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The chart has no ONS framing."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "There is no identified ONS-style standalone exhibit."
+          }
+        },
+        "technical": {
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No IBCS scenario appears in this public volume chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The public statistical series contains positive amounts."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "This passenger series is outside IBCS reporting."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The categories are brief year and month ranges."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The chart has no ONS framing."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The passenger dataset appears without ONS publishing context."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title describes seasonal travel volume without a financial scenario."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "There is no ONS chart framing."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "No ONS standalone chart is indicated."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
+          "rule": "stack-negative",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "stack-negative",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "header-length",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "header-length",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "header-length",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "header-length",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "header-length",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "header-length",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "header-front-loaded",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "header-front-loaded",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "header-front-loaded",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "header-front-loaded",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "header-front-loaded",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "header-front-loaded",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-below",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-below",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-below",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-below",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-below",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-below",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-left-aligned",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-left-aligned",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-left-aligned",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-left-aligned",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-left-aligned",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:5d5770130e1e6444e5f6d82d1c5b81470264e8d2753600b0cdad2810a347ae26",
+      "checklist": "sha256:458bfab0d5c6cd6e295697027a8500ae29e7b58d53a86d514acbfdbfb1a1da82",
+      "images": {
+        "clinical": "sha256:56275248e20609a0affa3712e62238111348b655c2f76a18620d9a0cec358203",
+        "consulting": "sha256:4052a91ca877ea9099409765a458a9198882c149c891fb2773b1d19993834f28",
+        "editorial": "sha256:8d13ae1fc5b55364cd0565df0764860a879c88ae754df8b5f3329095f651945a",
+        "midnight": "sha256:f74244ccf0a0f4a1dc5440740329d5f29ece8e90891f34fa5abad1b4851d0a94",
+        "neutral": "sha256:572570dbd3c494a9b505e4bd5ce7c34fc313f032b150770ff00672c16674586b",
+        "technical": "sha256:c7bdd5fcfb7e75bda05d927e319b14186b2539838da57b1b234e0641a34c6f3a"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "stack-hundred": {
+            "answer": "n/a",
+            "evidence": "The unequal columns use millions of passengers."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bar labels."
+          }
+        },
+        "editorial": {
+          "stack-hundred": {
+            "answer": "n/a",
+            "evidence": "The headline and axis context describe varying counts in millions."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The categories belong to a vertical stack chart."
+          }
+        },
+        "midnight": {
+          "stack-hundred": {
+            "answer": "n/a",
+            "evidence": "The five heights encode totals in millions."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The plot uses vertical stacks."
+          }
+        },
+        "neutral": {
+          "stack-hundred": {
+            "answer": "n/a",
+            "evidence": "Totals vary in millions of passengers."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The marks are vertical columns."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Categories are for vertical columns."
+          }
+        },
+        "technical": {
+          "stack-hundred": {
+            "answer": "n/a",
+            "evidence": "The displayed totals in millions differ by year."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The chart uses vertical stacks."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no categories beside horizontal bars."
+          }
+        },
+        "clinical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The marks are vertical stacks."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Labels accompany vertical columns."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "stack-hundred",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "stack-hundred",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "stack-hundred",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "stack-hundred",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "stack-hundred",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:5d5770130e1e6444e5f6d82d1c5b81470264e8d2753600b0cdad2810a347ae26",
+      "checklist": "sha256:458bfab0d5c6cd6e295697027a8500ae29e7b58d53a86d514acbfdbfb1a1da82",
+      "images": {
+        "clinical": "sha256:56275248e20609a0affa3712e62238111348b655c2f76a18620d9a0cec358203",
+        "consulting": "sha256:4052a91ca877ea9099409765a458a9198882c149c891fb2773b1d19993834f28",
+        "editorial": "sha256:8d13ae1fc5b55364cd0565df0764860a879c88ae754df8b5f3329095f651945a",
+        "midnight": "sha256:f74244ccf0a0f4a1dc5440740329d5f29ece8e90891f34fa5abad1b4851d0a94",
+        "neutral": "sha256:572570dbd3c494a9b505e4bd5ce7c34fc313f032b150770ff00672c16674586b",
+        "technical": "sha256:c7bdd5fcfb7e75bda05d927e319b14186b2539838da57b1b234e0641a34c6f3a"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "There are no variance marks."
+          }
+        },
+        "editorial": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No separate variance mark is drawn."
+          }
+        },
+        "neutral": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The numbers label levels instead of variances."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:5d5770130e1e6444e5f6d82d1c5b81470264e8d2753600b0cdad2810a347ae26",
+      "checklist": "sha256:458bfab0d5c6cd6e295697027a8500ae29e7b58d53a86d514acbfdbfb1a1da82",
+      "images": {
+        "clinical": "sha256:56275248e20609a0affa3712e62238111348b655c2f76a18620d9a0cec358203",
+        "consulting": "sha256:4052a91ca877ea9099409765a458a9198882c149c891fb2773b1d19993834f28",
+        "editorial": "sha256:8d13ae1fc5b55364cd0565df0764860a879c88ae754df8b5f3329095f651945a",
+        "midnight": "sha256:f74244ccf0a0f4a1dc5440740329d5f29ece8e90891f34fa5abad1b4851d0a94",
+        "neutral": "sha256:572570dbd3c494a9b505e4bd5ce7c34fc313f032b150770ff00672c16674586b",
+        "technical": "sha256:c7bdd5fcfb7e75bda05d927e319b14186b2539838da57b1b234e0641a34c6f3a"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The bars are vertical."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
     }
   ]
 }

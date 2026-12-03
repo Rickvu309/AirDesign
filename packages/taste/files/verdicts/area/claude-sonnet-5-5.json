@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:814d50812166cb390d71366dc4a4f9d1561bfed58441e978540e842b5aa62911",
+    "consulting": "sha256:a8c7384593f082e48f9fde8dcc47fd6c3deb87a48dd13b24db92841489d46dbf",
+    "editorial": "sha256:fa2d327c8a9b873d7320647c985170e35c53e2d1695422324f7a464fe27a07d4",
+    "midnight": "sha256:b872acece2501babe4a0fd547c649f0debe21145f98fbb213e3124112bdfeb94",
+    "neutral": "sha256:b40e7ee824d4d73a66673da86098f97d6a331b551a43ff0bb3f2d02613004265",
+    "technical": "sha256:7b514d93866e866b7ad06f397e69f30037dcdd70d9f798265dd854f92f113c9c"
+  },
   "answers": {
     "clinical": {
       "area-time": {
@@ -49,14 +57,6 @@
         "answer": "yes",
         "evidence": "Band names, years and ticks are horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Names are one short word each."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black band names and slate ticks on white above 4.5:1."
@@ -84,6 +84,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate source on white about 6:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Stacked area chart; Phone, Stores and Online are series labels at the right end of the areas, with no horizontal bars and no category labels beside bars."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the series labels Phone, Stores and Online are single short words at the right edge of the grey and blue areas."
       }
     },
     "consulting": {
@@ -127,14 +135,6 @@
         "answer": "yes",
         "evidence": "All text horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "One-word names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black names and grey ticks on white."
@@ -162,6 +162,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey on white about 5.7:1."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Series labels Phone, Stores, Online beside the bright royal-blue Online area; each is a single short word, so no shortening is needed and none obscures meaning."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: Phone, Stores and Online are series names at the right end of a stacked area chart in blue and grey, over a 2016-2025 time axis."
       }
     },
     "editorial": {
@@ -205,14 +213,6 @@
         "answer": "yes",
         "evidence": "All text horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "One-word names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black names, grey ticks on cream about 5:1."
@@ -240,6 +240,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey on cream about 5:1."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "On the cream background with rust-orange Online area, the labels Phone, Stores, Online are short single words; no truncation or ellipsis anywhere."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the rust-orange Online band and two warm grey bands are named by Phone, Stores and Online at the right edge of a stacked area on a cream background."
       }
     },
     "midnight": {
@@ -283,14 +291,6 @@
         "answer": "yes",
         "evidence": "All text horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "One-word names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White names and light grey ticks on dark navy."
@@ -318,6 +318,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Light grey-blue on navy above 7:1."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "On the navy background with light-blue Online area, the right-edge labels Phone, Stores, Online are short and untruncated in white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark stacked area over 2016-2025; Phone/Stores/Online labels sit at the area ends, no horizontal bars exist."
       }
     },
     "neutral": {
@@ -361,14 +369,6 @@
         "answer": "yes",
         "evidence": "All text horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "One-word names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black names, grey ticks on white about 5.5:1."
@@ -396,6 +396,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey on white about 5.5:1."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Grey stack with medium-blue Online area on white; the labels Phone, Stores, Online are brief words, no cut-off text."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: Phone, Stores and Online label the grey and royal-blue stacked area bands at the right of the plot; there are no bars at all."
       }
     },
     "technical": {
@@ -439,14 +447,6 @@
         "answer": "yes",
         "evidence": "All text horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "One-word names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black names, slate ticks on near-white."
@@ -474,59 +474,15 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate on near-white above 7:1."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Pale lavender-white slide with navy Online area; labels Phone, Stores, Online are short words and fully shown, nothing shortened or clipped."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Stacked area chart with direct series labels at the right of the plot; there are no horizontal bars with category labels."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:814d50812166cb390d71366dc4a4f9d1561bfed58441e978540e842b5aa62911",
-    "consulting": "sha256:a8c7384593f082e48f9fde8dcc47fd6c3deb87a48dd13b24db92841489d46dbf",
-    "editorial": "sha256:fa2d327c8a9b873d7320647c985170e35c53e2d1695422324f7a464fe27a07d4",
-    "midnight": "sha256:b872acece2501babe4a0fd547c649f0debe21145f98fbb213e3124112bdfeb94",
-    "neutral": "sha256:b40e7ee824d4d73a66673da86098f97d6a331b551a43ff0bb3f2d02613004265",
-    "technical": "sha256:7b514d93866e866b7ad06f397e69f30037dcdd70d9f798265dd854f92f113c9c"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:814d50812166cb390d71366dc4a4f9d1561bfed58441e978540e842b5aa62911",
-      "freshHash": "sha256:814d50812166cb390d71366dc4a4f9d1561bfed58441e978540e842b5aa62911",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:a8c7384593f082e48f9fde8dcc47fd6c3deb87a48dd13b24db92841489d46dbf",
-      "freshHash": "sha256:a8c7384593f082e48f9fde8dcc47fd6c3deb87a48dd13b24db92841489d46dbf",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:fa2d327c8a9b873d7320647c985170e35c53e2d1695422324f7a464fe27a07d4",
-      "freshHash": "sha256:fa2d327c8a9b873d7320647c985170e35c53e2d1695422324f7a464fe27a07d4",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:b872acece2501babe4a0fd547c649f0debe21145f98fbb213e3124112bdfeb94",
-      "freshHash": "sha256:b872acece2501babe4a0fd547c649f0debe21145f98fbb213e3124112bdfeb94",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:b40e7ee824d4d73a66673da86098f97d6a331b551a43ff0bb3f2d02613004265",
-      "freshHash": "sha256:b40e7ee824d4d73a66673da86098f97d6a331b551a43ff0bb3f2d02613004265",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:7b514d93866e866b7ad06f397e69f30037dcdd70d9f798265dd854f92f113c9c",
-      "freshHash": "sha256:7b514d93866e866b7ad06f397e69f30037dcdd70d9f798265dd854f92f113c9c",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -788,6 +744,182 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:4ea471f3c4769f53b83381093d8c42a7bd29943bbf4ed73883479b1900d01194",
+      "checklist": "sha256:81feb858b1e85f9e029df7ca998812f1b226cd62d727ac34ee8005bce557c08a",
+      "images": {
+        "clinical": "sha256:814d50812166cb390d71366dc4a4f9d1561bfed58441e978540e842b5aa62911",
+        "consulting": "sha256:a8c7384593f082e48f9fde8dcc47fd6c3deb87a48dd13b24db92841489d46dbf",
+        "editorial": "sha256:fa2d327c8a9b873d7320647c985170e35c53e2d1695422324f7a464fe27a07d4",
+        "midnight": "sha256:b872acece2501babe4a0fd547c649f0debe21145f98fbb213e3124112bdfeb94",
+        "neutral": "sha256:b40e7ee824d4d73a66673da86098f97d6a331b551a43ff0bb3f2d02613004265",
+        "technical": "sha256:7b514d93866e866b7ad06f397e69f30037dcdd70d9f798265dd854f92f113c9c"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "One-word names."
+          }
+        },
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "One-word names."
+          }
+        },
+        "midnight": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "One-word names."
+          }
+        },
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "One-word names."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "One-word names."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:4ea471f3c4769f53b83381093d8c42a7bd29943bbf4ed73883479b1900d01194",
+      "checklist": "sha256:81feb858b1e85f9e029df7ca998812f1b226cd62d727ac34ee8005bce557c08a",
+      "images": {
+        "clinical": "sha256:814d50812166cb390d71366dc4a4f9d1561bfed58441e978540e842b5aa62911",
+        "consulting": "sha256:a8c7384593f082e48f9fde8dcc47fd6c3deb87a48dd13b24db92841489d46dbf",
+        "editorial": "sha256:fa2d327c8a9b873d7320647c985170e35c53e2d1695422324f7a464fe27a07d4",
+        "midnight": "sha256:b872acece2501babe4a0fd547c649f0debe21145f98fbb213e3124112bdfeb94",
+        "neutral": "sha256:b40e7ee824d4d73a66673da86098f97d6a331b551a43ff0bb3f2d02613004265",
+        "technical": "sha256:7b514d93866e866b7ad06f397e69f30037dcdd70d9f798265dd854f92f113c9c"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:4ea471f3c4769f53b83381093d8c42a7bd29943bbf4ed73883479b1900d01194",
+      "checklist": "sha256:81feb858b1e85f9e029df7ca998812f1b226cd62d727ac34ee8005bce557c08a",
+      "images": {
+        "clinical": "sha256:814d50812166cb390d71366dc4a4f9d1561bfed58441e978540e842b5aa62911",
+        "consulting": "sha256:a8c7384593f082e48f9fde8dcc47fd6c3deb87a48dd13b24db92841489d46dbf",
+        "editorial": "sha256:fa2d327c8a9b873d7320647c985170e35c53e2d1695422324f7a464fe27a07d4",
+        "midnight": "sha256:b872acece2501babe4a0fd547c649f0debe21145f98fbb213e3124112bdfeb94",
+        "neutral": "sha256:b40e7ee824d4d73a66673da86098f97d6a331b551a43ff0bb3f2d02613004265",
+        "technical": "sha256:7b514d93866e866b7ad06f397e69f30037dcdd70d9f798265dd854f92f113c9c"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:4ea471f3c4769f53b83381093d8c42a7bd29943bbf4ed73883479b1900d01194",
+      "checklist": "sha256:81feb858b1e85f9e029df7ca998812f1b226cd62d727ac34ee8005bce557c08a",
+      "images": {
+        "clinical": "sha256:814d50812166cb390d71366dc4a4f9d1561bfed58441e978540e842b5aa62911",
+        "consulting": "sha256:a8c7384593f082e48f9fde8dcc47fd6c3deb87a48dd13b24db92841489d46dbf",
+        "editorial": "sha256:fa2d327c8a9b873d7320647c985170e35c53e2d1695422324f7a464fe27a07d4",
+        "midnight": "sha256:b872acece2501babe4a0fd547c649f0debe21145f98fbb213e3124112bdfeb94",
+        "neutral": "sha256:b40e7ee824d4d73a66673da86098f97d6a331b551a43ff0bb3f2d02613004265",
+        "technical": "sha256:7b514d93866e866b7ad06f397e69f30037dcdd70d9f798265dd854f92f113c9c"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Names are one short word each."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:814d50812166cb390d71366dc4a4f9d1561bfed58441e978540e842b5aa62911",
+      "freshHash": "sha256:814d50812166cb390d71366dc4a4f9d1561bfed58441e978540e842b5aa62911",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:a8c7384593f082e48f9fde8dcc47fd6c3deb87a48dd13b24db92841489d46dbf",
+      "freshHash": "sha256:a8c7384593f082e48f9fde8dcc47fd6c3deb87a48dd13b24db92841489d46dbf",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:fa2d327c8a9b873d7320647c985170e35c53e2d1695422324f7a464fe27a07d4",
+      "freshHash": "sha256:fa2d327c8a9b873d7320647c985170e35c53e2d1695422324f7a464fe27a07d4",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:b872acece2501babe4a0fd547c649f0debe21145f98fbb213e3124112bdfeb94",
+      "freshHash": "sha256:b872acece2501babe4a0fd547c649f0debe21145f98fbb213e3124112bdfeb94",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:b40e7ee824d4d73a66673da86098f97d6a331b551a43ff0bb3f2d02613004265",
+      "freshHash": "sha256:b40e7ee824d4d73a66673da86098f97d6a331b551a43ff0bb3f2d02613004265",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:7b514d93866e866b7ad06f397e69f30037dcdd70d9f798265dd854f92f113c9c",
+      "freshHash": "sha256:7b514d93866e866b7ad06f397e69f30037dcdd70d9f798265dd854f92f113c9c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

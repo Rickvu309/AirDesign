@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:b0246a04d529ed55d81e5b9a9241257c78541279f8d64a77ab1cb52f23976269",
+    "consulting": "sha256:637f62675be64bd22a1ef1a0435d86eb1df2247d57fda28c44987dd8da4b8ab7",
+    "editorial": "sha256:ec3dfb7c823e6e816947d57fb8e4c3930a17f006bf7442309bfd2238ab94d2d9",
+    "midnight": "sha256:4632ae44a049c7a7c4cd8e2afc3991e6cef2edc9c990332f5b97224c60e54f5f",
+    "neutral": "sha256:b42a25ae0510b0c4129b1d62e6f7c41e9b4aaa8edeab9a57bc7c3425a13817ae",
+    "technical": "sha256:efb204d818dfe61422d5e85a4543583fcf7070568a60a4993cc06e901fea9758"
+  },
   "answers": {
     "clinical": {
       "budget-table-periods-across": {
@@ -37,10 +45,6 @@
         "answer": "yes",
         "evidence": "Costs by year only; no revenue or profit rows."
       },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS table; the line-name column is left-aligned anyway."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Rows are separated by hairlines only, with no empty spacer rows or columns."
@@ -49,49 +53,53 @@
         "answer": "yes",
         "evidence": "Dark text on white; slate header and note above 4.5:1."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit and no negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart; values are at most four digits in thousands."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Figures dark on white."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Row names and year headers name each figure."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms, and Total used consistently."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark row labels and slate header on white."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "The text column (Store fit-out, Crew hiring and training, Delivery vans, Software licences, Total) is flush left at x=120, while only the numbers are right-aligned."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Header says $ thousand, and values such as 1,210, 2,370 and 4,130e carry at most three significant digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black figures on white, and the slate-blue header labels and grey 'Figures marked e are estimates' footnote read about 5-6:1 against white."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Column and row both say 'Total', and the e suffix on 160e, 420e, 740e, 4,130e matches the footnote 'Figures marked e are estimates'."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Clinical-style slide is a plain table with slate-blue header text; no bars exist to carry outside labels."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns drawn; values are table cell text only."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Row labels sit in table rows with hairline dividers, not beside horizontal bars."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: the slide is a text table of cost lines by 2027 to 2029 plus Total, with no plotted points or lines."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: slate-toned table with year columns, a ruled bold Total row and an 'e' estimates footnote, with no variance bars or change labels."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: every figure is positive such as 1,200, 380 and 4,130e, and the only non-number is an em dash for the empty 2029 fit-out cell."
       }
     },
     "consulting": {
@@ -102,10 +110,6 @@
       "budget-table-grand-total": {
         "answer": "yes",
         "evidence": "Bold Total row under rule."
-      },
-      "budget-table-group-subtotals": {
-        "answer": "n/a",
-        "evidence": "No groups."
       },
       "budget-table-unit": {
         "answer": "yes",
@@ -123,10 +127,6 @@
         "answer": "yes",
         "evidence": "Costs by year only."
       },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS table; left-aligned anyway."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Hairline rows, no empty spacers."
@@ -135,49 +135,57 @@
         "answer": "yes",
         "evidence": "Near-black on white; grey header and note about 5.7:1."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark figures on white."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Row and column names are clear."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels on white; grey header above 4.5:1."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Row names like 'Crew hiring and training' and 'Delivery vans' start at the left margin; only the 2027-Total numeric columns are right-aligned."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All numbers are positive; the 2029 Store fit-out em dash is the only non-number, so no mixed minus and parentheses."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Black figures on white; the mid-grey header labels and footnote are about #666 on white, around 5.7:1."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Total' is used for both the last column and last row, and the footnote explains the 'e' suffix seen on 160e and 4,130e in the same words."
+      },
+      "budget-table-group-subtotals": {
+        "answer": "n/a",
+        "evidence": "Four flat cost lines (Store fit-out to Software licences) run straight into one bold Total row; no grouped rows or subtotal rows."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Plain numeric table with white background and hairline rules; no bars and so no outside value labels."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart; the slide is a table of $ thousand figures with a footnote that e marks estimates."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Row names (Store fit-out, Crew hiring and training...) are table row headers, not labels beside horizontal bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "White table with hairline rules; no vertical columns."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Header states $ thousand and numbers such as 1,500 and 4,130e are rounded to tens, so long dollar figures have been scaled; small values like 120 keep the table readable."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: white-background table of four cost lines with year columns and a dark-ruled bold Total row, no variance bars or delta labels anywhere."
       }
     },
     "editorial": {
@@ -188,10 +196,6 @@
       "budget-table-grand-total": {
         "answer": "yes",
         "evidence": "Bold Total row under rule."
-      },
-      "budget-table-group-subtotals": {
-        "answer": "n/a",
-        "evidence": "No groups."
       },
       "budget-table-unit": {
         "answer": "yes",
@@ -209,10 +213,6 @@
         "answer": "yes",
         "evidence": "Costs by year only."
       },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS table; left-aligned anyway."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Hairline rows, no empty spacers."
@@ -221,49 +221,57 @@
         "answer": "yes",
         "evidence": "Dark on cream; brown-grey header and note about 5.5:1."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark figures on cream."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Row and column names are clear."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels on cream; brown-grey header above 4.5:1."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "'Store fit-out', 'Software licences' and 'Total' sit flush left; the number columns are right-aligned under 2027, 2028, 2029, Total."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Figures in $ thousand rounded to tens (1,210; 1,020; 4,130e), so three significant digits at most."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on cream (#faf7f2); the warm grey headers and footnote are roughly 5.5:1, and the bold Total row is near-black."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Total' repeats for row and column, and 'e' on 160e, 420e, 740e, 4,130e matches 'Figures marked e are estimates'."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart; the slide holds the table and a footnote about estimates only."
+      },
+      "budget-table-group-subtotals": {
+        "answer": "n/a",
+        "evidence": "Four ungrouped lines (Store fit-out to Software licences) run into one Total row at 4,130e; no group headers or subtotals."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "Cream table of figures only; no vertical columns exist."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Every figure is zero or positive (1,200, 300, a dash for no spend, 2,370 and so on); no negative values appear."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Row names are table row headers; no horizontal bars."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with outside labels: the slide is a plain cream table of four cost lines by 2027, 2028, 2029 and Total with right-aligned numbers."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: the table holds only plain budget figures such as 1,200 and 450 with 'e' estimate suffixes and a bold Total row, no deltas or variance bars."
       }
     },
     "midnight": {
@@ -275,10 +283,6 @@
         "answer": "yes",
         "evidence": "Bold Total row under a white rule."
       },
-      "budget-table-group-subtotals": {
-        "answer": "n/a",
-        "evidence": "No groups."
-      },
       "budget-table-unit": {
         "answer": "yes",
         "evidence": "$ thousand in header."
@@ -294,10 +298,6 @@
       "budget-table-not-statement": {
         "answer": "yes",
         "evidence": "Costs by year only."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS table; left-aligned anyway."
       },
       "cell-spacers": {
         "answer": "yes",
@@ -307,49 +307,57 @@
         "answer": "yes",
         "evidence": "White on navy; grey-blue header and note about 6:1."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White figures on navy."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Row and column names are clear."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White labels on navy; grey-blue header above 4.5:1."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "White row labels such as 'Delivery vans' align to the left edge; only the figures are pushed right."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "Every number is non-negative, with a dash in the 2029 Store fit-out cell; no sign inconsistency."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "$ thousand scale; values like 450, 1,200, 2,370 and 4,130e keep three significant digits or fewer."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White figures on dark navy are very high contrast; the lighter blue-grey header labels and footnote are still around 7:1."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Same wording on both axes ('Total'), and the 'e' marks line up with the footnote 'Figures marked e are estimates'."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Dark navy table with white text and one rule above Total; no bars drawn."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns, only table cells in the midnight style."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart; only a table of cost lines with a Total row."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Row labels are table row headers on the dark slide; no horizontal bars sit beside them."
+      },
+      "budget-table-group-subtotals": {
+        "answer": "n/a",
+        "evidence": "Dark table with four flat cost rows and a single Total row; there are no groups."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: dark navy table with white figures by year and a bold Total row, no variance bars or change labels."
       }
     },
     "neutral": {
@@ -360,10 +368,6 @@
       "budget-table-grand-total": {
         "answer": "yes",
         "evidence": "Bold Total row under rule."
-      },
-      "budget-table-group-subtotals": {
-        "answer": "n/a",
-        "evidence": "No groups."
       },
       "budget-table-unit": {
         "answer": "yes",
@@ -380,10 +384,6 @@
       "budget-table-not-statement": {
         "answer": "yes",
         "evidence": "Costs by year only."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS table; left-aligned anyway."
       },
       "cell-spacers": {
         "answer": "yes",
@@ -393,49 +393,57 @@
         "answer": "yes",
         "evidence": "Near-black on white; grey header and note above 4.5:1."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark figures on white."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Row and column names are clear."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels on white; grey header above 4.5:1."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Row labels like 'Crew hiring and training' are left-aligned; numeric columns right-align to their headers."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Values given in $ thousand and rounded; largest 4,130e has three significant digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on white; grey header and footnote text near #666 give about 5.7:1."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Total' used for both column and row; footnote 'Figures marked e are estimates' explains the e suffix on 160e, 420e, 740e and 4,130e."
+      },
+      "budget-table-group-subtotals": {
+        "answer": "n/a",
+        "evidence": "Neutral-style table lists four ungrouped cost lines then a bold Total at 4,130e; no group headers or subtotal rows."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Only text cells in a grid with hairline dividers; no bars drawn so no outside bar labels."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns anywhere; figures sit in table cells right-aligned under 2027, 2028, 2029 and Total."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Left-aligned row labels belong to table rows; there are no horizontal bars next to them."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart; the slide is a table with an estimates footnote."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "All neutral-table figures are positive with e estimate suffixes; no negative values."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: grey-and-black table on white listing cost lines by year with an estimates footnote, no variance bars or signed deltas."
       }
     },
     "technical": {
@@ -446,10 +454,6 @@
       "budget-table-grand-total": {
         "answer": "yes",
         "evidence": "Bold Total row under rule."
-      },
-      "budget-table-group-subtotals": {
-        "answer": "n/a",
-        "evidence": "No groups."
       },
       "budget-table-unit": {
         "answer": "yes",
@@ -467,10 +471,6 @@
         "answer": "yes",
         "evidence": "Costs by year only."
       },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS table; left-aligned anyway."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Hairline rows, no empty spacers."
@@ -479,102 +479,58 @@
         "answer": "yes",
         "evidence": "Dark navy on near-white; slate header and note above 4.5:1."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark figures on near-white."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Row and column names are clear."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels on near-white; slate header above 4.5:1."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Item names such as 'Software licences' sit flush left; numbers right-align, with slightly tighter row spacing than other styles."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black figures on #f8faff; slate header labels and footnote are about 7:1."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Total' for both row and column and 'e' suffix on 160e/420e/740e/4,130e matches the footnote's 'estimates'."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Technical-style table on pale blue-white background; no bars so no outside value labels."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns exist; the values are plain right-aligned table text."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Row labels are in table rows with hairline separators; no horizontal bars."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Figures are already scaled to $ thousand and every value is rounded to tens (1,200, 2,370, 4,130e); no full-dollar strings appear and the 120-1,200 spread makes coarser scaling impractical."
+      },
+      "budget-table-group-subtotals": {
+        "answer": "n/a",
+        "evidence": "No grouped rows: four flat cost lines (Store fit-out, Crew hiring and training, Delivery vans, Software licences) run straight into a single grand Total row."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: pale blue-white table of cost lines by year with a bold Total row and no variance bars or signed change labels."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: only a numeric table with 2027, 2028, 2029 and Total columns, no plotted line or point labels."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: all numbers such as 600, 200 and 740e are positive, and the 2029 store fit-out cell holds just an em dash."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:b0246a04d529ed55d81e5b9a9241257c78541279f8d64a77ab1cb52f23976269",
-    "consulting": "sha256:637f62675be64bd22a1ef1a0435d86eb1df2247d57fda28c44987dd8da4b8ab7",
-    "editorial": "sha256:ec3dfb7c823e6e816947d57fb8e4c3930a17f006bf7442309bfd2238ab94d2d9",
-    "midnight": "sha256:4632ae44a049c7a7c4cd8e2afc3991e6cef2edc9c990332f5b97224c60e54f5f",
-    "neutral": "sha256:b42a25ae0510b0c4129b1d62e6f7c41e9b4aaa8edeab9a57bc7c3425a13817ae",
-    "technical": "sha256:efb204d818dfe61422d5e85a4543583fcf7070568a60a4993cc06e901fea9758"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:b0246a04d529ed55d81e5b9a9241257c78541279f8d64a77ab1cb52f23976269",
-      "freshHash": "sha256:b0246a04d529ed55d81e5b9a9241257c78541279f8d64a77ab1cb52f23976269",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:637f62675be64bd22a1ef1a0435d86eb1df2247d57fda28c44987dd8da4b8ab7",
-      "freshHash": "sha256:637f62675be64bd22a1ef1a0435d86eb1df2247d57fda28c44987dd8da4b8ab7",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:ec3dfb7c823e6e816947d57fb8e4c3930a17f006bf7442309bfd2238ab94d2d9",
-      "freshHash": "sha256:ec3dfb7c823e6e816947d57fb8e4c3930a17f006bf7442309bfd2238ab94d2d9",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:4632ae44a049c7a7c4cd8e2afc3991e6cef2edc9c990332f5b97224c60e54f5f",
-      "freshHash": "sha256:4632ae44a049c7a7c4cd8e2afc3991e6cef2edc9c990332f5b97224c60e54f5f",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:b42a25ae0510b0c4129b1d62e6f7c41e9b4aaa8edeab9a57bc7c3425a13817ae",
-      "freshHash": "sha256:b42a25ae0510b0c4129b1d62e6f7c41e9b4aaa8edeab9a57bc7c3425a13817ae",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:efb204d818dfe61422d5e85a4543583fcf7070568a60a4993cc06e901fea9758",
-      "freshHash": "sha256:efb204d818dfe61422d5e85a4543583fcf7070568a60a4993cc06e901fea9758",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -788,6 +744,416 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:b946e546b9d98d44c75f303086149c799309bedf87c5c174c755e5b624e69252",
+      "checklist": "sha256:20bafd73f56309d5bd5c209875227611b2fe723c3d3a23c7c874b5170397f40f",
+      "images": {
+        "clinical": "sha256:b0246a04d529ed55d81e5b9a9241257c78541279f8d64a77ab1cb52f23976269",
+        "consulting": "sha256:637f62675be64bd22a1ef1a0435d86eb1df2247d57fda28c44987dd8da4b8ab7",
+        "editorial": "sha256:ec3dfb7c823e6e816947d57fb8e4c3930a17f006bf7442309bfd2238ab94d2d9",
+        "midnight": "sha256:4632ae44a049c7a7c4cd8e2afc3991e6cef2edc9c990332f5b97224c60e54f5f",
+        "neutral": "sha256:b42a25ae0510b0c4129b1d62e6f7c41e9b4aaa8edeab9a57bc7c3425a13817ae",
+        "technical": "sha256:efb204d818dfe61422d5e85a4543583fcf7070568a60a4993cc06e901fea9758"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS table; the line-name column is left-aligned anyway."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart; values are at most four digits in thousands."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Figures dark on white."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain terms, and Total used consistently."
+          }
+        },
+        "consulting": {
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS table; left-aligned anyway."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no negatives."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark figures on white."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain terms."
+          }
+        },
+        "editorial": {
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS table; left-aligned anyway."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark figures on cream."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain terms."
+          }
+        },
+        "midnight": {
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS table; left-aligned anyway."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White figures on navy."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain terms."
+          }
+        },
+        "neutral": {
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS table; left-aligned anyway."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark figures on white."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain terms."
+          }
+        },
+        "technical": {
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS table; left-aligned anyway."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark figures on near-white."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain terms."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:b946e546b9d98d44c75f303086149c799309bedf87c5c174c755e5b624e69252",
+      "checklist": "sha256:20bafd73f56309d5bd5c209875227611b2fe723c3d3a23c7c874b5170397f40f",
+      "images": {
+        "clinical": "sha256:b0246a04d529ed55d81e5b9a9241257c78541279f8d64a77ab1cb52f23976269",
+        "consulting": "sha256:637f62675be64bd22a1ef1a0435d86eb1df2247d57fda28c44987dd8da4b8ab7",
+        "editorial": "sha256:ec3dfb7c823e6e816947d57fb8e4c3930a17f006bf7442309bfd2238ab94d2d9",
+        "midnight": "sha256:4632ae44a049c7a7c4cd8e2afc3991e6cef2edc9c990332f5b97224c60e54f5f",
+        "neutral": "sha256:b42a25ae0510b0c4129b1d62e6f7c41e9b4aaa8edeab9a57bc7c3425a13817ae",
+        "technical": "sha256:efb204d818dfe61422d5e85a4543583fcf7070568a60a4993cc06e901fea9758"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "consulting": {
+          "budget-table-group-subtotals": {
+            "answer": "n/a",
+            "evidence": "No groups."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "editorial": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          }
+        },
+        "midnight": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "neutral": {
+          "budget-table-group-subtotals": {
+            "answer": "n/a",
+            "evidence": "No groups."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "technical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:b946e546b9d98d44c75f303086149c799309bedf87c5c174c755e5b624e69252",
+      "checklist": "sha256:20bafd73f56309d5bd5c209875227611b2fe723c3d3a23c7c874b5170397f40f",
+      "images": {
+        "clinical": "sha256:b0246a04d529ed55d81e5b9a9241257c78541279f8d64a77ab1cb52f23976269",
+        "consulting": "sha256:637f62675be64bd22a1ef1a0435d86eb1df2247d57fda28c44987dd8da4b8ab7",
+        "editorial": "sha256:ec3dfb7c823e6e816947d57fb8e4c3930a17f006bf7442309bfd2238ab94d2d9",
+        "midnight": "sha256:4632ae44a049c7a7c4cd8e2afc3991e6cef2edc9c990332f5b97224c60e54f5f",
+        "neutral": "sha256:b42a25ae0510b0c4129b1d62e6f7c41e9b4aaa8edeab9a57bc7c3425a13817ae",
+        "technical": "sha256:efb204d818dfe61422d5e85a4543583fcf7070568a60a4993cc06e901fea9758"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart."
+          }
+        },
+        "editorial": {
+          "budget-table-group-subtotals": {
+            "answer": "n/a",
+            "evidence": "No groups."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no negatives."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "midnight": {
+          "budget-table-group-subtotals": {
+            "answer": "n/a",
+            "evidence": "No groups."
+          }
+        },
+        "neutral": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no negatives."
+          }
+        },
+        "technical": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:b946e546b9d98d44c75f303086149c799309bedf87c5c174c755e5b624e69252",
+      "checklist": "sha256:20bafd73f56309d5bd5c209875227611b2fe723c3d3a23c7c874b5170397f40f",
+      "images": {
+        "clinical": "sha256:b0246a04d529ed55d81e5b9a9241257c78541279f8d64a77ab1cb52f23976269",
+        "consulting": "sha256:637f62675be64bd22a1ef1a0435d86eb1df2247d57fda28c44987dd8da4b8ab7",
+        "editorial": "sha256:ec3dfb7c823e6e816947d57fb8e4c3930a17f006bf7442309bfd2238ab94d2d9",
+        "midnight": "sha256:4632ae44a049c7a7c4cd8e2afc3991e6cef2edc9c990332f5b97224c60e54f5f",
+        "neutral": "sha256:b42a25ae0510b0c4129b1d62e6f7c41e9b4aaa8edeab9a57bc7c3425a13817ae",
+        "technical": "sha256:efb204d818dfe61422d5e85a4543583fcf7070568a60a4993cc06e901fea9758"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit and no negatives."
+          }
+        },
+        "consulting": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          }
+        },
+        "editorial": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          }
+        },
+        "midnight": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          }
+        },
+        "neutral": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          }
+        },
+        "technical": {
+          "budget-table-group-subtotals": {
+            "answer": "n/a",
+            "evidence": "No groups."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no negatives."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:b0246a04d529ed55d81e5b9a9241257c78541279f8d64a77ab1cb52f23976269",
+      "freshHash": "sha256:b0246a04d529ed55d81e5b9a9241257c78541279f8d64a77ab1cb52f23976269",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:637f62675be64bd22a1ef1a0435d86eb1df2247d57fda28c44987dd8da4b8ab7",
+      "freshHash": "sha256:637f62675be64bd22a1ef1a0435d86eb1df2247d57fda28c44987dd8da4b8ab7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:ec3dfb7c823e6e816947d57fb8e4c3930a17f006bf7442309bfd2238ab94d2d9",
+      "freshHash": "sha256:ec3dfb7c823e6e816947d57fb8e4c3930a17f006bf7442309bfd2238ab94d2d9",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:4632ae44a049c7a7c4cd8e2afc3991e6cef2edc9c990332f5b97224c60e54f5f",
+      "freshHash": "sha256:4632ae44a049c7a7c4cd8e2afc3991e6cef2edc9c990332f5b97224c60e54f5f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:b42a25ae0510b0c4129b1d62e6f7c41e9b4aaa8edeab9a57bc7c3425a13817ae",
+      "freshHash": "sha256:b42a25ae0510b0c4129b1d62e6f7c41e9b4aaa8edeab9a57bc7c3425a13817ae",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:efb204d818dfe61422d5e85a4543583fcf7070568a60a4993cc06e901fea9758",
+      "freshHash": "sha256:efb204d818dfe61422d5e85a4543583fcf7070568a60a4993cc06e901fea9758",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

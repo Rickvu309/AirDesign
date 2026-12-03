@@ -1,0 +1,21 @@
+{
+  "block": "survival-curve",
+  "definition": "sha256:57c8c056d0f48fd12679a499fe820d740a0e8e4c9de79353231e41571d1128ea",
+  "checklist": "sha256:a2f94b902415946f4b7c289f2d99dd0ba9bd06a137201df7a8097d55abddba79",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "editorial": "sha256:ba67e659fff7b4b499bd74aa4e24e43f8ed2a0fd4d7f003ddf7ad27c8f3f5a58"
+  },
+  "answers": {
+    "editorial": {
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Labels are spelled out: 'Standard therapy', 'Test therapy', 'Days since randomization', 'Number at risk'; no shortened forms like 'Std' or 'Pts' were invented to fit."
+      }
+    }
+  }
+}

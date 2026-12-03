@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:2ab3b1c36e2c2505eceb0f8a962715677919561bc08344d77086b934bf59957b",
+    "consulting": "sha256:461fc6267e7b6fa5c3448304ee2b730d529b78baf6891844cdfad8f86a001542",
+    "editorial": "sha256:c42a425f72fcaae5ea2cd8a90f0f23d5f0128d4a014530533945b9d64021dac6",
+    "midnight": "sha256:36c5f35f92c55b57eb0aea931d461188774bc4662dea61b1a4da17a9746b3657",
+    "neutral": "sha256:0ab045a046bdb46290dcf6201589eb64a2f1aa1c128a316ac36a1e82486147a7",
+    "technical": "sha256:66d7bd90332b5e57d5709a6a7ee3f7519a722475a7c2e4e1cff3aad800fc9649"
+  },
   "answers": {
     "clinical": {
       "kpit-history": {
@@ -77,13 +85,13 @@
         "answer": "yes",
         "evidence": "Region names are short; none needs shortening."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars, so n/a."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Gray date labels and colored deltas on white look above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: three region columns (North America, Europe, Asia-Pacific) each show a large percentage and a teal-blue sparkline with a Q1 2023 to Q2 2025 axis."
       }
     },
     "consulting": {
@@ -151,17 +159,17 @@
         "answer": "yes",
         "evidence": "Horizontal text throughout."
       },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars on the slide."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Gray axis dates and colored deltas on white are clearly legible above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: three KPI columns with serif 96.1%, 90.2%, 91.0% values and bright-blue sparklines; region names sit above the numbers, not beside bars."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the three tile labels are North America, Europe and Asia-Pacific, each a short region name above its sparkline."
       }
     },
     "editorial": {
@@ -209,10 +217,6 @@
         "answer": "yes",
         "evidence": "Subtitle names measure, by region, Q1 2023 to Q2 2025 and unit %."
       },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; n/a."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark text on cream and brown-gray subtitle read above 4.5:1."
@@ -233,13 +237,17 @@
         "answer": "yes",
         "evidence": "Category names are short."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Gray dates and red/green deltas on cream remain legible, around 5:1 or better."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Orders delivered on the promised day, by region, Q1 2023 to Q2 2025, %' gives the measure, the % unit, the regions and the period, and cards state 'vs 95% target' as the scenario."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: three KPI columns on a cream background with rust-coloured sparklines and end dots; labels are headings above each value."
       }
     },
     "midnight": {
@@ -287,10 +295,6 @@
         "answer": "yes",
         "evidence": "Subtitle covers measure, region split, Q1 2023 to Q2 2025 and %."
       },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; n/a."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White headline and light gray subtitle on dark navy have strong contrast."
@@ -307,17 +311,21 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Gray dates, green and red deltas are light on dark navy and read well above 4.5:1."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Header and subtitle name the measure (orders delivered on the promised day), unit (%), regional split (North America, Europe, Asia-Pacific) and period Q1 2023 to Q2 2025; target 95% is the scenario."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Region labels North America, Europe and Asia-Pacific are short; the long text is the headline, not a category name."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: dark navy slide with three white-numeral KPI columns and light-blue sparklines; region labels sit above the values."
       }
     },
     "neutral": {
@@ -365,10 +373,6 @@
         "answer": "yes",
         "evidence": "Subtitle includes measure, by region, period and unit."
       },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; n/a."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black headline and gray subtitle on white."
@@ -389,13 +393,17 @@
         "answer": "yes",
         "evidence": "Names are short."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Gray dates and red/green deltas on white all read clearly."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Orders delivered on the promised day, by region, Q1 2023 to Q2 2025, %' states measure, unit, reporting split and period, with each card comparing to a 95% target."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: three KPI columns in sans-serif black numerals with mid-blue sparklines and Q1 2023 / Q2 2025 end labels."
       }
     },
     "technical": {
@@ -443,10 +451,6 @@
         "answer": "yes",
         "evidence": "Subtitle names measure, region split, period and unit."
       },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; n/a."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy headline and slate subtitle on near-white pass."
@@ -463,70 +467,22 @@
         "answer": "yes",
         "evidence": "All text horizontal."
       },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Gray dates and colored deltas on near-white are above 4.5:1."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The title and subtitle identify orders delivered on the promised day by region in %, Q1 2023 to Q2 2025, against a 95% target."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: three KPI columns with heavy navy numerals and dark-blue sparklines; category names are small headings over each value."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the tile headings North America, Europe and Asia-Pacific are short, set in dark type above 96.1%, 90.2% and 91.0%."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:2ab3b1c36e2c2505eceb0f8a962715677919561bc08344d77086b934bf59957b",
-    "consulting": "sha256:461fc6267e7b6fa5c3448304ee2b730d529b78baf6891844cdfad8f86a001542",
-    "editorial": "sha256:c42a425f72fcaae5ea2cd8a90f0f23d5f0128d4a014530533945b9d64021dac6",
-    "midnight": "sha256:36c5f35f92c55b57eb0aea931d461188774bc4662dea61b1a4da17a9746b3657",
-    "neutral": "sha256:0ab045a046bdb46290dcf6201589eb64a2f1aa1c128a316ac36a1e82486147a7",
-    "technical": "sha256:66d7bd90332b5e57d5709a6a7ee3f7519a722475a7c2e4e1cff3aad800fc9649"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:2ab3b1c36e2c2505eceb0f8a962715677919561bc08344d77086b934bf59957b",
-      "freshHash": "sha256:2ab3b1c36e2c2505eceb0f8a962715677919561bc08344d77086b934bf59957b",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:461fc6267e7b6fa5c3448304ee2b730d529b78baf6891844cdfad8f86a001542",
-      "freshHash": "sha256:461fc6267e7b6fa5c3448304ee2b730d529b78baf6891844cdfad8f86a001542",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:1d6caf0793e1a05d29b3925d0dc5837292c3c7f222de75f2a3e40635d2ccc14f",
-      "freshHash": "sha256:c42a425f72fcaae5ea2cd8a90f0f23d5f0128d4a014530533945b9d64021dac6",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
-    },
-    "midnight": {
-      "judgedHash": "sha256:ab73089d34cfb38e03e355eaffeb849521c236b9225f967d4339bf8253573fed",
-      "freshHash": "sha256:36c5f35f92c55b57eb0aea931d461188774bc4662dea61b1a4da17a9746b3657",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 6
-    },
-    "neutral": {
-      "judgedHash": "sha256:240875d633e415f13f81e090311d35dc587142ec33516742a08c4d3a7632cde5",
-      "freshHash": "sha256:0ab045a046bdb46290dcf6201589eb64a2f1aa1c128a316ac36a1e82486147a7",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 8
-    },
-    "technical": {
-      "judgedHash": "sha256:90b564d5a8d9135cc9b810112035883af98fad94dce120b220b0972aa9b426ce",
-      "freshHash": "sha256:66d7bd90332b5e57d5709a6a7ee3f7519a722475a7c2e4e1cff3aad800fc9649",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00009645061728395061,
-      "maxChannelDelta": 13
     }
   },
   "history": [
@@ -668,6 +624,171 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:5232d243d01646c3b1c57a46c530dce53982a5f60285a60aae0986a302805f5b",
+      "checklist": "sha256:adc8287b1826df89ded012f556ade3982a734ad1ac2eb51f1b333982b22ec305",
+      "images": {
+        "clinical": "sha256:2ab3b1c36e2c2505eceb0f8a962715677919561bc08344d77086b934bf59957b",
+        "consulting": "sha256:461fc6267e7b6fa5c3448304ee2b730d529b78baf6891844cdfad8f86a001542",
+        "editorial": "sha256:c42a425f72fcaae5ea2cd8a90f0f23d5f0128d4a014530533945b9d64021dac6",
+        "midnight": "sha256:36c5f35f92c55b57eb0aea931d461188774bc4662dea61b1a4da17a9746b3657",
+        "neutral": "sha256:0ab045a046bdb46290dcf6201589eb64a2f1aa1c128a316ac36a1e82486147a7",
+        "technical": "sha256:66d7bd90332b5e57d5709a6a7ee3f7519a722475a7c2e4e1cff3aad800fc9649"
+      },
+      "date": "2026-11-30",
+      "answers": {
+        "editorial": {
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit; n/a."
+          }
+        },
+        "midnight": {
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit; n/a."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names."
+          }
+        },
+        "neutral": {
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit; n/a."
+          }
+        },
+        "technical": {
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit; n/a."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:5232d243d01646c3b1c57a46c530dce53982a5f60285a60aae0986a302805f5b",
+      "checklist": "sha256:adc8287b1826df89ded012f556ade3982a734ad1ac2eb51f1b333982b22ec305",
+      "images": {
+        "clinical": "sha256:2ab3b1c36e2c2505eceb0f8a962715677919561bc08344d77086b934bf59957b",
+        "consulting": "sha256:461fc6267e7b6fa5c3448304ee2b730d529b78baf6891844cdfad8f86a001542",
+        "editorial": "sha256:c42a425f72fcaae5ea2cd8a90f0f23d5f0128d4a014530533945b9d64021dac6",
+        "midnight": "sha256:36c5f35f92c55b57eb0aea931d461188774bc4662dea61b1a4da17a9746b3657",
+        "neutral": "sha256:0ab045a046bdb46290dcf6201589eb64a2f1aa1c128a316ac36a1e82486147a7",
+        "technical": "sha256:66d7bd90332b5e57d5709a6a7ee3f7519a722475a7c2e4e1cff3aad800fc9649"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars, so n/a."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars on the slide."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:5232d243d01646c3b1c57a46c530dce53982a5f60285a60aae0986a302805f5b",
+      "checklist": "sha256:adc8287b1826df89ded012f556ade3982a734ad1ac2eb51f1b333982b22ec305",
+      "images": {
+        "clinical": "sha256:2ab3b1c36e2c2505eceb0f8a962715677919561bc08344d77086b934bf59957b",
+        "consulting": "sha256:461fc6267e7b6fa5c3448304ee2b730d529b78baf6891844cdfad8f86a001542",
+        "editorial": "sha256:c42a425f72fcaae5ea2cd8a90f0f23d5f0128d4a014530533945b9d64021dac6",
+        "midnight": "sha256:36c5f35f92c55b57eb0aea931d461188774bc4662dea61b1a4da17a9746b3657",
+        "neutral": "sha256:0ab045a046bdb46290dcf6201589eb64a2f1aa1c128a316ac36a1e82486147a7",
+        "technical": "sha256:66d7bd90332b5e57d5709a6a7ee3f7519a722475a7c2e4e1cff3aad800fc9649"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long names."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:2ab3b1c36e2c2505eceb0f8a962715677919561bc08344d77086b934bf59957b",
+      "freshHash": "sha256:2ab3b1c36e2c2505eceb0f8a962715677919561bc08344d77086b934bf59957b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:461fc6267e7b6fa5c3448304ee2b730d529b78baf6891844cdfad8f86a001542",
+      "freshHash": "sha256:461fc6267e7b6fa5c3448304ee2b730d529b78baf6891844cdfad8f86a001542",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:1d6caf0793e1a05d29b3925d0dc5837292c3c7f222de75f2a3e40635d2ccc14f",
+      "freshHash": "sha256:c42a425f72fcaae5ea2cd8a90f0f23d5f0128d4a014530533945b9d64021dac6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "midnight": {
+      "judgedHash": "sha256:ab73089d34cfb38e03e355eaffeb849521c236b9225f967d4339bf8253573fed",
+      "freshHash": "sha256:36c5f35f92c55b57eb0aea931d461188774bc4662dea61b1a4da17a9746b3657",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    },
+    "neutral": {
+      "judgedHash": "sha256:240875d633e415f13f81e090311d35dc587142ec33516742a08c4d3a7632cde5",
+      "freshHash": "sha256:0ab045a046bdb46290dcf6201589eb64a2f1aa1c128a316ac36a1e82486147a7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    },
+    "technical": {
+      "judgedHash": "sha256:90b564d5a8d9135cc9b810112035883af98fad94dce120b220b0972aa9b426ce",
+      "freshHash": "sha256:66d7bd90332b5e57d5709a6a7ee3f7519a722475a7c2e4e1cff3aad800fc9649",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 13
+    }
+  }
 }

@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:1fc38803dcba7f8c8126e74bede3f7419554625942a2bf03c6c9f1f8b04b7944",
+    "consulting": "sha256:d9676ca21981072ea08ee7e07bf67d6e0599b69cc34d5afb1298994c9bb80c90",
+    "editorial": "sha256:85b54b85405d8eaf301d8a46f2d9178a6a990b55a8ed0f966891aae9e7e5f5b9",
+    "midnight": "sha256:218c5c6c517d39dd796321252b16917ff1b5d14918063f571be23303f0add896",
+    "neutral": "sha256:a175b479c2eee085c35b75bb0628a84c8e11015408dc29fb6b55aefc345f3b8e",
+    "technical": "sha256:4ebbf92d9e48f1923345a0150081684457bea315dcf09b83229db75b8bb24c56"
+  },
   "answers": {
     "clinical": {
       "candlestick-periods": {
@@ -37,10 +45,6 @@
         "answer": "yes",
         "evidence": "'share price', 'Daily' and 'closed above open' wording is consistent with the subtitle and source line."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars with category labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate axis labels and dark date labels on white."
@@ -56,6 +60,10 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate grey on white about 6:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Vertical candlesticks over 2-27 Jun with date labels below the axis; no horizontal bars."
       }
     },
     "consulting": {
@@ -87,10 +95,6 @@
         "answer": "yes",
         "evidence": "Consistent 'share price' / 'daily' wording."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey and dark labels on white."
@@ -106,6 +110,10 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Mid-grey on white about 5.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: vertical blue candles with wicks over a date axis (2 Jun to 27 Jun) and a dollar y-axis."
       }
     },
     "editorial": {
@@ -137,10 +145,6 @@
         "answer": "yes",
         "evidence": "Consistent wording."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey and dark labels on cream."
@@ -156,6 +160,10 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Warm grey on cream about 5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: rust-coloured hollow and filled vertical candles on a cream slide, with dates only along the bottom axis."
       }
     },
     "midnight": {
@@ -187,10 +195,6 @@
         "answer": "yes",
         "evidence": "Consistent wording."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light grey and white labels on dark navy."
@@ -206,6 +210,10 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Light grey-blue on dark navy about 6:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark candlestick chart with dates on the x-axis; no horizontal bars with category labels."
       }
     },
     "neutral": {
@@ -237,10 +245,6 @@
         "answer": "yes",
         "evidence": "Consistent wording."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey and dark labels on white."
@@ -256,6 +260,10 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Mid-grey on white about 5.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: blue hollow and filled candlesticks over $48 to $58 gridlines, labels only on the x-axis dates and the y-axis."
       }
     },
     "technical": {
@@ -287,10 +295,6 @@
         "answer": "yes",
         "evidence": "Consistent wording."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate and dark labels on near-white."
@@ -306,17 +310,96 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate grey on near-white about 6:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the candles are vertical and the dates 2 Jun, 10 Jun, 18 Jun and 27 Jun run along the bottom axis."
       }
     }
   },
-  "images": {
-    "clinical": "sha256:1fc38803dcba7f8c8126e74bede3f7419554625942a2bf03c6c9f1f8b04b7944",
-    "consulting": "sha256:d9676ca21981072ea08ee7e07bf67d6e0599b69cc34d5afb1298994c9bb80c90",
-    "editorial": "sha256:85b54b85405d8eaf301d8a46f2d9178a6a990b55a8ed0f966891aae9e7e5f5b9",
-    "midnight": "sha256:218c5c6c517d39dd796321252b16917ff1b5d14918063f571be23303f0add896",
-    "neutral": "sha256:a175b479c2eee085c35b75bb0628a84c8e11015408dc29fb6b55aefc345f3b8e",
-    "technical": "sha256:4ebbf92d9e48f1923345a0150081684457bea315dcf09b83229db75b8bb24c56"
-  },
+  "history": [
+    {
+      "definition": "sha256:26ccf516cadbda331f55f919fe9e7ca042f6473f153d95da4bff3bd4935b6dde",
+      "checklist": "sha256:69cc2a500b2d3d0461e975e2af626a88b0ee02455abdf5a1e24400dc4615a163",
+      "images": {
+        "clinical": "sha256:1fc38803dcba7f8c8126e74bede3f7419554625942a2bf03c6c9f1f8b04b7944",
+        "consulting": "sha256:d9676ca21981072ea08ee7e07bf67d6e0599b69cc34d5afb1298994c9bb80c90",
+        "editorial": "sha256:85b54b85405d8eaf301d8a46f2d9178a6a990b55a8ed0f966891aae9e7e5f5b9",
+        "midnight": "sha256:218c5c6c517d39dd796321252b16917ff1b5d14918063f571be23303f0add896",
+        "neutral": "sha256:a175b479c2eee085c35b75bb0628a84c8e11015408dc29fb6b55aefc345f3b8e",
+        "technical": "sha256:4ebbf92d9e48f1923345a0150081684457bea315dcf09b83229db75b8bb24c56"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:26ccf516cadbda331f55f919fe9e7ca042f6473f153d95da4bff3bd4935b6dde",
+      "checklist": "sha256:69cc2a500b2d3d0461e975e2af626a88b0ee02455abdf5a1e24400dc4615a163",
+      "images": {
+        "clinical": "sha256:1fc38803dcba7f8c8126e74bede3f7419554625942a2bf03c6c9f1f8b04b7944",
+        "consulting": "sha256:d9676ca21981072ea08ee7e07bf67d6e0599b69cc34d5afb1298994c9bb80c90",
+        "editorial": "sha256:85b54b85405d8eaf301d8a46f2d9178a6a990b55a8ed0f966891aae9e7e5f5b9",
+        "midnight": "sha256:218c5c6c517d39dd796321252b16917ff1b5d14918063f571be23303f0add896",
+        "neutral": "sha256:a175b479c2eee085c35b75bb0628a84c8e11015408dc29fb6b55aefc345f3b8e",
+        "technical": "sha256:4ebbf92d9e48f1923345a0150081684457bea315dcf09b83229db75b8bb24c56"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:26ccf516cadbda331f55f919fe9e7ca042f6473f153d95da4bff3bd4935b6dde",
+      "checklist": "sha256:69cc2a500b2d3d0461e975e2af626a88b0ee02455abdf5a1e24400dc4615a163",
+      "images": {
+        "clinical": "sha256:1fc38803dcba7f8c8126e74bede3f7419554625942a2bf03c6c9f1f8b04b7944",
+        "consulting": "sha256:d9676ca21981072ea08ee7e07bf67d6e0599b69cc34d5afb1298994c9bb80c90",
+        "editorial": "sha256:85b54b85405d8eaf301d8a46f2d9178a6a990b55a8ed0f966891aae9e7e5f5b9",
+        "midnight": "sha256:218c5c6c517d39dd796321252b16917ff1b5d14918063f571be23303f0add896",
+        "neutral": "sha256:a175b479c2eee085c35b75bb0628a84c8e11015408dc29fb6b55aefc345f3b8e",
+        "technical": "sha256:4ebbf92d9e48f1923345a0150081684457bea315dcf09b83229db75b8bb24c56"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        }
+      }
+    }
+  ],
   "imageDiffs": {
     "clinical": {
       "judgedHash": "sha256:1fc38803dcba7f8c8126e74bede3f7419554625942a2bf03c6c9f1f8b04b7944",

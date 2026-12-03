@@ -1,0 +1,28 @@
+{
+  "block": "layers",
+  "definition": "sha256:a1c5ca33b7117a66836fb9a87270d3a0a8bd923240407fab0159744d12c2b4c8",
+  "checklist": "sha256:59230d9aea915952996a08d1d98f26173fd4a4342bacc61f95cb544cfdf61b64",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "midnight": "sha256:158ea2db434026039602bbe3b308809250ec5d669b1c641483ef726acfb1d0ff",
+    "neutral": "sha256:25405afd0fe8d0b2710f67b50869315c6ab6a7caefd4fa29015afe4bc7daaab8"
+  },
+  "answers": {
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal data bars with category labels appear; the deep-navy slide stacks four full-width dark-slate architectural layer bands (`Channels`, `Products`, `Data`, `Infrastructure`), each holding three inner component boxes and a caption."
+      }
+    },
+    "neutral": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal data bars with category labels exist; the white slide stacks four light-gray architectural layer bands (`Channels` through `Infrastructure`), each containing three white sub-cards."
+      }
+    }
+  }
+}

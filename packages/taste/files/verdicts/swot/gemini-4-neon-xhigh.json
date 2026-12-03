@@ -1,0 +1,28 @@
+{
+  "block": "swot",
+  "definition": "sha256:7e28c79e8ec15a1edc690fb895608b12510ea9640ada28e1dc6af31bc186e11f",
+  "checklist": "sha256:e4ead369e6a36ae147a0b738b3400edd9c220df827cd5418ba34120bc629ed17",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:5beaee3fd864a004420bea4c110689a25187c74d1fa3b6016a0b812027cecc5d",
+    "editorial": "sha256:a39b047cd0cb621c446716a2e4611a7e685151f9f9fec7612c428ace1ba55845"
+  },
+  "answers": {
+    "clinical": {
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "In the clinical 2x2 SWOT grid under the medium-blue 'Westport Haulage, FY26' kicker, all 12 bullet items ('Lowest cost per mile' through 'A 7,000-driver shortage', with only an internal comma in 'One client, 34% of sales') avoid trailing semicolons, commas, and conjunctions."
+      }
+    },
+    "editorial": {
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "On the warm cream editorial SWOT grid with burnt-orange kicker and sand-shaded quadrant headers, every one of the 12 bulleted points across Strengths, Weaknesses, Opportunities, and Threats terminates cleanly without trailing semicolons, commas, or conjunctions."
+      }
+    }
+  }
+}

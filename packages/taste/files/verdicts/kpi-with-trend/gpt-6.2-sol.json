@@ -77,10 +77,6 @@
         "answer": "yes",
         "evidence": "All three compact regional names fit in full."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Only lines and dots encode the series, with no horizontal bar labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The region and narrative labels are dark, the dates slate, and the signed deltas bold against white."
@@ -154,10 +150,6 @@
       "label-long-category": {
         "answer": "yes",
         "evidence": "The longest regional names, North America and Asia-Pacific, fit without abbreviation."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The data marks are blue paths and endpoints, with no labeled horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -233,10 +225,6 @@
         "answer": "yes",
         "evidence": "Each region fits in full, including the hyphenated Asia-Pacific."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The rust series are lines, with no horizontal bar categories."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The dark panel names and captions, muted dark dates, and bold signed deltas are distinct on cream."
@@ -310,10 +298,6 @@
       "label-long-category": {
         "answer": "yes",
         "evidence": "The three regional names are short enough to remain in full on a line."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are three line charts and no category labels beside bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -389,10 +373,6 @@
         "answer": "yes",
         "evidence": "The full geographic category names fit within their panels."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The plots use line paths with no bar category labels to align."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark region and narrative text, slate dates, and bold signed deltas all stand apart from the white background."
@@ -466,10 +446,6 @@
       "label-long-category": {
         "answer": "yes",
         "evidence": "All three geographic labels fit in their original wording."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The chart has time-series lines and no labeled horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -668,6 +644,95 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:5232d243d01646c3b1c57a46c530dce53982a5f60285a60aae0986a302805f5b",
+      "checklist": "sha256:adc8287b1826df89ded012f556ade3982a734ad1ac2eb51f1b333982b22ec305",
+      "images": {
+        "clinical": "sha256:2ab3b1c36e2c2505eceb0f8a962715677919561bc08344d77086b934bf59957b",
+        "consulting": "sha256:461fc6267e7b6fa5c3448304ee2b730d529b78baf6891844cdfad8f86a001542",
+        "editorial": "sha256:c42a425f72fcaae5ea2cd8a90f0f23d5f0128d4a014530533945b9d64021dac6",
+        "midnight": "sha256:36c5f35f92c55b57eb0aea931d461188774bc4662dea61b1a4da17a9746b3657",
+        "neutral": "sha256:0ab045a046bdb46290dcf6201589eb64a2f1aa1c128a316ac36a1e82486147a7",
+        "technical": "sha256:66d7bd90332b5e57d5709a6a7ee3f7519a722475a7c2e4e1cff3aad800fc9649"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "Only lines and dots encode the series, with no horizontal bar labels."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The data marks are blue paths and endpoints, with no labeled horizontal bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The rust series are lines, with no horizontal bar categories."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are three line charts and no category labels beside bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The plots use line paths with no bar category labels to align."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The chart has time-series lines and no labeled horizontal bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

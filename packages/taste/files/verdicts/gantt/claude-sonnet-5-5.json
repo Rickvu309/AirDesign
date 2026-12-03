@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:05122cee40159a0d798ce1c0252a74a3dac401e0b861bff079cdb5402fb48030",
+    "consulting": "sha256:259e36d0089d36f0110b759f9dd2195ad8ee52ef92dfa8fa25a83ee830ddc696",
+    "editorial": "sha256:f9923bf7517cad255ba7744c3345187ae1a506e227f56407f29876ff316b3ffd",
+    "midnight": "sha256:ff53bc68cd3e9662339fc9f3c7ae0896610a601efcc3720602eaa381c08c415b",
+    "neutral": "sha256:68504c3b25297703029f8696fe17b6de04e6c8827177bb3e908a3dd0e9ba4049",
+    "technical": "sha256:f7d235d849ea0528d33d5f7bec2a9d03463e4766e9af1cb468146113a36db815"
+  },
   "answers": {
     "clinical": {
       "gantt-one-task-per-row": {
@@ -95,10 +103,6 @@
         "answer": "yes",
         "evidence": "The label text hugs the left of each bar or diamond on the same row, so the reader can tell which item it names."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No separate exhibit text is on the slide; group headings and row names reuse the same plain words (pilot, crews, delivery) with no conflicting terms."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The right edges of all row names line up in one column near x=776 next to the start of the bar area."
@@ -106,6 +110,10 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy-black names, gray months and the saturated blue Today, 14 Apr on a white background are legible and estimated above 4.5:1."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Row labels like 'Map current order flow', 'Hire store crews' and milestones 'Pilot plan approved', 'Go/no-go decision made' are plain, and 'Today, 14 Apr' names the vertical marker directly."
       }
     },
     "editorial": {
@@ -145,10 +153,6 @@
         "answer": "yes",
         "evidence": "Each name is right beside its bar or diamond on the same row, so there is no doubt what it describes."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The slide holds only the chart, and its headings and row names stay in the same everyday vocabulary (pilot, store, delivery)."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Row labels all end flush on the same right edge at about x=776, though their left edges vary."
@@ -156,6 +160,10 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black names, mid-gray months and the rust Today, 14 Apr on the cream background are readable, my estimate about 5:1 for the lightest gray and rust text."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Cream gantt uses group names 'Prepare the pilot' and 'Run the pilot' and the same plain task wording, with a rust 'Today, 14 Apr' label on the marker line."
       }
     },
     "midnight": {
@@ -195,10 +203,6 @@
         "answer": "yes",
         "evidence": "Each light-colored name sits immediately left of its bar or diamond on the same line, so the target is clear."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No other exhibit text appears; the headings and row names use the same plain words for the pilot, crews and delivery."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Right edges of all row names share a single edge at about x=776, beside the bars."
@@ -206,6 +210,10 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "White and light-gray text, plus light-blue Today, 14 Apr, stand out strongly on the dark navy background, well above 4.5:1; only the bars and gridlines are low contrast and they are not text."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Dark gantt keeps plain task names (Train store crews, Launch two-day delivery, Measure delivery times) and a blue 'Today, 14 Apr' label, no jargon."
       }
     },
     "neutral": {
@@ -295,10 +303,6 @@
         "answer": "yes",
         "evidence": "Names sit immediately to the left of their bars or diamonds on the same baseline, making the target of each label clear."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Slide text is only the chart itself, and headings and rows keep to the same plain words (pilot, store crews, delivery)."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Every row label ends at the same right edge close to x=776, ragged only on the left."
@@ -306,59 +310,11 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy names, slate-gray months and the deep-blue Today, 14 Apr read clearly on the near-white background, estimated well above 4.5:1."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Task labels such as 'Fit store shelving' and milestone labels '15 Mar' and '30 Jun' with diamonds are plain, and the blue 'Today, 14 Apr' label matches the vertical line."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:05122cee40159a0d798ce1c0252a74a3dac401e0b861bff079cdb5402fb48030",
-    "consulting": "sha256:259e36d0089d36f0110b759f9dd2195ad8ee52ef92dfa8fa25a83ee830ddc696",
-    "editorial": "sha256:f9923bf7517cad255ba7744c3345187ae1a506e227f56407f29876ff316b3ffd",
-    "midnight": "sha256:ff53bc68cd3e9662339fc9f3c7ae0896610a601efcc3720602eaa381c08c415b",
-    "neutral": "sha256:68504c3b25297703029f8696fe17b6de04e6c8827177bb3e908a3dd0e9ba4049",
-    "technical": "sha256:f7d235d849ea0528d33d5f7bec2a9d03463e4766e9af1cb468146113a36db815"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:05122cee40159a0d798ce1c0252a74a3dac401e0b861bff079cdb5402fb48030",
-      "freshHash": "sha256:05122cee40159a0d798ce1c0252a74a3dac401e0b861bff079cdb5402fb48030",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:259e36d0089d36f0110b759f9dd2195ad8ee52ef92dfa8fa25a83ee830ddc696",
-      "freshHash": "sha256:259e36d0089d36f0110b759f9dd2195ad8ee52ef92dfa8fa25a83ee830ddc696",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:f9923bf7517cad255ba7744c3345187ae1a506e227f56407f29876ff316b3ffd",
-      "freshHash": "sha256:f9923bf7517cad255ba7744c3345187ae1a506e227f56407f29876ff316b3ffd",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:ff53bc68cd3e9662339fc9f3c7ae0896610a601efcc3720602eaa381c08c415b",
-      "freshHash": "sha256:ff53bc68cd3e9662339fc9f3c7ae0896610a601efcc3720602eaa381c08c415b",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:68504c3b25297703029f8696fe17b6de04e6c8827177bb3e908a3dd0e9ba4049",
-      "freshHash": "sha256:68504c3b25297703029f8696fe17b6de04e6c8827177bb3e908a3dd0e9ba4049",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:f7d235d849ea0528d33d5f7bec2a9d03463e4766e9af1cb468146113a36db815",
-      "freshHash": "sha256:f7d235d849ea0528d33d5f7bec2a9d03463e4766e9af1cb468146113a36db815",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -476,6 +432,89 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:0d2458c575f4e611e9112d8a170e52696f294ee155e6ef98a8d67426e26cc8e8",
+      "checklist": "sha256:52593acabbcdfdec703babe4f3d6e9d5ab616c4552d87fc3b0a195a40d5d5e14",
+      "images": {
+        "clinical": "sha256:05122cee40159a0d798ce1c0252a74a3dac401e0b861bff079cdb5402fb48030",
+        "consulting": "sha256:259e36d0089d36f0110b759f9dd2195ad8ee52ef92dfa8fa25a83ee830ddc696",
+        "editorial": "sha256:f9923bf7517cad255ba7744c3345187ae1a506e227f56407f29876ff316b3ffd",
+        "midnight": "sha256:ff53bc68cd3e9662339fc9f3c7ae0896610a601efcc3720602eaa381c08c415b",
+        "neutral": "sha256:68504c3b25297703029f8696fe17b6de04e6c8827177bb3e908a3dd0e9ba4049",
+        "technical": "sha256:f7d235d849ea0528d33d5f7bec2a9d03463e4766e9af1cb468146113a36db815"
+      },
+      "date": "2026-11-30",
+      "answers": {
+        "consulting": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "No separate exhibit text is on the slide; group headings and row names reuse the same plain words (pilot, crews, delivery) with no conflicting terms."
+          }
+        },
+        "editorial": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The slide holds only the chart, and its headings and row names stay in the same everyday vocabulary (pilot, store, delivery)."
+          }
+        },
+        "midnight": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "No other exhibit text appears; the headings and row names use the same plain words for the pilot, crews and delivery."
+          }
+        },
+        "technical": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Slide text is only the chart itself, and headings and rows keep to the same plain words (pilot, store crews, delivery)."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:05122cee40159a0d798ce1c0252a74a3dac401e0b861bff079cdb5402fb48030",
+      "freshHash": "sha256:05122cee40159a0d798ce1c0252a74a3dac401e0b861bff079cdb5402fb48030",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:259e36d0089d36f0110b759f9dd2195ad8ee52ef92dfa8fa25a83ee830ddc696",
+      "freshHash": "sha256:259e36d0089d36f0110b759f9dd2195ad8ee52ef92dfa8fa25a83ee830ddc696",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:f9923bf7517cad255ba7744c3345187ae1a506e227f56407f29876ff316b3ffd",
+      "freshHash": "sha256:f9923bf7517cad255ba7744c3345187ae1a506e227f56407f29876ff316b3ffd",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:ff53bc68cd3e9662339fc9f3c7ae0896610a601efcc3720602eaa381c08c415b",
+      "freshHash": "sha256:ff53bc68cd3e9662339fc9f3c7ae0896610a601efcc3720602eaa381c08c415b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:68504c3b25297703029f8696fe17b6de04e6c8827177bb3e908a3dd0e9ba4049",
+      "freshHash": "sha256:68504c3b25297703029f8696fe17b6de04e6c8827177bb3e908a3dd0e9ba4049",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:f7d235d849ea0528d33d5f7bec2a9d03463e4766e9af1cb468146113a36db815",
+      "freshHash": "sha256:f7d235d849ea0528d33d5f7bec2a9d03463e4766e9af1cb468146113a36db815",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

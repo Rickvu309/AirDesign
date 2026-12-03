@@ -1,0 +1,49 @@
+{
+  "block": "before-and-after",
+  "definition": "sha256:730d2b08765bbd3eb9ee419dc1f72a26a70bf7c1362ab1bf76f192b8c59a2f9b",
+  "checklist": "sha256:64e2e9e7e6d69c51ca481627cec4eb79ed964450a574c6178eb7e96be033ad3b",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:0012ba17c836ac39ca8f5f1dbf7d86bcd4b908153ac113b17fb94b1e66a93f56",
+    "consulting": "sha256:5d7db89e495a15c301ee0b086edc2af9dca78068f1346365a7819e6dc6cf1295",
+    "editorial": "sha256:2b07a186c0ddba831afad2156f7f5e10dd9bc0b52e2748c2876716ad835a1a71",
+    "midnight": "sha256:bdd178ced3b0e20446b858ddce0d2e42e56fa6e5f1f2f077f6190f12bf01b070",
+    "neutral": "sha256:57d178a213cd8516d8145d8973fd852ad1b89768b7aa3d5099150794e321e8e2"
+  },
+  "answers": {
+    "clinical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: four rows of text in pale grey-blue panels (Dispatch, First visits, Van stock, Jobs a day), with slate arrows from 'today' to 'target 2028' and a right-aligned Change column ending '+1.5 jobs'."
+      }
+    },
+    "consulting": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the row labels in bold navy sit beside neutral light-grey text boxes such as 'Branch planners assign jobs overnight', joined by grey arrows, under a dark navy header rule."
+      }
+    },
+    "editorial": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: on a cream page, beige text panels hold sentences like 'Each van holds $11k of parts' -> '$9k of parts', and brown arrows lead to a Change value of '−18% of stock'."
+      }
+    },
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: on a dark navy slide, slightly lighter navy text cells show white sentences ('61% of jobs close on the first visit' -> '85%'), with pale arrows and a white header rule."
+      }
+    },
+    "neutral": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: on white, very light grey text panels in a sans face pair 'Each van runs 4.1 jobs a day' with '5.6 jobs a day'. Row labels are bold black on the left and the Change column reads 'Same day' at the top."
+      }
+    }
+  }
+}

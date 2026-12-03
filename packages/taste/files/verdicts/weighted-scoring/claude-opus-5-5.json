@@ -1,0 +1,28 @@
+{
+  "block": "weighted-scoring",
+  "definition": "sha256:b31edd813585729bffe1f330031171091f973d946aafc9a8a1708e6e60624c32",
+  "checklist": "sha256:6b944ddff7e3b3147becde2346085c4455d369b728ff75c355bf8e21c77d0b00",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "consulting": "sha256:7beb50dd933276c63c73faed7cafc92204a0cfdd5d1b8964f61e17b1451e89be",
+    "neutral": "sha256:b3a1922456621ddc9d5163e5906472f67e4f0e7764ccb3ac51f166a979eb0689"
+  },
+  "answers": {
+    "consulting": {
+      "ws-criteria-grouped": {
+        "answer": "n/a",
+        "evidence": "Not more than seven criteria. The table has four weighted criteria columns, Service quality 35%, Room to grow 25%, Ease of delivery 20% and Staff support 20%, plus a Weighted total column."
+      }
+    },
+    "neutral": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars. The exhibit is a numeric table of four option rows (Shared service with a blue Chosen pill, Hybrid model, Outsource, Keep in-house with a Current pill) and right-aligned scores, with a bold weighted total of 74, 67, 63 or 60."
+      }
+    }
+  }
+}

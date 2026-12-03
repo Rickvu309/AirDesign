@@ -1,0 +1,28 @@
+{
+  "block": "cause-and-effect",
+  "definition": "sha256:48ddfd07bc887aa1144fced6f2f2e41acb8a586b536e8c9d8af22028c1c1c1d3",
+  "checklist": "sha256:e2930b7a7046c120bf313650a838fb1a431a74001b61b936ed60085c8179dd8d",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "neutral": "sha256:72ba668d83d252dc36a51ac273442031e916f6601dbd14c838905f85d0568a86",
+    "clinical": "sha256:28ad631dc5cea347bab8973083dff778a685266bcd5087bb064ec8523832febf"
+  },
+  "answers": {
+    "clinical": {
+      "cause-grouped-above-five": {
+        "answer": "n/a",
+        "evidence": "There are exactly five cause boxes (`Driver turnover rose`, `Two carriers left the north`, `Orders outgrew the depots`, `Leeds scanners kept failing`, `Storms closed roads`) feeding the blue effect box, not more than five."
+      }
+    },
+    "neutral": {
+      "cause-presumed-marked": {
+        "answer": "n/a",
+        "evidence": "No assumed causes are shown; all five solid light-gray cause cards on white cite concrete evidence sources (`HR records`, `Contract register`, `Order logs`, `Scanner logs`, `Highways agency`) with no dashed outline or question mark."
+      }
+    }
+  }
+}

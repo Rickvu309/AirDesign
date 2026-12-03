@@ -1,0 +1,169 @@
+{
+  "block": "screenshot",
+  "definition": "sha256:55685db40f04568a145f14ee4be5f7978f8676d5ab5b9806d9429346fc451eaa",
+  "checklist": "sha256:3a3752b9a684d9e817f64a6ab80da6db84719bc09ea131d15a3243b56d3bf346",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:c5212807a1219c845328950fb227efe3cca6f7fbc7d7f5521529b2169b27a29b",
+    "consulting": "sha256:82556375462d77d083b2c03b1ed253d0f2a2ceabcb64752ab131c50bb38d1a47",
+    "midnight": "sha256:013767072c82b445638b1702f919bf6090367ffa817d7c929ec8a51c1e38bb8b",
+    "neutral": "sha256:c9030098aa27f9b772ff2152a2fd5e924dd4fd43048b9f602640aa34df231309",
+    "technical": "sha256:578faf80ed627b3639fc2e299c34f42b91fd2ceb28c9eaf374435daeb5631b85"
+  },
+  "answers": {
+    "clinical": {
+      "screenshot-cropped": {
+        "answer": "yes",
+        "evidence": "Shows only one square-cornered grey slide card: slide number '2', the agent status line and the slide preview, with no app chrome, toolbars or full window."
+      },
+      "screenshot-legible": {
+        "answer": "yes",
+        "evidence": "The words the point rests on, 'Planning agent is editing slide 3', are large grey text across the card top and easy to read; the slide's small chart labels are not the point."
+      },
+      "screenshot-introduced": {
+        "answer": "yes",
+        "evidence": "Caption below the card: 'While you review slide 2, the editor shows that an agent is changing slide 3.'"
+      },
+      "screenshot-private-data": {
+        "answer": "yes",
+        "evidence": "Only fictional business figures appear (revenue by market: Germany 412, France 268, Other 96); no names, emails or personal records."
+      },
+      "screenshot-straight-on": {
+        "answer": "yes",
+        "evidence": "The card is flat and square to the slide, with no tilt, perspective or device frame."
+      },
+      "screenshot-few-callouts": {
+        "answer": "yes",
+        "evidence": "One callout: 'Agent's slide named' in white on a solid navy-blue square-cornered box with a leader dot to the status line; its wording reads oddly but it is a few words on a solid shape."
+      },
+      "screenshot-one-style": {
+        "answer": "yes",
+        "evidence": "A single editor card at one scale: grey frame, white slide and one sans for the number and status, so there is one look throughout."
+      }
+    },
+    "consulting": {
+      "screenshot-cropped": {
+        "answer": "yes",
+        "evidence": "Cropped to one slide tile from the editor, number '2' top left and status top right, with the Germany revenue slide inside; no surrounding window."
+      },
+      "screenshot-legible": {
+        "answer": "yes",
+        "evidence": "The status 'Planning agent is editing slide 3' is set about as large as the slide title and reads clearly at slide size."
+      },
+      "screenshot-introduced": {
+        "answer": "yes",
+        "evidence": "Grey caption under the card states what the screen shows: the editor showing an agent changing slide 3 while you review slide 2."
+      },
+      "screenshot-private-data": {
+        "answer": "yes",
+        "evidence": "Content is a made-up European freight revenue chart (United Kingdom 231, Spain 164, Italy 120); no real person's data is visible."
+      },
+      "screenshot-straight-on": {
+        "answer": "yes",
+        "evidence": "Flat, front-on slide card with square corners; no 3D rotation or device mock-up."
+      },
+      "screenshot-few-callouts": {
+        "answer": "yes",
+        "evidence": "A single bright-blue square-cornered label 'Agent's slide named' with a short leader line; one callout of three words on a solid fill, though its phrasing is unclear."
+      },
+      "screenshot-one-style": {
+        "answer": "yes",
+        "evidence": "One screen only, one editor look: light grey card frame, white slide and a consistent sans status line at one scale."
+      }
+    },
+    "midnight": {
+      "screenshot-cropped": {
+        "answer": "yes",
+        "evidence": "A single rounded light-grey slide card sits on the navy slide, cropped to the slide number, agent status and the slide preview only."
+      },
+      "screenshot-legible": {
+        "answer": "yes",
+        "evidence": "'Planning agent is editing slide 3' is large grey text on the light card and clearly readable against the dark slide."
+      },
+      "screenshot-introduced": {
+        "answer": "yes",
+        "evidence": "Light-grey caption on navy below the card says the editor shows an agent changing slide 3 while you review slide 2."
+      },
+      "screenshot-private-data": {
+        "answer": "yes",
+        "evidence": "The preview holds fictional market revenue bars (France 268, Spain 164, Other 96); no real person's data appears."
+      },
+      "screenshot-straight-on": {
+        "answer": "yes",
+        "evidence": "The rounded card is flat and front-on on the navy slide, with no tilt or device frame."
+      },
+      "screenshot-few-callouts": {
+        "answer": "yes",
+        "evidence": "One pill-shaped light-blue callout with dark text 'Agent's slide named' and a blue leader dot; one short callout on a solid shape, though its wording is odd."
+      },
+      "screenshot-one-style": {
+        "answer": "yes",
+        "evidence": "One screen at one scale: a rounded light card with a white slide inside, one consistent editor look against the navy slide."
+      }
+    },
+    "neutral": {
+      "screenshot-cropped": {
+        "answer": "yes",
+        "evidence": "Cropped to one rounded-corner slide card on white showing '2', the status line and the revenue slide; no menus or window frame."
+      },
+      "screenshot-legible": {
+        "answer": "yes",
+        "evidence": "The status sentence 'Planning agent is editing slide 3' is large mid-grey text, readable at slide size."
+      },
+      "screenshot-introduced": {
+        "answer": "yes",
+        "evidence": "Grey caption under the card: 'While you review slide 2, the editor shows that an agent is changing slide 3.'"
+      },
+      "screenshot-private-data": {
+        "answer": "yes",
+        "evidence": "Only invented company revenue by market is shown (Germany 412 to Other 96); no individual's information."
+      },
+      "screenshot-straight-on": {
+        "answer": "yes",
+        "evidence": "Card is flat and straight on the white slide, without perspective, shadow tilt or device outline."
+      },
+      "screenshot-few-callouts": {
+        "answer": "yes",
+        "evidence": "One bright-blue pill with white text 'Agent's slide named' and a leader dot to the status; one callout of a few words on a solid shape, though its wording is unclear."
+      },
+      "screenshot-one-style": {
+        "answer": "yes",
+        "evidence": "A single rounded editor card at one scale with consistent grey frame, white slide and sans status text."
+      }
+    },
+    "technical": {
+      "screenshot-cropped": {
+        "answer": "yes",
+        "evidence": "On the pale blue-white slide, one editor slide card is cropped to its status row and slide preview, not a whole window."
+      },
+      "screenshot-legible": {
+        "answer": "yes",
+        "evidence": "'Planning agent is editing slide 3' runs large across the card top in grey and is easy to read."
+      },
+      "screenshot-introduced": {
+        "answer": "yes",
+        "evidence": "Slate caption in a wide sans spanning the card's width: 'While you review slide 2, the editor shows that an agent is changing slide 3.'"
+      },
+      "screenshot-private-data": {
+        "answer": "yes",
+        "evidence": "Data is a fictional 'Revenue by market, Europe, FY26, $M' bar chart; no personal names or records visible."
+      },
+      "screenshot-straight-on": {
+        "answer": "yes",
+        "evidence": "Flat, front-on card on the pale slide, with no 3D or device frame."
+      },
+      "screenshot-few-callouts": {
+        "answer": "yes",
+        "evidence": "One dark-navy rounded-rectangle label 'Agent's slide named' in white with a leader to the status line; one short callout on a solid shape, though its phrasing is unclear."
+      },
+      "screenshot-one-style": {
+        "answer": "yes",
+        "evidence": "Only one editor card at one scale, with one frame style, one white slide and one status font."
+      }
+    }
+  }
+}

@@ -45,14 +45,6 @@
         "answer": "yes",
         "evidence": "Every score is under a named criterion beside its option."
       },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "The scale note has no parallel names for criteria or options."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text sits on white or light grey."
@@ -81,17 +73,9 @@
         "answer": "yes",
         "evidence": "Both tags say their status in words."
       },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "Each status occurs once."
-      },
       "tag-contrast": {
         "answer": "yes",
         "evidence": "White on blue and dark on light grey distinguish the letters."
-      },
-      "value-label-contrast": {
-        "answer": "n/a",
-        "evidence": "Numeric scores are table cells without mark labels."
       }
     },
     "consulting": {
@@ -115,10 +99,6 @@
         "answer": "yes",
         "evidence": "Chosen labels Shared service, which leads on 74."
       },
-      "ws-cost-apart": {
-        "answer": "yes",
-        "evidence": "There is no cost criterion."
-      },
       "ws-criteria-grouped": {
         "answer": "n/a",
         "evidence": "Four criteria need no groups."
@@ -130,14 +110,6 @@
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Option, criterion and total headings identify the table values."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No prose repeats the table labels for comparison."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no bar-category labels."
       },
       "label-contrast": {
         "answer": "yes",
@@ -167,17 +139,9 @@
         "answer": "yes",
         "evidence": "Status can be read from both captions."
       },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "Neither tag repeats."
-      },
       "tag-contrast": {
         "answer": "yes",
         "evidence": "White letters on vivid blue and dark letters on grey are clear."
-      },
-      "value-label-contrast": {
-        "answer": "n/a",
-        "evidence": "Numbers are cells without plotted marks."
       }
     },
     "editorial": {
@@ -221,10 +185,6 @@
         "answer": "n/a",
         "evidence": "The note defines scale and does not repeat the labels."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black and brown-grey text sit on light cream."
@@ -260,10 +220,6 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "White on rust and dark on beige are distinct."
-      },
-      "value-label-contrast": {
-        "answer": "n/a",
-        "evidence": "The values are table entries, with no mark labels."
       }
     },
     "midnight": {
@@ -303,14 +259,6 @@
         "answer": "yes",
         "evidence": "Option and criterion headings identify each score."
       },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "The scale note supplies no other label wording."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White and light slate text stand out on navy."
@@ -339,17 +287,9 @@
         "answer": "yes",
         "evidence": "The texts name the statuses regardless of pill shade."
       },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "Each status appears once."
-      },
       "tag-contrast": {
         "answer": "yes",
         "evidence": "Dark on blue and white on deeper slate are clear."
-      },
-      "value-label-contrast": {
-        "answer": "n/a",
-        "evidence": "The table gives scores without plotted marks."
       }
     },
     "neutral": {
@@ -389,10 +329,6 @@
         "answer": "yes",
         "evidence": "Each value has a criterion and option label."
       },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No separate prose repeats the headings or names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The exhibit has no bars."
@@ -425,17 +361,9 @@
         "answer": "yes",
         "evidence": "The labels distinguish statuses without fill."
       },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "Neither word appears twice as a tag."
-      },
       "tag-contrast": {
         "answer": "yes",
         "evidence": "White on blue and dark on pale grey give strong separation."
-      },
-      "value-label-contrast": {
-        "answer": "n/a",
-        "evidence": "The numbers are table cells without mark labels."
       }
     },
     "technical": {
@@ -475,14 +403,6 @@
         "answer": "yes",
         "evidence": "The criterion and option labels locate each value."
       },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "The scale note does not repeat entity names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bar labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Navy and dark slate type sit on pale grey."
@@ -499,10 +419,6 @@
         "answer": "yes",
         "evidence": "Both status tags use single short words."
       },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "Neither tag wraps."
-      },
       "tag-status-phrase": {
         "answer": "yes",
         "evidence": "Chosen and Current state selection and baseline."
@@ -518,10 +434,6 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "White on dark blue and dark on pale grey contrast."
-      },
-      "value-label-contrast": {
-        "answer": "n/a",
-        "evidence": "There are no plotted marks with value labels."
       }
     }
   },
@@ -1004,6 +916,284 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:b31edd813585729bffe1f330031171091f973d946aafc9a8a1708e6e60624c32",
+      "checklist": "sha256:6b944ddff7e3b3147becde2346085c4455d369b728ff75c355bf8e21c77d0b00",
+      "images": {
+        "clinical": "sha256:10f6e415ec4e30653d318334bd12508f9177fa804e9711b6b51965d1f819cdb2",
+        "consulting": "sha256:7beb50dd933276c63c73faed7cafc92204a0cfdd5d1b8964f61e17b1451e89be",
+        "editorial": "sha256:3229dccafc82388945624e08e32d6f9a303dc132fe84ccc2cefb657725cbd581",
+        "midnight": "sha256:95527a1a46792e165b099ebcbfcb02b8e95a849880a3488a047f7be51a509386",
+        "neutral": "sha256:b3a1922456621ddc9d5163e5906472f67e4f0e7764ccb3ac51f166a979eb0689",
+        "technical": "sha256:bc33fb4f4e96df6a0650e59d93c96bb199332e3960882623578b3cf1c4dbf359"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "ws-cost-apart": {
+            "answer": "yes",
+            "evidence": "There is no cost criterion."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no bar-category labels."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "Neither tag repeats."
+          }
+        },
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "Each status occurs once."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "Each status appears once."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bar labels."
+          }
+        },
+        "neutral": {
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "Neither word appears twice as a tag."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "ws-cost-apart",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "tag-consistent-colour",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-consistent-colour",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-consistent-colour",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-consistent-colour",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:b31edd813585729bffe1f330031171091f973d946aafc9a8a1708e6e60624c32",
+      "checklist": "sha256:6b944ddff7e3b3147becde2346085c4455d369b728ff75c355bf8e21c77d0b00",
+      "images": {
+        "clinical": "sha256:10f6e415ec4e30653d318334bd12508f9177fa804e9711b6b51965d1f819cdb2",
+        "consulting": "sha256:7beb50dd933276c63c73faed7cafc92204a0cfdd5d1b8964f61e17b1451e89be",
+        "editorial": "sha256:3229dccafc82388945624e08e32d6f9a303dc132fe84ccc2cefb657725cbd581",
+        "midnight": "sha256:95527a1a46792e165b099ebcbfcb02b8e95a849880a3488a047f7be51a509386",
+        "neutral": "sha256:b3a1922456621ddc9d5163e5906472f67e4f0e7764ccb3ac51f166a979eb0689",
+        "technical": "sha256:bc33fb4f4e96df6a0650e59d93c96bb199332e3960882623578b3cf1c4dbf359"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "The scale note has no parallel names for criteria or options."
+          },
+          "value-label-contrast": {
+            "answer": "n/a",
+            "evidence": "Numeric scores are table cells without mark labels."
+          }
+        },
+        "consulting": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No prose repeats the table labels for comparison."
+          },
+          "value-label-contrast": {
+            "answer": "n/a",
+            "evidence": "Numbers are cells without plotted marks."
+          }
+        },
+        "midnight": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "The scale note supplies no other label wording."
+          },
+          "value-label-contrast": {
+            "answer": "n/a",
+            "evidence": "The table gives scores without plotted marks."
+          }
+        },
+        "neutral": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No separate prose repeats the headings or names."
+          },
+          "value-label-contrast": {
+            "answer": "n/a",
+            "evidence": "The numbers are table cells without mark labels."
+          }
+        },
+        "technical": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "The scale note does not repeat entity names."
+          },
+          "tag-one-line": {
+            "answer": "yes",
+            "evidence": "Neither tag wraps."
+          },
+          "value-label-contrast": {
+            "answer": "n/a",
+            "evidence": "There are no plotted marks with value labels."
+          }
+        },
+        "editorial": {
+          "value-label-contrast": {
+            "answer": "n/a",
+            "evidence": "The values are table entries, with no mark labels."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "tag-one-line",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-contrast",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-contrast",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-contrast",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-contrast",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-contrast",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-contrast",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

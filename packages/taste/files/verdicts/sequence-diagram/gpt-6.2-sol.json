@@ -25,10 +25,6 @@
         "answer": "yes",
         "evidence": "Calls have filled tips, email an open tip and clearance dashes."
       },
-      "sequence-diagram-fragments": {
-        "answer": "n/a",
-        "evidence": "The exchange has no alternative, optional or repeat fragments."
-      },
       "sequence-diagram-scope": {
         "answer": "yes",
         "evidence": "Online permit payment has three participants and four messages."
@@ -40,10 +36,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Clearance and receipt echo the headline."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -64,10 +56,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "Action names are direct and the standalone key explains arrow notation."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "There are no stacked segments."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -173,10 +161,6 @@
         "answer": "yes",
         "evidence": "Calls have filled tips, email has an open tip and the reply is dashed."
       },
-      "sequence-diagram-fragments": {
-        "answer": "n/a",
-        "evidence": "There are no alternate, optional or repeated fragments."
-      },
       "sequence-diagram-scope": {
         "answer": "yes",
         "evidence": "The permit payment is one four-message interaction among three participants."
@@ -188,10 +172,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Clearance and receipt repeat the terms in the headline."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -212,10 +192,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "Events are labelled directly and the key explains three line conventions."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacked categories appear."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -321,10 +297,6 @@
         "answer": "yes",
         "evidence": "Filled call tips, open email tip and dashed reply all match the key."
       },
-      "sequence-diagram-fragments": {
-        "answer": "n/a",
-        "evidence": "No optional, alternative or repeated path is drawn."
-      },
       "sequence-diagram-scope": {
         "answer": "yes",
         "evidence": "There is one permit-payment exchange with three actors and four messages."
@@ -361,10 +333,6 @@
         "answer": "yes",
         "evidence": "Each arrow has a direct event name and the key explains the arrow types."
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "There is no stack."
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The gray key is not enclosed."
@@ -395,10 +363,6 @@
         "answer": "yes",
         "evidence": "Filled tips mark calls, open tip marks the email and dashes mark the clearance reply."
       },
-      "sequence-diagram-fragments": {
-        "answer": "n/a",
-        "evidence": "The path has no fragment operator, choice or repeat."
-      },
       "sequence-diagram-scope": {
         "answer": "yes",
         "evidence": "One online permit payment involves three participants and four messages."
@@ -410,10 +374,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The named Portal and receipt and clearance labels match the headline."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There is no horizontal bar series."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -980,6 +940,186 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:8cdc6480ecf5b577a589317a81899c301ed7820250661539934cd85e83bff949",
+      "checklist": "sha256:313c562c91a5022e30d77ffeebee5e1f39373a41692ef85b5cdebf31dc27f3e0",
+      "images": {
+        "clinical": "sha256:c5203c40d1a8e98e2f82043b89544bd85614f387abd14827873580a894ca1862",
+        "consulting": "sha256:10c45154bee75119642b12d9e4b85fdb0cc14b703ae8424af6a444381f2ec292",
+        "editorial": "sha256:5a5b87696f01d9bd041f8962764f18cd1fb20cc3745fbf3f44ba494b5ae1b96c",
+        "midnight": "sha256:15541e885b575511fe21fd78d3aea932742ff94de663c4d043d2a35a3f9dcabe",
+        "neutral": "sha256:f9a35f35477a9cf51c8af8b76d199b6386b483817819bfc3626ef7d41edb2d52",
+        "technical": "sha256:1e41becef2a39a0a0a322f57b3f27f1862f4c88d01f1128b89d78a134d517138"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "sequence-diagram-fragments": {
+            "answer": "n/a",
+            "evidence": "There are no alternate, optional or repeated fragments."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked categories appear."
+          }
+        },
+        "neutral": {
+          "sequence-diagram-fragments": {
+            "answer": "n/a",
+            "evidence": "No optional, alternative or repeated path is drawn."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "There is no stack."
+          }
+        },
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "There are no stacked segments."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "sequence-diagram-fragments",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "sequence-diagram-fragments",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:8cdc6480ecf5b577a589317a81899c301ed7820250661539934cd85e83bff949",
+      "checklist": "sha256:313c562c91a5022e30d77ffeebee5e1f39373a41692ef85b5cdebf31dc27f3e0",
+      "images": {
+        "clinical": "sha256:c5203c40d1a8e98e2f82043b89544bd85614f387abd14827873580a894ca1862",
+        "consulting": "sha256:10c45154bee75119642b12d9e4b85fdb0cc14b703ae8424af6a444381f2ec292",
+        "editorial": "sha256:5a5b87696f01d9bd041f8962764f18cd1fb20cc3745fbf3f44ba494b5ae1b96c",
+        "midnight": "sha256:15541e885b575511fe21fd78d3aea932742ff94de663c4d043d2a35a3f9dcabe",
+        "neutral": "sha256:f9a35f35477a9cf51c8af8b76d199b6386b483817819bfc3626ef7d41edb2d52",
+        "technical": "sha256:1e41becef2a39a0a0a322f57b3f27f1862f4c88d01f1128b89d78a134d517138"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "sequence-diagram-fragments": {
+            "answer": "n/a",
+            "evidence": "The exchange has no alternative, optional or repeat fragments."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "sequence-diagram-fragments",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:8cdc6480ecf5b577a589317a81899c301ed7820250661539934cd85e83bff949",
+      "checklist": "sha256:313c562c91a5022e30d77ffeebee5e1f39373a41692ef85b5cdebf31dc27f3e0",
+      "images": {
+        "clinical": "sha256:c5203c40d1a8e98e2f82043b89544bd85614f387abd14827873580a894ca1862",
+        "consulting": "sha256:10c45154bee75119642b12d9e4b85fdb0cc14b703ae8424af6a444381f2ec292",
+        "editorial": "sha256:5a5b87696f01d9bd041f8962764f18cd1fb20cc3745fbf3f44ba494b5ae1b96c",
+        "midnight": "sha256:15541e885b575511fe21fd78d3aea932742ff94de663c4d043d2a35a3f9dcabe",
+        "neutral": "sha256:f9a35f35477a9cf51c8af8b76d199b6386b483817819bfc3626ef7d41edb2d52",
+        "technical": "sha256:1e41becef2a39a0a0a322f57b3f27f1862f4c88d01f1128b89d78a134d517138"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "technical": {
+          "sequence-diagram-fragments": {
+            "answer": "n/a",
+            "evidence": "The path has no fragment operator, choice or repeat."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "technical",
+          "rule": "sequence-diagram-fragments",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:8cdc6480ecf5b577a589317a81899c301ed7820250661539934cd85e83bff949",
+      "checklist": "sha256:313c562c91a5022e30d77ffeebee5e1f39373a41692ef85b5cdebf31dc27f3e0",
+      "images": {
+        "clinical": "sha256:c5203c40d1a8e98e2f82043b89544bd85614f387abd14827873580a894ca1862",
+        "consulting": "sha256:10c45154bee75119642b12d9e4b85fdb0cc14b703ae8424af6a444381f2ec292",
+        "editorial": "sha256:5a5b87696f01d9bd041f8962764f18cd1fb20cc3745fbf3f44ba494b5ae1b96c",
+        "midnight": "sha256:15541e885b575511fe21fd78d3aea932742ff94de663c4d043d2a35a3f9dcabe",
+        "neutral": "sha256:f9a35f35477a9cf51c8af8b76d199b6386b483817819bfc3626ef7d41edb2d52",
+        "technical": "sha256:1e41becef2a39a0a0a322f57b3f27f1862f4c88d01f1128b89d78a134d517138"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There is no horizontal bar series."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

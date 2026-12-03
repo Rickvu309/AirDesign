@@ -37,21 +37,9 @@
         "answer": "yes",
         "evidence": "Equal circles centre under each criterion."
       },
-      "scorecard-grouped-items": {
-        "answer": "n/a",
-        "evidence": "Only seven initiatives appear."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Row and criterion headings identify every mark."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No prose accompanies the labels."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The marks are circles."
       },
       "label-contrast": {
         "answer": "yes",
@@ -60,10 +48,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "One key decodes the recurring fills."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacks appear."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -103,10 +87,6 @@
         "answer": "yes",
         "evidence": "Very high Value rows precede High and Moderate ones."
       },
-      "scorecard-shading-not-the-message": {
-        "answer": "n/a",
-        "evidence": "There are no tinted cells or row bands."
-      },
       "scorecard-rating-key": {
         "answer": "yes",
         "evidence": "The key pairs five words with five circle fills."
@@ -115,21 +95,9 @@
         "answer": "yes",
         "evidence": "Equal-size blue circles align under the headers."
       },
-      "scorecard-grouped-items": {
-        "answer": "n/a",
-        "evidence": "There are seven initiatives."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Each circle has a row label and column header."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No independent prose appears."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars appear."
       },
       "label-contrast": {
         "answer": "yes",
@@ -138,10 +106,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "The key explains graphic ratings that are not individually named."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "There are no stacked segments."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -193,21 +157,9 @@
         "answer": "yes",
         "evidence": "Rust circles align at equal diameters within their columns."
       },
-      "scorecard-grouped-items": {
-        "answer": "n/a",
-        "evidence": "Seven rows appear."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Named initiatives and criteria identify each cell."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No narrative text appears."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars appear."
       },
       "label-contrast": {
         "answer": "yes",
@@ -216,10 +168,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "The one key explains fill levels reused throughout the table."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacked marks appear."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -259,10 +207,6 @@
         "answer": "yes",
         "evidence": "Value goes from full at top to half at bottom."
       },
-      "scorecard-shading-not-the-message": {
-        "answer": "n/a",
-        "evidence": "No shaded row or cell backgrounds occur."
-      },
       "scorecard-rating-key": {
         "answer": "yes",
         "evidence": "Five written level names appear in a key."
@@ -271,17 +215,9 @@
         "answer": "yes",
         "evidence": "Circles are equal size and centred in their columns."
       },
-      "scorecard-grouped-items": {
-        "answer": "n/a",
-        "evidence": "Seven initiatives appear."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Initiative and criterion headers locate each mark."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No supporting prose appears."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -349,21 +285,9 @@
         "answer": "yes",
         "evidence": "Each column's circles share centre and size."
       },
-      "scorecard-grouped-items": {
-        "answer": "n/a",
-        "evidence": "There are seven items."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Headers give the criterion and name of each rated initiative."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No accompanying prose appears."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -372,10 +296,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "One key translates recurring circle fills."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacks are shown."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -427,21 +347,9 @@
         "answer": "yes",
         "evidence": "Same-size circles align on their column centres."
       },
-      "scorecard-grouped-items": {
-        "answer": "n/a",
-        "evidence": "Seven initiatives are listed."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Named row and column positions identify each mark."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No supporting prose appears."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The rating marks are circles."
       },
       "label-contrast": {
         "answer": "yes",
@@ -450,10 +358,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "One key explains fill levels that recur in the cells."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacked series occurs."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -788,6 +692,386 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:41df5601d6b53c51e26b985e29fe31632e568a32b364e9ffd3eb81e79b500699",
+      "checklist": "sha256:baea1ef035363bc39fa9644b78cbfbdb75391c9a5aee459ae2eb8a7e3c44d0e5",
+      "images": {
+        "clinical": "sha256:f426efe69ab1893d754835af5406364dd15cdddefa446b54e486c30bb7b5438e",
+        "consulting": "sha256:bb1031165f86a5c889d839ede18f886f601e28ddffe18fcbefb08726442cdeec",
+        "editorial": "sha256:ad4cc63a1d184356b3a8475e6c4ae3eff818dcc3aa0b160156fe2fc3951a000f",
+        "midnight": "sha256:a1e8bbcc200819c1542a959aac28a702e8e76ab23cc8c0412d7351b753fce94d",
+        "neutral": "sha256:7512d65a4936b6eb58de3f2b87eb09c868a0a99929bfd8d6ecb4ec9e71e877aa",
+        "technical": "sha256:9a22ca5cb252aaf962d44033155e556287362272c3c7ef55c3d8477fe107b7a2"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "scorecard-shading-not-the-message": {
+            "answer": "n/a",
+            "evidence": "No shaded row or cell backgrounds occur."
+          },
+          "scorecard-grouped-items": {
+            "answer": "n/a",
+            "evidence": "Seven initiatives appear."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars appear."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "There are no stacked segments."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars appear."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked marks appear."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no bars."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacks are shown."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The rating marks are circles."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked series occurs."
+          }
+        },
+        "clinical": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacks appear."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
+          "rule": "scorecard-shading-not-the-message",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "scorecard-grouped-items",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:41df5601d6b53c51e26b985e29fe31632e568a32b364e9ffd3eb81e79b500699",
+      "checklist": "sha256:baea1ef035363bc39fa9644b78cbfbdb75391c9a5aee459ae2eb8a7e3c44d0e5",
+      "images": {
+        "clinical": "sha256:f426efe69ab1893d754835af5406364dd15cdddefa446b54e486c30bb7b5438e",
+        "consulting": "sha256:bb1031165f86a5c889d839ede18f886f601e28ddffe18fcbefb08726442cdeec",
+        "editorial": "sha256:ad4cc63a1d184356b3a8475e6c4ae3eff818dcc3aa0b160156fe2fc3951a000f",
+        "midnight": "sha256:a1e8bbcc200819c1542a959aac28a702e8e76ab23cc8c0412d7351b753fce94d",
+        "neutral": "sha256:7512d65a4936b6eb58de3f2b87eb09c868a0a99929bfd8d6ecb4ec9e71e877aa",
+        "technical": "sha256:9a22ca5cb252aaf962d44033155e556287362272c3c7ef55c3d8477fe107b7a2"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No prose accompanies the labels."
+          }
+        },
+        "consulting": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No independent prose appears."
+          }
+        },
+        "editorial": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No narrative text appears."
+          }
+        },
+        "midnight": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No supporting prose appears."
+          }
+        },
+        "neutral": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No accompanying prose appears."
+          }
+        },
+        "technical": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No supporting prose appears."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:41df5601d6b53c51e26b985e29fe31632e568a32b364e9ffd3eb81e79b500699",
+      "checklist": "sha256:baea1ef035363bc39fa9644b78cbfbdb75391c9a5aee459ae2eb8a7e3c44d0e5",
+      "images": {
+        "clinical": "sha256:f426efe69ab1893d754835af5406364dd15cdddefa446b54e486c30bb7b5438e",
+        "consulting": "sha256:bb1031165f86a5c889d839ede18f886f601e28ddffe18fcbefb08726442cdeec",
+        "editorial": "sha256:ad4cc63a1d184356b3a8475e6c4ae3eff818dcc3aa0b160156fe2fc3951a000f",
+        "midnight": "sha256:a1e8bbcc200819c1542a959aac28a702e8e76ab23cc8c0412d7351b753fce94d",
+        "neutral": "sha256:7512d65a4936b6eb58de3f2b87eb09c868a0a99929bfd8d6ecb4ec9e71e877aa",
+        "technical": "sha256:9a22ca5cb252aaf962d44033155e556287362272c3c7ef55c3d8477fe107b7a2"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "scorecard-shading-not-the-message": {
+            "answer": "n/a",
+            "evidence": "There are no tinted cells or row bands."
+          }
+        },
+        "clinical": {
+          "scorecard-grouped-items": {
+            "answer": "n/a",
+            "evidence": "Only seven initiatives appear."
+          }
+        },
+        "neutral": {
+          "scorecard-grouped-items": {
+            "answer": "n/a",
+            "evidence": "There are seven items."
+          }
+        },
+        "technical": {
+          "scorecard-grouped-items": {
+            "answer": "n/a",
+            "evidence": "Seven initiatives are listed."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "scorecard-shading-not-the-message",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "scorecard-grouped-items",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "scorecard-grouped-items",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "scorecard-grouped-items",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:41df5601d6b53c51e26b985e29fe31632e568a32b364e9ffd3eb81e79b500699",
+      "checklist": "sha256:baea1ef035363bc39fa9644b78cbfbdb75391c9a5aee459ae2eb8a7e3c44d0e5",
+      "images": {
+        "clinical": "sha256:f426efe69ab1893d754835af5406364dd15cdddefa446b54e486c30bb7b5438e",
+        "consulting": "sha256:bb1031165f86a5c889d839ede18f886f601e28ddffe18fcbefb08726442cdeec",
+        "editorial": "sha256:ad4cc63a1d184356b3a8475e6c4ae3eff818dcc3aa0b160156fe2fc3951a000f",
+        "midnight": "sha256:a1e8bbcc200819c1542a959aac28a702e8e76ab23cc8c0412d7351b753fce94d",
+        "neutral": "sha256:7512d65a4936b6eb58de3f2b87eb09c868a0a99929bfd8d6ecb4ec9e71e877aa",
+        "technical": "sha256:9a22ca5cb252aaf962d44033155e556287362272c3c7ef55c3d8477fe107b7a2"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The marks are circles."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:41df5601d6b53c51e26b985e29fe31632e568a32b364e9ffd3eb81e79b500699",
+      "checklist": "sha256:baea1ef035363bc39fa9644b78cbfbdb75391c9a5aee459ae2eb8a7e3c44d0e5",
+      "images": {
+        "clinical": "sha256:f426efe69ab1893d754835af5406364dd15cdddefa446b54e486c30bb7b5438e",
+        "consulting": "sha256:bb1031165f86a5c889d839ede18f886f601e28ddffe18fcbefb08726442cdeec",
+        "editorial": "sha256:ad4cc63a1d184356b3a8475e6c4ae3eff818dcc3aa0b160156fe2fc3951a000f",
+        "midnight": "sha256:a1e8bbcc200819c1542a959aac28a702e8e76ab23cc8c0412d7351b753fce94d",
+        "neutral": "sha256:7512d65a4936b6eb58de3f2b87eb09c868a0a99929bfd8d6ecb4ec9e71e877aa",
+        "technical": "sha256:9a22ca5cb252aaf962d44033155e556287362272c3c7ef55c3d8477fe107b7a2"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "scorecard-grouped-items": {
+            "answer": "n/a",
+            "evidence": "Seven rows appear."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "scorecard-grouped-items",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:41df5601d6b53c51e26b985e29fe31632e568a32b364e9ffd3eb81e79b500699",
+      "checklist": "sha256:baea1ef035363bc39fa9644b78cbfbdb75391c9a5aee459ae2eb8a7e3c44d0e5",
+      "images": {
+        "clinical": "sha256:f426efe69ab1893d754835af5406364dd15cdddefa446b54e486c30bb7b5438e",
+        "consulting": "sha256:bb1031165f86a5c889d839ede18f886f601e28ddffe18fcbefb08726442cdeec",
+        "editorial": "sha256:ad4cc63a1d184356b3a8475e6c4ae3eff818dcc3aa0b160156fe2fc3951a000f",
+        "midnight": "sha256:a1e8bbcc200819c1542a959aac28a702e8e76ab23cc8c0412d7351b753fce94d",
+        "neutral": "sha256:7512d65a4936b6eb58de3f2b87eb09c868a0a99929bfd8d6ecb4ec9e71e877aa",
+        "technical": "sha256:9a22ca5cb252aaf962d44033155e556287362272c3c7ef55c3d8477fe107b7a2"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "scorecard-grouped-items": {
+            "answer": "n/a",
+            "evidence": "There are seven initiatives."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "scorecard-grouped-items",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
     }
   ]
 }

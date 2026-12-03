@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:4e586afe1898f47d525c6a64530fdd2ff28dc7ae9e2b8a6326a1f137a78d0663",
+    "consulting": "sha256:e50172b5a73f4d2cfe15a4c11c9574473e73fb4f00a061a4d9dc5c7d2ac63d28",
+    "editorial": "sha256:f908db899f7793c31ec0e7b722ee6644f827935dd9f36d4895a19a6a698bf4a0",
+    "midnight": "sha256:4db112e8784f6809fea3ab5e2bb27c388f131ed2cda0cd4f2e1ef0fcedc434b4",
+    "neutral": "sha256:acebc975542462790dce2b57926c8700b4d6ac3ffbe251ae5399db1c78356172",
+    "technical": "sha256:056cc0ec18f7596ff7dcbf930203ca715f63997d44b07b960cd4e6bd75e43cfa"
+  },
   "answers": {
     "clinical": {
       "conc-each-inside-next": {
@@ -33,25 +41,25 @@
         "answer": "yes",
         "evidence": "Core ring has a thicker darker blue outline, the deepest fill, and the words Our focus, so it is set apart by more than colour."
       },
-      "conc-influence-stated": {
-        "answer": "yes",
-        "evidence": "Rings are nested market subsets (market, leasing, small fleets), not influencing levels, so the rule does not apply."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Each label sits inside the band of the ring it names, at the top of that band, so the target is clear."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Labels use plain terms (UK van market, Fleet leasing, Small fleets, Our focus) and there is no separate exhibit text to disagree with."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars in this block, so the rule does not apply."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on the pale to mid blue fills and slate grey caption on white all read clearly, roughly 5.5:1 or higher."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Three nested blue circles (UK van market, Fleet leasing, Small fleets) labelled inside; no horizontal bars."
+      },
+      "conc-influence-stated": {
+        "answer": "n/a",
+        "evidence": "The rings UK van market £9.6bn, Fleet leasing £3.1bn and Small fleets £0.9bn are nested market subsets, each a part of the larger one, and nothing suggests the levels influence each other."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Pale-to-mid blue nested circles carry the plain terms UK van market, Fleet leasing and Small fleets, and the inner circle's Our focus line sits under the same Small fleets name, so one term per circle."
       }
     },
     "consulting": {
@@ -79,25 +87,25 @@
         "answer": "yes",
         "evidence": "Core ring has a heavier bright blue outline, the strongest fill, and the label Our focus, not colour alone."
       },
-      "conc-influence-stated": {
-        "answer": "yes",
-        "evidence": "The rings are subsets of one market, not levels that influence each other, so no influence note is needed."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Each name sits in the top of the band of the ring it labels, so it is clear which ring it names."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms only (UK van market, Fleet leasing, Small fleets, Our focus); no separate exhibit text to conflict."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars shown, so the rule does not apply."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on the pale periwinkle and mid blue fills and grey caption on white are all comfortably above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Nested circles in lavender-blue with labels inside each ring and a 'Circles not to scale' note; no bar labels."
+      },
+      "conc-influence-stated": {
+        "answer": "n/a",
+        "evidence": "Periwinkle rings narrow a market down to a focus segment (£9.6bn to £0.9bn); they are subsets with a 'Circles not to scale' note, not influencing levels."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "In the periwinkle circles each ring is named once in bold (UK van market, Fleet leasing, Small fleets) with its pound figure beneath, and the Our focus tag stays in the Small fleets circle rather than renaming it."
       }
     },
     "editorial": {
@@ -125,25 +133,25 @@
         "answer": "yes",
         "evidence": "Core ring has a thicker rust outline, the deepest tint, and the extra line Our focus, so more than colour marks it."
       },
-      "conc-influence-stated": {
-        "answer": "yes",
-        "evidence": "Rings are nested market subsets, not influencing levels, so the rule does not apply."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Names sit at the top of each ring's own band, so each label clearly names its ring."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain wording throughout (UK van market, Fleet leasing, Small fleets, Our focus); no other exhibit text to disagree."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no bars in this block, so it does not apply."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark charcoal text on the light to mid terracotta fills and grey-brown caption on cream stay above 4.5:1 by eye."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Terracotta nested circles on cream, labels centred inside each ring; no horizontal bars exist."
+      },
+      "conc-influence-stated": {
+        "answer": "n/a",
+        "evidence": "Terracotta rings read as market, segment and focus subset with money values; no influence relationship between rings is implied."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Terracotta-tinted rings use plain wording: UK van market at £9.6bn, Fleet leasing at £3.1bn, Small fleets at £0.9bn, and the footnote Circles not to scale does not rename any ring."
       }
     },
     "midnight": {
@@ -179,17 +187,17 @@
         "answer": "yes",
         "evidence": "Each label is placed in the top of the band of the ring it names."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms only (UK van market, Fleet leasing, Small fleets, Our focus) and no other exhibit text."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars, so the rule does not apply."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White text on dark navy and mid slate blue fills is high contrast, and the light grey caption on near-black navy is also clearly legible."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark slide with three nested blue-outlined circles; labels live inside circles, not beside bars."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "On the dark navy slide the white bold labels UK van market, Fleet leasing and Small fleets are everyday terms, and the muted Circles not to scale caption beneath adds no conflicting name for any ring."
       }
     },
     "neutral": {
@@ -217,25 +225,25 @@
         "answer": "yes",
         "evidence": "Core ring has a thicker darker blue outline, the deepest fill, and Our focus written in it, so it is not colour alone."
       },
-      "conc-influence-stated": {
-        "answer": "yes",
-        "evidence": "Rings are subset market layers rather than influencing levels, so the rule does not apply."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Each name sits in the top of its own ring's band, making the named ring clear."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain wording (UK van market, Fleet leasing, Small fleets, Our focus), no separate exhibit text to disagree."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars in this block, so it does not apply."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on the pale to mid periwinkle fills and mid grey caption on white are above 4.5:1 by eye."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Light periwinkle nested circles with centred labels; the figure has no horizontal bars."
+      },
+      "conc-influence-stated": {
+        "answer": "n/a",
+        "evidence": "Lavender nested circles each contain the next as a share of the market, so they are subsets and the influence condition is absent."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Lilac-blue nested circles name each tier in plain words (UK van market, Fleet leasing, Small fleets) with its figure, and the innermost circle's Our focus line points at that same Small fleets tier."
       }
     },
     "technical": {
@@ -271,70 +279,18 @@
         "answer": "yes",
         "evidence": "Each label sits at the top of its own ring's band, so the ring it names is clear."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms only (UK van market, Fleet leasing, Small fleets, Our focus) with no other exhibit text to differ from."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars shown, so the rule does not apply."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy-black text on the pale to mid steel blue fills and slate caption on near-white read well above 4.5:1 by eye."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Navy-tinted nested circles with labels inside and a scale note beneath; no category labels beside bars."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Steel-blue rings on the pale background are labelled UK van market, Fleet leasing and Small fleets in bold, each paired with £9.6bn, £3.1bn and £0.9bn, with no jargon or alternate term in the caption."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:4e586afe1898f47d525c6a64530fdd2ff28dc7ae9e2b8a6326a1f137a78d0663",
-    "consulting": "sha256:e50172b5a73f4d2cfe15a4c11c9574473e73fb4f00a061a4d9dc5c7d2ac63d28",
-    "editorial": "sha256:f908db899f7793c31ec0e7b722ee6644f827935dd9f36d4895a19a6a698bf4a0",
-    "midnight": "sha256:4db112e8784f6809fea3ab5e2bb27c388f131ed2cda0cd4f2e1ef0fcedc434b4",
-    "neutral": "sha256:acebc975542462790dce2b57926c8700b4d6ac3ffbe251ae5399db1c78356172",
-    "technical": "sha256:056cc0ec18f7596ff7dcbf930203ca715f63997d44b07b960cd4e6bd75e43cfa"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:4e586afe1898f47d525c6a64530fdd2ff28dc7ae9e2b8a6326a1f137a78d0663",
-      "freshHash": "sha256:4e586afe1898f47d525c6a64530fdd2ff28dc7ae9e2b8a6326a1f137a78d0663",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:e50172b5a73f4d2cfe15a4c11c9574473e73fb4f00a061a4d9dc5c7d2ac63d28",
-      "freshHash": "sha256:e50172b5a73f4d2cfe15a4c11c9574473e73fb4f00a061a4d9dc5c7d2ac63d28",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:f908db899f7793c31ec0e7b722ee6644f827935dd9f36d4895a19a6a698bf4a0",
-      "freshHash": "sha256:f908db899f7793c31ec0e7b722ee6644f827935dd9f36d4895a19a6a698bf4a0",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:4db112e8784f6809fea3ab5e2bb27c388f131ed2cda0cd4f2e1ef0fcedc434b4",
-      "freshHash": "sha256:4db112e8784f6809fea3ab5e2bb27c388f131ed2cda0cd4f2e1ef0fcedc434b4",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:acebc975542462790dce2b57926c8700b4d6ac3ffbe251ae5399db1c78356172",
-      "freshHash": "sha256:acebc975542462790dce2b57926c8700b4d6ac3ffbe251ae5399db1c78356172",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:056cc0ec18f7596ff7dcbf930203ca715f63997d44b07b960cd4e6bd75e43cfa",
-      "freshHash": "sha256:056cc0ec18f7596ff7dcbf930203ca715f63997d44b07b960cd4e6bd75e43cfa",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -452,6 +408,191 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:d6f0ee7405785e1c3072df32b5a8facbacb207fbffb37a7982411c6b84489ae4",
+      "checklist": "sha256:4b6294afec9b97f6003f90f69b6c0d8e327eaa319a640a92865da9f133fe376c",
+      "images": {
+        "clinical": "sha256:4e586afe1898f47d525c6a64530fdd2ff28dc7ae9e2b8a6326a1f137a78d0663",
+        "consulting": "sha256:e50172b5a73f4d2cfe15a4c11c9574473e73fb4f00a061a4d9dc5c7d2ac63d28",
+        "editorial": "sha256:f908db899f7793c31ec0e7b722ee6644f827935dd9f36d4895a19a6a698bf4a0",
+        "midnight": "sha256:4db112e8784f6809fea3ab5e2bb27c388f131ed2cda0cd4f2e1ef0fcedc434b4",
+        "neutral": "sha256:acebc975542462790dce2b57926c8700b4d6ac3ffbe251ae5399db1c78356172",
+        "technical": "sha256:056cc0ec18f7596ff7dcbf930203ca715f63997d44b07b960cd4e6bd75e43cfa"
+      },
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars in this block, so the rule does not apply."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars shown, so the rule does not apply."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no bars in this block, so it does not apply."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars, so the rule does not apply."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars in this block, so it does not apply."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars shown, so the rule does not apply."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:d6f0ee7405785e1c3072df32b5a8facbacb207fbffb37a7982411c6b84489ae4",
+      "checklist": "sha256:4b6294afec9b97f6003f90f69b6c0d8e327eaa319a640a92865da9f133fe376c",
+      "images": {
+        "clinical": "sha256:4e586afe1898f47d525c6a64530fdd2ff28dc7ae9e2b8a6326a1f137a78d0663",
+        "consulting": "sha256:e50172b5a73f4d2cfe15a4c11c9574473e73fb4f00a061a4d9dc5c7d2ac63d28",
+        "editorial": "sha256:f908db899f7793c31ec0e7b722ee6644f827935dd9f36d4895a19a6a698bf4a0",
+        "midnight": "sha256:4db112e8784f6809fea3ab5e2bb27c388f131ed2cda0cd4f2e1ef0fcedc434b4",
+        "neutral": "sha256:acebc975542462790dce2b57926c8700b4d6ac3ffbe251ae5399db1c78356172",
+        "technical": "sha256:056cc0ec18f7596ff7dcbf930203ca715f63997d44b07b960cd4e6bd75e43cfa"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "conc-influence-stated": {
+            "answer": "yes",
+            "evidence": "Rings are nested market subsets (market, leasing, small fleets), not influencing levels, so the rule does not apply."
+          }
+        },
+        "consulting": {
+          "conc-influence-stated": {
+            "answer": "yes",
+            "evidence": "The rings are subsets of one market, not levels that influence each other, so no influence note is needed."
+          }
+        },
+        "editorial": {
+          "conc-influence-stated": {
+            "answer": "yes",
+            "evidence": "Rings are nested market subsets, not influencing levels, so the rule does not apply."
+          }
+        },
+        "neutral": {
+          "conc-influence-stated": {
+            "answer": "yes",
+            "evidence": "Rings are subset market layers rather than influencing levels, so the rule does not apply."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:d6f0ee7405785e1c3072df32b5a8facbacb207fbffb37a7982411c6b84489ae4",
+      "checklist": "sha256:4b6294afec9b97f6003f90f69b6c0d8e327eaa319a640a92865da9f133fe376c",
+      "images": {
+        "clinical": "sha256:4e586afe1898f47d525c6a64530fdd2ff28dc7ae9e2b8a6326a1f137a78d0663",
+        "consulting": "sha256:e50172b5a73f4d2cfe15a4c11c9574473e73fb4f00a061a4d9dc5c7d2ac63d28",
+        "editorial": "sha256:f908db899f7793c31ec0e7b722ee6644f827935dd9f36d4895a19a6a698bf4a0",
+        "midnight": "sha256:4db112e8784f6809fea3ab5e2bb27c388f131ed2cda0cd4f2e1ef0fcedc434b4",
+        "neutral": "sha256:acebc975542462790dce2b57926c8700b4d6ac3ffbe251ae5399db1c78356172",
+        "technical": "sha256:056cc0ec18f7596ff7dcbf930203ca715f63997d44b07b960cd4e6bd75e43cfa"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels use plain terms (UK van market, Fleet leasing, Small fleets, Our focus) and there is no separate exhibit text to disagree with."
+          }
+        },
+        "consulting": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain terms only (UK van market, Fleet leasing, Small fleets, Our focus); no separate exhibit text to conflict."
+          }
+        },
+        "editorial": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain wording throughout (UK van market, Fleet leasing, Small fleets, Our focus); no other exhibit text to disagree."
+          }
+        },
+        "midnight": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain terms only (UK van market, Fleet leasing, Small fleets, Our focus) and no other exhibit text."
+          }
+        },
+        "neutral": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain wording (UK van market, Fleet leasing, Small fleets, Our focus), no separate exhibit text to disagree."
+          }
+        },
+        "technical": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain terms only (UK van market, Fleet leasing, Small fleets, Our focus) with no other exhibit text to differ from."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:4e586afe1898f47d525c6a64530fdd2ff28dc7ae9e2b8a6326a1f137a78d0663",
+      "freshHash": "sha256:4e586afe1898f47d525c6a64530fdd2ff28dc7ae9e2b8a6326a1f137a78d0663",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:e50172b5a73f4d2cfe15a4c11c9574473e73fb4f00a061a4d9dc5c7d2ac63d28",
+      "freshHash": "sha256:e50172b5a73f4d2cfe15a4c11c9574473e73fb4f00a061a4d9dc5c7d2ac63d28",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:f908db899f7793c31ec0e7b722ee6644f827935dd9f36d4895a19a6a698bf4a0",
+      "freshHash": "sha256:f908db899f7793c31ec0e7b722ee6644f827935dd9f36d4895a19a6a698bf4a0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:4db112e8784f6809fea3ab5e2bb27c388f131ed2cda0cd4f2e1ef0fcedc434b4",
+      "freshHash": "sha256:4db112e8784f6809fea3ab5e2bb27c388f131ed2cda0cd4f2e1ef0fcedc434b4",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:acebc975542462790dce2b57926c8700b4d6ac3ffbe251ae5399db1c78356172",
+      "freshHash": "sha256:acebc975542462790dce2b57926c8700b4d6ac3ffbe251ae5399db1c78356172",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:056cc0ec18f7596ff7dcbf930203ca715f63997d44b07b960cd4e6bd75e43cfa",
+      "freshHash": "sha256:056cc0ec18f7596ff7dcbf930203ca715f63997d44b07b960cd4e6bd75e43cfa",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

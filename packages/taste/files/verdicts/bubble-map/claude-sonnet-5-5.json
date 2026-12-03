@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:6bec4fd894c42e2caff4c373fc0969e1518d1c2adf663dab34cd9097cf024e26",
+    "consulting": "sha256:5917d6e9d0b98a2deff5f13f164f7542a5910154c75748601b7818b46c26f6e8",
+    "editorial": "sha256:e32854fb19ef40ff3078b9d069462344196acdc2b3fbeefb6c37137ce9c025bb",
+    "midnight": "sha256:9902e47909a3d53bac6df2ecc6d6b2f2baa3f1649dc36e35734d023572ea6f55",
+    "neutral": "sha256:b989edcd7183a5b978cda5f490c17d04d2d59575b03201cd3a4a1dff5a77ef25",
+    "technical": "sha256:f468e82d15a7649bb97fc9472778e5db8d953e1d0e061b04a94833e0ad04e255"
+  },
   "answers": {
     "clinical": {
       "bubble-map-size": {
@@ -41,14 +49,6 @@
         "answer": "yes",
         "evidence": "All city labels and key text are horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Only short city names; no long category names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black city labels on white."
@@ -56,10 +56,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "Only a size-scale key is present, and cities are directly labelled; no redundant series legend."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacked marks."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -96,6 +92,18 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate-grey source lines on white read above 4.5:1."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: labels are single-word city names Glasgow, Belfast, Hull, Bristol and London."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the slide is a UK map with five light-blue circles and leader-line city callouts, with a circle size key to the right."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the key is a three-circle size scale (80, 20, 5) not a list of stacked segments."
       }
     },
     "consulting": {
@@ -115,10 +123,6 @@
         "answer": "n/a",
         "evidence": "Circles do not overlap one another."
       },
-      "bubble-map-secondary": {
-        "answer": "n/a",
-        "evidence": "Single blue hue, no second measure."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "City labels with leader lines point to their circles."
@@ -131,14 +135,6 @@
         "answer": "yes",
         "evidence": "All labels horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short city names only."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black labels on white."
@@ -146,10 +142,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "Only the necessary size key; cities labelled directly."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -186,6 +178,22 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Mid-grey source text on white is about 5.7:1."
+      },
+      "bubble-map-secondary": {
+        "answer": "n/a",
+        "evidence": "All circles share one blue fill; colour carries no second measure, only size shows parcels."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "Key is a nested-size legend 80/20/5 for bubble area; no stacked segments."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: periwinkle-blue circles on a grey UK map with callout city names, and a size legend, no bars at all."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the hub labels Glasgow, Belfast, Hull, Bristol and London are each one short place name with a leader line to its bubble."
       }
     },
     "editorial": {
@@ -201,14 +209,6 @@
         "answer": "yes",
         "evidence": "Headline is about where the largest values occur (eastern hubs)."
       },
-      "bubble-map-overlap": {
-        "answer": "n/a",
-        "evidence": "No overlapping circles."
-      },
-      "bubble-map-secondary": {
-        "answer": "n/a",
-        "evidence": "All circles terracotta; no second measure encoded."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Leader-line city labels identify each circle."
@@ -221,14 +221,6 @@
         "answer": "yes",
         "evidence": "Labels horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black labels on cream."
@@ -236,10 +228,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "Only the size scale key; cities direct-labelled."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -276,6 +264,26 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Warm grey on cream is above 4.5:1."
+      },
+      "bubble-map-secondary": {
+        "answer": "n/a",
+        "evidence": "All circles are one terracotta tint; colour does not encode a second measure."
+      },
+      "bubble-map-overlap": {
+        "answer": "n/a",
+        "evidence": "No overlapping circles: the five hub circles (Glasgow, Belfast, Hull, Bristol, London) sit well apart on the terracotta-outlined UK map, only touching region borders."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the city names Glasgow, Belfast, Hull, Bristol and London are leader-line callouts around a map, not labels beside bars."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the key 'Parcels, millions' is a nested-circle size scale of 80, 20 and 5 beside a bubble map."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: five short city labels, Glasgow to London, sit beside tan bubbles on a grey UK map, and no label is abbreviated."
       }
     },
     "midnight": {
@@ -295,10 +303,6 @@
         "answer": "n/a",
         "evidence": "Circles do not overlap each other."
       },
-      "bubble-map-secondary": {
-        "answer": "n/a",
-        "evidence": "One blue, no second measure."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "White city labels with leader lines."
@@ -311,14 +315,6 @@
         "answer": "yes",
         "evidence": "All labels horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short city names only."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White labels on dark navy, well above 4.5:1."
@@ -326,10 +322,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "Only a size key, cities direct-labelled."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -366,6 +358,22 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Light blue-grey source lines on dark navy above 4.5:1."
+      },
+      "bubble-map-secondary": {
+        "answer": "n/a",
+        "evidence": "All circles are the same blue; colour is not a second measure."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: on the dark navy map the key is a size scale of three nested circles labelled 80, 20, 5, not stack segments."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels: this dark slide is a grey UK map with five translucent blue bubbles, hub names Glasgow, Belfast, Hull, Bristol and London on leader lines, and a 80/20/5 size legend at right."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: white single-word labels Glasgow, Belfast, Hull, Bristol and London sit on the dark navy slide beside outlined bubbles."
       }
     },
     "neutral": {
@@ -381,14 +389,6 @@
         "answer": "yes",
         "evidence": "Headline is about the geographic location of large values."
       },
-      "bubble-map-overlap": {
-        "answer": "n/a",
-        "evidence": "No overlapping circles."
-      },
-      "bubble-map-secondary": {
-        "answer": "n/a",
-        "evidence": "Single blue; no second measure."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "City labels tied to circles by leader lines."
@@ -401,14 +401,6 @@
         "answer": "yes",
         "evidence": "Horizontal labels."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black labels on white."
@@ -416,10 +408,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "Only the size scale key; direct city labels."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -456,6 +444,26 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey source on white about 5.7:1."
+      },
+      "bubble-map-secondary": {
+        "answer": "n/a",
+        "evidence": "Every circle is the same periwinkle; no second measure is coloured."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The key is a size legend with 80, 20, 5 circles, not a segmented stack."
+      },
+      "bubble-map-overlap": {
+        "answer": "n/a",
+        "evidence": "No overlapping circles: the five blue hub circles over the grey UK map are separated, the nearest (Hull and London) are far apart."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: city names are leader-line callouts on a map of the UK with circles, nothing is a bar."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the five hub labels (Glasgow, Belfast, Hull, Bristol, London) are single short words beside blue bubbles on a grey UK map."
       }
     },
     "technical": {
@@ -471,14 +479,6 @@
         "answer": "yes",
         "evidence": "Headline about where large values occur (eastern hubs)."
       },
-      "bubble-map-overlap": {
-        "answer": "n/a",
-        "evidence": "Circles do not overlap."
-      },
-      "bubble-map-secondary": {
-        "answer": "n/a",
-        "evidence": "One blue hue, no second measure."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Leader-line city labels."
@@ -491,14 +491,6 @@
         "answer": "yes",
         "evidence": "Labels horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short names only."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy labels on off-white."
@@ -506,10 +498,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "Only a size key; cities direct-labelled."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -546,17 +534,244 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate source text on off-white above 4.5:1."
+      },
+      "bubble-map-overlap": {
+        "answer": "n/a",
+        "evidence": "Five hub circles (Glasgow, Belfast, Hull, Bristol, London) sit apart on the UK map; none overlap another circle."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The key is a size legend (80, 20, 5), not a stack of segments."
+      },
+      "bubble-map-secondary": {
+        "answer": "n/a",
+        "evidence": "Colour does not encode a second measure: every circle on the map is the same steel blue and only circle size shows parcels in millions."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the labels are the short city names Glasgow, Belfast, Hull, Bristol and London plus the numbers 80, 20, 5."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: this pale slide shows a light grey UK map with dark-outlined blue bubbles, city names tied by thin leader lines, and a nested-circle size key reading 80, 20, 5."
       }
     }
   },
-  "images": {
-    "clinical": "sha256:6bec4fd894c42e2caff4c373fc0969e1518d1c2adf663dab34cd9097cf024e26",
-    "consulting": "sha256:5917d6e9d0b98a2deff5f13f164f7542a5910154c75748601b7818b46c26f6e8",
-    "editorial": "sha256:e32854fb19ef40ff3078b9d069462344196acdc2b3fbeefb6c37137ce9c025bb",
-    "midnight": "sha256:9902e47909a3d53bac6df2ecc6d6b2f2baa3f1649dc36e35734d023572ea6f55",
-    "neutral": "sha256:b989edcd7183a5b978cda5f490c17d04d2d59575b03201cd3a4a1dff5a77ef25",
-    "technical": "sha256:f468e82d15a7649bb97fc9472778e5db8d953e1d0e061b04a94833e0ad04e255"
-  },
+  "history": [
+    {
+      "definition": "sha256:6e8e37b53e43ec5315260f8bb4865178989e2fd63dd0bc4b2847a766ff759365",
+      "checklist": "sha256:cd7ea448541ef8063315485690c5b4c10d80f47d7a46723fe06bcc624d8e2df8",
+      "images": {
+        "clinical": "sha256:6bec4fd894c42e2caff4c373fc0969e1518d1c2adf663dab34cd9097cf024e26",
+        "consulting": "sha256:5917d6e9d0b98a2deff5f13f164f7542a5910154c75748601b7818b46c26f6e8",
+        "editorial": "sha256:e32854fb19ef40ff3078b9d069462344196acdc2b3fbeefb6c37137ce9c025bb",
+        "midnight": "sha256:9902e47909a3d53bac6df2ecc6d6b2f2baa3f1649dc36e35734d023572ea6f55",
+        "neutral": "sha256:b989edcd7183a5b978cda5f490c17d04d2d59575b03201cd3a4a1dff5a77ef25",
+        "technical": "sha256:f468e82d15a7649bb97fc9472778e5db8d953e1d0e061b04a94833e0ad04e255"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "consulting": {
+          "bubble-map-secondary": {
+            "answer": "n/a",
+            "evidence": "Single blue hue, no second measure."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack."
+          }
+        },
+        "editorial": {
+          "bubble-map-secondary": {
+            "answer": "n/a",
+            "evidence": "All circles terracotta; no second measure encoded."
+          }
+        },
+        "midnight": {
+          "bubble-map-secondary": {
+            "answer": "n/a",
+            "evidence": "One blue, no second measure."
+          }
+        },
+        "neutral": {
+          "bubble-map-secondary": {
+            "answer": "n/a",
+            "evidence": "Single blue; no second measure."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack."
+          }
+        },
+        "technical": {
+          "bubble-map-overlap": {
+            "answer": "n/a",
+            "evidence": "Circles do not overlap."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:6e8e37b53e43ec5315260f8bb4865178989e2fd63dd0bc4b2847a766ff759365",
+      "checklist": "sha256:cd7ea448541ef8063315485690c5b4c10d80f47d7a46723fe06bcc624d8e2df8",
+      "images": {
+        "clinical": "sha256:6bec4fd894c42e2caff4c373fc0969e1518d1c2adf663dab34cd9097cf024e26",
+        "consulting": "sha256:5917d6e9d0b98a2deff5f13f164f7542a5910154c75748601b7818b46c26f6e8",
+        "editorial": "sha256:e32854fb19ef40ff3078b9d069462344196acdc2b3fbeefb6c37137ce9c025bb",
+        "midnight": "sha256:9902e47909a3d53bac6df2ecc6d6b2f2baa3f1649dc36e35734d023572ea6f55",
+        "neutral": "sha256:b989edcd7183a5b978cda5f490c17d04d2d59575b03201cd3a4a1dff5a77ef25",
+        "technical": "sha256:f468e82d15a7649bb97fc9472778e5db8d953e1d0e061b04a94833e0ad04e255"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Only short city names; no long category names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked marks."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "editorial": {
+          "bubble-map-overlap": {
+            "answer": "n/a",
+            "evidence": "No overlapping circles."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack."
+          }
+        },
+        "midnight": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack."
+          }
+        },
+        "neutral": {
+          "bubble-map-overlap": {
+            "answer": "n/a",
+            "evidence": "No overlapping circles."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "technical": {
+          "bubble-map-secondary": {
+            "answer": "n/a",
+            "evidence": "One blue hue, no second measure."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short names only."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:6e8e37b53e43ec5315260f8bb4865178989e2fd63dd0bc4b2847a766ff759365",
+      "checklist": "sha256:cd7ea448541ef8063315485690c5b4c10d80f47d7a46723fe06bcc624d8e2df8",
+      "images": {
+        "clinical": "sha256:6bec4fd894c42e2caff4c373fc0969e1518d1c2adf663dab34cd9097cf024e26",
+        "consulting": "sha256:5917d6e9d0b98a2deff5f13f164f7542a5910154c75748601b7818b46c26f6e8",
+        "editorial": "sha256:e32854fb19ef40ff3078b9d069462344196acdc2b3fbeefb6c37137ce9c025bb",
+        "midnight": "sha256:9902e47909a3d53bac6df2ecc6d6b2f2baa3f1649dc36e35734d023572ea6f55",
+        "neutral": "sha256:b989edcd7183a5b978cda5f490c17d04d2d59575b03201cd3a4a1dff5a77ef25",
+        "technical": "sha256:f468e82d15a7649bb97fc9472778e5db8d953e1d0e061b04a94833e0ad04e255"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:6e8e37b53e43ec5315260f8bb4865178989e2fd63dd0bc4b2847a766ff759365",
+      "checklist": "sha256:cd7ea448541ef8063315485690c5b4c10d80f47d7a46723fe06bcc624d8e2df8",
+      "images": {
+        "clinical": "sha256:6bec4fd894c42e2caff4c373fc0969e1518d1c2adf663dab34cd9097cf024e26",
+        "consulting": "sha256:5917d6e9d0b98a2deff5f13f164f7542a5910154c75748601b7818b46c26f6e8",
+        "editorial": "sha256:e32854fb19ef40ff3078b9d069462344196acdc2b3fbeefb6c37137ce9c025bb",
+        "midnight": "sha256:9902e47909a3d53bac6df2ecc6d6b2f2baa3f1649dc36e35734d023572ea6f55",
+        "neutral": "sha256:b989edcd7183a5b978cda5f490c17d04d2d59575b03201cd3a4a1dff5a77ef25",
+        "technical": "sha256:f468e82d15a7649bb97fc9472778e5db8d953e1d0e061b04a94833e0ad04e255"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:6e8e37b53e43ec5315260f8bb4865178989e2fd63dd0bc4b2847a766ff759365",
+      "checklist": "sha256:cd7ea448541ef8063315485690c5b4c10d80f47d7a46723fe06bcc624d8e2df8",
+      "images": {
+        "clinical": "sha256:6bec4fd894c42e2caff4c373fc0969e1518d1c2adf663dab34cd9097cf024e26",
+        "consulting": "sha256:5917d6e9d0b98a2deff5f13f164f7542a5910154c75748601b7818b46c26f6e8",
+        "editorial": "sha256:e32854fb19ef40ff3078b9d069462344196acdc2b3fbeefb6c37137ce9c025bb",
+        "midnight": "sha256:9902e47909a3d53bac6df2ecc6d6b2f2baa3f1649dc36e35734d023572ea6f55",
+        "neutral": "sha256:b989edcd7183a5b978cda5f490c17d04d2d59575b03201cd3a4a1dff5a77ef25",
+        "technical": "sha256:f468e82d15a7649bb97fc9472778e5db8d953e1d0e061b04a94833e0ad04e255"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short city names only."
+          }
+        },
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          }
+        },
+        "midnight": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short city names only."
+          }
+        }
+      }
+    }
+  ],
   "imageDiffs": {
     "clinical": {
       "judgedHash": "sha256:6bec4fd894c42e2caff4c373fc0969e1518d1c2adf663dab34cd9097cf024e26",

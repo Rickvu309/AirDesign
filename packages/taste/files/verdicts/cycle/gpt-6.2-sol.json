@@ -6,7 +6,15 @@
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:776a0adfcdbb50638d517d2e1318c8c13fdf6f1a07ea00a2dc2239e592b841a5",
+    "consulting": "sha256:4140daf83f92418ccb27c8ad84de6005a335b968cccd410f335150a7f5d0b498",
+    "editorial": "sha256:dcd9d485eb2240b93d96184fb4309b994d9d7caf8aaf6f07af7e1e77663de0ea",
+    "midnight": "sha256:cc06dd522672237bc884474af5369a2f53c6b529082f60ffa169bf05b11e425d",
+    "neutral": "sha256:bab6fb1c982878994dfedfccbe9f0cbe0f8e26b8c3920551e9c5b253720d4f86",
+    "technical": "sha256:002b6d2f2acbd0c4dce080b1b5fb558b7569c581a51b931177240b6e6659ad6f"
+  },
   "answers": {
     "clinical": {
       "cycle-closed-loop": {
@@ -25,10 +33,6 @@
         "answer": "yes",
         "evidence": "The four labels are simple present-tense subject–verb clauses."
       },
-      "cycle-colour-key": {
-        "answer": "n/a",
-        "evidence": "Only the unconnected hub differs in fill. All steps and arcs are uniform."
-      },
       "cycle-one-direction": {
         "answer": "yes",
         "evidence": "All arrows run clockwise from sellers to choice to buyers to sales."
@@ -44,6 +48,10 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark text stands out on pale grey and light blue cards."
+      },
+      "cycle-colour-key": {
+        "answer": "yes",
+        "evidence": "All four connected steps are pale gray and all arcs use the same solid blue-gray arrow. The blue center reads Growth flywheel and has no connections."
       }
     },
     "consulting": {
@@ -63,10 +71,6 @@
         "answer": "yes",
         "evidence": "Join, widens, come and rise each close a present-tense clause."
       },
-      "cycle-colour-key": {
-        "answer": "n/a",
-        "evidence": "The four light-grey steps and grey arcs have consistent styling, with a distinct title hub."
-      },
       "cycle-one-direction": {
         "answer": "yes",
         "evidence": "The top step points right, then the loop continues down and around clockwise."
@@ -82,6 +86,10 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Deep navy type contrasts with light grey and periwinkle."
+      },
+      "cycle-colour-key": {
+        "answer": "yes",
+        "evidence": "The periwinkle box names the flywheel in the center, while the four steps on the gray-arrow circuit share one gray fill."
       }
     },
     "editorial": {
@@ -101,10 +109,6 @@
         "answer": "yes",
         "evidence": "Every step is a present-tense clause about a market change."
       },
-      "cycle-colour-key": {
-        "answer": "n/a",
-        "evidence": "All ring steps are tan and all arcs brown. The peach center is the title."
-      },
       "cycle-one-direction": {
         "answer": "yes",
         "evidence": "The four arrowheads lead around the ring clockwise."
@@ -120,6 +124,10 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black names contrast against both tan and peach fills."
+      },
+      "cycle-colour-key": {
+        "answer": "yes",
+        "evidence": "Beige boxes mark each of the four connected steps and identical taupe arrowheads go clockwise around the terracotta title at the center."
       }
     },
     "midnight": {
@@ -139,10 +147,6 @@
         "answer": "yes",
         "evidence": "The four steps each use a subject followed by a present-tense verb."
       },
-      "cycle-colour-key": {
-        "answer": "n/a",
-        "evidence": "Every step is navy and every arc pale grey, with only the title hub highlighted."
-      },
       "cycle-one-direction": {
         "answer": "yes",
         "evidence": "All pale arrowheads move clockwise around the hub."
@@ -158,6 +162,10 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "White labels sit on navy or dark blue."
+      },
+      "cycle-colour-key": {
+        "answer": "yes",
+        "evidence": "The four steps share the same navy fill and slate arrows, with blue reserved for the unconnected Growth flywheel label."
       }
     },
     "neutral": {
@@ -177,10 +185,6 @@
         "answer": "yes",
         "evidence": "Each outer label is a present-tense subject–verb statement."
       },
-      "cycle-colour-key": {
-        "answer": "n/a",
-        "evidence": "The four step boxes and four solid arcs use uniform colors. Blue is confined to the hub."
-      },
       "cycle-one-direction": {
         "answer": "yes",
         "evidence": "All arrows lead clockwise around the title."
@@ -196,6 +200,10 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Charcoal text stands out against pale grey and muted blue."
+      },
+      "cycle-colour-key": {
+        "answer": "yes",
+        "evidence": "The arrows on either side of Choice widens are the same solid charcoal as the return arrows. The sequence uses matching light-gray step boxes."
       }
     },
     "technical": {
@@ -215,10 +223,6 @@
         "answer": "yes",
         "evidence": "All four names express a market change as a present-tense clause."
       },
-      "cycle-colour-key": {
-        "answer": "n/a",
-        "evidence": "All pale blue-grey steps and slate arcs are uniform, with only the non-step hub distinct."
-      },
       "cycle-one-direction": {
         "answer": "yes",
         "evidence": "The arrowheads are all arranged to read clockwise."
@@ -234,59 +238,11 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Navy text contrasts with both pale blue-grey and medium blue."
+      },
+      "cycle-colour-key": {
+        "answer": "yes",
+        "evidence": "The two-line Sales per seller rise box has the same pale blue fill as the other steps. One slate arrow treatment completes the circuit."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:776a0adfcdbb50638d517d2e1318c8c13fdf6f1a07ea00a2dc2239e592b841a5",
-    "consulting": "sha256:4140daf83f92418ccb27c8ad84de6005a335b968cccd410f335150a7f5d0b498",
-    "editorial": "sha256:dcd9d485eb2240b93d96184fb4309b994d9d7caf8aaf6f07af7e1e77663de0ea",
-    "midnight": "sha256:cc06dd522672237bc884474af5369a2f53c6b529082f60ffa169bf05b11e425d",
-    "neutral": "sha256:bab6fb1c982878994dfedfccbe9f0cbe0f8e26b8c3920551e9c5b253720d4f86",
-    "technical": "sha256:002b6d2f2acbd0c4dce080b1b5fb558b7569c581a51b931177240b6e6659ad6f"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:776a0adfcdbb50638d517d2e1318c8c13fdf6f1a07ea00a2dc2239e592b841a5",
-      "freshHash": "sha256:776a0adfcdbb50638d517d2e1318c8c13fdf6f1a07ea00a2dc2239e592b841a5",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:4140daf83f92418ccb27c8ad84de6005a335b968cccd410f335150a7f5d0b498",
-      "freshHash": "sha256:4140daf83f92418ccb27c8ad84de6005a335b968cccd410f335150a7f5d0b498",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:dcd9d485eb2240b93d96184fb4309b994d9d7caf8aaf6f07af7e1e77663de0ea",
-      "freshHash": "sha256:dcd9d485eb2240b93d96184fb4309b994d9d7caf8aaf6f07af7e1e77663de0ea",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:cc06dd522672237bc884474af5369a2f53c6b529082f60ffa169bf05b11e425d",
-      "freshHash": "sha256:cc06dd522672237bc884474af5369a2f53c6b529082f60ffa169bf05b11e425d",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:bab6fb1c982878994dfedfccbe9f0cbe0f8e26b8c3920551e9c5b253720d4f86",
-      "freshHash": "sha256:bab6fb1c982878994dfedfccbe9f0cbe0f8e26b8c3920551e9c5b253720d4f86",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:002b6d2f2acbd0c4dce080b1b5fb558b7569c581a51b931177240b6e6659ad6f",
-      "freshHash": "sha256:002b6d2f2acbd0c4dce080b1b5fb558b7569c581a51b931177240b6e6659ad6f",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -668,6 +624,101 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:df552b91604f9405f3f357b034c36546673c4f59e3bf15fc4ba526f3417fa3c0",
+      "checklist": "sha256:0c13e9f0f8bec7957b7ded0b5fe479c4fa9c9bcb02409b7eaef7feb2725c5656",
+      "images": {
+        "clinical": "sha256:776a0adfcdbb50638d517d2e1318c8c13fdf6f1a07ea00a2dc2239e592b841a5",
+        "consulting": "sha256:4140daf83f92418ccb27c8ad84de6005a335b968cccd410f335150a7f5d0b498",
+        "editorial": "sha256:dcd9d485eb2240b93d96184fb4309b994d9d7caf8aaf6f07af7e1e77663de0ea",
+        "midnight": "sha256:cc06dd522672237bc884474af5369a2f53c6b529082f60ffa169bf05b11e425d",
+        "neutral": "sha256:bab6fb1c982878994dfedfccbe9f0cbe0f8e26b8c3920551e9c5b253720d4f86",
+        "technical": "sha256:002b6d2f2acbd0c4dce080b1b5fb558b7569c581a51b931177240b6e6659ad6f"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "cycle-colour-key": {
+            "answer": "n/a",
+            "evidence": "Only the unconnected hub differs in fill. All steps and arcs are uniform."
+          }
+        },
+        "consulting": {
+          "cycle-colour-key": {
+            "answer": "n/a",
+            "evidence": "The four light-grey steps and grey arcs have consistent styling, with a distinct title hub."
+          }
+        },
+        "editorial": {
+          "cycle-colour-key": {
+            "answer": "n/a",
+            "evidence": "All ring steps are tan and all arcs brown. The peach center is the title."
+          }
+        },
+        "midnight": {
+          "cycle-colour-key": {
+            "answer": "n/a",
+            "evidence": "Every step is navy and every arc pale grey, with only the title hub highlighted."
+          }
+        },
+        "neutral": {
+          "cycle-colour-key": {
+            "answer": "n/a",
+            "evidence": "The four step boxes and four solid arcs use uniform colors. Blue is confined to the hub."
+          }
+        },
+        "technical": {
+          "cycle-colour-key": {
+            "answer": "n/a",
+            "evidence": "All pale blue-grey steps and slate arcs are uniform, with only the non-step hub distinct."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:776a0adfcdbb50638d517d2e1318c8c13fdf6f1a07ea00a2dc2239e592b841a5",
+      "freshHash": "sha256:776a0adfcdbb50638d517d2e1318c8c13fdf6f1a07ea00a2dc2239e592b841a5",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:4140daf83f92418ccb27c8ad84de6005a335b968cccd410f335150a7f5d0b498",
+      "freshHash": "sha256:4140daf83f92418ccb27c8ad84de6005a335b968cccd410f335150a7f5d0b498",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:dcd9d485eb2240b93d96184fb4309b994d9d7caf8aaf6f07af7e1e77663de0ea",
+      "freshHash": "sha256:dcd9d485eb2240b93d96184fb4309b994d9d7caf8aaf6f07af7e1e77663de0ea",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:cc06dd522672237bc884474af5369a2f53c6b529082f60ffa169bf05b11e425d",
+      "freshHash": "sha256:cc06dd522672237bc884474af5369a2f53c6b529082f60ffa169bf05b11e425d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:bab6fb1c982878994dfedfccbe9f0cbe0f8e26b8c3920551e9c5b253720d4f86",
+      "freshHash": "sha256:bab6fb1c982878994dfedfccbe9f0cbe0f8e26b8c3920551e9c5b253720d4f86",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:002b6d2f2acbd0c4dce080b1b5fb558b7569c581a51b931177240b6e6659ad6f",
+      "freshHash": "sha256:002b6d2f2acbd0c4dce080b1b5fb558b7569c581a51b931177240b6e6659ad6f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

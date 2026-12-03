@@ -1,0 +1,35 @@
+{
+  "block": "critical-path",
+  "definition": "sha256:1130abafae496d2f33686c33edc77b3d25b2f08a764799150ba36760d605cad2",
+  "checklist": "sha256:54c9136c0931b7cf5b00225a3a63262a8a406620faf4b30e7a66df7fe9bcc4fb",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:f328e0dd754076df656882911072e5f45d7bf04d6e76b3bef6928aecbc458250",
+    "midnight": "sha256:71c8617acb701a76625386fbe80a70041bbcb152cd773a7d65f556ea8076f94b",
+    "technical": "sha256:6a3dc691c4b928a2670d538b9589bc1899be38f0b65d61b4a7e6ece5d2945591"
+  },
+  "answers": {
+    "clinical": {
+      "critical-path-schedule-basis": {
+        "answer": "n/a",
+        "evidence": "No lags or differing calendars: one calendar is stated ('Working days (Mon-Fri)'), and the blue path A1 4 + B1 8 + D1 7 + F1 5 sums to the 24-day finish without gaps."
+      }
+    },
+    "midnight": {
+      "critical-path-schedule-basis": {
+        "answer": "n/a",
+        "evidence": "No lags shown: arrows join tasks end to start, the non-critical C1 Train operators (7 days) and E1 Run safety drills (4 days) branch feeds F1, and a single Mon-Fri working-day footnote applies."
+      }
+    },
+    "technical": {
+      "critical-path-schedule-basis": {
+        "answer": "n/a",
+        "evidence": "No lag annotations or second calendar: every box gives only a duration in days, and the footer 'From start - Working days (Mon-Fri)' sets one schedule basis for the 24-day finish."
+      }
+    }
+  }
+}

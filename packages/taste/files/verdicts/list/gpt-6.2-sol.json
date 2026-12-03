@@ -265,10 +265,6 @@
         "answer": "yes",
         "evidence": "The line naming the five customer frictions sits directly above their details."
       },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No bullet ends in a comma, semicolon or conjunction."
-      },
       "list-item-icon-consistency": {
         "answer": "yes",
         "evidence": "Five identical dark dots mark the five lines."
@@ -596,6 +592,35 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:f3c6771ad83c2576d5167e82c6acb9fd177729919ba69fececb12add0ccd2640",
+      "checklist": "sha256:3e3410561c39d28c7f32ada91aad322a236d5f5fca2cdd0a1d39173949820836",
+      "images": {
+        "clinical": "sha256:cdf03a00a0a7a34e829b587f4648ce5c6b3329b25aa05c072e8c55a95ff25ec0",
+        "consulting": "sha256:8bfd50658ce228aa9afcc3df5aa04452ee9d73fd7e57784d850993d2a4d44004",
+        "editorial": "sha256:e800c1877e0aba7fd5a1e7f9811bd7686679d54c67a87ebcb6975f79a50b82ff",
+        "midnight": "sha256:55bb89a103e077735f01e0fcd700563b413c9afddc42dfe0d5cffae1073ccce3",
+        "neutral": "sha256:67215ee4ab0d8ffaa0b4c8ba6cd81699fd3ae7c394c26a743ec9edfc32256dc0",
+        "technical": "sha256:3ff815b514a8d924dbd39ed0481689583a33f10d218da8f9bbe8d0c3adc4da29"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "neutral": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No bullet ends in a comma, semicolon or conjunction."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "neutral",
+          "rule": "list-item-terminators",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:b58a2635e386e3e2b2755620cdd39cf5c27e0ccc817b886f61a44f64cf386608",
+    "consulting": "sha256:a8ebe848d3fa4929e8a129e5107874eb49705202a34b25230a9afe8b668a2346",
+    "editorial": "sha256:6de49526c21efae00068077e9b89574fa8ed39592b25a0211f9f41c0aceb3d20",
+    "midnight": "sha256:832b3e30e8504cc68ef133c1c8018f0240b48b805a0f9c40762303b1f60ced08",
+    "neutral": "sha256:6de8fa60cc863d9097f47e6f58c0a4405d36ee5479b38a088963a2bc4e410426",
+    "technical": "sha256:e1c2404e3584739f15817c3513e932c2534ed96613323ed248e1abc56ed9b01a"
+  },
   "answers": {
     "clinical": {
       "hub-one-hub": {
@@ -29,10 +37,6 @@
         "answer": "yes",
         "evidence": "Six items: three on the left (Marketing, Sales, Service) and three on the right (Finance, Stores, Logistics), within 3 to 8."
       },
-      "hub-direction-explained": {
-        "answer": "yes",
-        "evidence": "The links are plain lines with no arrowheads, so there is no direction to explain."
-      },
       "hub-parallel-names": {
         "answer": "yes",
         "evidence": "Names are all single business-area nouns (Marketing, Sales, Service, Finance, Stores, Logistics) and each phrase starts with a third-person verb (Targets, Sees, Resolves, Bills, Spots, Ships)."
@@ -45,17 +49,21 @@
         "answer": "yes",
         "evidence": "Each label sits inside the box it names and each box has its own line to the hub, so it is clear which thing each label names."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No separate exhibit text on the slide; labels use plain words such as Sales, Finance and Logistics."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars on this slide, so the rule does not apply."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on light fills throughout, with the hub text dark on pale blue and the box text dark on near-white, comfortably over 4.5:1."
+      },
+      "hub-direction-explained": {
+        "answer": "n/a",
+        "evidence": "Six spoke boxes join the 'Customer data platform' circle with plain thin lines; none carries an arrowhead."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Boxes (Marketing, Sales, Service, Finance, Stores, Logistics) are text tiles around a circle, not labels beside bars."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Hub reads 'Customer data platform' with 'One record for every customer', and the six spoke tiles (Marketing, Sales, Service, Finance, Stores, Logistics) use plain wording such as 'Sees every open quote'; the same thing is never given a second term (blue circle with pale grey tiles and thin slate spokes)."
       }
     },
     "consulting": {
@@ -79,10 +87,6 @@
         "answer": "yes",
         "evidence": "Six items, three left and three right, which falls between 3 and 8."
       },
-      "hub-direction-explained": {
-        "answer": "yes",
-        "evidence": "The connecting lines have no arrowheads, so no direction needs explaining."
-      },
       "hub-parallel-names": {
         "answer": "yes",
         "evidence": "Six single-noun business-area names and six verb-led phrases (Targets, Sees, Resolves, Bills, Spots, Ships) share one grammatical form."
@@ -95,17 +99,21 @@
         "answer": "yes",
         "evidence": "Each label is inside the box it names, and each box has a line to the hub, so what each label names is clear."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "There is no separate exhibit text, and the labels are plain everyday words."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars, so the rule does not apply."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on pale fills everywhere, including the thin hub subtitle on periwinkle, clearly above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Six department tiles around a central circle; no horizontal bars."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Hub reads 'Customer data platform' with 'One record for every customer', and the six spoke tiles (Marketing, Sales, Service, Finance, Stores, Logistics) use plain wording such as 'Sees every open quote'; the same thing is never given a second term (periwinkle circle with neutral grey tiles)."
+      },
+      "hub-direction-explained": {
+        "answer": "n/a",
+        "evidence": "No arrowheads on the links: six thin grey plain lines join the large blue Customer data platform circle to Marketing, Sales, Service, Finance, Stores and Logistics boxes."
       }
     },
     "editorial": {
@@ -129,10 +137,6 @@
         "answer": "yes",
         "evidence": "Six items in two columns of three, inside the 3 to 8 range."
       },
-      "hub-direction-explained": {
-        "answer": "yes",
-        "evidence": "The brown connector lines carry no arrowheads, so there is no direction to explain."
-      },
       "hub-parallel-names": {
         "answer": "yes",
         "evidence": "All names are single business-area nouns and all phrases open with a present-tense verb (Targets, Sees, Resolves, Bills, Spots, Ships)."
@@ -145,17 +149,21 @@
         "answer": "yes",
         "evidence": "Labels sit inside the boxes they name and each box links by a line to the hub."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No exhibit text to compare against; the terms used are plain words."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars, so the rule does not apply."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on cream-beige and light terracotta fills keeps contrast well above 4.5:1."
+      },
+      "hub-direction-explained": {
+        "answer": "n/a",
+        "evidence": "Cream slide with a terracotta hub; the spoke lines end plainly at the circle with no arrowheads."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Department tiles flank the hub on both sides; they are not bars with category labels."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Hub reads 'Customer data platform' with 'One record for every customer', and the six spoke tiles (Marketing, Sales, Service, Finance, Stores, Logistics) use plain wording such as 'Sees every open quote'; the same thing is never given a second term (terracotta circle with beige tiles)."
       }
     },
     "midnight": {
@@ -179,10 +187,6 @@
         "answer": "yes",
         "evidence": "Six items, three each side, between 3 and 8."
       },
-      "hub-direction-explained": {
-        "answer": "yes",
-        "evidence": "The connecting lines have no arrowheads, so no direction is implied."
-      },
       "hub-parallel-names": {
         "answer": "yes",
         "evidence": "Single-noun business-area names and verb-led phrases (Targets, Sees, Resolves, Bills, Spots, Ships) are written in the same form."
@@ -195,17 +199,21 @@
         "answer": "yes",
         "evidence": "Each label is within its own box, which has a line to the hub, so each label clearly names its box."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No separate exhibit text; the labels are plain words."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars on the slide, so the rule does not apply."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White text on dark navy and on mid-navy fills, with the lighter subtitle still bright, well above 4.5:1."
+      },
+      "hub-direction-explained": {
+        "answer": "n/a",
+        "evidence": "Dark hub with thin pale spokes and no arrowheads at either end."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Tiles of heading plus line of text beside a circle; no bars."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Hub reads 'Customer data platform' with 'One record for every customer', and the six spoke tiles (Marketing, Sales, Service, Finance, Stores, Logistics) use plain wording such as 'Sees every open quote'; the same thing is never given a second term (navy circle with dark tiles and pale spokes)."
       }
     },
     "neutral": {
@@ -229,10 +237,6 @@
         "answer": "yes",
         "evidence": "Six items, three on each side, within 3 to 8."
       },
-      "hub-direction-explained": {
-        "answer": "yes",
-        "evidence": "The lines have no arrowheads, so there is nothing to explain."
-      },
       "hub-parallel-names": {
         "answer": "yes",
         "evidence": "All six names are single business-area nouns and all six phrases start with a third-person verb."
@@ -245,17 +249,21 @@
         "answer": "yes",
         "evidence": "Each label is in the box it names and that box is joined to the hub by its own line."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No exhibit text to conflict; the words are plain."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars, so the rule does not apply."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on very light and pale blue fills, over 4.5:1 throughout."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Three tiles left and three right of the hub; no horizontal bars with labels."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Hub reads 'Customer data platform' with 'One record for every customer', and the six spoke tiles (Marketing, Sales, Service, Finance, Stores, Logistics) use plain wording such as 'Sees every open quote'; the same thing is never given a second term (lavender circle with light tiles)."
+      },
+      "hub-direction-explained": {
+        "answer": "n/a",
+        "evidence": "No arrowheads on the links: the six spokes are bare thin grey lines ending flat at the lavender hub circle, with three grey boxes on each side."
       }
     },
     "technical": {
@@ -279,10 +287,6 @@
         "answer": "yes",
         "evidence": "Six items arranged as two columns of three, within 3 to 8."
       },
-      "hub-direction-explained": {
-        "answer": "yes",
-        "evidence": "The connectors are plain lines without arrowheads, so no direction to explain."
-      },
       "hub-parallel-names": {
         "answer": "yes",
         "evidence": "Names are all one-word business-area nouns and every phrase opens with a present-tense verb (Targets, Sees, Resolves, Bills, Spots, Ships)."
@@ -295,70 +299,22 @@
         "answer": "yes",
         "evidence": "Each label is inside the box it names and each box has a line to the hub."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No separate exhibit text; labels use plain business words."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars, so the rule does not apply."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy text on pale grey-blue and steel-blue fills stays comfortably above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Spoke tiles hold bold name and short description; no bar chart rows."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Hub reads 'Customer data platform' with 'One record for every customer', and the six spoke tiles (Marketing, Sales, Service, Finance, Stores, Logistics) use plain wording such as 'Sees every open quote'; the same thing is never given a second term (blue-grey circle with pale tiles)."
+      },
+      "hub-direction-explained": {
+        "answer": "n/a",
+        "evidence": "No arrowheads on the links: six thin navy lines run between the steel-blue hub circle and the pale function boxes, with no tips and no direction key."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:b58a2635e386e3e2b2755620cdd39cf5c27e0ccc817b886f61a44f64cf386608",
-    "consulting": "sha256:a8ebe848d3fa4929e8a129e5107874eb49705202a34b25230a9afe8b668a2346",
-    "editorial": "sha256:6de49526c21efae00068077e9b89574fa8ed39592b25a0211f9f41c0aceb3d20",
-    "midnight": "sha256:832b3e30e8504cc68ef133c1c8018f0240b48b805a0f9c40762303b1f60ced08",
-    "neutral": "sha256:6de8fa60cc863d9097f47e6f58c0a4405d36ee5479b38a088963a2bc4e410426",
-    "technical": "sha256:e1c2404e3584739f15817c3513e932c2534ed96613323ed248e1abc56ed9b01a"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:fea14e9b2dabf565999e05a33956839810cd50c6d3684ed8b5cca7b3f29fe16e",
-      "freshHash": "sha256:b58a2635e386e3e2b2755620cdd39cf5c27e0ccc817b886f61a44f64cf386608",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 8
-    },
-    "consulting": {
-      "judgedHash": "sha256:5c739164d52fd89a6091ccca0c18ee9fbde61bc1fa3c3e2e85611e4d9114c5db",
-      "freshHash": "sha256:a8ebe848d3fa4929e8a129e5107874eb49705202a34b25230a9afe8b668a2346",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 8
-    },
-    "editorial": {
-      "judgedHash": "sha256:907340e0e86444a900698700e2763ae2a7d841623a71841508c1b0a5e2e3b0c7",
-      "freshHash": "sha256:6de49526c21efae00068077e9b89574fa8ed39592b25a0211f9f41c0aceb3d20",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
-    },
-    "midnight": {
-      "judgedHash": "sha256:81bb9f7eee546d2333d2a011c3131284585439e21bcaf6aa041321b0223d9481",
-      "freshHash": "sha256:832b3e30e8504cc68ef133c1c8018f0240b48b805a0f9c40762303b1f60ced08",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
-    },
-    "neutral": {
-      "judgedHash": "sha256:9825fcce4f8fbf1e4f426808e81e98e557c3d3b4a84c2880aa091e9fe005eed0",
-      "freshHash": "sha256:6de8fa60cc863d9097f47e6f58c0a4405d36ee5479b38a088963a2bc4e410426",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
-    },
-    "technical": {
-      "judgedHash": "sha256:1c94a734895798d8719cffcece3fe6cb4dc89e66254a2c1880baba0b9221a38f",
-      "freshHash": "sha256:e1c2404e3584739f15817c3513e932c2534ed96613323ed248e1abc56ed9b01a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
     }
   },
   "history": [
@@ -644,6 +600,197 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:983f9cc2c748ac341ed6faced39112ab17f72da87eded3b7d7c120c6e26f6e30",
+      "checklist": "sha256:6ccddb992f6bddc080d26bd4e00643d2cd8dde6248865d157ab93fb3050ce384",
+      "images": {
+        "clinical": "sha256:b58a2635e386e3e2b2755620cdd39cf5c27e0ccc817b886f61a44f64cf386608",
+        "consulting": "sha256:a8ebe848d3fa4929e8a129e5107874eb49705202a34b25230a9afe8b668a2346",
+        "editorial": "sha256:6de49526c21efae00068077e9b89574fa8ed39592b25a0211f9f41c0aceb3d20",
+        "midnight": "sha256:832b3e30e8504cc68ef133c1c8018f0240b48b805a0f9c40762303b1f60ced08",
+        "neutral": "sha256:6de8fa60cc863d9097f47e6f58c0a4405d36ee5479b38a088963a2bc4e410426",
+        "technical": "sha256:e1c2404e3584739f15817c3513e932c2534ed96613323ed248e1abc56ed9b01a"
+      },
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "hub-direction-explained": {
+            "answer": "yes",
+            "evidence": "The links are plain lines with no arrowheads, so there is no direction to explain."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars on this slide, so the rule does not apply."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars, so the rule does not apply."
+          }
+        },
+        "editorial": {
+          "hub-direction-explained": {
+            "answer": "yes",
+            "evidence": "The brown connector lines carry no arrowheads, so there is no direction to explain."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars, so the rule does not apply."
+          }
+        },
+        "midnight": {
+          "hub-direction-explained": {
+            "answer": "yes",
+            "evidence": "The connecting lines have no arrowheads, so no direction is implied."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars on the slide, so the rule does not apply."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars, so the rule does not apply."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars, so the rule does not apply."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:983f9cc2c748ac341ed6faced39112ab17f72da87eded3b7d7c120c6e26f6e30",
+      "checklist": "sha256:6ccddb992f6bddc080d26bd4e00643d2cd8dde6248865d157ab93fb3050ce384",
+      "images": {
+        "clinical": "sha256:b58a2635e386e3e2b2755620cdd39cf5c27e0ccc817b886f61a44f64cf386608",
+        "consulting": "sha256:a8ebe848d3fa4929e8a129e5107874eb49705202a34b25230a9afe8b668a2346",
+        "editorial": "sha256:6de49526c21efae00068077e9b89574fa8ed39592b25a0211f9f41c0aceb3d20",
+        "midnight": "sha256:832b3e30e8504cc68ef133c1c8018f0240b48b805a0f9c40762303b1f60ced08",
+        "neutral": "sha256:6de8fa60cc863d9097f47e6f58c0a4405d36ee5479b38a088963a2bc4e410426",
+        "technical": "sha256:e1c2404e3584739f15817c3513e932c2534ed96613323ed248e1abc56ed9b01a"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "No separate exhibit text on the slide; labels use plain words such as Sales, Finance and Logistics."
+          }
+        },
+        "consulting": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "There is no separate exhibit text, and the labels are plain everyday words."
+          }
+        },
+        "editorial": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "No exhibit text to compare against; the terms used are plain words."
+          }
+        },
+        "midnight": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "No separate exhibit text; the labels are plain words."
+          }
+        },
+        "neutral": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "No exhibit text to conflict; the words are plain."
+          }
+        },
+        "technical": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "No separate exhibit text; labels use plain business words."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:983f9cc2c748ac341ed6faced39112ab17f72da87eded3b7d7c120c6e26f6e30",
+      "checklist": "sha256:6ccddb992f6bddc080d26bd4e00643d2cd8dde6248865d157ab93fb3050ce384",
+      "images": {
+        "clinical": "sha256:b58a2635e386e3e2b2755620cdd39cf5c27e0ccc817b886f61a44f64cf386608",
+        "consulting": "sha256:a8ebe848d3fa4929e8a129e5107874eb49705202a34b25230a9afe8b668a2346",
+        "editorial": "sha256:6de49526c21efae00068077e9b89574fa8ed39592b25a0211f9f41c0aceb3d20",
+        "midnight": "sha256:832b3e30e8504cc68ef133c1c8018f0240b48b805a0f9c40762303b1f60ced08",
+        "neutral": "sha256:6de8fa60cc863d9097f47e6f58c0a4405d36ee5479b38a088963a2bc4e410426",
+        "technical": "sha256:e1c2404e3584739f15817c3513e932c2534ed96613323ed248e1abc56ed9b01a"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "hub-direction-explained": {
+            "answer": "yes",
+            "evidence": "The connecting lines have no arrowheads, so no direction needs explaining."
+          }
+        },
+        "neutral": {
+          "hub-direction-explained": {
+            "answer": "yes",
+            "evidence": "The lines have no arrowheads, so there is nothing to explain."
+          }
+        },
+        "technical": {
+          "hub-direction-explained": {
+            "answer": "yes",
+            "evidence": "The connectors are plain lines without arrowheads, so no direction to explain."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:fea14e9b2dabf565999e05a33956839810cd50c6d3684ed8b5cca7b3f29fe16e",
+      "freshHash": "sha256:b58a2635e386e3e2b2755620cdd39cf5c27e0ccc817b886f61a44f64cf386608",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    },
+    "consulting": {
+      "judgedHash": "sha256:5c739164d52fd89a6091ccca0c18ee9fbde61bc1fa3c3e2e85611e4d9114c5db",
+      "freshHash": "sha256:a8ebe848d3fa4929e8a129e5107874eb49705202a34b25230a9afe8b668a2346",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    },
+    "editorial": {
+      "judgedHash": "sha256:907340e0e86444a900698700e2763ae2a7d841623a71841508c1b0a5e2e3b0c7",
+      "freshHash": "sha256:6de49526c21efae00068077e9b89574fa8ed39592b25a0211f9f41c0aceb3d20",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "midnight": {
+      "judgedHash": "sha256:81bb9f7eee546d2333d2a011c3131284585439e21bcaf6aa041321b0223d9481",
+      "freshHash": "sha256:832b3e30e8504cc68ef133c1c8018f0240b48b805a0f9c40762303b1f60ced08",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "neutral": {
+      "judgedHash": "sha256:9825fcce4f8fbf1e4f426808e81e98e557c3d3b4a84c2880aa091e9fe005eed0",
+      "freshHash": "sha256:6de8fa60cc863d9097f47e6f58c0a4405d36ee5479b38a088963a2bc4e410426",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "technical": {
+      "judgedHash": "sha256:1c94a734895798d8719cffcece3fe6cb4dc89e66254a2c1880baba0b9221a38f",
+      "freshHash": "sha256:e1c2404e3584739f15817c3513e932c2534ed96613323ed248e1abc56ed9b01a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    }
+  }
 }

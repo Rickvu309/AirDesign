@@ -1,0 +1,21 @@
+{
+  "block": "phases",
+  "definition": "sha256:a9063ac462bb4e21e63bb7bb5bb054ae8a8c3461ebb733c850752126830bdc1c",
+  "checklist": "sha256:6a18d9c4f065d1f5e65747e759d2210564582e26c8f16914a583adc61f20fa58",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:16ed4f1967a2041cd8fb46880fb67e803baa21aac3e573ea1e87104595d5a94c"
+  },
+  "answers": {
+    "clinical": {
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Under each chevron banner, the three sub-items use plain numerals (1., 2., 3.) rather than icons."
+      }
+    }
+  }
+}

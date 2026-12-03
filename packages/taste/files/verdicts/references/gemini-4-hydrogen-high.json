@@ -1,0 +1,133 @@
+{
+  "block": "references",
+  "definition": "sha256:7693f489de39d8b1f176a880fa2dfdd721884c2cf3f5cca39d632b6df13ae304",
+  "checklist": "sha256:532fba9fb29dfeabd2063f3bdd60dc3aa946209334ca0a60d9cd6bdffe0289e9",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:e403efcf0dc7c35945022548f04f3eaaffc18070dff93df0eea7ed851bd9d499",
+    "consulting": "sha256:3b38f0ab48cd0f70c5ea630ae34a279f24640b7c0c627fbf0f8ad3afa499a523",
+    "editorial": "sha256:d0b4632415257a89b67c9204711da4c80f94b0768f756cae93cc25a9e61a1a9d",
+    "midnight": "sha256:9324f0aec3314322ba637e9ad3d4ea41509c758ad422ce010ecac861d8186b56",
+    "neutral": "sha256:696c0c57d19b1b1c354270b49e04fd270723c4f70160b96186095acbe6be21d0",
+    "technical": "sha256:cf702212faaf35a4e8a0fcc481bce383e11af4231361f085a72d4619cd17ddf1"
+  },
+  "answers": {
+    "clinical": {
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "Condition absent (bullet items): the white slide renders seven numbered references (1.-7.) rather than a bulleted list."
+      },
+      "label-plain-terms": {
+        "answer": "no",
+        "evidence": "The white slide displays only 'References' and seven numbered citations in sans-serif, with no label or accompanying exhibit."
+      },
+      "list-item-unordered": {
+        "answer": "no",
+        "evidence": "The seven citations on the white slide are not ordered alphabetically, chronologically, or by on-slide citation, yet they use numbers 1.-7. instead of bullets."
+      }
+    },
+    "consulting": {
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "Condition absent (bullet items): the consulting white slide uses numbered entries 1.-7. for the seven citations, with no bullet items."
+      },
+      "label-plain-terms": {
+        "answer": "no",
+        "evidence": "The slide shows only a 'References' heading and seven numbered bibliographic entries on white, with no label or accompanying exhibit."
+      },
+      "list-item-unordered": {
+        "answer": "no",
+        "evidence": "The seven references are neither alphabetical nor chronological and have no inline citations on the slide to impose an order, yet they use numbers 1.-7. rather than bullets."
+      }
+    },
+    "editorial": {
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "Condition absent (bullet items): the cream slide presents a numbered 1.-7. reference list rather than bullet items."
+      },
+      "label-plain-terms": {
+        "answer": "no",
+        "evidence": "The cream slide contains only a 'References' title and seven bibliographic entries, with no label or accompanying exhibit text."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Condition absent (category labels beside horizontal bars): the cream slide shows a numbered text list of seven citations, with no horizontal bars."
+      },
+      "list-item-unordered": {
+        "answer": "no",
+        "evidence": "On the cream slide, the seven bibliographic entries appear in no alphabetical, chronological, or on-slide citation order, yet they are numbered 1.-7. instead of bulleted."
+      }
+    },
+    "midnight": {
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "Condition absent (bullet items): on the dark navy slide, the seven citations use muted numerals 1.-7. instead of bullets."
+      },
+      "label-plain-terms": {
+        "answer": "no",
+        "evidence": "The dark navy slide displays only white text for 'References' and seven citations, with no label or accompanying exhibit."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Condition absent (category labels beside horizontal bars): the dark navy slide shows a numbered seven-item reference list, with no horizontal bars."
+      },
+      "list-item-unordered": {
+        "answer": "no",
+        "evidence": "On the dark navy slide, the seven citations show no alphabetical, chronological, or on-slide citation order, yet use muted numbers 1.-7. rather than bullets."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Condition absent (icons on list items): the seven entries on the dark navy slide are preceded only by plain numerals 1.-7., with no icons."
+      }
+    },
+    "neutral": {
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "Condition absent (bullet items): the neutral white slide lists seven citations numbered 1.-7., with no bulleted items."
+      },
+      "label-plain-terms": {
+        "answer": "no",
+        "evidence": "The white slide shows only a 'References' heading and seven numbered citations, lacking any label or accompanying exhibit."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Condition absent (category labels beside horizontal bars): the white slide shows a seven-item numbered bibliography, with no horizontal bars."
+      }
+    },
+    "technical": {
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "Condition absent (bullet items): on the cool off-white slide, the seven references are numbered 1.-7. with no bullet items."
+      },
+      "label-plain-terms": {
+        "answer": "no",
+        "evidence": "The cool off-white slide contains only a 'References' heading and seven numbered citations, with no label or accompanying exhibit."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Condition absent (category labels beside horizontal bars): the cool off-white slide displays a numbered bibliography list and no horizontal bars."
+      },
+      "list-item-unordered": {
+        "answer": "no",
+        "evidence": "On the off-white slide, the seven references lack alphabetical, chronological, or on-slide citation ordering, yet use numerals 1.-7. instead of bullets."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Condition absent (icons on list items): the seven references on the off-white slide use plain slate-grey numerals 1.-7. with no icons."
+      }
+    }
+  },
+  "imageDiffs": {
+    "technical": {
+      "judgedHash": "sha256:7cc11cca7e80bf5c9e989a60ad4b4ed712d867cb5cf5511eafa81af9fff5ac7a",
+      "freshHash": "sha256:cf702212faaf35a4e8a0fcc481bce383e11af4231361f085a72d4619cd17ddf1",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    }
+  }
+}

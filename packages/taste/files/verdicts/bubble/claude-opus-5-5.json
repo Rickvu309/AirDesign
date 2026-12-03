@@ -1,0 +1,50 @@
+{
+  "block": "bubble",
+  "definition": "sha256:231cdaa9710c00374542cd4af092930fe258fc1c0dc5e8f7bc83c9cdccd836c6",
+  "checklist": "sha256:6ac385b5c5d9e3a48e6ec0b3de215ca85056e202c0c5870f6ea9af6a1f654196",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "consulting": "sha256:e9eedc34e86de0149c96c9897259b5c7b4d463fca8cf5fb94698167e7bd8ab30",
+    "technical": "sha256:5250f0754b2499275b241492389468abbbe54a79680167191b09fedae314f1af",
+    "editorial": "sha256:0fd516f5c67f6996d3106ca3260dbe654497937b0d7387f5c2b25747d96ecf82",
+    "clinical": "sha256:b338963d10dc3a4a1d5843f60eb29c5afc272cd312bf0de4472653661bb41c09"
+  },
+  "answers": {
+    "clinical": {
+      "bubble-colour-groups": {
+        "answer": "n/a",
+        "evidence": "Colour encodes no fourth measure: blue only highlights Devices 380 and Cloud 420 named in the title; the rest are grey and there is no colour key."
+      }
+    },
+    "consulting": {
+      "bubble-overlap-visible": {
+        "answer": "n/a",
+        "evidence": "No overlapping bubbles: ten bubbles stand apart, blue Devices near (2,9) and Cloud near (14,22) well clear of the grey ones."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a key: this is a bubble scatter with a size note 'Bubble area shows revenue, $M' and direct labels Devices 380 and Cloud 420."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: only two short labels appear, 'Devices 380' and 'Cloud 420'."
+      }
+    },
+    "editorial": {
+      "bubble-overlap-visible": {
+        "answer": "n/a",
+        "evidence": "No overlapping bubbles: rust Devices and Cloud and the eight warm grey bubbles each have clear cream space around them."
+      }
+    },
+    "technical": {
+      "bubble-colour-groups": {
+        "answer": "n/a",
+        "evidence": "Colour encodes no fourth measure: navy marks only the two labelled lines Devices and Cloud while the other eight bubbles are grey; size is revenue per the top-right note."
+      }
+    }
+  }
+}

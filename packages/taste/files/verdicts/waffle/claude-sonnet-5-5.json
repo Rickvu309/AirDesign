@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:ad8aae8fc6afc76cf55622903e2005ef60d22632900da108ce4c49fdce63be12",
+    "consulting": "sha256:4efce82b8ae13fda8fce976f08fad65367e563e123433c84125914decbceb138",
+    "editorial": "sha256:605ed85a475493cfd66f573772d3978f948f08cad8c782fffba30df7e4115b45",
+    "midnight": "sha256:cb76cb1fdca824ddd6383c994ddb2666ca42e610b11135011c418dc5f239bd19",
+    "neutral": "sha256:d4e4ac7f49adffe25547fd43739a47d0118ea8e5004453d6a9e780d80cda8eb0",
+    "technical": "sha256:921ad3dd29ce7c62b847db3cc873b8ca976f77996869ab730ad50378c83e63cb"
+  },
   "answers": {
     "clinical": {
       "waf-one-share": {
@@ -57,14 +65,6 @@
         "answer": "yes",
         "evidence": "All labels horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels on white."
@@ -84,6 +84,14 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title and slate subtitle on white."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Three cobalt-filled 10x10 grids are captioned with the short names Cities, Towns and Rural areas under 72%, 58% and 31%, all complete."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Three 10x10 square-grid waffles (72%, 58%, 31%) with captions below; no horizontal bars."
       }
     },
     "consulting": {
@@ -135,14 +143,6 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels on white."
@@ -162,6 +162,14 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title, grey subtitle on white."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The bright-blue grids carry the labels Cities, Towns and Rural areas with serif percentages above, none shortened or clipped."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: three 10x10 blue waffle grids (72% Cities, 58% Towns, 31% Rural areas) with each label placed left-aligned under its own grid."
       }
     },
     "editorial": {
@@ -213,14 +221,6 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels on cream."
@@ -240,6 +240,14 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title, brown-grey subtitle on cream."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "On cream, the rust-filled grids are labelled Cities, Towns and Rural areas in full under serif 72%, 58% and 31%."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Rust-filled waffle grids for Cities, Towns and Rural areas with captions underneath; no horizontal bars."
       }
     },
     "midnight": {
@@ -291,14 +299,6 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White labels on dark navy."
@@ -318,6 +318,14 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "White title and light grey-blue subtitle on dark navy."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "On navy, the light-blue grids are captioned Cities, Towns and Rural areas in white, whole words."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark slide with light-blue waffle grids and captions below; no horizontal bars."
       }
     },
     "neutral": {
@@ -369,14 +377,6 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels on white."
@@ -396,6 +396,14 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title, grey subtitle on white."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The mid-blue grids have the short captions Cities, Towns and Rural areas beneath wide-set percentages, all unclipped."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Blue waffle squares in three grids with percent labels below; no horizontal bars."
       }
     },
     "technical": {
@@ -447,14 +455,6 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels on near-white."
@@ -474,59 +474,15 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Navy title and slate subtitle on near-white."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "On pale lavender, the navy grids are labelled Cities, Towns and Rural areas, short and complete."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Navy waffle grids with labels beneath each; no horizontal bars."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:ad8aae8fc6afc76cf55622903e2005ef60d22632900da108ce4c49fdce63be12",
-    "consulting": "sha256:4efce82b8ae13fda8fce976f08fad65367e563e123433c84125914decbceb138",
-    "editorial": "sha256:605ed85a475493cfd66f573772d3978f948f08cad8c782fffba30df7e4115b45",
-    "midnight": "sha256:cb76cb1fdca824ddd6383c994ddb2666ca42e610b11135011c418dc5f239bd19",
-    "neutral": "sha256:d4e4ac7f49adffe25547fd43739a47d0118ea8e5004453d6a9e780d80cda8eb0",
-    "technical": "sha256:921ad3dd29ce7c62b847db3cc873b8ca976f77996869ab730ad50378c83e63cb"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:ad8aae8fc6afc76cf55622903e2005ef60d22632900da108ce4c49fdce63be12",
-      "freshHash": "sha256:ad8aae8fc6afc76cf55622903e2005ef60d22632900da108ce4c49fdce63be12",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:4efce82b8ae13fda8fce976f08fad65367e563e123433c84125914decbceb138",
-      "freshHash": "sha256:4efce82b8ae13fda8fce976f08fad65367e563e123433c84125914decbceb138",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:605ed85a475493cfd66f573772d3978f948f08cad8c782fffba30df7e4115b45",
-      "freshHash": "sha256:605ed85a475493cfd66f573772d3978f948f08cad8c782fffba30df7e4115b45",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:cb76cb1fdca824ddd6383c994ddb2666ca42e610b11135011c418dc5f239bd19",
-      "freshHash": "sha256:cb76cb1fdca824ddd6383c994ddb2666ca42e610b11135011c418dc5f239bd19",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:d4e4ac7f49adffe25547fd43739a47d0118ea8e5004453d6a9e780d80cda8eb0",
-      "freshHash": "sha256:d4e4ac7f49adffe25547fd43739a47d0118ea8e5004453d6a9e780d80cda8eb0",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:921ad3dd29ce7c62b847db3cc873b8ca976f77996869ab730ad50378c83e63cb",
-      "freshHash": "sha256:921ad3dd29ce7c62b847db3cc873b8ca976f77996869ab730ad50378c83e63cb",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -836,6 +792,167 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:5dd7c69049f40e917b7df445e27bb6ef0da3daa767130a400953467aa6892cf2",
+      "checklist": "sha256:d105f7d079d132d3df18ca274a12ce151a25add69d2eca18193e5c68e4801e3f",
+      "images": {
+        "clinical": "sha256:ad8aae8fc6afc76cf55622903e2005ef60d22632900da108ce4c49fdce63be12",
+        "consulting": "sha256:4efce82b8ae13fda8fce976f08fad65367e563e123433c84125914decbceb138",
+        "editorial": "sha256:605ed85a475493cfd66f573772d3978f948f08cad8c782fffba30df7e4115b45",
+        "midnight": "sha256:cb76cb1fdca824ddd6383c994ddb2666ca42e610b11135011c418dc5f239bd19",
+        "neutral": "sha256:d4e4ac7f49adffe25547fd43739a47d0118ea8e5004453d6a9e780d80cda8eb0",
+        "technical": "sha256:921ad3dd29ce7c62b847db3cc873b8ca976f77996869ab730ad50378c83e63cb"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short names."
+          }
+        },
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short names."
+          }
+        },
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short names."
+          }
+        },
+        "midnight": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short names."
+          }
+        },
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short names."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short names."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:5dd7c69049f40e917b7df445e27bb6ef0da3daa767130a400953467aa6892cf2",
+      "checklist": "sha256:d105f7d079d132d3df18ca274a12ce151a25add69d2eca18193e5c68e4801e3f",
+      "images": {
+        "clinical": "sha256:ad8aae8fc6afc76cf55622903e2005ef60d22632900da108ce4c49fdce63be12",
+        "consulting": "sha256:4efce82b8ae13fda8fce976f08fad65367e563e123433c84125914decbceb138",
+        "editorial": "sha256:605ed85a475493cfd66f573772d3978f948f08cad8c782fffba30df7e4115b45",
+        "midnight": "sha256:cb76cb1fdca824ddd6383c994ddb2666ca42e610b11135011c418dc5f239bd19",
+        "neutral": "sha256:d4e4ac7f49adffe25547fd43739a47d0118ea8e5004453d6a9e780d80cda8eb0",
+        "technical": "sha256:921ad3dd29ce7c62b847db3cc873b8ca976f77996869ab730ad50378c83e63cb"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:5dd7c69049f40e917b7df445e27bb6ef0da3daa767130a400953467aa6892cf2",
+      "checklist": "sha256:d105f7d079d132d3df18ca274a12ce151a25add69d2eca18193e5c68e4801e3f",
+      "images": {
+        "clinical": "sha256:ad8aae8fc6afc76cf55622903e2005ef60d22632900da108ce4c49fdce63be12",
+        "consulting": "sha256:4efce82b8ae13fda8fce976f08fad65367e563e123433c84125914decbceb138",
+        "editorial": "sha256:605ed85a475493cfd66f573772d3978f948f08cad8c782fffba30df7e4115b45",
+        "midnight": "sha256:cb76cb1fdca824ddd6383c994ddb2666ca42e610b11135011c418dc5f239bd19",
+        "neutral": "sha256:d4e4ac7f49adffe25547fd43739a47d0118ea8e5004453d6a9e780d80cda8eb0",
+        "technical": "sha256:921ad3dd29ce7c62b847db3cc873b8ca976f77996869ab730ad50378c83e63cb"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:ad8aae8fc6afc76cf55622903e2005ef60d22632900da108ce4c49fdce63be12",
+      "freshHash": "sha256:ad8aae8fc6afc76cf55622903e2005ef60d22632900da108ce4c49fdce63be12",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:4efce82b8ae13fda8fce976f08fad65367e563e123433c84125914decbceb138",
+      "freshHash": "sha256:4efce82b8ae13fda8fce976f08fad65367e563e123433c84125914decbceb138",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:605ed85a475493cfd66f573772d3978f948f08cad8c782fffba30df7e4115b45",
+      "freshHash": "sha256:605ed85a475493cfd66f573772d3978f948f08cad8c782fffba30df7e4115b45",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:cb76cb1fdca824ddd6383c994ddb2666ca42e610b11135011c418dc5f239bd19",
+      "freshHash": "sha256:cb76cb1fdca824ddd6383c994ddb2666ca42e610b11135011c418dc5f239bd19",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:d4e4ac7f49adffe25547fd43739a47d0118ea8e5004453d6a9e780d80cda8eb0",
+      "freshHash": "sha256:d4e4ac7f49adffe25547fd43739a47d0118ea8e5004453d6a9e780d80cda8eb0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:921ad3dd29ce7c62b847db3cc873b8ca976f77996869ab730ad50378c83e63cb",
+      "freshHash": "sha256:921ad3dd29ce7c62b847db3cc873b8ca976f77996869ab730ad50378c83e63cb",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

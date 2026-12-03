@@ -49,10 +49,6 @@
         "answer": "yes",
         "evidence": "Axis ticks, the axis caption, curve names and risk row labels all read left to right."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Standard therapy and Test therapy are short enough to fit in full."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The group names label curves and risk rows, with no horizontal bars."
@@ -103,10 +99,6 @@
         "answer": "yes",
         "evidence": "The upper guide reads 100% and the baseline reads 0%, with quarter-scale ticks between."
       },
-      "survival-curve-uncertainty": {
-        "answer": "n/a",
-        "evidence": "There are no interval bars or shaded bands around the two curves."
-      },
       "survival-curve-group-identity": {
         "answer": "yes",
         "evidence": "The solid and dashed curves end beside the same therapy names used at the left of the risk table."
@@ -130,14 +122,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "The therapy labels, tick labels and time-axis title are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The two therapy names are brief and both fit on one line."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The data are curves and the list below them is a risk table."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -213,10 +197,6 @@
         "answer": "yes",
         "evidence": "Both endpoint names, the time caption and the risk table read horizontally."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Both treatment categories fit with their full two-word names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The categories belong to survival curves and a count table with no bars."
@@ -267,10 +247,6 @@
         "answer": "yes",
         "evidence": "The dark chart includes both the 100% top tick and the 0% bottom tick."
       },
-      "survival-curve-uncertainty": {
-        "answer": "n/a",
-        "evidence": "Neither the blue nor the white curve carries interval bars or surrounding bands."
-      },
       "survival-curve-group-identity": {
         "answer": "yes",
         "evidence": "Endpoint names connect the solid blue and dashed white curves to the matching named rows."
@@ -294,10 +270,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "The day labels, percentages, curve names and table text are level."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Both therapy labels fit on one line without shortening."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -377,14 +349,6 @@
         "answer": "yes",
         "evidence": "All visible label text, including the percentage ticks, runs horizontally."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Neither therapy category has a long name that needs shortening."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no bars alongside the two risk-table row names."
-      },
       "label-new-abbreviations": {
         "answer": "yes",
         "evidence": "The technical chart writes both treatment names and the time caption in full."
@@ -431,10 +395,6 @@
         "answer": "yes",
         "evidence": "Vertical labels span 100%, 75%, 50%, 25% and 0%."
       },
-      "survival-curve-uncertainty": {
-        "answer": "n/a",
-        "evidence": "No bands or interval bars accompany either estimate."
-      },
       "survival-curve-group-identity": {
         "answer": "yes",
         "evidence": "The solid and dashed endpoints use full names that also label the corresponding risk rows."
@@ -458,10 +418,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "The labels on the axes, curves and risk rows all run left to right."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The treatment names are compact even when written in full."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -552,5 +508,171 @@
       "percentOverDelta": 0,
       "maxChannelDelta": 0
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:57c8c056d0f48fd12679a499fe820d740a0e8e4c9de79353231e41571d1128ea",
+      "checklist": "sha256:a2f94b902415946f4b7c289f2d99dd0ba9bd06a137201df7a8097d55abddba79",
+      "images": {
+        "clinical": "sha256:e1f0a544b9826954e272cbf6e1832d22fb77d638958d2e7dee7cc9d610dcbe8b",
+        "consulting": "sha256:9154050f9129c26d73fe377030d27adde898b00e964b9fc0f82c0927b6d17ca1",
+        "editorial": "sha256:ba67e659fff7b4b499bd74aa4e24e43f8ed2a0fd4d7f003ddf7ad27c8f3f5a58",
+        "midnight": "sha256:595c44e3c2fb478d4e97de16bb69ccdf91548ca5e5b18b5bfa8e62d8105f1831",
+        "neutral": "sha256:692e2cd5d88c020834a2b5a018950864e025a6d3d98e1eb544f1c2c7e4447ba4",
+        "technical": "sha256:1f9f3fa1d097418fa2d9b50fa4163638f824adc8503d19bb383b8227521c0423"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Standard therapy and Test therapy are short enough to fit in full."
+          }
+        },
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The two therapy names are brief and both fit on one line."
+          }
+        },
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Both treatment categories fit with their full two-word names."
+          }
+        },
+        "midnight": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Both therapy labels fit on one line without shortening."
+          }
+        },
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Neither therapy category has a long name that needs shortening."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The treatment names are compact even when written in full."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:57c8c056d0f48fd12679a499fe820d740a0e8e4c9de79353231e41571d1128ea",
+      "checklist": "sha256:a2f94b902415946f4b7c289f2d99dd0ba9bd06a137201df7a8097d55abddba79",
+      "images": {
+        "clinical": "sha256:e1f0a544b9826954e272cbf6e1832d22fb77d638958d2e7dee7cc9d610dcbe8b",
+        "consulting": "sha256:9154050f9129c26d73fe377030d27adde898b00e964b9fc0f82c0927b6d17ca1",
+        "editorial": "sha256:ba67e659fff7b4b499bd74aa4e24e43f8ed2a0fd4d7f003ddf7ad27c8f3f5a58",
+        "midnight": "sha256:595c44e3c2fb478d4e97de16bb69ccdf91548ca5e5b18b5bfa8e62d8105f1831",
+        "neutral": "sha256:692e2cd5d88c020834a2b5a018950864e025a6d3d98e1eb544f1c2c7e4447ba4",
+        "technical": "sha256:1f9f3fa1d097418fa2d9b50fa4163638f824adc8503d19bb383b8227521c0423"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "survival-curve-uncertainty": {
+            "answer": "n/a",
+            "evidence": "There are no interval bars or shaded bands around the two curves."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The data are curves and the list below them is a risk table."
+          }
+        },
+        "midnight": {
+          "survival-curve-uncertainty": {
+            "answer": "n/a",
+            "evidence": "Neither the blue nor the white curve carries interval bars or surrounding bands."
+          }
+        },
+        "technical": {
+          "survival-curve-uncertainty": {
+            "answer": "n/a",
+            "evidence": "No bands or interval bars accompany either estimate."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no bars alongside the two risk-table row names."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "survival-curve-uncertainty",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "survival-curve-uncertainty",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "survival-curve-uncertainty",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    }
+  ]
 }

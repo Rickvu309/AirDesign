@@ -6,7 +6,15 @@
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:c4b59889fac8f9ba57954963e29a1f1f0d1914dee1af0f0343130a69a53ae369",
+    "consulting": "sha256:c08c0d60e398c0e46f84c9be2fc332807ed0d4e1143200bb3f10709a8172ea08",
+    "editorial": "sha256:979e59c3c32b830b4741b5d2d27940cc34fb70e15e1f5372417d6a7234c9ade5",
+    "midnight": "sha256:0ffd4b8c85afaf127cf59a0ac44a138036dc8a77bef79b44db1a3a8b145ffff5",
+    "neutral": "sha256:b1622914af3e25cd244d8ddc5695d74f0d2c2bebbabd7a5798aeb4d171a5a13e",
+    "technical": "sha256:38d3ac926ce617a76c8c212dc439c0ee8f773e599af9be68cc30a2e2ea70d47a"
+  },
   "answers": {
     "clinical": {
       "bench-reference-drawn": {
@@ -37,10 +45,6 @@
         "answer": "yes",
         "evidence": "Only the title's North East has blue bars and bold row text, while the other bars are gray."
       },
-      "bench-reference-row-apart": {
-        "answer": "n/a",
-        "evidence": "Both standards are vertical rules with header labels and have no data row."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Region names begin their rows and each measure label sits above its column."
@@ -68,6 +72,10 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "The numerals are dark slate or near-black on white to the left of the bars."
+      },
+      "bench-reference-row-apart": {
+        "answer": "yes",
+        "evidence": "The 4.6 and 34 England averages sit above the dark header rule and appear as thin vertical marks through the blue North East and pale gray regional bars."
       }
     },
     "consulting": {
@@ -99,10 +107,6 @@
         "answer": "yes",
         "evidence": "Only the North East pair is bright blue. The remaining bars are uniformly gray."
       },
-      "bench-reference-row-apart": {
-        "answer": "n/a",
-        "evidence": "The averages are in the measure headings and plotted as rules."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "The Region, GP visits and Cost per visit labels are above their respective columns."
@@ -130,6 +134,10 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "The values 5.4 and 36 are navy and the other values dark gray, all on white."
+      },
+      "bench-reference-row-apart": {
+        "answer": "yes",
+        "evidence": "Each England average is printed under its metric heading above the navy divider, with the vivid blue 5.4 and 36 bars starting the regional rows below."
       }
     },
     "editorial": {
@@ -161,10 +169,6 @@
         "answer": "yes",
         "evidence": "North East alone uses the rust fill and the other six rows use gray."
       },
-      "bench-reference-row-apart": {
-        "answer": "n/a",
-        "evidence": "The England averages have line keys in the header and no item row."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "The two metric headings sit over their bar columns and the names begin their own rows."
@@ -192,6 +196,10 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "The dark cost and visits numerals are on cream outside the fills."
+      },
+      "bench-reference-row-apart": {
+        "answer": "yes",
+        "evidence": "On the cream background, the England average labels sit over the full-width dark separator, with rust bars identifying North East in the first data row."
       }
     },
     "midnight": {
@@ -223,10 +231,6 @@
         "answer": "yes",
         "evidence": "Light blue fills highlight only North East, with one dark gray fill for all other bars."
       },
-      "bench-reference-row-apart": {
-        "answer": "n/a",
-        "evidence": "Both standards are drawn vertically and named in the table head."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "The gray column captions precede the corresponding values and each row starts with a region."
@@ -254,6 +258,10 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "All printed values use white or pale blue-gray against the deep navy ground."
+      },
+      "bench-reference-row-apart": {
+        "answer": "yes",
+        "evidence": "The pale England average text sits over the bright horizontal rule, and two upright reference lines pass through the light blue and charcoal bars below."
       }
     },
     "neutral": {
@@ -285,10 +293,6 @@
         "answer": "yes",
         "evidence": "The only blue bars belong to North East, and all peers are gray."
       },
-      "bench-reference-row-apart": {
-        "answer": "n/a",
-        "evidence": "The benchmarks are shown by vertical lines and keys above the rows."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Each metric is named over its own stack of bars and each region anchors one row."
@@ -316,6 +320,10 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Even the subdued gray values remain dark against their white background."
+      },
+      "bench-reference-row-apart": {
+        "answer": "yes",
+        "evidence": "The header gives England average 4.6 and England average 34 above the black rule while the Midlands bars in the regional body meet the two reference lines."
       }
     },
     "technical": {
@@ -347,10 +355,6 @@
         "answer": "yes",
         "evidence": "The North East row alone gets navy bars and bold text."
       },
-      "bench-reference-row-apart": {
-        "answer": "n/a",
-        "evidence": "The standards are represented by rules and header annotations."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "The text above each bar field names its measure and row labels identify the regions."
@@ -378,59 +382,11 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "The numbers are slate or navy against very light blue-gray."
+      },
+      "bench-reference-row-apart": {
+        "answer": "yes",
+        "evidence": "On the pale blue-gray sheet, both England averages get short upright marks beside their labels over the heavy rule, ahead of the dark blue North East data bars."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:c4b59889fac8f9ba57954963e29a1f1f0d1914dee1af0f0343130a69a53ae369",
-    "consulting": "sha256:c08c0d60e398c0e46f84c9be2fc332807ed0d4e1143200bb3f10709a8172ea08",
-    "editorial": "sha256:979e59c3c32b830b4741b5d2d27940cc34fb70e15e1f5372417d6a7234c9ade5",
-    "midnight": "sha256:0ffd4b8c85afaf127cf59a0ac44a138036dc8a77bef79b44db1a3a8b145ffff5",
-    "neutral": "sha256:b1622914af3e25cd244d8ddc5695d74f0d2c2bebbabd7a5798aeb4d171a5a13e",
-    "technical": "sha256:38d3ac926ce617a76c8c212dc439c0ee8f773e599af9be68cc30a2e2ea70d47a"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:c4b59889fac8f9ba57954963e29a1f1f0d1914dee1af0f0343130a69a53ae369",
-      "freshHash": "sha256:c4b59889fac8f9ba57954963e29a1f1f0d1914dee1af0f0343130a69a53ae369",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:c08c0d60e398c0e46f84c9be2fc332807ed0d4e1143200bb3f10709a8172ea08",
-      "freshHash": "sha256:c08c0d60e398c0e46f84c9be2fc332807ed0d4e1143200bb3f10709a8172ea08",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:979e59c3c32b830b4741b5d2d27940cc34fb70e15e1f5372417d6a7234c9ade5",
-      "freshHash": "sha256:979e59c3c32b830b4741b5d2d27940cc34fb70e15e1f5372417d6a7234c9ade5",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:0ffd4b8c85afaf127cf59a0ac44a138036dc8a77bef79b44db1a3a8b145ffff5",
-      "freshHash": "sha256:0ffd4b8c85afaf127cf59a0ac44a138036dc8a77bef79b44db1a3a8b145ffff5",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:b1622914af3e25cd244d8ddc5695d74f0d2c2bebbabd7a5798aeb4d171a5a13e",
-      "freshHash": "sha256:b1622914af3e25cd244d8ddc5695d74f0d2c2bebbabd7a5798aeb4d171a5a13e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:38d3ac926ce617a76c8c212dc439c0ee8f773e599af9be68cc30a2e2ea70d47a",
-      "freshHash": "sha256:38d3ac926ce617a76c8c212dc439c0ee8f773e599af9be68cc30a2e2ea70d47a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -980,6 +936,101 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:03315fd7eaeda7f11beb78cb641cddb8b3a6d94dd88eea3f416836cfe03dd420",
+      "checklist": "sha256:2cf5ea89ea08c4b1195149627e2aeacf075491e08b15c8da2df27e6fc5685d7f",
+      "images": {
+        "clinical": "sha256:c4b59889fac8f9ba57954963e29a1f1f0d1914dee1af0f0343130a69a53ae369",
+        "consulting": "sha256:c08c0d60e398c0e46f84c9be2fc332807ed0d4e1143200bb3f10709a8172ea08",
+        "editorial": "sha256:979e59c3c32b830b4741b5d2d27940cc34fb70e15e1f5372417d6a7234c9ade5",
+        "midnight": "sha256:0ffd4b8c85afaf127cf59a0ac44a138036dc8a77bef79b44db1a3a8b145ffff5",
+        "neutral": "sha256:b1622914af3e25cd244d8ddc5695d74f0d2c2bebbabd7a5798aeb4d171a5a13e",
+        "technical": "sha256:38d3ac926ce617a76c8c212dc439c0ee8f773e599af9be68cc30a2e2ea70d47a"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "bench-reference-row-apart": {
+            "answer": "n/a",
+            "evidence": "Both standards are vertical rules with header labels and have no data row."
+          }
+        },
+        "consulting": {
+          "bench-reference-row-apart": {
+            "answer": "n/a",
+            "evidence": "The averages are in the measure headings and plotted as rules."
+          }
+        },
+        "editorial": {
+          "bench-reference-row-apart": {
+            "answer": "n/a",
+            "evidence": "The England averages have line keys in the header and no item row."
+          }
+        },
+        "midnight": {
+          "bench-reference-row-apart": {
+            "answer": "n/a",
+            "evidence": "Both standards are drawn vertically and named in the table head."
+          }
+        },
+        "neutral": {
+          "bench-reference-row-apart": {
+            "answer": "n/a",
+            "evidence": "The benchmarks are shown by vertical lines and keys above the rows."
+          }
+        },
+        "technical": {
+          "bench-reference-row-apart": {
+            "answer": "n/a",
+            "evidence": "The standards are represented by rules and header annotations."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:c4b59889fac8f9ba57954963e29a1f1f0d1914dee1af0f0343130a69a53ae369",
+      "freshHash": "sha256:c4b59889fac8f9ba57954963e29a1f1f0d1914dee1af0f0343130a69a53ae369",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:c08c0d60e398c0e46f84c9be2fc332807ed0d4e1143200bb3f10709a8172ea08",
+      "freshHash": "sha256:c08c0d60e398c0e46f84c9be2fc332807ed0d4e1143200bb3f10709a8172ea08",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:979e59c3c32b830b4741b5d2d27940cc34fb70e15e1f5372417d6a7234c9ade5",
+      "freshHash": "sha256:979e59c3c32b830b4741b5d2d27940cc34fb70e15e1f5372417d6a7234c9ade5",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:0ffd4b8c85afaf127cf59a0ac44a138036dc8a77bef79b44db1a3a8b145ffff5",
+      "freshHash": "sha256:0ffd4b8c85afaf127cf59a0ac44a138036dc8a77bef79b44db1a3a8b145ffff5",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:b1622914af3e25cd244d8ddc5695d74f0d2c2bebbabd7a5798aeb4d171a5a13e",
+      "freshHash": "sha256:b1622914af3e25cd244d8ddc5695d74f0d2c2bebbabd7a5798aeb4d171a5a13e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:38d3ac926ce617a76c8c212dc439c0ee8f773e599af9be68cc30a2e2ea70d47a",
+      "freshHash": "sha256:38d3ac926ce617a76c8c212dc439c0ee8f773e599af9be68cc30a2e2ea70d47a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

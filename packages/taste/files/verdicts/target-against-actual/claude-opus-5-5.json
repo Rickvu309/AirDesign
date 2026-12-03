@@ -1,0 +1,69 @@
+{
+  "block": "target-against-actual",
+  "definition": "sha256:95fb4900f430b950ccc877029cafa40de24822e053c752756a9949c253c92f79",
+  "checklist": "sha256:9148848fdf27ef59f0b4f0e62ef13f3e3b8d71c7da52dc9d9f344e2084f908bf",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:c354525375e4edda50dc3eebd51fa22f2523cf372c3e6c7ebbb722436e306de6",
+    "editorial": "sha256:6b2f0da82fc883b093fd7051dd14c152fe1f6d30934827560d2c7ae19f868c52",
+    "technical": "sha256:fd5b5456b5c87ab41a36948c0fa03a5249e7392675f60ee4c5aeb38d9865f4bc",
+    "consulting": "sha256:c9e14887f2fd29d39929dfb909bd90b368a5b847ec212954290fe25eb38021ab",
+    "midnight": "sha256:f61117a0f27c09ca3469382da6a08d530ad9828e9f930625d035f6936da69e9c"
+  },
+  "answers": {
+    "clinical": {
+      "target-bands": {
+        "answer": "n/a",
+        "evidence": "No shaded qualitative bands: each row has one actual bar (grey for met, blue for the missed 3.8) and a black benchmark tick; no background ranges."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: a bullet-style bar chart with grey bars for Women (54.5) and First Nations staff (3.6) and a blue bar for First language other than English (3.8) short of its tick."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: the three labelled shares 54.5, 3.6 and 3.8 are all positive percentages of staff."
+      }
+    },
+    "consulting": {
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: three horizontal bars with 'Actual' written inside the long Women bar and a 'Benchmark' caption over its tick; bright-blue highlight on the 3.8 row."
+      }
+    },
+    "editorial": {
+      "target-bands": {
+        "answer": "n/a",
+        "evidence": "No shaded bands: grey actual bars for Women (54.5) and First Nations staff (3.6), a rust bar for the missed 3.8, black benchmark ticks, empty background."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: cream slide with warm-grey bars for Women and First Nations staff and a rust bar for First language other than English, each with a black benchmark tick."
+      }
+    },
+    "midnight": {
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: dark slide with slate horizontal bars, white benchmark ticks and a periwinkle highlight bar for the 3.8 row."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: right-aligned labels are 54.5, 3.6 and bold 3.8, all positive shares of staff (%)."
+      }
+    },
+    "technical": {
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: three horizontal bars (Women, First Nations staff, First language other than English) with benchmark ticks and values 54.5, 3.6, 3.8 in a right-hand column."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: horizontal actual bars against black vertical benchmark ticks; only the missed row (First language, navy bar) is coloured and its 3.8 bolded."
+      }
+    }
+  }
+}

@@ -173,10 +173,6 @@
         "answer": "yes",
         "evidence": "The target value of 50.9% is printed and the straight tick sits just after the terracotta fill, with the shortfall stated above."
       },
-      "gauge-bands": {
-        "answer": "n/a",
-        "evidence": "The terracotta arc and gray track represent filled and remaining range, with one target and no performance bands."
-      },
       "gauge-flat": {
         "answer": "yes",
         "evidence": "Plain solid terracotta and gray surfaces meet at the fill endpoint, and the reference is a simple black stroke."
@@ -504,5 +500,36 @@
       "percentOverDelta": 0,
       "maxChannelDelta": 0
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:4b0dafea04e82c3fa151285faaea7dc0b05fa59efb5d6ff813c5f3588b620646",
+      "checklist": "sha256:16124244e85ed21beff1d8000c9ff2354287ec2be7a9ce40abbf0c5a30811d6e",
+      "images": {
+        "clinical": "sha256:ddd1e41781c451612a6eee7a2d6c655ba21d6a110939aec5dd65b536c948f696",
+        "consulting": "sha256:690a6270f1455d0ab6211f411e6428b4d44f3912fe49b55ef453a787bdbd534f",
+        "editorial": "sha256:063232409b709a893083b7ebf82a8de85f121119d064389d2af81a7ad4a2fa24",
+        "midnight": "sha256:d09bb6af523f6ffb1858a9e44eedbfc585c072031a6822e27f3f8cfdd5b2a801",
+        "neutral": "sha256:12a8620adc07bdfc3e33dbb79d03d6c0a7c86f7d18b98c5af049626905e3cf12",
+        "technical": "sha256:4fc3151e3df0bece28cf82626e246cfba5948c46e13591903009031caacd79b3"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "gauge-bands": {
+            "answer": "n/a",
+            "evidence": "The terracotta arc and gray track represent filled and remaining range, with one target and no performance bands."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "gauge-bands",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    }
+  ]
 }

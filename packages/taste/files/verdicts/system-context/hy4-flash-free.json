@@ -1,0 +1,21 @@
+{
+  "block": "system-context",
+  "definition": "sha256:c43fafd516e6a431dda4b153e65617b84d73900979bee5e2271e2a98df19f81c",
+  "checklist": "sha256:2b9bdfdc7bde7ff5d85cb813d68a5a0229a8a40ad07a19e2f472985bc0d556d9",
+  "judge": {
+    "vendor": "tencent",
+    "model": "hy4-flash-free"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:86bdc592d4d58e54ce2f291c53b77e95ba8498e6e56adc8ed7a59514478df928"
+  },
+  "answers": {
+    "clinical": {
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "No C4 containers or components: every node is tagged [Software System] (Library catalogue, Library Loans, Email service) or [Person] (Library member, Librarian), with arrows such as 'Queries stock in' and 'Sends due dates to'."
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "block": "kanban",
+  "definition": "sha256:1ffb87f7bf4b67f5ce94758040b605ac25a2035ed3e81c6bd3f8ff7e14e5c8ea",
+  "checklist": "sha256:5502652566875470e36a52d4953a65c273c4742264d04a07bc1f08ea16ba9e6b",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "midnight": "sha256:b0417a7a9f4414b52578ea4c22685736963b4fa50d32edac393d240e3b11c814"
+  },
+  "answers": {
+    "midnight": {
+      "kanban-not-roadmap": {
+        "answer": "yes",
+        "evidence": "The navy board sorts work into To do, In progress, In review and Done. The delivery van card has a Blocked badge inside In progress, with no delivery dates on the cards."
+      }
+    }
+  }
+}

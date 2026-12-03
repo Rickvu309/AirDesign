@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:1736939c451808e45ff915f6f7466fc4834177b34fe51b0ec6d22c33a3b541f2",
+    "consulting": "sha256:f4cd32cad968ca234d5eb495ecfd68f3aef830ccb57a5f5822819c43f98f1f46",
+    "editorial": "sha256:e61c0523b39ced0e5284e94eda71412e4ef0d329c51d4082bfbe483d6ca7a7f3",
+    "midnight": "sha256:4e00105fb298ec8712c152ee50a99e1f35ff5bcb8879d727a514eadd98029f13",
+    "neutral": "sha256:3bbdcceb924a8e5758b47d8b292ac1c8e8294c5f9063384a7371abcbb8a334db",
+    "technical": "sha256:226c11d3e5e2664c18fe507999bc316894169c97ad7d51ebadc81eee2af8c20b"
+  },
   "answers": {
     "clinical": {
       "decisions-ask-explicit": {
@@ -53,10 +61,6 @@
         "answer": "yes",
         "evidence": "Plain terms used consistently (Board, Recommended, Needed by)."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate column headings on white above 4.5:1."
@@ -84,6 +88,10 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "White bold text on strong blue, about 6:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Table of three decisions with Recommended pills, option text, Decides and Needed by columns; no horizontal bars."
       }
     },
     "consulting": {
@@ -131,10 +139,6 @@
         "answer": "yes",
         "evidence": "Consistent plain terms."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey headings on white above 4.5:1."
@@ -162,6 +166,10 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "White on bright blue, about 5.6:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Table of three decisions with bright blue Recommended badges and option lines; no horizontal bars."
       }
     },
     "editorial": {
@@ -209,10 +217,6 @@
         "answer": "yes",
         "evidence": "Consistent plain terms."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Brown-grey headings on cream above 4.5:1."
@@ -240,6 +244,10 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "White on rust, about 5.9:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Cream table with terracotta Recommended flags beside option text; no bars with category labels."
       }
     },
     "midnight": {
@@ -287,10 +295,6 @@
         "answer": "yes",
         "evidence": "Consistent plain terms."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey-blue headings on dark navy above 4.5:1."
@@ -318,6 +322,10 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "Dark navy text on light blue pill, about 7:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark table with rounded blue Recommended pills; options are plain text lines, not bars."
       }
     },
     "neutral": {
@@ -365,10 +373,6 @@
         "answer": "yes",
         "evidence": "Consistent plain terms."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey headings on white above 4.5:1."
@@ -396,6 +400,10 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "White on mid-blue, about 5.8:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Table with rounded blue Recommended pills and option text; no bars beside labels."
       }
     },
     "technical": {
@@ -443,10 +451,6 @@
         "answer": "yes",
         "evidence": "Consistent plain terms."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate headings on near-white above 4.5:1."
@@ -474,59 +478,11 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "White on navy blue, about 8:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Table layout with navy Recommended badges and option text; no horizontal bar marks."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:1736939c451808e45ff915f6f7466fc4834177b34fe51b0ec6d22c33a3b541f2",
-    "consulting": "sha256:f4cd32cad968ca234d5eb495ecfd68f3aef830ccb57a5f5822819c43f98f1f46",
-    "editorial": "sha256:e61c0523b39ced0e5284e94eda71412e4ef0d329c51d4082bfbe483d6ca7a7f3",
-    "midnight": "sha256:4e00105fb298ec8712c152ee50a99e1f35ff5bcb8879d727a514eadd98029f13",
-    "neutral": "sha256:3bbdcceb924a8e5758b47d8b292ac1c8e8294c5f9063384a7371abcbb8a334db",
-    "technical": "sha256:226c11d3e5e2664c18fe507999bc316894169c97ad7d51ebadc81eee2af8c20b"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:1736939c451808e45ff915f6f7466fc4834177b34fe51b0ec6d22c33a3b541f2",
-      "freshHash": "sha256:1736939c451808e45ff915f6f7466fc4834177b34fe51b0ec6d22c33a3b541f2",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:f4cd32cad968ca234d5eb495ecfd68f3aef830ccb57a5f5822819c43f98f1f46",
-      "freshHash": "sha256:f4cd32cad968ca234d5eb495ecfd68f3aef830ccb57a5f5822819c43f98f1f46",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:e61c0523b39ced0e5284e94eda71412e4ef0d329c51d4082bfbe483d6ca7a7f3",
-      "freshHash": "sha256:e61c0523b39ced0e5284e94eda71412e4ef0d329c51d4082bfbe483d6ca7a7f3",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:4e00105fb298ec8712c152ee50a99e1f35ff5bcb8879d727a514eadd98029f13",
-      "freshHash": "sha256:4e00105fb298ec8712c152ee50a99e1f35ff5bcb8879d727a514eadd98029f13",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:3bbdcceb924a8e5758b47d8b292ac1c8e8294c5f9063384a7371abcbb8a334db",
-      "freshHash": "sha256:3bbdcceb924a8e5758b47d8b292ac1c8e8294c5f9063384a7371abcbb8a334db",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:226c11d3e5e2664c18fe507999bc316894169c97ad7d51ebadc81eee2af8c20b",
-      "freshHash": "sha256:226c11d3e5e2664c18fe507999bc316894169c97ad7d51ebadc81eee2af8c20b",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -812,6 +768,116 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:36003b9a5f96e3a5801870e7879f3f5a2f8007202b98d16a9d48828eada2cdae",
+      "checklist": "sha256:fd432b838961607e97e6c3977a144c2334ee4458c2c931be8a8353be08953b90",
+      "images": {
+        "clinical": "sha256:1736939c451808e45ff915f6f7466fc4834177b34fe51b0ec6d22c33a3b541f2",
+        "consulting": "sha256:f4cd32cad968ca234d5eb495ecfd68f3aef830ccb57a5f5822819c43f98f1f46",
+        "editorial": "sha256:e61c0523b39ced0e5284e94eda71412e4ef0d329c51d4082bfbe483d6ca7a7f3",
+        "midnight": "sha256:4e00105fb298ec8712c152ee50a99e1f35ff5bcb8879d727a514eadd98029f13",
+        "neutral": "sha256:3bbdcceb924a8e5758b47d8b292ac1c8e8294c5f9063384a7371abcbb8a334db",
+        "technical": "sha256:226c11d3e5e2664c18fe507999bc316894169c97ad7d51ebadc81eee2af8c20b"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:36003b9a5f96e3a5801870e7879f3f5a2f8007202b98d16a9d48828eada2cdae",
+      "checklist": "sha256:fd432b838961607e97e6c3977a144c2334ee4458c2c931be8a8353be08953b90",
+      "images": {
+        "clinical": "sha256:1736939c451808e45ff915f6f7466fc4834177b34fe51b0ec6d22c33a3b541f2",
+        "consulting": "sha256:f4cd32cad968ca234d5eb495ecfd68f3aef830ccb57a5f5822819c43f98f1f46",
+        "editorial": "sha256:e61c0523b39ced0e5284e94eda71412e4ef0d329c51d4082bfbe483d6ca7a7f3",
+        "midnight": "sha256:4e00105fb298ec8712c152ee50a99e1f35ff5bcb8879d727a514eadd98029f13",
+        "neutral": "sha256:3bbdcceb924a8e5758b47d8b292ac1c8e8294c5f9063384a7371abcbb8a334db",
+        "technical": "sha256:226c11d3e5e2664c18fe507999bc316894169c97ad7d51ebadc81eee2af8c20b"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:1736939c451808e45ff915f6f7466fc4834177b34fe51b0ec6d22c33a3b541f2",
+      "freshHash": "sha256:1736939c451808e45ff915f6f7466fc4834177b34fe51b0ec6d22c33a3b541f2",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:f4cd32cad968ca234d5eb495ecfd68f3aef830ccb57a5f5822819c43f98f1f46",
+      "freshHash": "sha256:f4cd32cad968ca234d5eb495ecfd68f3aef830ccb57a5f5822819c43f98f1f46",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:e61c0523b39ced0e5284e94eda71412e4ef0d329c51d4082bfbe483d6ca7a7f3",
+      "freshHash": "sha256:e61c0523b39ced0e5284e94eda71412e4ef0d329c51d4082bfbe483d6ca7a7f3",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:4e00105fb298ec8712c152ee50a99e1f35ff5bcb8879d727a514eadd98029f13",
+      "freshHash": "sha256:4e00105fb298ec8712c152ee50a99e1f35ff5bcb8879d727a514eadd98029f13",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:3bbdcceb924a8e5758b47d8b292ac1c8e8294c5f9063384a7371abcbb8a334db",
+      "freshHash": "sha256:3bbdcceb924a8e5758b47d8b292ac1c8e8294c5f9063384a7371abcbb8a334db",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:226c11d3e5e2664c18fe507999bc316894169c97ad7d51ebadc81eee2af8c20b",
+      "freshHash": "sha256:226c11d3e5e2664c18fe507999bc316894169c97ad7d51ebadc81eee2af8c20b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

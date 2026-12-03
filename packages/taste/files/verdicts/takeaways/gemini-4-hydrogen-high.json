@@ -1,0 +1,28 @@
+{
+  "block": "takeaways",
+  "definition": "sha256:9e0e29ad0bf84701d30003232115408e946d32b65141bb13bba3fd20320a1df8",
+  "checklist": "sha256:ff30bfefff71fb28a519f1ed0a105e8a49c7808575f408d67506629bbacb0901",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "neutral": "sha256:cf5994dcdfd4a25b641e1a831ec7caa62684a95f03ecaabd6e620b02a1039a24",
+    "midnight": "sha256:56080839421b52f18aea360c9b8a7bf5fb0ae99e2659af0a798e1ffcb343dc78"
+  },
+  "answers": {
+    "midnight": {
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Condition absent (icons on list items): the four takeaways on the dark navy slide use plain white circular bullet dots, with no icons."
+      }
+    },
+    "neutral": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Condition absent (items in a sequence or rank order): the four bulleted findings supporting Benelux expansion (demand, net costs, market leaders, payback) are parallel arguments with no sequential or rank order."
+      }
+    }
+  }
+}

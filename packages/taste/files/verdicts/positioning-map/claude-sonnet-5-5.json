@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:ef0bcf55b4ee33d0f57e6128491741f935835af8aa7c0d6b374167b9fa54a360",
+    "consulting": "sha256:0bac9fad8ffd950301691f7a0d2c6da415e0e4f5a7f593fb1d137221319e1ba1",
+    "editorial": "sha256:1206feac8728aea4466aced1a8f33da0bba131167683500e2d78cc835fb0b048",
+    "midnight": "sha256:23c41cb2ff4a816d96ee9ae99405fdd25b1569ae0c5fe0ae6fd3d11f97189d36",
+    "neutral": "sha256:17e512a6729f7ba89eabf24fba267a1d36aefc6bcdb587672b7104f56fc26cee",
+    "technical": "sha256:7a01a987654e638bf5f6f280b844603943315e0bfa43c52f80ca82c5d7285f43"
+  },
   "answers": {
     "clinical": {
       "positioning-map-01": {
@@ -41,14 +49,6 @@
         "answer": "yes",
         "evidence": "Axis titles, tick labels and key are all horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Names such as 'Chevrolet Equinox EV' are short enough; none is shortened."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate and near-black labels on white, white numerals on dark or blue dots."
@@ -76,6 +76,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate source text on white is readable."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Scatter chart of six numbered dots with a numbered name list at right; no horizontal bars."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Offerings are numbered dots with a side list whose longest entry is 'Chevrolet Equinox EV'; no category name is very long or shortened."
       }
     },
     "consulting": {
@@ -95,10 +103,6 @@
         "answer": "yes",
         "evidence": "Source line cites U.S. EPA and DOE 2025 Fuel Economy Guide data."
       },
-      "positioning-map-05": {
-        "answer": "n/a",
-        "evidence": "No dots coincide."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Numbers on dots resolve through the 'Offerings' key; axes are titled."
@@ -110,14 +114,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -146,6 +142,18 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey source text on white is readable."
+      },
+      "positioning-map-05": {
+        "answer": "n/a",
+        "evidence": "The six numbered dots (1 at 7 h, 2 at 8 h, 3 at 9.5 h, 4 at 11 h, 5 at 12 h, 6 at 14 h) are all at separate positions; none coincide."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Names in the Offerings key are ordinary model names such as 'Mini Countryman SE'; none is a very long category name."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Scatter plot with a numbered key to the right; no horizontal bars."
       }
     },
     "editorial": {
@@ -165,10 +173,6 @@
         "answer": "yes",
         "evidence": "Source line cites U.S. EPA and DOE 2025 Fuel Economy Guide data."
       },
-      "positioning-map-05": {
-        "answer": "n/a",
-        "evidence": "No dots coincide."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Dot numbers resolve through the 'Offerings' key; axes are titled."
@@ -180,14 +184,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -216,6 +212,18 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey-brown source text on cream is readable."
+      },
+      "positioning-map-05": {
+        "answer": "n/a",
+        "evidence": "Terracotta point 1 and black points 2 to 6 occupy distinct locations on the cream plot, so no players share a position."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the numbered key lists short names such as 'Mini Countryman SE' and 'Nissan Ariya' in full on one line each beside a six-dot scatter."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the chart is a scatter of six numbered dots on range versus charge-time axes, with a text key at the right."
       }
     },
     "midnight": {
@@ -235,10 +243,6 @@
         "answer": "yes",
         "evidence": "Source line cites U.S. EPA and DOE 2025 Fuel Economy Guide data."
       },
-      "positioning-map-05": {
-        "answer": "n/a",
-        "evidence": "No dots coincide."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Dot numbers resolve through the 'Offerings' key; axes are titled."
@@ -250,14 +254,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -286,6 +282,18 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Light grey source text on dark navy is readable."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Scatter chart with a numbered legend list; there are no horizontal bars."
+      },
+      "positioning-map-05": {
+        "answer": "n/a",
+        "evidence": "No players at the same position: six numbered markers sit at six distinct points, 1 at about 7h and 300mi, with none overlapping another."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: axis titles are short, and players are numbered dots with names such as Chevrolet Equinox EV listed in the key on the right."
       }
     },
     "neutral": {
@@ -305,10 +313,6 @@
         "answer": "yes",
         "evidence": "Source line cites U.S. EPA and DOE 2025 Fuel Economy Guide data."
       },
-      "positioning-map-05": {
-        "answer": "n/a",
-        "evidence": "No dots coincide."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Dot numbers resolve through the 'Offerings' key; axes are titled."
@@ -320,14 +324,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -356,6 +352,18 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey source text on white is readable."
+      },
+      "positioning-map-05": {
+        "answer": "n/a",
+        "evidence": "The six numbered dots (Lyriq 1 at about 7 h, 2 at 8 h, 3 at 9.5 h, 4 at 11 h, 5 at 12 h, 6 at 14 h) each sit at a distinct position; none overlap."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "A scatter plot with numbered dots and a numbered Offerings list at right; the list sits beside no bars."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the key beside the scatter holds short vehicle names like 'Toyota bZ4X' and 'Tesla Model Y', each fitting on one line without truncation."
       }
     },
     "technical": {
@@ -375,10 +383,6 @@
         "answer": "yes",
         "evidence": "Source line cites U.S. EPA and DOE 2025 Fuel Economy Guide data."
       },
-      "positioning-map-05": {
-        "answer": "n/a",
-        "evidence": "No dots coincide."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Dot numbers resolve through the 'Offerings' key; axes are titled."
@@ -390,14 +394,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -426,59 +422,19 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate source text on near-white is readable."
+      },
+      "positioning-map-05": {
+        "answer": "n/a",
+        "evidence": "All six numbered markers are visibly separate on the range versus charge-time plane, so no players coincide."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Scatter plot with a text key list to the right of the plot; no horizontal bars."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the offerings key on this pale slide gives full names such as 'Chevrolet Equinox EV' on single lines, with a navy highlighted dot number 1."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:ef0bcf55b4ee33d0f57e6128491741f935835af8aa7c0d6b374167b9fa54a360",
-    "consulting": "sha256:0bac9fad8ffd950301691f7a0d2c6da415e0e4f5a7f593fb1d137221319e1ba1",
-    "editorial": "sha256:1206feac8728aea4466aced1a8f33da0bba131167683500e2d78cc835fb0b048",
-    "midnight": "sha256:23c41cb2ff4a816d96ee9ae99405fdd25b1569ae0c5fe0ae6fd3d11f97189d36",
-    "neutral": "sha256:17e512a6729f7ba89eabf24fba267a1d36aefc6bcdb587672b7104f56fc26cee",
-    "technical": "sha256:7a01a987654e638bf5f6f280b844603943315e0bfa43c52f80ca82c5d7285f43"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:5d0c5e43791d2db9fa24114f723a6206c937ed103c9d9e5b53325788a93a98f9",
-      "freshHash": "sha256:ef0bcf55b4ee33d0f57e6128491741f935835af8aa7c0d6b374167b9fa54a360",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00009645061728395061,
-      "maxChannelDelta": 9
-    },
-    "consulting": {
-      "judgedHash": "sha256:b58d6da150901ad55c51070c9177df05f240c797273439e72cd57798cd59f369",
-      "freshHash": "sha256:0bac9fad8ffd950301691f7a0d2c6da415e0e4f5a7f593fb1d137221319e1ba1",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00009645061728395061,
-      "maxChannelDelta": 10
-    },
-    "editorial": {
-      "judgedHash": "sha256:90a88263cd9f78e295e7c2fcac5133fd773a673d1383b5491657969f9a2c00f1",
-      "freshHash": "sha256:1206feac8728aea4466aced1a8f33da0bba131167683500e2d78cc835fb0b048",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 6
-    },
-    "midnight": {
-      "judgedHash": "sha256:c2838727578aa684da2bd8988d466febffd676c6c5e5cf894ef31b11149021f0",
-      "freshHash": "sha256:23c41cb2ff4a816d96ee9ae99405fdd25b1569ae0c5fe0ae6fd3d11f97189d36",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 4
-    },
-    "neutral": {
-      "judgedHash": "sha256:74ab48c10a6e857f65ae7566dae24dc43a95387631b1f8a487de2b77a4aa86dc",
-      "freshHash": "sha256:17e512a6729f7ba89eabf24fba267a1d36aefc6bcdb587672b7104f56fc26cee",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 5
-    },
-    "technical": {
-      "judgedHash": "sha256:7a01a987654e638bf5f6f280b844603943315e0bfa43c52f80ca82c5d7285f43",
-      "freshHash": "sha256:7a01a987654e638bf5f6f280b844603943315e0bfa43c52f80ca82c5d7285f43",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -740,6 +696,200 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:dc3064a7dbd23aedd1d7b13b7291741c2c76df3566302bad5d5668e3e4c75ea8",
+      "checklist": "sha256:f02c329bb30c20657932a28d7092b61de8254f12e3e76990d21d321fd8e89522",
+      "images": {
+        "clinical": "sha256:ef0bcf55b4ee33d0f57e6128491741f935835af8aa7c0d6b374167b9fa54a360",
+        "consulting": "sha256:0bac9fad8ffd950301691f7a0d2c6da415e0e4f5a7f593fb1d137221319e1ba1",
+        "editorial": "sha256:1206feac8728aea4466aced1a8f33da0bba131167683500e2d78cc835fb0b048",
+        "midnight": "sha256:23c41cb2ff4a816d96ee9ae99405fdd25b1569ae0c5fe0ae6fd3d11f97189d36",
+        "neutral": "sha256:17e512a6729f7ba89eabf24fba267a1d36aefc6bcdb587672b7104f56fc26cee",
+        "technical": "sha256:7a01a987654e638bf5f6f280b844603943315e0bfa43c52f80ca82c5d7285f43"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "neutral": {
+          "positioning-map-05": {
+            "answer": "n/a",
+            "evidence": "No dots coincide."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "technical": {
+          "positioning-map-05": {
+            "answer": "n/a",
+            "evidence": "No dots coincide."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:dc3064a7dbd23aedd1d7b13b7291741c2c76df3566302bad5d5668e3e4c75ea8",
+      "checklist": "sha256:f02c329bb30c20657932a28d7092b61de8254f12e3e76990d21d321fd8e89522",
+      "images": {
+        "clinical": "sha256:ef0bcf55b4ee33d0f57e6128491741f935835af8aa7c0d6b374167b9fa54a360",
+        "consulting": "sha256:0bac9fad8ffd950301691f7a0d2c6da415e0e4f5a7f593fb1d137221319e1ba1",
+        "editorial": "sha256:1206feac8728aea4466aced1a8f33da0bba131167683500e2d78cc835fb0b048",
+        "midnight": "sha256:23c41cb2ff4a816d96ee9ae99405fdd25b1569ae0c5fe0ae6fd3d11f97189d36",
+        "neutral": "sha256:17e512a6729f7ba89eabf24fba267a1d36aefc6bcdb587672b7104f56fc26cee",
+        "technical": "sha256:7a01a987654e638bf5f6f280b844603943315e0bfa43c52f80ca82c5d7285f43"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Names such as 'Chevrolet Equinox EV' are short enough; none is shortened."
+          }
+        },
+        "consulting": {
+          "positioning-map-05": {
+            "answer": "n/a",
+            "evidence": "No dots coincide."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "editorial": {
+          "positioning-map-05": {
+            "answer": "n/a",
+            "evidence": "No dots coincide."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:dc3064a7dbd23aedd1d7b13b7291741c2c76df3566302bad5d5668e3e4c75ea8",
+      "checklist": "sha256:f02c329bb30c20657932a28d7092b61de8254f12e3e76990d21d321fd8e89522",
+      "images": {
+        "clinical": "sha256:ef0bcf55b4ee33d0f57e6128491741f935835af8aa7c0d6b374167b9fa54a360",
+        "consulting": "sha256:0bac9fad8ffd950301691f7a0d2c6da415e0e4f5a7f593fb1d137221319e1ba1",
+        "editorial": "sha256:1206feac8728aea4466aced1a8f33da0bba131167683500e2d78cc835fb0b048",
+        "midnight": "sha256:23c41cb2ff4a816d96ee9ae99405fdd25b1569ae0c5fe0ae6fd3d11f97189d36",
+        "neutral": "sha256:17e512a6729f7ba89eabf24fba267a1d36aefc6bcdb587672b7104f56fc26cee",
+        "technical": "sha256:7a01a987654e638bf5f6f280b844603943315e0bfa43c52f80ca82c5d7285f43"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "positioning-map-05": {
+            "answer": "n/a",
+            "evidence": "No dots coincide."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:dc3064a7dbd23aedd1d7b13b7291741c2c76df3566302bad5d5668e3e4c75ea8",
+      "checklist": "sha256:f02c329bb30c20657932a28d7092b61de8254f12e3e76990d21d321fd8e89522",
+      "images": {
+        "clinical": "sha256:ef0bcf55b4ee33d0f57e6128491741f935835af8aa7c0d6b374167b9fa54a360",
+        "consulting": "sha256:0bac9fad8ffd950301691f7a0d2c6da415e0e4f5a7f593fb1d137221319e1ba1",
+        "editorial": "sha256:1206feac8728aea4466aced1a8f33da0bba131167683500e2d78cc835fb0b048",
+        "midnight": "sha256:23c41cb2ff4a816d96ee9ae99405fdd25b1569ae0c5fe0ae6fd3d11f97189d36",
+        "neutral": "sha256:17e512a6729f7ba89eabf24fba267a1d36aefc6bcdb587672b7104f56fc26cee",
+        "technical": "sha256:7a01a987654e638bf5f6f280b844603943315e0bfa43c52f80ca82c5d7285f43"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:5d0c5e43791d2db9fa24114f723a6206c937ed103c9d9e5b53325788a93a98f9",
+      "freshHash": "sha256:ef0bcf55b4ee33d0f57e6128491741f935835af8aa7c0d6b374167b9fa54a360",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 9
+    },
+    "consulting": {
+      "judgedHash": "sha256:b58d6da150901ad55c51070c9177df05f240c797273439e72cd57798cd59f369",
+      "freshHash": "sha256:0bac9fad8ffd950301691f7a0d2c6da415e0e4f5a7f593fb1d137221319e1ba1",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 10
+    },
+    "editorial": {
+      "judgedHash": "sha256:90a88263cd9f78e295e7c2fcac5133fd773a673d1383b5491657969f9a2c00f1",
+      "freshHash": "sha256:1206feac8728aea4466aced1a8f33da0bba131167683500e2d78cc835fb0b048",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    },
+    "midnight": {
+      "judgedHash": "sha256:c2838727578aa684da2bd8988d466febffd676c6c5e5cf894ef31b11149021f0",
+      "freshHash": "sha256:23c41cb2ff4a816d96ee9ae99405fdd25b1569ae0c5fe0ae6fd3d11f97189d36",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 4
+    },
+    "neutral": {
+      "judgedHash": "sha256:74ab48c10a6e857f65ae7566dae24dc43a95387631b1f8a487de2b77a4aa86dc",
+      "freshHash": "sha256:17e512a6729f7ba89eabf24fba267a1d36aefc6bcdb587672b7104f56fc26cee",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    },
+    "technical": {
+      "judgedHash": "sha256:7a01a987654e638bf5f6f280b844603943315e0bfa43c52f80ca82c5d7285f43",
+      "freshHash": "sha256:7a01a987654e638bf5f6f280b844603943315e0bfa43c52f80ca82c5d7285f43",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

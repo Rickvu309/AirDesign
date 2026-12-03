@@ -45,14 +45,6 @@
         "answer": "yes",
         "evidence": "Each fact label states exactly what it measures, such as 'Spacewalks' or 'Farthest from Earth'."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No exhibit text to conflict; labels use ordinary words."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars in this profile."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The grey-blue labels and bold navy values are both readable on white."
@@ -94,14 +86,6 @@
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Labels such as 'Time in space' and 'Selected by NASA' clearly name their facts."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No exhibit text to match; labels are plain language."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bar chart exists here."
       },
       "label-contrast": {
         "answer": "yes",
@@ -145,14 +129,6 @@
         "answer": "yes",
         "evidence": "Each label plainly states the fact it introduces."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "There is no exhibit text to be inconsistent with; wording is plain."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars exist."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark bold values and mid-tone labels are legible on the off-white ground."
@@ -194,14 +170,6 @@
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Labels such as 'Farthest from Earth' identify exactly what each value refers to."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No chart exhibit text accompanies these plain labels."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -245,14 +213,6 @@
         "answer": "yes",
         "evidence": "Each label clearly identifies the quantity that follows it."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No exhibit wording to diverge from; labels are plain."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars or bar labels appear."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey labels and dark bold values have good contrast on white."
@@ -294,14 +254,6 @@
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Labels such as 'Spacewalks' and 'Selected by NASA' name their values precisely."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No accompanying exhibit text; plain terms are used consistently."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -644,6 +596,184 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:67ee0b06026ea5e93e46c5e9ff7c856990b2c707907828850e06db03e089ee48",
+      "checklist": "sha256:c817744e9a52ee8908c7ddc7dea1e8a556ea51207026b14bb1e36d60fa6c7b03",
+      "images": {
+        "clinical": "sha256:b8f46027d483a01b18fa14dfaa39d80e1bdcd8a4925aafeb20d5485de20590ee",
+        "consulting": "sha256:480f58bf193490a64067c2652de9dc062c571a501dd00dc292ffad87bc4f043f",
+        "editorial": "sha256:9b57df088596f2084fff3057abc327f36350b9db8562305fdbf97f9c7e000a32",
+        "midnight": "sha256:0abb291c69191ab7e79e703d6e76925fcf48fc16d9e289c35a9334f969fbad5e",
+        "neutral": "sha256:93e738692585a6b3eec3a1c154e29207c7d53bd90725bb5066a23feaa205e5bc",
+        "technical": "sha256:c5bcc2d00665afbc29dcef3d8272565327ec23c37736d54276ac3ef85dc18e23"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "No exhibit text to conflict; labels use ordinary words."
+          }
+        },
+        "consulting": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "No exhibit text to match; labels are plain language."
+          }
+        },
+        "editorial": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "There is no exhibit text to be inconsistent with; wording is plain."
+          }
+        },
+        "midnight": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "No chart exhibit text accompanies these plain labels."
+          }
+        },
+        "neutral": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "No exhibit wording to diverge from; labels are plain."
+          }
+        },
+        "technical": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "No accompanying exhibit text; plain terms are used consistently."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:67ee0b06026ea5e93e46c5e9ff7c856990b2c707907828850e06db03e089ee48",
+      "checklist": "sha256:c817744e9a52ee8908c7ddc7dea1e8a556ea51207026b14bb1e36d60fa6c7b03",
+      "images": {
+        "clinical": "sha256:b8f46027d483a01b18fa14dfaa39d80e1bdcd8a4925aafeb20d5485de20590ee",
+        "consulting": "sha256:480f58bf193490a64067c2652de9dc062c571a501dd00dc292ffad87bc4f043f",
+        "editorial": "sha256:9b57df088596f2084fff3057abc327f36350b9db8562305fdbf97f9c7e000a32",
+        "midnight": "sha256:0abb291c69191ab7e79e703d6e76925fcf48fc16d9e289c35a9334f969fbad5e",
+        "neutral": "sha256:93e738692585a6b3eec3a1c154e29207c7d53bd90725bb5066a23feaa205e5bc",
+        "technical": "sha256:c5bcc2d00665afbc29dcef3d8272565327ec23c37736d54276ac3ef85dc18e23"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars in this profile."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bar chart exists here."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars exist."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars or bar labels appear."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

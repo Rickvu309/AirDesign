@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:5184988eeb4a9589bd32b5d3defc99be1eba3785a2b0c7c01abca03e9ed3d3ef",
+    "consulting": "sha256:be2f028083bb4b1ba30bd8f930521edf41e3bd15f5295b4d900731ed9e5d0f14",
+    "editorial": "sha256:47859e4452538f799159cb3c764131ead26280e7a6853083fd04602e2fb1a7d7",
+    "midnight": "sha256:d9f6c00a6922918db3e548e8775ad9bf1ca488f89f45e0f9469269c724b96fa2",
+    "neutral": "sha256:af2e0391dce42a9e790c0b72f1d564bb14ccb8748af682b60c92f9712d6d0b83",
+    "technical": "sha256:ee6f7695fc0873d5f99fe56646c80b0e327f3ccb6a222dec2d86f78e8ba1d7b3"
+  },
   "answers": {
     "clinical": {
       "thennow-same-subject": {
@@ -41,18 +49,6 @@
         "answer": "yes",
         "evidence": "The card titles are near-black on pale grey, far above 4.5:1; no headline text is low contrast."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Sensor 1/2/3, 'Launched 2015' and 'What changed' each plainly name what they describe."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Days of wear' and 'Finger pricks' reuse the card wording ('7 days of wear', 'Finger-prick calibration')."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars; rule does not apply."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate 'Launched' and 'What changed' labels on the pale card measure about 5.75:1."
@@ -69,25 +65,37 @@
         "answer": "yes",
         "evidence": "'Current' is a descriptive status adjective."
       },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "The word 'Current' carries the meaning without the blue fill."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "Only one tag appears, so there is no colour mismatch."
-      },
       "tag-contrast": {
         "answer": "yes",
         "evidence": "White on the clinical blue tag measures about 6.4:1."
       },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "No table and no empty spacer rows or columns."
-      },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Card text is dark slate or near-black on pale grey, all above 5.7:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each card heads with 'Sensor 1', 'Sensor 2', 'Sensor 3'; the blue 'Current' tag sits next to 'Sensor 3', and 'What changed' sits directly above the bold change line within the card it describes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Finger pricks ended' in Sensor 2 matches the 'Finger-prick calibration' line in Sensor 1, and 'Days of wear rose by half' reuses 'days of wear' from the 7 / 10 / 15 days of wear lines; no jargon introduced."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The blue pill reads 'Current' in white text on Sensor 3, so its meaning is readable without the colour."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "'Current' appears just once, on Sensor 3, in blue; no other tag is shown, so no inconsistency."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Three grey-tint cards separated by plain gutters that hold only the two arrows; there are no empty spacer rows or columns, and the spacing inside the cards comes from line spacing."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Three grey cards (Sensor 1, 2, 3) joined by arrows and holding text lines; no bars."
       }
     },
     "consulting": {
@@ -123,18 +131,6 @@
         "answer": "yes",
         "evidence": "Near-black card titles on light grey are far above 4.5:1."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Sensor names, 'Launched' years and 'What changed' each plainly name their subject."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Days of wear' in the change line matches '15 days of wear' in the card."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars here."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey 'Launched' and 'What changed' on the light grey card measure about 5.1:1."
@@ -151,25 +147,37 @@
         "answer": "yes",
         "evidence": "'Current' is a descriptive status word."
       },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "The word 'Current' reads without relying on the blue colour."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "A single tag, so no inconsistent fills."
-      },
       "tag-contrast": {
         "answer": "yes",
         "evidence": "White on the bright blue tag is about 5.7:1."
       },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "No table and no spacer rows."
-      },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Near-black and 5.1:1 grey text on light grey cards all pass."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Sensor 1/2/3' headings name each card, the bright-blue 'Current' tag follows 'Sensor 3', and 'What changed' labels the bold summary under the list in Sensors 2 and 3."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Finger pricks ended' echoes 'Finger-prick calibration' from Sensor 1, and 'Days of wear rose by half' repeats 'days of wear' from the 7/10/15 lines."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The rectangular blue tag has the word 'Current' in white text beside 'Sensor 3', so the status is readable from the text."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "There is only one tag, 'Current' on Sensor 3, filled bright blue; nothing repeats in another colour."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Three light-grey panels with open gutters carrying only arrows; no blank spacer cells, rows or columns are inserted."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Three grey boxes for Sensor 1 to 3 with arrows between them and a blue Current tag; no horizontal bars."
       }
     },
     "editorial": {
@@ -205,18 +213,6 @@
         "answer": "yes",
         "evidence": "Near-black card titles on beige are far above 4.5:1."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Sensor names, launch years and 'What changed' lines name their subject clearly."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Finger pricks' and 'Days of wear' echo the card lines 'Finger-prick calibration' and '15 days of wear'."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars in the block."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Brown-grey 'Launched' and 'What changed' on beige measure about 5.2:1."
@@ -233,10 +229,6 @@
         "answer": "yes",
         "evidence": "'Current' is descriptive status wording."
       },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "The meaning is in the word, not the rust fill."
-      },
       "tag-consistent-colour": {
         "answer": "yes",
         "evidence": "Only one tag, in one rust fill."
@@ -245,13 +237,29 @@
         "answer": "yes",
         "evidence": "Cream text on the rust tag measures about 5.3:1."
       },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "No table, no spacer rows."
-      },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Dark brown-black and 5.2:1 brown-grey text on beige pass."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Cards are titled 'Sensor 1', 'Sensor 2', 'Sensor 3', the rust 'Current' tag is attached to the last title, and 'What changed' sits above each bold summary."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Finger pricks ended' links back to 'Finger-prick calibration', and 'Days of wear rose by half' uses the same 'days of wear' wording as the spec lines on the beige cards."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The rust-orange tag carries the white word 'Current', so the status reads without relying on the colour."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Three beige cards with plain gutters holding arrows; no empty spacer rows or columns, and spacing is from padding."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Beige cards with a terracotta Current tag and text spec lines; no bars."
       }
     },
     "midnight": {
@@ -287,18 +295,6 @@
         "answer": "yes",
         "evidence": "White card titles on dark navy are far above 4.5:1."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Names, launch years and change lines each clearly name their subject."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Days of wear' and 'Finger pricks' match the card wording."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey-blue 'Launched' and 'What changed' on navy card measure about 6.3:1."
@@ -315,25 +311,37 @@
         "answer": "yes",
         "evidence": "'Current' is a status adjective."
       },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "The word itself conveys the state, not the blue fill."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "Single tag, single fill."
-      },
       "tag-contrast": {
         "answer": "yes",
         "evidence": "Dark navy text on the light blue pill measures about 6.7:1."
       },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "No table or spacer rows."
-      },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Near-white and 6.3:1 grey text on navy cards pass."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "On navy, each dark card is titled 'Sensor 1/2/3', the light-blue rounded 'Current' pill sits by 'Sensor 3', and 'What changed' precedes the bold change line in the cards for Sensors 2 and 3."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Finger pricks ended' matches 'Finger-prick calibration' in the first card, and 'Days of wear rose by half' matches the 'days of wear' rows; both use everyday words."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The light-blue pill spells 'Current' in dark text, so it can be read without the fill."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "One tag, 'Current', filled light blue on Sensor 3; nothing else is tagged or repeated."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Three dark-blue panels with open dark gutters carrying only arrows; no empty spacer rows or columns appear."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark cards connected by arrows with a light-blue Current pill; text only, no bars."
       }
     },
     "neutral": {
@@ -369,18 +377,6 @@
         "answer": "yes",
         "evidence": "Near-black card titles on pale grey are far above 4.5:1."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Names, years and 'What changed' lines name their subject plainly."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Days of wear' and 'Finger pricks' follow the card wording."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey 'Launched' and 'What changed' on the light card measure about 5.4:1."
@@ -397,10 +393,6 @@
         "answer": "yes",
         "evidence": "'Current' is a status adjective."
       },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "Readable from the word alone."
-      },
       "tag-consistent-colour": {
         "answer": "yes",
         "evidence": "One tag only."
@@ -409,13 +401,29 @@
         "answer": "yes",
         "evidence": "White on the mid-blue pill measures about 5.9:1."
       },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "No table or spacer rows."
-      },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Dark and 5.4:1 grey text on pale cards pass."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Headings 'Sensor 1', 'Sensor 2', 'Sensor 3' name each card, the blue rounded 'Current' pill is on Sensor 3, and 'What changed' sits directly above the bold summary in Sensors 2 and 3."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Finger pricks ended' follows from 'Finger-prick calibration' and 'Days of wear rose by half' uses the same 'days of wear' as the list lines; the wording stays plain."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The blue pill contains the white word 'Current', readable independent of colour."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Light-grey cards separated by gutters containing arrows only; there are no blank spacer rows or columns."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Three pale cards for the sensor generations with a blue Current pill; no bars."
       }
     },
     "technical": {
@@ -451,18 +459,6 @@
         "answer": "yes",
         "evidence": "Very dark navy card titles on pale blue-grey are far above 4.5:1."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Names, years and change lines each name their subject."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Days of wear' in the change line mirrors '15 days of wear' in the card."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate 'Launched' and 'What changed' on the pale card measure about 6.7:1."
@@ -479,10 +475,6 @@
         "answer": "yes",
         "evidence": "'Current' is a status adjective."
       },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "The word carries the status without the fill."
-      },
       "tag-consistent-colour": {
         "answer": "yes",
         "evidence": "A single tag."
@@ -491,66 +483,30 @@
         "answer": "yes",
         "evidence": "White on the deep blue tag measures about 7.5:1."
       },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "No table or spacer rows."
-      },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Dark navy and 6.7:1 slate text on pale cards pass."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Cards titled 'Sensor 1/2/3', a dark-blue 'Current' badge next to 'Sensor 3', and 'What changed' above the bold summary in Sensors 2 and 3 make the target of each label clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Finger pricks ended' refers back to 'Finger-prick calibration', and 'Days of wear rose by half' reuses 'days of wear' from the spec rows."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The deep-blue badge has the white word 'Current' on it, so the status reads from the text."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Three pale-blue panels with gutters holding only arrows; no empty spacer rows or columns, spacing is padding and line height."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Navy-text cards with arrows and a Current tag; the content is text lines, not bars."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:5184988eeb4a9589bd32b5d3defc99be1eba3785a2b0c7c01abca03e9ed3d3ef",
-    "consulting": "sha256:be2f028083bb4b1ba30bd8f930521edf41e3bd15f5295b4d900731ed9e5d0f14",
-    "editorial": "sha256:47859e4452538f799159cb3c764131ead26280e7a6853083fd04602e2fb1a7d7",
-    "midnight": "sha256:d9f6c00a6922918db3e548e8775ad9bf1ca488f89f45e0f9469269c724b96fa2",
-    "neutral": "sha256:af2e0391dce42a9e790c0b72f1d564bb14ccb8748af682b60c92f9712d6d0b83",
-    "technical": "sha256:ee6f7695fc0873d5f99fe56646c80b0e327f3ccb6a222dec2d86f78e8ba1d7b3"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:5184988eeb4a9589bd32b5d3defc99be1eba3785a2b0c7c01abca03e9ed3d3ef",
-      "freshHash": "sha256:5184988eeb4a9589bd32b5d3defc99be1eba3785a2b0c7c01abca03e9ed3d3ef",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:be2f028083bb4b1ba30bd8f930521edf41e3bd15f5295b4d900731ed9e5d0f14",
-      "freshHash": "sha256:be2f028083bb4b1ba30bd8f930521edf41e3bd15f5295b4d900731ed9e5d0f14",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:47859e4452538f799159cb3c764131ead26280e7a6853083fd04602e2fb1a7d7",
-      "freshHash": "sha256:47859e4452538f799159cb3c764131ead26280e7a6853083fd04602e2fb1a7d7",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:d9f6c00a6922918db3e548e8775ad9bf1ca488f89f45e0f9469269c724b96fa2",
-      "freshHash": "sha256:d9f6c00a6922918db3e548e8775ad9bf1ca488f89f45e0f9469269c724b96fa2",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:af2e0391dce42a9e790c0b72f1d564bb14ccb8748af682b60c92f9712d6d0b83",
-      "freshHash": "sha256:af2e0391dce42a9e790c0b72f1d564bb14ccb8748af682b60c92f9712d6d0b83",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:ee6f7695fc0873d5f99fe56646c80b0e327f3ccb6a222dec2d86f78e8ba1d7b3",
-      "freshHash": "sha256:ee6f7695fc0873d5f99fe56646c80b0e327f3ccb6a222dec2d86f78e8ba1d7b3",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -1004,6 +960,236 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:2c50937587b6c337fad12e773ed35e76725d1f717b3336588017489465bf0173",
+      "checklist": "sha256:b2ea3898d275ddf1fcf5286725f558d7171adcfedbbaab03ef45fb3a9c430967",
+      "images": {
+        "clinical": "sha256:5184988eeb4a9589bd32b5d3defc99be1eba3785a2b0c7c01abca03e9ed3d3ef",
+        "consulting": "sha256:be2f028083bb4b1ba30bd8f930521edf41e3bd15f5295b4d900731ed9e5d0f14",
+        "editorial": "sha256:47859e4452538f799159cb3c764131ead26280e7a6853083fd04602e2fb1a7d7",
+        "midnight": "sha256:d9f6c00a6922918db3e548e8775ad9bf1ca488f89f45e0f9469269c724b96fa2",
+        "neutral": "sha256:af2e0391dce42a9e790c0b72f1d564bb14ccb8748af682b60c92f9712d6d0b83",
+        "technical": "sha256:ee6f7695fc0873d5f99fe56646c80b0e327f3ccb6a222dec2d86f78e8ba1d7b3"
+      },
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Sensor 1/2/3, 'Launched 2015' and 'What changed' each plainly name what they describe."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Days of wear' and 'Finger pricks' reuse the card wording ('7 days of wear', 'Finger-prick calibration')."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "The word 'Current' carries the meaning without the blue fill."
+          },
+          "tag-consistent-colour": {
+            "answer": "yes",
+            "evidence": "Only one tag appears, so there is no colour mismatch."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "No table and no empty spacer rows or columns."
+          }
+        },
+        "consulting": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Sensor names, 'Launched' years and 'What changed' each plainly name their subject."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Days of wear' in the change line matches '15 days of wear' in the card."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "The word 'Current' reads without relying on the blue colour."
+          },
+          "tag-consistent-colour": {
+            "answer": "yes",
+            "evidence": "A single tag, so no inconsistent fills."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "No table and no spacer rows."
+          }
+        },
+        "editorial": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Sensor names, launch years and 'What changed' lines name their subject clearly."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Finger pricks' and 'Days of wear' echo the card lines 'Finger-prick calibration' and '15 days of wear'."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "The meaning is in the word, not the rust fill."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "No table, no spacer rows."
+          }
+        },
+        "midnight": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Names, launch years and change lines each clearly name their subject."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Days of wear' and 'Finger pricks' match the card wording."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "The word itself conveys the state, not the blue fill."
+          },
+          "tag-consistent-colour": {
+            "answer": "yes",
+            "evidence": "Single tag, single fill."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "No table or spacer rows."
+          }
+        },
+        "neutral": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Names, years and 'What changed' lines name their subject plainly."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Days of wear' and 'Finger pricks' follow the card wording."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "Readable from the word alone."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "No table or spacer rows."
+          }
+        },
+        "technical": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Names, years and change lines each name their subject."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Days of wear' in the change line mirrors '15 days of wear' in the card."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "The word carries the status without the fill."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "No table or spacer rows."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:2c50937587b6c337fad12e773ed35e76725d1f717b3336588017489465bf0173",
+      "checklist": "sha256:b2ea3898d275ddf1fcf5286725f558d7171adcfedbbaab03ef45fb3a9c430967",
+      "images": {
+        "clinical": "sha256:5184988eeb4a9589bd32b5d3defc99be1eba3785a2b0c7c01abca03e9ed3d3ef",
+        "consulting": "sha256:be2f028083bb4b1ba30bd8f930521edf41e3bd15f5295b4d900731ed9e5d0f14",
+        "editorial": "sha256:47859e4452538f799159cb3c764131ead26280e7a6853083fd04602e2fb1a7d7",
+        "midnight": "sha256:d9f6c00a6922918db3e548e8775ad9bf1ca488f89f45e0f9469269c724b96fa2",
+        "neutral": "sha256:af2e0391dce42a9e790c0b72f1d564bb14ccb8748af682b60c92f9712d6d0b83",
+        "technical": "sha256:ee6f7695fc0873d5f99fe56646c80b0e327f3ccb6a222dec2d86f78e8ba1d7b3"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars; rule does not apply."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars here."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars in the block."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:5184988eeb4a9589bd32b5d3defc99be1eba3785a2b0c7c01abca03e9ed3d3ef",
+      "freshHash": "sha256:5184988eeb4a9589bd32b5d3defc99be1eba3785a2b0c7c01abca03e9ed3d3ef",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:be2f028083bb4b1ba30bd8f930521edf41e3bd15f5295b4d900731ed9e5d0f14",
+      "freshHash": "sha256:be2f028083bb4b1ba30bd8f930521edf41e3bd15f5295b4d900731ed9e5d0f14",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:47859e4452538f799159cb3c764131ead26280e7a6853083fd04602e2fb1a7d7",
+      "freshHash": "sha256:47859e4452538f799159cb3c764131ead26280e7a6853083fd04602e2fb1a7d7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:d9f6c00a6922918db3e548e8775ad9bf1ca488f89f45e0f9469269c724b96fa2",
+      "freshHash": "sha256:d9f6c00a6922918db3e548e8775ad9bf1ca488f89f45e0f9469269c724b96fa2",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:af2e0391dce42a9e790c0b72f1d564bb14ccb8748af682b60c92f9712d6d0b83",
+      "freshHash": "sha256:af2e0391dce42a9e790c0b72f1d564bb14ccb8748af682b60c92f9712d6d0b83",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:ee6f7695fc0873d5f99fe56646c80b0e327f3ccb6a222dec2d86f78e8ba1d7b3",
+      "freshHash": "sha256:ee6f7695fc0873d5f99fe56646c80b0e327f3ccb6a222dec2d86f78e8ba1d7b3",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }
