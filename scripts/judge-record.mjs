@@ -328,6 +328,75 @@ export function recordAnswers({
 
 const slug = (model) => model.replaceAll(/[^a-z0-9.-]/gi, "-")
 
+export function retireVerdicts({
+  verdictsDir,
+  sheet,
+  model,
+  reason,
+  currentSheet,
+  date = new Date().toISOString().slice(0, 10),
+}) {
+  if (!reason?.trim()) throw new Error("Give --reason for retiring the verdict.")
+  if (!model?.trim()) throw new Error("Give a judge model.")
+  const separator = sheet.indexOf("--")
+  const block = separator < 0 ? sheet : sheet.slice(0, separator)
+  const variant = separator < 0 ? undefined : sheet.slice(separator + 2)
+  const folder = path.join(verdictsDir, block)
+  const onSheet = (
+    existsSync(folder)
+      ? readdirSync(folder)
+          .filter((file) => file.endsWith(".json"))
+          .sort()
+      : []
+  )
+    .map((file) => ({ file, verdict: readJson(path.join(folder, file)) }))
+    .filter(({ verdict }) => verdict.variant === variant)
+  if (onSheet.length === 0) throw new Error(`${sheet} has no verdict file.`)
+  const mine = onSheet.filter(({ verdict }) => verdict.judge.model === model)
+  if (mine.length === 0) throw new Error(`${sheet} has no verdict from ${model}.`)
+  const live = mine.filter(({ verdict }) =>
+    Object.values(verdict.answers).some((rules) => Object.keys(rules).length > 0),
+  )
+  if (live.length === 0) throw new Error(`${sheet} has no answers from ${model} to retire.`)
+  const retirements = live.map(({ file, verdict }) => {
+    const current = currentSheet({ block, format: verdict.format ?? "wide", variant })
+    if (current === undefined) throw new Error(`${sheet} is not a sheet the catalog draws.`)
+    return { file, verdict, current }
+  })
+  return retirements.map(({ file, verdict, current }) => {
+    const { definition, checklist, images, imageDiffs, decisions, answers, history = [] } = verdict
+    const moved = Object.fromEntries(Object.entries(answers).filter(([, rules]) => Object.keys(rules).length > 0))
+    const retired = Object.entries(moved).flatMap(([style, rules]) =>
+      Object.keys(rules).map((rule) => ({ style, rule, reasons: [reason], settledBy: [] })),
+    )
+    replaceJson(path.join(folder, file), {
+      block,
+      ...(verdict.format === undefined ? {} : { format: verdict.format }),
+      ...(variant === undefined ? {} : { variant }),
+      definition: current.definition,
+      checklist: current.checklist,
+      judge: verdict.judge,
+      date,
+      images: {},
+      answers: {},
+      history: [
+        ...history,
+        {
+          definition,
+          checklist,
+          ...(images === undefined ? {} : { images }),
+          ...(imageDiffs === undefined ? {} : { imageDiffs }),
+          ...(decisions === undefined ? {} : { decisions }),
+          date,
+          answers: moved,
+          retired,
+        },
+      ],
+    })
+    return { file: `${block}/${file}`, answers: retired.length }
+  })
+}
+
 export function renameModel({ verdictsDir, block, from, to, reason, date = new Date().toISOString().slice(0, 10) }) {
   if (!from?.trim() || !to?.trim() || from === to) throw new Error("Give --from and --to, two different model ids.")
   if (!reason?.trim()) throw new Error("Give --reason for the new model id.")
