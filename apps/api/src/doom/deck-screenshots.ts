@@ -37,7 +37,7 @@ function missingOf(shots: Shots): readonly NodeId[] {
 
 type OpenTab = { readonly deck: DeckId; readonly selection: TabSelection | undefined }
 
-type Wanted = { readonly until: number; readonly slides: ReadonlySet<NodeId> }
+type Wanted = { readonly until: number; readonly requests: Set<ReadonlySet<NodeId>> }
 
 export class DeckScreenshots {
   private readonly decks = new Map<DeckId, Shots>()
@@ -56,13 +56,15 @@ export class DeckScreenshots {
     this.now = now
   }
 
-  want(deck: DeckId, slides: readonly NodeId[]): void {
-    const held = this.wanting.get(deck)
-    const kept = held !== undefined && held.until > this.now() ? held.slides : []
-    this.wanting.set(deck, { until: this.now() + screenshotsWantedMilliseconds, slides: new Set([...kept, ...slides]) })
+  private want(deck: DeckId, slides: readonly ScreenshotKey[]): () => void {
+    const requests = this.wanting.get(deck)?.requests ?? new Set<ReadonlySet<NodeId>>()
+    const request = new Set(slides.map(({ slide }) => slide))
+    requests.add(request)
+    this.wanting.set(deck, { until: this.now() + screenshotsWantedMilliseconds, requests })
     const woken = this.painters.get(deck) ?? new Set()
     this.painters.delete(deck)
     for (const each of woken) each()
+    return () => requests.delete(request)
   }
 
   wanted(deck: DeckId): boolean {
@@ -73,7 +75,8 @@ export class DeckScreenshots {
   wantedAmong(deck: DeckId, slides: readonly NodeId[]): readonly NodeId[] {
     const held = this.wanting.get(deck)
     if (held === undefined || held.until <= this.now()) return []
-    return slides.filter((slide) => held.slides.has(slide))
+    const wanted = new Set([...held.requests].flatMap((request) => [...request]))
+    return slides.filter((slide) => wanted.has(slide))
   }
 
   openTab(email: string): OpenTab | undefined {
@@ -151,10 +154,6 @@ export class DeckScreenshots {
     }
     if (!this.leased(deck)) return "no painter"
     const before = slides.map(({ slide, key }) => this.fontFailure(deck, slide, key))
-    this.want(
-      deck,
-      slides.map(({ slide }) => slide),
-    )
     const current = (): Taken =>
       new Map(
         slides.flatMap(({ slide, key }, at): (readonly [NodeId, SlideShot])[] => {
@@ -165,12 +164,18 @@ export class DeckScreenshots {
         }),
       )
     let taken = current()
+    if (taken.size === slides.length) return taken
     const until = AbortSignal.timeout(wait)
-    while (taken.size < slides.length && !until.aborted) {
-      await this.wait(deck, until)
-      taken = current()
+    const release = this.want(deck, slides)
+    try {
+      while (taken.size < slides.length && !until.aborted) {
+        await this.wait(deck, until)
+        taken = current()
+      }
+      return taken
+    } finally {
+      release()
     }
-    return taken
   }
 
   keep(deck: DeckId, revision: number, screenshots: SlideScreenshots): readonly NodeId[] {

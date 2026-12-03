@@ -161,21 +161,87 @@ describe("the latest screenshot of each slide, as a painter painted it", () => {
 })
 
 describe("the slides an agent has asked to see", () => {
-  it("wants nothing until an agent asks, then the slides it asked for, until the window passes", () => {
+  it("keeps earlier screenshots cached but only asks the painter to capture slides an agent is waiting for", async () => {
+    const screenshots = new DeckScreenshots()
+    screenshots.keep(
+      deck,
+      1,
+      report(
+        [
+          [first, "a"],
+          [second, "b"],
+        ],
+        [image(first, "a")],
+      ),
+    )
+    expect(await screenshots.take(deck, [{ slide: first, key: key("a") }], 1_000)).toEqual(new Map([[first, "QUFB"]]))
+
+    const taking = screenshots.take(deck, [{ slide: second, key: key("b") }], 1_000)
+    const missing = screenshots.keep(
+      deck,
+      2,
+      report([
+        [first, "c"],
+        [second, "b"],
+      ]),
+    )
+    const wanted = screenshots.wantedAmong(deck, missing)
+    screenshots.keep(
+      deck,
+      2,
+      report(
+        [
+          [first, "c"],
+          [second, "b"],
+        ],
+        [image(second, "b")],
+      ),
+    )
+
+    expect(await taking).toEqual(new Map([[second, "QUFB"]]))
+    expect(wanted).toEqual([second])
+  })
+
+  it("keeps both overlapping requests and releases each when it finishes", async () => {
+    const screenshots = new DeckScreenshots()
+    const keys: readonly [NodeId, string][] = [
+      [first, "a"],
+      [second, "b"],
+    ]
+    screenshots.keep(deck, 1, report(keys))
+    const one = screenshots.take(deck, [{ slide: first, key: key("a") }], 1_000)
+    const two = screenshots.take(deck, [{ slide: second, key: key("b") }], 1_000)
+    expect(screenshots.wantedAmong(deck, [first, second])).toEqual([first, second])
+
+    screenshots.keep(deck, 1, report(keys, [image(first, "a")]))
+    expect(await one).toEqual(new Map([[first, "QUFB"]]))
+    expect(screenshots.wantedAmong(deck, [first, second])).toEqual([second])
+    screenshots.keep(deck, 1, report(keys, [image(second, "b")]))
+    expect(await two).toEqual(new Map([[second, "QUFB"]]))
+    expect(screenshots.wantedAmong(deck, [first, second])).toEqual([])
+  })
+
+  it("clears demand after an agent's wait expires", async () => {
+    const screenshots = new DeckScreenshots()
+    screenshots.keep(deck, 1, report([[first, "a"]]))
+    const taking = screenshots.take(deck, [{ slide: first, key: key("a") }], 0)
+    expect(screenshots.wantedAmong(deck, [first])).toEqual([first])
+    expect(await taking).toEqual(new Map())
+    expect(screenshots.wantedAmong(deck, [first])).toEqual([])
+  })
+
+  it("keeps telling a connecting painter that an agent asked until the window passes", async () => {
     let now = 1_000
     const screenshots = new DeckScreenshots(undefined, () => now)
-    expect(screenshots.wantedAmong(deck, [first, second])).toEqual([])
-    screenshots.want(deck, [first])
-    expect(screenshots.wantedAmong(deck, [first, second])).toEqual([first])
+    expect(screenshots.wanted(deck)).toBe(false)
+    screenshots.keep(deck, 1, report([[first, "a"]]))
+    const taking = screenshots.take(deck, [{ slide: first, key: key("a") }], 1_000)
+    screenshots.keep(deck, 1, report([[first, "a"]], [image(first, "a")]))
+    await taking
     now += screenshotsWantedMilliseconds - 1
-    screenshots.want(deck, [second])
-    expect(screenshots.wantedAmong(deck, [first, second])).toEqual([first, second])
-    now += screenshotsWantedMilliseconds - 1
-    expect(screenshots.wantedAmong(deck, [first, second])).toEqual([first, second])
-    now += 2
-    expect(screenshots.wantedAmong(deck, [first, second])).toEqual([])
-    screenshots.want(deck, [second])
-    expect(screenshots.wantedAmong(deck, [first, second])).toEqual([second])
+    expect(screenshots.wanted(deck)).toBe(true)
+    now += 1
+    expect(screenshots.wanted(deck)).toBe(false)
   })
 
   it("wakes a painter's lease when an agent asks, and not for another deck", async () => {
@@ -183,11 +249,16 @@ describe("the slides an agent has asked to see", () => {
     const stop = new AbortController()
     let woken: boolean | undefined
     const waiting = screenshots.lease(deck, stop.signal).then((asked) => (woken = asked))
-    screenshots.want(deckOf("other"), [first])
-    await Promise.resolve()
+    const other = deckOf("other")
+    screenshots.keep(other, 1, report([[first, "a"]]))
+    const unrelated = screenshots.take(other, [{ slide: first, key: key("a") }], 1_000)
+    screenshots.keep(other, 1, report([[first, "a"]], [image(first, "a")]))
+    await unrelated
     expect(woken).toBeUndefined()
-    screenshots.want(deck, [first])
+    const taking = screenshots.take(deck, [{ slide: first, key: key("a") }], 1_000)
     expect(await waiting).toBe(true)
+    screenshots.keep(deck, 1, report([[first, "a"]], [image(first, "a")]))
+    await taking
     const gone = new AbortController()
     const left = screenshots.lease(deck, gone.signal)
     gone.abort()
