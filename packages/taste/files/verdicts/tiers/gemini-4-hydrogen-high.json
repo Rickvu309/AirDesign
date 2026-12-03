@@ -1,7 +1,7 @@
 {
   "block": "tiers",
   "definition": "sha256:99bcd71d92bdf15e4eb47ed98d62eba664a7670936fd4ee19792f842a14f3390",
-  "checklist": "sha256:c9c108ad6c7ee099f7bf8f84f304d6147943d2a6154a9d02619d7ed59267e59a",
+  "checklist": "sha256:e212d62cf33fe953fd62e49d7a5130a39ee1c6c34f369f68798ce674d71b15f1",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"

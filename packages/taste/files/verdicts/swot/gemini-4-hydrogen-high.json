@@ -1,7 +1,7 @@
 {
   "block": "swot",
   "definition": "sha256:7e28c79e8ec15a1edc690fb895608b12510ea9640ada28e1dc6af31bc186e11f",
-  "checklist": "sha256:e4ead369e6a36ae147a0b738b3400edd9c220df827cd5418ba34120bc629ed17",
+  "checklist": "sha256:cc430cd272a032d91192a90f3d1c44f30b99fe39e8e60945685b0cd7668873ac",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"

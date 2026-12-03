@@ -1,7 +1,7 @@
 {
   "block": "spectrum",
   "definition": "sha256:6394d05075df603872aed6d985b465fbfe4188e5b376161d639a7757d196ce79",
-  "checklist": "sha256:aaefb842913fe13bacbd1f41c762107bf7789acb4a9c9884d95904b9a939ab9f",
+  "checklist": "sha256:05c487ca20f87ec38d1a0297d54942e458e478a1e083dc53549816c4fd07d696",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"

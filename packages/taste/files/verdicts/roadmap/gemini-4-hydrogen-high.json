@@ -1,7 +1,7 @@
 {
   "block": "roadmap",
   "definition": "sha256:fe0c5171376fe60e93dad4bffd8f9b45576dbc8d427ab05eb08ce2c15123c62f",
-  "checklist": "sha256:1bbd7738d761065adf6c69bb4b0e134ec53fb4c8b7fed24f3eb3a88497a61681",
+  "checklist": "sha256:a95ec22b031f03ae3d118b8b9e64e81f66fa3587fa284931a05609abc756c963",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"

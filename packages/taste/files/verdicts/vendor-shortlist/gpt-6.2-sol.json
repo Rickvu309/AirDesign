@@ -1,7 +1,7 @@
 {
   "block": "vendor-shortlist",
   "definition": "sha256:9b127fc70d8cfdeffd49a901b49ac14292fd31537e4134eca59f6d703e6ef916",
-  "checklist": "sha256:c8667eeb684d990fcfd5dc5cfdcd53aaa5fa1e25cdb1f69927083529eab5d268",
+  "checklist": "sha256:4914a4b721162bf12cd4f74cac91579cdc22ead11f7f9f766a8887044869a005",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

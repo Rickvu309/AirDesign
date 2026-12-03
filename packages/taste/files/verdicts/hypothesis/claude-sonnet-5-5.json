@@ -1,7 +1,7 @@
 {
   "block": "hypothesis",
   "definition": "sha256:05e0013846035ab179f3f254b1f47bd29c4e7e999da2fc9542fa7a781da3fd09",
-  "checklist": "sha256:ee5d68da998e8a8acd0f32d8db99447798765fc535b46b2b5b70257d7f510a23",
+  "checklist": "sha256:0ed402453ada39e90c479e5af68ee9ec232a618f50609f0b088b8aa1ec58b72b",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

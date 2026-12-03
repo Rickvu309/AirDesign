@@ -1,7 +1,7 @@
 {
   "block": "scatter",
   "definition": "sha256:f876f7f1f32992bf3c7adfd89073acda33d83803bf205312bffb0b2d8058be9f",
-  "checklist": "sha256:9e17f68ca8104845080d957349b2c51ce2ee2ee4f8a18de62d83e0ba894d8953",
+  "checklist": "sha256:952f3b6e573dcb190c4f74141c20461034078973ef53db0d923d39cf91b9928c",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

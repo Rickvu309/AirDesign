@@ -1,7 +1,7 @@
 {
   "block": "plan-table",
   "definition": "sha256:e10ddb71cc074cf7d994baaab6c4ee96587355867687ae1589c37f71716bcd59",
-  "checklist": "sha256:0e2fdba011e27108f467b9a965ac3a685a33ba5820eaee6e141c902a9a91c277",
+  "checklist": "sha256:049c4a695574290c4228a55a9e9331fec9cb236be185312451857984487577b8",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

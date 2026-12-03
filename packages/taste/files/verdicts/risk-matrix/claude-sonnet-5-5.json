@@ -1,7 +1,7 @@
 {
   "block": "risk-matrix",
   "definition": "sha256:1b1b6df465f2a76fb1e078f2478aa83314b5e3a7d6f6c9ac02fc8e127331a7bc",
-  "checklist": "sha256:de90ddb1d1e0607e2451299b882f92b0a3ad04a625c771044da9165ff8ec0b87",
+  "checklist": "sha256:27894f85b76f2242ddd84f9b1ff5fc5f39a95213a93b6909a76cf70c9325bc9c",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

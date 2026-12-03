@@ -1,7 +1,7 @@
 {
   "block": "quiz-question",
   "definition": "sha256:17f9ea4eb92f9598aa64dd9ef06112898ffcfb62bcde8e7e3e71165819208488",
-  "checklist": "sha256:902480773073681edf8b66f89233d21e9ba1403a03ea4bcc925f74722628cd0d",
+  "checklist": "sha256:76f1bacffce5ed6c9f21d109a8f805c9919a1cc89b4826f063c897ae8d47d2a6",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"

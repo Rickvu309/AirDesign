@@ -1,7 +1,7 @@
 {
   "block": "venn",
   "definition": "sha256:fc4c30d58697835846470c8a70394b363d6a9b072c583bdb2994861c4a803441",
-  "checklist": "sha256:fdee1bd0bfaae7b54d5629753520dcdefc6ccb1513ed88b7aefad23265ba357f",
+  "checklist": "sha256:5c64b20c1a2eace1beee9a3e40fb644ce91b1fcd79b60e42f106b4313e53998e",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

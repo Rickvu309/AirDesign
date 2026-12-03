@@ -2,7 +2,7 @@
   "block": "stacked-column",
   "variant": "100%",
   "definition": "sha256:f83e680706a32fd39dad543c648bcec06c325d53a77f8dc09cd949128c425d08",
-  "checklist": "sha256:de441382106caab10dbb644ff372fd7427069171bd6f8ffcd97a3ecb025043d7",
+  "checklist": "sha256:73b9bffc355c00ce49f14467fca9e29b431823d3fef15c9931759dc06479c10f",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

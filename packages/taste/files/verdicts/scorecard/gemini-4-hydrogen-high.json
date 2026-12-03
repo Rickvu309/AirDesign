@@ -1,7 +1,7 @@
 {
   "block": "scorecard",
   "definition": "sha256:41df5601d6b53c51e26b985e29fe31632e568a32b364e9ffd3eb81e79b500699",
-  "checklist": "sha256:baea1ef035363bc39fa9644b78cbfbdb75391c9a5aee459ae2eb8a7e3c44d0e5",
+  "checklist": "sha256:d4260f2ded5a34b376c62c84db84934c4b3bbd38a0d583f84f80e27f2a8b8b22",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"

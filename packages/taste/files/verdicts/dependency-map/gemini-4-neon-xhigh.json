@@ -1,7 +1,7 @@
 {
   "block": "dependency-map",
   "definition": "sha256:cecdf617eb647b544b45f55334e1df7a06231394f041589400274f4e9850d4aa",
-  "checklist": "sha256:be35484df107b305cef7b31c37232aedf18914d56239690ca52e3c9b8a95ad19",
+  "checklist": "sha256:bfe870e6f6b7aa74feed0b13e8273b6bde67bd5cb485f44ee975c5e5b3a951b7",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"

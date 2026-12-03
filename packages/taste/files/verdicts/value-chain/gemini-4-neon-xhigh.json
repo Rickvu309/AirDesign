@@ -1,7 +1,7 @@
 {
   "block": "value-chain",
   "definition": "sha256:5b3223a77b4f1672c27e4b04eadbc0f793cd6d485a856402bf4db6d1f2440e6c",
-  "checklist": "sha256:46d5e91be46ab1c557e1be59d479e0b3c2a8eb1ef2ee7c36d3f3b5df6d8276da",
+  "checklist": "sha256:a5bb7384eaef81a98f571aa7347358e0db3b56c33159810dd1969aea0d8c8c40",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"

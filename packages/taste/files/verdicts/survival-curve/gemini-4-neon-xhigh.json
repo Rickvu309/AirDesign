@@ -1,7 +1,7 @@
 {
   "block": "survival-curve",
   "definition": "sha256:57c8c056d0f48fd12679a499fe820d740a0e8e4c9de79353231e41571d1128ea",
-  "checklist": "sha256:a2f94b902415946f4b7c289f2d99dd0ba9bd06a137201df7a8097d55abddba79",
+  "checklist": "sha256:fbe6b0a5e9e536c8b52940af477de44459ad1d971185ff346e2ddf02bf023b9a",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"

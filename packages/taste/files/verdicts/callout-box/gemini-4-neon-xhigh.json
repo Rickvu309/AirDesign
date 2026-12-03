@@ -1,7 +1,7 @@
 {
   "block": "callout-box",
   "definition": "sha256:395ff09406856478e021b6cc2fb805c6f68011d35eb777d91a8615a088d88ea5",
-  "checklist": "sha256:2f7f52cdf5a028d14ef46a9d0fa01249b207fc9e5a1371be1a43523811281c7a",
+  "checklist": "sha256:4f5f21dc2e3f3aba359dfb2a7bcc68f2f3c26ef6420706b84105ec3f7785be9e",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"

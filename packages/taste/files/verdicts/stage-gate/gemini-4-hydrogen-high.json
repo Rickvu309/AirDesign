@@ -1,7 +1,7 @@
 {
   "block": "stage-gate",
   "definition": "sha256:6d1757935ffba8fde34b77bba548503438aac9bee2e6ad990835317cce0def64",
-  "checklist": "sha256:5e154df3df8d17f28dba619c9e4aa4b2ba5d4e47be0150908fab4a867049aa2e",
+  "checklist": "sha256:8f31f774c5127c26e9d9c507e00813748d06d04740c1465e0660bf8193ef1f2d",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"

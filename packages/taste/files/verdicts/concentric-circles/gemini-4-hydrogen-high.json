@@ -1,7 +1,7 @@
 {
   "block": "concentric-circles",
   "definition": "sha256:d6f0ee7405785e1c3072df32b5a8facbacb207fbffb37a7982411c6b84489ae4",
-  "checklist": "sha256:4b6294afec9b97f6003f90f69b6c0d8e327eaa319a640a92865da9f133fe376c",
+  "checklist": "sha256:1723c0774b2d56a820eb4acbe80880cd1f7f0b42cd24777afbf7473eabb26b01",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"

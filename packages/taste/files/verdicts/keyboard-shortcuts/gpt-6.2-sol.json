@@ -1,7 +1,7 @@
 {
   "block": "keyboard-shortcuts",
   "definition": "sha256:8e99429cc24d1dc2189302b9df9f91bc0cb30321d76d616c99854f8e5068bdd7",
-  "checklist": "sha256:403ae07773ef60c94e849fbc4d2d6b7a91ae285df72e1913eeb2f1619aed20e5",
+  "checklist": "sha256:7759bc0f5db242f988dbd477d42cc6b79eb0693510b78a72a0393327c0cd5ddb",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

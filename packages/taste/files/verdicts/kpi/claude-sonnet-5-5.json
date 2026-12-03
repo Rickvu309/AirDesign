@@ -2,7 +2,7 @@
   "block": "kpi",
   "variant": "default",
   "definition": "sha256:c39e1b1afc6a65f0370fd417a33c1dc3d773d545d9883b026c202b6d237cb337",
-  "checklist": "sha256:9e6938a23d51612289c3f55dcc992aa9c6735b8effdfc4e628c222eec29d97d5",
+  "checklist": "sha256:e4234ee42fc712965f9342ff94e1fee0961637eef75a17c3d178a3ed546660c8",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

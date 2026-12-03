@@ -1,7 +1,7 @@
 {
   "block": "gap-analysis",
   "definition": "sha256:cff9f86000d496a9d4af31a15fd1eeff0cee77fa94240142041588907ac8a379",
-  "checklist": "sha256:16335a6fa73366e29b86f72b92f5d5b1910d3edcbac5e2e577d18655f8f76dea",
+  "checklist": "sha256:4ed190c620539ca93d3b80c06a2d4aa9e1f63177f4a5e57d24546a94b5613208",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"

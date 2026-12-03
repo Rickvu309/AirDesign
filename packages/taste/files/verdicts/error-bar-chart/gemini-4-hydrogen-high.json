@@ -1,7 +1,7 @@
 {
   "block": "error-bar-chart",
   "definition": "sha256:95df898e94c5c3e0077ad6f8e451b3e6eecaa5ffa9f734a7b7f52bfce34e1d9d",
-  "checklist": "sha256:77c04dd3e1d31f6af7a7d31991cccfbdb475323089dfaf130b46a861454b5af7",
+  "checklist": "sha256:05ce90155138fda0b9f9d363fe07cf815e8a7b5221a5d8052ffbd50447f82458",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"

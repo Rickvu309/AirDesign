@@ -1,7 +1,7 @@
 {
   "block": "peer-strip",
   "definition": "sha256:9a27f027f9c5f57ea84e0b9c223904a05e1e0296037b5351bfc94f0bc3f020ee",
-  "checklist": "sha256:608b873249582482279c0a68b39c99df94c619def0c6fd546d28b9c2a7be19dd",
+  "checklist": "sha256:c55b22c4934ad2f94837e9d3b14560f4ff8ea6bb2f8a9cae06da476df1ee790c",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"

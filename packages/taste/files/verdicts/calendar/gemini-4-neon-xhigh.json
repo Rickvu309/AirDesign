@@ -1,7 +1,7 @@
 {
   "block": "calendar",
   "definition": "sha256:c7627339dd246dbd8c543fccd30ea9343618df8a293bb19d475b7a580d466343",
-  "checklist": "sha256:e4394a292cd3a9d7f32f4c199e83c3609d835be76cd16b493e3fa9ded54528a7",
+  "checklist": "sha256:e27b7c8e3655a6f131ef26cd4c68e239ca849ba3d4f205082be1b64beacf8f1e",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"

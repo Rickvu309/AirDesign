@@ -1,7 +1,7 @@
 {
   "block": "findings-and-implications",
   "definition": "sha256:b0f9ca07d4877e605b1d7203dbd5c5468184c68c3178b52c54ddc458144d55a0",
-  "checklist": "sha256:58313436892e7312a3922bb9d8c1beef718da5f87f8809eca01ae90bae70de26",
+  "checklist": "sha256:4853b7e1b1f3ed141e7b28b1995743be2aa45598bc788e727e6b0459666eda78",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

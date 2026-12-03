@@ -1,7 +1,7 @@
 {
   "block": "waffle",
   "definition": "sha256:5dd7c69049f40e917b7df445e27bb6ef0da3daa767130a400953467aa6892cf2",
-  "checklist": "sha256:d105f7d079d132d3df18ca274a12ce151a25add69d2eca18193e5c68e4801e3f",
+  "checklist": "sha256:0af3c80aba4d42d8fd65a0b76b4fac9159b27f2b251d922d052436ee29d5f135",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

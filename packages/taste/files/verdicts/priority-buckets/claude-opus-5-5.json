@@ -1,7 +1,7 @@
 {
   "block": "priority-buckets",
   "definition": "sha256:59838400b9fd65fe321cc094c58bf7adf11b687971b572a568f7eb095eb0866a",
-  "checklist": "sha256:b2cde9a1abbdd009efcd1752fad6f300ce4360660ca0dd2120ebbce546c7cefb",
+  "checklist": "sha256:56109682f5bf01edcf0be241e7f8e15843bc823dc59e125be508237c4de784f2",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

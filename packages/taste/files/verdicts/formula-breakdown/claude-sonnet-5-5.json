@@ -1,7 +1,7 @@
 {
   "block": "formula-breakdown",
   "definition": "sha256:960cc3bbe8e9d06107fc118fb473d33e12fa137f8cdd3298f2d244f62cb7dc02",
-  "checklist": "sha256:393e1b6a0b7fa7f0f4118e3fcadcd09dc7818546c6f768587253d8ec4e43d37e",
+  "checklist": "sha256:0fd1bd07ab44e0d9a980f6553152eb8e055b8e94c128f539503e3f5f4f049946",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

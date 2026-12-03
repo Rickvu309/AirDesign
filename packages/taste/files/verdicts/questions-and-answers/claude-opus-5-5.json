@@ -1,7 +1,7 @@
 {
   "block": "questions-and-answers",
   "definition": "sha256:0b0fedee41f632a9dcdb794a3310a480bd71f86575a69d8b3c10d5fedb1dcf69",
-  "checklist": "sha256:146d32e1b8c706059ac27f4b63af3a19b1e76cd941fe3782559aa7d8d03483bc",
+  "checklist": "sha256:f8143b32a9af13aa44674b7cc3d1e8df71f5d7a3909cc32fd1b528c9ddc3c50f",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

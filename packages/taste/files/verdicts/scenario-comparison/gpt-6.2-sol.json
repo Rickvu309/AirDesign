@@ -1,7 +1,7 @@
 {
   "block": "scenario-comparison",
   "definition": "sha256:b7d397b4f46187ff2571a5486c5a0a0d70052b7b9d466428fa1430b25cc62202",
-  "checklist": "sha256:6bc69b92461b9a597307d7701dfe0938935309f52f4ebf3c890551a5e0962f0a",
+  "checklist": "sha256:0946d74edb8b34e13ab2ec441cea33360a1537fe51f32460e4f45a4a909318c0",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

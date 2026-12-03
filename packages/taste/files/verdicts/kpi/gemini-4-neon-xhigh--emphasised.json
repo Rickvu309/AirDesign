@@ -2,7 +2,7 @@
   "block": "kpi",
   "variant": "emphasised",
   "definition": "sha256:39e1763023d135a791acbff8829f35ee5b122f2ae3cdb5aa750e62f3d6247508",
-  "checklist": "sha256:9e6938a23d51612289c3f55dcc992aa9c6735b8effdfc4e628c222eec29d97d5",
+  "checklist": "sha256:e4234ee42fc712965f9342ff94e1fee0961637eef75a17c3d178a3ed546660c8",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"

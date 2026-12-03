@@ -1,7 +1,7 @@
 {
   "block": "conversation",
   "definition": "sha256:584ab60ae4b4bba0fb0c9f6eb4847214497183302e81f3cdf887ee542046e696",
-  "checklist": "sha256:81d1ee9de9e0b9ce5df8b692010b9b5ead909c6212ed2763e79e763f95a6c38d",
+  "checklist": "sha256:af7b0b3e25500e266d43b8662876388565efcacad108c7cd9da1de10dd8576db",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

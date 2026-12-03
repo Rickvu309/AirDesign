@@ -1,7 +1,7 @@
 {
   "block": "heat-map",
   "definition": "sha256:3f812cb260f4100dac5f959ec32e3548b9fe838883f09100b692469892e73082",
-  "checklist": "sha256:30c79ac40552d24c05e195f72c9247f4eb0e802666245ec8b0cf36f288a9d6dd",
+  "checklist": "sha256:1e122af1beb0a4136666dafc6112029a5081da561c36ea6cc797746e3308ac3e",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"

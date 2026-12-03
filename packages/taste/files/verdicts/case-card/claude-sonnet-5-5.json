@@ -1,7 +1,7 @@
 {
   "block": "case-card",
   "definition": "sha256:7f0237acf32b2d5f7b7a3f49b9899a929628e0c3f40659853e81c62f94053dd3",
-  "checklist": "sha256:5bccc1a0ecc81e32cd8dbc25c2b26a3daa97492f30ef37ad83a64f57a7b1c12c",
+  "checklist": "sha256:fd57a6dd29d0e0a91f42c33b4e47f0838c3277d9e8eded72952ab1c186b50191",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

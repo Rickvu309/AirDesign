@@ -1,7 +1,7 @@
 {
   "block": "competitor-grid",
   "definition": "sha256:d696a35165fc17aacbbf53def4aa9ba22ab8d05db3155036205bef8d7353bd03",
-  "checklist": "sha256:eeb09c245a593acd9253c44d11431bf3669b5b74eb88c184273fcc69c0a2c2d0",
+  "checklist": "sha256:ac3c8554fa961e84f2f30e2e7a10e5d1928a5af1ac21a2df58de35680f30d644",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"

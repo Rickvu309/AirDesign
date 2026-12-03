@@ -1,7 +1,7 @@
 {
   "block": "forest-plot",
   "definition": "sha256:13185e416f3a06e8509372e220127880186802f4057c8dbb79616f840188be13",
-  "checklist": "sha256:27a37521bd2f519e3d8d043b3d5e97d965a47017ba6fae5a9f759119a607390b",
+  "checklist": "sha256:8f281ae8a5245fb5a07a975ce2bfe0bff31f368ee42c1bda492fbc8b245e1445",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

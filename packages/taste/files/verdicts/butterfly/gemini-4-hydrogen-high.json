@@ -1,7 +1,7 @@
 {
   "block": "butterfly",
   "definition": "sha256:a2a7391cad150d9edeb5cf6a626ba613fda6ac89f2a9189d846c879c1e796b06",
-  "checklist": "sha256:61821906ebfa4d91139059fcf0fb00a7dc466fb4a216e64ea72a974a4a2f5b57",
+  "checklist": "sha256:2af8d130f71968652343d8ef6a045b8e635074e67ae2f6f52303cf0c0178cec6",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"

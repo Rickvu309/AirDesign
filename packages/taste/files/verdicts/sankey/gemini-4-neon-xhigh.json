@@ -1,7 +1,7 @@
 {
   "block": "sankey",
   "definition": "sha256:68ea1af81eef0a501170cbecfe6daa4415ff823d4250a1b13f4fde2804498f37",
-  "checklist": "sha256:bfe856f9c96b354bfdd787a1f43a0a47d949510905784ba4237268e31cffee03",
+  "checklist": "sha256:b5de12192e87811cb3b4eb6a44e7f2de3b1ec99ca6346f1a7b874812990aeb48",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"

@@ -1,7 +1,7 @@
 {
   "block": "assumptions",
   "definition": "sha256:7bbb6afe912af2f035e87b2a3b4e1b2a211f4593c774757474c45180c312ebdf",
-  "checklist": "sha256:bef4d9a5d514f2d0b2d2962ef556f92915bafce1908fffdc483f7c251e8deb97",
+  "checklist": "sha256:d966945480c8de312efa1269962238d74e5f5fb72e2c7fa685058334bf6c8701",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

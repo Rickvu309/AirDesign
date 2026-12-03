@@ -1,7 +1,7 @@
 {
   "block": "gantt",
   "definition": "sha256:0d2458c575f4e611e9112d8a170e52696f294ee155e6ef98a8d67426e26cc8e8",
-  "checklist": "sha256:52593acabbcdfdec703babe4f3d6e9d5ab616c4552d87fc3b0a195a40d5d5e14",
+  "checklist": "sha256:1648057b71320ac32744efd472c89f28a8ba7daf08d732648a6ab551feab8ba0",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

@@ -1,7 +1,7 @@
 {
   "block": "then-and-now",
   "definition": "sha256:2c50937587b6c337fad12e773ed35e76725d1f717b3336588017489465bf0173",
-  "checklist": "sha256:b2ea3898d275ddf1fcf5286725f558d7171adcfedbbaab03ef45fb3a9c430967",
+  "checklist": "sha256:378b797f9c960bdbffd7e4a19d19faf1f5419c79a2c8a40b65ed9f88c66cb0a7",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"

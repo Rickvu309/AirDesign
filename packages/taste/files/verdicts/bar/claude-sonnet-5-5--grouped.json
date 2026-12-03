@@ -2,7 +2,7 @@
   "block": "bar",
   "variant": "grouped",
   "definition": "sha256:b98ec67a7b8f705ad1e8cfabfc97c39cbe16e100929e0d8657b4ab644b6e8a28",
-  "checklist": "sha256:44d885ef2ad6a38fb7e7eee0617bee61f71a40ad2eb1f2366270e067c37ee5d9",
+  "checklist": "sha256:4c15f8997062a5fa21090431b4bbab41c6de6bdcdee811adf61e18db6436ce6c",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
