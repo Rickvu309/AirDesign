@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { blocks, formats, newDeckTheme, problemRules, styles, variablesOf, type Need } from "@airdesign/taste"
+import { blocks, formats, newDeckTheme, styles, variablesOf, type Need } from "@airdesign/taste"
 import { beforeAll, describe, expect, it } from "vitest"
 
 import { callTool, type DeckHost, type Session } from "../index.js"
@@ -83,16 +83,16 @@ export function testBlockSizes(need: Need, format: (typeof formats)[number]["nam
             : { w: v["layout.region.body.w"], h: v["layout.region.body.h"] }
           const props = ${JSON.stringify(props)}
           const own = insert({ kind: "block", block: "${block}", parent: "${slides[0]}", box: at, ...props })
-          const { box: { w, h }, problems } = get({ target: own })
+          const { box: { w, h } } = get({ target: own })
           const growth = { w: w * 1.5, h: h * 1.5 }
           const large = { ...at, w: Math.min(growth.w, room.w), h: Math.min(growth.h, room.h) }
           const place = (box) => insert({ kind: "block", block: "${block}", parent: insert({ kind: "slide" }), box, ...props })
-          ;({ room, problems, growth, large, ids: [place({ ...at, ...${JSON.stringify(minimum)} }), own, place(large)] })
+          ;({ room, growth, large, ids: [place({ ...at, ...${JSON.stringify(minimum)} }), own, place(large)] })
         `,
             deck,
           )
           expect(answer.ok, JSON.stringify(answer.fields)).toBe(true)
-          const { room, problems, growth, large, ids } = answer.fields.result
+          const { room, growth, large, ids } = answer.fields.result
           const [fold] = by.decks.values()
           expect(fold).toBeDefined()
           expect(ids).toHaveLength(3)
@@ -100,19 +100,15 @@ export function testBlockSizes(need: Need, format: (typeof formats)[number]["nam
             const node = doom.nodeId(id)
             const slide = doom.slideOf(fold!, node)
             expect(slide).toBeDefined()
-            const drawn = doom.resolveSlide(fold!, slide!, estimate)
-            const { w, h } = drawn.find((layer) => layer.id === node)!.box
+            const { w, h } = doom.solveLayout(fold!, slide!, estimate).get(node)!
             const at = `${["minimum", "default", "1.5x"][index]} at ${String(w)} × ${String(h)} px`
             if (index === 2 && (growth.w !== large.w || growth.h !== large.h))
               await annotate(`${at} (capped by slide room)`)
             expect(h, at).toBeLessThanOrEqual(room.h)
             expect(w, at).toBeLessThanOrEqual(room.w)
-            expect(doom.slideLayoutProblems(fold!, slide!, drawn, estimate, problemRules), at).toEqual([])
           }
-          expect(
-            ignoringEmptyPictures([...problems, ...(answer.fields.problems ?? [])]),
-            `${block} in ${label} / ${format}`,
-          ).toEqual([])
+          expect(ignoringEmptyPictures(answer.fields.problems ?? []), `${block} in ${label} / ${format}`).toEqual([])
+          expect(answer.fields.note).toContain("Layout clear:")
         },
       )
     })
