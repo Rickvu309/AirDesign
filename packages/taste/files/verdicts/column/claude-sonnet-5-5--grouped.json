@@ -8,6 +8,14 @@
     "model": "claude-sonnet-5-5"
   },
   "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:874a2c22ff9231526b22dd876619593960d54c93a26f3ccfd1b5c878bc76ee73",
+    "consulting": "sha256:9bdba311c90c9b9950446d64a583c6b1ca92918fe09814f9a00cfe54b4c2addc",
+    "editorial": "sha256:9f14777b4523d9bfad6d3f4a5aa0a737123bc0bf845af16156b33ec0701f1ca9",
+    "midnight": "sha256:8980a2f4ba776c8ef73aa33634cb54b50814a503fe39fe4eaea8708d94f17222",
+    "neutral": "sha256:e2cb0e1cee9b30a111097511116838f2ec58c39d3f3b97651ae72e9f5b82432d",
+    "technical": "sha256:dc6f4a91106f859481abdb1ecb7a32299d364fdb184eae07ac63b19b802df200"
+  },
   "answers": {
     "clinical": {
       "column-time-or-few": {
@@ -25,10 +33,6 @@
       "column-cluster-spacing": {
         "answer": "yes",
         "evidence": "Columns are about 174 px wide; space between the Jun and Jul clusters (x 579 to 781) is about 202 px, wider than one column, while the two columns in a cluster nearly touch."
-      },
-      "column-missing": {
-        "answer": "n/a",
-        "evidence": "Jun, Jul and Aug all have both columns; no period is absent."
       },
       "column-focus": {
         "answer": "n/a",
@@ -50,10 +54,6 @@
         "answer": "yes",
         "evidence": "Month names and value labels are all horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Category names are three letters (Jun, Jul, Aug), nothing long to shorten."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "Columns are vertical, with month names centred below; no labels beside horizontal bars."
@@ -69,18 +69,6 @@
       "value-label-exterior-column": {
         "answer": "yes",
         "evidence": "All values (535, 472, 622, 548, 606, 559) float above their column tops; none are negative."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance or difference marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart present."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All six values are positive."
       },
       "value-label-number-precision": {
         "answer": "yes",
@@ -133,16 +121,32 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate source line under the clinical chart on white is legible."
+      },
+      "column-missing": {
+        "answer": "n/a",
+        "evidence": "No missing period: Jun, Jul and Aug each hold both a deep navy 1960 column and an outlined 1959 column."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the month captions Jun Jul Aug sit centred under each navy and outlined pair."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: both years appear as full absolute columns and no difference bars are drawn."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: the white slide holds only vertical columns, each with a number above it."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: every column starts at the baseline, with labels like 535 and 472 over June."
       }
     },
     "consulting": {
       "column-time-or-few": {
         "answer": "yes",
         "evidence": "Only three short categories, Jun, Jul, Aug, all months."
-      },
-      "column-ranked": {
-        "answer": "n/a",
-        "evidence": "Months in calendar order; a time axis, so ranking is not needed."
       },
       "column-grouped-time": {
         "answer": "yes",
@@ -151,18 +155,6 @@
       "column-cluster-spacing": {
         "answer": "yes",
         "evidence": "Column width about 174 px; clusters are separated by about 202 px (x 579 to 781), more than one column."
-      },
-      "column-missing": {
-        "answer": "n/a",
-        "evidence": "All three months have data for both years."
-      },
-      "column-focus": {
-        "answer": "n/a",
-        "evidence": "No single column is coloured differently; fill versus outline is the series key throughout."
-      },
-      "column-context": {
-        "answer": "n/a",
-        "evidence": "The prior-year column is the comparison itself; no separate target or average to draw."
       },
       "label-identifies-target": {
         "answer": "yes",
@@ -175,14 +167,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "Month names and year tags are set flat on the white slide."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Names are three-letter months."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Vertical columns; no horizontal-bar labels."
       },
       "label-contrast": {
         "answer": "yes",
@@ -203,10 +187,6 @@
       "value-label-selective-line": {
         "answer": "n/a",
         "evidence": "Royal-blue and outlined columns are the only marks; no line is drawn to label."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Values 472 to 622 are all positive, so negative formatting is never exercised."
       },
       "value-label-number-precision": {
         "answer": "yes",
@@ -259,16 +239,40 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey Box, Jenkins and Reinsel credit is readable on the white slide."
+      },
+      "column-ranked": {
+        "answer": "n/a",
+        "evidence": "The columns are time periods, not categories: Jun, Jul and Aug appear in calendar order with royal blue and outlined columns."
+      },
+      "column-missing": {
+        "answer": "n/a",
+        "evidence": "No missing period: June, July and August each have both a filled 1960 column and an outlined 1959 column."
+      },
+      "column-focus": {
+        "answer": "n/a",
+        "evidence": "No single column in its own colour: all three 1960 columns share the same royal blue fill, with outlined white 1959 columns beside them."
+      },
+      "column-context": {
+        "answer": "n/a",
+        "evidence": "No target or average matters to the message: the title is about growth over 1959, and no reference line is drawn."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the axis labels are the three short month names Jun, Jul and Aug."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the chart is vertical columns, with month labels centred below each pair on the baseline."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: all columns rise from the baseline and labels read 535, 472, 622, 548, 606, 559."
       }
     },
     "editorial": {
       "column-time-or-few": {
         "answer": "yes",
         "evidence": "Three month categories with short names on a cream slide."
-      },
-      "column-ranked": {
-        "answer": "n/a",
-        "evidence": "Jun, Jul, Aug follow the calendar; periods need no ranking."
       },
       "column-grouped-time": {
         "answer": "yes",
@@ -277,10 +281,6 @@
       "column-cluster-spacing": {
         "answer": "yes",
         "evidence": "Columns about 174 px; the gap between clusters (x 579 to 781) is about 202 px, wider than a column."
-      },
-      "column-missing": {
-        "answer": "n/a",
-        "evidence": "No month is absent; all six columns exist."
       },
       "column-focus": {
         "answer": "n/a",
@@ -302,14 +302,6 @@
         "answer": "yes",
         "evidence": "Month names and year tags are flat under the brown columns."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Only three-letter months."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Vertical columns, so no side-by-side bar labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark grey month names on cream."
@@ -325,14 +317,6 @@
       "value-label-variance": {
         "answer": "n/a",
         "evidence": "The 1960 versus 1959 gap is not drawn as a variance bar; only the two columns are shown."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Brown solid and outlined hollow columns only; no line plotted on the cream slide."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Only positive values."
       },
       "value-label-number-precision": {
         "answer": "yes",
@@ -385,16 +369,36 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Warm grey credit line on cream is comfortably readable."
+      },
+      "column-ranked": {
+        "answer": "n/a",
+        "evidence": "The columns are months, a natural time order: Jun, Jul, Aug left to right in brown fill and outline."
+      },
+      "column-missing": {
+        "answer": "n/a",
+        "evidence": "No missing period: the cream slide has a brown 1960 column and an outlined 1959 column for every month."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name appears; the labels Jun, Jul and Aug sit in small grey type under the baseline."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the brown filled columns stand upright above the month captions."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: the slide has only vertical columns, with a number above each column top."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: each brown column rises from the cream slide's baseline toward labels such as 535 and 606."
       }
     },
     "midnight": {
       "column-time-or-few": {
         "answer": "yes",
         "evidence": "Three month categories (Jun, Jul, Aug) on navy."
-      },
-      "column-ranked": {
-        "answer": "n/a",
-        "evidence": "Time periods in calendar order; ranking is not applicable."
       },
       "column-grouped-time": {
         "answer": "yes",
@@ -403,14 +407,6 @@
       "column-cluster-spacing": {
         "answer": "yes",
         "evidence": "Column width about 174 px; clusters sit about 202 px apart (x 579 to 781), wider than one column."
-      },
-      "column-missing": {
-        "answer": "n/a",
-        "evidence": "No missing period; each month has two columns."
-      },
-      "column-focus": {
-        "answer": "n/a",
-        "evidence": "Pale fill versus outline is the series encoding throughout; no one column is singled out."
       },
       "column-context": {
         "answer": "n/a",
@@ -428,37 +424,13 @@
         "answer": "yes",
         "evidence": "Jun, Jul, Aug and the 1960 and 1959 tags are set flat with no rotation on the navy slide."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Category names are three-letter months."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Vertical columns, no horizontal bar labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light grey-blue month names on dark navy."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Not a horizontal bar chart."
-      },
       "value-label-exterior-column": {
         "answer": "yes",
         "evidence": "White values sit over the top of each column; all values positive."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No delta marker joins the pale and outlined columns."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Pale columns and white-outlined columns only; no line on the navy slide."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All numbers positive."
       },
       "value-label-number-precision": {
         "answer": "yes",
@@ -511,16 +483,48 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Light grey-blue on dark navy."
+      },
+      "column-ranked": {
+        "answer": "n/a",
+        "evidence": "The columns represent months, not unordered categories: Jun, Jul, Aug run chronologically on the dark navy slide."
+      },
+      "column-missing": {
+        "answer": "n/a",
+        "evidence": "No missing period: the pale blue 1960 columns and white-outlined 1959 columns are present for all three months."
+      },
+      "column-focus": {
+        "answer": "n/a",
+        "evidence": "No lone column in its own colour: the same pale blue fill is used on every 1960 column, with outlined 1959 partners."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: axis labels are only Jun, Jul and Aug in light grey."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the pale blue columns stand upright over the baseline on the dark slide."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the labels sit above vertical column tops, such as 606 over the August pale blue column."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: the July pair shows a pale blue column at 622 next to an outlined column at 548."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: the dark slide draws only paired columns, each with a white number above."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: each pale blue column rises from the baseline up to labels such as 622 and 606."
       }
     },
     "neutral": {
       "column-time-or-few": {
         "answer": "yes",
         "evidence": "Just three months, Jun, Jul, Aug."
-      },
-      "column-ranked": {
-        "answer": "n/a",
-        "evidence": "Columns follow calendar order as periods."
       },
       "column-grouped-time": {
         "answer": "yes",
@@ -530,17 +534,9 @@
         "answer": "yes",
         "evidence": "Column width 174 px; between-cluster gap about 202 px (x 579 to 781)."
       },
-      "column-missing": {
-        "answer": "n/a",
-        "evidence": "All months are present for both years."
-      },
       "column-focus": {
         "answer": "n/a",
         "evidence": "No single column has its own colour; solid versus hollow only separates series."
-      },
-      "column-context": {
-        "answer": "n/a",
-        "evidence": "Prior-year columns serve as the reference; no separate target or average."
       },
       "label-identifies-target": {
         "answer": "yes",
@@ -554,21 +550,9 @@
         "answer": "yes",
         "evidence": "Jun, Jul, Aug and numeric tags are unrotated."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Three-letter months only."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Vertical columns; labels are centred below, not beside horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark grey month names on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars."
       },
       "value-label-exterior-column": {
         "answer": "yes",
@@ -581,10 +565,6 @@
       "value-label-selective-line": {
         "answer": "n/a",
         "evidence": "Indigo and hollow columns are the only marks; no line series exists."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Only positive numbers."
       },
       "value-label-number-precision": {
         "answer": "yes",
@@ -637,16 +617,40 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Mid-grey text under the chart is readable on white."
+      },
+      "column-ranked": {
+        "answer": "n/a",
+        "evidence": "The columns are time periods in calendar order: Jun, Jul and Aug, shown as navy filled and black-outlined columns."
+      },
+      "column-missing": {
+        "answer": "n/a",
+        "evidence": "No missing period: each of the three months on the white slide has both a navy 1960 column and an outlined 1959 column."
+      },
+      "column-context": {
+        "answer": "n/a",
+        "evidence": "No target or average carries the message: the title says travel rose year on year, and the plot has no reference line."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the three month labels beneath the baseline are three letters each."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the navy columns stand vertically with month names underneath."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars exist: the outside labels are stacked above vertical navy and outlined column ends."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: each navy column on the white slide rises from the grey baseline toward labels such as 548 or 559."
       }
     },
     "technical": {
       "column-time-or-few": {
         "answer": "yes",
         "evidence": "Categories Jun, Jul, Aug are months."
-      },
-      "column-ranked": {
-        "answer": "n/a",
-        "evidence": "Time periods in calendar order, not ranked by value."
       },
       "column-grouped-time": {
         "answer": "yes",
@@ -655,10 +659,6 @@
       "column-cluster-spacing": {
         "answer": "yes",
         "evidence": "Column width 174 px; cluster gap about 202 px (x 579 to 781), wider than one column."
-      },
-      "column-missing": {
-        "answer": "n/a",
-        "evidence": "No absent month."
       },
       "column-focus": {
         "answer": "n/a",
@@ -680,37 +680,13 @@
         "answer": "yes",
         "evidence": "Month labels and values on the near-white slide are set flat."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Names are three letters."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Vertical columns, not horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark month labels on near-white."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The columns are vertical, so the horizontal-bar label rule has nothing to judge."
-      },
       "value-label-exterior-column": {
         "answer": "yes",
         "evidence": "All values (535, 472, 622, 548, 606, 559) float above their column tops."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance mark drawn."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Dark navy and outlined columns only; no line is plotted."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All six passenger values are positive thousands; no negative to check."
       },
       "value-label-number-precision": {
         "answer": "yes",
@@ -763,17 +739,238 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate credit line is readable on near-white under the columns."
+      },
+      "column-ranked": {
+        "answer": "n/a",
+        "evidence": "The columns are months in time order: Jun, Jul, Aug under dark navy and white-outlined columns."
+      },
+      "column-missing": {
+        "answer": "n/a",
+        "evidence": "No missing period: the near-white slide shows two columns, filled and outlined, for each of June, July and August."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the axis shows only Jun, Jul and Aug in blue-grey."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the navy filled columns rise from a single grey baseline."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: values such as 1960 535 sit above vertical column tops rather than beside bar ends."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: the chart compares 1960 with 1959 as two full-height columns, not as a delta."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: the slide is only vertical paired columns with numeric labels above them."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: all columns sit above the baseline and every label is a plain positive number."
       }
     }
   },
-  "images": {
-    "clinical": "sha256:874a2c22ff9231526b22dd876619593960d54c93a26f3ccfd1b5c878bc76ee73",
-    "consulting": "sha256:9bdba311c90c9b9950446d64a583c6b1ca92918fe09814f9a00cfe54b4c2addc",
-    "editorial": "sha256:9f14777b4523d9bfad6d3f4a5aa0a737123bc0bf845af16156b33ec0701f1ca9",
-    "midnight": "sha256:8980a2f4ba776c8ef73aa33634cb54b50814a503fe39fe4eaea8708d94f17222",
-    "neutral": "sha256:e2cb0e1cee9b30a111097511116838f2ec58c39d3f3b97651ae72e9f5b82432d",
-    "technical": "sha256:dc6f4a91106f859481abdb1ecb7a32299d364fdb184eae07ac63b19b802df200"
-  },
+  "history": [
+    {
+      "definition": "sha256:e43b2799dc8bdcd21ada79a798273f9c2e50a69442392ce28059839fb0b67478",
+      "checklist": "sha256:e588447fe2df5d5af99bea6445e8f9ab456a9e374835ce3f6c74281718a702c3",
+      "images": {
+        "clinical": "sha256:874a2c22ff9231526b22dd876619593960d54c93a26f3ccfd1b5c878bc76ee73",
+        "consulting": "sha256:9bdba311c90c9b9950446d64a583c6b1ca92918fe09814f9a00cfe54b4c2addc",
+        "editorial": "sha256:9f14777b4523d9bfad6d3f4a5aa0a737123bc0bf845af16156b33ec0701f1ca9",
+        "midnight": "sha256:8980a2f4ba776c8ef73aa33634cb54b50814a503fe39fe4eaea8708d94f17222",
+        "neutral": "sha256:e2cb0e1cee9b30a111097511116838f2ec58c39d3f3b97651ae72e9f5b82432d",
+        "technical": "sha256:dc6f4a91106f859481abdb1ecb7a32299d364fdb184eae07ac63b19b802df200"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "column-missing": {
+            "answer": "n/a",
+            "evidence": "Jun, Jul and Aug all have both columns; no period is absent."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Category names are three letters (Jun, Jul, Aug), nothing long to shorten."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance or difference marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart present."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All six values are positive."
+          }
+        },
+        "consulting": {
+          "column-ranked": {
+            "answer": "n/a",
+            "evidence": "Months in calendar order; a time axis, so ranking is not needed."
+          },
+          "column-missing": {
+            "answer": "n/a",
+            "evidence": "All three months have data for both years."
+          },
+          "column-focus": {
+            "answer": "n/a",
+            "evidence": "No single column is coloured differently; fill versus outline is the series key throughout."
+          },
+          "column-context": {
+            "answer": "n/a",
+            "evidence": "The prior-year column is the comparison itself; no separate target or average to draw."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Names are three-letter months."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Vertical columns; no horizontal-bar labels."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Values 472 to 622 are all positive, so negative formatting is never exercised."
+          }
+        },
+        "editorial": {
+          "column-ranked": {
+            "answer": "n/a",
+            "evidence": "Jun, Jul, Aug follow the calendar; periods need no ranking."
+          },
+          "column-missing": {
+            "answer": "n/a",
+            "evidence": "No month is absent; all six columns exist."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Only three-letter months."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Vertical columns, so no side-by-side bar labels."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Brown solid and outlined hollow columns only; no line plotted on the cream slide."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Only positive values."
+          }
+        },
+        "midnight": {
+          "column-ranked": {
+            "answer": "n/a",
+            "evidence": "Time periods in calendar order; ranking is not applicable."
+          },
+          "column-missing": {
+            "answer": "n/a",
+            "evidence": "No missing period; each month has two columns."
+          },
+          "column-focus": {
+            "answer": "n/a",
+            "evidence": "Pale fill versus outline is the series encoding throughout; no one column is singled out."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Category names are three-letter months."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Vertical columns, no horizontal bar labels."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Not a horizontal bar chart."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No delta marker joins the pale and outlined columns."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Pale columns and white-outlined columns only; no line on the navy slide."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All numbers positive."
+          }
+        },
+        "neutral": {
+          "column-ranked": {
+            "answer": "n/a",
+            "evidence": "Columns follow calendar order as periods."
+          },
+          "column-missing": {
+            "answer": "n/a",
+            "evidence": "All months are present for both years."
+          },
+          "column-context": {
+            "answer": "n/a",
+            "evidence": "Prior-year columns serve as the reference; no separate target or average."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Three-letter months only."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Vertical columns; labels are centred below, not beside horizontal bars."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Only positive numbers."
+          }
+        },
+        "technical": {
+          "column-ranked": {
+            "answer": "n/a",
+            "evidence": "Time periods in calendar order, not ranked by value."
+          },
+          "column-missing": {
+            "answer": "n/a",
+            "evidence": "No absent month."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Names are three letters."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Vertical columns, not horizontal bars."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The columns are vertical, so the horizontal-bar label rule has nothing to judge."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance mark drawn."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Dark navy and outlined columns only; no line is plotted."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All six passenger values are positive thousands; no negative to check."
+          }
+        }
+      }
+    }
+  ],
   "imageDiffs": {
     "clinical": {
       "judgedHash": "sha256:874a2c22ff9231526b22dd876619593960d54c93a26f3ccfd1b5c878bc76ee73",

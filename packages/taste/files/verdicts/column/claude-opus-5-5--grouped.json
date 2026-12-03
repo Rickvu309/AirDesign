@@ -1,0 +1,201 @@
+{
+  "block": "column",
+  "variant": "grouped",
+  "definition": "sha256:e43b2799dc8bdcd21ada79a798273f9c2e50a69442392ce28059839fb0b67478",
+  "checklist": "sha256:e588447fe2df5d5af99bea6445e8f9ab456a9e374835ce3f6c74281718a702c3",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "consulting": "sha256:9bdba311c90c9b9950446d64a583c6b1ca92918fe09814f9a00cfe54b4c2addc",
+    "editorial": "sha256:9f14777b4523d9bfad6d3f4a5aa0a737123bc0bf845af16156b33ec0701f1ca9",
+    "midnight": "sha256:8980a2f4ba776c8ef73aa33634cb54b50814a503fe39fe4eaea8708d94f17222",
+    "neutral": "sha256:e2cb0e1cee9b30a111097511116838f2ec58c39d3f3b97651ae72e9f5b82432d",
+    "technical": "sha256:dc6f4a91106f859481abdb1ecb7a32299d364fdb184eae07ac63b19b802df200",
+    "clinical": "sha256:874a2c22ff9231526b22dd876619593960d54c93a26f3ccfd1b5c878bc76ee73"
+  },
+  "answers": {
+    "clinical": {
+      "column-missing": {
+        "answer": "n/a",
+        "evidence": "No missing period: dark navy 1960 and outlined 1959 columns for all of Jun, Jul, Aug."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: labels Jun, Jul, Aug set in narrow sans."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: each month has only a dark navy 1960 column and a black-outlined 1959 column, e.g. Jul 622 beside 548."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: grouped vertical columns with labels over each column."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: every column rises from the baseline; the shortest is the outlined June 1959 column at 472."
+      }
+    },
+    "consulting": {
+      "column-ranked": {
+        "answer": "n/a",
+        "evidence": "Columns are time periods: Jun, Jul, Aug month groups in calendar order, royal blue 1960 vs outlined 1959."
+      },
+      "column-missing": {
+        "answer": "n/a",
+        "evidence": "No missing period: Jun, Jul and Aug each show both a 1960 and a 1959 column."
+      },
+      "column-focus": {
+        "answer": "n/a",
+        "evidence": "No single column in its own colour: all three 1960 columns are royal blue, all 1959 columns are white outlines."
+      },
+      "column-context": {
+        "answer": "n/a",
+        "evidence": "No target or average in the message: the title compares 1960 to 1959 by month, shown as paired columns."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the x-axis carries Jun, Jul and Aug, each centred under a royal blue and outlined column pair."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: vertical columns with month labels centred below the baseline."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: all six columns stand above the axis, from the outlined Jun 1959 at 472 to the royal blue Jul at 622."
+      }
+    },
+    "editorial": {
+      "column-ranked": {
+        "answer": "n/a",
+        "evidence": "Columns are periods: months Jun to Aug in calendar order with brown 1960 and outlined 1959 columns."
+      },
+      "column-missing": {
+        "answer": "n/a",
+        "evidence": "No missing period: all three summer months carry two columns, e.g. Jul 622 and 548."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: three-letter month labels under a thin grey baseline."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: tall vertical columns on a cream page, labels below each pair."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: grouped columns only, value labels above each column."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: brown 1960 columns read 535, 622, 606 and outlined 1959 columns 472, 548, 559, all above the baseline."
+      }
+    },
+    "midnight": {
+      "column-ranked": {
+        "answer": "n/a",
+        "evidence": "Columns are time periods: Jun, Jul, Aug left to right, light periwinkle 1960 beside white-outlined 1959."
+      },
+      "column-missing": {
+        "answer": "n/a",
+        "evidence": "No missing period: three month pairs present, Jun 535/472 through Aug 606/559."
+      },
+      "column-focus": {
+        "answer": "n/a",
+        "evidence": "No single column in its own colour: every 1960 column is the same periwinkle fill on the dark slide."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: grey three-letter months sit below the light baseline on the navy background, centred under each pair."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: vertical columns rise from a grey baseline on navy."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: labels sit above vertical column tops, e.g. 606 over the Aug 1960 column."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: Aug pairs a periwinkle 606 column with a white-outlined 559 column, with nothing drawn between them."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: six columns in three pairs, no points or line."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: on the dark slide the periwinkle Jul column at 622 is tallest and nothing drops below the grey baseline."
+      }
+    },
+    "neutral": {
+      "column-ranked": {
+        "answer": "n/a",
+        "evidence": "Columns are periods: navy 1960 and outlined 1959 columns grouped by Jun, Jul, Aug in month order."
+      },
+      "column-missing": {
+        "answer": "n/a",
+        "evidence": "No missing period: each of the three months shows two columns with labels."
+      },
+      "column-context": {
+        "answer": "n/a",
+        "evidence": "No target or average matters: the message is month-by-month growth vs prior year, shown by outlined 1959 columns."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: Jun, Jul and Aug are printed in grey below a long baseline spanning the white slide."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: vertical navy and white columns on a white slide."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: values like 559 are printed above the Aug outline column top."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: lowest label is 472 on the June 1959 outline column."
+      }
+    },
+    "technical": {
+      "column-ranked": {
+        "answer": "n/a",
+        "evidence": "Columns are time periods: Jun, Jul, Aug in sequence, dark navy actuals with outlined prior year."
+      },
+      "column-missing": {
+        "answer": "n/a",
+        "evidence": "No missing period: June through August all present with paired columns on the baseline."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the month ticks Jun, Jul, Aug sit under a thin rule beneath dark navy and outlined columns."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: vertical columns on a pale blue-white page with centred month labels."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: 622 sits above the July navy column, not beside a bar end."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: June has a navy column labelled 1960 535 next to an outlined column labelled 1959 472, only absolute heights."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: three month groups of filled navy and hollow outlined columns on a pale grey-blue background."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: June labels read 1960 535 and 1959 472, both positive."
+      }
+    }
+  }
+}

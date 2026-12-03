@@ -1,0 +1,205 @@
+{
+  "block": "bar",
+  "variant": "grouped",
+  "definition": "sha256:b98ec67a7b8f705ad1e8cfabfc97c39cbe16e100929e0d8657b4ab644b6e8a28",
+  "checklist": "sha256:44d885ef2ad6a38fb7e7eee0617bee61f71a40ad2eb1f2366270e067c37ee5d9",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "editorial": "sha256:311ae5c6ee68a961bbe514a244df4384c6f4126a5f92afbabf3d3e7aa925a18d",
+    "midnight": "sha256:8a3ae5c630fa1ed42ef6504190535af54ba74811dd2e468608f3fa7e4441e5cb",
+    "technical": "sha256:58cbfc1af283eadebc09af7a1abe5fc012b9d0d0dae83f7f40bcb16d517c5731",
+    "consulting": "sha256:8217fd147f23f504704f44a7bd8229fdb1f84d8050f04fae71fc5b225b6ff5e3",
+    "neutral": "sha256:461e1f2bc05fa62ca982f756c999b6737ff4dc8494b5432e798b12eaa7c34294",
+    "clinical": "sha256:1db78f0f1b5cabe55833f6e78f007ae110329ca050ebded92331275193971fc1"
+  },
+  "answers": {
+    "clinical": {
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: dark navy and sky-blue bars carry raw values like Nevada 46.0 and 12.2."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: grouped horizontal bars set in a narrow sans, no plotted line."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value labels longer than three digits: the clinical sky-blue Murder bars carry 12.2, 9.0, 15.4, 13.0 in a condensed sans."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle reads murder and rape arrests in four US states, 1973, per 100,000 residents: unit, measure with unit, period."
+      }
+    },
+    "consulting": {
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "No stacks: royal blue Rape bar 46.0 and lavender Murder bar 12.2 for Nevada are separate bars."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "n/a",
+        "evidence": "No 100% stacked chart: bar lengths differ with value, Nevada's royal blue bar reaches far beyond North Carolina's 16.1."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: the chart shows absolute arrest rates, e.g. 31.9 and 15.4 for Florida, with no delta."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: grouped horizontal bars in a humanist sans, value labels at bar ends."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: all labels positive, the lowest being 9.0 on California's lavender bar."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No label over three digits: values span 9.0 to 46.0, such as North Carolina 16.1."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle gives four US states, murder and rape arrests per 100,000 residents, 1973."
+      }
+    },
+    "editorial": {
+      "bar-stack-meaning": {
+        "answer": "n/a",
+        "evidence": "No stacked bars: each state has a separate dark brown Rape bar above a pale tan Murder bar, both starting at the axis."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "No stacks: Nevada's 46.0 Rape bar and 12.2 Murder bar sit on separate rows, each from the left axis line."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: only absolute rates such as California 40.6 and 9.0 printed at bar ends, no delta bars."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: horizontal grouped bars on a cream page, labels at every bar end."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: the smallest label is California murder 9.0, all bars extend right from the axis."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value label exceeds three digits: labels run from 9.0 to 46.0, e.g. Florida 31.9 and 15.4."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle names four US states as the unit, arrests per 100,000 residents as measure and unit, and 1973 as the period."
+      }
+    },
+    "midnight": {
+      "bar-stack-meaning": {
+        "answer": "n/a",
+        "evidence": "No stacked bars: periwinkle Rape and slate-blue Murder bars sit one under the other per state on the dark navy slide."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "No stacks: Florida shows a 31.9 light bar and a separate 15.4 darker bar, each anchored at the thin left axis."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: bars run horizontally from a left axis, labels sit to the right of bar ends."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: white end labels give raw rates like North Carolina 16.1 and 13.0, no difference bars."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: eight horizontal bars in four state pairs, no points or lines."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: all eight white labels are positive, lowest is 9.0 on California's murder bar."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value labels longer than three digits: on the navy slide the white labels top out at Rape 46.0 and bottom at 9.0."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: longest label is North Carolina, shown in full beside the bottom pair."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "White title plus grey subtitle give four US states, murder and rape arrests per 100,000 residents, and 1973."
+      }
+    },
+    "neutral": {
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "No stacks: each state has a navy Rape bar and a periwinkle Murder bar on separate lines."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: horizontal bars with labels such as 13.0 placed right of the bar end."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: the Florida pair shows a navy bar ending at 31.9 and a periwinkle bar ending at 15.4, each plain absolute rates."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: four pairs of horizontal bars on a white slide."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: all bars extend right from the axis, smallest is 9.0."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No label longer than three digits: the largest is 46.0 next to the Nevada navy bar."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: North Carolina is the longest and fits unabbreviated left of the axis."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Title and subtitle name four US states, arrests per 100,000 residents as the measure, and 1973."
+      }
+    },
+    "technical": {
+      "bar-stack-meaning": {
+        "answer": "n/a",
+        "evidence": "No stacked bars: deep navy Rape bars and grey-blue Murder bars are drawn as separate rows on a pale blue-white page."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "No stacks: California's 40.6 and 9.0 bars are two independent bars from the axis, not segments."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: the bars are horizontal; values like 12.2 sit right of the light Murder bar."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: labels are plain values such as Florida 31.9 and 15.4 beside the bar ends."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: a grouped horizontal bar chart with a single vertical axis rule at the left."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: every bar grows rightward; the bottom pair reads 16.1 and 13.0."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No labels longer than three digits: top value is Rape 46.0, written with one decimal."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle in slate grey states four US states, arrests per 100,000 residents, and the year 1973."
+      }
+    }
+  }
+}

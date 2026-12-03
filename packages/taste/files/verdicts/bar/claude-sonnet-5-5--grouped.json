@@ -8,6 +8,14 @@
     "model": "claude-sonnet-5-5"
   },
   "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:1db78f0f1b5cabe55833f6e78f007ae110329ca050ebded92331275193971fc1",
+    "consulting": "sha256:8217fd147f23f504704f44a7bd8229fdb1f84d8050f04fae71fc5b225b6ff5e3",
+    "editorial": "sha256:311ae5c6ee68a961bbe514a244df4384c6f4126a5f92afbabf3d3e7aa925a18d",
+    "midnight": "sha256:8a3ae5c630fa1ed42ef6504190535af54ba74811dd2e468608f3fa7e4441e5cb",
+    "neutral": "sha256:461e1f2bc05fa62ca982f756c999b6737ff4dc8494b5432e798b12eaa7c34294",
+    "technical": "sha256:58cbfc1af283eadebc09af7a1abe5fc012b9d0d0dae83f7f40bcb16d517c5731"
+  },
   "answers": {
     "clinical": {
       "bar-category-order": {
@@ -50,21 +58,9 @@
         "answer": "n/a",
         "evidence": "Chart uses horizontal bars only; there are no vertical columns."
       },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks or plan-versus-actual deltas are drawn."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart is present, only horizontal bars."
-      },
       "value-label-negative-format": {
         "answer": "n/a",
         "evidence": "All eight values are positive rates; no negative number appears to format."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Labels are at most three digits with one decimal (46.0, 9.0, 16.1); nothing needs scaling."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -114,10 +110,6 @@
         "answer": "yes",
         "evidence": "Subtitle 'Murder and rape arrests in four US states, 1973, per 100,000 residents' gives measure, place and year."
       },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "This is a crime-statistics exhibit, not an IBCS financial report, so no reporting unit or scenario applies."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black bold title and slate subtitle on white both read well above the thresholds."
@@ -137,6 +129,22 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Mid-slate source text on white is dark enough for 4.5:1."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: the deep navy and sky blue bars show raw rates, for example Florida 31.9 and 15.4."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: the slide is entirely horizontal bars in navy and sky blue with end-of-bar labels."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value label has over three digits; the biggest, 46.0, sits right of the long navy Nevada bar."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Charcoal headline and slate subtitle name four US states, arrests per 100,000 residents for murder and rape, and 1973 as the period."
       }
     },
     "consulting": {
@@ -164,14 +172,6 @@
         "answer": "n/a",
         "evidence": "Nothing is stacked; two independent bars per state, not components of a whole."
       },
-      "bar-stack-shared-edge": {
-        "answer": "n/a",
-        "evidence": "There are no stacked bars here, so no component sits on a stack baseline."
-      },
-      "bar-stack-normalised-extent": {
-        "answer": "n/a",
-        "evidence": "Values are raw rates, not a 100% stacked presentation."
-      },
       "value-label-exterior-bar": {
         "answer": "yes",
         "evidence": "Every number (46.0, 40.6, 31.9, 16.1 and the Murder values) is placed to the right of its bar end; none negative."
@@ -179,22 +179,6 @@
       "value-label-exterior-column": {
         "answer": "n/a",
         "evidence": "Only horizontal bars are drawn, no vertical columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance or delta marks appear."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line series exists on the slide."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No value is negative, so there is no negative format to check."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "All labels are two digits with one decimal, within three digits."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -244,10 +228,6 @@
         "answer": "yes",
         "evidence": "Grey subtitle gives measure (arrests per 100,000 residents), four US states and 1973."
       },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not a financial IBCS exhibit; title concerns arrest rates, so reporting unit and scenario do not apply."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy title and mid-grey subtitle on white both clear the thresholds."
@@ -267,6 +247,34 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey source text on white looks near 5:1 or better."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "No stacked bars: royal blue Rape bars and light periwinkle Murder bars sit as paired rows for each of four states."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "n/a",
+        "evidence": "No 100% stacked chart: bars end at different lengths, from 46.0 for Nevada down to 13.0 for North Carolina, rather than at one common endpoint."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: the bars are absolute values, with Nevada at 46.0 and 12.2 and no change bars drawn."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart is present; the white slide holds only grouped horizontal bars with direct labels."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: the eight labels from 46.0 down to 9.0 are all positive and every bar grows rightward."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No label longer than three digits: the readings are one-decimal rates, with 46.0 the largest."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The dark teal headline and grey subtitle say four US states, murder and rape arrests per 100,000 residents, 1973, so the unit, measure and period are clear."
       }
     },
     "editorial": {
@@ -290,14 +298,6 @@
         "answer": "yes",
         "evidence": "Cluster gap is about 45 px (495 to 540), bars about 38 px thick."
       },
-      "bar-stack-meaning": {
-        "answer": "n/a",
-        "evidence": "No stacked bars; each state has two independent bars."
-      },
-      "bar-stack-shared-edge": {
-        "answer": "n/a",
-        "evidence": "No stacks are drawn, so no shared stack edge exists."
-      },
       "bar-stack-normalised-extent": {
         "answer": "n/a",
         "evidence": "Chart shows absolute rates in clusters, not a 100% stack."
@@ -309,22 +309,6 @@
       "value-label-exterior-column": {
         "answer": "n/a",
         "evidence": "All marks are horizontal bars, no columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance mark present."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart on this slide."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Every value is positive; nothing to format negatively."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Labels are short, like 9.0 and 31.9, at most three digits."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -374,10 +358,6 @@
         "answer": "yes",
         "evidence": "Subtitle names the measure (arrests per 100,000 residents), four US states and 1973."
       },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Arrest statistics, not an IBCS financial exhibit; no reporting unit or scenario is required."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title and taupe-grey subtitle on cream both read clearly."
@@ -397,6 +377,34 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Warm grey source text on cream is dark enough for 4.5:1."
+      },
+      "bar-stack-meaning": {
+        "answer": "n/a",
+        "evidence": "No stacked bars here: each state shows two separate brown and tan bars side by side, each starting at the axis."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "No stacked bars on this cream slide; Nevada, California, Florida and North Carolina each hold a dark brown Rape bar above a tan Murder bar."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: Nevada pairs a brown bar reading 46.0 with a tan bar reading 12.2 drawn from the axis."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: the chart is horizontal bars, and every bar carries its own value label at its right end."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: all eight bars run rightward from the axis and labels read 46.0, 12.2, 40.6, 9.0, 31.9, 15.4, 16.1, 13.0."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No label longer than three digits: the longest labels are one-decimal rates such as 46.0 and 40.6 in the brown-and-tan chart."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Headline plus subtitle name the unit (four US states), the measure with unit (murder and rape arrests per 100,000 residents) and the period (1973), set in dark type on the cream slide."
       }
     },
     "midnight": {
@@ -420,14 +428,6 @@
         "answer": "yes",
         "evidence": "Gap between clusters about 45 px (494 to 539), larger than the roughly 37 px bar."
       },
-      "bar-stack-meaning": {
-        "answer": "n/a",
-        "evidence": "Bars are paired, not stacked into a total."
-      },
-      "bar-stack-shared-edge": {
-        "answer": "n/a",
-        "evidence": "No stacked bars, so no shared component edge."
-      },
       "bar-stack-normalised-extent": {
         "answer": "n/a",
         "evidence": "Raw rates per 100,000 are shown; not a 100% stack."
@@ -435,26 +435,6 @@
       "value-label-exterior-bar": {
         "answer": "yes",
         "evidence": "White numbers (46.0, 40.6, 12.2, 9.0) sit to the right of each bar end; no negatives."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical columns on this slide."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks appear."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart drawn."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values exist."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Values are at most three digits with one decimal."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -471,10 +451,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "'North Carolina' is the longest label and is fully shown; no truncation needed."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
@@ -504,10 +480,6 @@
         "answer": "yes",
         "evidence": "Subtitle includes the measure per 100,000 residents, four US states and 1973."
       },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Arrest-rate chart rather than an IBCS financial exhibit, so no reporting unit or scenario is asked."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White title and light grey-blue subtitle on near-black navy are well above thresholds."
@@ -527,6 +499,42 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Muted light blue-grey on dark navy is comfortably above 4.5:1."
+      },
+      "bar-stack-meaning": {
+        "answer": "n/a",
+        "evidence": "No stacked bars: the dark navy slide shows pale periwinkle Rape bars and darker slate-blue Murder bars placed as pairs, not stacked."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "No stacked bars; the four state groups each pair a light blue 46.0-style bar with a dim blue shorter bar on a common left axis."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: bars are horizontal and each label sits to the right of its bar end rather than above a column."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: the Nevada row places a light periwinkle bar at 46.0 above a slate bar at 12.2 on the dark ground."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart appears; the dark slide contains only horizontal bars with white value labels."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: every bar extends right from the thin grey axis and all labels (e.g. 9.0, 15.4) are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No label exceeds three digits; the largest white label is 46.0 beside the Nevada pale-blue bar."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the left labels are Nevada, California, Florida and North Carolina, all short and unwrapped."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "White bold headline with a grey subtitle states four US states, murder and rape arrests per 100,000 residents, 1973, so unit, measure and period are all readable on the dark background."
       }
     },
     "neutral": {
@@ -554,10 +562,6 @@
         "answer": "n/a",
         "evidence": "No stacked totals; bars are grouped side by side."
       },
-      "bar-stack-shared-edge": {
-        "answer": "n/a",
-        "evidence": "There is no stack on this slide."
-      },
       "bar-stack-normalised-extent": {
         "answer": "n/a",
         "evidence": "The chart is not 100% stacked; bars show raw rates."
@@ -565,26 +569,6 @@
       "value-label-exterior-bar": {
         "answer": "yes",
         "evidence": "Values such as 46.0, 31.9 and 13.0 are placed right of their bar ends; all positive."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns, only horizontal bars."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance mark appears."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart is present."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All values are positive."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Every label is at most three digits (e.g. 16.1)."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -601,10 +585,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No category is long; 'North Carolina' shows in full."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
@@ -634,10 +614,6 @@
         "answer": "yes",
         "evidence": "Subtitle states per-100,000 arrests, four US states, 1973."
       },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS financial exhibit, so reporting unit and scenario are not applicable to an arrest-rate title."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Black title and grey subtitle on white are clearly legible."
@@ -657,6 +633,38 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey source text on white is dark enough for 4.5:1."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "No stacked bars: the white slide pairs a deep navy bar with a cornflower bar per state, each starting at the axis."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: the navy and cornflower bars run horizontally and labels sit right of the bar tips."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: California shows a navy bar labelled 40.6 over a cornflower bar labelled 9.0 from one axis."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart appears; the only marks are eight horizontal bars with labels at their ends."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: all eight bars start at the grey axis and stretch rightward to labels like 31.9."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No label is longer than three digits; the largest printed value is 46.0 on the Nevada navy bar."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: state labels such as North Carolina fit on one line beside the axis."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Black bold title with grey subtitle gives the unit (four US states), the measure (murder and rape arrests per 100,000 residents) and the year 1973."
       }
     },
     "technical": {
@@ -680,14 +688,6 @@
         "answer": "yes",
         "evidence": "Gap between clusters about 46 px (488 to 534) against bars about 38 px."
       },
-      "bar-stack-meaning": {
-        "answer": "n/a",
-        "evidence": "No stacked bars are drawn here."
-      },
-      "bar-stack-shared-edge": {
-        "answer": "n/a",
-        "evidence": "Nothing is stacked, so no stack baseline to share."
-      },
       "bar-stack-normalised-extent": {
         "answer": "n/a",
         "evidence": "Absolute rates in grouped bars, not a 100% stack."
@@ -695,26 +695,6 @@
       "value-label-exterior-bar": {
         "answer": "yes",
         "evidence": "Numbers (46.0, 12.2, 40.6, 9.0...) sit right of each bar end; no negatives."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical columns in this chart."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance mark is shown."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart appears."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative value is present."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Labels have two digits and one decimal at most."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -764,10 +744,6 @@
         "answer": "yes",
         "evidence": "Subtitle gives measure, four US states, 1973, per 100,000 residents."
       },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "An arrest-statistics exhibit, not IBCS financial reporting; no reporting unit or scenario to identify."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy title and slate subtitle on off-white clear the thresholds."
@@ -787,17 +763,242 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate source text on off-white is above 4.5:1."
+      },
+      "bar-stack-meaning": {
+        "answer": "n/a",
+        "evidence": "No stacked bars: on the near-white slide each state has an unstacked dark navy bar over a lighter steel-blue bar."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "No stacked bars; Florida's navy 31.9 bar and its pale blue 15.4 bar sit in separate rows, each beginning at the axis."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: the navy and steel-blue bars are horizontal, with labels placed beside their right ends."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: bar lengths are raw rates per 100,000 and nothing is drawn as a delta from a baseline."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: only horizontal paired bars with a small value label at each bar tip are drawn."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: all bars point right of the vertical grey rule, with labels such as 16.1 and 13.0 for North Carolina."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No label has more than three digits; the biggest is 46.0 next to the long navy Nevada bar."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The bold navy title and blue-grey subtitle identify US states as the unit, arrests per 100,000 residents as the measure, and 1973 as the period."
       }
     }
   },
-  "images": {
-    "clinical": "sha256:1db78f0f1b5cabe55833f6e78f007ae110329ca050ebded92331275193971fc1",
-    "consulting": "sha256:8217fd147f23f504704f44a7bd8229fdb1f84d8050f04fae71fc5b225b6ff5e3",
-    "editorial": "sha256:311ae5c6ee68a961bbe514a244df4384c6f4126a5f92afbabf3d3e7aa925a18d",
-    "midnight": "sha256:8a3ae5c630fa1ed42ef6504190535af54ba74811dd2e468608f3fa7e4441e5cb",
-    "neutral": "sha256:461e1f2bc05fa62ca982f756c999b6737ff4dc8494b5432e798b12eaa7c34294",
-    "technical": "sha256:58cbfc1af283eadebc09af7a1abe5fc012b9d0d0dae83f7f40bcb16d517c5731"
-  },
+  "history": [
+    {
+      "definition": "sha256:b98ec67a7b8f705ad1e8cfabfc97c39cbe16e100929e0d8657b4ab644b6e8a28",
+      "checklist": "sha256:44d885ef2ad6a38fb7e7eee0617bee61f71a40ad2eb1f2366270e067c37ee5d9",
+      "images": {
+        "clinical": "sha256:1db78f0f1b5cabe55833f6e78f007ae110329ca050ebded92331275193971fc1",
+        "consulting": "sha256:8217fd147f23f504704f44a7bd8229fdb1f84d8050f04fae71fc5b225b6ff5e3",
+        "editorial": "sha256:311ae5c6ee68a961bbe514a244df4384c6f4126a5f92afbabf3d3e7aa925a18d",
+        "midnight": "sha256:8a3ae5c630fa1ed42ef6504190535af54ba74811dd2e468608f3fa7e4441e5cb",
+        "neutral": "sha256:461e1f2bc05fa62ca982f756c999b6737ff4dc8494b5432e798b12eaa7c34294",
+        "technical": "sha256:58cbfc1af283eadebc09af7a1abe5fc012b9d0d0dae83f7f40bcb16d517c5731"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks or plan-versus-actual deltas are drawn."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart is present, only horizontal bars."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Labels are at most three digits with one decimal (46.0, 9.0, 16.1); nothing needs scaling."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "This is a crime-statistics exhibit, not an IBCS financial report, so no reporting unit or scenario applies."
+          }
+        },
+        "consulting": {
+          "bar-stack-shared-edge": {
+            "answer": "n/a",
+            "evidence": "There are no stacked bars here, so no component sits on a stack baseline."
+          },
+          "bar-stack-normalised-extent": {
+            "answer": "n/a",
+            "evidence": "Values are raw rates, not a 100% stacked presentation."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance or delta marks appear."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line series exists on the slide."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No value is negative, so there is no negative format to check."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "All labels are two digits with one decimal, within three digits."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not a financial IBCS exhibit; title concerns arrest rates, so reporting unit and scenario do not apply."
+          }
+        },
+        "editorial": {
+          "bar-stack-meaning": {
+            "answer": "n/a",
+            "evidence": "No stacked bars; each state has two independent bars."
+          },
+          "bar-stack-shared-edge": {
+            "answer": "n/a",
+            "evidence": "No stacks are drawn, so no shared stack edge exists."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance mark present."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart on this slide."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Every value is positive; nothing to format negatively."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Labels are short, like 9.0 and 31.9, at most three digits."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Arrest statistics, not an IBCS financial exhibit; no reporting unit or scenario is required."
+          }
+        },
+        "midnight": {
+          "bar-stack-meaning": {
+            "answer": "n/a",
+            "evidence": "Bars are paired, not stacked into a total."
+          },
+          "bar-stack-shared-edge": {
+            "answer": "n/a",
+            "evidence": "No stacked bars, so no shared component edge."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns on this slide."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks appear."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart drawn."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values exist."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Values are at most three digits with one decimal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "'North Carolina' is the longest label and is fully shown; no truncation needed."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Arrest-rate chart rather than an IBCS financial exhibit, so no reporting unit or scenario is asked."
+          }
+        },
+        "neutral": {
+          "bar-stack-shared-edge": {
+            "answer": "n/a",
+            "evidence": "There is no stack on this slide."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns, only horizontal bars."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance mark appears."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart is present."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All values are positive."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Every label is at most three digits (e.g. 16.1)."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No category is long; 'North Carolina' shows in full."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS financial exhibit, so reporting unit and scenario are not applicable to an arrest-rate title."
+          }
+        },
+        "technical": {
+          "bar-stack-meaning": {
+            "answer": "n/a",
+            "evidence": "No stacked bars are drawn here."
+          },
+          "bar-stack-shared-edge": {
+            "answer": "n/a",
+            "evidence": "Nothing is stacked, so no stack baseline to share."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns in this chart."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance mark is shown."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart appears."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative value is present."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Labels have two digits and one decimal at most."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "An arrest-statistics exhibit, not IBCS financial reporting; no reporting unit or scenario to identify."
+          }
+        }
+      }
+    }
+  ],
   "imageDiffs": {
     "clinical": {
       "judgedHash": "sha256:1db78f0f1b5cabe55833f6e78f007ae110329ca050ebded92331275193971fc1",
