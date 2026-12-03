@@ -146,6 +146,8 @@ export function airaStep(chat: AiraChat, event: AiraEvent): AiraChat {
       return changeLast(chat, (last) => ({ ...last, continuations: (last.continuations ?? 0) + 1 }))
     case "run-left":
       return changeLast(chat, (last) => ({ ...last, run: event.run }))
+    case "run-unplanned":
+      return changeLast(chat, (last) => ({ ...last, run: event.run, unplanned: true }))
     case "review-start":
       return changeLast(chat, (last) => ({
         ...last,

@@ -11,6 +11,7 @@ type Called = {
   readonly refusal?: string
   readonly bakedLayouts?: readonly string[] | undefined
   readonly fontIssue?: FontIssue
+  readonly landed?: { readonly deck: string; readonly rev: number }
 }
 
 const tools = projectTools(catalog)
@@ -57,7 +58,9 @@ export async function callTool(
     const refusal = outcome.fields?.refusal
     if (outcome.ok || typeof refusal !== "string") {
       const bakedLayouts = stringList(outcome.fields?.bakedLayouts)
-      return { answer, ok: outcome.ok, run: edited ? run : undefined, bakedLayouts }
+      const { deck, rev } = outcome.fields ?? {}
+      const landed = edited && typeof deck === "string" && typeof rev === "number" ? { landed: { deck, rev } } : {}
+      return { answer, ok: outcome.ok, run: edited ? run : undefined, bakedLayouts, ...landed }
     }
     const fontIssue = refusal === "fonts" ? readFontIssue(outcome.fields) : undefined
     return { answer, ok: false, run: undefined, refusal, ...(fontIssue === undefined ? {} : { fontIssue }) }

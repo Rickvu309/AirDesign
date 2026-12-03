@@ -47,6 +47,7 @@ test.describe.serial("journeys that play recorded Aira streams, one at a time", 
     "aira-review",
     "aira-resume",
     "aira-run-views",
+    "aira-unplanned-check",
     "execute-agent",
     "calendar-undo",
   ]) {

@@ -296,6 +296,7 @@ function readExchange(raw: unknown): AiraExchange | undefined {
     ...read,
     ...(files.length === 0 ? {} : { files }),
     ...(run === undefined ? {} : { run }),
+    ...(run !== undefined && exchange.unplanned === true ? { unplanned: true } : {}),
     ...(target === undefined ? {} : { target }),
     ...(exchange.pickedUp === true ? { pickedUp: true } : {}),
     ...(continuations === undefined ? {} : { continuations }),

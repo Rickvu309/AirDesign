@@ -154,6 +154,7 @@ export const airaCopy = {
   runSummary: "Run summary",
   stoppedBeforeCheck: "Stopped before this slide was checked.",
   uncheckedSlide: "This slide was not checked.",
+  untitledSlide: "Untitled slide",
   openRunSlide: (number: number) => `Open slide ${String(number)}`,
   rowState: { planned: "Planned", checking: "Checking", done: "Done", left: "Not finished" },
   reviewingSlides: (count: number) =>
