@@ -14,7 +14,7 @@
     "editorial": {
       "label-plain-terms": {
         "answer": "no",
-        "evidence": "The row labels name NPR and CBC News, while the headline calls them outlets and the adjacent quotes discuss the flight without naming their sources."
+        "evidence": "The headline calls the publications ‘outlets,’ while the bold attributions beside the quotes use individual names such as ‘NPR’ and ‘Scientific American’ without repeating ‘outlet.’"
       }
     }
   },
@@ -31,6 +31,22 @@
           "label-plain-terms": {
             "answer": "no",
             "evidence": "The bold labels name individual outlets such as NPR and CBC News. Their accompanying quotes describe the flyby and distance record without naming those outlets, and the heading supplies only the collective term Seven outlets."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:06a0431a5a2e177879cd4d4b433b93c8069be36867522a9f16f28feebd785be9",
+      "checklist": "sha256:196f4b7266154ebf15c5a6e3a4c7df48ada09ee055e0d0b8da35738bdf648755",
+      "images": {
+        "editorial": "sha256:3e581946c04b6d74578f929afc87af7dcaad93a01af446b4b9c3e617f796f7ad"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "label-plain-terms": {
+            "answer": "no",
+            "evidence": "The row labels name NPR and CBC News, while the headline calls them outlets and the adjacent quotes discuss the flight without naming their sources."
           }
         }
       }

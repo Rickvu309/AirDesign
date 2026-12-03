@@ -125,10 +125,6 @@
         "answer": "yes",
         "evidence": "Each publication name identifies the source of the quote beside it."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The labels are the outlets' plain names with no substitute terminology."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels and quotes on cream are comfortably above the contrast threshold."
@@ -683,6 +679,35 @@
           "rule": "label-bar-category-alignment",
           "reasons": ["absence-evidence"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:06a0431a5a2e177879cd4d4b433b93c8069be36867522a9f16f28feebd785be9",
+      "checklist": "sha256:196f4b7266154ebf15c5a6e3a4c7df48ada09ee055e0d0b8da35738bdf648755",
+      "images": {
+        "clinical": "sha256:e8119ed800204542cecfc1d6f94480e6591d117e26f805542784a2435bd7002b",
+        "consulting": "sha256:a74a7533903de845c1e1028d54d5efdd21bb5171a72c9237c932531c4ef7cba6",
+        "editorial": "sha256:3e581946c04b6d74578f929afc87af7dcaad93a01af446b4b9c3e617f796f7ad",
+        "midnight": "sha256:25d63d9d143750482c21c83513e8798e1996e957fde892419a4a6a237b4c146e",
+        "neutral": "sha256:7f572c2a03daeb0bae6d8b307ec196ff1818f31f4fac93f369c5e27de4d10bfe",
+        "technical": "sha256:fefc036f3df90c004eb9b1060c72a28fbacc1399bc175d7b538d821dd69f22ee"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The labels are the outlets' plain names with no substitute terminology."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh", "gpt-6.2-sol"]
         }
       ]
     }
