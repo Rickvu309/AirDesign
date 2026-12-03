@@ -14,7 +14,7 @@
   ],
   "scripts": {
     "build": "tsc -b",
-    "start": "node dist/start.js",
+    "start": "node --enable-source-maps dist/start.js",
     "lint": "oxlint",
     "typecheck": "tsc -b"
   },

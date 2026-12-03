@@ -11,7 +11,7 @@ import { readStartSettings } from "./platform/start-settings.js"
 import { drainOriginals } from "./doom/original.js"
 import { endIdleRuns, runIdle } from "./doom/idle-runs.js"
 import { R2OriginalStore } from "./platform/r2-original-store.js"
-import { createSignals } from "./signals/signals.js"
+import { createSignals, exitOnCrash } from "./signals/signals.js"
 
 const settings = readStartSettings(process.env)
 
@@ -47,6 +47,9 @@ deck.on("error", () => undefined)
 const listen = new DeckListen(listenUrl)
 const originals = r2 === undefined ? undefined : new R2OriginalStore(r2)
 const track = createSignals({ ...signals, secret: aira.secret })
+const crashed = exitOnCrash(track)
+process.on("uncaughtException", crashed)
+process.on("unhandledRejection", crashed)
 const server = createApi({
   ...(settings.linear && { forwardFeedback: linearFeedback(settings.linear) }),
   session,
@@ -64,6 +67,7 @@ const server = createApi({
   ...(forwardSecret === undefined ? {} : { forwardSecret }),
   aira: { ...aira, transport: anthropicTransport() },
   track,
+  crash: track.crash,
   ...(compareFontLayout
     ? {
         recordFontComparison: (result: LayoutComparison) => console.info("Served font comparison", result),

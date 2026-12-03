@@ -15,7 +15,7 @@ export default defineRailway(() => {
   const api = service("api", {
     source: github("Rickvu309/AirDesign", { branch: "green", checkSuites: false }),
     build: { buildEnvironment: "V3", builder: "RAILPACK", buildCommand: "pnpm --filter @airdesign/api... build" },
-    start: "node apps/api/dist/start.js",
+    start: "node --enable-source-maps apps/api/dist/start.js",
     healthcheck: "/health",
     healthcheckTimeout: 60,
     preDeploy: "node apps/api/dist/setup.js",
