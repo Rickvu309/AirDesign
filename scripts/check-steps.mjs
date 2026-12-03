@@ -229,14 +229,6 @@ const rows = [
     gate: { order: 9 },
   },
   {
-    name: "sweep-list",
-    kind: "report",
-    command: "node",
-    args: ["scripts/sweep.mjs", "--at-most-every=30"],
-    gate: { order: 19 },
-    showOnSuccess: true,
-  },
-  {
     name: "commit-authors",
     kind: "rule",
     command: "node",
