@@ -301,15 +301,12 @@ function checkHandEdit(
 }
 
 const places: ReadonlySet<string> = new Set([
-  "30-60-90 windows",
   "do-and-dont headings",
   "pros-and-cons headings",
   "trade-off-scale levels",
-  "two-by-two quadrants",
 ])
 
 const withoutRepeatedItemText: ReadonlySet<string> = new Set([
-  "30-60-90",
   "api-example",
   "business-model-canvas",
   "callout-box",
@@ -337,7 +334,6 @@ const withoutRepeatedItemText: ReadonlySet<string> = new Set([
   "test-result",
   "swot",
   "trade-off-scale",
-  "two-by-two",
   "value-map",
   "video",
 ])

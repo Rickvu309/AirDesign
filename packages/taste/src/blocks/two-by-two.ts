@@ -39,10 +39,12 @@ export const twoByTwo = defineBlock({
   forms: ["regular", "compact"],
   build: ({ title, yAxis, xAxis, quadrants: given, focus }, kit, form) => {
     const { inset, action: size } = looks[form]
-    const lit = focusIn(
-      "two-by-two",
-      focus,
-      given.map(({ action }) => action),
+    const actions = given.map(({ action }) => action)
+    const lit = focusIn("two-by-two", focus, actions)
+    const labels = given.map(({ action, members }) =>
+      actions.indexOf(action) === actions.lastIndexOf(action)
+        ? action
+        : `${action} (${members.replace(/\s+/gu, " ").trim()})`,
     )
     const titled = title.trim() !== ""
     const up = kit.part("label", { name: "Y name", text: yAxis, size: "small", emphasis: "muted" })
@@ -131,8 +133,8 @@ export const twoByTwo = defineBlock({
                           align: "top-left",
                         },
                         children: [
-                          kit.part("header", { name: "Action", text: action, size }),
-                          kit.part("caption", { name: "Members", text: members }),
+                          kit.part("header", { name: `Action: ${labels[at]!}`, text: action, size }),
+                          kit.part("caption", { name: `Members: ${labels[at]!}`, text: members }),
                         ],
                       },
                     ),

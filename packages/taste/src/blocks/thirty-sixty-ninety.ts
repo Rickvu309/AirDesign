@@ -52,7 +52,7 @@ function windowFrame(
     throw new BlockPropertyError("windows", `30-60-90: set the marker for ${span} to ${actionOrder.type}.`)
   return kit.part(
     "titled-box",
-    { name: `Window: ${span}`, title: `${span}: ${focus}` },
+    { name: `Window: ${focus}`, title: `${span}: ${focus}` },
     {
       sizing: { w: "fill", h: "fill" },
       ...(cell === undefined ? {} : { cell }),
@@ -83,8 +83,8 @@ function windowFrame(
             children: [
               kit.part("label", { name: "Result name", text: "Result", size: "small", emphasis: "muted" }),
               result === ""
-                ? kit.part("note", { name: "Result words", text: noResult, emphasis: "muted" })
-                : kit.part("note", { name: "Result words", text: result, emphasis: "emphasised" }),
+                ? kit.part("note", { name: `Result words: ${focus}`, text: noResult, emphasis: "muted" })
+                : kit.part("note", { name: `Result words: ${focus}`, text: result, emphasis: "emphasised" }),
             ],
           },
         ),
