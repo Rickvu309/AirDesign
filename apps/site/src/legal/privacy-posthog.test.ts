@@ -14,6 +14,11 @@ it("tells people PostHog gets crash reports with the error type and code locatio
   expect(policy).toContain("Crash reports from our server carry no ID.")
 })
 
+it("tells people PostHog gets the refusal code of a failed tool call", () => {
+  const row = /<td>PostHog<\/td>\s*<td>([^<]*)<\/td>/.exec(policy)?.[1]
+  expect(row).toContain("agent client and tool names, the refusal code of a failed tool call, and a flag")
+})
+
 it("lists crash reports among what keeps the service up", () => {
   const row = /<td>Keep the service up, stop abuse, and fix a break<\/td>\s*<td>([^<]*)<\/td>/.exec(policy)?.[1]
   expect(row).toContain("crash reports")

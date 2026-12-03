@@ -4,11 +4,20 @@ import {
   isJSONRPCResultResponse,
   McpServer,
   type Implementation,
+  type JSONRPCErrorResponse,
+  type JSONRPCResultResponse,
   type RequestId,
   type Transport,
 } from "@modelcontextprotocol/server"
 
-export type ToolCalled = (tool: string, ok: boolean) => void
+export type ToolCalled = (tool: string, ok: boolean, refusal: string | undefined) => void
+
+function refusalOf(message: JSONRPCResultResponse | JSONRPCErrorResponse): string | undefined {
+  if (!("result" in message)) return "unknown"
+  if (message.result.isError !== true) return undefined
+  const code: unknown = Reflect.get(Object(message.result.structuredContent), "refusal")
+  return typeof code === "string" ? code : "unknown"
+}
 
 export class ObservedTools extends McpServer {
   readonly #toolNames: ReadonlySet<string>
@@ -29,7 +38,8 @@ export class ObservedTools extends McpServer {
         const tool = id == null ? undefined : pending.get(id)
         if (id != null && tool !== undefined) {
           pending.delete(id)
-          this.#called(tool, "result" in message && message.result.isError !== true)
+          const refusal = refusalOf(message)
+          this.#called(tool, refusal === undefined, refusal)
         }
       }
       return send(message, options)

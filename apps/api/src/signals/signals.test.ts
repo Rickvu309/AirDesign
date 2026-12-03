@@ -1,6 +1,6 @@
 import { createHmac } from "node:crypto"
 import { afterEach, expect, expectTypeOf, it, vi } from "vitest"
-import { createSignals, type Signal } from "./signals.js"
+import { createSignals, refusalOf, type Signal } from "./signals.js"
 
 const secret = "test-user-secret-not-real"
 const key = "phc_example"
@@ -18,7 +18,10 @@ const events = [
   { event: "aira_limit_reached", properties: {} },
   { event: "credits_waitlist_joined", properties: {} },
   { event: "mcp_connected", properties: { client: "Example Client" } },
-  { event: "mcp_tool_called", properties: { tool: "airdesign_execute", ok: false, client: "Example Client" } },
+  {
+    event: "mcp_tool_called",
+    properties: { tool: "airdesign_execute", ok: false, client: "Example Client", refusal: "script" },
+  },
   { event: "feedback_sent", properties: { from: "agent" } },
 ] satisfies readonly Signal[]
 
@@ -69,7 +72,20 @@ it("rejects unlisted names and properties at the send boundary", () => {
   Reflect.apply(track, undefined, [email, { event: "deck_created", properties: { source: "web", title: "private" } }])
   Reflect.apply(track, undefined, [email, { event: "deck_created", properties: { source: "private" } }])
   Reflect.apply(track, undefined, [email, { event: "deck_created", properties: {} }])
+  const called = { tool: "airdesign_execute", ok: false, client: "Example Client", refusal: "script" }
+  Reflect.apply(track, undefined, [email, { event: "mcp_tool_called", properties: { ...called, note: "private" } }])
+  Reflect.apply(track, undefined, [email, { event: "mcp_tool_called", properties: { ...called, refusal: "Private" } }])
   expect(fetch).not.toHaveBeenCalled()
+})
+
+it("reports none for a call that succeeded and a refusal code only when it is short and lowercase", () => {
+  expect(refusalOf(true, undefined)).toBe("none")
+  expect(refusalOf(false, "script")).toBe("script")
+  expect(refusalOf(false, "unknown")).toBe("unknown")
+  expect(refusalOf(false, `a${"-_9".repeat(13)}`)).toBe(`a${"-_9".repeat(13)}`)
+  for (const odd of ["Script", "two words", "a".repeat(41), "", "9lives", "note: private@example.com"]) {
+    expect(refusalOf(false, odd)).toBe("other")
+  }
 })
 
 it("does nothing without a project key", () => {
