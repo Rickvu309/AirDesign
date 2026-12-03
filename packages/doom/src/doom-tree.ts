@@ -13,6 +13,7 @@ type Made<T> = T | ((earlier: Ids) => T)
 export type TreeNode = {
   readonly type: "frame" | "shape"
   readonly name?: string
+  readonly key?: string
   readonly props?: Made<Settable>
   readonly children?: readonly TreeNode[]
 }

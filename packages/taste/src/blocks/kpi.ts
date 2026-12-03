@@ -1,5 +1,5 @@
 import { choice, emphases, emphasis, items, keysOf, text, type Emphasis, type Item } from "../block-props.js"
-import type { Place } from "../block-tree.js"
+import type { PartNode, Place } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
@@ -7,7 +7,16 @@ type Figure = Item<"value" | "label" | "reference">
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 
-function metric(kit: Kit, name: string, { value, label, reference }: Figure, emphasis: Emphasis, at: Place) {
+function metric(
+  kit: Kit,
+  name: string,
+  { value, label, reference }: Figure,
+  emphasis: Emphasis,
+  at: Place,
+  key: string | undefined,
+) {
+  const keyed = (part: PartNode): PartNode =>
+    key === undefined ? part : { ...part, key: JSON.stringify([key, part.name]) }
   return kit.part(
     "rule",
     { name },
@@ -15,9 +24,9 @@ function metric(kit: Kit, name: string, { value, label, reference }: Figure, emp
       ...at,
       layout: { mode: "column", gap: "{space.100}", padding: { ...flat, t: "{inset.card}" }, align: "top-left" },
       children: [
-        kit.part("big-number", { name: "Number", text: value, emphasis }),
-        kit.part("label", { name: "Measure", text: label }),
-        kit.part("delta", { name: "Reference", comparison: reference }),
+        keyed(kit.part("big-number", { name: "Number", text: value, emphasis })),
+        keyed(kit.part("label", { name: "Measure", text: label })),
+        keyed(kit.part("delta", { name: "Reference", comparison: reference })),
       ],
     },
   )
@@ -55,10 +64,17 @@ export const kpi = defineBlock({
   variants: [...emphases, "row"],
   build: ({ value, label, reference, emphasis, variant, figures }, kit) => {
     if (variant === "single")
-      return metric(kit, "KPI", { value, label, reference }, emphasis, {
-        box: { x: 0, y: 0, w: "{layout.region.kpi.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug" },
-      })
+      return metric(
+        kit,
+        "KPI",
+        { value, label, reference },
+        emphasis,
+        {
+          box: { x: 0, y: 0, w: "{layout.region.kpi.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+          sizing: { w: "fixed", h: "hug" },
+        },
+        label.trim() || undefined,
+      )
     const keys = keysOf(figures.map((figure) => figure.label))
     return {
       type: "frame",
@@ -74,9 +90,19 @@ export const kpi = defineBlock({
           padding: flat,
         },
       },
-      children: figures.map((figure, col) =>
-        metric(kit, keys[col]!, figure, emphasis, { cell: { row: 0, col }, sizing: { w: "fill", h: "hug" } }),
-      ),
+      children: figures.map((figure, col) => {
+        const label = figure.label.trim()
+        const key =
+          label !== "" && figures.filter((other) => other.label.trim() === label).length === 1 ? label : undefined
+        return metric(
+          kit,
+          keys[col]!,
+          figure,
+          emphasis,
+          { cell: { row: 0, col }, sizing: { w: "fill", h: "hug" } },
+          key,
+        )
+      }),
     }
   },
 })
