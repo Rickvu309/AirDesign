@@ -37,9 +37,9 @@ function landed(fold: doom.Doom, writes: readonly doom.Write[]): doom.Doom {
 
 type Room = { readonly w?: number; readonly h?: number }
 
-export function placed(name: string, props: object, room: Room = {}): doom.Doom {
-  const tree = block(name, props, { theme, size, room })
-  return doom.doomFromTree({ theme, size, slides: [{ name, children: [tree] }] }).doom
+export function placed(name: string, props: object, room: Room = {}, deck = { theme, size }): doom.Doom {
+  const tree = block(name, props, { ...deck, room })
+  return doom.doomFromTree({ ...deck, slides: [{ name, children: [tree] }] }).doom
 }
 
 export const rootOf = (fold: doom.Doom) => doom.childrenOf(fold, doom.slidesOf(fold)[0]!.id)[0]!
@@ -71,6 +71,7 @@ export function typedOver(fold: doom.Doom, shown: string, typed: string): doom.D
 
 export function rebuilt(fold: doom.Doom, props: object): doom.Doom {
   const root = rootOf(fold)
+  const { theme, size } = doom.deckOf(fold)
   const { w, h } = doom.propOf(root, "box")!
   const { base, next } = rebuildOf(doom.propOf(root, "origin")!, props, { theme, size, room: { w, h } })
   const compiled = doom.intentWrites(fold, [{ op: "rebuild", target: root.id, base, next }], {

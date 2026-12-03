@@ -15,6 +15,7 @@ export type TemplateProps = WithAliases<Exclude<NonNullable<TreeNode["props"]>, 
 export type TemplateNode = {
   readonly type: TreeNode["type"]
   readonly name: string
+  readonly key?: string
   readonly props?: TemplateProps
   readonly children?: readonly TemplateNode[]
   readonly [plotPartNode]?: true

@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { blocks, problemRules } from "./index.js"
+import { blocks, formats, problemRules, startRules, styles, variablesOf } from "./index.js"
 import {
   layersOf,
   measure,
@@ -14,6 +14,81 @@ import {
   typedWords,
 } from "./testing/hand-edits.js"
 import { sampleOf } from "./testing/samples.js"
+
+it("keeps the typed and hidden KPI number when a single KPI becomes a row", () => {
+  const { theme } = styles.find(({ id }) => id === "clinical")!.variants.find(({ name }) => name === "dense")!
+  const { size } = formats.find(({ name }) => name === "standard")!
+  const figures = [
+    { value: "41%", label: "Gross margin in the Nordics", reference: "+6 pts vs 35% target, +12 pts vs FY25" },
+    { value: "$18M", label: "Quarterly revenue", reference: "+$2M vs plan" },
+  ]
+  const rowWidth = doom.propOf(rootOf(placed("kpi", { variant: "row", figures }, {}, { theme, size })), "sizing")!.minW!
+  const typed = typedOver(placed("kpi", {}, {}, { theme, size }), "41%", "42%")
+  const root = rootOf(typed)
+  const number = layersOf(typed).find((node) => doom.propOf(node, "name") === "Number")!
+  const hidden = doom.land(
+    typed,
+    [
+      { node: number.id, prop: "hidden", value: true },
+      { node: root.id, prop: "box", value: { ...doom.propOf(root, "box")!, w: rowWidth } },
+    ],
+    {
+      author: { kind: "person", id: "quan" },
+      once: "hide-kpi-number",
+      measure,
+      starts: startRules,
+      variables: variablesOf,
+    },
+  )
+  if (doom.isRefusal(hidden)) throw new Error(JSON.stringify(hidden))
+  const state = (fold: doom.Doom, words: string) => {
+    const layer = layersOf(fold).find((node) => textOf(node) === words)
+    return { id: layer?.id, hidden: doom.propOf(layer, "hidden") }
+  }
+
+  expect(state(rebuilt(hidden.after, {}), "42%")).toEqual({ id: number.id, hidden: true })
+  const row = rebuilt(hidden.after, { variant: "row", figures })
+  expect(doom.propOf(rootOf(row), "origin")?.props.variant).toBe("row")
+  expect(state(row, "$18M")).toEqual({ id: expect.any(String), hidden: undefined })
+  expect(state(row, "42%")).toEqual({ id: number.id, hidden: true })
+  expect(state(rebuilt(row, { variant: "single" }), "42%")).toEqual({ id: number.id, hidden: true })
+})
+
+it.each([
+  {
+    block: "fan-chart",
+    label: "30% band",
+    typed: "Central 30%",
+    change: {
+      bands: [
+        ["30", [45, 46, 47, 48, 49, 50], [47, 48, 49, 50, 51, 52]],
+        ["60", [44, 45, 46, 47, 48, 49], [48, 49, 50, 51, 52, 53]],
+        ["90", [43, 44, 45, 46, 47, 48], [49, 50, 51, 52, 53, 54]],
+      ],
+    },
+  },
+  {
+    block: "target-against-actual",
+    label: "Target",
+    typed: "Sales plan",
+    change: {
+      rows: [
+        ["South", null, 40],
+        ["North", 48, null],
+        ["Central", null, 36],
+      ],
+    },
+  },
+])("keeps a hand-edited $block label when it moves into a legend", ({ block, label, typed, change }) => {
+  const before = typedOver(placed(block, {}), label, typed)
+  const layer = layersOf(before).find((node) => textOf(node) === typed)!
+  expect(doom.propOf(layer, "name")).toBe(`Series: ${label}`)
+  const after = rebuilt(before, change)
+  expect(layersOf(after).some((node) => doom.propOf(node, "name") === "Key")).toBe(true)
+  const moved = layersOf(after).find((node) => textOf(node) === typed)
+  expect(moved?.id).toBe(layer.id)
+  expect(doom.parentOf(moved)?.id).not.toBe(doom.parentOf(layer)?.id)
+})
 
 function rowOf(fold: doom.Doom, shown: string): number {
   const middles = new Map<string, number>()

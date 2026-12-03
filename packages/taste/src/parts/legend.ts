@@ -42,6 +42,7 @@ type SampleProps = Readonly<Record<string, Schema[string]["default"]>>
 type EntryNames = {
   readonly key?: string
   readonly label?: string
+  readonly labelKey?: string
   readonly sample?: string
   readonly labelEmphasis?: "muted"
   readonly diameter?: number
@@ -78,9 +79,11 @@ const entry: Property<LegendEntry> = {
     return (
       samplePart.accepts(value.part) &&
       Object.keys(value).every((field) =>
-        ["part", "words", "props", "key", "label", "sample", "labelEmphasis", "diameter"].includes(field),
+        ["part", "words", "props", "key", "label", "labelKey", "sample", "labelEmphasis", "diameter"].includes(field),
       ) &&
-      [value.key, value.label, value.sample].every((name) => name === undefined || words.accepts(name)) &&
+      [value.key, value.label, value.labelKey, value.sample].every(
+        (name) => name === undefined || words.accepts(name),
+      ) &&
       (value.labelEmphasis === undefined || value.labelEmphasis === "muted") &&
       (value.diameter === undefined ||
         (typeof value.diameter === "number" && Number.isFinite(value.diameter) && value.diameter > 0)) &&
@@ -439,7 +442,7 @@ export const legend = definePart({
                           ? `${entryName} swatch`
                           : `${name}: ${text} swatch`),
               ),
-              label,
+              entry.labelKey === undefined ? label : { ...label, key: entry.labelKey },
             ],
           } satisfies LayoutFrame
         }),
@@ -477,10 +480,21 @@ export function legendNames(
   entries: readonly LegendEntry[],
   groups: LegendGroups,
   sampleSize: LegendSampleSize = "square",
-  fallback: () => PartNode | LayoutFrame = () =>
-    kit.part("legend", { entries, spacing: "series", sampleSize }, { sizing: { w: "fill", h: "hug" } }),
+  fallback?: () => PartNode | LayoutFrame,
 ): LegendPlacement {
   if (groups === "named" || entries.length === 0) return { labels: [] }
+  const keys = keysOf(entries.map((entry) => entry.key ?? entry.words))
+  const labelKey = (at: number) => `Series label: ${keys[at]!}`
+  const keyed = () =>
+    kit.part(
+      "legend",
+      {
+        entries: entries.map((entry, at) => (entry.part === "text" ? entry : { ...entry, labelKey: labelKey(at) })),
+        spacing: "series",
+        sampleSize,
+      },
+      { sizing: { w: "fill", h: "hug" } },
+    )
   const clearance = kit.number("{part.legend.near}")
   const group = groups.findIndex(
     (anchors) =>
@@ -490,13 +504,12 @@ export function legendNames(
         return kit.directNameWidth(words) <= w && kit.labelSize(words).h + clearance <= h
       }),
   )
-  if (group < 0) return { labels: [], key: fallback() }
-  const keys = keysOf(entries.map((entry) => entry.key ?? entry.words))
+  if (group < 0) return { labels: [], key: (fallback ?? keyed)() }
   return {
     group,
     labels: groups[group]!.map(({ place, text, part = "label", on, backdrop, side, from, emphasis }, i) => {
       const entry = entries[i]!
-      return kit.part(
+      const label = kit.part(
         part,
         {
           name: ("label" in entry ? entry.label : undefined) ?? `Series: ${keys[i]!}`,
@@ -510,6 +523,9 @@ export function legendNames(
         },
         place,
       )
+      return entry.part !== "text" && (text === undefined || text === entry.words)
+        ? { ...label, key: labelKey(i) }
+        : label
     }),
   }
 }

@@ -12,19 +12,17 @@ import { keptByHand } from "./linked-block.js"
 import type { Bound, PropName, Props } from "./props.js"
 import type { Text } from "./text.js"
 
-type Tree = { readonly doom: Doom; readonly root: Node }
+type Tree = { readonly doom: Doom; readonly root: Node; readonly keys: ReadonlyMap<string, Node> }
 type Pair = { readonly current: Node | undefined; readonly base: Node | undefined; readonly next: Node }
+type KeyMatch = { readonly current: Node; readonly base: Node }
 type Box = Props["box"]
 
 const unmerged: ReadonlySet<string> = new Set(["id", "rev", "type", "parent"])
 
 const nameOf = (node: Node) => propOf(node, "name")
 
-function namedApart(doom: Doom, node: Node): boolean {
-  const children = childrenOf(doom, node.id)
-  const names = new Set(children.map(nameOf))
-  return !names.has(undefined) && names.size === children.length && children.every((each) => namedApart(doom, each))
-}
+const matchingLayer = (nodes: readonly Node[], like: Node) =>
+  nodes.find((node) => node.type === like.type && nameOf(node) === nameOf(like))
 
 function namedOnce(doom: Doom, root: Node): ReadonlyMap<string, Node> {
   const seen = new Map<string, Node | null>()
@@ -42,8 +40,43 @@ function namedOnce(doom: Doom, root: Node): ReadonlyMap<string, Node> {
 function treeOf(draft: Draft, piece: TreeNode, field: "base" | "next"): Tree {
   const grown = grownPiece(draft, piece, field)
   const root = childrenOf(grown.doom, grown.slides[0]!)[0]!
-  if (!namedApart(grown.doom, root)) stop("shape", undefined, field, "form", { code: "unique-names" })
-  return { doom: grown.doom, root }
+  const keys = new Map<string, Node>()
+  const walk = (node: Node, template: TreeNode): void => {
+    const children = childrenOf(grown.doom, node.id)
+    const names = new Set(children.map(nameOf))
+    if (names.has(undefined) || names.size !== children.length)
+      stop("shape", undefined, field, "form", { code: "unique-names" })
+    children.forEach((child, at) => {
+      const part = template.children![at]!
+      if (part.key !== undefined) {
+        if (keys.has(part.key)) stop("shape", undefined, field, "form", { code: "valid-piece" })
+        keys.set(part.key, child)
+      }
+      walk(child, part)
+    })
+  }
+  walk(root, piece)
+  return { doom: grown.doom, root, keys }
+}
+
+function keyedMatches(fold: Doom, target: Node, base: Tree, next: Tree): ReadonlyMap<NodeId, KeyMatch> {
+  const nextByBase = new Map<NodeId, NodeId>()
+  for (const [key, wanted] of next.keys) {
+    const was = base.keys.get(key)
+    if (was?.type === wanted.type) nextByBase.set(was.id, wanted.id)
+  }
+  const matches = new Map<NodeId, KeyMatch>()
+  const walk = (was: Node, now: Node): void => {
+    const wanted = nextByBase.get(was.id)
+    if (wanted !== undefined) matches.set(wanted, { current: now, base: was })
+    const current = childrenOf(fold, now.id)
+    for (const child of childrenOf(base.doom, was.id)) {
+      const live = matchingLayer(current, child)
+      if (live !== undefined) walk(child, live)
+    }
+  }
+  if (nextByBase.size > 0) walk(base.root, target)
+  return matches
 }
 
 function mergedFields<T extends object>(now: T, was: T, wanted: T): T {
@@ -110,6 +143,8 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
   const onceNow = namedOnce(draft.doom, target)
   const onceBase = namedOnce(base.doom, base.root)
   const onceNext = namedOnce(next.doom, next.root)
+  const matches = keyedMatches(draft.doom, target, base, next)
+  const reserved = new Set([...matches.values()].map(({ current }) => current.id))
   const pair = (current: Node | undefined, was: Node | undefined, wanted: Node): void => {
     pairs.push({ current, base: was, next: wanted })
     ids.set(wanted.id, current?.id ?? draft.mint())
@@ -117,11 +152,17 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
     const nows = current === undefined ? [] : childrenOf(draft.doom, current.id)
     const bases = was === undefined ? [] : childrenOf(base.doom, was.id)
     for (const child of childrenOf(next.doom, wanted.id)) {
+      const keyed = matches.get(child.id)
+      if (keyed !== undefined) {
+        pair(keyed.current, keyed.base, child)
+        continue
+      }
       const name = nameOf(child)
       const once = name !== undefined && onceNext.has(name) && onceNow.has(name) && onceBase.has(name)
-      const now = (once ? [onceNow.get(name)!] : nows).find((each) => nameOf(each) === name && each.type === child.type)
+      const now = once ? matchingLayer([onceNow.get(name)!], child) : matchingLayer(nows, child)
       const before = once ? onceBase.get(name) : bases.find((each) => nameOf(each) === name)
-      pair(now, now === undefined ? undefined : before, child)
+      if (now === undefined || reserved.has(now.id)) pair(undefined, undefined, child)
+      else pair(now, before, child)
     }
   }
   pair(target, base.root, next.root)

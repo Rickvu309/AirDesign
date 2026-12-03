@@ -178,6 +178,7 @@ function resolved(node: TemplateNode, bind: (name: string, field: readonly strin
   return {
     type: node.type,
     name: node.name,
+    ...(node.key === undefined ? {} : { key: node.key }),
     props: joining(resolveProps(node.props ?? {}, bind) as Settable),
     ...(node.children === undefined ? {} : { children: children.map((child) => resolved(child, bind)) }),
   }

@@ -203,6 +203,43 @@ describe("rebuild redraws a placed block from its definition", () => {
     expect(propOf(moved.nodes.get(root), "origin")).toEqual({ block: "board", props: { side: "Right" } })
   })
 
+  it("uses template keys to move equally named layers without exchanging their edits", () => {
+    const board = (swapped: boolean, keyed = true): TreeNode => ({
+      type: "frame",
+      name: "Board",
+      props: { box: spot(0, 0, 400, 200), origin: { block: "board", props: { swapped } } },
+      children: ["Left", "Right"].map((name, at) => {
+        const label = at === Number(swapped) ? "Paris" : "Berlin"
+        return {
+          type: "frame",
+          name,
+          props: { box: spot(at * 200, 0, 200, 200) },
+          children: [
+            {
+              type: "shape",
+              name: "City",
+              ...(keyed ? { key: label } : {}),
+              props: { box: spot(0, 0, 200, 40), text: words(label) },
+            },
+          ],
+        }
+      }),
+    })
+    const doom = build(agentDeck(), { op: "paste", piece: board(false, false), parent: ids.slide, box: spotAt })
+    const root = lastChild(doom, ids.slide).id
+    const paris = layer(doom, root, "Left", "City")
+    const berlin = layer(doom, root, "Right", "City")
+    const editedBoard = edited(doom, [
+      { node: paris, prop: "text", value: words("Paris HQ") },
+      { node: berlin, prop: "hidden", value: true },
+    ])
+    const swapped = redraw(editedBoard, { op: "rebuild", target: root, base: board(false), next: board(true) })
+    expect(layer(swapped, root, "Right", "City")).toBe(paris)
+    expect(layer(swapped, root, "Left", "City")).toBe(berlin)
+    expect(textOf(swapped, paris)).toBe("Paris HQ")
+    expect(propOf(swapped.nodes.get(berlin), "hidden")).toBe(true)
+  })
+
   it("keeps where the block sits and any size a person gave it, and takes the new size otherwise", () => {
     const { doom, root } = placed(first)
     const grown = redraw(doom, rebuild(root, first, second))
