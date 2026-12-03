@@ -1,0 +1,432 @@
+{
+  "block": "critical-path",
+  "definition": "sha256:1130abafae496d2f33686c33edc77b3d25b2f08a764799150ba36760d605cad2",
+  "checklist": "sha256:6dd822e2c3d53d2327b859b3ceb8f3a0cffef479fe6d958c6fb184633257aac4",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "answers": {
+    "clinical": {
+      "critical-path-continuous": {
+        "answer": "yes",
+        "evidence": "A continuous blue arrow chain runs from start task A1 (Survey site) through B1 (Order switchgear), D1 (Fit switchgear), and F1 (Commission plant) directly into the Finish milestone (Plant ready for service), anchored by the 'From start' footer."
+      },
+      "critical-path-durations": {
+        "answer": "yes",
+        "evidence": "All six tasks have unique IDs and names (A1 through F1) with durations in days, and the bottom-right footer explicitly states the common basis 'Working days (Mon–Fri)'."
+      },
+      "critical-path-drivers": {
+        "answer": "yes",
+        "evidence": "The highlighted path A1 (4 days) + B1 (8 days) + D1 (7 days) + F1 (5 days) sums to 24 days, matching the 24-day finish and exceeding the parallel branch A1 + C1 (7 days) + E1 (4 days) + F1 (20 days)."
+      },
+      "critical-path-schedule-basis": {
+        "answer": "n/a",
+        "evidence": "No lags or differing work calendars are used: the footer declares one uniform 'From start · Working days (Mon–Fri)' calendar and the highlighted task durations add directly (4 + 8 + 7 + 5 = 24 days) to the 24-day finish."
+      },
+      "critical-path-visible-focus": {
+        "answer": "yes",
+        "evidence": "Critical-path tasks A1, B1, D1, and F1 use sky-blue fill, solid dark-blue borders, and thicker dark-blue arrows named by the bottom-left 'Critical path' key, clearly separated from the borderless pale-gray C1 and E1 branch."
+      },
+      "critical-path-scope": {
+        "answer": "yes",
+        "evidence": "The diagram shows six tasks (well within the twelve-task cap) for one completion milestone ('Plant ready for service'), with both the critical upper branch and parallel lower branch converging through F1 to that finish."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold near-black title 'Switchgear sets the 24-day finish' sits on a pure white slide background with very high contrast well above the 3:1 large-text and 4.5:1 normal-text thresholds."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark charcoal task IDs, bold titles, and day counts inside both the sky-blue critical boxes (A1, B1, D1, F1) and the pale-gray boxes (C1, E1, Finish) read crisply with contrast comfortably above 4.5:1."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Because the four critical-path boxes are labeled with task IDs, names, and durations rather than repeating 'Critical path' inside every box, the single-entry key at bottom left is needed to name the blue bordered encoding."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked chart or stacked segments are shown: the slide presents a horizontal node-and-arrow critical-path network accompanied by a single-entry 'Critical path' key."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The bottom-left 'Critical path' swatch and text sit directly on the plain white background without any enclosing card, frame, or decorative box around the legend."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Both the key swatch and the critical-path nodes (A1, B1, D1, F1) carry a crisp solid dark border around their rectangles whereas non-critical nodes (C1, E1) and Finish are borderless, giving a clear outline cue beyond colour alone."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The 'Critical path' legend label is dark charcoal text on a pure white background, easily exceeding WCAG AA 4.5:1 contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Every task ID, name, and duration sits inside its own bounded node rectangle, 'Finish / Plant ready for service / 24 days' sits inside the end box, and 'Critical path' sits directly beside its swatch."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The header terms 'Switchgear', '24-day', and 'finish' align directly with the plain-language node labels 'Order switchgear', 'Fit switchgear', 'Finish', and '24 days'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars or beside-bar category labels are present: the diagram consists of rectangular network task nodes with centered or left-aligned text placed inside each box."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The bottom-right basis label 'From start · Working days (Mon–Fri)' and all node and milestone text render in dark charcoal against white, pale-gray, or light sky-blue backgrounds above 4.5:1 contrast."
+      }
+    },
+    "consulting": {
+      "critical-path-continuous": {
+        "answer": "yes",
+        "evidence": "Connected royal-blue arrows trace without interruption from A1 (Survey site) across B1 (Order switchgear), D1 (Fit switchgear), and F1 (Commission plant) to the Finish box (Plant ready for service), starting from the stated 'From start' boundary."
+      },
+      "critical-path-durations": {
+        "answer": "yes",
+        "evidence": "Each of the six tasks carries a distinct ID and action label (A1–F1) paired with a day duration, grounded by the visible 'Working days (Mon–Fri)' basis in the lower-right corner."
+      },
+      "critical-path-drivers": {
+        "answer": "yes",
+        "evidence": "The royal-blue highlighted sequence sums to 4 + 8 + 7 + 5 = 24 days (A1, B1, D1, F1), directly driving the 24-day finish ahead of the shorter 20-day lower route through C1 (7 days) and E1 (4 days)."
+      },
+      "critical-path-schedule-basis": {
+        "answer": "n/a",
+        "evidence": "No lags or differing work calendars appear in the schedule: the lower-right footer sets one uniform 'From start · Working days (Mon–Fri)' calendar and the driving task durations add directly (4 + 8 + 7 + 5 = 24 days) with zero gap to the 24-day milestone."
+      },
+      "critical-path-visible-focus": {
+        "answer": "yes",
+        "evidence": "Periwinkle fill, vivid royal-blue borders, and heavier royal-blue connectors distinguish A1, B1, D1, and F1 from the borderless pale-gray C1 and E1 boxes, and the bottom-left 'Critical path' swatch names that style."
+      },
+      "critical-path-scope": {
+        "answer": "yes",
+        "evidence": "Exactly six tasks (under the twelve-task maximum) feed one completion milestone ('Plant ready for service'), with both parallel branches rejoining at F1 before reaching Finish."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy-black serif headline 'Switchgear sets the 24-day finish' stands out sharply against the pure white slide canvas, far exceeding 3:1 large-text and 4.5:1 normal-text AA contrast."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black sans-serif IDs, bold task titles, and durations read cleanly against both the light periwinkle critical-path fills and the pale neutral-gray non-critical and Finish boxes well above 4.5:1."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Individual boxes display task IDs, verbs, and durations instead of repeating 'Critical path', so the compact single-entry key at bottom left is warranted to define the royal-blue bordered style."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked series or stacked segments exist: the consulting slide depicts a left-to-right dependency network of task rectangles with a single-entry 'Critical path' key."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The bottom-left periwinkle swatch and 'Critical path' label sit directly on the white canvas with no enclosing border, frame, or panel around the legend."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The 'Critical path' swatch and the four highlighted task boxes (A1, B1, D1, F1) feature a solid royal-blue outline while C1, E1, and Finish are completely borderless, giving a clear boundary cue beyond colour alone."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The dark sans-serif 'Critical path' legend text sits against pure white with high contrast well over the 4.5:1 WCAG AA requirement."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each task's ID, title, and day count sit cleanly inside its own rectangle, the Finish box holds 'Finish / Plant ready for service / 24 days', and the key text sits right next to its matching swatch."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The serif headline's 'Switchgear', '24-day', and 'finish' align directly with the plain node labels 'Order switchgear', 'Fit switchgear', 'Finish', and '24 days'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars or adjacent bar category labels are drawn: the exhibit uses rectangular network task nodes with text placed inside each box rather than beside bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark footer text 'From start · Working days (Mon–Fri)' on white and all task and Finish box labels on periwinkle or pale-gray backgrounds comfortably surpass 4.5:1 contrast."
+      }
+    },
+    "editorial": {
+      "critical-path-continuous": {
+        "answer": "yes",
+        "evidence": "An unbroken chain of rust-brown arrows leads from A1 (Survey site) through B1 (Order switchgear), D1 (Fit switchgear), and F1 (Commission plant) to the Finish milestone (Plant ready for service), anchored by 'From start'."
+      },
+      "critical-path-durations": {
+        "answer": "yes",
+        "evidence": "All six tasks have unique IDs and labels (A1–F1) paired with durations in days, backed by the visible 'Working days (Mon–Fri)' basis in the lower-right footer."
+      },
+      "critical-path-drivers": {
+        "answer": "yes",
+        "evidence": "The highlighted terracotta route A1 (4 days) + B1 (8 days) + D1 (7 days) + F1 (5 days) totals 24 days, equaling the Finish milestone and surpassing the 20-day lower path through C1 (7 days) and E1 (4 days)."
+      },
+      "critical-path-schedule-basis": {
+        "answer": "n/a",
+        "evidence": "No lags or differing work calendars govern the schedule: the footer names a single 'From start · Working days (Mon–Fri)' basis and the four critical durations sum directly (4 + 8 + 7 + 5 = 24 days) to the 24-day finish."
+      },
+      "critical-path-visible-focus": {
+        "answer": "yes",
+        "evidence": "Warm dusty-terracotta fills, solid rust-brown borders, and heavier rust arrows separate A1, B1, D1, and F1 from the borderless beige C1 and E1 branch, matching the bottom-left 'Critical path' swatch."
+      },
+      "critical-path-scope": {
+        "answer": "yes",
+        "evidence": "Six tasks (well under the twelve-task cap) feed a single completion milestone ('Plant ready for service'), with both parallel branches converging at F1 and reaching Finish."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark espresso-black serif title 'Switchgear sets the 24-day finish' sits on a pale warm-cream background with very high contrast far above WCAG AA thresholds."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark charcoal task IDs, bold names, and day durations read sharply inside both the dusty-terracotta critical boxes and the light sand-beige non-critical and Finish boxes well above 4.5:1."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Task boxes carry IDs, action verbs, and durations instead of repeating 'Critical path', so the single-entry bottom-left swatch is needed to define the terracotta-and-rust-border encoding."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked bars or stacked segments exist: the editorial slide renders a horizontal node-and-arrow dependency diagram with a single-item 'Critical path' key."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The rust-bordered terracotta swatch and 'Critical path' text sit directly on the cream slide canvas without any surrounding box, card, or decorative frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Both the 'Critical path' swatch and the four driving boxes (A1, B1, D1, F1) wear a solid dark-rust perimeter border while C1, E1, and Finish are borderless, providing a clear outline cue beyond colour alone."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The dark charcoal 'Critical path' label sits directly on the pale warm-cream background with contrast comfortably exceeding 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Every task ID, action label, and day count sits cleanly within its own bounded rectangle, 'Finish / Plant ready for service / 24 days' fills the rightmost box, and 'Critical path' sits directly beside its swatch."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The serif headline's plain terms 'Switchgear', '24-day', and 'finish' match the diagram labels 'Order switchgear', 'Fit switchgear', 'Finish', and '24 days'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars or beside-bar category labels are shown: the slide uses rectangular network nodes with text placed inside each task and milestone box."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark charcoal basis note 'From start · Working days (Mon–Fri)' on warm cream and all internal task and milestone labels on terracotta-tan or beige backgrounds exceed 4.5:1 contrast."
+      }
+    },
+    "midnight": {
+      "critical-path-continuous": {
+        "answer": "yes",
+        "evidence": "Continuous bright sky-blue arrows connect A1 (Survey site) through B1 (Order switchgear), D1 (Fit switchgear), and F1 (Commission plant) to the Finish milestone (Plant ready for service), anchored by 'From start'."
+      },
+      "critical-path-durations": {
+        "answer": "yes",
+        "evidence": "All six tasks bear unique IDs and names (A1–F1) with durations in days, paired with the visible 'Working days (Mon–Fri)' basis in the bottom-right corner."
+      },
+      "critical-path-drivers": {
+        "answer": "yes",
+        "evidence": "The highlighted slate-blue path A1 (4 days) + B1 (8 days) + D1 (7 days) + F1 (5 days) sums to 24 days, matching the 24-day finish and exceeding the 20-day lower branch via C1 (7 days) and E1 (4 days)."
+      },
+      "critical-path-schedule-basis": {
+        "answer": "n/a",
+        "evidence": "No lags or differing work calendars are used: the dark-mode footer states one uniform 'From start · Working days (Mon–Fri)' basis and the driving task durations add straight (4 + 8 + 7 + 5 = 24 days) to the 24-day finish."
+      },
+      "critical-path-visible-focus": {
+        "answer": "yes",
+        "evidence": "Slate-blue fills, crisp bright-blue borders, and heavier bright-blue arrows distinguish A1, B1, D1, and F1 from the borderless dark-navy C1 and E1 boxes, named by the matching bottom-left 'Critical path' swatch."
+      },
+      "critical-path-scope": {
+        "answer": "yes",
+        "evidence": "Six tasks (at most twelve) feed a single completion milestone ('Plant ready for service'), with both parallel routes converging into F1 and terminating at Finish."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold white sans-serif title 'Switchgear sets the 24-day finish' stands cleanly against the deep midnight-navy background with very high contrast far above WCAG AA thresholds."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Crisp white and off-white task IDs, bold names, and day durations read legibly against both the medium-dark slate-blue critical boxes and the deep navy non-critical and Finish boxes above 4.5:1."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Because each task box carries its ID, title, and duration rather than repeating 'Critical path', the single bottom-left swatch is needed to explain the bright-blue-bordered slate encoding."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked chart or stacked segments appear: the midnight slide presents a left-to-right node-and-arrow dependency network with a single-entry 'Critical path' key."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The blue-outlined swatch and white 'Critical path' label sit directly on the deep midnight-navy canvas with no enclosing box or decorative frame around the legend."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Both the 'Critical path' swatch and the four critical boxes (A1, B1, D1, F1) carry a bright solid outline around their perimeter whereas C1, E1, and Finish are borderless, offering a distinct boundary cue beyond colour alone."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The white 'Critical path' legend text sits directly on the very dark midnight-navy background, easily exceeding WCAG AA 4.5:1 contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Every task ID, title, and day count sits inside its own dark-mode rectangle, 'Finish / Plant ready for service / 24 days' sits inside the rightmost box, and 'Critical path' sits directly beside its swatch."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline's plain terms 'Switchgear', '24-day', and 'finish' correspond directly to the node labels 'Order switchgear', 'Fit switchgear', 'Finish', and '24 days'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars or beside-bar category labels are present: the slide displays rectangular network task nodes with internal text and a centered Finish box."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The bright white footer 'From start · Working days (Mon–Fri)' on the deep navy canvas and all white node and milestone text comfortably surpass 4.5:1 contrast."
+      }
+    },
+    "neutral": {
+      "critical-path-continuous": {
+        "answer": "yes",
+        "evidence": "An unbroken cobalt-blue arrow chain runs from A1 (Survey site) across B1 (Order switchgear), D1 (Fit switchgear), and F1 (Commission plant) directly into the Finish box (Plant ready for service), anchored by 'From start'."
+      },
+      "critical-path-durations": {
+        "answer": "yes",
+        "evidence": "Each of the six tasks carries a unique ID and name (A1–F1) with day counts, paired with the visible 'Working days (Mon–Fri)' basis in the bottom-right footer."
+      },
+      "critical-path-drivers": {
+        "answer": "yes",
+        "evidence": "The cobalt-bordered driving route A1 (4 days) + B1 (8 days) + D1 (7 days) + F1 (5 days) sums to 24 days, matching the 24-day finish and exceeding the 20-day lower branch through C1 (7 days) and E1 (4 days)."
+      },
+      "critical-path-schedule-basis": {
+        "answer": "n/a",
+        "evidence": "No lags or differing work calendars affect the schedule: the neutral footer specifies one uniform 'From start · Working days (Mon–Fri)' calendar and the four critical durations sum straight (4 + 8 + 7 + 5 = 24 days) to the 24-day finish."
+      },
+      "critical-path-visible-focus": {
+        "answer": "yes",
+        "evidence": "Light periwinkle fills, solid cobalt-blue borders, and heavier cobalt arrows distinguish A1, B1, D1, and F1 from the borderless pale-gray C1 and E1 boxes, named by the matching bottom-left 'Critical path' key."
+      },
+      "critical-path-scope": {
+        "answer": "yes",
+        "evidence": "The diagram includes six tasks (within the twelve-task cap) targeting one completion milestone ('Plant ready for service'), with both parallel branches rejoining at F1 before reaching Finish."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black grotesque sans-serif title 'Switchgear sets the 24-day finish' sits on pure white with very high contrast far above WCAG AA thresholds."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black sans-serif task IDs, bold titles, and day counts read crisply inside both the light periwinkle critical nodes and the pale cool-gray non-critical and Finish boxes well over 4.5:1."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Nodes display individual task IDs, verbs, and durations instead of repeating 'Critical path', so the single-entry bottom-left swatch is warranted to explain the cobalt-bordered critical-path styling."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked chart or stacked segments are present: the neutral slide renders a horizontal node-and-arrow dependency diagram with a single-item 'Critical path' key."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The cobalt-outlined periwinkle swatch and 'Critical path' label rest directly on the pure white canvas with no surrounding frame, panel, or decorative box around the key."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Both the 'Critical path' swatch and the four highlighted nodes (A1, B1, D1, F1) feature a solid cobalt perimeter border while C1, E1, and Finish are borderless, providing a clear outline cue beyond colour alone."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black 'Critical path' legend label sits directly on pure white, comfortably surpassing WCAG AA 4.5:1 contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Every task's ID, title, and duration sits cleanly inside its own bounded rectangle, 'Finish / Plant ready for service / 24 days' fills the rightmost box, and 'Critical path' sits directly beside its swatch."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline's plain terms 'Switchgear', '24-day', and 'finish' align directly with the node labels 'Order switchgear', 'Fit switchgear', 'Finish', and '24 days'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars or adjacent bar category labels are drawn: the diagram consists of rectangular network nodes with text arranged inside each task and milestone box."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black basis note 'From start · Working days (Mon–Fri)' on pure white and all internal node and milestone labels comfortably exceed 4.5:1 contrast."
+      }
+    },
+    "technical": {
+      "critical-path-continuous": {
+        "answer": "yes",
+        "evidence": "An unbroken chain of deep steel-blue arrows runs from A1 (Survey site) through B1 (Order switchgear), D1 (Fit switchgear), and F1 (Commission plant) into the Finish milestone (Plant ready for service), anchored by 'From start'."
+      },
+      "critical-path-durations": {
+        "answer": "yes",
+        "evidence": "All six tasks carry unique IDs and plain titles (A1–F1) with durations in days, anchored to the visible 'Working days (Mon–Fri)' basis in the bottom-right footer."
+      },
+      "critical-path-drivers": {
+        "answer": "yes",
+        "evidence": "The steel-blue critical path sums to 4 + 8 + 7 + 5 = 24 days (A1, B1, D1, F1), matching the 24-day Finish milestone and exceeding the 20-day lower branch through C1 (7 days) and E1 (4 days)."
+      },
+      "critical-path-schedule-basis": {
+        "answer": "n/a",
+        "evidence": "No lags or differing work calendars are used: the technical slide's footer declares a single 'From start · Working days (Mon–Fri)' basis and the driving task durations add directly (4 + 8 + 7 + 5 = 24 days) to the 24-day finish."
+      },
+      "critical-path-visible-focus": {
+        "answer": "yes",
+        "evidence": "Muted steel-blue fills, deep navy-blue perimeter borders, and heavier navy arrows isolate A1, B1, D1, and F1 from the borderless pale-gray C1 and E1 branch, matching the bottom-left 'Critical path' swatch."
+      },
+      "critical-path-scope": {
+        "answer": "yes",
+        "evidence": "Six tasks (within the twelve-task cap) feed a single named finish milestone ('Plant ready for service'), with both parallel paths converging at F1 into Finish."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy-black bold technical sans-serif title 'Switchgear sets the 24-day finish' sits on a very pale cool ice-white canvas with high contrast far above WCAG AA thresholds."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate-black task IDs, bold names, and day durations read crisply on both the light steel-blue critical boxes and the pale cool-gray non-critical and Finish boxes well over 4.5:1."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Task rectangles hold IDs, verbs, and durations instead of repeating 'Critical path', making the single bottom-left swatch necessary to define the navy-bordered steel-blue encoding."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked chart or stacked segments appear: the technical slide depicts a left-to-right node-and-arrow dependency diagram accompanied by a single-entry 'Critical path' key."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The navy-outlined steel-blue swatch and 'Critical path' text sit directly on the cool off-white canvas with no enclosing border, card, or decorative legend box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Both the bottom-left key swatch and the four critical-path boxes (A1, B1, D1, F1) feature a solid deep-navy perimeter outline while C1, E1, and Finish are borderless, supplying a clear structural boundary cue beyond colour alone."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The dark slate-black 'Critical path' label sits directly on the very pale ice-white slide background, easily surpassing WCAG AA 4.5:1 contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each task's ID, title, and duration sits cleanly inside its own bounded node rectangle, 'Finish / Plant ready for service / 24 days' fills the rightmost milestone box, and 'Critical path' sits directly beside its swatch."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The technical headline's plain terms 'Switchgear', '24-day', and 'finish' align directly with the node labels 'Order switchgear', 'Fit switchgear', 'Finish', and '24 days'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars or beside-bar category labels exist: the diagram displays rectangular network nodes with left-aligned task text inside each box and centered text inside the Finish box."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark slate-black basis note 'From start · Working days (Mon–Fri)' on pale ice-white and all internal task and milestone text comfortably exceed 4.5:1 contrast."
+      }
+    }
+  }
+}
