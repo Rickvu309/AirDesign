@@ -1,4 +1,4 @@
-import type * as doom from "@airdesign/doom"
+import * as doom from "@airdesign/doom"
 import { pendingDoomFonts } from "@airdesign/render"
 import { useMemo } from "react"
 import type { AiraTarget } from "@/aira/aira-target"
@@ -47,6 +47,13 @@ export function AgentPanel({
       undoneRun={(run) => view.runs.get(run)?.undone}
       runSlides={{
         numberOf: (slide) => byId.get(slide)?.number,
+        lineEnd: (node) => {
+          const id = doom.readNodeId(node)
+          if (id === undefined) return {}
+          const slide = byId.get(doom.slideOf(view, id) ?? "")?.number
+          const text = doom.propOf(view.nodes.get(id), "text")?.chars
+          return { ...(slide === undefined ? {} : { slide }), ...(text === undefined ? {} : { text }) }
+        },
         paint: (id, width) => {
           const slide = byId.get(id)?.slide
           return slide === undefined ? null : <Thumb view={view} slide={slide} width={width} assetUrl={assetUrl} />

@@ -40,6 +40,7 @@ export const screens = {
   [editorRoutes.agentThinking]: () => <EditorSample start={{ panel: "agent", aira: airaSamples.thinking }} />,
   [editorRoutes.agentStreaming]: () => <EditorSample start={{ panel: "agent", aira: airaSamples.streaming }} />,
   [editorRoutes.agentSteps]: () => <EditorSample start={{ panel: "agent", aira: airaSamples.steps }} />,
+  [editorRoutes.agentWordHop]: () => <EditorSample start={{ panel: "agent", aira: airaSamples.wordHop }} />,
   [editorRoutes.agentReconnecting]: () => <EditorSample start={{ panel: "agent", aira: airaSamples.reconnecting }} />,
   [editorRoutes.designPanel]: () => <EditorSample start={{ panel: "design", aira: airaSamples.done }} />,
   [editorRoutes.shapes]: () => <EditorSample start={{ panel: "agent", aira: airaSamples.done, shapes: "tray" }} />,

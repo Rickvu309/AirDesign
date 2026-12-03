@@ -25,6 +25,9 @@ export type AiraStep =
       readonly refusal?: string
       readonly bakedLayouts?: readonly string[] | undefined
       readonly fontIssue?: FontIssue
+      readonly named?: readonly string[]
+      readonly lone?: readonly string[]
+      readonly cleared?: readonly string[]
     }
   | { readonly kind: "retry" }
   | ReviewStep
