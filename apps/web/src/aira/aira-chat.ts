@@ -53,7 +53,6 @@ export type AiraExchange = {
   readonly steps: readonly AiraStep[]
   readonly run?: Run
   readonly unplanned?: true
-  readonly continuations?: number
   readonly end: AiraEnd
   readonly pageClosed?: true
   readonly runs: readonly string[]

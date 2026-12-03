@@ -142,8 +142,6 @@ export function airaStep(chat: AiraChat, event: AiraEvent): AiraChat {
       const run = event.run
       return run === undefined ? next : changeLast(next, (last) => ({ ...last, run }))
     }
-    case "continue-run":
-      return changeLast(chat, (last) => ({ ...last, continuations: (last.continuations ?? 0) + 1 }))
     case "run-left":
     case "run-reopened":
       return changeLast(chat, (last) => ({ ...last, run: event.run }))

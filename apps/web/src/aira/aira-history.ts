@@ -289,8 +289,6 @@ function readExchange(raw: unknown): AiraExchange | undefined {
   const run = readAiraRun(exchange.run)
   const files = readFiles(exchange.files)
   const target = readAiraTarget(exchange.target)
-  const continuations =
-    exchange.continuations === 1 || exchange.continuations === 2 ? exchange.continuations : undefined
   const read: AiraExchange = { asked: exchange.asked, steps: steps as AiraStep[], end: exchange.end as AiraEnd, runs }
   return {
     ...read,
@@ -299,7 +297,6 @@ function readExchange(raw: unknown): AiraExchange | undefined {
     ...(run !== undefined && exchange.unplanned === true ? { unplanned: true } : {}),
     ...(target === undefined ? {} : { target }),
     ...(exchange.pickedUp === true ? { pickedUp: true } : {}),
-    ...(continuations === undefined ? {} : { continuations }),
     ...(exchange.end === "stopped" && exchange.pageClosed === true ? { pageClosed: true } : {}),
     ...(exchange.undoRefused === true ? { undoRefused: true } : {}),
     ...(exchange.undoFailed === true || exchange.undoFailed === "size" ? { undoFailed: exchange.undoFailed } : {}),

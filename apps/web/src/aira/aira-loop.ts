@@ -25,6 +25,7 @@ export { airaStep } from "@/aira/aira-step"
 import {
   callPlan,
   changedSlidesRun,
+  checkedCount,
   editedDoneRows,
   markCheckedRows,
   reopenRows,
@@ -52,7 +53,6 @@ export type AiraEvent =
   | { readonly type: "text"; readonly text: string; readonly fresh?: true }
   | { readonly type: "tool"; readonly id: string; readonly name: string }
   | PlanEvent
-  | { readonly type: "continue-run" }
   | { readonly type: "run-left" | "run-reopened"; readonly run: Run }
   | { readonly type: "run-unplanned"; readonly run: Run }
   | { readonly type: "review-start"; readonly slides: number }
@@ -98,8 +98,6 @@ export type AskOptions = {
   readonly captureReview?: CaptureReview
   readonly changedSlides?: (runs: readonly string[], rev: number, signal: AbortSignal) => Promise<SlideMarks>
 }
-
-const continuationLimit = 2
 
 export function airaChat(deck: string): AiraChat {
   return { deck, history: [], answers: [], exchanges: [], usage: null }
@@ -225,8 +223,11 @@ async function converse(
   let sent = opening
   const closed = new Set<string>(first.type === "retry" ? (chat.exchanges.at(-1)?.runs ?? []) : [])
   let rpc = 1
-  let continuations = 0
   let landedRev = 0
+  let cutOutput = 0
+  let pushedAt: string | undefined
+  const progress = () => `${String(checkedCount(chat.exchanges.at(-1)?.run))} ${String(landedRev)} ${String(cutOutput)}`
+  const stalledSincePush = () => pushedAt === progress()
   let stopped: Promise<unknown> = Promise.resolve()
   let cut: { readonly once: string; readonly id: string } | undefined
   const checked: CheckedMarks = new WeakMap()
@@ -259,7 +260,7 @@ async function converse(
       break
     }
     const capped = turned.stop === "max_tokens"
-    if (!capped) continuations = 0
+    if (capped && turned.content.length > 0) cutOutput += 1
     const content: readonly ReplyBlock[] =
       capped && turned.content.length === 0 ? [{ type: "text", text: "My reply was cut off." }] : turned.content
     const calls = turned.content.filter((block) => block.type === "tool_use")
@@ -279,9 +280,9 @@ async function converse(
         if (run !== undefined) update({ type: "run-unplanned", run })
       }
       if (run !== undefined) {
-        const gate = runEndGate(run, exchange?.continuations ?? 0)
+        const gate = runEndGate(run, stalledSincePush())
         if (gate.kind === "continue") {
-          update({ type: "continue-run" })
+          pushedAt = progress()
           sent = userMessage([], { text: gate.text })
           continue
         }
@@ -393,11 +394,11 @@ async function converse(
       update({ type: "end", end: "stopped" })
       break
     }
-    if (capped && continuations === continuationLimit) {
+    if (capped && stalledSincePush()) {
       update({ type: "end", end: "cut-off" })
       break
     }
-    if (capped) continuations += 1
+    if (capped) pushedAt = progress()
     const more = options.added?.()
     if (more !== undefined) update({ type: "add", ...more })
     const instruction = more ?? (capped ? { text: continueRequest } : undefined)
