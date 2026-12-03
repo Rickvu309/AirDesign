@@ -27,6 +27,7 @@ import { agentKey, airaName } from "./oauth/agent-key.js"
 import { FeedbackReports, feedbackHttp } from "./account/feedback.js"
 import type { FeedbackSender } from "./account/linear-feedback.js"
 import { accountRouteList } from "./account/account-route.js"
+import { intercomTokenHttp, type IntercomSecrets } from "./account/intercom-token.js"
 import { admitCaller } from "./account/caller-log.js"
 import { accountCookie, clearSessionCookie, keptSeconds, signedInCookies } from "./account/session-cookie.js"
 import type { AiraSettings } from "./aira/aira.js"
@@ -90,6 +91,7 @@ export type ApiOptions = {
   readonly forwardSecret?: string
   readonly track?: Track
   readonly crash?: ReportCrash
+  readonly intercom?: IntercomSecrets
 }
 
 type ServedOptions = ApiOptions & {
@@ -466,6 +468,7 @@ export const routes: readonly Route[] = [
   ...answeredDeckRoutes(deckAnswers, deckRoute),
   exportRoute({ signedIn, readJson, sendJson }),
   crashReportRoute({ signedIn, parsedJson, answerSize }),
+  intercomTokenHttp({ signedIn, sendJson, notFound }),
   ...doomRouteList(deckHttp),
   ...accountRouteList({ signedIn, answerSize, parsedJson, sendJson, clearSessionCookie }),
 ]

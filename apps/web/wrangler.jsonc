@@ -26,6 +26,7 @@
       "/doom/*",
       "/feedback",
       "/crash",
+      "/intercom/token",
       "/oauth/client",
       "/oauth/approve",
       "/oauth/register",
