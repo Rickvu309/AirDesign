@@ -50,7 +50,7 @@ export const questionsAndAnswers = defineBlock({
       ["question", "answer"],
       [
         {
-          question: "Will anyone lose their job?",
+          question: "Will anyone lose their role?",
           answer: "No. All 140 agents keep their roles, at home or in Porto.",
         },
         {
