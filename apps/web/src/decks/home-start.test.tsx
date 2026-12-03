@@ -22,7 +22,7 @@ beforeAll(async () => {
   const { JSDOM } = (await import(name)) as {
     JSDOM: new (html: string, options: { url: string }) => { window: Window & typeof globalThis }
   }
-  const { window } = new JSDOM("<!doctype html><html><body></body></html>", { url: "http://localhost/" })
+  const { window } = new JSDOM('<!doctype html><html dir="ltr"><body></body></html>', { url: "http://localhost/" })
   close = () => window.close()
   window.matchMedia = () =>
     ({ matches: true, addEventListener() {}, removeEventListener() {} }) as unknown as MediaQueryList
@@ -35,10 +35,6 @@ beforeAll(async () => {
     IS_REACT_ACT_ENVIRONMENT: true,
   }))
     vi.stubGlobal(key, value)
-  vi.stubGlobal(
-    "fetch",
-    vi.fn<typeof fetch>(async () => Response.json(listing)),
-  )
 })
 
 afterEach(async () => {
@@ -58,10 +54,18 @@ function named(name: string): HTMLButtonElement[] {
 }
 
 async function show(section: "recents" | "all-decks" | "trash" = "recents") {
+  let sendListing: () => void = () => undefined
+  const response = new Promise<Response>((resolve) => {
+    sendListing = () => resolve(Response.json(listing))
+  })
+  vi.stubGlobal("fetch", () => response)
   host = document.createElement("div")
   document.body.append(host)
   root = createRoot(host)
   await act(async () => root.render(<Home section={section} navigate={(path) => opened.push(path)} />))
+  expect(host.querySelector('[aria-busy="true"]')).not.toBeNull()
+  await act(async () => sendListing())
+  expect(host.querySelector('[aria-busy="true"]')).toBeNull()
 }
 
 it("starts an empty home from one New deck button", async () => {
