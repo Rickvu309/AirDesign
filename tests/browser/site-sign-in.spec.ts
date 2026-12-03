@@ -266,7 +266,7 @@ test("the check-email card balances its bottom space without jumping when errors
     ).toBeLessThanOrEqual(0.5)
 
     await page.locator("[data-send-again]").click()
-    await expect(page.locator("[data-send-again-status]")).toContainText("Email sent again.")
+    await expect(page.locator("[data-send-again-status]")).toContainText("Sent again.")
     const afterResend = await measure()
     expect(Math.abs(afterResend.cardHeight - initial.cardHeight), `${size.width}px resend height`).toBeLessThanOrEqual(
       0.5,
@@ -329,7 +329,7 @@ test("the 320px code boxes and resend button stay put after code and resend fail
   expect(initial).not.toContain(null)
 
   await input.pressSequentially("000000")
-  await expect(page.getByRole("alert")).toHaveText("Code didn't work. Try the latest.")
+  await expect(page.getByRole("alert")).toHaveText("Code didn't work. Use the newest.")
   expect.soft(await positions(), "after the wrong code").toEqual(initial)
 
   await resend.click()

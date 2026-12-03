@@ -129,7 +129,7 @@ export default async function drive(kit) {
   await askForEmail(page, siteOrigin, address)
   const code = await codeEntry(page)
   await code.pressSequentially("000000")
-  await expect(page.getByRole("alert").filter({ hasText: /\S/ })).toHaveText("Code didn't work. Try the latest.")
+  await expect(page.getByRole("alert").filter({ hasText: /\S/ })).toHaveText("Code didn't work. Use the newest.")
   await expect(code).toHaveValue("")
   note(
     "an address the API would refuse is refused on the page with how to fix it, not a connection fault; a refused code leaves the field empty to retype",
