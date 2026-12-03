@@ -20,6 +20,7 @@ public:
   - editor-copy.ts
   - export-copy.ts
   - feedback-copy.ts
+  - messenger-copy.ts
   - fill-copy.ts
   - format-copy.ts
   - geometry-copy.ts

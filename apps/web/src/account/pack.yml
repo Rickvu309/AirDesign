@@ -9,7 +9,10 @@ public:
   - account-profile.tsx
   - feedback-dialog.tsx
   - feedback-screens.tsx
+  - messenger.ts
+  - messenger-route.ts
   - name-form.tsx
   - settings-paths.ts
   - sign-in-address.ts
   - sign-out.ts
+  - use-messenger.ts
