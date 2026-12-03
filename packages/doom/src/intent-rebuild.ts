@@ -127,6 +127,7 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
   pair(target, base.root, next.root)
   const dropped = [...kept].flatMap((id) => childrenOf(draft.doom, id).filter((child) => !kept.has(child.id)))
   const writes = draft.writes
+  const first = writes.length
   const seen = draft.reading.read ?? draft.doom
   for (const each of pairs) {
     const id = ids.get(each.next.id)!
@@ -151,4 +152,13 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
     }
   }
   for (const node of dropped) writes.push({ node: node.id, prop: "parent", value: null })
+  if (writes.length > first && sameValue(propOf(target, "origin"), propOf(next.root, "origin"))) {
+    const base = seen.revs.get(target.id)?.get("origin")
+    writes.push({
+      node: target.id,
+      prop: "origin",
+      value: propOf(next.root, "origin"),
+      ...(base === undefined ? {} : { base }),
+    })
+  }
 }

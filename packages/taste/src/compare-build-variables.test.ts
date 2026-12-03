@@ -1,9 +1,10 @@
 import * as doom from "@airdesign/doom"
 import { expect, it, vi } from "vitest"
 
-import { block, formats, newDeckTheme, placementRules, rebuildOf, startRules, styles, variablesOf } from "./index.js"
+import { block, formats, newDeckTheme, styles } from "./index.js"
 
 import { nearbyOfferings } from "./testing/samples.js"
+import { switchStyle } from "./testing/switch-style.js"
 
 vi.mock("../files/styles/technical.json", async (original) => {
   const { default: technical } = await original<{ default: typeof import("../files/styles/technical.json") }>()
@@ -31,15 +32,6 @@ vi.mock("../files/styles/technical.json", async (original) => {
 
 const size = formats[0]!.size
 const theme = styles.find(({ id }) => id === "technical")!.theme
-const measure = doom.measureWith({})
-const by: doom.LandBy = {
-  author: { kind: "person", id: "test" },
-  once: "style",
-  measure,
-  starts: startRules,
-  variables: variablesOf,
-}
-
 const place = (name: string, theme: doom.Theme) =>
   doom.doomFromTree({
     theme,
@@ -70,26 +62,9 @@ it.each([
   "then-and-now",
   "tiers",
   "vendor-shortlist",
-])("%s rebuilds with the same geometry as a fresh block in the new style", (name) => {
+])("%s matches fresh geometry immediately after a style switch", (name) => {
   const before = place(name, newDeckTheme)
-  const deck = [...before.doom.nodes.values()].find((node) => node.type === "deck")!
-  const switched = doom.land(before.doom, [{ node: deck.id, prop: "theme", value: theme }], by)
-  if (doom.isRefusal(switched)) throw new Error(JSON.stringify(switched))
   const fresh = geometryOf(place(name, theme).doom)
-  expect(fresh).not.toEqual(geometryOf(switched.after))
-
-  const root = doom.childrenOf(switched.after, before.slides[0]!)[0]!
-  const { w, h } = doom.propOf(root, "box")!
-  const { base, next } = rebuildOf(doom.propOf(root, "origin")!, {}, { theme, size, room: { w, h } })
-  let minted = 0
-  const compiled = doom.intentWrites(switched.after, [{ op: "rebuild", target: root.id, base, next }], {
-    mint: () => doom.nodeId(`rebuilt-${String((minted += 1))}`),
-    placement: placementRules,
-    starts: startRules,
-    measure,
-  })
-  if (doom.isRefusal(compiled)) throw new Error(JSON.stringify(compiled))
-  const rebuilt = doom.land(switched.after, compiled.writes, { ...by, once: "rebuild" })
-  if (doom.isRefusal(rebuilt)) throw new Error(JSON.stringify(rebuilt))
-  expect(geometryOf(rebuilt.after)).toEqual(fresh)
+  expect(geometryOf(before.doom)).not.toEqual(fresh)
+  expect(geometryOf(switchStyle(before.doom, theme).after)).toEqual(fresh)
 })

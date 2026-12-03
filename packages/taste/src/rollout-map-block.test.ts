@@ -1,8 +1,9 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it, vi } from "vitest"
 
-import { block, formats, newDeckTheme, placementRules, rebuildOf, startRules, styles, variablesOf } from "./index.js"
+import { block, formats, newDeckTheme, styles } from "./index.js"
 import { layersOf } from "./testing/layers.js"
+import { switchStyle } from "./testing/switch-style.js"
 
 vi.mock("../files/styles/technical.json", async (original) => {
   const { default: style } = await original<{ default: typeof import("../files/styles/technical.json") }>()
@@ -18,7 +19,7 @@ const deck = { theme, size: format.size }
 const phaseDates = (...dates: readonly string[]) => dates.map((date, at) => ({ id: String(at + 1), date }))
 
 describe("rollout map", () => {
-  it("uses the new style's region anchor when rebuilt after a style switch", () => {
+  it("uses the new style's region anchor immediately after a style switch", () => {
     const size = format.size
     const technical = styles.find(({ id }) => id === "technical")!.theme
     const placed = (theme: doom.Theme) =>
@@ -33,31 +34,7 @@ describe("rollout map", () => {
     expect(anchorOf(before.doom)?.x).toBe(-1.72)
     expect(anchorOf(fresh.doom)?.x).toBe(-2)
 
-    const measure = doom.measureWith({})
-    const by: doom.LandBy = {
-      author: { kind: "person", id: "test" },
-      once: "switch",
-      measure,
-      starts: startRules,
-      variables: variablesOf,
-    }
-    const deck = [...before.doom.nodes.values()].find(({ type }) => type === "deck")!
-    const switched = doom.land(before.doom, [{ node: deck.id, prop: "theme", value: technical }], by)
-    if (doom.isRefusal(switched)) throw new Error(JSON.stringify(switched))
-    const [root] = doom.childrenOf(switched.after, before.slides[0]!)
-    const { w, h } = doom.propOf(root, "box")!
-    const { base, next } = rebuildOf(doom.propOf(root, "origin")!, {}, { theme: technical, size, room: { w, h } })
-    let minted = 0
-    const compiled = doom.intentWrites(switched.after, [{ op: "rebuild", target: root!.id, base, next }], {
-      mint: () => doom.nodeId(`rollout-rebuilt-${String((minted += 1))}`),
-      placement: placementRules,
-      starts: startRules,
-      measure,
-    })
-    if (doom.isRefusal(compiled)) throw new Error(JSON.stringify(compiled))
-    const rebuilt = doom.land(switched.after, compiled.writes, { ...by, once: "rebuild" })
-    if (doom.isRefusal(rebuilt)) throw new Error(JSON.stringify(rebuilt))
-    expect(anchorOf(rebuilt.after)).toEqual(anchorOf(fresh.doom))
+    expect(anchorOf(switchStyle(before.doom, technical).after)).toEqual(anchorOf(fresh.doom))
   })
 
   it("aligns the launch key with the heading and source and separates it from the region labels", () => {

@@ -3,6 +3,7 @@ import { expect, it, vi } from "vitest"
 
 import { block, formats, newDeckTheme, placementRules, rebuildOf, startRules, style, variablesOf } from "./index.js"
 import { sampleOf } from "./testing/samples.js"
+import { switchStyle } from "./testing/switch-style.js"
 
 vi.mock("../files/variables/formats/standard.json", async (original) => {
   const { default: format } = await original<{ default: typeof import("../files/variables/formats/standard.json") }>()
@@ -51,7 +52,8 @@ const place = (name: string, props: unknown, size: doom.Props["size"], theme = n
   return doom.doomFromTree({ theme, size, slides: [{ children: [block(name, props, { theme, size })] }] })
 }
 
-function rebuildWith(before: ReturnType<typeof place>, size: doom.Props["size"], theme = newDeckTheme): doom.Doom {
+function rebuildWith(before: ReturnType<typeof place>, size: doom.Props["size"]): doom.Doom {
+  const theme = newDeckTheme
   const measure = doom.measureWith({})
   const by: doom.LandBy = {
     author: { kind: "person", id: "test" },
@@ -61,14 +63,7 @@ function rebuildWith(before: ReturnType<typeof place>, size: doom.Props["size"],
     variables: variablesOf,
   }
   const deck = [...before.doom.nodes.values()].find(({ type }) => type === "deck")!
-  const switched = doom.land(
-    before.doom,
-    [
-      { node: deck.id, prop: "size", value: size },
-      { node: deck.id, prop: "theme", value: theme },
-    ],
-    by,
-  )
+  const switched = doom.land(before.doom, [{ node: deck.id, prop: "size", value: size }], by)
   if (doom.isRefusal(switched)) throw new Error(JSON.stringify(switched))
   const [root] = doom.childrenOf(switched.after, before.slides[0]!)
   const { w, h } = doom.propOf(root, "box")!
@@ -150,7 +145,7 @@ it.each([
         "plot",
       ),
   },
-])("rebuilds $name with the new style's geometry", ({ name, geometry }) => {
+])("$name matches fresh geometry immediately after a style switch", ({ name, geometry }) => {
   const size = formats[0]!.size
   const theme = style("editorial")!.theme
   const props = sampleOf(name)
@@ -158,5 +153,5 @@ it.each([
   const fresh = place(name, props, size, theme)
   expect(geometry(fresh.doom)).toBeDefined()
   expect(geometry(fresh.doom)).not.toEqual(geometry(before.doom))
-  expect(geometry(rebuildWith(before, size, theme))).toEqual(geometry(fresh.doom))
+  expect(geometry(switchStyle(before.doom, theme).after)).toEqual(geometry(fresh.doom))
 })

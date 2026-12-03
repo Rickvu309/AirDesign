@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest"
 import { blocksByNeed } from "../blocks/block-list.js"
 import type { Need } from "../blocks/needs.js"
 import { block, formats, placementRules, rebuildOf, startRules, styles, variablesOf } from "../index.js"
+import { switchStyle } from "./switch-style.js"
 
 const [wide, standard] = formats.map(({ size }) => size) as [doom.Props["size"], doom.Props["size"]]
 const measure = doom.measureWith({})
@@ -38,8 +39,8 @@ function remembered<T>(known: Map<string, T>, key: string, make: () => T): T {
 
 const deckNode = (fold: doom.Doom) => [...fold.nodes.values()].find((node) => node.type === "deck")!.id
 
-function switched(fold: doom.Doom, prop: "theme" | "size", value: unknown): doom.Doom {
-  const landing = doom.land(fold, [{ node: deckNode(fold), prop, value } as doom.Write], by())
+function resized(fold: doom.Doom, size: doom.Props["size"]): doom.Doom {
+  const landing = doom.land(fold, [{ node: deckNode(fold), prop: "size", value: size }], by())
   if (doom.isRefusal(landing)) throw new Error(JSON.stringify(landing))
   return landing.after
 }
@@ -134,8 +135,7 @@ function testBlockSwitches(names: readonly string[]) {
         return { fold, painted: paintedOf(fold, name) }
       })
 
-    const expectSwitched = (from: Placed, prop: "theme" | "size", value: unknown, fresh: Placed, label: string) => {
-      const after = switched(from.fold, prop, value)
+    const expectSwitched = (from: Placed, after: doom.Doom, fresh: Placed, label: string) => {
       expectPainted(after, fresh, from, name, label)
       expectFresh(after, fresh, name, label)
       expectFresh(rebuilt(after, name, rebuilds), fresh, name, `${label}, rebuilt`)
@@ -146,8 +146,7 @@ function testBlockSwitches(names: readonly string[]) {
       const expectLook = (from: Look, to: Look) =>
         expectSwitched(
           placed(from, size),
-          "theme",
-          to.theme,
+          switchStyle(placed(from, size).fold, to.theme).after,
           placed(to, size),
           `${from.id} to ${to.id} / ${formatName}`,
         )
@@ -175,7 +174,13 @@ function testBlockSwitches(names: readonly string[]) {
 
     it.each(looks)(
       "paints and holds what a fresh placement does, also rebuilt, after $id switches from wide to 4:3",
-      (from) => expectSwitched(placed(from, wide), "size", standard, placed(from, standard), `${from.id} wide to 4:3`),
+      (from) =>
+        expectSwitched(
+          placed(from, wide),
+          resized(placed(from, wide).fold, standard),
+          placed(from, standard),
+          `${from.id} wide to 4:3`,
+        ),
     )
   })
 }

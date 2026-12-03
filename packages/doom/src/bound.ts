@@ -46,14 +46,20 @@ function placedNodes(doom: Doom): readonly Node[] {
   return deck === undefined ? [] : descendantsOf(doom, deck.id)
 }
 
-export function staleBindings(doom: Doom, variables: Variables): readonly StaleBinding[] {
-  return placedNodes(doom).flatMap((node) =>
-    Object.entries(boundOf(node)).flatMap(([field, name]) => {
+export function staleBindings(
+  doom: Doom,
+  variables: Variables,
+  expected?: ReadonlyMap<NodeId, Bound>,
+): readonly StaleBinding[] {
+  return placedNodes(doom).flatMap((node) => {
+    const held = boundOf(node)
+    const named = expected?.get(node.id)
+    return Object.entries(named === undefined ? held : { ...held, ...named }).flatMap(([field, name]) => {
       const value = fieldValue(node, field)
       const wanted = boundValue(variables, name, field)
-      return sameValue(value, wanted) ? [] : [{ node: node.id, field, name, value, wanted }]
-    }),
-  )
+      return held[field] === name && sameValue(value, wanted) ? [] : [{ node: node.id, field, name, value, wanted }]
+    })
+  })
 }
 
 export function reboundWrites(doom: Doom, variables: Variables, only?: ReadonlySet<NodeId>): readonly Write[] {

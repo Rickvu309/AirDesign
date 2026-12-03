@@ -22,8 +22,8 @@
     {
       "file": "packages/doom/src/changing-writes.ts",
       "names": ["changingWrites"],
-      "digest": "e1b2891f6464",
-      "blob": "d978f5748dbc62102cdea33f5e079979d995ca1c"
+      "digest": "306fce7a8acc",
+      "blob": "2127aae43b4d4df621c5080f83399048f51f474d"
     },
     {
       "file": "packages/doom/src/undo.ts",

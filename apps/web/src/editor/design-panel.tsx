@@ -19,6 +19,7 @@ import { changeWrites, linkOf, type ChangeContext } from "./design-changes"
 import { storePicture, useAssetUrl } from "./design-media"
 import { nodeModel } from "./design-model"
 import { paintDesc } from "./design-model-fills"
+import { intentWrites } from "./editor-intents"
 import { paletteOf } from "./design-palette"
 import { fillWrite, shownFill } from "./design-paint-values"
 import { DoomSelectionColors } from "./design-selection-section"
@@ -105,11 +106,12 @@ export function DesignPanel(props: Props) {
                 key={section}
                 theme={theme}
                 onChoose={(id) => {
-                  const read = client.view()
-                  const deck = [...read.nodes.values()].find(({ type }) => type === "deck")
                   const next = style(id)?.theme
-                  if (deck !== undefined && next !== undefined)
-                    client.push([{ node: deck.id, prop: "theme", value: next }])
+                  if (next === undefined) return
+                  const compiled = intentWrites(client.view(), [{ op: "variables", theme: next }], {
+                    mint: client.mint,
+                  })
+                  if (compiled !== null) client.push(compiled.writes)
                 }}
               />
             )
