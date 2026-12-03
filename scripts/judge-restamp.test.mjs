@@ -1,0 +1,83 @@
+import assert from "node:assert/strict"
+
+import { restamped, restampTempRoot } from "./judge-restamp.mjs"
+
+const keptRule = { card: "kpi", id: "kpi.rule", rule: "Is the number clear?" }
+const droppedRule = { card: "label", id: "label.ons", rule: "Is the ONS label on one line?" }
+const addedRule = { card: "kpi", id: "kpi.added", rule: "Is the unit shown?" }
+const drawing = { standard: { background: [], layers: [{ box: { x: 0, y: 0, w: 480, h: 120 }, children: [] }] } }
+const unavailable = { answer: "n/a", evidence: "No number row is shown." }
+const failed = { answer: "no", evidence: "The label has two lines." }
+const kept = { standard: { [keptRule.id]: { answer: "yes", evidence: "one number, large" } } }
+
+const judgeOf = (vendor, answers) => ({
+  block: "kpi",
+  definition: "sha256:tree",
+  checklist: "sha256:rules",
+  judge: { vendor },
+  answers,
+})
+const withDropped = (vendor, answer) =>
+  judgeOf(vendor, {
+    standard: { ...kept.standard, [droppedRule.id]: answer },
+    editorial: { ...kept.standard, [droppedRule.id]: answer },
+  })
+const partial = (vendor) => judgeOf(vendor, kept)
+
+const judged = withDropped("first", unavailable)
+const then = {
+  own: judged.definition,
+  definition: judged.definition,
+  drawings: drawing,
+  checklist: judged.checklist,
+  styles: ["standard", "editorial"],
+  rules: [keptRule, droppedRule],
+}
+const today = { ...then, checklist: "sha256:scoped", rules: [keptRule] }
+const stamp = (peers, now = today) => restamped({ verdict: judged, filed: judged, then, now, peers })
+const carried = { verdict: { ...judged, checklist: today.checklist } }
+
+assert.deepEqual(stamp([partial("first"), partial("second")]), carried, "a dropped rule no judge answered carries")
+assert.deepEqual(
+  stamp([partial("first"), withDropped("second", unavailable)]),
+  carried,
+  "a dropped rule only one judge answered carries",
+)
+assert.match(
+  stamp([partial("first"), withDropped("second", failed)]).stale,
+  /label\.ons was answered no by second in standard/,
+  "a dropped rule answered no stays stale when other judges never answered it",
+)
+assert.match(stamp([partial("first")]).stale, /two vendors/, "one vendor is not enough")
+assert.match(
+  stamp([partial("first"), partial("second")], { ...today, rules: [{ ...keptRule, rule: "Changed?" }] }).stale,
+  /subset/,
+  "a reworded rule does not carry",
+)
+assert.match(
+  stamp([partial("first"), partial("second")], { ...today, rules: [keptRule, addedRule] }).stale,
+  /subset/,
+  "an added rule does not carry",
+)
+assert.match(
+  stamp([partial("first"), partial("second")], { ...today, rules: [addedRule] }).stale,
+  /subset/,
+  "a dropped rule traded for an added one does not carry",
+)
+assert.deepEqual(
+  stamp([partial("first"), partial("second")], {
+    ...today,
+    rules: [{ ...keptRule, when: "always", exceptVariants: ["dense"] }],
+  }),
+  carried,
+  "fields the digest ignores do not stop a carry",
+)
+
+const onStoreDisk = (folder) => (folder.startsWith("/data") ? 2 : 1)
+const tempRoot = (env, tmpdir) =>
+  restampTempRoot({ env, tmpdir, storePath: "/data/.pnpm-store/v11", deviceOf: onStoreDisk })
+assert.equal(tempRoot({}, "/tmp"), "/data/.pnpm-store", "the temp dir lands on the package store's disk")
+assert.equal(tempRoot({}, "/data/tmp"), "/data/tmp", "a temp dir already on the store's disk is kept")
+assert.equal(tempRoot({ TMPDIR: "/scratch" }, "/scratch"), "/scratch", "TMPDIR overrides the store's disk")
+
+console.log("judge-restamp tests passed")

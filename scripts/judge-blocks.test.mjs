@@ -406,8 +406,6 @@ assert.match(
   /label\.ons was answered no by second in editorial/,
 )
 assert.match(scopeStamp(evidenceFrom("first", unavailable)).stale, /two vendors/)
-const missingImage = { ...secondJudge, answers: { standard: secondJudge.answers.standard } }
-assert.match(scopeStamp(missingImage).stale, /second in editorial/)
 assert.match(scopeStamp(secondJudge, { ...scopedSheet, definition: "changed" }).stale, /drawing/)
 assert.match(scopeStamp(secondJudge, { ...scopedSheet, rules: [{ ...keptRule, rule: "Changed?" }] }).stale, /subset/)
 assert.deepEqual(scopeStamp(secondJudge), { verdict: { ...firstJudge, checklist: scopedSheet.checklist } })
