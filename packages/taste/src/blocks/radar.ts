@@ -7,7 +7,7 @@ import { styles } from "../styles.js"
 import { chartFrame, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = counts({ fewest: 3, most: 8, rings: 4 })
+const rules = counts({ fewest: 3, most: 8, rings: 4, spokeLabelClearance: 2, segmentDivisions: 3 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const unit = { kind: "linear", min: 0, max: 1 } as const
 const middle = 1 / 2
@@ -149,8 +149,6 @@ export const radar = defineBlock({
     const dialWidth = kit.number("{sizing.radar.dial.w}")
     const dialHeight = kit.number("{sizing.radar.dial.h}")
     const labelGap = kit.number("{sizing.radar.profileLabelGap}")
-    const spokeLabelClearance = kit.number("{sizing.radar.spokeLabelClearance}")
-    const segmentDivisions = kit.number("{sizing.radar.segmentDivisions}")
     const spokeGap = kit.number("{part.spoke-axis.gap}")
     const strokeRadius = kit.number("{part.line.weight.default}") / 2
     const pointRadius = kit.number("{part.point.size}") / 2
@@ -208,7 +206,7 @@ export const radar = defineBlock({
       if (
         w + 2 * labelGap > roomWidth ||
         h + labelGap > roomHeight ||
-        spokes.some((item) => distanceBetween(box, item.box) < spokeLabelClearance * Math.max(h, item.box.h)) ||
+        spokes.some((item) => distanceBetween(box, item.box) < rules.spokeLabelClearance * Math.max(h, item.box.h)) ||
         profilePoints.some((points) => points.some((point) => distanceToBox(box, point) < pointRadius)) ||
         edges.some((line, i) =>
           line.some((edge) => edge !== undefined && lineClearance(edge, box) < strokeRadius + (i === at ? 0 : h)),
@@ -264,7 +262,7 @@ export const radar = defineBlock({
       return pairs
         .sort((a, b) => b.gap - a.gap)
         .flatMap(({ a, b }) =>
-          [middle, 1 / segmentDivisions, 2 / segmentDivisions].flatMap((share) => {
+          [middle, 1 / rules.segmentDivisions, 2 / rules.segmentDivisions].flatMap((share) => {
             const firstPoint = between(a, share)
             const secondPoint = between(b, share)
             const firstSide = awayFrom(a, firstPoint, secondPoint)

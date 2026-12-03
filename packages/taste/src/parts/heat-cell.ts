@@ -3,6 +3,8 @@ import { fillSettings, isStrong, rampFills } from "../ramps.js"
 import { definePart } from "./define-part.js"
 import { textLayer } from "./text-layer.js"
 
+const arrow = "M0.5 0L1 0.52H0.67V1H0.33V0.52H0Z"
+
 export const heatCell = definePart({
   name: "heat-cell",
   group: "mark",
@@ -18,7 +20,6 @@ export const heatCell = definePart({
   },
   variants: emphases,
   settings: {
-    markerPath: "M0.5 0L1 0.52H0.67V1H0.33V0.52H0Z",
     fills: fillSettings("heat-cell"),
     styles: { regular: "caption", large: "body" },
     markerSize: "{part.heat-cell.marker.size}",
@@ -36,7 +37,7 @@ export const heatCell = definePart({
   },
   build: (
     { name, value, fill, missing: marked, size, marker, emphasis },
-    { markerPath, fills, styles, faded, onStrong, ink, markerSize, focus, missing, empty },
+    { fills, styles, faded, onStrong, ink, markerSize, focus, missing, empty },
   ) => {
     const muted = emphasis === "muted"
     const ramp = fill === "missing" || fill === "empty" ? undefined : fill
@@ -72,7 +73,7 @@ export const heatCell = definePart({
             name: marker === "low" ? "Low arrow" : "High arrow",
             props: {
               box: { x: 0, y: 0, w: markerSize, h: markerSize, rotation: 0, flipH: false, flipV: marker === "low" },
-              geometry: { kind: "path", d: markerPath },
+              geometry: { kind: "path", d: arrow },
               sizing: { w: "fixed", h: "fixed" },
               fills: [{ kind: "solid", color: strong ? onStrong : ink }],
             },

@@ -5,6 +5,7 @@ import { definePart } from "./define-part.js"
 export const answers = ["to do", "done", "not applicable"] as const
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
+export const tickPath = "M0.06 0.5 L0.22 0.34 L0.4 0.52 L0.78 0.14 L0.94 0.3 L0.4 0.84 Z"
 
 export const tickBox = definePart({
   name: "tick-box",
@@ -13,7 +14,6 @@ export const tickBox = definePart({
   props: { name: text("Box"), state: choice(answers, "to do"), emphasis },
   variants: emphases,
   settings: {
-    tickPath: "M0.06 0.5 L0.22 0.34 L0.4 0.52 L0.78 0.14 L0.94 0.3 L0.4 0.84 Z",
     size: "{part.tick-box.size}",
     radius: "{part.tick-box.radius}",
     weight: "{part.tick-box.weight}",
@@ -23,10 +23,7 @@ export const tickBox = definePart({
     marked: "{part.tick-box.marked}",
     lit: "{part.tick-box.lit}",
   },
-  build: (
-    { name, state, emphasis },
-    { tickPath, size, radius, weight, lift, glyph, open, marked, lit },
-  ): TemplateNode => {
+  build: ({ name, state, emphasis }, { size, radius, weight, lift, glyph, open, marked, lit }): TemplateNode => {
     const ink = emphasis === "emphasised" ? lit : emphasis === "muted" || state !== "to do" ? marked : open
     const at = (w: `{${string}}`, h: `{${string}}`) => ({ x: 0, y: 0, w, h, rotation: 0, flipH: false, flipV: false })
     const marks = {
@@ -81,5 +78,3 @@ export const tickBox = definePart({
     }
   },
 })
-
-export const tickPath = tickBox.settings.tickPath

@@ -26,8 +26,6 @@ export const avatar = definePart({
   },
   variants: emphases,
   settings: {
-    silhouette:
-      "M0.5 0.04 C0.62 0.04 0.72 0.14 0.72 0.26 C0.72 0.38 0.62 0.48 0.5 0.48 C0.38 0.48 0.28 0.38 0.28 0.26 C0.28 0.14 0.38 0.04 0.5 0.04 Z M0.1 0.96 L0.1 0.88 C0.1 0.68 0.28 0.56 0.5 0.56 C0.72 0.56 0.9 0.68 0.9 0.88 L0.9 0.96 Z",
     sizes: {
       small: "{part.avatar.size.small}",
       badge: "{part.avatar.size.badge}",
@@ -44,7 +42,7 @@ export const avatar = definePart({
   },
   build: (
     { name, person, picture, size, emphasis, appearance },
-    { silhouette, sizes, initials, ring, figureInset, figureRadius, fills, inks, portraitStroke },
+    { sizes, initials, ring, figureInset, figureRadius, fills, inks, portraitStroke },
   ) => {
     const side = sizes[size]
     const circle = {
@@ -106,7 +104,7 @@ export const avatar = definePart({
             props: {
               geometry: {
                 kind: "path",
-                d: silhouette,
+                d: "M0.5 0.04 C0.62 0.04 0.72 0.14 0.72 0.26 C0.72 0.38 0.62 0.48 0.5 0.48 C0.38 0.48 0.28 0.38 0.28 0.26 C0.28 0.14 0.38 0.04 0.5 0.04 Z M0.1 0.96 L0.1 0.88 C0.1 0.68 0.28 0.56 0.5 0.56 C0.72 0.56 0.9 0.68 0.9 0.88 L0.9 0.96 Z",
               },
               sizing: { w: "fill", h: "fill" },
               fills: [{ kind: "solid", color: { var: inks[emphasis] } }],
