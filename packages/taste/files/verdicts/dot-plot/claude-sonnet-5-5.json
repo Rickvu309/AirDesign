@@ -7,8 +7,484 @@
     "model": "claude-sonnet-5-5"
   },
   "date": "2026-12-03",
-  "images": {},
-  "answers": {},
+  "images": {
+    "clinical": "sha256:a9ae7d77d8c2083473e3dd860444c523ac615bde49ef23f004b00decdfe12892",
+    "consulting": "sha256:8daa4bbdb7a629dcbc787600b85317b55e6243e5ae388150c569e5fd6c46a53a",
+    "editorial": "sha256:b8945b4f0d27ed2cbddb24f69c4349c34bb18240d411631526f7fec7ee62aaf0",
+    "midnight": "sha256:7c9fc6f423e9f402f69d3ae6cb47e6a1121c3ced0fe885db1321dc47d71c15ba",
+    "neutral": "sha256:3cb2f890a3ca08fdc911956cf8948b66f06a2b117941ac6c9decd7160c258f59",
+    "technical": "sha256:6daf6e80a305908896857bd7e0fd75ef93a7f9623baaaeff370425c969e892e4"
+  },
+  "answers": {
+    "clinical": {
+      "dot-two-per-row": {
+        "answer": "yes",
+        "evidence": "All seven rows (Brazil to Turkey) carry exactly one hollow ring for 2019 on the left and one filled dot for 2024 on the right; Brazil's pair is blue, the rest pale grey."
+      },
+      "dot-joined-change": {
+        "answer": "yes",
+        "evidence": "Each ring-to-dot pair is joined by a slate arrow pointing right toward 2024, so the earlier-to-later direction is shown; Brazil's arrow is thicker and blue."
+      },
+      "dot-order": {
+        "answer": "yes",
+        "evidence": "Rows run Brazil (+25), India (+19), Kenya (+15), Argentina (+14), Mexico (+13), Tunisia (+12), Turkey (+12), so they are sorted by gap from largest to smallest."
+      },
+      "dot-named-dots": {
+        "answer": "yes",
+        "evidence": "The Brazil row names each kind of dot in place: '2019 · 26%' sits left of the hollow blue ring and '2024 · 51%' right of the filled blue dot."
+      },
+      "dot-no-bars-off-zero": {
+        "answer": "yes",
+        "evidence": "The axis starts at 10% and every value is a ring or dot floating over a hairline baseline; the only lines are the arrows between dots, with no stems rising from the axis."
+      },
+      "dot-range-or-change": {
+        "answer": "yes",
+        "evidence": "The chart compares the 2019-to-2024 change across seven countries, with Brazil's long blue arrow standing out against the shorter grey ones."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The percentage labels (18%, 37%, 2024 · 51%) are dark slate, almost black, on white, well above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold dark title, 'Brazil saw the biggest rise in perceived Chinese economic influence', sits above the plot."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title states that Brazil rose most, and the chart bears this out: Brazil's blue arrow (26% to 51%) is the longest."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle 'Adults in seven countries who say China has a great deal of influence on their economy, 2019 and 2024 (%)' gives the measure, the coverage of seven countries, both years and the unit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title is near-black bold and the subtitle is a medium slate blue-grey, both on plain white and legible at roughly 5:1 or better."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Country names sit right-aligned at the left of each row, level with its arrow, and the percentages sit directly beside their dots, so each label names its row or dot."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The row names are plain country names matching 'seven countries' in the subtitle, and the '2019' and '2024' tags on Brazil match the years in the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All country names, percentage labels and axis ticks (10% to 60%) are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the longest row label is 'Argentina', set on one line in the left column beside its slate arrow."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: rows are ring-and-dot pairs joined by thin slate arrows, though the country names are right-aligned at one edge."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Country names and percentage labels are dark charcoal on white; the grey axis ticks are a slate grey that still reads clearly."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The line reads 'Source: Pew Research Center, Global Attitudes Survey, 2024 report, p. 23', naming the publisher, survey, report year and page."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source line is small slate grey on white, a medium-dark tone like the subtitle, comfortably above 4.5:1."
+      }
+    },
+    "consulting": {
+      "dot-two-per-row": {
+        "answer": "yes",
+        "evidence": "Every row in the tightly spaced stack holds one hollow 2019 ring and one filled 2024 dot, in the same left-right roles from Brazil down to Turkey."
+      },
+      "dot-joined-change": {
+        "answer": "yes",
+        "evidence": "A grey arrow with a head at the 2024 end joins each pair, and Brazil's is a heavier royal-blue arrow, so the direction of the change is clear."
+      },
+      "dot-order": {
+        "answer": "yes",
+        "evidence": "Order from top is Brazil, India, Kenya, Argentina, Mexico, Tunisia, Turkey, which follows the shrinking gap (25, 19, 15, 14, 13, 12, 12 points)."
+      },
+      "dot-named-dots": {
+        "answer": "yes",
+        "evidence": "The dots are named beside the first row: '2019 · 26%' left of the blue ring and '2024 · 51%' right of the blue dot, with no separate key."
+      },
+      "dot-no-bars-off-zero": {
+        "answer": "yes",
+        "evidence": "The axis begins at 10%, and values are only rings and dots with arrows between them; nothing rises from the baseline."
+      },
+      "dot-range-or-change": {
+        "answer": "yes",
+        "evidence": "The exhibit compares the 2019 to 2024 shift for seven countries, with Brazil highlighted as the largest in bright blue."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The percentage labels are near-black navy on white and read at very high contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold near-black headline 'Brazil saw the biggest rise in perceived Chinese economic influence' is at the top left of the slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline claims Brazil rose most, and Brazil's blue 26% to 51% arrow is visibly the longest, so the exhibit shows it."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The grey subtitle names the measure (adults saying China has a great deal of influence on their economy), seven countries, the years 2019 and 2024, and the unit (%)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title is nearly black and the subtitle is a mid-grey; both are legible on white, with the subtitle around 5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Country names are right-aligned at the left of each narrow row and the percentages sit next to their dots, so each label points to its row."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain country names and the years 2019 and 2024 on the Brazil row use the same words as the subtitle's 'seven countries' and 'and 2024'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Country names, value labels and the 10% to 60% axis ticks are all upright horizontal text."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the longest row label is 'Argentina', which fits on one line unshortened."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: each row is a ring and dot joined by a thin dark-grey arrow, though the country names share a right edge."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Country and value labels are dark on white; the mid-grey axis tick labels (10% to 60%) are lighter but still readable at about 5:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'Source: Pew Research Center, Global Attitudes Survey, 2024 report, p. 23' names the organisation, survey, report and page."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source line is mid-grey on white, the same tone as the subtitle, readable at roughly 5:1."
+      }
+    },
+    "editorial": {
+      "dot-two-per-row": {
+        "answer": "yes",
+        "evidence": "On the cream background every row has a hollow 2019 ring and a filled 2024 dot; only Brazil's pair is rust-orange, the others grey."
+      },
+      "dot-joined-change": {
+        "answer": "yes",
+        "evidence": "A brown-grey arrow with an arrowhead at the 2024 dot runs across each row, and Brazil's arrow is thicker and rust-coloured."
+      },
+      "dot-order": {
+        "answer": "yes",
+        "evidence": "Rows descend by gap: Brazil +25, India +19, Kenya +15, Argentina +14, Mexico +13, Tunisia +12, Turkey +12, so they are sorted by gap."
+      },
+      "dot-named-dots": {
+        "answer": "yes",
+        "evidence": "The first row carries the names: '2019 · 26%' beside the hollow rust ring and '2024 · 51%' beside the filled rust dot."
+      },
+      "dot-no-bars-off-zero": {
+        "answer": "yes",
+        "evidence": "The scale starts at 10% and only dots and thin arrows appear above a light baseline; no bars or stems from the axis."
+      },
+      "dot-range-or-change": {
+        "answer": "yes",
+        "evidence": "It compares the rise from 2019 to 2024 across seven countries, with Brazil's rust arrow set against grey ones."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Percentage labels are near-black brown on cream, easily above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold near-black title, 'Brazil saw the biggest rise in perceived Chinese economic influence', heads the page on the cream ground."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title states Brazil's biggest rise, matching the longest arrow (26% to 51%) in rust on the first row."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The warm-grey subtitle gives the measure (influence on their economy), the seven countries, 2019 and 2024, and (%)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title is near-black and the subtitle is a warm brown-grey on cream, which looks about 5:1 or higher."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Right-aligned country names at the left line up with each arrow, and the percentages sit adjacent to the dots they describe."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Country names and the 2019 and 2024 tags on Brazil repeat the plain terms of the subtitle ('countries', '2019 and 2024')."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every label, including country names and the 10% to 60% axis ticks, is horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: labels such as 'Tunisia' and 'Argentina' are short single words on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the rows use brown-grey arrows between a hollow and a filled dot; the names only share a right edge."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Country and value labels are dark brown-black on cream; axis ticks are a lighter warm grey that still looks readable."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The line 'Source: Pew Research Center, Global Attitudes Survey, 2024 report, p. 23' names publisher, survey, edition and page."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source line is warm grey on cream, similar in tone to the subtitle and about 4.8:1 or better by eye."
+      }
+    },
+    "midnight": {
+      "dot-two-per-row": {
+        "answer": "yes",
+        "evidence": "On the navy ground each of the seven rows has one hollow 2019 ring and one filled 2024 dot; Brazil's are cornflower blue, the rest dim grey."
+      },
+      "dot-joined-change": {
+        "answer": "yes",
+        "evidence": "Pale blue-grey arrows run from each ring to its dot, pointing at 2024, and Brazil's is a brighter, thicker blue."
+      },
+      "dot-order": {
+        "answer": "yes",
+        "evidence": "Rows read Brazil, India, Kenya, Argentina, Mexico, Tunisia, Turkey, falling with the gap from 25 to 12 points, so they are ordered by gap."
+      },
+      "dot-named-dots": {
+        "answer": "yes",
+        "evidence": "The top row names the dots with '2019 · 26%' beside the ring and '2024 · 51%' beside the filled blue dot."
+      },
+      "dot-no-bars-off-zero": {
+        "answer": "yes",
+        "evidence": "The axis starts at 10%, and only dots with arrows between them appear above a faint baseline; no stems from the axis."
+      },
+      "dot-range-or-change": {
+        "answer": "yes",
+        "evidence": "It compares 2019-to-2024 change across seven countries, with Brazil's bright blue arrow the longest."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Percentage labels are white on dark navy, far above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The white bold title 'Brazil saw the biggest rise in perceived Chinese economic influence' stands out at top left on the navy background."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title names Brazil's biggest rise, which matches its blue 26% to 51% arrow, the longest in the exhibit."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The light blue-grey subtitle supplies the measure, the seven countries, the years 2019 and 2024 and the % unit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The white title and the light grey-blue subtitle both sit on near-black navy, giving roughly 7:1 or more."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "White country names right-aligned on the left sit level with each arrow, and the percentages are next to their dots."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The country names and the '2019' and '2024' tags on the first row echo the subtitle's 'seven countries' and 'and 2024'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text, country names, values and axis ticks from 10% to 60%, is horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: row labels are brief single words (India, Mexico, Argentina) that need no shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: rows are hollow and filled dots joined by pale arrows on navy, though the country names share a right edge."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Country and value labels are white on navy; the axis ticks are a light grey-blue that still stands out well against the dark ground."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source line 'Source: Pew Research Center, Global Attitudes Survey, 2024 report, p. 23' names the survey, report and page."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source line is light grey on dark navy, a medium-light tone at about 6:1 by eye."
+      }
+    },
+    "neutral": {
+      "dot-two-per-row": {
+        "answer": "yes",
+        "evidence": "Each row on the white slide has a hollow ring then a filled dot, 2019 then 2024; Brazil's pair is medium blue, the others light grey."
+      },
+      "dot-joined-change": {
+        "answer": "yes",
+        "evidence": "Charcoal arrows with heads at the 2024 end join each pair, and Brazil's is a thicker blue arrow, so the change direction is shown."
+      },
+      "dot-order": {
+        "answer": "yes",
+        "evidence": "The order is Brazil, India, Kenya, Argentina, Mexico, Tunisia, Turkey, which tracks the gap shrinking from 25 to 12 points."
+      },
+      "dot-named-dots": {
+        "answer": "yes",
+        "evidence": "The Brazil row has the names '2019 · 26%' next to the hollow ring and '2024 · 51%' next to the filled blue dot."
+      },
+      "dot-no-bars-off-zero": {
+        "answer": "yes",
+        "evidence": "The scale starts at 10%; all values are dots with connecting arrows over a thin grey baseline, with no bar or stem."
+      },
+      "dot-range-or-change": {
+        "answer": "yes",
+        "evidence": "It compares the 2019 to 2024 shift for seven countries, with Brazil's blue arrow set apart from six charcoal ones."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value labels such as 37% and 2024 · 51% are black-charcoal on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold near-black title, 'Brazil saw the biggest rise in perceived Chinese economic influence', appears top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title says Brazil had the biggest rise, and Brazil's blue arrow from 26% to 51% is the longest shown."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The grey subtitle gives the measure (great deal of influence on their economy), seven countries, 2019 and 2024, and (%)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title is almost black and the subtitle a mid-grey on white at about 5:1, both readable."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The country names are right-aligned at the row's left and the percentages hug their dots, so each label clearly belongs to its row."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain country names and the 2019 and 2024 tags on Brazil repeat the subtitle's wording ('countries', years)."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Country names, percentage labels and the 10%-60% axis ticks are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the labels are short country names, the longest being 'Argentina', all on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: each row is a ring and dot with a charcoal arrow, though the names share a right edge."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Country and value labels are near-black on white; axis ticks are mid-grey and still readable at about 5:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The line cites 'Pew Research Center, Global Attitudes Survey, 2024 report, p. 23', which identifies dataset, edition and page."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source line is mid-grey on white, matching the subtitle's tone at roughly 5:1."
+      }
+    },
+    "technical": {
+      "dot-two-per-row": {
+        "answer": "yes",
+        "evidence": "On the pale lavender-white ground each row has one hollow 2019 ring and one filled 2024 dot; Brazil's are deep blue, the others grey."
+      },
+      "dot-joined-change": {
+        "answer": "yes",
+        "evidence": "Navy arrows with heads at 2024 join each pair, and Brazil's is a thicker deep-blue arrow, so the change reads as earlier to later."
+      },
+      "dot-order": {
+        "answer": "yes",
+        "evidence": "Rows are ordered Brazil, India, Kenya, Argentina, Mexico, Tunisia, Turkey, falling in gap from 25 to 12 points, so sorted by gap."
+      },
+      "dot-named-dots": {
+        "answer": "yes",
+        "evidence": "The first row carries the labels '2019 · 26%' beside the ring and '2024 · 51%' beside the filled deep-blue dot, naming each kind."
+      },
+      "dot-no-bars-off-zero": {
+        "answer": "yes",
+        "evidence": "The axis starts at 10% and shows only rings, dots and arrows above a light baseline; no bars or stems rise from the axis."
+      },
+      "dot-range-or-change": {
+        "answer": "yes",
+        "evidence": "The slide compares the 2019-to-2024 change across seven countries, and Brazil's blue arrow is the longest."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Percentage labels are dark navy-black on the near-white background, very high contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold navy-black title 'Brazil saw the biggest rise in perceived Chinese economic influence' sits at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title says Brazil's rise is biggest, which the exhibit confirms with the deep-blue 26% to 51% arrow being the longest."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The slate-blue subtitle states the measure, seven countries, 2019 and 2024, and the % unit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The navy title and the slate-blue subtitle are both dark enough on the near-white ground, the subtitle at about 6:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Country names are right-aligned left of each row and the values sit by their dots, so every label names its row or dot."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Country names and the 2019 and 2024 tags on Brazil use the same plain words as the subtitle's 'seven countries' and years."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All country names, value labels and axis ticks (10% to 60%) are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: every row label is one short word such as 'Mexico' or 'Argentina'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: rows show a hollow and a filled dot linked by a navy arrow, though the names share a right edge."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Country and value labels are dark navy on near-white; the slate axis ticks are lighter but still clear, about 5:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The line 'Source: Pew Research Center, Global Attitudes Survey, 2024 report, p. 23' identifies the survey, report and page."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source line is slate blue-grey on near-white, readable at about 6:1."
+      }
+    }
+  },
   "history": [
     {
       "definition": "sha256:cc552b652ebadf998825e88fd187b559eb58a1e8e3c55eb1f8fdab6ce16ba1a6",

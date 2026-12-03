@@ -7,8 +7,484 @@
     "model": "gpt-6.2-sol"
   },
   "date": "2026-12-03",
-  "images": {},
-  "answers": {},
+  "images": {
+    "clinical": "sha256:a9ae7d77d8c2083473e3dd860444c523ac615bde49ef23f004b00decdfe12892",
+    "consulting": "sha256:8daa4bbdb7a629dcbc787600b85317b55e6243e5ae388150c569e5fd6c46a53a",
+    "editorial": "sha256:b8945b4f0d27ed2cbddb24f69c4349c34bb18240d411631526f7fec7ee62aaf0",
+    "midnight": "sha256:7c9fc6f423e9f402f69d3ae6cb47e6a1121c3ced0fe885db1321dc47d71c15ba",
+    "neutral": "sha256:3cb2f890a3ca08fdc911956cf8948b66f06a2b117941ac6c9decd7160c258f59",
+    "technical": "sha256:6daf6e80a305908896857bd7e0fd75ef93a7f9623baaaeff370425c969e892e4"
+  },
+  "answers": {
+    "clinical": {
+      "dot-two-per-row": {
+        "answer": "yes",
+        "evidence": "Each country has two markers. The outlined marker starts the pair and the solid marker ends it, from Brazil at the top through Turkey."
+      },
+      "dot-joined-change": {
+        "answer": "yes",
+        "evidence": "India has a thin slate arrow running rightward from the 18% ring toward the 37% filled circle. The blue Brazil arrow uses the same direction."
+      },
+      "dot-order": {
+        "answer": "yes",
+        "evidence": "The increases descend from Brazil at 25 points to India at 19, Kenya at 15, Argentina at 14, Mexico at 13, and Tunisia and Turkey tied at 12."
+      },
+      "dot-named-dots": {
+        "answer": "yes",
+        "evidence": "Brazil's open blue circle has 2019 · 26% to its left, and the solid blue circle has 2024 · 51% to its right."
+      },
+      "dot-no-bars-off-zero": {
+        "answer": "yes",
+        "evidence": "The bottom scale begins at 10%. The Kenya marks sit at 35% and 50%, with an arrow confined to the interval between them."
+      },
+      "dot-range-or-change": {
+        "answer": "yes",
+        "evidence": "The country rows make it possible to compare changes such as Argentina's 20% to 34% and Mexico's 19% to 32%."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Kenya's 35% and 50% annotations use near-black ink on the white field, and the muted scale digits also stand out against white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold, left-aligned title above the rows reads ‘Brazil saw the biggest rise in perceived Chinese economic influence’."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title singles out Brazil, whose highlighted arrow spans 26% to 51%. It is visibly longer than the next row's arrow from 18% to 37%."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies the percentage of adults in seven countries who say China has a great deal of influence on their economy, for 2019 and 2024."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold charcoal headline and the smaller blue-gray sentence beginning ‘Adults in seven countries’ both stand clearly against the plain white background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The Argentina label lines up horizontally with its arrow, and 20% and 34% sit just outside their respective markers on that row."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Brazil appears by the same name in the title and the row label. The first-row annotations repeat the subtitle's years, 2019 and 2024."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The labels form level baselines across the rows, including ‘Tunisia’ and its 29% and 41% annotations."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name is present. Even ‘Argentina’ fits on one line in the short country-name column."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels sit beside horizontal bars. ‘Turkey’ precedes a ring at 12%, a thin arrow, and a filled dot at 24%."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Country labels such as ‘Mexico’ and ‘Tunisia’ are charcoal on an unshaded white margin, with the years and percentages in the same dark ink."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The lower-left credit names Pew Research Center's Global Attitudes Survey, the 2024 report, and page 23."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The blue-gray credit ending in ‘p. 23’ sits against a clean white strip beneath the plot, where the small letters remain distinct."
+      }
+    },
+    "consulting": {
+      "dot-two-per-row": {
+        "answer": "yes",
+        "evidence": "Every arrow has a hollow circle at its lower percentage and a solid circle at its higher percentage. India's 18% and 37% illustrate the convention below the highlighted row."
+      },
+      "dot-joined-change": {
+        "answer": "yes",
+        "evidence": "At the bottom of the compact plot, Turkey has a shaft with a triangular head on the 24% side of the 12%–24% pair."
+      },
+      "dot-order": {
+        "answer": "yes",
+        "evidence": "Arrow lengths step down from the top Brazil row. Kenya's 15-point change sits above Argentina's 14, followed by Mexico's 13 and two 12-point rows."
+      },
+      "dot-named-dots": {
+        "answer": "yes",
+        "evidence": "The years are built into the labels at the ends of the blue top arrow: 2019 at the outlined start and 2024 at the filled finish."
+      },
+      "dot-no-bars-off-zero": {
+        "answer": "yes",
+        "evidence": "A light baseline runs from 10% to 60%. Tunisia's data float above it between the 29% and 41% dots, with no geometry extending to the baseline."
+      },
+      "dot-range-or-change": {
+        "answer": "yes",
+        "evidence": "The common percentage scale lets a reader compare gaps across countries. India travels farther from its starting point than Kenya even though Kenya ends farther right."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "India's 18% and 37% are set in dark navy on white, and the smaller gray 10% through 60% tick labels stay legible below the rule."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The largest, heaviest text in the slide block is the title naming Brazil's rise, above the gray subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline says Brazil saw the biggest rise. Its vivid top arrow runs from 26% to 51%, while every gray arrow beneath spans fewer points."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The lighter line beneath the headline gives seven countries as the coverage, adults' perception of China's economic influence as the measure, and 2019 and 2024 as the years."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The wide navy headline sits on white, and the gray subtitle remains clear through the closing ‘2019 and 2024 (%)’."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Despite the tight row spacing, ‘Kenya’ aligns with the 35% to 50% pair. Both percentages are beside their own dots within that row."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The finding uses ‘Brazil’ and the first row repeats it in full. The scale and dot labels use the percent sign introduced in the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The tightly spaced country names remain unrotated. ‘Argentina’ reads left to right on one line, like the 20% and 34% next to it."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "There is no very long category name. The countries are short enough to share a compact column with ‘Brazil’ and ‘Argentina’ both written in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Horizontal bars are absent. Beside ‘Mexico’ the marks are a 19% ring, a narrow arrow, and a 32% dot."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The navy names in the right-aligned column, including the closely spaced ‘Tunisia’ and ‘Turkey’, are distinct against white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The single credit immediately below the chart supplies the Global Attitudes Survey title, its publisher Pew Research Center, and the 2024 report's page 23."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The gray text beginning ‘Source: Pew Research Center’ reads clearly on the white strip just below the tick labels."
+      }
+    },
+    "editorial": {
+      "dot-two-per-row": {
+        "answer": "yes",
+        "evidence": "The Mexico row shows just a ring at 19% and a filled circle at 32%. The other six country rows use the ring for the earlier observation and the disc for the later one."
+      },
+      "dot-joined-change": {
+        "answer": "yes",
+        "evidence": "Tunisia's thin brown shaft ends in a right-facing arrowhead just before the 41% disc, indicating the change from the 29% ring."
+      },
+      "dot-order": {
+        "answer": "yes",
+        "evidence": "The top highlighted gap spans 25 points. Lower down, the two equal 12-point arrows for Tunisia and Turkey follow Mexico's 13-point arrow even though their endpoints vary."
+      },
+      "dot-named-dots": {
+        "answer": "yes",
+        "evidence": "The rusty top row prints the earlier year with 26% before the ring and the later year with 51% after the disc, using middle dots within the labels."
+      },
+      "dot-no-bars-off-zero": {
+        "answer": "yes",
+        "evidence": "The 10% tick is at the far left of the scale. Turkey's lower point starts to its right at 12%, and its connector only runs toward the 24% point."
+      },
+      "dot-range-or-change": {
+        "answer": "yes",
+        "evidence": "The rows compare how far national responses moved. Kenya ends at 50%, near Brazil's 51%, yet its shorter arrow starts much farther right at 35%."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black ‘20%’ and ‘34%’ flanking Argentina stay distinct against the cream background. The brown 10%–60% scale is also readable."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold sentence about Brazil's rise is the first line of the paired heading block on the cream slide, above the lighter line starting ‘Adults’."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline identifies Brazil's increase as the largest, which is borne out by the rust arrow stretching 25 points and the next longest stretching 19."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Under the headline, the subtitle spells out what adults were asked about, the seven-country coverage and the 2019 and 2024 comparison, with ‘(%)’ at the end."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black heavy title is clearly defined on warm ivory. The taupe subtitle stays dark enough across the long line, including ‘influence on their economy’."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "‘Tunisia’ shares a horizontal center with the 29% ring and 41% disc. Each number sits on the outside of its own marker, leaving the connector clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The country highlighted in rust is written as ‘Brazil’ both above and beside the data. The labels on that row name the same two years given in the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The 10% and 60% labels sit flat at opposite ends of the scale, and nearby row labels such as ‘Turkey’ are also set horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The categories contain no very long names. ‘Tunisia’ and ‘Turkey’ each occupy a single line with room before their values."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars beside the labels. Across from ‘Kenya’ two circles bracket a thin arrow between 35% and 50%."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Warm black country names stand out against ivory. ‘Kenya’ is clearly visible in the left margin even though its data begin much farther right."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Below the scale, the source line locates the material on page 23 of Pew Research Center's 2024 Global Attitudes Survey report."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The warm brown footer is legible at the bottom left on ivory, including the small punctuation separating ‘2024 report’ from ‘p. 23’."
+      }
+    },
+    "midnight": {
+      "dot-two-per-row": {
+        "answer": "yes",
+        "evidence": "Every line is bracketed by exactly two circular marks. On the dark field the start remains a ring and the finish remains solid, including the quiet gray pair on the India row."
+      },
+      "dot-joined-change": {
+        "answer": "yes",
+        "evidence": "The bright blue shaft for Brazil runs horizontally from the open 2019 marker toward a right-pointing arrowhead next to the solid 2024 marker. The gray rows repeat the directional treatment."
+      },
+      "dot-order": {
+        "answer": "yes",
+        "evidence": "India's 19-point increase occupies the second row, ahead of Kenya's 15 and Argentina's 14. The two shortest shafts are on the final two rows."
+      },
+      "dot-named-dots": {
+        "answer": "yes",
+        "evidence": "Light text at the ends of the highlighted row reads ‘2019 · 26%’ by the blue ring and ‘2024 · 51%’ by the blue disc."
+      },
+      "dot-no-bars-off-zero": {
+        "answer": "yes",
+        "evidence": "The subdued bottom scale begins at 10%. On the Tunisia row only the 29% and 41% dots and their connector occupy the value area, with dark space down to the scale."
+      },
+      "dot-range-or-change": {
+        "answer": "yes",
+        "evidence": "Seven countries share one horizontal percentage scale. Argentina's 20% to 34% and Mexico's 19% to 32% give two distinct changes to compare on adjacent rows."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The 12% and 24% flanking Turkey are off-white on midnight navy. The slate 10% tick beneath them is quieter but remains distinct from the background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The first line of the header is a bold near-white title about Brazil's rise, set above the muted sentence about adults in seven countries."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline's claim is visible immediately in the bright top row. Its arrow bridges 26% to 51%, a longer distance than any of the six gray arrows."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle on the dark field specifies adults who see a great deal of Chinese economic influence, gives seven countries as the scope, and closes with 2019 and 2024 and the percent unit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title uses almost-white text, and the sentence beneath it uses lighter slate than the deep navy page. Both lines are clear against that uniform fill."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The separate left column places ‘Mexico’ at the height of the arrow bracketed by its 19% and 32% labels. The labels hug the two ends of that arrow."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "‘Brazil saw the biggest rise’ introduces the same ‘Brazil’ printed in white beside the blue arrow. The labels at both ends use % as specified by the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text in the country column is horizontal. The bottom axis labels under the dark gray rule, including 50% and 60%, also run left to right."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No country has a very long category label. The white ‘Argentina’ fits in the left column on a single line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars are present. The India label lines up with an 18% ring and a right-pointing connector toward its 37% dot."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "‘Brazil’ and the six comparison country names are all nearly white against the same deep navy field, even on rows where the markers are muted."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The standalone credit beneath the axis includes ‘Global Attitudes Survey’ between the Pew Research Center name and the pinpoint ‘2024 report, p. 23’."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source credit uses light slate on deep navy. The narrow ‘p. 23’ characters at the end remain legible across the dark footer area."
+      }
+    },
+    "neutral": {
+      "dot-two-per-row": {
+        "answer": "yes",
+        "evidence": "The chart uses a hollow-to-solid pair throughout. The two blue points on Brazil use the same fill roles as the two gray points on Kenya."
+      },
+      "dot-joined-change": {
+        "answer": "yes",
+        "evidence": "Argentina's 20% ring and 34% disc have a fine horizontal arrow in between, with the arrowhead next to the higher, later value."
+      },
+      "dot-order": {
+        "answer": "yes",
+        "evidence": "Mexico's 13-point arrow appears above the two 12-point arrows even though Tunisia's 41% finish exceeds Mexico's 32%. The top four arrows continue that descending sort by change."
+      },
+      "dot-named-dots": {
+        "answer": "yes",
+        "evidence": "The pair next to ‘Brazil’ decodes the marks directly, with 2019 printed to the left of the open point and 2024 to the right of the filled point."
+      },
+      "dot-no-bars-off-zero": {
+        "answer": "yes",
+        "evidence": "The first scale label is 10%. The 18%–37% India pair lies on its own level with a short horizontal connector between the values and white space to the scale line."
+      },
+      "dot-range-or-change": {
+        "answer": "yes",
+        "evidence": "A reader can compare both positions and gaps across countries. Turkey and Tunisia move by the same number of points, but Turkey's entire pair is farther left on the shared scale."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The 29% and 41% text on either side of Tunisia's marks is almost black on white. The 30% and 40% ticks below are gray but still clear."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The upper-left heading opens with ‘Brazil saw the biggest rise’ in bold and occupies its own line before the lighter measure description."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title describes Brazil's lead in growth. The blue 26% to 51% span is visibly longer than Kenya's 35% to 50% span, whose endpoint is almost as far right."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The smaller heading line states the response measured, ‘a great deal of influence on their economy’, and supplies the population, seven-country scope, years and percent unit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold almost-black title and medium-dark gray subtitle sit on the bare white page. The subtitle remains clear through the parenthesized percent sign."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "At the end of Turkey's row, 24% sits just past the filled dot, while 12% is tucked between the country name and the open starting dot at the same height."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "‘Brazil’ carries straight from the headline into the label column. The first row pairs the subtitle's 2019 and 2024 with explicit percentages."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "‘Mexico’, its 19% and 32% labels, and the percentage ticks underneath the plot are all drawn on level baselines."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name appears in the left column. ‘India’ and ‘Kenya’ are compact full labels at the second and third rows."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category label is paired with a horizontal bar. The Brazil row shows a thin arrow and separate circle endpoints at 26% and 51%."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The full country names in the left column use almost-black text on white. The uninterrupted background makes ‘Argentina’ as distinct as the shorter ‘India’ above it."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer ties the data to the named Global Attitudes Survey and points to a specific 2024 report page, p. 23, after naming Pew Research Center."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The dark gray credit remains distinct against the wide white margin, including the comma and period around the page marker."
+      }
+    },
+    "technical": {
+      "dot-two-per-row": {
+        "answer": "yes",
+        "evidence": "Each country is represented by a single pair, with an outline at the start and a disc at the finish. Turkey's 12% and 24% form the last such pair."
+      },
+      "dot-joined-change": {
+        "answer": "yes",
+        "evidence": "The horizontal stroke in Kenya's row points from the 35% ring toward the solid 50% point with a slate arrowhead. Each row has a right-pointing head."
+      },
+      "dot-order": {
+        "answer": "yes",
+        "evidence": "Kenya finishes at 50% yet sits below India at 37%, because Kenya's 15-point change is smaller than India's 19. Brazil's 25-point gain leads and the two 12-point gains close the list."
+      },
+      "dot-named-dots": {
+        "answer": "yes",
+        "evidence": "The top pair places ‘2019 · 26%’ on the outer side of the ring and ‘2024 · 51%’ just beyond the filled dot, enough to decode the compact percentages in the other rows."
+      },
+      "dot-no-bars-off-zero": {
+        "answer": "yes",
+        "evidence": "The scale printed under the light gray rule starts at 10%. Mexico is drawn at 19% and 32% with a thin connector between the two points, entirely above the rule."
+      },
+      "dot-range-or-change": {
+        "answer": "yes",
+        "evidence": "The seven row intervals share a percentage scale, making comparisons such as India's wider change and Tunisia's higher 2024 value (41% versus 37%) possible at a glance."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The two full year-and-value labels around the Brazil arrow are dark navy against pale blue-gray. The quieter 10%–60% labels are also visibly darker than the background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The heading names Brazil's rise in heavy navy type. Its own line and larger lettering distinguish it from the line giving the scope and years."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The first line names Brazil as the largest rise. The deep blue top arrow stretches from roughly a quarter to just over half, with each lower row covering a smaller interval."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle spells out the adult response being counted, gives the coverage as seven countries, and includes 2019 and 2024 plus ‘(%)’ at the far right."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title uses deep navy and the subtitle darker slate on a light blue-gray backdrop. The subtitle's long phrase about China's influence stays well defined across the line."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "‘India’ is centered on its own plotted row, with 18% immediately before the ring and 37% after the disc. The adjacent Brazil and Kenya labels occupy separate levels."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The direct label on the highlighted row repeats ‘Brazil’ from the headline. Its two year tags match the wording ‘2019 and 2024’ in the lighter heading line."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The wide ‘2024 · 51%’ endpoint label shares a horizontal baseline with the corresponding earlier label. Country names and axis ticks are also unrotated."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The rows have no very long category names. ‘Argentina’, the widest name in the column, appears in full with a clear gutter before its 20% label."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The exhibit lacks categories beside horizontal bars. Next to ‘Tunisia’ the marks are open and filled dots linked by a slender 29%–41% arrow."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The names ‘India’ and ‘Kenya’ stand out in deep navy on the pale field. The dark ink keeps the label column readable alongside the much lighter comparison markers."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source text gives a publication-level citation with Pew Research Center, Global Attitudes Survey, the 2024 report and a page locator of 23."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The long slate source credit stays clear on the pale blue-gray footer, including the survey name in the middle and the small page reference at the end."
+      }
+    }
+  },
   "history": [
     {
       "definition": "sha256:cc552b652ebadf998825e88fd187b559eb58a1e8e3c55eb1f8fdab6ce16ba1a6",
