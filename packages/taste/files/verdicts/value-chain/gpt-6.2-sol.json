@@ -1,6 +1,6 @@
 {
   "block": "value-chain",
-  "definition": "sha256:57df29d10a22d32780a740de761a547bfe8684f0154f885722cd91510fdf7e93",
+  "definition": "sha256:5b3223a77b4f1672c27e4b04eadbc0f793cd6d485a856402bf4db6d1f2440e6c",
   "checklist": "sha256:46d5e91be46ab1c557e1be59d479e0b3c2a8eb1ef2ee7c36d3f3b5df6d8276da",
   "judge": {
     "vendor": "openai",
@@ -8,444 +8,456 @@
   },
   "date": "2026-12-03",
   "images": {
-    "clinical": "sha256:378082e0d167cb893950591f5f30bfe0a768fbd78a24bf696e53d7191a33ff10",
-    "consulting": "sha256:55a7235296ed99b6201797f288f2c6f71ffb5596eb24ccda51b56e4c79ca9def",
-    "editorial": "sha256:5d5765f83292184720f4a4f86eecbbae12f76d2502cf6b9b53fdfbad6d9a024f",
-    "midnight": "sha256:f60940ba595fada244b1d585f02de917effb5b872a0c0d352c4ddc8ab356ccd3",
-    "neutral": "sha256:cd3bb745c09e525fd7102d950849ec80b60af96be16e2b008532708173f84866",
-    "technical": "sha256:c3e91a3930b56e7c6f1fe32898f8566d43792599c4dd4fd01127d8aea487627d"
+    "clinical": "sha256:aca58a740fdc99e5eb70c1f750bb46f35d1a359b059b7091efe5bd4c6aec1c23",
+    "consulting": "sha256:4a331dc7690df3d5d92aa033f02447d79bdeca96bb09ee50b16040de9a89cccf",
+    "editorial": "sha256:d56fd487936785d1f405153119fa593e4d5cf70ca8f2697d81dda309c23599b7",
+    "midnight": "sha256:c37d13de8c18e5a97fe06e9a6d6033afd906d62751653361265e499eaa72a9e6",
+    "neutral": "sha256:50957c4db1566ff5d720891b25bfcac056d6c0ea6eb59cd09736219bcf1ea693",
+    "technical": "sha256:311186302b0bce178d2be7b33942a597a02c3d82e34dc2757e6f627a9f52b5e9"
   },
   "answers": {
     "clinical": {
       "vc-input-to-end-user": {
         "answer": "yes",
-        "evidence": "The chain starts at Growing, proceeds through Exporting and Roasting, and ends at Retailing to cafés and households."
+        "evidence": "Growing starts with family farms at the left, then Exporting and Roasting lead to cafés and households under Retailing at the right."
       },
       "vc-stage-count": {
         "answer": "yes",
-        "evidence": "Four labeled chevrons form the chain."
+        "evidence": "The row contains three light-blue arrows and one dark-blue Retailing arrow, for four stages."
       },
       "vc-one-row": {
         "answer": "yes",
-        "evidence": "The chevrons are the same height in a single row with each tip facing the next stage."
+        "evidence": "The four broad arrows share a top and bottom edge, with the Growing tip aligned to the notch in Exporting across a white gap."
       },
       "vc-detail-under-stage": {
         "answer": "yes",
-        "evidence": "Every price share and bullet pair begins beneath its own stage and fits within its bounds."
+        "evidence": "The Roasting column starts directly under the third arrow and both the single-origin and commercial blend lines end before the Retailing column."
       },
       "vc-cross-cutting-apart": {
         "answer": "yes",
-        "evidence": "One pale band above all four chevrons contains fair-trade certification and bean tracing."
+        "evidence": "A single light gray strip runs from the left of Growing to the tip of Retailing and carries fair-trade certification and bean tracing above the arrows."
       },
       "vc-values-where-the-point": {
         "answer": "yes",
-        "evidence": "The four stages respectively show 10%, 6%, 24% and 60% of the price."
+        "evidence": "A bold price-share line sits below each arrow: Growing 10%, Exporting 6%, Roasting 24%, Retailing 60%."
       },
       "vc-parallel-names": {
         "answer": "yes",
-        "evidence": "Growing, Exporting, Roasting and Retailing use parallel gerunds."
+        "evidence": "Growing, Exporting, Roasting and Retailing are all single-word -ing names for the four coffee-chain activities."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Stage labels sit in their chevrons and each price share is directly below the stage it describes."
+        "evidence": "The white 4 Retailing label is inside the dark-blue terminal arrow, with its 60% line aligned to that arrow's left boundary below."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Growing and Roasting match grow and roast in the supporting bullets, and the remaining stages use direct trade terms."
+        "evidence": "The stage label Growing uses the same grow wording as both the smallholder and estate descriptions below it."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "The chevrons show order and are not horizontal data bars."
+        "evidence": "No category labels sit beside horizontal bars. For example, 2 Exporting sits inside a blue chevron between Growing and Roasting."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark text sits on light blue chevrons, white on dark blue Retailing, and dark percentages on white."
+        "evidence": "The pale-blue arrow text measures 7.50:1 and the white Retailing text measures 6.38:1 against its blue fill. The share labels measure 14.42:1 on white."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "All stage bullets use actor plus present-tense action, as in Traders sell and Co-ops sell."
+        "evidence": "The Exporting bullets both start with an actor and the active verb sell: Traders sell via brokers and Co-ops sell direct to roasters."
       },
       "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "The arrows order the stages but the two examples under each stage are unranked alternatives."
+        "answer": "yes",
+        "evidence": "A numeral at the start of each chevron label numbers the ordered chain from 1 Growing through 4 Retailing."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Each pair of examples uses ordinary dot bullets."
+        "evidence": "Separate round bullets mark the two alternatives under 10% of the price, smallholders on family farms and estates on larger farms."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The stage name and its bold price share precede each pair of examples."
+        "evidence": "The dark-blue Retailing heading and bold 60% of the price line introduce the café and shop bullets immediately below."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "Each bullet ends on a word such as farms, brokers or households without a trailing separator."
+        "evidence": "The Growing bullets end in family farms and larger farms, and the Retailing bullets end in each cup and households. All eight activity bullets end cleanly in words."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons lead the list items. Both the café and shop lines are marked with plain round bullet dots."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark list text is on a near-white slide."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "Under the powder-blue Growing chevron, the smallholder and estate rows use identical dark round bullets, as do the other stages."
+        "evidence": "The single-line Commercial roasters blend at scale uses the same dark navy on white as the other bullets, a measured contrast of 14.42:1."
       }
     },
     "consulting": {
       "vc-input-to-end-user": {
         "answer": "yes",
-        "evidence": "Growing, Exporting, Roasting and Retailing track beans from farms to cups and bags sold to customers."
+        "evidence": "The numbered path moves from estates and smallholders to export sales, then to roasters, and ends with shops selling bags to households."
       },
       "vc-stage-count": {
         "answer": "yes",
-        "evidence": "The row contains four named stages."
+        "evidence": "The stage numerals run from 1 through 4, with Roasting occupying the third of the four slots."
       },
       "vc-one-row": {
         "answer": "yes",
-        "evidence": "The four equally high chevrons run left to right with tips aligned toward the next notch."
+        "evidence": "Exporting and Roasting sit on the same horizontal centerline and the pointed end of each earlier stage faces the cutout in its successor."
       },
       "vc-detail-under-stage": {
         "answer": "yes",
-        "evidence": "The price share and examples below each chevron stay in their own column."
+        "evidence": "Immediately beneath Exporting, the 6% heading and the two lines about brokers and co-ops share a column and stop before the Roasting column begins."
       },
       "vc-cross-cutting-apart": {
         "answer": "yes",
-        "evidence": "Fair-trade certification and bean tracing share a gray band over the complete row."
+        "evidence": "The centered Across every stage phrase introduces the certification and tracing text in one continuous gray bar above the numbered chain."
       },
       "vc-values-where-the-point": {
         "answer": "yes",
-        "evidence": "All four stages carry a price-share label, including the highlighted Retailing stage at 60%."
+        "evidence": "The first two columns show 10% and 6% of the price, then the final two show 24% and 60%, all in bold below their stage names."
       },
       "vc-parallel-names": {
         "answer": "yes",
-        "evidence": "The four stage names are single-word gerunds for successive coffee activities."
+        "evidence": "Every stage heading is a numbered activity gerund. The two middle headings read 2 Exporting and 3 Roasting."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each centered name labels one chevron, and the price percentage below it aligns to the same stage."
+        "evidence": "The 24% of the price caption is directly below the 3 Roasting chevron and directly above its two roasting descriptions."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Growing is described with grow, Roasting with roast, and retail sales are described as shops selling bags and cafés serving cups."
+        "evidence": "The label Roasting uses the roast wording seen below in Specialists roast single origins and Commercial roasters blend at scale."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "The chevron widths do not depict data bars."
+        "evidence": "There are no category labels beside horizontal bars. The bold 6% value appears below the Exporting arrow, with its name inside the arrow."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark stage labels contrast with pale periwinkle, white Retailing contrasts with vivid blue, and percent labels are dark on white."
+        "evidence": "The white 4 Retailing label on saturated cobalt measures 5.69:1. The first three labels measure 9.12:1 on pale blue and the share captions measure 17.37:1 on white."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "The bullets each name who does the work and what they do, such as Smallholders grow and Estates grow."
+        "evidence": "Under Retailing the two same-level lines are both subject-and-verb clauses: Cafés brew and serve each cup and Shops sell bags to households."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "In the ordered stage row, 2 precedes Exporting and 3 precedes Roasting, bounded by the 1 and 4 at the ends."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Each unranked example is introduced by a round dot."
+        "evidence": "The Exporting details use dots for the two sales channels, traders via brokers and co-ops selling to roasters."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Growing, Exporting, Roasting and Retailing each introduce their own bullets."
+        "evidence": "Both roaster entries sit under the bold 24% of the price lead-in in the column headed 3 Roasting."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "The descriptions have no trailing commas, semicolons or conjunctions."
+        "evidence": "The two Exporting items finish with brokers and roasters, while the two Roasting items finish with single origins and at scale. The paired lists use bare line endings throughout."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No list items have icons. The smallholder and estate descriptions each begin with the same simple dot."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The stage bullets are dark text on white."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "Both the 6% Exporting list and the 60% Retailing list use the same small navy dot beneath their differently colored chevrons."
-      },
-      "list-item-numbering": {
-        "answer": "no",
-        "evidence": "Growing, Exporting, Roasting and Retailing progress left to right in four arrow shapes with no step numbers. The bold 10%, 6%, 24% and 60% figures below them are price shares."
+        "evidence": "The two lines beneath Retailing are near-black on white, matching the 17.37:1 contrast pairing sampled in the farm bullets."
       }
     },
     "editorial": {
       "vc-input-to-end-user": {
         "answer": "yes",
-        "evidence": "The row follows coffee from farms through exporters and roasters to shops and cafés serving customers."
+        "evidence": "The warm-toned arrows start at Growing, pass through Exporting and Roasting, and finish at Retailing, where diners get cups and households buy bags."
       },
       "vc-stage-count": {
         "answer": "yes",
-        "evidence": "Four labeled stages appear between the left edge and the rust Retailing chevron."
+        "evidence": "Growing, Exporting and Roasting occupy the three muted peach shapes. Retailing adds the fourth stage in rust."
       },
       "vc-one-row": {
         "answer": "yes",
-        "evidence": "The four peach and rust chevrons line up at the same height with right-pointing tips."
+        "evidence": "The arrow tips line up horizontally through the middle of the peach row, ending at the tip of the rust arrow on the same line."
       },
       "vc-detail-under-stage": {
         "answer": "yes",
-        "evidence": "Shares and examples stay under their matching chevrons, including the wrapped roasting bullet."
+        "evidence": "The second Roasting bullet wraps at scale onto a new line indented under Commercial roasters blend, entirely inside the third column."
       },
       "vc-cross-cutting-apart": {
         "answer": "yes",
-        "evidence": "A full-width cream band carries the two cross-stage activities above the chain."
+        "evidence": "Fair-trade certification and bean tracing are named together in a wide beige band centered across all four arrows."
       },
       "vc-values-where-the-point": {
         "answer": "yes",
-        "evidence": "The share labels under Growing, Exporting, Roasting and Retailing are 10%, 6%, 24% and 60%."
+        "evidence": "In heavy type above their respective bullets, the shares are 10% for growing, 6% for exporting, 24% for roasting and 60% for retailing."
       },
       "vc-parallel-names": {
         "answer": "yes",
-        "evidence": "Growing through Retailing are all single gerunds naming coffee stages."
+        "evidence": "The rust endpoint reads Retailing in the same activity-naming -ing form as the three preceding peach labels Growing, Exporting and Roasting."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each name is centered in its own chevron and the bold percent directly beneath names that stage's share."
+        "evidence": "Under the leftmost shape, the 10% of the price heading starts on the Growing arrow's left edge and sits immediately above the family-farm and estate descriptions."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The supporting copy describes the same activities as the labels, including growing, roasting and selling the coffee."
+        "evidence": "The four bold headings use everyday activity words. Growing is echoed by the verb grow in the smallholder and estate lines, and Roasting by roast and roasters in the third column."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "The arrow shapes do not represent horizontal bar values."
+        "evidence": "No category labels are beside horizontal bars. Retailing is printed inside a rust arrow and 60% of the price appears underneath it as text."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark type contrasts with peach arrows and cream, and white Retailing contrasts with its dark rust arrow."
+        "evidence": "Cream-white Retailing on rust measures 5.31:1. The black-brown text measures 8.56:1 on the peach arrows and 15.44:1 for the shares on ivory."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "The two entries beneath each stage share the actor-and-action form, as in Specialists roast and Commercial roasters blend."
+        "evidence": "In the first column, Smallholders grow on family farms and Estates grow on larger farms share the same actor, grow verb and farm phrase structure."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Each stage begins with a lighter-weight number just to the left of its bold name, placing the four activities in 1–4 order."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Both examples under each arrow use dot bullets."
+        "evidence": "Under Roasting the line about single origins and the two-line commercial blend entry each have one black dot, presenting two activities at the same level."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The named stages and associated price shares identify each list of examples."
+        "evidence": "The two farm-size entries are introduced by 1 Growing and its heavy 10% of the price heading, stacked just above them."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "Even when an item wraps, it ends without a trailing conjunction, comma or semicolon."
+        "evidence": "The wrapped roasting entry ends at scale on the continuation line. The other roasting entry ends single origins, and the other columns also end their entries without trailing punctuation or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "The lists have no leading icons. Under 24% the longer commercial roaster entry gets a plain dot on its first line and a hanging indent on its continuation."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The list text is near-black on the warm off-white background."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "The black dot for the wrapped Commercial roasters item matches the one for the single-line Specialists item under the peach Roasting step."
-      },
-      "list-item-numbering": {
-        "answer": "no",
-        "evidence": "The clay-colored Exporting arrow points toward Roasting beneath the fair-trade and bean-tracing banner. Neither stage nor either endpoint carries an ordinal number."
+        "evidence": "The indented at scale continuation uses the same dark lettering and ivory background as the first line and the other lists. That pair measures 15.44:1."
       }
     },
     "midnight": {
       "vc-input-to-end-user": {
         "answer": "yes",
-        "evidence": "Growing at left leads through Exporting and Roasting to Retailing, which names cups served and bags sold to households."
+        "evidence": "From the left-hand farm descriptions, follow the arrows through brokers and co-ops, then the roasters, to cup service and shoppers in the bright-blue final stage."
       },
       "vc-stage-count": {
         "answer": "yes",
-        "evidence": "There are four distinct labeled chevrons."
+        "evidence": "The three slate-blue shapes show stages 1, 2 and 3, and the bright-blue endpoint is the fourth."
       },
       "vc-one-row": {
         "answer": "yes",
-        "evidence": "All four chevrons align at the same height and point to the right along the chain."
+        "evidence": "Four equally tall arrows occupy one horizontal row. Narrow navy seams follow their pointed ends, including between Roasting and the light-blue Retailing shape."
       },
       "vc-detail-under-stage": {
         "answer": "yes",
-        "evidence": "The wrapped Growing and Roasting examples stay below and within their own stage widths, as do the other details."
+        "evidence": "Family farms wraps under the smallholder text in column one, and at scale wraps under the commercial roasting text in column three. Both continuations stay beneath their own arrows."
       },
       "vc-cross-cutting-apart": {
         "answer": "yes",
-        "evidence": "One dark band above the entire row identifies fair-trade certification and bean tracing as applying to every stage."
+        "evidence": "Across every stage appears in white in a single darker slate band above the arrow row, with fair-trade certification and bean tracing on that same band."
       },
       "vc-values-where-the-point": {
         "answer": "yes",
-        "evidence": "Each stage has a bold price share directly below, from 10% for Growing to 60% for Retailing."
+        "evidence": "The banner is followed by four separate white share callouts, with 10% under the farm stage, 6% under export, 24% under roast and 60% under retail."
       },
       "vc-parallel-names": {
         "answer": "yes",
-        "evidence": "The labels Growing, Exporting, Roasting and Retailing all use gerunds."
+        "evidence": "Both the light-text names on the slate arrows and the dark-text Retailing endpoint use a single -ing activity word: Growing, Exporting, Roasting, Retailing."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The stage labels are centered inside their arrows and all shares sit in the corresponding detail column."
+        "evidence": "The last arrow contains the dark 4 Retailing label and its left edge leads down to the 60% heading, which introduces the café and shop activity lines."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The descriptions use the same plain activities as the labels, including growing on farms and roasting single origins."
+        "evidence": "Growing uses the same plain word as Smallholders grow on family farms, and the Roasting label uses the same roast root as Specialists roast single origins."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels sit next to horizontal bars. In the dark row, the light 3 Roasting name sits inside its arrow and the share sits beneath it."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-white labels appear on dark blue chevrons and on navy, with dark Retailing on light blue."
+        "evidence": "The white Growing label on slate measures 7.96:1. Near-black Retailing on bright blue measures 6.68:1, and the white share labels on the navy canvas measure 16.71:1."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "The examples name an actor and a present-tense action in every case, including Cafés brew and Shops sell."
+        "evidence": "The two Roasting entries start with the producer, followed by the action and its object or qualifier: Specialists roast single origins and Commercial roasters blend at scale."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The leftmost slate arrow starts with white 1 and the blue endpoint starts with dark 4. The middle arrows are marked 2 and 3 in reading order."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "White dots mark every example, including those wrapping to a second line."
+        "evidence": "Growing uses a white bullet for the wrapped family farm example and a second white bullet for the estate example, presenting alternatives with equal priority."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The arrow title and share line introduce the bullets in each column."
+        "evidence": "The traders and co-ops lines are grouped directly below the 6% of the price heading in the Exporting section."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "The examples end on full words without trailing separators or conjunctions."
+        "evidence": "Family farms and larger farms close the two Growing entries without punctuation, including at the end of the wrapped line. The other six entries also use plain endings."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons lead the list entries. In the Exporting column, two white dots mark the broker and direct-to-roaster lines."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The near-white examples contrast with the deep navy background."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "The white bullets under the bright blue Retailing chevron match the bullets under muted Growing, including the one marking the wrapped family-farm line."
-      },
-      "list-item-numbering": {
-        "answer": "no",
-        "evidence": "The first three navy chevrons lead to a brighter Retailing chevron, with only the stage names inside. The 60% below the last chevron gives its share of the price and the slide omits step numbers."
+        "evidence": "The family farms continuation and the line above it both use bright white on dark navy, a 16.71:1 contrast pair shared by the four lists."
       }
     },
     "neutral": {
       "vc-input-to-end-user": {
         "answer": "yes",
-        "evidence": "Coffee proceeds from Growing through Exporting and Roasting to Retailing, with the last bullets showing service and sale to end users."
+        "evidence": "The chain starts with beans grown on family farms and estates, passes through export and roasting, and ends at the shops and cafés that serve buyers."
       },
       "vc-stage-count": {
         "answer": "yes",
-        "evidence": "The row has four named stages."
+        "evidence": "Four stage names are visible in the row, with a pale periwinkle chevron for each of the first three and a royal-blue shape for the fourth."
       },
       "vc-one-row": {
         "answer": "yes",
-        "evidence": "Four aligned chevrons form a horizontal row with the arrowheads facing the subsequent stages."
+        "evidence": "All four shapes fit in one straight lane, and the tip of Exporting points directly into the cutout of Roasting at the common vertical midpoint."
       },
       "vc-detail-under-stage": {
         "answer": "yes",
-        "evidence": "Each price label and two bullets align below their own stage and even the wrapped Roasting line fits within its width."
+        "evidence": "The first farm line fits on one line under Growing, and the long commercial blend line wraps in place under Roasting. Each share and bullet pair remains within its own column."
       },
       "vc-cross-cutting-apart": {
         "answer": "yes",
-        "evidence": "The gray Across every stage band spans all four arrows and contains certification and tracing."
+        "evidence": "The soft-gray bar above the chevrons spans their full width, with the bold Across every stage lead-in followed by the common certification and tracing activities."
       },
       "vc-values-where-the-point": {
         "answer": "yes",
-        "evidence": "Each stage has its own share of the price printed below, in order 10%, 6%, 24% and 60%."
+        "evidence": "The bold lines above the lists label Growing 10% of the price, Exporting 6%, Roasting 24% and Retailing 60%. Each repeats of the price as its measure."
       },
       "vc-parallel-names": {
         "answer": "yes",
-        "evidence": "All four names are single-word gerunds representing successive stages."
+        "evidence": "The bold text following the lighter digits reads Growing, Exporting, Roasting and Retailing, a set of four activity names ending in -ing."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each stage name is centered in one chevron and the share is the first line in that stage's detail column."
+        "evidence": "The 2 Exporting text appears inside the second periwinkle shape, directly above the left-aligned 6% figure and sales-channel examples."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The examples explain each label with plain terms, such as growing on farms and roasting or blending beans."
+        "evidence": "The price captions all specify of the price in everyday language. The Growing and Roasting labels echo grow and roast in the accompanying activity text."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "The arrows have constant size and there are no horizontal chart bars."
+        "evidence": "No category labels sit beside horizontal bars. The longest bold share, 60% of the price, is a text line underneath the Retailing chevron."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black text on pale periwinkle and white Retailing on cobalt give clear contrast. Percentages are dark on white."
+        "evidence": "The dark stage label on pale periwinkle measures 9.45:1 and white Retailing on royal blue measures 5.90:1. Near-black price captions measure 17.63:1 against white."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Each example is a present-tense statement beginning with the actor, such as Traders sell and Co-ops sell."
+        "evidence": "The first column pairs Smallholders grow on family farms with Estates grow on larger farms. Both put a grower before the same active verb and a location after it."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The chain shows 1 beside Growing at the far left and 4 beside Retailing at the far right, with 2 Exporting followed by 3 Roasting between them."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "All eight examples begin with dot bullets."
+        "evidence": "Two equal-sized black dots mark the café and shop examples beneath the 60% heading, with no ranking between the entries."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "A stage label and bold share line introduce the examples beneath each chevron."
+        "evidence": "The bold 24% of the price heading under 3 Roasting introduces the line about specialists and the commercial roaster entry that wraps underneath it."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Each bullet ends directly after its final word. In the Retailing column those words are cup and households, and the indented continuation under Roasting ends on scale."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "There are no icons on the list items. The split commercial roaster entry has a simple black bullet at its start and no marker beside its at scale continuation."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The examples use very dark text against white."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "The broker and co-op rows under Exporting have matching black round bullets on white, repeated in the adjacent Roasting list."
-      },
-      "list-item-numbering": {
-        "answer": "no",
-        "evidence": "Growing starts the sequence in a flat-backed arrow and Retailing ends it in the saturated blue chevron above the café and shop bullets. The stage headers have no numbers."
+        "evidence": "The broker and co-op entries use regular-weight near-black type on the uninterrupted white canvas, matching the 17.63:1 pairing in the other lists."
       }
     },
     "technical": {
       "vc-input-to-end-user": {
         "answer": "yes",
-        "evidence": "The coffee goes in order from Growing to Exporting, Roasting and Retailing, ending in cafés and sales to households."
+        "evidence": "Reading the blue-gray chevrons in number order takes the coffee from growers to the people selling beans via brokers or co-ops, then to the roasters and finally to cafés and shops serving end users."
       },
       "vc-stage-count": {
         "answer": "yes",
-        "evidence": "Four stages occupy the chevron row."
+        "evidence": "The row immediately above the price shares has four named shapes, from 1 Growing to 4 Retailing."
       },
       "vc-one-row": {
         "answer": "yes",
-        "evidence": "The four equal-height arrows sit in one row and point right at the next stage."
+        "evidence": "The blue-gray arrows and navy endpoint share one baseline. Their points and notches interlock visually across an even light gap."
       },
       "vc-detail-under-stage": {
         "answer": "yes",
-        "evidence": "Each price share and pair of bullets falls under its matching arrow and text wraps within the Growing and Roasting widths."
+        "evidence": "The Growing descriptions start beneath the 10% line. Family farms hangs under the Smallholders line, with ample space between its continuation and the next column's 6% list."
       },
       "vc-cross-cutting-apart": {
         "answer": "yes",
-        "evidence": "The separate band for certification and bean tracing spans all four stages at the top."
+        "evidence": "A blue-white strip above the four stage boxes extends from the Growing origin to the Retailing tip and presents certification and bean tracing together as shared work."
       },
       "vc-values-where-the-point": {
         "answer": "yes",
-        "evidence": "The four price labels allocate 10% to Growing, 6% to Exporting, 24% to Roasting and 60% to Retailing."
+        "evidence": "Each detail block opens with a large percentage of the price in sequence, 10%, 6%, 24% and 60%, so both growing and retailing have the same visible measure as the intermediate stages."
       },
       "vc-parallel-names": {
         "answer": "yes",
-        "evidence": "Each stage is named with a gerund, from Growing to Retailing."
+        "evidence": "The single-word names all use the gerund form across the blue-gray and navy fills: Growing, Exporting, Roasting and Retailing."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The chevrons carry their own centered names, and each share label starts below its corresponding chevron."
+        "evidence": "The distinct third arrow holds 3 Roasting, above the 24% heading and the single-origin and commercial blend examples that explain that stage."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The detail text matches the stage meanings with grow, sell via brokers, roast or blend, and sell to households."
+        "evidence": "The Grow and Roast activity terms in the numbered Growing and Roasting labels recur in the farm descriptions and the specialist roasting line. The adjacent 10% and 24% captions both name the measure as of the price."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "The equal-size chevrons show sequence rather than horizontal bar values."
+        "evidence": "The slide has no categories labeled beside horizontal bars. Its second number is part of 2 Exporting inside a chevron, with 6% of the price printed below it."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy labels are on light blue-gray chevrons, white Retailing is on dark blue, and the shares are dark on pale blue-gray."
+        "evidence": "The navy stage label on blue-gray measures 8.11:1, while the light Retailing label on its deep blue fill measures 7.46:1. The price shares measure 15.91:1 against the cool near-white canvas."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Each example gives a named actor and present-tense action, such as Smallholders grow and Estates grow."
+        "evidence": "The two sales-channel entries use active clauses with the same sell verb, starting with Traders and Co-ops and ending with their respective routes to market."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The regular-weight digits immediately before the heavier stage names count the flow from 1 to 4, with the final numeral reversed to white inside the navy arrow."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Small dots lead every example, including the two wrapped items."
+        "evidence": "The third column gives the specialist and commercial blend examples one navy bullet dot each, with the longer entry continuing on the line below."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Each pair of examples follows the named stage and corresponding price share."
+        "evidence": "In the second column 2 Exporting is followed by a bold 6% of the price line directly above the broker and co-op examples."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The two hanging lines end with family farms and at scale, and the one-line entries also close as plain phrases, including the broker and household lines."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "The list items have no leading icons. Next to the wrapped Smallholders item and the one-line Estates item the only marker is a small navy bullet."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Navy bullet text appears against the very pale blue-gray slide background."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "The wrapped Smallholders item and the Estates item each start with one tiny navy dot, the same marker seen beneath the dark-blue Retailing step."
-      },
-      "list-item-numbering": {
-        "answer": "no",
-        "evidence": "Exporting flows into Roasting in the middle of the rightward chain, above columns labeled 6% of the price and 24% of the price. The chevron labels omit stage numbers throughout."
+        "evidence": "Dark navy bullet text on the cool near-white canvas measures 15.91:1. The two wrap lines, family farms and at scale, use that same pairing."
       }
     }
   },
@@ -771,50 +783,1129 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:57df29d10a22d32780a740de761a547bfe8684f0154f885722cd91510fdf7e93",
+      "checklist": "sha256:46d5e91be46ab1c557e1be59d479e0b3c2a8eb1ef2ee7c36d3f3b5df6d8276da",
+      "images": {
+        "clinical": "sha256:378082e0d167cb893950591f5f30bfe0a768fbd78a24bf696e53d7191a33ff10",
+        "consulting": "sha256:55a7235296ed99b6201797f288f2c6f71ffb5596eb24ccda51b56e4c79ca9def",
+        "editorial": "sha256:5d5765f83292184720f4a4f86eecbbae12f76d2502cf6b9b53fdfbad6d9a024f",
+        "midnight": "sha256:f60940ba595fada244b1d585f02de917effb5b872a0c0d352c4ddc8ab356ccd3",
+        "neutral": "sha256:cd3bb745c09e525fd7102d950849ec80b60af96be16e2b008532708173f84866",
+        "technical": "sha256:c3e91a3930b56e7c6f1fe32898f8566d43792599c4dd4fd01127d8aea487627d"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:378082e0d167cb893950591f5f30bfe0a768fbd78a24bf696e53d7191a33ff10",
+          "freshHash": "sha256:378082e0d167cb893950591f5f30bfe0a768fbd78a24bf696e53d7191a33ff10",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:55a7235296ed99b6201797f288f2c6f71ffb5596eb24ccda51b56e4c79ca9def",
+          "freshHash": "sha256:55a7235296ed99b6201797f288f2c6f71ffb5596eb24ccda51b56e4c79ca9def",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:5d5765f83292184720f4a4f86eecbbae12f76d2502cf6b9b53fdfbad6d9a024f",
+          "freshHash": "sha256:5d5765f83292184720f4a4f86eecbbae12f76d2502cf6b9b53fdfbad6d9a024f",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "midnight": {
+          "judgedHash": "sha256:f60940ba595fada244b1d585f02de917effb5b872a0c0d352c4ddc8ab356ccd3",
+          "freshHash": "sha256:f60940ba595fada244b1d585f02de917effb5b872a0c0d352c4ddc8ab356ccd3",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "neutral": {
+          "judgedHash": "sha256:cd3bb745c09e525fd7102d950849ec80b60af96be16e2b008532708173f84866",
+          "freshHash": "sha256:cd3bb745c09e525fd7102d950849ec80b60af96be16e2b008532708173f84866",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "technical": {
+          "judgedHash": "sha256:c3e91a3930b56e7c6f1fe32898f8566d43792599c4dd4fd01127d8aea487627d",
+          "freshHash": "sha256:c3e91a3930b56e7c6f1fe32898f8566d43792599c4dd4fd01127d8aea487627d",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "vc-input-to-end-user": {
+            "answer": "yes",
+            "evidence": "The chain starts at Growing, proceeds through Exporting and Roasting, and ends at Retailing to cafés and households."
+          },
+          "vc-stage-count": {
+            "answer": "yes",
+            "evidence": "Four labeled chevrons form the chain."
+          },
+          "vc-one-row": {
+            "answer": "yes",
+            "evidence": "The chevrons are the same height in a single row with each tip facing the next stage."
+          },
+          "vc-detail-under-stage": {
+            "answer": "yes",
+            "evidence": "Every price share and bullet pair begins beneath its own stage and fits within its bounds."
+          },
+          "vc-cross-cutting-apart": {
+            "answer": "yes",
+            "evidence": "One pale band above all four chevrons contains fair-trade certification and bean tracing."
+          },
+          "vc-values-where-the-point": {
+            "answer": "yes",
+            "evidence": "The four stages respectively show 10%, 6%, 24% and 60% of the price."
+          },
+          "vc-parallel-names": {
+            "answer": "yes",
+            "evidence": "Growing, Exporting, Roasting and Retailing use parallel gerunds."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Stage labels sit in their chevrons and each price share is directly below the stage it describes."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Growing and Roasting match grow and roast in the supporting bullets, and the remaining stages use direct trade terms."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The chevrons show order and are not horizontal data bars."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text sits on light blue chevrons, white on dark blue Retailing, and dark percentages on white."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "All stage bullets use actor plus present-tense action, as in Traders sell and Co-ops sell."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "The arrows order the stages but the two examples under each stage are unranked alternatives."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Each pair of examples uses ordinary dot bullets."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The stage name and its bold price share precede each pair of examples."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Each bullet ends on a word such as farms, brokers or households without a trailing separator."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark list text is on a near-white slide."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "Under the powder-blue Growing chevron, the smallholder and estate rows use identical dark round bullets, as do the other stages."
+          }
+        },
+        "consulting": {
+          "vc-input-to-end-user": {
+            "answer": "yes",
+            "evidence": "Growing, Exporting, Roasting and Retailing track beans from farms to cups and bags sold to customers."
+          },
+          "vc-stage-count": {
+            "answer": "yes",
+            "evidence": "The row contains four named stages."
+          },
+          "vc-one-row": {
+            "answer": "yes",
+            "evidence": "The four equally high chevrons run left to right with tips aligned toward the next notch."
+          },
+          "vc-detail-under-stage": {
+            "answer": "yes",
+            "evidence": "The price share and examples below each chevron stay in their own column."
+          },
+          "vc-cross-cutting-apart": {
+            "answer": "yes",
+            "evidence": "Fair-trade certification and bean tracing share a gray band over the complete row."
+          },
+          "vc-values-where-the-point": {
+            "answer": "yes",
+            "evidence": "All four stages carry a price-share label, including the highlighted Retailing stage at 60%."
+          },
+          "vc-parallel-names": {
+            "answer": "yes",
+            "evidence": "The four stage names are single-word gerunds for successive coffee activities."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each centered name labels one chevron, and the price percentage below it aligns to the same stage."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Growing is described with grow, Roasting with roast, and retail sales are described as shops selling bags and cafés serving cups."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The chevron widths do not depict data bars."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark stage labels contrast with pale periwinkle, white Retailing contrasts with vivid blue, and percent labels are dark on white."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "The bullets each name who does the work and what they do, such as Smallholders grow and Estates grow."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Each unranked example is introduced by a round dot."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Growing, Exporting, Roasting and Retailing each introduce their own bullets."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "The descriptions have no trailing commas, semicolons or conjunctions."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "The stage bullets are dark text on white."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "Both the 6% Exporting list and the 60% Retailing list use the same small navy dot beneath their differently colored chevrons."
+          },
+          "list-item-numbering": {
+            "answer": "no",
+            "evidence": "Growing, Exporting, Roasting and Retailing progress left to right in four arrow shapes with no step numbers. The bold 10%, 6%, 24% and 60% figures below them are price shares."
+          }
+        },
+        "editorial": {
+          "vc-input-to-end-user": {
+            "answer": "yes",
+            "evidence": "The row follows coffee from farms through exporters and roasters to shops and cafés serving customers."
+          },
+          "vc-stage-count": {
+            "answer": "yes",
+            "evidence": "Four labeled stages appear between the left edge and the rust Retailing chevron."
+          },
+          "vc-one-row": {
+            "answer": "yes",
+            "evidence": "The four peach and rust chevrons line up at the same height with right-pointing tips."
+          },
+          "vc-detail-under-stage": {
+            "answer": "yes",
+            "evidence": "Shares and examples stay under their matching chevrons, including the wrapped roasting bullet."
+          },
+          "vc-cross-cutting-apart": {
+            "answer": "yes",
+            "evidence": "A full-width cream band carries the two cross-stage activities above the chain."
+          },
+          "vc-values-where-the-point": {
+            "answer": "yes",
+            "evidence": "The share labels under Growing, Exporting, Roasting and Retailing are 10%, 6%, 24% and 60%."
+          },
+          "vc-parallel-names": {
+            "answer": "yes",
+            "evidence": "Growing through Retailing are all single gerunds naming coffee stages."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each name is centered in its own chevron and the bold percent directly beneath names that stage's share."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The supporting copy describes the same activities as the labels, including growing, roasting and selling the coffee."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The arrow shapes do not represent horizontal bar values."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark type contrasts with peach arrows and cream, and white Retailing contrasts with its dark rust arrow."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "The two entries beneath each stage share the actor-and-action form, as in Specialists roast and Commercial roasters blend."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Both examples under each arrow use dot bullets."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The named stages and associated price shares identify each list of examples."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Even when an item wraps, it ends without a trailing conjunction, comma or semicolon."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "The list text is near-black on the warm off-white background."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "The black dot for the wrapped Commercial roasters item matches the one for the single-line Specialists item under the peach Roasting step."
+          },
+          "list-item-numbering": {
+            "answer": "no",
+            "evidence": "The clay-colored Exporting arrow points toward Roasting beneath the fair-trade and bean-tracing banner. Neither stage nor either endpoint carries an ordinal number."
+          }
+        },
+        "midnight": {
+          "vc-input-to-end-user": {
+            "answer": "yes",
+            "evidence": "Growing at left leads through Exporting and Roasting to Retailing, which names cups served and bags sold to households."
+          },
+          "vc-stage-count": {
+            "answer": "yes",
+            "evidence": "There are four distinct labeled chevrons."
+          },
+          "vc-one-row": {
+            "answer": "yes",
+            "evidence": "All four chevrons align at the same height and point to the right along the chain."
+          },
+          "vc-detail-under-stage": {
+            "answer": "yes",
+            "evidence": "The wrapped Growing and Roasting examples stay below and within their own stage widths, as do the other details."
+          },
+          "vc-cross-cutting-apart": {
+            "answer": "yes",
+            "evidence": "One dark band above the entire row identifies fair-trade certification and bean tracing as applying to every stage."
+          },
+          "vc-values-where-the-point": {
+            "answer": "yes",
+            "evidence": "Each stage has a bold price share directly below, from 10% for Growing to 60% for Retailing."
+          },
+          "vc-parallel-names": {
+            "answer": "yes",
+            "evidence": "The labels Growing, Exporting, Roasting and Retailing all use gerunds."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The stage labels are centered inside their arrows and all shares sit in the corresponding detail column."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The descriptions use the same plain activities as the labels, including growing on farms and roasting single origins."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-white labels appear on dark blue chevrons and on navy, with dark Retailing on light blue."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "The examples name an actor and a present-tense action in every case, including Cafés brew and Shops sell."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "White dots mark every example, including those wrapping to a second line."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The arrow title and share line introduce the bullets in each column."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "The examples end on full words without trailing separators or conjunctions."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "The near-white examples contrast with the deep navy background."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "The white bullets under the bright blue Retailing chevron match the bullets under muted Growing, including the one marking the wrapped family-farm line."
+          },
+          "list-item-numbering": {
+            "answer": "no",
+            "evidence": "The first three navy chevrons lead to a brighter Retailing chevron, with only the stage names inside. The 60% below the last chevron gives its share of the price and the slide omits step numbers."
+          }
+        },
+        "neutral": {
+          "vc-input-to-end-user": {
+            "answer": "yes",
+            "evidence": "Coffee proceeds from Growing through Exporting and Roasting to Retailing, with the last bullets showing service and sale to end users."
+          },
+          "vc-stage-count": {
+            "answer": "yes",
+            "evidence": "The row has four named stages."
+          },
+          "vc-one-row": {
+            "answer": "yes",
+            "evidence": "Four aligned chevrons form a horizontal row with the arrowheads facing the subsequent stages."
+          },
+          "vc-detail-under-stage": {
+            "answer": "yes",
+            "evidence": "Each price label and two bullets align below their own stage and even the wrapped Roasting line fits within its width."
+          },
+          "vc-cross-cutting-apart": {
+            "answer": "yes",
+            "evidence": "The gray Across every stage band spans all four arrows and contains certification and tracing."
+          },
+          "vc-values-where-the-point": {
+            "answer": "yes",
+            "evidence": "Each stage has its own share of the price printed below, in order 10%, 6%, 24% and 60%."
+          },
+          "vc-parallel-names": {
+            "answer": "yes",
+            "evidence": "All four names are single-word gerunds representing successive stages."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each stage name is centered in one chevron and the share is the first line in that stage's detail column."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The examples explain each label with plain terms, such as growing on farms and roasting or blending beans."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The arrows have constant size and there are no horizontal chart bars."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text on pale periwinkle and white Retailing on cobalt give clear contrast. Percentages are dark on white."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Each example is a present-tense statement beginning with the actor, such as Traders sell and Co-ops sell."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "All eight examples begin with dot bullets."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "A stage label and bold share line introduce the examples beneath each chevron."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "The examples use very dark text against white."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "The broker and co-op rows under Exporting have matching black round bullets on white, repeated in the adjacent Roasting list."
+          },
+          "list-item-numbering": {
+            "answer": "no",
+            "evidence": "Growing starts the sequence in a flat-backed arrow and Retailing ends it in the saturated blue chevron above the café and shop bullets. The stage headers have no numbers."
+          }
+        },
+        "technical": {
+          "vc-input-to-end-user": {
+            "answer": "yes",
+            "evidence": "The coffee goes in order from Growing to Exporting, Roasting and Retailing, ending in cafés and sales to households."
+          },
+          "vc-stage-count": {
+            "answer": "yes",
+            "evidence": "Four stages occupy the chevron row."
+          },
+          "vc-one-row": {
+            "answer": "yes",
+            "evidence": "The four equal-height arrows sit in one row and point right at the next stage."
+          },
+          "vc-detail-under-stage": {
+            "answer": "yes",
+            "evidence": "Each price share and pair of bullets falls under its matching arrow and text wraps within the Growing and Roasting widths."
+          },
+          "vc-cross-cutting-apart": {
+            "answer": "yes",
+            "evidence": "The separate band for certification and bean tracing spans all four stages at the top."
+          },
+          "vc-values-where-the-point": {
+            "answer": "yes",
+            "evidence": "The four price labels allocate 10% to Growing, 6% to Exporting, 24% to Roasting and 60% to Retailing."
+          },
+          "vc-parallel-names": {
+            "answer": "yes",
+            "evidence": "Each stage is named with a gerund, from Growing to Retailing."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The chevrons carry their own centered names, and each share label starts below its corresponding chevron."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The detail text matches the stage meanings with grow, sell via brokers, roast or blend, and sell to households."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The equal-size chevrons show sequence rather than horizontal bar values."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy labels are on light blue-gray chevrons, white Retailing is on dark blue, and the shares are dark on pale blue-gray."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Each example gives a named actor and present-tense action, such as Smallholders grow and Estates grow."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Small dots lead every example, including the two wrapped items."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Each pair of examples follows the named stage and corresponding price share."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Navy bullet text appears against the very pale blue-gray slide background."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "The wrapped Smallholders item and the Estates item each start with one tiny navy dot, the same marker seen beneath the dark-blue Retailing step."
+          },
+          "list-item-numbering": {
+            "answer": "no",
+            "evidence": "Exporting flows into Roasting in the middle of the rightward chain, above columns labeled 6% of the price and 24% of the price. The chevron labels omit stage numbers throughout."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "vc-input-to-end-user",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "vc-stage-count",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "vc-one-row",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "vc-detail-under-stage",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "vc-cross-cutting-apart",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "vc-values-where-the-point",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "vc-parallel-names",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-parallel",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-numbering",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-unordered",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-lead-in",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-terminators",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "vc-input-to-end-user",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "vc-stage-count",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "vc-one-row",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "vc-detail-under-stage",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "vc-cross-cutting-apart",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "vc-values-where-the-point",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "vc-parallel-names",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-parallel",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-unordered",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-lead-in",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-terminators",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-numbering",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "vc-input-to-end-user",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "vc-stage-count",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "vc-one-row",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "vc-detail-under-stage",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "vc-cross-cutting-apart",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "vc-values-where-the-point",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "vc-parallel-names",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-parallel",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-unordered",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-lead-in",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-terminators",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-numbering",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "vc-input-to-end-user",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "vc-stage-count",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "vc-one-row",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "vc-detail-under-stage",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "vc-cross-cutting-apart",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "vc-values-where-the-point",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "vc-parallel-names",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-parallel",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-unordered",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-lead-in",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-terminators",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-numbering",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "vc-input-to-end-user",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "vc-stage-count",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "vc-one-row",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "vc-detail-under-stage",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "vc-cross-cutting-apart",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "vc-values-where-the-point",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "vc-parallel-names",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-parallel",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-unordered",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-lead-in",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-numbering",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "vc-input-to-end-user",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "vc-stage-count",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "vc-one-row",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "vc-detail-under-stage",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "vc-cross-cutting-apart",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "vc-values-where-the-point",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "vc-parallel-names",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-parallel",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-unordered",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-lead-in",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-numbering",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:378082e0d167cb893950591f5f30bfe0a768fbd78a24bf696e53d7191a33ff10",
-      "freshHash": "sha256:378082e0d167cb893950591f5f30bfe0a768fbd78a24bf696e53d7191a33ff10",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:55a7235296ed99b6201797f288f2c6f71ffb5596eb24ccda51b56e4c79ca9def",
-      "freshHash": "sha256:55a7235296ed99b6201797f288f2c6f71ffb5596eb24ccda51b56e4c79ca9def",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:5d5765f83292184720f4a4f86eecbbae12f76d2502cf6b9b53fdfbad6d9a024f",
-      "freshHash": "sha256:5d5765f83292184720f4a4f86eecbbae12f76d2502cf6b9b53fdfbad6d9a024f",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:f60940ba595fada244b1d585f02de917effb5b872a0c0d352c4ddc8ab356ccd3",
-      "freshHash": "sha256:f60940ba595fada244b1d585f02de917effb5b872a0c0d352c4ddc8ab356ccd3",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:cd3bb745c09e525fd7102d950849ec80b60af96be16e2b008532708173f84866",
-      "freshHash": "sha256:cd3bb745c09e525fd7102d950849ec80b60af96be16e2b008532708173f84866",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:c3e91a3930b56e7c6f1fe32898f8566d43792599c4dd4fd01127d8aea487627d",
-      "freshHash": "sha256:c3e91a3930b56e7c6f1fe32898f8566d43792599c4dd4fd01127d8aea487627d",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }

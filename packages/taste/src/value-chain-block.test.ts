@@ -59,9 +59,24 @@ describe("the value chain", () => {
         expect(drawn({}, id, format, minimum).problems).toEqual([])
       })
 
+  it("numbers the stage headers in the given order, independently of their activity lists", () => {
+    const chain = drawn({ marker: "number" })
+    expect(names.map((name) => chain.words(`Stage number: ${name}`))).toEqual(["1", "2", "3", "4"])
+    const reversed = drawn({ stages: names.toReversed().map((name) => stage(name)) })
+    expect(names.map((name) => reversed.words(`Stage number: ${name}`))).toEqual(["4", "3", "2", "1"])
+  })
+
+  it("fits the tenth stage's two-digit number and name at the minimum width", () => {
+    const stages = [..."ABCDEFGHIJ"].map((name) => stage(name, ""))
+    const chain = drawn({ stages, focus: "J", support: "" }, "consulting", formats[0]!, minimum)
+    expect(chain.words("Stage number: J")).toBe("10")
+    expect(chain.words("Stage: J")).toBe("J")
+    expect(chain.problems).toEqual([])
+  })
+
   it("runs the stages left to right in one row of chevrons of one height, each detail under its own stage", () => {
     const chain = drawn({})
-    const chevrons = names.map((name) => chain.box(`Stage: ${name}`)!)
+    const chevrons = names.map((name) => chain.box(`Chevron: ${name}`)!)
     expect(names.map((name) => chain.words(`Stage: ${name}`))).toEqual(names)
     for (const [at, { x, y, h }] of chevrons.entries()) {
       expect(y).toBe(chevrons[0]!.y)
@@ -95,8 +110,8 @@ describe("the value chain", () => {
   it("draws what spans every stage as one band across the chain, not as a stage", () => {
     const chain = drawn({})
     const band = chain.box("Support")!
-    const first = chain.box("Stage: Growing")!
-    const last = chain.box("Stage: Retailing")!
+    const first = chain.box("Chevron: Growing")!
+    const last = chain.box("Chevron: Retailing")!
     expect(band.x).toBe(first.x)
     expect(band.x + band.w).toBeCloseTo(last.x + last.w, 0)
     expect(band.y + band.h).toBeLessThan(first.y)
@@ -111,8 +126,8 @@ describe("the value chain", () => {
 
   it("lights the stage the title is about", () => {
     const chain = drawn({})
-    expect(chain.fill("Stage: Retailing")).not.toEqual(chain.fill("Stage: Roasting"))
-    expect(drawn({ focus: "" }).fill("Stage: Retailing")).toEqual(chain.fill("Stage: Roasting"))
+    expect(chain.fill("Chevron: Retailing")).not.toEqual(chain.fill("Chevron: Roasting"))
+    expect(drawn({ focus: "" }).fill("Chevron: Retailing")).toEqual(chain.fill("Chevron: Roasting"))
   })
 
   it("keeps every chevron one height when a long name wraps to two lines", () => {
@@ -122,10 +137,10 @@ describe("the value chain", () => {
       focus: "",
     })
     const heights = ["Lead generation", "Investment facilitation and support", "Aftercare"].map(
-      (name) => long.box(`Stage: ${name}`)!.h,
+      (name) => long.box(`Chevron: ${name}`)!.h,
     )
     expect(new Set(heights).size).toBe(1)
-    expect(heights[0]).toBeGreaterThan(drawn({}).box("Stage: Growing")!.h)
+    expect(heights[0]).toBeGreaterThan(drawn({}).box("Chevron: Growing")!.h)
     expect(long.problems).toEqual([])
   })
 

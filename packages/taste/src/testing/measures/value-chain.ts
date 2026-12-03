@@ -1,7 +1,7 @@
 import type { Layer } from "../layers.js"
 import { itemsOf } from "./marks.js"
 
-const stages = (layers: readonly Layer[]) => itemsOf(layers, "Stage")
+const stages = (layers: readonly Layer[]) => itemsOf(layers, "Chevron")
 
 export const valueChain = {
   "vc-chevron-aspect": (layers: readonly Layer[]) => stages(layers).map(({ box }) => box.w / box.h),

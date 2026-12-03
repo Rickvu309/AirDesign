@@ -288,7 +288,7 @@ export const plannedParts: Readonly<Record<string, readonly string[]>> = {
   treemap: ["header", "tile", "label", "value-label", "source-line"],
   "two-by-two": ["axis", "cell", "label", "point", "arrow"],
   "use-of-funds": ["big-number", "slice", "label", "value-label", "legend", "list-item"],
-  "value-chain": ["chevron", "label", "caption", "band"],
+  "value-chain": ["chevron", "marker-number", "label", "caption", "band"],
   "value-map": ["header", "region", "colour-scale", "label", "source-line"],
   "variance-chart": ["header", "axis", "bar", "reference-line", "label", "value-label", "source-line"],
   "vendor-shortlist": ["card", "logo", "list-item", "status-mark", "tag", "rating"],
