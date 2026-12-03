@@ -1,0 +1,126 @@
+import * as Sentry from "@sentry/react"
+import { act } from "react"
+import { afterEach, beforeEach, expect, it, vi } from "vitest"
+import { startSentry } from "./sentry"
+
+vi.mock("@sentry/react", async (actual) => {
+  const real = await actual<typeof Sentry>()
+  return {
+    ...real,
+    init: vi.fn(real.init),
+    addIntegration: vi.fn(real.addIntegration),
+    lazyLoadIntegration: vi.fn(async () => real.replayIntegration),
+  }
+})
+
+const dsn = "https://public@o1.ingest.us.sentry.io/2"
+const person = { webdriver: false } as Navigator
+const origin = "https://studio.example"
+let window: Window & typeof globalThis
+let close = () => {}
+
+beforeEach(async () => {
+  const module = "jsdom"
+  const { JSDOM } = await import(module)
+  const dom = new JSDOM("<!doctype html><html><body><div id='root'></div></body></html>", { url: `${origin}/` })
+  window = dom.window
+  close = () => dom.window.close()
+  for (const [name, value] of Object.entries({
+    window,
+    document: window.document,
+    HTMLElement: window.HTMLElement,
+    Element: window.Element,
+    Node: window.Node,
+  }))
+    vi.stubGlobal(name, value)
+})
+
+afterEach(async () => {
+  vi.unstubAllGlobals()
+  vi.restoreAllMocks()
+  vi.mocked(Sentry.init).mockReset()
+  vi.mocked(Sentry.addIntegration).mockReset()
+  vi.mocked(Sentry.lazyLoadIntegration).mockClear()
+  await Sentry.close()
+  close()
+})
+
+function started() {
+  const [options] = vi.mocked(Sentry.init).mock.calls[0] ?? []
+  if (options === undefined) throw new Error("Sentry did not start")
+  return options
+}
+
+it("stays off without a DSN or in an automated browser", () => {
+  vi.mocked(Sentry.init).mockImplementation(() => undefined)
+  startSentry({ MODE: "production" }, person)
+  startSentry({ MODE: "production", VITE_SENTRY_DSN: "" }, person)
+  startSentry({ MODE: "production", VITE_SENTRY_DSN: dsn }, { webdriver: true } as Navigator)
+  expect(Sentry.init).not.toHaveBeenCalled()
+  expect(Sentry.addIntegration).not.toHaveBeenCalled()
+})
+
+it("starts in production with a tenth of traces and replays, every replay with an error", async () => {
+  vi.mocked(Sentry.init).mockImplementation(() => undefined)
+  startSentry({ MODE: "production", VITE_SENTRY_DSN: dsn }, person)
+  expect(Sentry.init).toHaveBeenCalledOnce()
+  expect(started()).toMatchObject({
+    dsn,
+    environment: "production",
+    tracesSampleRate: 0.1,
+    tracePropagationTargets: [/^\//],
+    replaysSessionSampleRate: 0.1,
+    replaysOnErrorSampleRate: 1,
+  })
+  expect(started()).not.toHaveProperty("release")
+  expect(started()).not.toHaveProperty("dataCollection")
+  const integrations = started().integrations
+  if (!Array.isArray(integrations)) throw new Error("integrations must be a list")
+  expect(integrations.map(({ name }) => name)).toEqual(["BrowserTracing"])
+  expect(Sentry.lazyLoadIntegration).toHaveBeenCalledExactlyOnceWith("replayIntegration")
+  await vi.waitFor(() => expect(Sentry.addIntegration).toHaveBeenCalledOnce())
+  expect(vi.mocked(Sentry.addIntegration).mock.calls[0]?.[0].name).toBe("Replay")
+})
+
+it("traces every development page load", () => {
+  vi.mocked(Sentry.init).mockImplementation(() => undefined)
+  startSentry({ MODE: "development", VITE_SENTRY_DSN: dsn }, person)
+  expect(started()).toMatchObject({ environment: "development", tracesSampleRate: 1 })
+})
+
+it("sends a component's crash to Sentry and to the crash route once each, and keeps React's report", async () => {
+  const fetch = vi.fn<typeof globalThis.fetch>().mockResolvedValue(new Response(null, { status: 204 }))
+  vi.stubGlobal("fetch", fetch)
+  vi.spyOn(console, "error").mockImplementation(() => undefined)
+  const sentry: Sentry.ErrorEvent[] = []
+  Sentry.init({
+    dsn,
+    defaultIntegrations: false,
+    beforeSend: (event) => {
+      sentry.push(event)
+      return null
+    },
+  })
+  const reported = vi.fn()
+  window.addEventListener("error", (event) => {
+    reported(event.error)
+    event.preventDefault()
+  })
+  const { watchCrashes } = await import("./crash-report")
+  const { withSentry } = await import("./sentry")
+  const { createRoot } = await import("react-dom/client")
+  const crash = new TypeError("Could not open Q3 Board Plan")
+  crash.stack = `TypeError: Could not open Q3 Board Plan\n    at open (${origin}/assets/index-B4x.js:1:9)`
+  function Broken(): never {
+    throw crash
+  }
+  const root = createRoot(window.document.getElementById("root")!, withSentry(watchCrashes(window)))
+  root.render(<Broken />)
+  await vi.waitFor(() => expect(reported).toHaveBeenCalledWith(crash))
+  await vi.waitFor(() => expect(sentry).toHaveLength(1))
+  expect(sentry[0]?.exception?.values?.[0]).toMatchObject({ type: "TypeError", value: "Could not open Q3 Board Plan" })
+  expect(fetch).toHaveBeenCalledOnce()
+  expect(reported).toHaveBeenCalledOnce()
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true)
+  await act(async () => root.unmount())
+})
