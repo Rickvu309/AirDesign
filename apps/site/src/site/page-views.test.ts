@@ -12,7 +12,7 @@ beforeAll(() => {
 }, 60_000)
 
 it.each(["production", "development", "preview", "test"])(
-  "includes PostHog in the %s build only in production",
+  "includes PostHog in the %s build only in production, and never the Intercom Messenger",
   (mode) => {
     const output = mkdtempSync(join(tmpdir(), "airdesign-site-"))
     try {
@@ -27,7 +27,7 @@ it.each(["production", "development", "preview", "test"])(
       const scripts = globSync("_astro/*.js", { cwd: output }).map((file) => readFileSync(join(output, file), "utf8"))
       expect(scripts.some((script) => script.includes(postHogHost))).toBe(mode === "production")
       expect(scripts.some((script) => /\$geoip_disable:\s*(?:true|!0)/.test(script))).toBe(mode === "production")
-      expect(scripts.some((script) => script.includes("widget.intercom.io"))).toBe(mode === "production")
+      expect(scripts.some((script) => script.includes("widget.intercom.io"))).toBe(false)
     } finally {
       rmSync(output, { recursive: true, force: true })
     }
