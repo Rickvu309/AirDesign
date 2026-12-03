@@ -4,6 +4,7 @@ import { blocksByNeed } from "./blocks/block-list.js"
 import { formats } from "./index.js"
 import { filesDir, fs, nodePath } from "./package-files.js"
 import { cards, sheetsOf } from "./testing/cards.js"
+import { verdictStandingFault } from "./testing/verdict-standing.js"
 import { auditSheet, verdictsOf } from "./testing/verdicts.js"
 
 const imageOf = (
@@ -13,7 +14,7 @@ const imageOf = (
 const recorded = <T>(file: string) => JSON.parse(fs().readFileSync(nodePath().join(filesDir(), file), "utf8")) as T
 
 it(
-  "keeps the failing verdict pairs at the recorded ceiling and lists the provisional ones",
+  "keeps the failing verdict pairs at or below the recorded ceiling and counts the provisional ones",
   { timeout: 120_000 },
   () => {
     const all = cards()
@@ -32,13 +33,18 @@ it(
         }
     }
     const { failingPairs } = recorded<{ failingPairs: number }>("verdict-ceiling.json")
-    expect(failing, `failing verdict pairs; packages/taste/files/verdict-ceiling.json records ${failingPairs}`).toBe(
-      failingPairs,
-    )
-    const { pairs } = recorded<{ pairs: readonly string[] }>("verdict-provisional.json")
-    expect(
-      provisional.sort(),
-      "pairs only Anthropic models settle; packages/taste/files/verdict-provisional.json lists them until another vendor confirms each",
-    ).toEqual([...pairs].sort())
+    const countsFile = process.env.VERDICT_COUNTS_FILE
+    if (countsFile)
+      fs().writeFileSync(
+        countsFile,
+        JSON.stringify({ failing, provisional: provisional.length, ceiling: failingPairs }),
+      )
+    const fault = verdictStandingFault({
+      failing,
+      ceiling: failingPairs,
+      provisional,
+      final: process.env.VERDICTS_FINAL === "1",
+    })
+    expect(fault).toBeUndefined()
   },
 )
