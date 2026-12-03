@@ -8,7 +8,7 @@ export type AdmissionText =
   | `Five decks in one minute. The next deck can open in ${string} seconds.`
   | `Ninety tool calls in five minutes. The next tool call can run in ${string} seconds.`
   | `Three hundred tool calls in five minutes from this account's agents. The next tool call can run in ${string} seconds.`
-  | `Twenty turns in five minutes. The next turn can start in ${string} seconds.`
+  | `One hundred twenty turns in five minutes. The next turn can start in ${string} seconds.`
 
 export type Admission =
   | { readonly ok: true; readonly log: CallerLog }
@@ -17,7 +17,7 @@ export type Admission =
 const limitOf = {
   deck: 5,
   tool: 90,
-  turn: 20,
+  turn: 120,
 } as const
 
 const accountTools = 300
@@ -44,7 +44,7 @@ function sentence(kind: LimitKind, now: number, resetsAt: number, account: boole
     return `Three hundred tool calls in five minutes from this account's agents. The next tool call can run in ${seconds} seconds.`
   if (kind === "deck") return `Five decks in one minute. The next deck can open in ${seconds} seconds.`
   if (kind === "tool") return `Ninety tool calls in five minutes. The next tool call can run in ${seconds} seconds.`
-  return `Twenty turns in five minutes. The next turn can start in ${seconds} seconds.`
+  return `One hundred twenty turns in five minutes. The next turn can start in ${seconds} seconds.`
 }
 
 function live(log: CallerLog, now: number): CallerLog {

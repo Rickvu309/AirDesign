@@ -331,7 +331,7 @@ describe("POST /aira/turn refuses before it reserves or calls the model", () => 
 
   it("refuses at the turn limit of the log the account's MCP calls share", async () => {
     const account = await signIn()
-    const events = Array.from({ length: 20 }, (_, index) => ({ kind: "turn" as const, at: clock - index }))
+    const events = Array.from({ length: 120 }, (_, index) => ({ kind: "turn" as const, at: clock - index }))
     await admin.query("insert into session.caller_log (email, events) values ($1, $2)", [
       account.email,
       JSON.stringify(events),
