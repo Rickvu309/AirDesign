@@ -1,14 +1,16 @@
 import { execFileSync } from "node:child_process"
-import { existsSync, mkdirSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs"
+import { mkdirSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
 import { migrateVerdicts } from "./judge-migrate.mjs"
 import { pngHash, readJson, recordAnswers, renameModel, retireVerdicts, writeJson } from "./judge-record.mjs"
+import { commitFolder, copyFolder, refuseOccupied } from "./judge-folder.mjs"
 import { imageOf, judgeText, requested, sheetName } from "./judge-sheet.mjs"
 import { drawings, formatOf, restamp } from "./judge-restamp.mjs"
 import { packageBuild } from "./package-build.mjs"
 
+export { commitFolder, copyFolder } from "./judge-folder.mjs"
 export { firstDifference, judgingCommit, restamped } from "./judge-restamp.mjs"
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
@@ -26,17 +28,22 @@ const usage = `usage:
       audits the current ledger and writes rejected rule-and-image pairs grouped by block
   node scripts/judge-blocks.mjs render-pairs <folder> <pairs.json> [--need <need>] [--no-build]
       draws only the requested images and freezes one judge folder per need under <folder>
-  node scripts/judge-blocks.mjs record <folder> <answers.json> --vendor <vendor> --model <model> [--dry-run]
+  node scripts/judge-blocks.mjs record <folder> <answers.json> --vendor <vendor> --model <model> [--dry-run] [--answers-outside]
       checks a judge's answers cover every rule in every image and writes
       packages/taste/files/verdicts/<block>/<model>.json for each block in the folder
       --dry-run writes nothing and prints each refused answer with its reasons as JSON
+      --answers-outside records an answers file kept outside <folder>; without it that is refused, so a copied
+      folder cannot be checked against another folder's answers
       --fresh <render root> lets a frozen image whose drawing digest or bytes moved be recorded against the bound
       render when it is within the pixel tolerance; the binding and the diff are recorded
       once two vendors settle a pair, an invalid older answer on it moves to that file's history, logged with
       the pair, the judge, the reasons and the judges who settled it
       --decides <rule id> --reason <text> records a third judge's answers on one rule where the recorded judges
       split yes and no; the file notes decidedBy "majority", the judges and the reason, and the gate takes the majority
-  node scripts/judge-blocks.mjs rename-model <block> --from <model> --to <model> --reason <text>
+  node scripts/judge-blocks.mjs copy-folder <from> <to>
+      copies a frozen judge folder without its answers.json, points manifest.json at the copy and rewrites
+      judge.md's self-check; never copy a judge folder with cp
+  node scripts/judge-blocks.mjs rename-model<block> --from <model> --to <model> --reason <text>
       gives a judge's verdicts on <block> the model id the provider reports, keeping vendor and answers;
       the change is logged in each verdict's history
   node scripts/judge-blocks.mjs retire <sheet> <judge-model> --reason <text>
@@ -58,35 +65,6 @@ const usage = `usage:
 const stop = (message) => {
   process.stderr.write(`${message}\n`)
   process.exit(1)
-}
-
-const refuseOccupied = (folder) => {
-  const entry = statSync(folder, { throwIfNoEntry: false })
-  if (entry && (!entry.isDirectory() || readdirSync(folder).length > 0))
-    throw new Error(`Refusing to render into ${folder}: it already contains files.`)
-}
-
-export const commitFolder = async (folder, write) => {
-  const partial = `${folder}.partial`
-  refuseOccupied(folder)
-  mkdirSync(path.dirname(partial), { recursive: true })
-  mkdirSync(partial)
-  try {
-    const required = await write(partial)
-    const missing = required.filter((file) => !existsSync(path.join(partial, file)))
-    if (missing.length > 0) throw new Error(`Cannot commit ${folder}: missing ${missing.join(", ")}.`)
-    refuseOccupied(folder)
-    try {
-      renameSync(partial, folder)
-    } catch (error) {
-      if (error.code === "EEXIST" || error.code === "ENOTEMPTY")
-        throw new Error(`Refusing to render into ${folder}: it already contains files.`)
-      throw error
-    }
-  } catch (error) {
-    rmSync(partial, { recursive: true, force: true })
-    throw error
-  }
 }
 
 const verifying = (args, env = process.env) =>
@@ -317,7 +295,7 @@ async function currentSheets() {
   }
 }
 
-async function record(folder, answersFile, { vendor, model, dryRun, decides, freshRoot }) {
+async function record(folder, answersFile, { vendor, model, dryRun, decides, freshRoot, answersOutside }) {
   const { sheetOf } = await inventory()
   const { answerIssues, pixelTolerance, templatedEvidence } = await packageBuild(
     repo,
@@ -338,6 +316,7 @@ async function record(folder, answersFile, { vendor, model, dryRun, decides, fre
     retireSettled,
     templatedEvidence,
     freshRoot,
+    answersOutside,
     tolerance: pixelTolerance,
     verdictsDir: path.join(repo, verdictsDir),
     currentSheet: ({ block, format = "wide", variant }) => sheetOf(block, format, variant),
@@ -386,7 +365,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         dryRun: rest.includes("--dry-run"),
         decides: flag("decides") === undefined ? undefined : { rule: flag("decides"), reason: flag("reason") },
         freshRoot: flag("fresh") === undefined ? undefined : path.resolve(flag("fresh")),
+        answersOutside: rest.includes("--answers-outside"),
       })
+    else if (command === "copy-folder" && folder !== undefined && rest[0] !== undefined)
+      await copyFolder(path.resolve(folder), path.resolve(rest[0]))
     else if (command === "migrate" && folder !== undefined && rest.length === 2)
       await migrate(path.resolve(folder), path.resolve(rest[0]), path.resolve(rest[1]))
     else if (command === "reask" && folder !== undefined) await reask(path.resolve(folder))

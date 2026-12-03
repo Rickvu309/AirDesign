@@ -24,13 +24,13 @@ export function requested(sheet, asks = undefined) {
   })
 }
 
-const selfCheck = ({ repo, folder }) => `
-## Self-check before you report
+export const selfCheckHeading = "\n## Self-check before you report\n"
 
-Before reporting, run the recorder's dry run on your own answer file against this folder:
+export const selfCheck = ({ repo }) => `${selfCheckHeading}
+Before reporting, save your answers as \`answers.json\` in the folder that holds this file, then run the recorder's dry run from the folder that holds this file:
 
 \`\`\`sh
-node ${repo}/scripts/judge-blocks.mjs record ${folder} <your answer file> --vendor <vendor> --model <model> --dry-run
+node ${repo}/scripts/judge-blocks.mjs record . answers.json --vendor <vendor> --model <model> --dry-run
 \`\`\`
 
 Re-view the image and rewrite by hand every refused answer until the dry run reports 0 refused. Write no script that writes answers or evidence. Your report must include the dry run's final summary line.
