@@ -82,7 +82,6 @@ for (const screen of [
     ability: claudeConnect.ability,
     footer: claudeConnect.footer,
     screen: "claude",
-    marks: 2,
   },
   {
     name: "Claude Code",
@@ -91,7 +90,6 @@ for (const screen of [
     ability: claudeCodeConnect.ability,
     footer: claudeCodeConnect.footer,
     screen: "claude-code",
-    marks: 2,
   },
   {
     name: "Codex",
@@ -100,7 +98,6 @@ for (const screen of [
     ability: codexConnect.ability,
     footer: codexConnect.footer,
     screen: "codex",
-    marks: 2,
   },
   {
     name: "other",
@@ -109,7 +106,6 @@ for (const screen of [
     ability: otherConnect("tool.example").ability,
     footer: otherConnect("tool.example").footer,
     screen: "other",
-    marks: 1,
   },
 ]) {
   test(`${screen.name} shows its title and mark`, async ({ page }) => {
@@ -126,7 +122,7 @@ for (const screen of [
     await expect(page.getByText(screen.footer, { exact: true })).toBeVisible()
     await expect(page.getByRole("listitem")).toHaveText(["Read and edit all your decks"])
     await expect(page.getByText(/Uses your weekly usage/)).toHaveCount(0)
-    await expect(page.locator("main > section > div").first().locator("svg")).toHaveCount(screen.marks)
+    await expect(page.locator("main > section > div").first().locator("svg")).toHaveCount(2)
     if (screen.screen === "other") await expect(page.getByText("Claude", { exact: true })).toHaveCount(0)
   })
 }
