@@ -6,7 +6,7 @@ import { inlinedSchema } from "./shared-schema.js"
 import { screenshotBytes, screenshotType } from "./slide-screenshots-wire.js"
 import { deckPattern, readDeckId, type DeckId } from "./wire.js"
 
-export const airaBodyCap = 262_144
+export const airaBodyCap = 1_500_000
 export const airaTextCap = 8000
 export const airaFileCap = 5
 export const airaSourceBytes = 100_000

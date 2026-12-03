@@ -591,14 +591,13 @@ describe("hostile input over every route", () => {
 
   it("answers every body over the cap with 413 size, whatever its framing", async () => {
     const wrong: string[] = []
-    const large = Buffer.alloc(bodyCap * 3, 0x78)
-    const justOver = large.subarray(0, bodyCap + 1)
     for (const route of routes) {
       const good = goods[keyOf(route)]?.[0]
       if (good === undefined || (good.shape !== "json" && good.shape !== "form")) continue
+      const justOver = Buffer.alloc((route.cap ?? bodyCap) + 1, 0x78)
       const type = `content-type: ${good.shape === "json" ? jsonType : formType}`
       for (const framing of [{}, { chunked: true }] as const)
-        for (const body of [justOver, large]) {
+        for (const body of [justOver, Buffer.concat([justOver, justOver])]) {
           const answer = await send({
             method: route.method === "any" ? "POST" : route.method,
             target: route.path,

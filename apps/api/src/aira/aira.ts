@@ -42,7 +42,7 @@ export const airaModel = "claude-sonnet-5-5"
 export const airaEfforts = ["low", "medium", "high", "xhigh", "max"] as const
 export type AiraEffort = (typeof airaEfforts)[number]
 export const airaEffort: AiraEffort = "low"
-export const airaMaxTokens = 8192
+export const airaMaxTokens = 32_000
 export const airaTurnCap = airaBodyCap + airaScreenshotBytes + airaScreenshotCap * 128
 export const staleTurn = 900_000
 

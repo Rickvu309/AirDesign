@@ -6,7 +6,7 @@ import { anthropicRequest } from "./anthropic-transport.js"
 const first: ModelMessage = { role: "user", content: "Build the board deck." }
 const call = {
   model: "claude-sonnet-5-5",
-  max_tokens: 8192,
+  max_tokens: 32_000,
   system: airaSystem("deckone"),
   tools: airaTools,
   messages: [first],
