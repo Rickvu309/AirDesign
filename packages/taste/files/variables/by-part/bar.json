@@ -9,7 +9,7 @@
   "part.bar.range.tint.muted": "{part.range-bar.tint.muted}",
   "part.bar.groupShare": 0.66,
   "part.bar.stackShare": 0.6,
-  "part.bar.seriesGapShare": 0.04,
+  "part.bar.seriesGapShare": 0.08,
   "part.bar.seriesPlotWidth": 590,
   "part.bar.columnGroupShare": 0.64
 }

@@ -95,6 +95,7 @@ export const planDeviations: Readonly<Record<string, Readonly<Record<string, str
   },
   legend: {
     "survival-curve": "Labels at the curve ends name the treatments. The legend is the fallback.",
+    bar: "Grouped bars name the series beside the first group with room, and stacked bars name them inside a stack or beside the first or last stack. The legend is the fallback.",
     mekko: "The components are named directly in the first column with room. The legend is the fallback.",
     pictogram: "Captions beside the marks directly name the two outcomes.",
     "stacked-column":

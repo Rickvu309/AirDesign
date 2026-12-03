@@ -1,0 +1,432 @@
+{
+  "block": "box-plot",
+  "definition": "sha256:299c2435fa6ba5d573bc499c4e3442b18ddc8e0c46f20c7b47b876d17e740d95",
+  "checklist": "sha256:863e3ec4bc1a8e240a254c51bf99285adbd0e264d52c821515bc5e298eef4f55",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen"
+  },
+  "date": "2026-12-03",
+  "answers": {
+    "clinical": {
+      "box-plot-quartiles": {
+        "answer": "yes",
+        "evidence": "On the white clinical slide, each medium-blue IQR box clearly spans the middle half and shows a crisp white horizontal median line inside."
+      },
+      "box-plot-shared-scale": {
+        "answer": "yes",
+        "evidence": "All four welding processes share one vertical seconds axis (0, 20, 40, 60) with horizontal gridlines spanning across the plot."
+      },
+      "box-plot-whisker": {
+        "answer": "yes",
+        "evidence": "The caption directly below the chart states: Whiskers reach the farthest values within 1.5 box heights of the box edges."
+      },
+      "box-plot-outliers": {
+        "answer": "yes",
+        "evidence": "Outliers beyond the 1.5-box-height upper fences appear separately as hollow blue circles above Ultrasonic (~35s), Resistance (~35s), and Tungsten arc (~46s)."
+      },
+      "box-plot-width": {
+        "answer": "yes",
+        "evidence": "All four blue boxes (Laser, Ultrasonic, Resistance, Tungsten arc) share the same uniform horizontal width."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Process names center beneath each box plot and y-axis ticks (0, 20, 40, 60) align cleanly with the horizontal gridlines."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Process labels Laser, Ultrasonic, Resistance, and Tungsten arc match the plain terminology of Laser in the title and process in the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All axis numbers, process names, caption sentences, title lines, and source text on the clinical slide are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "All four process names (Laser, Ultrasonic, Resistance, Tungsten arc) are brief and fit comfortably on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The clinical box plot places labels centered beneath vertical distributions rather than beside horizontal bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark process names and cool slate-grey y-axis ticks and caption text maintain clear AA contrast against white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold dark title introduces the clinical box plot at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline directly states what is visible in Laser's tight box and whiskers: Laser weld cycle times vary the least."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The slate-grey subtitle states the measure and unit (Weld cycle time by process ... seconds), site (Dayton plant), and period (April to June 2025)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark charcoal title text and slate-grey subtitle text both meet AA contrast on the white clinical canvas."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source line specifies AirDesign, Dayton weld cycle-time summaries, April–June 2025 (illustrative)."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate-grey AirDesign source text against the white clinical canvas clearly satisfies AA contrast."
+      }
+    },
+    "consulting": {
+      "box-plot-quartiles": {
+        "answer": "yes",
+        "evidence": "In the consulting style, each bright electric-blue IQR box distinguishes its median with a sharp white horizontal line across the interior."
+      },
+      "box-plot-shared-scale": {
+        "answer": "yes",
+        "evidence": "Laser, Ultrasonic, Resistance, and Tungsten arc all read against one shared 0–60 second y-axis with full-width gridlines."
+      },
+      "box-plot-whisker": {
+        "answer": "yes",
+        "evidence": "The caption explicitly defines the whiskers: Whiskers reach the farthest values within 1.5 box heights of the box edges."
+      },
+      "box-plot-outliers": {
+        "answer": "yes",
+        "evidence": "Observations past the upper fences are plotted separately as hollow electric-blue rings above Ultrasonic, Resistance, and Tungsten arc."
+      },
+      "box-plot-width": {
+        "answer": "yes",
+        "evidence": "Every box across all four welding processes is drawn with identical horizontal width."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each process label sits directly below its box plot and each seconds label aligns with its horizontal gridline."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Process labels match the plain engineering terms referenced in the title and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All y-axis ticks, process names, explanatory caption, title, subtitle, and source text run horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The four process names are short and remain untruncated on single lines."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "This is a vertical box plot with centered x-axis labels rather than labels beside horizontal bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy-black process names and medium-dark grey axis ticks and caption text pass AA contrast on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold dark navy-black title anchors the top left of the consulting slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline highlights the narrowest spread visible on the left: Laser weld cycle times vary the least."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The neutral-grey subtitle gives measure and unit (Weld cycle time by process ... seconds), location (Dayton plant), and period (April to June 2025)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy-black headline and medium-dark grey subtitle both achieve strong AA contrast on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The attribution names AirDesign, Dayton weld cycle-time summaries, April–June 2025 (illustrative)."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Medium-dark grey source text reads crisply against the white consulting slide."
+      }
+    },
+    "editorial": {
+      "box-plot-quartiles": {
+        "answer": "yes",
+        "evidence": "On the warm cream editorial slide, each burnt-sienna IQR box shows a clear white horizontal median line inside its bounds."
+      },
+      "box-plot-shared-scale": {
+        "answer": "yes",
+        "evidence": "All four welding processes share one vertical scale from 0 to 60 seconds with subtle horizontal gridlines."
+      },
+      "box-plot-whisker": {
+        "answer": "yes",
+        "evidence": "The caption beneath the x-axis explains that whiskers reach the farthest values within 1.5 box heights of the box edges."
+      },
+      "box-plot-outliers": {
+        "answer": "yes",
+        "evidence": "Values beyond the 1.5-box-height fences appear separately as hollow burnt-sienna circles above Ultrasonic, Resistance, and Tungsten arc."
+      },
+      "box-plot-width": {
+        "answer": "yes",
+        "evidence": "All four burnt-sienna boxes share identical widths across the four equally weighted process groups."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Process labels center under their respective box plots and ticks (0, 20, 40, 60) align with each gridline."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Laser, Ultrasonic, Resistance, and Tungsten arc match the plain process terminology in the title and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every y-axis number, process name, caption line, header, and source text on the editorial slide is horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Process labels are concise and fit cleanly on single lines without shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Category labels sit centered beneath vertical box plots rather than beside horizontal bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Deep brown-black process names and warm taupe y-axis ticks and caption text meet AA contrast on cream."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold dark-brown title heads the editorial box plot at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title summarizes the key spread contrast visible in the plot: Laser weld cycle times vary the least."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The warm taupe subtitle identifies measure and unit (Weld cycle time by process ... seconds), location (Dayton plant), and period (April to June 2025)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black headline and warm taupe subtitle both pass AA contrast against the warm cream canvas."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source line cites AirDesign, Dayton weld cycle-time summaries, April–June 2025 (illustrative)."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Warm taupe-grey source text contrasts clearly against the pale cream editorial background."
+      }
+    },
+    "midnight": {
+      "box-plot-quartiles": {
+        "answer": "yes",
+        "evidence": "On the dark-navy midnight slide, each cornflower-blue IQR box clearly marks its median with a crisp dark-navy horizontal line."
+      },
+      "box-plot-shared-scale": {
+        "answer": "yes",
+        "evidence": "All four welding groups align against the same 0, 20, 40, 60 seconds y-axis with full-width dark-grey gridlines."
+      },
+      "box-plot-whisker": {
+        "answer": "yes",
+        "evidence": "The light-grey caption explicitly notes that whiskers reach the farthest values within 1.5 box heights of the box edges."
+      },
+      "box-plot-outliers": {
+        "answer": "yes",
+        "evidence": "Outliers past the 1.5-box-height fences render separately as hollow light-blue rings above Ultrasonic, Resistance, and Tungsten arc."
+      },
+      "box-plot-width": {
+        "answer": "yes",
+        "evidence": "All four cornflower-blue boxes are rendered with identical horizontal widths."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "White process names sit centered under each box plot and light-grey ticks align cleanly with the horizontal gridlines."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Laser, Ultrasonic, Resistance, and Tungsten arc match the plain process terms in the title and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All axis values, process names, caption lines, headers, and source text on the midnight slide are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "All four process names are short and appear in full without abbreviation."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Labels sit centered beneath vertical box plots rather than right-aligned beside horizontal bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White process labels and bright cool-grey y-axis ticks and caption text exceed AA contrast on dark navy."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold white title sits prominently at the top left of the midnight exhibit."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The white headline captures the visible comparison directly: Laser weld cycle times vary the least."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The light-grey subtitle specifies measure and unit (Weld cycle time by process ... seconds), site (Dayton plant), and period (April to June 2025)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White Laser-weld title text and light cool-grey subtitle text both achieve crisp contrast on the midnight navy canvas."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source note states AirDesign, Dayton weld cycle-time summaries, April–June 2025 (illustrative)."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light cool-grey source text reads clearly against the deep dark-navy midnight background."
+      }
+    },
+    "neutral": {
+      "box-plot-quartiles": {
+        "answer": "yes",
+        "evidence": "In the neutral style, each bright royal-blue IQR box displays a sharp white horizontal median line across its interior."
+      },
+      "box-plot-shared-scale": {
+        "answer": "yes",
+        "evidence": "All four welding processes share one vertical 0–60 seconds scale with thin grey horizontal gridlines."
+      },
+      "box-plot-whisker": {
+        "answer": "yes",
+        "evidence": "The caption directly under the x-axis states that whiskers reach the farthest values within 1.5 box heights of the box edges."
+      },
+      "box-plot-outliers": {
+        "answer": "yes",
+        "evidence": "Points beyond the whisker fences are plotted separately as hollow royal-blue circles above Ultrasonic, Resistance, and Tungsten arc."
+      },
+      "box-plot-width": {
+        "answer": "yes",
+        "evidence": "Every box across Laser, Ultrasonic, Resistance, and Tungsten arc uses the same horizontal width."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Process names align centered below each distribution and ticks (0, 20, 40, 60) align with each horizontal gridline."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Laser, Ultrasonic, Resistance, and Tungsten arc align directly with the plain phrasing of the title and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All axis ticks, process names, caption sentences, headers, and source text are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The four process names are concise and sit cleanly on single lines."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "This vertical box plot centers category labels beneath columns rather than aligning beside horizontal bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black process names and medium-dark neutral grey ticks and caption text meet AA contrast on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold near-black title anchors the top left of the neutral box plot slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the clear visual finding on the left: Laser weld cycle times vary the least."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The neutral-grey subtitle gives measure and unit (Weld cycle time by process ... seconds), facility (Dayton plant), and period (April to June 2025)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and neutral-grey subtitle both satisfy AA contrast against the white slide."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source line identifies AirDesign, Dayton weld cycle-time summaries, April–June 2025 (illustrative)."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Neutral grey source text contrasts crisply against the pure white background."
+      }
+    },
+    "technical": {
+      "box-plot-quartiles": {
+        "answer": "yes",
+        "evidence": "On the pale cool-tinted technical slide, each deep-blue IQR box distinguishes its median with a clean white horizontal line."
+      },
+      "box-plot-shared-scale": {
+        "answer": "yes",
+        "evidence": "All four welding processes share one 0, 20, 40, 60 seconds vertical axis with full-width gridlines."
+      },
+      "box-plot-whisker": {
+        "answer": "yes",
+        "evidence": "The caption beneath the chart explicitly explains: Whiskers reach the farthest values within 1.5 box heights of the box edges."
+      },
+      "box-plot-outliers": {
+        "answer": "yes",
+        "evidence": "Outliers beyond the upper fences render separately as hollow deep-blue circles above Ultrasonic, Resistance, and Tungsten arc."
+      },
+      "box-plot-width": {
+        "answer": "yes",
+        "evidence": "All four deep-blue boxes have identical horizontal widths across the plot."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Dark-slate process labels center under each box plot and cool-grey ticks align with the horizontal gridlines."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Process names match the plain engineering terminology in the title and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All y-axis values, process labels, caption lines, title lines, and source text on the technical slide are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "All four process names fit comfortably on one line without abbreviation."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Category labels sit centered below vertical box plots rather than beside horizontal bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark-slate process names and cool slate-grey ticks and caption text meet AA contrast on the pale technical canvas."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold dark-slate title sits cleanly at the top left of the technical box plot."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline directly summarizes the visible dispersion contrast: Laser weld cycle times vary the least."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The cool-grey subtitle identifies measure and unit (Weld cycle time by process ... seconds), location (Dayton plant), and period (April to June 2025)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate-navy title text and cool slate-grey subtitle text both pass AA contrast on the pale background."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source attribution cites AirDesign, Dayton weld cycle-time summaries, April–June 2025 (illustrative)."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Cool slate-grey AirDesign source text reads clearly against the pale ice-tinted technical box-plot slide."
+      }
+    }
+  }
+}

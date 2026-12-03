@@ -4,7 +4,7 @@ import { joinNumberUnits } from "../number-units.js"
 import { newDeckTheme } from "../styles.js"
 import { formats, variablesOf } from "../variables.js"
 import type { Group, Kit } from "./define-part.js"
-import type { legendNames } from "./legend.js"
+import type { directNameWidth, legendNames } from "./legend.js"
 
 const partNode = Symbol("part")
 
@@ -57,10 +57,12 @@ const estimateLabel = measureWith({})
 export function partKits({
   parts,
   namesForLegend,
+  nameWidth,
   checkLayout,
 }: {
   parts: readonly Part[]
   namesForLegend: typeof legendNames
+  nameWidth: typeof directNameWidth
   checkLayout: (node: LayoutFrame | PartNode) => void
 }) {
   const registered = new Map(parts.map((part) => [part.name, part]))
@@ -80,6 +82,9 @@ export function partKits({
     return {
       legendNames(entries, groups, sampleSize) {
         return namesForLegend(this, entries, groups, sampleSize)
+      },
+      directNameWidth(text) {
+        return nameWidth(this, text)
       },
       labelSize: (text) => estimateLabel(textFromMarkdown(text, "caption"), theme, null),
       number: (reference) => numberVariable(variables, reference.slice(1, -1)),
