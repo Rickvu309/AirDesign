@@ -13,7 +13,7 @@ import {
 import type { Child, LayoutFrame } from "../block-tree.js"
 import { niceTicks } from "../nice-ticks.js"
 import { rampFill, rampSteps } from "../ramps.js"
-import { chartFrame, periodLabels, plotLabelHeight, subtitleMeaning, titleMeaning } from "./chart.js"
+import { chartFrame, chartTimeAxis, plotLabelHeight, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { sourceProperty } from "./source-line.js"
 
@@ -238,7 +238,7 @@ export const fanChart = defineBlock({
       },
       children: [
         kit.part("value-axis", { ticks: ticks.at.map((at, i) => ({ at, text: ticks.printed[i]! })), gridlines: "all" }),
-        ...periodLabels([...periods, ...horizons], ticks.low, kit),
+        chartTimeAxis([...periods, ...horizons], ticks.low, kit),
         ...strips,
         kit.part("reference-line", { name: "Forecast boundary", orientation: "vertical" }, { plot: { x: boundary } }),
         kit.part(

@@ -6,7 +6,6 @@ import { dependencyMap } from "./blocks/dependency-map.js"
 import { howItWorks } from "./blocks/how-it-works.js"
 import { definitions } from "./blocks/block-list.js"
 import { kitFor, parts } from "./parts/index.js"
-import { movesInFamilyPr } from "./testing/planned-parts/debt.js"
 import { planDeviations } from "./testing/planned-parts/deviations.js"
 import { plannedParts } from "./testing/planned-parts/plan.js"
 import { samplePictures } from "./testing/sample-pictures.js"
@@ -146,11 +145,8 @@ describe("the block parts plan", () => {
     ).toEqual([])
   })
 
-  it("places planned parts in a sample, variant or form unless listed as debt or a deviation", () => {
+  it("places planned parts in a sample, variant or form unless listed as a deviation", () => {
     const missing = missingParts()
-    const deferred = Object.entries(movesInFamilyPr).flatMap(([part, blocks]) =>
-      blocks.map((block) => `${part}: ${block}`),
-    )
     const deviations = new Set(
       Object.entries(planDeviations).flatMap(([part, blocks]) =>
         Object.keys(blocks).map((block) => `${part}: ${block}`),
@@ -160,6 +156,6 @@ describe("the block parts plan", () => {
       [...deviations].filter((pair) => !missing.includes(pair)),
       "Remove deviations for parts the block now places or the plan no longer lists.",
     ).toEqual([])
-    expect(missing.filter((pair) => !deviations.has(pair)).sort()).toEqual(deferred.sort())
+    expect(missing.filter((pair) => !deviations.has(pair)).sort()).toEqual([])
   })
 })
