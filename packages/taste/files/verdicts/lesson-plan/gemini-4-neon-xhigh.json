@@ -8,9 +8,30 @@
   },
   "date": "2026-12-03",
   "images": {
-    "technical": "sha256:e353d81bcc14297e65009dc9a90116b6985aa12c6dc36b2210ea8f02279e2864"
+    "technical": "sha256:e353d81bcc14297e65009dc9a90116b6985aa12c6dc36b2210ea8f02279e2864",
+    "clinical": "sha256:9c0242193efc514e9ca86314e816dbc7dbf8bc3476f0e415402f1e9e35faa8ff",
+    "midnight": "sha256:f594d303e9220b9ef6b9f6e102f305c75f9aebda8bcbfcd0c6331839e7477559",
+    "consulting": "sha256:74d8e3cf0ec32c04c2220afd7351a3355ac04af8143c3747f4d7913bf836089d"
   },
   "answers": {
+    "clinical": {
+      "lesson-plan-time-scales": {
+        "answer": "n/a",
+        "evidence": "No clock or elapsed times appear beside activity lengths: under 'Feedback workshop · Toronto · 2026', the two-column table ('Learning activity' and 'Duration') lists only individual activity lengths (5 min, 5 min, 25 min, 5 min, 5 min) summing to bold '45 min total'."
+      }
+    },
+    "consulting": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the white slide displays a ruled two-column text timetable ('Learning activity' and 'Duration') with five workshop rows from 'Introduce the feedback model' to 'Recap the model and name a next step' and no graphical bars."
+      }
+    },
+    "midnight": {
+      "lesson-plan-time-scales": {
+        "answer": "n/a",
+        "evidence": "No clock or elapsed timestamps accompany the activity lengths: on the dark navy canvas, the five-row white-text schedule carries only a single right-aligned 'Duration' column (four 5 min segments and one 25 min paired-practice block totaling '45 min total')."
+      }
+    },
     "technical": {
       "label-bar-category-alignment": {
         "answer": "n/a",

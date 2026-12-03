@@ -1,0 +1,21 @@
+{
+  "block": "picture-grid",
+  "definition": "sha256:a039b50901397b132cbc851850c6e4e989676d938e6685f4e9bef6767bad7a0d",
+  "checklist": "sha256:b198dc383e8ecd5aae3ad285aa8aade7d6a2f2a6b688579d76b883a19a27441f",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "editorial": "sha256:42dda85aae798c43078433b12a76a59a738e2170d8ab5cf383af4673a7c9f3b2"
+  },
+  "answers": {
+    "editorial": {
+      "picture-grid-name-people": {
+        "answer": "n/a",
+        "evidence": "No people in the tiles: all four photographs beneath 'Four machines move a box from ship to gate' depict port container-handling equipment captioned 'Ship-to-shore crane', 'Straddle carrier', 'Reach stacker', and 'Yard tractor'."
+      }
+    }
+  }
+}

@@ -41,10 +41,6 @@
         "answer": "yes",
         "evidence": "The range label above the vertical scale, the charge label below and the offering names are horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All offering names fit in the legend, including Cadillac Lyriq 19 kW and Chevrolet Equinox EV."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The scale and legend use dark text on white and the marker numbers are white on dark discs."
@@ -91,10 +87,6 @@
         "answer": "yes",
         "evidence": "The source below the plot cites the U.S. EPA and DOE 2025 Fuel Economy Guide data."
       },
-      "positioning-map-05": {
-        "answer": "n/a",
-        "evidence": "All numbered discs have separate centers and clear space between them."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "The Offerings list pairs each numbered dot with a model and each axis is labelled."
@@ -106,14 +98,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "Legend labels, axis captions and numeric labels all read left to right."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All six model names fit on one line each without crowding."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Discrete circular markers are the only data marks."
       },
       "label-contrast": {
         "answer": "yes",
@@ -161,10 +145,6 @@
         "answer": "yes",
         "evidence": "A line beneath the chart credits the U.S. EPA and DOE's 2025 Fuel Economy Guide data."
       },
-      "positioning-map-05": {
-        "answer": "n/a",
-        "evidence": "All circles are separated, including the cluster just above 300 miles."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "The numbered circles match numbered model names, with EPA range above y and charging time below x."
@@ -176,14 +156,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "Axis captions, ticks and vehicle names all read horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Every model name fits in the Offerings list at its displayed length without clipping or wrap."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The map plots circles without bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -231,10 +203,6 @@
         "answer": "yes",
         "evidence": "The bottom note attributes positions to 2025 Fuel Economy Guide data from the U.S. EPA and DOE."
       },
-      "positioning-map-05": {
-        "answer": "n/a",
-        "evidence": "All six plotted circles have distinct centers with no collision."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Numbered circles are keyed to six offering names and the two scales name their measures."
@@ -246,14 +214,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "The axis labels, tick numbers and offering names run horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Even Chevrolet Equinox EV and Cadillac Lyriq 19 kW fit on one line each."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Only discrete points appear in the plotted area."
       },
       "label-contrast": {
         "answer": "yes",
@@ -312,10 +272,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All plot and legend text is horizontal, including the caption above the vertical scale."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All six names are fully visible within the key at their printed lengths."
       },
       "label-contrast": {
         "answer": "yes",
@@ -791,6 +747,143 @@
           "rule": "label-bar-category-alignment",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:dc3064a7dbd23aedd1d7b13b7291741c2c76df3566302bad5d5668e3e4c75ea8",
+      "checklist": "sha256:f02c329bb30c20657932a28d7092b61de8254f12e3e76990d21d321fd8e89522",
+      "images": {
+        "clinical": "sha256:ef0bcf55b4ee33d0f57e6128491741f935835af8aa7c0d6b374167b9fa54a360",
+        "consulting": "sha256:0bac9fad8ffd950301691f7a0d2c6da415e0e4f5a7f593fb1d137221319e1ba1",
+        "editorial": "sha256:1206feac8728aea4466aced1a8f33da0bba131167683500e2d78cc835fb0b048",
+        "midnight": "sha256:23c41cb2ff4a816d96ee9ae99405fdd25b1569ae0c5fe0ae6fd3d11f97189d36",
+        "neutral": "sha256:17e512a6729f7ba89eabf24fba267a1d36aefc6bcdb587672b7104f56fc26cee",
+        "technical": "sha256:7a01a987654e638bf5f6f280b844603943315e0bfa43c52f80ca82c5d7285f43"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "positioning-map-05": {
+            "answer": "n/a",
+            "evidence": "All numbered discs have separate centers and clear space between them."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All six model names fit on one line each without crowding."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Discrete circular markers are the only data marks."
+          }
+        },
+        "editorial": {
+          "positioning-map-05": {
+            "answer": "n/a",
+            "evidence": "All circles are separated, including the cluster just above 300 miles."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Every model name fits in the Offerings list at its displayed length without clipping or wrap."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The map plots circles without bars."
+          }
+        },
+        "midnight": {
+          "positioning-map-05": {
+            "answer": "n/a",
+            "evidence": "All six plotted circles have distinct centers with no collision."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Even Chevrolet Equinox EV and Cadillac Lyriq 19 kW fit on one line each."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Only discrete points appear in the plotted area."
+          }
+        },
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All offering names fit in the legend, including Cadillac Lyriq 19 kW and Chevrolet Equinox EV."
+          }
+        },
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All six names are fully visible within the key at their printed lengths."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "positioning-map-05",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "positioning-map-05",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "positioning-map-05",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

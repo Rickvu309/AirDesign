@@ -41,10 +41,6 @@
         "answer": "yes",
         "evidence": "Each label sits inside its own box, and that box's line runs into the hub."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Labels are plain department names consistent with their plain-language descriptions, with no conflicting exhibit text."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "All essential text is dark on light backgrounds and reads cleanly against its box or circle."
@@ -82,10 +78,6 @@
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Each label is placed in its own box at the end of a line that meets the hub."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The plain labels match the everyday wording of their descriptions, with no exhibit text to contradict them."
       },
       "label-contrast": {
         "answer": "yes",
@@ -125,10 +117,6 @@
         "answer": "yes",
         "evidence": "Each label is inside the box it names, with that box's line reaching the hub."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The labels are plain function names that agree with their short descriptions, and there is no separate exhibit text."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on the cream, beige and tan surfaces remains legible throughout."
@@ -166,10 +154,6 @@
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Each label sits within its own box, whose connector runs to the central circle."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The plain department labels match their everyday descriptions, with no conflicting exhibit text."
       },
       "label-contrast": {
         "answer": "yes",
@@ -209,10 +193,6 @@
         "answer": "yes",
         "evidence": "Each label is placed in the box it names, and that box is connected straight to the hub."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The plain-language labels agree with their short descriptions and there is no other exhibit text."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on pale backgrounds gives strong contrast in every box and in the hub."
@@ -250,10 +230,6 @@
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Each label is inside the box it belongs to, with that box's line ending at the hub."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The labels use the same plain terms as their short descriptions, with no conflicting exhibit text."
       },
       "label-contrast": {
         "answer": "yes",
@@ -766,6 +742,95 @@
           "rule": "hub-direction-explained",
           "reasons": ["absence-evidence"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:983f9cc2c748ac341ed6faced39112ab17f72da87eded3b7d7c120c6e26f6e30",
+      "checklist": "sha256:6ccddb992f6bddc080d26bd4e00643d2cd8dde6248865d157ab93fb3050ce384",
+      "images": {
+        "clinical": "sha256:b58a2635e386e3e2b2755620cdd39cf5c27e0ccc817b886f61a44f64cf386608",
+        "consulting": "sha256:a8ebe848d3fa4929e8a129e5107874eb49705202a34b25230a9afe8b668a2346",
+        "editorial": "sha256:6de49526c21efae00068077e9b89574fa8ed39592b25a0211f9f41c0aceb3d20",
+        "midnight": "sha256:832b3e30e8504cc68ef133c1c8018f0240b48b805a0f9c40762303b1f60ced08",
+        "neutral": "sha256:6de8fa60cc863d9097f47e6f58c0a4405d36ee5479b38a088963a2bc4e410426",
+        "technical": "sha256:e1c2404e3584739f15817c3513e932c2534ed96613323ed248e1abc56ed9b01a"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels are plain department names consistent with their plain-language descriptions, with no conflicting exhibit text."
+          }
+        },
+        "consulting": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The plain labels match the everyday wording of their descriptions, with no exhibit text to contradict them."
+          }
+        },
+        "editorial": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The labels are plain function names that agree with their short descriptions, and there is no separate exhibit text."
+          }
+        },
+        "midnight": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The plain department labels match their everyday descriptions, with no conflicting exhibit text."
+          }
+        },
+        "neutral": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The plain-language labels agree with their short descriptions and there is no other exhibit text."
+          }
+        },
+        "technical": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The labels use the same plain terms as their short descriptions, with no conflicting exhibit text."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

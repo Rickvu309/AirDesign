@@ -6,7 +6,15 @@
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:c7fa83b284f997b01743449b1b99f03ef98a482b6d7f2a414d1a5ad8da742587",
+    "consulting": "sha256:0cab29644261af4a3321f164a21473e52e58c985d7d8a2f5cb9c2b4cc531b0ac",
+    "editorial": "sha256:91f773f6f7025a2083383acf17d05a7acc6dda87559216a56a6df6e7ce87c90f",
+    "midnight": "sha256:11ed43828b4f7cbd52033de47d7212eeb8ef419d90e24f4999a6ecd26da8a816",
+    "neutral": "sha256:cb9273655cb2bc94b942b19e06489d5920d4aca5eb0d00b2d8f3313b2d218318",
+    "technical": "sha256:9b0437cfaebf6f3ec02463e72105b29ed712e13215ac0451da0a1f8d7ecf3005"
+  },
   "answers": {
     "clinical": {
       "use-of-funds-amount": {
@@ -20,10 +28,6 @@
       "use-of-funds-ask-only": {
         "answer": "yes",
         "evidence": "Only the ask and its uses are shown."
-      },
-      "use-of-funds-scope": {
-        "answer": "n/a",
-        "evidence": "One seed ask is shown."
       },
       "use-of-funds-whole": {
         "answer": "yes",
@@ -40,10 +44,6 @@
       "header-finding": {
         "answer": "yes",
         "evidence": "The headline's 75% is the sum of the first two shares."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The finding has no subtitle."
       },
       "header-contrast": {
         "answer": "yes",
@@ -77,17 +77,9 @@
         "answer": "yes",
         "evidence": "Uses descend from 50% to 10% beside numbers 1 to 4."
       },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "The uses are ranked by share."
-      },
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The 75% headline introduces the allocation rows."
-      },
-      "list-item-terminators": {
-        "answer": "n/a",
-        "evidence": "There are no bullet items."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
@@ -96,6 +88,14 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "All four action lines are charcoal on white."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "There is no unordered list. The four rows above the 100% total are indexed to the clockwise arcs and sorted by share, with the violet quarter marked 2 immediately after the blue half marked 1."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "No bullet items are shown. The labels form a numbered chart key, where the 3 badge by Train field operators links to the wine-colored slice and the row reports USD 180,000 and 15%."
       }
     },
     "consulting": {
@@ -110,10 +110,6 @@
       "use-of-funds-ask-only": {
         "answer": "yes",
         "evidence": "The ask and spending breakdown occupy the display."
-      },
-      "use-of-funds-scope": {
-        "answer": "n/a",
-        "evidence": "The center states a single raise."
       },
       "use-of-funds-whole": {
         "answer": "yes",
@@ -143,10 +139,6 @@
         "answer": "yes",
         "evidence": "Full labels and amounts sit in an open key keyed to narrow arcs."
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "The ring contains unstacked wedges."
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The entries are freestanding with no enclosing box."
@@ -167,17 +159,9 @@
         "answer": "yes",
         "evidence": "The descending allocations bear 1 through 4."
       },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "The funding amounts rank the entries."
-      },
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The headline previews the leading uses before the keyed rows."
-      },
-      "list-item-terminators": {
-        "answer": "n/a",
-        "evidence": "No bullets appear."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
@@ -186,6 +170,18 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Very dark type distinguishes the four action names on white."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "There is no stack with a separate key. The separate key belongs to a doughnut, where the vivid blue right half marked 1 represents the pilot plants."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "There is no unordered list. The right-hand key starts with pilot plants and water tests, the two largest shares that make up the headline's 75%, using the same 1 and 2 that mark the ring."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "There are no bullet items. The Install two pilot plants row starts with a navy badge containing 1 and ends in an aligned USD 600,000 and 50% value pair."
       }
     },
     "editorial": {
@@ -200,10 +196,6 @@
       "use-of-funds-ask-only": {
         "answer": "yes",
         "evidence": "Only the amount, spending and shares appear."
-      },
-      "use-of-funds-scope": {
-        "answer": "n/a",
-        "evidence": "Only the USD 1,200,000 ask is named."
       },
       "use-of-funds-whole": {
         "answer": "yes",
@@ -233,10 +225,6 @@
         "answer": "yes",
         "evidence": "The key accommodates full spending descriptions and numbers beside small wedges."
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "The categories are wedges without stacks."
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "No panel or border contains the key."
@@ -257,17 +245,9 @@
         "answer": "yes",
         "evidence": "Numbers 1 to 4 track descending allocations."
       },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "The entries have funding rank."
-      },
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The heading points to the leading uses before the rows."
-      },
-      "list-item-terminators": {
-        "answer": "n/a",
-        "evidence": "The list does not use bullets."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
@@ -276,6 +256,18 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Action labels use dark ink on cream."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "There is no stack. The bronze half-ring marked 1 and plum quarter-ring marked 2 are slices of the doughnut around the Seed raise total."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "There are no unordered entries. On the cream slide, category 3 for training is a 15% slice and category 4 for spare equipment is a smaller 10% slice, and their numbered key rows follow the clockwise slice order."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "No bullet items appear beside the ring. Buy spare pumps and filters sits on the row marked with a black 4 medallion directly above the horizontal Total rule."
       }
     },
     "midnight": {
@@ -290,10 +282,6 @@
       "use-of-funds-ask-only": {
         "answer": "yes",
         "evidence": "The dark slide shows the amount and allocations only."
-      },
-      "use-of-funds-scope": {
-        "answer": "n/a",
-        "evidence": "There is a single seed ask."
       },
       "use-of-funds-whole": {
         "answer": "yes",
@@ -311,10 +299,6 @@
         "answer": "yes",
         "evidence": "The headline's 75% equals the sum of the first two rows."
       },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The headline has no subtitle line."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The large white title stands out against navy."
@@ -326,10 +310,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "The open key gives longer names and full values for the small numbered arcs."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "The four wedges are unstacked."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -351,17 +331,9 @@
         "answer": "yes",
         "evidence": "1 to 4 marks the descending order by allocation."
       },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "The rows follow share rank."
-      },
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The headline names the leading uses above all four rows."
-      },
-      "list-item-terminators": {
-        "answer": "n/a",
-        "evidence": "The rows do not use bullets."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
@@ -370,6 +342,18 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "White action text sits on deep navy."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked chart appears. On the navy background, the red 3 arc and cyan 4 arc sit next to each other along the upper-left edge of the ring and are identified by the separate numbered key."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "There is no unordered list. The white badges march from 1 to 4 in descending funding order, from a USD 600,000 pilot category at the top to a USD 120,000 spare-parts category at the bottom."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "There are no bullet items. The Train field operators line is a key row led by a white circle with the numeral 3 and matched to the coral 3 on the ring."
       }
     },
     "neutral": {
@@ -384,10 +368,6 @@
       "use-of-funds-ask-only": {
         "answer": "yes",
         "evidence": "Only the raise amount and uses are given."
-      },
-      "use-of-funds-scope": {
-        "answer": "n/a",
-        "evidence": "The image gives one ask."
       },
       "use-of-funds-whole": {
         "answer": "yes",
@@ -421,10 +401,6 @@
         "answer": "yes",
         "evidence": "The row key fits long descriptions and their dollar and percentage values beside compact arc identifiers."
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "There are wedges, with no stacked bars or other stack."
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The key is open except for a divider before the total."
@@ -445,17 +421,9 @@
         "answer": "yes",
         "evidence": "The share ranking is numbered from 1 to 4."
       },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "The shares visibly descend."
-      },
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The headline introduces the main uses named in the rows."
-      },
-      "list-item-terminators": {
-        "answer": "n/a",
-        "evidence": "There are no bullet marks."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
@@ -464,6 +432,18 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "The action names use dark ink on white."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "There is no stack with a separate key. The numbered rows sit beside a doughnut with the purple water-tests quarter below the red training slice on the left."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "No unordered list is shown. The top row's 50% allocation corresponds to the blue semicircle numbered 1, and the remaining rows trace the smaller slices in descending order down to the pink 10% slice."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "There are no bullet items. The second line is marked by a black 2 badge for Run independent water tests, with its 25% shown at the far right of the same row."
       }
     },
     "technical": {
@@ -478,10 +458,6 @@
       "use-of-funds-ask-only": {
         "answer": "yes",
         "evidence": "The contents cover the ask and allocations."
-      },
-      "use-of-funds-scope": {
-        "answer": "n/a",
-        "evidence": "One seed raise amount is displayed."
       },
       "use-of-funds-whole": {
         "answer": "yes",
@@ -499,10 +475,6 @@
         "answer": "yes",
         "evidence": "The first two allocations together make the 75% in the title."
       },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "A subtitle does not appear beneath the heading."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The headline is deep navy on a pale surface."
@@ -514,10 +486,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "The full names and values sit outside the narrow arcs and are keyed by digits."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "The ring wedges are not a stack."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -539,17 +507,9 @@
         "answer": "yes",
         "evidence": "Numbers 1 to 4 indicate descending share."
       },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "The items are ranked by amount."
-      },
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The heading previews the leading uses above the list."
-      },
-      "list-item-terminators": {
-        "answer": "n/a",
-        "evidence": "No bullet items are present."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
@@ -558,59 +518,19 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Navy list text sits on pale gray."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "There is no stack. The green 4 arc closes the ring at 12 o'clock, and the separate numbered table identifies that arc as spare pumps and filters."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "There is no unordered list. The exhibit uses the same running 1–4 order in the slices and the table, starting with the blue pilot-plant half and proceeding to the brown water-tests quarter."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "There are no bullet items. A numeral inside each navy circle ties the table row to a slice, including the 4 next to the USD 120,000 spare-equipment allocation."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:c7fa83b284f997b01743449b1b99f03ef98a482b6d7f2a414d1a5ad8da742587",
-    "consulting": "sha256:0cab29644261af4a3321f164a21473e52e58c985d7d8a2f5cb9c2b4cc531b0ac",
-    "editorial": "sha256:91f773f6f7025a2083383acf17d05a7acc6dda87559216a56a6df6e7ce87c90f",
-    "midnight": "sha256:11ed43828b4f7cbd52033de47d7212eeb8ef419d90e24f4999a6ecd26da8a816",
-    "neutral": "sha256:cb9273655cb2bc94b942b19e06489d5920d4aca5eb0d00b2d8f3313b2d218318",
-    "technical": "sha256:9b0437cfaebf6f3ec02463e72105b29ed712e13215ac0451da0a1f8d7ecf3005"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:c7fa83b284f997b01743449b1b99f03ef98a482b6d7f2a414d1a5ad8da742587",
-      "freshHash": "sha256:c7fa83b284f997b01743449b1b99f03ef98a482b6d7f2a414d1a5ad8da742587",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:0cab29644261af4a3321f164a21473e52e58c985d7d8a2f5cb9c2b4cc531b0ac",
-      "freshHash": "sha256:0cab29644261af4a3321f164a21473e52e58c985d7d8a2f5cb9c2b4cc531b0ac",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:91f773f6f7025a2083383acf17d05a7acc6dda87559216a56a6df6e7ce87c90f",
-      "freshHash": "sha256:91f773f6f7025a2083383acf17d05a7acc6dda87559216a56a6df6e7ce87c90f",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:11ed43828b4f7cbd52033de47d7212eeb8ef419d90e24f4999a6ecd26da8a816",
-      "freshHash": "sha256:11ed43828b4f7cbd52033de47d7212eeb8ef419d90e24f4999a6ecd26da8a816",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:cb9273655cb2bc94b942b19e06489d5920d4aca5eb0d00b2d8f3313b2d218318",
-      "freshHash": "sha256:cb9273655cb2bc94b942b19e06489d5920d4aca5eb0d00b2d8f3313b2d218318",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:14eaeac9bece9f65e49221a03ca7909d7e12a86fc3bd742e21cc9c6c75592e79",
-      "freshHash": "sha256:9b0437cfaebf6f3ec02463e72105b29ed712e13215ac0451da0a1f8d7ecf3005",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 6
     }
   },
   "history": [
@@ -1206,6 +1126,264 @@
           "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
+    },
+    {
+      "definition": "sha256:1de64b37559aa2a1b10487f1a47bf61d8a07bd56888d7bd9ff2f3b318cdb8f27",
+      "checklist": "sha256:2874855e2dc8a579965dfe4347c0a3db4fa31c9f1b01dcca3a6c0fa3cd9ceee3",
+      "images": {
+        "clinical": "sha256:c7fa83b284f997b01743449b1b99f03ef98a482b6d7f2a414d1a5ad8da742587",
+        "consulting": "sha256:0cab29644261af4a3321f164a21473e52e58c985d7d8a2f5cb9c2b4cc531b0ac",
+        "editorial": "sha256:91f773f6f7025a2083383acf17d05a7acc6dda87559216a56a6df6e7ce87c90f",
+        "midnight": "sha256:11ed43828b4f7cbd52033de47d7212eeb8ef419d90e24f4999a6ecd26da8a816",
+        "neutral": "sha256:cb9273655cb2bc94b942b19e06489d5920d4aca5eb0d00b2d8f3313b2d218318",
+        "technical": "sha256:9b0437cfaebf6f3ec02463e72105b29ed712e13215ac0451da0a1f8d7ecf3005"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "use-of-funds-scope": {
+            "answer": "n/a",
+            "evidence": "One seed ask is shown."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The finding has no subtitle."
+          }
+        },
+        "consulting": {
+          "use-of-funds-scope": {
+            "answer": "n/a",
+            "evidence": "The center states a single raise."
+          }
+        },
+        "editorial": {
+          "use-of-funds-scope": {
+            "answer": "n/a",
+            "evidence": "Only the USD 1,200,000 ask is named."
+          }
+        },
+        "midnight": {
+          "use-of-funds-scope": {
+            "answer": "n/a",
+            "evidence": "There is a single seed ask."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The headline has no subtitle line."
+          }
+        },
+        "neutral": {
+          "use-of-funds-scope": {
+            "answer": "n/a",
+            "evidence": "The image gives one ask."
+          }
+        },
+        "technical": {
+          "use-of-funds-scope": {
+            "answer": "n/a",
+            "evidence": "One seed raise amount is displayed."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "A subtitle does not appear beneath the heading."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "use-of-funds-scope",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "use-of-funds-scope",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "use-of-funds-scope",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "use-of-funds-scope",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "use-of-funds-scope",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "use-of-funds-scope",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "clinical",
+          "rule": "header-statistical-context",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "header-statistical-context",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "header-statistical-context",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:1de64b37559aa2a1b10487f1a47bf61d8a07bd56888d7bd9ff2f3b318cdb8f27",
+      "checklist": "sha256:2874855e2dc8a579965dfe4347c0a3db4fa31c9f1b01dcca3a6c0fa3cd9ceee3",
+      "images": {
+        "clinical": "sha256:c7fa83b284f997b01743449b1b99f03ef98a482b6d7f2a414d1a5ad8da742587",
+        "consulting": "sha256:0cab29644261af4a3321f164a21473e52e58c985d7d8a2f5cb9c2b4cc531b0ac",
+        "editorial": "sha256:91f773f6f7025a2083383acf17d05a7acc6dda87559216a56a6df6e7ce87c90f",
+        "midnight": "sha256:11ed43828b4f7cbd52033de47d7212eeb8ef419d90e24f4999a6ecd26da8a816",
+        "neutral": "sha256:cb9273655cb2bc94b942b19e06489d5920d4aca5eb0d00b2d8f3313b2d218318",
+        "technical": "sha256:9b0437cfaebf6f3ec02463e72105b29ed712e13215ac0451da0a1f8d7ecf3005"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "The uses are ranked by share."
+          },
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "There are no bullet items."
+          }
+        },
+        "consulting": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "The ring contains unstacked wedges."
+          },
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "The funding amounts rank the entries."
+          },
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "No bullets appear."
+          }
+        },
+        "editorial": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "The categories are wedges without stacks."
+          },
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "The entries have funding rank."
+          },
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "The list does not use bullets."
+          }
+        },
+        "midnight": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "The four wedges are unstacked."
+          },
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "The rows follow share rank."
+          },
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "The rows do not use bullets."
+          }
+        },
+        "neutral": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "There are wedges, with no stacked bars or other stack."
+          },
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "The shares visibly descend."
+          },
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "There are no bullet marks."
+          }
+        },
+        "technical": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "The ring wedges are not a stack."
+          },
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "The items are ranked by amount."
+          },
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "No bullet items are present."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:c7fa83b284f997b01743449b1b99f03ef98a482b6d7f2a414d1a5ad8da742587",
+      "freshHash": "sha256:c7fa83b284f997b01743449b1b99f03ef98a482b6d7f2a414d1a5ad8da742587",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:0cab29644261af4a3321f164a21473e52e58c985d7d8a2f5cb9c2b4cc531b0ac",
+      "freshHash": "sha256:0cab29644261af4a3321f164a21473e52e58c985d7d8a2f5cb9c2b4cc531b0ac",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:91f773f6f7025a2083383acf17d05a7acc6dda87559216a56a6df6e7ce87c90f",
+      "freshHash": "sha256:91f773f6f7025a2083383acf17d05a7acc6dda87559216a56a6df6e7ce87c90f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:11ed43828b4f7cbd52033de47d7212eeb8ef419d90e24f4999a6ecd26da8a816",
+      "freshHash": "sha256:11ed43828b4f7cbd52033de47d7212eeb8ef419d90e24f4999a6ecd26da8a816",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:cb9273655cb2bc94b942b19e06489d5920d4aca5eb0d00b2d8f3313b2d218318",
+      "freshHash": "sha256:cb9273655cb2bc94b942b19e06489d5920d4aca5eb0d00b2d8f3313b2d218318",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:14eaeac9bece9f65e49221a03ca7909d7e12a86fc3bd742e21cc9c6c75592e79",
+      "freshHash": "sha256:9b0437cfaebf6f3ec02463e72105b29ed712e13215ac0451da0a1f8d7ecf3005",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    }
+  }
 }

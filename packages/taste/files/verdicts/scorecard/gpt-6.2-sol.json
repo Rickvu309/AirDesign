@@ -219,10 +219,6 @@
         "answer": "yes",
         "evidence": "Initiative and criterion headers locate each mark."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The marks are circles without bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light slate and white are clear on deep navy."
@@ -230,10 +226,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "The key interprets the repeated filled sectors."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "The circle marks are not a stack."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -334,10 +326,6 @@
       "scorecard-item-order": {
         "answer": "yes",
         "evidence": "Value is ordered full, three-quarters, then half."
-      },
-      "scorecard-shading-not-the-message": {
-        "answer": "n/a",
-        "evidence": "The table has one pale background."
       },
       "scorecard-rating-key": {
         "answer": "yes",
@@ -1070,6 +1058,57 @@
           "rule": "scorecard-grouped-items",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:41df5601d6b53c51e26b985e29fe31632e568a32b364e9ffd3eb81e79b500699",
+      "checklist": "sha256:baea1ef035363bc39fa9644b78cbfbdb75391c9a5aee459ae2eb8a7e3c44d0e5",
+      "images": {
+        "clinical": "sha256:f426efe69ab1893d754835af5406364dd15cdddefa446b54e486c30bb7b5438e",
+        "consulting": "sha256:bb1031165f86a5c889d839ede18f886f601e28ddffe18fcbefb08726442cdeec",
+        "editorial": "sha256:ad4cc63a1d184356b3a8475e6c4ae3eff818dcc3aa0b160156fe2fc3951a000f",
+        "midnight": "sha256:a1e8bbcc200819c1542a959aac28a702e8e76ab23cc8c0412d7351b753fce94d",
+        "neutral": "sha256:7512d65a4936b6eb58de3f2b87eb09c868a0a99929bfd8d6ecb4ec9e71e877aa",
+        "technical": "sha256:9a22ca5cb252aaf962d44033155e556287362272c3c7ef55c3d8477fe107b7a2"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "technical": {
+          "scorecard-shading-not-the-message": {
+            "answer": "n/a",
+            "evidence": "The table has one pale background."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The marks are circles without bars."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "The circle marks are not a stack."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "technical",
+          "rule": "scorecard-shading-not-the-message",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

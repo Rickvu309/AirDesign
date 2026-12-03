@@ -151,10 +151,6 @@
         "answer": "yes",
         "evidence": "Rank digits, city names and sales values are horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The longest visible city names fit unshortened on one line."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Paris and Copenhagen right-align with the rest of the names."
@@ -249,18 +245,6 @@
         "answer": "yes",
         "evidence": "Dark names on cream and dark digits on the pale badges are distinct."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The bars sit under an editorial city-sales headline without IBCS framing."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "This plot contains no vertical columns."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "This is a city ranking with no negative labels or IBCS scenario."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Endpoint numbers are dark against the cream slide."
@@ -330,10 +314,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "White city labels and endpoint values read horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All ten city names fit on one line without abbreviations."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
@@ -425,10 +405,6 @@
         "answer": "yes",
         "evidence": "City, rank and value labels have horizontal baselines."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Even Copenhagen and Stockholm fit as whole single-line names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The row labels share a right edge just before the bars."
@@ -436,14 +412,6 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "Names are dark on white, with dark ranks on pale badges and a white first rank on blue."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "There are horizontal bars only."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The general-audience chart prints positive sales only."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -515,10 +483,6 @@
         "answer": "yes",
         "evidence": "Every displayed category and number reads horizontally."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The categories are short names and all fit without truncation."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The ends of the names align at the same margin before the common bar start."
@@ -526,10 +490,6 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark city names and rank digits stand out against their light fields, with white on the dark first disc."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The exhibit contains no labelled variance marks."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -1035,6 +995,133 @@
           "rule": "value-label-exterior-bar",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:64e39a6d7bb26011b2ea01a6b32a341a1ceb5becbac8b9921f9ef5235bceb05a",
+      "checklist": "sha256:7005e33b195549f056360f664194fb7442efd38a93914b40f2a95432955114a7",
+      "images": {
+        "clinical": "sha256:96f1151282a9684994010eea08ee8726cc6d9b733dd1b2f3e297525cc17fe7d8",
+        "consulting": "sha256:8e1f5acf236aa840f2581a44621ffa66f16dc6081f4735246a2353c0afaa2ec6",
+        "editorial": "sha256:cd0cdb45f177df66c6f21989cdb901e4ff9cbb843dfc3d554e3c709acec2c0e2",
+        "midnight": "sha256:cdcbf7d82f73ff13f2e5b06e6aee69a4a25c43d1dd9c661a500442d7d5bcd0c7",
+        "neutral": "sha256:042efed44232e3b7a7abf7eda241eef8bceb92a998f4bda0b8af28252ace4938",
+        "technical": "sha256:7e4019b927fbc862f5a627e05ebf247bbf8c3d599d0c4008f6380e2965e40573"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The longest visible city names fit unshortened on one line."
+          }
+        },
+        "midnight": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All ten city names fit on one line without abbreviations."
+          }
+        },
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Even Copenhagen and Stockholm fit as whole single-line names."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "There are horizontal bars only."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The general-audience chart prints positive sales only."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The categories are short names and all fit without truncation."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The exhibit contains no labelled variance marks."
+          }
+        },
+        "editorial": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The bars sit under an editorial city-sales headline without IBCS framing."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "This plot contains no vertical columns."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "This is a city ranking with no negative labels or IBCS scenario."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

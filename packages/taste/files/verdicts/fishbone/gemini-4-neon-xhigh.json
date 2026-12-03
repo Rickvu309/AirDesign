@@ -23,6 +23,10 @@
       "list-item-icon-consistency": {
         "answer": "n/a",
         "evidence": "No icons on list items: the four fishbone cause branches (People, Process, Systems, Carriers) list two causes each with plain round bullet dots."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The four bone labels (People, Process, Systems, Carriers) and cause bullets ('Manual checks on large orders', 'Four-hour lag in stock counts', 'Missed collection slots') use plain-language terms consistent with the head box ('Why did 18% of online orders ship late in Q3?') and 'Possible causes, untested' note."
       }
     },
     "midnight": {

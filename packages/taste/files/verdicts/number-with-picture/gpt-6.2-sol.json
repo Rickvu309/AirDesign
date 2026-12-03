@@ -1,0 +1,21 @@
+{
+  "block": "number-with-picture",
+  "definition": "sha256:d7ce73400434782a665ca3f1c69682505fc1579532c0aaea77b2cbe85c9cb5d4",
+  "checklist": "sha256:dbea0447d20efd283726fc0d193738a628f200f59dc6a51dbaaec399d2211005",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:abd0455582ebf2a02ecd4d1ebfdf4f98183334ea8ffa1f775098d68690621640"
+  },
+  "answers": {
+    "clinical": {
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "There are no separate exhibit labels to compare with the prose. The photograph of a yellow straddle carrier sits beside a large 62% and a single sentence about boxes moved in the Antwerp yard."
+      }
+    }
+  }
+}

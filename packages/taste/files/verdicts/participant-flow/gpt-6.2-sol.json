@@ -41,10 +41,6 @@
         "answer": "yes",
         "evidence": "Text reminders and Usual care in the subtitle match the allocation names."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The diagram uses flow boxes without value bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels stand on white, pale gray and light blue."
@@ -94,10 +90,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The group names repeat the comparison in the subtitle."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The diagram contains no horizontal value bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -1027,6 +1019,47 @@
           "rule": "label-bar-category-alignment",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:bddf02afda7166ce9035301b69142e899af5dd0b11cc67445956136996a93f56",
+      "checklist": "sha256:a312ceadd15b455f4e5c999ce37ebddd385c1c1eabf6d795b6219b701b1f4ca8",
+      "images": {
+        "clinical": "sha256:007e1104760bf87da34fa7b0d37e574380fb6e136e1b2764d24515ff3a78a701",
+        "consulting": "sha256:273da8f834471cd5e0691483cd801f098096a0f1c898bfeabd6cb07c1d320212",
+        "editorial": "sha256:1d3df78f458e97adfa36477b0c5915dab73866f49106fa99d9c8a420b1c81583",
+        "midnight": "sha256:cba0750c485088e301734847d74ce91d75010003d37aca36e6cdee90e404b78e",
+        "neutral": "sha256:2b6cc2dd75f09a6a77f230ecce7ef24ae1ceb44e0a8bd9459a8e2542f6f34fd4",
+        "technical": "sha256:fecdbe950612c23bfa628bf9fc3ff5950c1ccfa8f4c04b33cfc6ab2381e52646"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The diagram uses flow boxes without value bars."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The diagram contains no horizontal value bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

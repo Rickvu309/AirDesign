@@ -126,10 +126,6 @@
         "answer": "yes",
         "evidence": "Named measures align under their specific values."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The slide shows numeric tiles without bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The dark metric names and brown comparison text sit on cream."
@@ -167,10 +163,6 @@
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Nordics quarterly revenue clearly identifies $18M in the center tile."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The metrics are digits with no graphical bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -251,10 +243,6 @@
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "41%, $18M and 92% have directly paired metric labels."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The rules above each value are dividers."
       },
       "label-contrast": {
         "answer": "yes",
@@ -435,6 +423,59 @@
           "rule": "label-bar-category-alignment",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:9c2c27a20cd52b06cdd20021e6e8ece8d1b2aaae309982d8b4f3595ea94f6e14",
+      "checklist": "sha256:9e6938a23d51612289c3f55dcc992aa9c6735b8effdfc4e628c222eec29d97d5",
+      "images": {
+        "clinical": "sha256:efea5d5dd8923b91936e080015cd9970a5162face0b1cf0a4c2e6b0f6d91eb65",
+        "consulting": "sha256:28a3155c9cbd67564a29f78b6beae6c63e07023aca01e477e40477a0af045cc1",
+        "editorial": "sha256:c3fbc8493bd8bd4e282550719b85c74eba0293dbcd3da3c27827ef33324ffcaa",
+        "midnight": "sha256:aa5dedd65c2d2c78f4bf754f9605ffb33ef155ab0e672c7ee3c18a561dca250b",
+        "neutral": "sha256:dac3a9bd10585ee4e0745e889e4bc9c70d9e13e9c682709960cc7c7c528ab9c5",
+        "technical": "sha256:f8fb4a47701fda880228b17c45ba931b32a47300bd0beae86be1ab7b9af0eb4b"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The slide shows numeric tiles without bars."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The metrics are digits with no graphical bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The rules above each value are dividers."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

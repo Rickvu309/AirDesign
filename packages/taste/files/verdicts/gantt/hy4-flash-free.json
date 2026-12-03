@@ -45,10 +45,6 @@
         "answer": "yes",
         "evidence": "Task names sit immediately left of their own bars, the dates sit beside the two diamonds, and the headings name the two groups."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The slide shows only the task, group, month and date labels, so there is no accompanying exhibit wording for a label to contradict."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "All task names end at the same right edge just before the bars, above and below the separating rule."
@@ -232,10 +228,6 @@
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Names sit next to the bars they label, group headings label the sections, and dates sit at the diamonds."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The slide carries no other exhibit wording, so labels cannot clash with a different term for the same thing."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
@@ -540,6 +532,47 @@
           "rule": "label-plain-terms",
           "reasons": ["absence-evidence"],
           "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:0d2458c575f4e611e9112d8a170e52696f294ee155e6ef98a8d67426e26cc8e8",
+      "checklist": "sha256:52593acabbcdfdec703babe4f3d6e9d5ab616c4552d87fc3b0a195a40d5d5e14",
+      "images": {
+        "clinical": "sha256:05122cee40159a0d798ce1c0252a74a3dac401e0b861bff079cdb5402fb48030",
+        "consulting": "sha256:259e36d0089d36f0110b759f9dd2195ad8ee52ef92dfa8fa25a83ee830ddc696",
+        "editorial": "sha256:f9923bf7517cad255ba7744c3345187ae1a506e227f56407f29876ff316b3ffd",
+        "midnight": "sha256:ff53bc68cd3e9662339fc9f3c7ae0896610a601efcc3720602eaa381c08c415b",
+        "neutral": "sha256:68504c3b25297703029f8696fe17b6de04e6c8827177bb3e908a3dd0e9ba4049",
+        "technical": "sha256:f7d235d849ea0528d33d5f7bec2a9d03463e4766e9af1cb468146113a36db815"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The slide shows only the task, group, month and date labels, so there is no accompanying exhibit wording for a label to contradict."
+          }
+        },
+        "neutral": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The slide carries no other exhibit wording, so labels cannot clash with a different term for the same thing."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

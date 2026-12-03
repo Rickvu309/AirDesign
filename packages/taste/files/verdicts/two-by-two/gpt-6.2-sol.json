@@ -53,10 +53,6 @@
         "answer": "yes",
         "evidence": "The large near-black investment headline sits on an almost white background."
       },
-      "axis-round-ticks": {
-        "answer": "n/a",
-        "evidence": "The axis arrows have no numerical scale or ticks."
-      },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "Both axis names are dark blue-gray on the nearly white slide background."
@@ -81,17 +77,17 @@
         "answer": "yes",
         "evidence": "The four light gray quadrants share one L-shaped axis frame, with a single Market growth arrow and one share arrow along the bottom."
       },
-      "axis-time-direction": {
-        "answer": "no",
-        "evidence": "The right-pointing arrow is Our share today and the upward arrow is Market growth. The slide has no time axis."
-      },
-      "axis-horizontal": {
-        "answer": "no",
-        "evidence": "Market growth and Our share today are set horizontally at the two arrow ends, but the pale gray matrix has no tick labels."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "One slim white vertical gap and one slim horizontal gap divide four pale gray cells, with the blue border confined to Invest."
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "There is no time axis. The arrow beneath the Harvest quadrant measures Our share today, and the vertical arrow names Market growth."
+      },
+      "axis-horizontal": {
+        "answer": "n/a",
+        "evidence": "There are no tick labels. The two arrow captions sit at the tips, while Nordics and Benelux are stacked inside the blue-outlined Invest box."
       }
     },
     "consulting": {
@@ -155,17 +151,17 @@
         "answer": "yes",
         "evidence": "Each of the four gray cells has a serif action heading and at least one market beneath it, including Baltics under Exit."
       },
-      "axis-time-direction": {
-        "answer": "no",
-        "evidence": "The gray horizontal arrow below the serif Harvest quadrant measures current share. Neither arrow tracks changes over time."
-      },
-      "axis-horizontal": {
-        "answer": "no",
-        "evidence": "The only text outside the gray grid under the title names the axes. The arrows carry no ticks or tick labels."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Narrow white gutters separate the equally sized blocks headed Partner, Invest, Exit and Harvest, with no blank blocks between them."
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "There is no time axis. Poland in Partner and the Nordics in Invest sit across the top row at different positions on the same Our share today dimension."
+      },
+      "axis-horizontal": {
+        "answer": "n/a",
+        "evidence": "There are no tick labels. The gray baseline runs unmarked beneath the serif Exit and Harvest quadrants and ends at the Our share today caption."
       }
     },
     "editorial": {
@@ -205,10 +201,6 @@
         "answer": "yes",
         "evidence": "The headline is large and nearly black on the warm off-white slide."
       },
-      "axis-round-ticks": {
-        "answer": "n/a",
-        "evidence": "The two directional arrows show no labelled numeric increments."
-      },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "The two brown-gray axis names appear directly on the lighter cream slide background."
@@ -233,17 +225,17 @@
         "answer": "yes",
         "evidence": "The beige cells share the same brown axis frame along their left and bottom edges, with no independent axes drawn inside them."
       },
-      "axis-time-direction": {
-        "answer": "no",
-        "evidence": "The bottom brown arrow is labeled Our share today and the left arrow names market growth. The cream matrix shows no progression through time."
-      },
-      "axis-horizontal": {
-        "answer": "no",
-        "evidence": "The two horizontal brown captions label whole axes around the beige grid. There are no tick labels along either arrow."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "A fine cream cross separates four beige rectangles, with the rust outline following the perimeter of the upper-right rectangle."
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "There is no time axis. The cream matrix places Baltics in Exit and Germany in Harvest along the arrow captioned Our share today, a single snapshot of share."
+      },
+      "axis-horizontal": {
+        "answer": "n/a",
+        "evidence": "There are no tick labels. The brown vertical arrow beside the cream Partner and Exit panels carries only the Market growth title above its arrowhead."
       }
     },
     "midnight": {
@@ -283,10 +275,6 @@
         "answer": "yes",
         "evidence": "The large almost-white headline is on the very dark navy slide canvas."
       },
-      "axis-round-ticks": {
-        "answer": "n/a",
-        "evidence": "The pale axis arrows have no numeric ticks or labelled increments."
-      },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "The lighter blue-gray names Market growth and Our share today sit against the nearly black navy canvas."
@@ -311,17 +299,17 @@
         "answer": "yes",
         "evidence": "A shared light gray pair of arrows surrounds the slate grid, and the highlighted quadrant is drawn against that same frame."
       },
-      "axis-time-direction": {
-        "answer": "no",
-        "evidence": "Under the dark Harvest box, the light gray rightward arrow is Our share today. Neither axis shows dates or elapsed time."
-      },
-      "axis-horizontal": {
-        "answer": "no",
-        "evidence": "The dark slide has horizontal slate axis captions, but no labeled ticks along the light gray shafts."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "A dark cross-shaped gutter divides the four slate panels, and the light-blue frame traces just the upper-right panel."
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "There is no time axis. The pale arrow pointing up from Exit toward Partner is Market growth, and the rightward arrow across the navy matrix is Our share today."
+      },
+      "axis-horizontal": {
+        "answer": "n/a",
+        "evidence": "There are no tick labels. The pale axes have uninterrupted shafts, and the Poland label is inside the navy Partner tile."
       }
     },
     "neutral": {
@@ -385,17 +373,17 @@
         "answer": "yes",
         "evidence": "All four light gray rectangles contain market names, including Poland in the upper-left cell and Baltics directly below."
       },
-      "axis-time-direction": {
-        "answer": "no",
-        "evidence": "The horizontal shaft under the light gray cells points along a current-share criterion, and no axis represents time."
-      },
-      "axis-horizontal": {
-        "answer": "no",
-        "evidence": "The upright text above the left arrow and below the right arrow gives axis names only. The gray shafts have no tick labels."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "The narrow white row and column gaps create the cross between the four populated light gray quadrants."
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "There is no time axis. The outlined Invest card is directly above Germany's Harvest card at the same horizontal position on Our share today."
+      },
+      "axis-horizontal": {
+        "answer": "n/a",
+        "evidence": "There are no tick labels. Even where the gap between the two columns meets the lower axis, the thin gray arrow has no marks or values."
       }
     },
     "technical": {
@@ -463,17 +451,17 @@
         "answer": "yes",
         "evidence": "The blue-gray quadrants use a common navy axis pair, with the Our share today arrow extending beneath both Exit and Harvest."
       },
-      "axis-time-direction": {
-        "answer": "no",
-        "evidence": "The navy x-axis says Our share today and the y-axis says Market growth. The diagram supplies no time axis."
-      },
-      "axis-horizontal": {
-        "answer": "no",
-        "evidence": "The unrotated captions sit at the navy arrowheads, and the axes display no tick labels."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "The light blue-gray background shows through a small cross between the four slightly darker cells, with no additional spacer cells."
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "There is no time axis. The blue-gray quadrant layout compares Market growth against Our share today, with Germany in the lower right and the Nordics directly above it."
+      },
+      "axis-horizontal": {
+        "answer": "n/a",
+        "evidence": "There are no tick labels. The upward arrow beside Poland and Baltics has a single Market growth caption at the top and no values at either row height."
       }
     }
   },
@@ -1173,6 +1161,134 @@
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
         }
       ]
+    },
+    {
+      "definition": "sha256:a83b044d87c484cb1f4841d27f51c689fc3c5d35b02e1124e7051f3b6701d138",
+      "checklist": "sha256:ce475063078737906538079107f2c6d5949855e374f169ff506a264b02cfa497",
+      "images": {
+        "clinical": "sha256:9ee6c4221fc6db8d9882fc8104d5d001f9bf8a9da931ccde59f358341c81bc00",
+        "consulting": "sha256:c05c21ec0b1674e07d75517348428a522e3aa064a04e72cd03323a0345f349e1",
+        "editorial": "sha256:0ed5fc2429da03ebe109142e8832e5d7f2de77607189439656a80e2c571c5909",
+        "midnight": "sha256:08d2e771b071a468a4ff21625a49f09134bd8263629473d178122d25979ea5da",
+        "neutral": "sha256:8cb98d6ca642aad1908a1e17d74b187a22f18e5de3877f054153bd69aa054811",
+        "technical": "sha256:7d6d31a094796b7570243db5e2627b1db5ed135b2a89d0303a1923c440a21a37"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "axis-round-ticks": {
+            "answer": "n/a",
+            "evidence": "The axis arrows have no numerical scale or ticks."
+          }
+        },
+        "editorial": {
+          "axis-round-ticks": {
+            "answer": "n/a",
+            "evidence": "The two directional arrows show no labelled numeric increments."
+          }
+        },
+        "midnight": {
+          "axis-round-ticks": {
+            "answer": "n/a",
+            "evidence": "The pale axis arrows have no numeric ticks or labelled increments."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "axis-round-ticks",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "axis-round-ticks",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "axis-round-ticks",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:a83b044d87c484cb1f4841d27f51c689fc3c5d35b02e1124e7051f3b6701d138",
+      "checklist": "sha256:ce475063078737906538079107f2c6d5949855e374f169ff506a264b02cfa497",
+      "images": {
+        "clinical": "sha256:9ee6c4221fc6db8d9882fc8104d5d001f9bf8a9da931ccde59f358341c81bc00",
+        "consulting": "sha256:c05c21ec0b1674e07d75517348428a522e3aa064a04e72cd03323a0345f349e1",
+        "editorial": "sha256:0ed5fc2429da03ebe109142e8832e5d7f2de77607189439656a80e2c571c5909",
+        "midnight": "sha256:08d2e771b071a468a4ff21625a49f09134bd8263629473d178122d25979ea5da",
+        "neutral": "sha256:8cb98d6ca642aad1908a1e17d74b187a22f18e5de3877f054153bd69aa054811",
+        "technical": "sha256:7d6d31a094796b7570243db5e2627b1db5ed135b2a89d0303a1923c440a21a37"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "axis-time-direction": {
+            "answer": "no",
+            "evidence": "The right-pointing arrow is Our share today and the upward arrow is Market growth. The slide has no time axis."
+          },
+          "axis-horizontal": {
+            "answer": "no",
+            "evidence": "Market growth and Our share today are set horizontally at the two arrow ends, but the pale gray matrix has no tick labels."
+          }
+        },
+        "consulting": {
+          "axis-time-direction": {
+            "answer": "no",
+            "evidence": "The gray horizontal arrow below the serif Harvest quadrant measures current share. Neither arrow tracks changes over time."
+          },
+          "axis-horizontal": {
+            "answer": "no",
+            "evidence": "The only text outside the gray grid under the title names the axes. The arrows carry no ticks or tick labels."
+          }
+        },
+        "editorial": {
+          "axis-time-direction": {
+            "answer": "no",
+            "evidence": "The bottom brown arrow is labeled Our share today and the left arrow names market growth. The cream matrix shows no progression through time."
+          },
+          "axis-horizontal": {
+            "answer": "no",
+            "evidence": "The two horizontal brown captions label whole axes around the beige grid. There are no tick labels along either arrow."
+          }
+        },
+        "midnight": {
+          "axis-time-direction": {
+            "answer": "no",
+            "evidence": "Under the dark Harvest box, the light gray rightward arrow is Our share today. Neither axis shows dates or elapsed time."
+          },
+          "axis-horizontal": {
+            "answer": "no",
+            "evidence": "The dark slide has horizontal slate axis captions, but no labeled ticks along the light gray shafts."
+          }
+        },
+        "neutral": {
+          "axis-time-direction": {
+            "answer": "no",
+            "evidence": "The horizontal shaft under the light gray cells points along a current-share criterion, and no axis represents time."
+          },
+          "axis-horizontal": {
+            "answer": "no",
+            "evidence": "The upright text above the left arrow and below the right arrow gives axis names only. The gray shafts have no tick labels."
+          }
+        },
+        "technical": {
+          "axis-time-direction": {
+            "answer": "no",
+            "evidence": "The navy x-axis says Our share today and the y-axis says Market growth. The diagram supplies no time axis."
+          },
+          "axis-horizontal": {
+            "answer": "no",
+            "evidence": "The unrotated captions sit at the navy arrowheads, and the axes display no tick labels."
+          }
+        }
+      }
     }
   ],
   "imageDiffs": {

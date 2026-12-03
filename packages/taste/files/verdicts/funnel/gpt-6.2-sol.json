@@ -1,0 +1,56 @@
+{
+  "block": "funnel",
+  "definition": "sha256:6cd6eade122b906502c3fd55d91ef42591c6c84ee3193a447704225dd17a9361",
+  "checklist": "sha256:4a7bfd6bda48f8d0b6423c554f83b26f677d76c8a9840aa72132bacb5bb208cd",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:cc0a71a0813edd9b868ab900d49d2164466a0c9b9d0bbd3ee000d037daf90d2b",
+    "consulting": "sha256:07afaf5d25121aeb9f4f0353b989f38731fa5532ad3079ed208c39edb1f97f86",
+    "editorial": "sha256:2cf888c9c86b6c87698565cab985271bea63b39b7e442b63de384d4fa83ff7a2",
+    "midnight": "sha256:a068ecbcf0009fbad6053d800389683f03848b049503c3d5d51caf2c2d9e6fe4",
+    "neutral": "sha256:3d93f562e569d985c31a2eb936753ddfad42807d22cd4a579240c15fe420354d",
+    "technical": "sha256:2cf1264af1e81d230cc5572a8f71278cb60f38ecd7ba6aece89480421762f03a"
+  },
+  "answers": {
+    "clinical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no category labels beside horizontal bars. The left-hand Leads label names the broad funnel mouth with 12,400 centered between its sloping sides."
+      }
+    },
+    "consulting": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels sit beside horizontal bars. Qualified leads names the second trapezoid of a centered funnel, with the 8,680 loss called out to the right of the seam above it."
+      }
+    },
+    "editorial": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The categories do not label horizontal bars. Proposals sent sits left of the rust-colored 890 funnel tier, whose sides converge toward the 214 neck."
+      }
+    },
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no labels for horizontal bars. Deals won labels the terminal neck of a funnel, with 214 in dark type and a narrow navy seam separating it from the tier above."
+      }
+    },
+    "neutral": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The categories name funnel tiers rather than horizontal bars. The 3,720 and 890 figures stack on the same centerline, with the 2,830 budget-loss note off to their right."
+      }
+    },
+    "technical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels accompany horizontal bars. The 890 tier narrows to the width of the 214 funnel outlet, and the price-or-timing loss note sits outside that join."
+      }
+    }
+  }
+}

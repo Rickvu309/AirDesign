@@ -8,13 +8,34 @@
   },
   "date": "2026-12-03",
   "images": {
-    "editorial": "sha256:65eead932ae417cdc928155da2d27346f9038291d2bcdeee6bc86db94432b2c8"
+    "editorial": "sha256:65eead932ae417cdc928155da2d27346f9038291d2bcdeee6bc86db94432b2c8",
+    "consulting": "sha256:20bddccbd909d60e8e8efd4ead5bbd4088b0cdc40bf1595d34ec60bc747450af",
+    "neutral": "sha256:1f28e3b0ae2b7825f62d4ab0cb5968e97d15b32490558e85fccb82c42ac3c4c1",
+    "technical": "sha256:7cef1ef87f545ae947444b097a46734a2d68c48552a853be07941f058df08d6d"
   },
   "answers": {
+    "consulting": {
+      "fm-feature-groups": {
+        "answer": "n/a",
+        "evidence": "Only eight features are shown, not more than ten: the matrix evaluates Ledger, Atlas, Beacon, Corvus, and Meridian across Offline editing, Single sign-on, Audit trail, Version history, Custom roles, Data residency in the EU, Live co-editing, and Public API."
+      }
+    },
     "editorial": {
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No category labels beside horizontal bars: eight left-aligned feature rows paired with terracotta Harvey balls and dashes across five product columns."
+      }
+    },
+    "neutral": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: eight feature rows (Offline editing down to Public API) align with filled, half-filled, and open circle symbols plus one dash across five vendor columns led by a shaded Ledger column."
+      }
+    },
+    "technical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Absent horizontal bars: this block is a five-vendor dot matrix (Ledger through Meridian) using Has/Partly/Lacks circle marks and an em-dash for Corvus's unknown EU data residency rather than bars."
       }
     }
   }

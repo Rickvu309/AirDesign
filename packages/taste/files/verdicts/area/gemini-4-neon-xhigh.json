@@ -1,0 +1,21 @@
+{
+  "block": "area",
+  "definition": "sha256:4ea471f3c4769f53b83381093d8c42a7bd29943bbf4ed73883479b1900d01194",
+  "checklist": "sha256:81feb858b1e85f9e029df7ca998812f1b226cd62d727ac34ee8005bce557c08a",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "consulting": "sha256:a8c7384593f082e48f9fde8dcc47fd6c3deb87a48dd13b24db92841489d46dbf"
+  },
+  "answers": {
+    "consulting": {
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Headline, direct right-edge series labels (Phone, Stores, bold Online), y-axis values 0–15, x-axis years 2016–2025, subtitle, and source note all sit directly on the white slide background in dark charcoal or near-black ink well above 4.5:1."
+      }
+    }
+  }
+}

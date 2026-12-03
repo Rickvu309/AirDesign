@@ -1,0 +1,21 @@
+{
+  "block": "forest-plot",
+  "definition": "sha256:13185e416f3a06e8509372e220127880186802f4057c8dbb79616f840188be13",
+  "checklist": "sha256:27a37521bd2f519e3d8d043b3d5e97d965a47017ba6fae5a9f759119a607390b",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "neutral": "sha256:a5f53ef74e6f52d6440c80455bc277cd9e19003719d015c2d3cfba2e9bc29fb9"
+  },
+  "answers": {
+    "neutral": {
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "All exhibit labels are spelled out in full plain words — 'Study', 'Hazard ratio', 'Aspen · 2021' through 'Spruce · 2025', 'Pooled estimate', 'Favours treatment', 'Favours control', and '95% confidence intervals' in the note — with no ad-hoc abbreviation invented to fit the layout."
+      }
+    }
+  }
+}

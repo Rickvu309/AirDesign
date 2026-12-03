@@ -8,14 +8,28 @@
   },
   "date": "2026-12-03",
   "images": {
+    "clinical": "sha256:21a9470d7b0a16ff5b07d3699ce2b1e4878274b750109450357b526196158cb8",
     "editorial": "sha256:9278dd5ea7bdaa767a12a11fefdd25623ad96d5ce09a0e0cdbdf8cda517594a9",
-    "clinical": "sha256:21a9470d7b0a16ff5b07d3699ce2b1e4878274b750109450357b526196158cb8"
+    "midnight": "sha256:a2fa40b8382446a9c19bd99446e882fcc131cbcaff7c08f5caf7ca826373e7e3",
+    "technical": "sha256:af47f6acde10ec8ac9222c2ee9c8f5da9b3928629ae48f94f17c2370ccd0fb48",
+    "consulting": "sha256:e78e73f0ad92daefaaadb47552f1b71f4fad56a48dc9504effab5581e2e3e129",
+    "neutral": "sha256:44d60dbba718764bcc846c19095087ad8f3d1198dcbb0c2048f7f0f6605c4dea"
   },
   "answers": {
     "clinical": {
       "strip-icons-labelled": {
         "answer": "n/a",
         "evidence": "No icons: pure white clinical strip displays three bold dark sans-serif numbers ($96M, 1.9M, 4.6) over plain text labels and blue-gray source captions under light rules."
+      }
+    },
+    "consulting": {
+      "strip-icons-labelled": {
+        "answer": "n/a",
+        "evidence": "No icons: each of the three KPI slots consists solely of a dark-navy serif figure ($96M, 1.9M, 4.6), a one-line sans description (Online sales in FY26, Loyalty members in the Nordics, Average delivery rating out of 5), and a source citation."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the white slide arranges three serif display figures ($96M, 1.9M, 4.6) side by side under thin grey rules with left-aligned captions underneath and no bar plot."
       }
     },
     "editorial": {
@@ -26,6 +40,28 @@
       "strip-icons-labelled": {
         "answer": "n/a",
         "evidence": "No icons: each stat pairs a large dark serif figure with a plain text label (Online sales in FY26, Loyalty members in the Nordics, Average delivery rating out of 5) and source line."
+      }
+    },
+    "midnight": {
+      "strip-icons-one-set": {
+        "answer": "n/a",
+        "evidence": "No icons: the midnight stat strip displays three purely typographic KPI columns ($96M, 1.9M, 4.6) in large white sans numerals beneath hairline top dividers, with plain text descriptions and source lines."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the layout is a three-column row of big headline figures ($96M online sales, 1.9M Nordic loyalty members, 4.6 delivery rating) stacked above their labels and sources, with no bars."
+      }
+    },
+    "neutral": {
+      "strip-icons-labelled": {
+        "answer": "n/a",
+        "evidence": "No icons: the white stat strip presents unadorned black sans-serif figures ($96M, 1.9M, 4.6) capped by horizontal hairlines above plain metric captions and small grey source text (Q4 2026, December 2026, Nov 2026 n=1,240)."
+      }
+    },
+    "technical": {
+      "strip-icons-one-set": {
+        "answer": "n/a",
+        "evidence": "No icons: on the cool light-slate canvas, three dark-slate metric blocks pair heavy numerals ($96M, 1.9M, 4.6) directly with text labels and provenance notes (Finance close pack, CRM extract, Delivery survey) without any pictograms or graphic symbols."
       }
     }
   }

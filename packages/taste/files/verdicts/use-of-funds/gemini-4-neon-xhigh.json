@@ -24,36 +24,84 @@
       "list-item-unordered": {
         "answer": "n/a",
         "evidence": "No unordered list where sequence and priority are immaterial: the four white-background budget rows rank spend strictly from largest share to smallest ('Install two pilot plants' at USD 600,000 · 50% down to 'Buy spare pumps and filters' at USD 120,000 · 10%) and use dark numbered badges 1-4 to index the clockwise arcs of the donut above a ruled Total line."
+      },
+      "use-of-funds-scope": {
+        "answer": "n/a",
+        "evidence": "No minimum and maximum ask: allocates one fixed 'USD 1,200,000 / Seed raise' centered inside a four-arc donut chart (blue 50%, indigo 25%, plum 15%, teal 10%) paired with numbered rows 1–4 from 'Install two pilot plants' (USD 600,000) to 'Buy spare pumps and filters' (USD 120,000) summing to one USD 1,200,000 · 100% total."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle under the chart title: the header contains only the single bold sans-serif headline 'Pilot plants and water testing take 75% of the raise' immediately above the donut and first numbered row, while 'Seed raise' sits solely as the center total label under 'USD 1,200,000' inside the ring."
       }
     },
     "consulting": {
       "list-item-unordered": {
         "answer": "n/a",
         "evidence": "Not an unordered list: under the serif title highlighting that the top two uses take 75% of the raise, four right-hand allocation entries follow descending funding priority (50%, 25%, 15%, 10% totaling USD 1,200,000 · 100%) and rely on uniform dark-navy circles numbered 1-4 to map each line item to the royal-blue, slate-blue, charcoal, and teal donut arcs."
+      },
+      "use-of-funds-scope": {
+        "answer": "n/a",
+        "evidence": "No minimum and maximum ask or dual-raise range: under the serif headline 'Pilot plants and water testing take 75% of the raise', a single USD 1,200,000 Seed raise is divided once across royal-blue (50%), slate-navy (25%), charcoal (15%), and teal (10%) donut arcs with four dark-badged items reconciling to one total row."
       }
     },
     "editorial": {
       "list-item-unordered": {
         "answer": "n/a",
         "evidence": "Absent condition (no unordered list): on this warm cream slide, the four spending lines beneath the editorial serif heading form a ranked financial table ending in a horizontal divider and Total row, where solid dark discs labeled 1-4 serve as positional callouts tying each dollar allocation to the terracotta, plum, petrol-teal, and slate-indigo ring wedges clockwise."
+      },
+      "use-of-funds-scope": {
+        "answer": "n/a",
+        "evidence": "No minimum and maximum ask: on a warm cream canvas, the slide budgets a single USD 1,200,000 Seed raise across four items ('Install two pilot plants' 50%, 'Run independent water tests' 25%, 'Train field operators' 15%, 'Buy spare pumps and filters' 10%) in a rust, mauve, slate-teal, and denim ring without min/max scenarios."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key (no stacked bar, column, or area segments): shows a circular four-arc donut on cream with white numerals 1–4 inside the slices clockwise from noon, paired on the right with a monochrome black-badged 1–4 allocation table rather than a separate color legend for stacked segments."
       }
     },
     "midnight": {
       "list-item-unordered": {
         "answer": "n/a",
         "evidence": "No unordered bullet group appears on this dark-navy canvas: inverted white circles carrying dark digits 1-4 act as chart-lookup keys matching the dark numerals printed inside the periwinkle, lavender, coral, and cyan donut segments, ordered strictly by share magnitude from USD 600,000 (50%) down to USD 120,000 (10%) above the bold white Total row."
+      },
+      "use-of-funds-scope": {
+        "answer": "n/a",
+        "evidence": "No minimum and maximum ask: set on dark navy, the figure splits one USD 1,200,000 Seed raise (labeled in the ring center) into periwinkle 50%, lavender 25%, coral 15%, and cyan 10% donut slices alongside four white-badged funding lines that sum to a single bold 'Total USD 1,200,000 · 100%'."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle in the header: a lone white bold title line, 'Pilot plants and water testing take 75% of the raise', sits directly above the dark-navy donut graphic and its four numbered rows with no secondary explanatory subtitle beneath the headline."
       }
     },
     "neutral": {
       "list-item-unordered": {
         "answer": "n/a",
         "evidence": "No unordered list is present: paired with a crisp neo-grotesque headline on pure white, the four capital-use entries function as an ordered summary table (USD 600,000 down to USD 120,000 above a hairline rule and 100% Total) whose solid black medallions 1-4 establish one-to-one numeric correspondence with the cobalt, violet, crimson, and berry arcs starting at 12 o'clock."
+      },
+      "use-of-funds-scope": {
+        "answer": "n/a",
+        "evidence": "No minimum and maximum ask: this white-background graphic presents only one funding target—'USD 1,200,000' ('Seed raise') inside the donut hole—partitioned into USD 600,000, USD 300,000, USD 180,000, and USD 120,000 across cobalt, violet, crimson, and rose arcs with no separate minimum or maximum raise tier."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key because no stacked bars or stacked areas appear: displays a four-slice circular ring in cobalt, purple, red, and magenta with internal numerals 1–4 matched to a right-hand four-row budget list using uniform black circle badges rather than color-coded stack swatches."
       }
     },
     "technical": {
       "list-item-unordered": {
         "answer": "n/a",
         "evidence": "Condition absent (entries are ordered rather than unordered): this cool off-white slide arranges four right-aligned funding schedule rows by descending budget weight (50% pilot plants, 25% water tests, 15% operator training, 10% spare pumps and filters, then a ruled Total), using dark circular index numerals 1-4 solely to link each row to the matching deep-blue, brown, burgundy, and forest-green donut slices."
+      },
+      "use-of-funds-scope": {
+        "answer": "n/a",
+        "evidence": "No minimum and maximum ask: on a pale cool-slate surface, one USD 1,200,000 Seed raise is broken down into four fixed shares (50%, 25%, 15%, 10%) across steel-blue, saddle-brown, burgundy, and forest-green ring arcs and summed under a thin rule to a single 'Total USD 1,200,000 · 100%' line."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle accompanies the title: only the dark sans-serif headline 'Pilot plants and water testing take 75% of the raise' appears at the top of the block, directly followed by the donut ring ('USD 1,200,000 / Seed raise' inside) and the four numbered allocation rows without any header subtitle."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key (no stacked bar or column series exists): uses a circular four-segment donut (steel blue, brown, wine, and olive green, numbered 1–4 clockwise) next to a four-row breakdown whose uniform dark-slate circle badges mark list numbers 1–4 rather than legend swatches for a stack."
       }
     }
   }

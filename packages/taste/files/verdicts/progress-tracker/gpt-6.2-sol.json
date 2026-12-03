@@ -41,10 +41,6 @@
         "answer": "yes",
         "evidence": "In progress sits directly beneath Build and its numbered mark."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The line connects steps without bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels and slate statuses read on white, and the white 3 reads on blue."
@@ -125,10 +121,6 @@
         "answer": "yes",
         "evidence": "Not started aligns directly under Roll out."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are connecting lines without bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark names and brown-gray statuses contrast with cream and the white 3 stands out on rust."
@@ -204,10 +196,6 @@
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Status labels stack directly below the associated step names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The strokes connect marks without encoding bar values."
       },
       "label-contrast": {
         "answer": "yes",
@@ -565,6 +553,59 @@
           "rule": "label-bar-category-alignment",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:c9c587e6f112d32cc943e7d9b6711501accbe9ae80cd326848aaa14daa6b0bac",
+      "checklist": "sha256:c7872cf286206647702dbafb76c9272614747cd9be8d3241df937ad1da01646a",
+      "images": {
+        "clinical": "sha256:ece2b62b562532e91476973e9f1ac76a847aba20c9d94662aa01032b09876d4e",
+        "consulting": "sha256:610f2c52ba507026aa0b02f11df6139f76a3afaa893554504cac1ac37aed714d",
+        "editorial": "sha256:6f9ea7c7072f287cd9e993bc6ba6e9b7405cfc0d7dc2122890985c4b8cadceb3",
+        "midnight": "sha256:4ca1dfd101bed6a514ddde5f4484010bda852d0523fbccef8e574bc510d197a4",
+        "neutral": "sha256:b9766005da548d65e64ef84bf5f449be9b64516760120370f8ce41d60a6aa716",
+        "technical": "sha256:27383b97240b7e182c815059e1e0a548f9284ff620ff03ad040a5d308944cce4"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The line connects steps without bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are connecting lines without bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The strokes connect marks without encoding bar values."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

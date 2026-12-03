@@ -11,9 +11,17 @@
     "consulting": "sha256:e02c8926c1b839779a8cca3d682b95ff48ecb34834ba9a2309f6c76465c35d51",
     "editorial": "sha256:f35801782c4d5cb07074ca1a20875a79a80183a90fe6d4d620d13dbd9a9c8eee",
     "midnight": "sha256:64c67bd35b3414c02e4cdbb4fd31f5668baf98a09d0a831e280d9962959f95ac",
-    "technical": "sha256:e0694b537af3f4978c6237a537a487933900f39059d269a9d35383c31c3429ad"
+    "technical": "sha256:e0694b537af3f4978c6237a537a487933900f39059d269a9d35383c31c3429ad",
+    "neutral": "sha256:55507e5329c2a2bd4b3754aae014ad92b82914ef0fd0291c98502546138bcf43",
+    "clinical": "sha256:efba44adfe6a6f97fb3dc3a76c8c2518c0b8a9d963ecafcd89918dead28dec40"
   },
   "answers": {
+    "clinical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with side category labels: this process strip lays out steps 1 through 4 along a top connector line, pairing each circular step marker with a bold heading and one-line explanation such as '2% back on every purchase' and 'See it in the app the next day'."
+      }
+    },
     "consulting": {
       "how-it-works-icon-inside-its-step": {
         "answer": "n/a",
@@ -30,6 +38,16 @@
       "how-it-works-icon-inside-its-step": {
         "answer": "n/a",
         "evidence": "No step icons are present: high-contrast light circles holding digits 1, 2, 3 and 4 anchor the four cashback stages from 'Anywhere that takes Visa' to 'Sent to your bank on the 1st'."
+      }
+    },
+    "neutral": {
+      "how-it-works-icon-inside-its-step": {
+        "answer": "n/a",
+        "evidence": "No icons on the steps: the four cashback stages (Pay by card, Earn cashback, Watch it add up, Get paid monthly) use plain white numerals 1 to 4 inside circular badges linked by a top hairline rule rather than pictorial icons."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: four numbered circles connected by a thin horizontal line sit above four text columns describing how cashback works from 'Anywhere that takes Visa' through 'Sent to your bank on the 1st'."
       }
     },
     "technical": {

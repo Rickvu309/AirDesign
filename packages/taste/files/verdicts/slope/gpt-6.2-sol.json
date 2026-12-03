@@ -259,10 +259,6 @@
         "answer": "yes",
         "evidence": "The years and dot labels read horizontally."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Names identify lines without bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White and pale gray endpoint names and dates contrast with dark navy."
@@ -324,10 +320,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "App and Branch use the same names as in the headline."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The chart uses slope lines without bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -394,10 +386,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "Every channel, date and percent label reads horizontally."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Categories attach to dots without bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -1075,6 +1063,59 @@
           "rule": "label-bar-category-alignment",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:ea6af7bd4ce7e73fdec472759da706677db2259f178ecb12684ff837e481fa69",
+      "checklist": "sha256:48293352e3eb159dcbdbc3ce01eef91d6558916257aae5bafe1049603a532326",
+      "images": {
+        "clinical": "sha256:e88897ac2cd22e548bf16460ea85c0e679a207f896f40bcb470d1373e4956efd",
+        "consulting": "sha256:6a2b2cd07c648e8c04844b92ec7b45fceafbb029d1ce338a632503044b050511",
+        "editorial": "sha256:6b42b27c3f16c0f2dfc0fd4834ae54f6cc734805072645b94a741fc7c7d85977",
+        "midnight": "sha256:b7ca33835dc916c9689e5d5afe5160ae39dec6aa0e4577f8a4f8eff7837d04a6",
+        "neutral": "sha256:7df35d3906960468e3fc4358fc1e675f577cfc9ad89cd3bec3bbbc2e726bf837",
+        "technical": "sha256:f741da6a9288ae660a0ea6bd5c34a95c1532e78d0b225d6613232b99e8c92ebb"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Names identify lines without bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The chart uses slope lines without bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Categories attach to dots without bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

@@ -135,10 +135,6 @@
         "answer": "yes",
         "evidence": "Fenwick in the headline and Fenwick Payroll identify the same vendor."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The scoring uses circle symbols without bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels stand out against light gray."
@@ -146,10 +142,6 @@
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "Both groups contain concise noun phrases, including Two recovery regions."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "The supporting findings have no internal sequence."
       },
       "list-item-unordered": {
         "answer": "yes",
@@ -315,10 +307,6 @@
         "answer": "yes",
         "evidence": "Each finding is a noun phrase, including Two overtime discrepancies."
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "The evidence is unranked within each group."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "White dots mark all findings."
@@ -393,10 +381,6 @@
         "answer": "yes",
         "evidence": "The headline uses the Fenwick name displayed in the first card."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Ratings use circles with no bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black card labels contrast with light gray."
@@ -404,10 +388,6 @@
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "The individual findings are consistently noun phrases."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Findings have no sequence or priority within each list."
       },
       "list-item-unordered": {
         "answer": "yes",
@@ -482,10 +462,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Fenwick consistently names the preferred vendor in title and card."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The ratings use circle marks without bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -1216,6 +1192,91 @@
           "rule": "list-item-numbering",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:9b127fc70d8cfdeffd49a901b49ac14292fd31537e4134eca59f6d703e6ef916",
+      "checklist": "sha256:c8667eeb684d990fcfd5dc5cfdcd53aaa5fa1e25cdb1f69927083529eab5d268",
+      "images": {
+        "clinical": "sha256:e6b7c124dcefa5b8f8443ac516ab9f450e9eb3b12f195400c6bb2c75f798f6fa",
+        "consulting": "sha256:8b18fe8e524e302be8e6c3280de60c83e02c46ac4463f3f05367325aa574abfc",
+        "editorial": "sha256:b6f0bc7083a1bbdfc2822ae7c8f8d7aea1b42dd8cd92a232c1c9d184e0c132f6",
+        "midnight": "sha256:3bf639db7720be5e75bdde9666be368603bc5fa07878d48b50273a90da69f778",
+        "neutral": "sha256:344ec5d13195801034e264af3f7ec1fc6519787bd0e07b1dd788fb445b05c162",
+        "technical": "sha256:0ad3f044580bb2cda01a608db244f855d9ba286d23cb178266df3f5e11c8d3a4"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The scoring uses circle symbols without bars."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "The supporting findings have no internal sequence."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Ratings use circles with no bars."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Findings have no sequence or priority within each list."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The ratings use circle marks without bars."
+          }
+        },
+        "midnight": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "The evidence is unranked within each group."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

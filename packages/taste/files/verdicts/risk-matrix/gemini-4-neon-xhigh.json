@@ -8,13 +8,49 @@
   },
   "date": "2026-12-03",
   "images": {
-    "technical": "sha256:ba87cb2dbf30ab312edd568bf17fadd797938a18609adb2a08e29252bff038fc"
+    "technical": "sha256:ba87cb2dbf30ab312edd568bf17fadd797938a18609adb2a08e29252bff038fc",
+    "consulting": "sha256:c8ce09cbf9227b1841343f268c187630c448df364f4bb8dac269819b48bddd81",
+    "midnight": "sha256:4c5745ed641679a5e27421857cec7ab278c3ad25239b1c62ce481b44c2b1cee9",
+    "editorial": "sha256:ca6ad9fe1978fa1b9ea489988b6e66f2acf315c249a49be89653aa4d1f4e2cd1",
+    "clinical": "sha256:85fefae13d06be9945bc5f72f287eaca3646cfdfe74b1fe38e7d929673625e5b"
   },
   "answers": {
+    "clinical": {
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "Absent a stacked visual: the separate color key (Monitor <8, Review 8–14, Act ≥15) identifies three severity fill tiers across a 5×5 likelihood-by-impact grid locating Cold-store outage through Weather closure instead of stacked bar segments."
+      }
+    },
+    "consulting": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the five vertical impact labels (Catastrophic 5 down to Minor 1) sit left of a 5×5 square likelihood-by-impact matrix holding risk codes R1–R6 rather than beside horizontal bars."
+      }
+    },
+    "editorial": {
+      "axis-same-scale": {
+        "answer": "n/a",
+        "evidence": "No comparable panels: the slide shows a single 5×5 likelihood-by-impact risk matrix (placing R1–R6 across Impact 1–5 and Likelihood 1–5) paired with a text legend of risk names and priority tiers."
+      }
+    },
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Absent horizontal bars: the vertical labels Minor 1 through Catastrophic 5 index rows of a 5×5 two-dimensional risk heatmap (Likelihood 1–5 across the bottom) rather than horizontal bar lengths."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked chart or stacked segments: the 'Priority by likelihood × impact' key (Monitor <8, Review 8–14, Act ≥15) maps three severity fill tiers onto a 5×5 likelihood-by-impact matrix containing risks R1–R6, not stacked bars or areas."
+      }
+    },
     "technical": {
       "axis-round-ticks": {
         "answer": "n/a",
         "evidence": "No linear numeric scale: the 5×5 grocery supply risk heatmap plots R1–R6 inside discrete ordinal rating cells—Impact rows from 'Minor 1' to 'Catastrophic 5' and Likelihood columns 1 through 5 (1 lowest, 5 highest)—with no continuous numeric axes or tick marks."
+      },
+      "axis-same-scale": {
+        "answer": "n/a",
+        "evidence": "Absent comparable multi-panel charts: only one 5×5 supply-risk matrix is rendered on the canvas, plotting Cold-store outage (R1) through Weather closure (R6) beside a right-hand Risks and Priority key rather than side-by-side panels."
       }
     }
   }

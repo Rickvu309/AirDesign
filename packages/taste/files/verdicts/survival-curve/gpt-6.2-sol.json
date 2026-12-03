@@ -6,7 +6,15 @@
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:e1f0a544b9826954e272cbf6e1832d22fb77d638958d2e7dee7cc9d610dcbe8b",
+    "consulting": "sha256:9154050f9129c26d73fe377030d27adde898b00e964b9fc0f82c0927b6d17ca1",
+    "editorial": "sha256:ba67e659fff7b4b499bd74aa4e24e43f8ed2a0fd4d7f003ddf7ad27c8f3f5a58",
+    "midnight": "sha256:595c44e3c2fb478d4e97de16bb69ccdf91548ca5e5b18b5bfa8e62d8105f1831",
+    "neutral": "sha256:692e2cd5d88c020834a2b5a018950864e025a6d3d98e1eb544f1c2c7e4447ba4",
+    "technical": "sha256:1f9f3fa1d097418fa2d9b50fa4163638f824adc8503d19bb383b8227521c0423"
+  },
   "answers": {
     "clinical": {
       "survival-curve-steps": {
@@ -169,10 +177,6 @@
         "answer": "yes",
         "evidence": "The left scale runs from 100% at the top down to the 0% baseline."
       },
-      "survival-curve-uncertainty": {
-        "answer": "n/a",
-        "evidence": "The cream space around both step curves contains no uncertainty bands or bars."
-      },
       "survival-curve-group-identity": {
         "answer": "yes",
         "evidence": "The brown solid and dark dashed curves have endpoint names that repeat verbatim in the risk rows."
@@ -201,10 +205,6 @@
         "answer": "n/a",
         "evidence": "The categories belong to survival curves and a count table with no bars."
       },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No therapy or time label has been compressed into initials."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The dark labels and taupe percentage ticks stand out against the warm cream field."
@@ -232,6 +232,10 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "The source footer is dark taupe on the light cream field."
+      },
+      "survival-curve-uncertainty": {
+        "answer": "n/a",
+        "evidence": "There are no uncertainty bands or bars along either Kaplan–Meier curve. The chart shows a solid step for standard therapy and a dashed step for test therapy, with a footnote identifying the vertical ticks as censoring marks."
       }
     },
     "midnight": {
@@ -457,58 +461,6 @@
       }
     }
   },
-  "images": {
-    "clinical": "sha256:e1f0a544b9826954e272cbf6e1832d22fb77d638958d2e7dee7cc9d610dcbe8b",
-    "consulting": "sha256:9154050f9129c26d73fe377030d27adde898b00e964b9fc0f82c0927b6d17ca1",
-    "editorial": "sha256:ba67e659fff7b4b499bd74aa4e24e43f8ed2a0fd4d7f003ddf7ad27c8f3f5a58",
-    "midnight": "sha256:595c44e3c2fb478d4e97de16bb69ccdf91548ca5e5b18b5bfa8e62d8105f1831",
-    "neutral": "sha256:692e2cd5d88c020834a2b5a018950864e025a6d3d98e1eb544f1c2c7e4447ba4",
-    "technical": "sha256:1f9f3fa1d097418fa2d9b50fa4163638f824adc8503d19bb383b8227521c0423"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:e1f0a544b9826954e272cbf6e1832d22fb77d638958d2e7dee7cc9d610dcbe8b",
-      "freshHash": "sha256:e1f0a544b9826954e272cbf6e1832d22fb77d638958d2e7dee7cc9d610dcbe8b",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:9154050f9129c26d73fe377030d27adde898b00e964b9fc0f82c0927b6d17ca1",
-      "freshHash": "sha256:9154050f9129c26d73fe377030d27adde898b00e964b9fc0f82c0927b6d17ca1",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:ba67e659fff7b4b499bd74aa4e24e43f8ed2a0fd4d7f003ddf7ad27c8f3f5a58",
-      "freshHash": "sha256:ba67e659fff7b4b499bd74aa4e24e43f8ed2a0fd4d7f003ddf7ad27c8f3f5a58",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:595c44e3c2fb478d4e97de16bb69ccdf91548ca5e5b18b5bfa8e62d8105f1831",
-      "freshHash": "sha256:595c44e3c2fb478d4e97de16bb69ccdf91548ca5e5b18b5bfa8e62d8105f1831",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:692e2cd5d88c020834a2b5a018950864e025a6d3d98e1eb544f1c2c7e4447ba4",
-      "freshHash": "sha256:692e2cd5d88c020834a2b5a018950864e025a6d3d98e1eb544f1c2c7e4447ba4",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:1f9f3fa1d097418fa2d9b50fa4163638f824adc8503d19bb383b8227521c0423",
-      "freshHash": "sha256:1f9f3fa1d097418fa2d9b50fa4163638f824adc8503d19bb383b8227521c0423",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  },
   "history": [
     {
       "definition": "sha256:57c8c056d0f48fd12679a499fe820d740a0e8e4c9de79353231e41571d1128ea",
@@ -673,6 +625,100 @@
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
         }
       ]
+    },
+    {
+      "definition": "sha256:57c8c056d0f48fd12679a499fe820d740a0e8e4c9de79353231e41571d1128ea",
+      "checklist": "sha256:a2f94b902415946f4b7c289f2d99dd0ba9bd06a137201df7a8097d55abddba79",
+      "images": {
+        "clinical": "sha256:e1f0a544b9826954e272cbf6e1832d22fb77d638958d2e7dee7cc9d610dcbe8b",
+        "consulting": "sha256:9154050f9129c26d73fe377030d27adde898b00e964b9fc0f82c0927b6d17ca1",
+        "editorial": "sha256:ba67e659fff7b4b499bd74aa4e24e43f8ed2a0fd4d7f003ddf7ad27c8f3f5a58",
+        "midnight": "sha256:595c44e3c2fb478d4e97de16bb69ccdf91548ca5e5b18b5bfa8e62d8105f1831",
+        "neutral": "sha256:692e2cd5d88c020834a2b5a018950864e025a6d3d98e1eb544f1c2c7e4447ba4",
+        "technical": "sha256:1f9f3fa1d097418fa2d9b50fa4163638f824adc8503d19bb383b8227521c0423"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No therapy or time label has been compressed into initials."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "label-new-abbreviations",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:57c8c056d0f48fd12679a499fe820d740a0e8e4c9de79353231e41571d1128ea",
+      "checklist": "sha256:a2f94b902415946f4b7c289f2d99dd0ba9bd06a137201df7a8097d55abddba79",
+      "images": {
+        "clinical": "sha256:e1f0a544b9826954e272cbf6e1832d22fb77d638958d2e7dee7cc9d610dcbe8b",
+        "consulting": "sha256:9154050f9129c26d73fe377030d27adde898b00e964b9fc0f82c0927b6d17ca1",
+        "editorial": "sha256:ba67e659fff7b4b499bd74aa4e24e43f8ed2a0fd4d7f003ddf7ad27c8f3f5a58",
+        "midnight": "sha256:595c44e3c2fb478d4e97de16bb69ccdf91548ca5e5b18b5bfa8e62d8105f1831",
+        "neutral": "sha256:692e2cd5d88c020834a2b5a018950864e025a6d3d98e1eb544f1c2c7e4447ba4",
+        "technical": "sha256:1f9f3fa1d097418fa2d9b50fa4163638f824adc8503d19bb383b8227521c0423"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "editorial": {
+          "survival-curve-uncertainty": {
+            "answer": "n/a",
+            "evidence": "The cream space around both step curves contains no uncertainty bands or bars."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:e1f0a544b9826954e272cbf6e1832d22fb77d638958d2e7dee7cc9d610dcbe8b",
+      "freshHash": "sha256:e1f0a544b9826954e272cbf6e1832d22fb77d638958d2e7dee7cc9d610dcbe8b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:9154050f9129c26d73fe377030d27adde898b00e964b9fc0f82c0927b6d17ca1",
+      "freshHash": "sha256:9154050f9129c26d73fe377030d27adde898b00e964b9fc0f82c0927b6d17ca1",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:ba67e659fff7b4b499bd74aa4e24e43f8ed2a0fd4d7f003ddf7ad27c8f3f5a58",
+      "freshHash": "sha256:ba67e659fff7b4b499bd74aa4e24e43f8ed2a0fd4d7f003ddf7ad27c8f3f5a58",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:595c44e3c2fb478d4e97de16bb69ccdf91548ca5e5b18b5bfa8e62d8105f1831",
+      "freshHash": "sha256:595c44e3c2fb478d4e97de16bb69ccdf91548ca5e5b18b5bfa8e62d8105f1831",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:692e2cd5d88c020834a2b5a018950864e025a6d3d98e1eb544f1c2c7e4447ba4",
+      "freshHash": "sha256:692e2cd5d88c020834a2b5a018950864e025a6d3d98e1eb544f1c2c7e4447ba4",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:1f9f3fa1d097418fa2d9b50fa4163638f824adc8503d19bb383b8227521c0423",
+      "freshHash": "sha256:1f9f3fa1d097418fa2d9b50fa4163638f824adc8503d19bb383b8227521c0423",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

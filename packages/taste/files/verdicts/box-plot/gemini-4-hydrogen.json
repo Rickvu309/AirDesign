@@ -41,10 +41,6 @@
         "answer": "yes",
         "evidence": "All axis numbers, process names, caption sentences, title lines, and source text on the clinical slide are horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All four process names (Laser, Ultrasonic, Resistance, Tungsten arc) are brief and fit comfortably on one line."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The clinical box plot places labels centered beneath vertical distributions rather than beside horizontal bars."
@@ -110,10 +106,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All y-axis ticks, process names, explanatory caption, title, subtitle, and source text run horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The four process names are short and remain untruncated on single lines."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -181,10 +173,6 @@
         "answer": "yes",
         "evidence": "Every y-axis number, process name, caption line, header, and source text on the editorial slide is horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Process labels are concise and fit cleanly on single lines without shortening."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "Category labels sit centered beneath vertical box plots rather than beside horizontal bars."
@@ -250,10 +238,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All axis values, process names, caption lines, headers, and source text on the midnight slide are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All four process names are short and appear in full without abbreviation."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -321,10 +305,6 @@
         "answer": "yes",
         "evidence": "All axis ticks, process names, caption sentences, headers, and source text are horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The four process names are concise and sit cleanly on single lines."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "This vertical box plot centers category labels beneath columns rather than aligning beside horizontal bars."
@@ -390,10 +370,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All y-axis values, process labels, caption lines, title lines, and source text on the technical slide are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All four process names fit comfortably on one line without abbreviation."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -480,5 +456,113 @@
       "percentOverDelta": 0,
       "maxChannelDelta": 0
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:299c2435fa6ba5d573bc499c4e3442b18ddc8e0c46f20c7b47b876d17e740d95",
+      "checklist": "sha256:bb568124e53971177f7f47080fc5077b902618d1fa2ce9fa9855f06f451d7022",
+      "images": {
+        "clinical": "sha256:1a16095c07e2e4490f5da353662077d0f7198795ed21c01cb108c374aab71562",
+        "consulting": "sha256:9996013a23691197ab014b2fb8685256e4733ee315778090a4a670e9091c8699",
+        "editorial": "sha256:9c7c9dbb90475e76996dcc99476ded1e5f3b29089255008fd4c5f24b5cc79a09",
+        "midnight": "sha256:c76f7da99c2d8964a18061be00a70ad4d62927dcc8126edf7efbf41501ad46e8",
+        "neutral": "sha256:0ebc2a217246e183da528ee278879ed9a023c583827703f617d3adf114b04722",
+        "technical": "sha256:f0f6da46c9ab747613a090ffa90bdf04aa4f58c26dafb7990a9e5ae076fe15a8"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All four process names (Laser, Ultrasonic, Resistance, Tungsten arc) are brief and fit comfortably on one line."
+          }
+        },
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The four process names are short and remain untruncated on single lines."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:299c2435fa6ba5d573bc499c4e3442b18ddc8e0c46f20c7b47b876d17e740d95",
+      "checklist": "sha256:bb568124e53971177f7f47080fc5077b902618d1fa2ce9fa9855f06f451d7022",
+      "images": {
+        "clinical": "sha256:1a16095c07e2e4490f5da353662077d0f7198795ed21c01cb108c374aab71562",
+        "consulting": "sha256:9996013a23691197ab014b2fb8685256e4733ee315778090a4a670e9091c8699",
+        "editorial": "sha256:9c7c9dbb90475e76996dcc99476ded1e5f3b29089255008fd4c5f24b5cc79a09",
+        "midnight": "sha256:c76f7da99c2d8964a18061be00a70ad4d62927dcc8126edf7efbf41501ad46e8",
+        "neutral": "sha256:0ebc2a217246e183da528ee278879ed9a023c583827703f617d3adf114b04722",
+        "technical": "sha256:f0f6da46c9ab747613a090ffa90bdf04aa4f58c26dafb7990a9e5ae076fe15a8"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Process labels are concise and fit cleanly on single lines without shortening."
+          }
+        },
+        "midnight": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All four process names are short and appear in full without abbreviation."
+          }
+        },
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The four process names are concise and sit cleanly on single lines."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All four process names fit comfortably on one line without abbreviation."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        }
+      ]
+    }
+  ]
 }

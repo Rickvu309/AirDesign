@@ -127,10 +127,6 @@
         "answer": "yes",
         "evidence": "The launch decision and No launch before 2028 option use the same term for the launch."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The table contains no horizontal bar marks."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark column headings and white letters on blue badges are visibly distinct."
@@ -352,10 +348,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The store margin wording identifies the same margin the decision asks the Board to set."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The table contains no bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -859,6 +851,47 @@
           "rule": "label-bar-category-alignment",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:36003b9a5f96e3a5801870e7879f3f5a2f8007202b98d16a9d48828eada2cdae",
+      "checklist": "sha256:fd432b838961607e97e6c3977a144c2334ee4458c2c931be8a8353be08953b90",
+      "images": {
+        "clinical": "sha256:1736939c451808e45ff915f6f7466fc4834177b34fe51b0ec6d22c33a3b541f2",
+        "consulting": "sha256:f4cd32cad968ca234d5eb495ecfd68f3aef830ccb57a5f5822819c43f98f1f46",
+        "editorial": "sha256:e61c0523b39ced0e5284e94eda71412e4ef0d329c51d4082bfbe483d6ca7a7f3",
+        "midnight": "sha256:4e00105fb298ec8712c152ee50a99e1f35ff5bcb8879d727a514eadd98029f13",
+        "neutral": "sha256:3bbdcceb924a8e5758b47d8b292ac1c8e8294c5f9063384a7371abcbb8a334db",
+        "technical": "sha256:226c11d3e5e2664c18fe507999bc316894169c97ad7d51ebadc81eee2af8c20b"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The table contains no horizontal bar marks."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The table contains no bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

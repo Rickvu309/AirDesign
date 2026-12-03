@@ -38,10 +38,6 @@
         "answer": "yes",
         "evidence": "The line under the number identifies gross margin and its Nordic scope."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The KPI is a typographic stack with no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The navy label and slate benchmark text are distinct against white, as is the large blue number."
@@ -623,6 +619,35 @@
           "rule": "kpi-consistent",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:39e1763023d135a791acbff8829f35ee5b122f2ae3cdb5aa750e62f3d6247508",
+      "checklist": "sha256:9e6938a23d51612289c3f55dcc992aa9c6735b8effdfc4e628c222eec29d97d5",
+      "images": {
+        "clinical": "sha256:635275cbd8bf95f5ad64ceaed9bc362f1f02cad0eb8e2e29d81cd937a9a2d95d",
+        "consulting": "sha256:4929fc9233e7ea99dca215284f62c6ffda03fbd22bfa3fe1aeddebc3cc8dd9f4",
+        "editorial": "sha256:14ec0df09c62622d70409b8136f3f9e859d2c3fe62f8087117425b44054b4a08",
+        "midnight": "sha256:2665ad5735ded8190f5d9cdadc3cd7878ec8e12dcd470540798527955fff437c",
+        "neutral": "sha256:1dcf03e9656433fa62d9ae1deb27199567e6dfe1a7b0638a26f0af8682f3cc24",
+        "technical": "sha256:fe114be5b6844c7576e99d0715ee12d8c1cef5f4c8ba1f2ff242b51e444031a0"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The KPI is a typographic stack with no horizontal bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

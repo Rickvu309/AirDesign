@@ -183,10 +183,6 @@
         "answer": "yes",
         "evidence": "Volume, Prices and Steel costs each take a present-tense verb in all lists."
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "The entries are concurrent forecast inputs rather than steps or ranks."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "All nine inputs have ordinary dot bullets."
@@ -198,10 +194,6 @@
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "Items end on words such as year and flat without trailing commas, semicolons or conjunctions."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Simple dots mark every entry with no icons."
       },
       "list-item-contrast": {
         "answer": "yes",
@@ -277,10 +269,6 @@
         "answer": "yes",
         "evidence": "The headline and figure captions share the same operating profit terminology."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The large serif dollar figures have no bars beside them."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Operating profit captions use dark brown-gray on cream."
@@ -288,10 +276,6 @@
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "Each assumption is a present-tense clause beginning with Volume, Prices or Steel costs."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "The three assumptions jointly describe each case without a ranking."
       },
       "list-item-unordered": {
         "answer": "yes",
@@ -304,10 +288,6 @@
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "The bullets end in bare words such as flat and year."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Only ordinary bullet dots mark the entries."
       },
       "list-item-contrast": {
         "answer": "yes",
@@ -391,10 +371,6 @@
         "answer": "yes",
         "evidence": "The entries consistently use a subject and present-tense verb, including Prices stay and Prices rise."
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "The assumptions are simultaneous inputs and have no ranking."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "All assumptions are marked with white dot bullets."
@@ -406,10 +382,6 @@
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "Each bullet ends cleanly after year or flat."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "The bullet markers are plain circles without icons."
       },
       "list-item-contrast": {
         "answer": "yes",
@@ -501,10 +473,6 @@
         "answer": "yes",
         "evidence": "Each list opens immediately beneath Assumes."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "The entries are led by plain dots only."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-black bullets and text stand on pale gray."
@@ -579,10 +547,6 @@
         "answer": "yes",
         "evidence": "The same phrase operating profit is used throughout the exhibit."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The metric appears as text with no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark slate captions use the pale blue-gray background."
@@ -590,10 +554,6 @@
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "Every bullet is a subject followed by its own verb and modifier."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "The entries are peer assumptions, with no sequence or rank."
       },
       "list-item-unordered": {
         "answer": "yes",
@@ -1155,6 +1115,133 @@
           "rule": "list-item-numbering",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:b7d397b4f46187ff2571a5486c5a0a0d70052b7b9d466428fa1430b25cc62202",
+      "checklist": "sha256:6bc69b92461b9a597307d7701dfe0938935309f52f4ebf3c890551a5e0962f0a",
+      "images": {
+        "clinical": "sha256:fc7e18bc9efea8265bfb4003989c20b637101dd47005f3ee31d23cc31286e906",
+        "consulting": "sha256:542de1dc525cb7f0048aafd5785851621c547187a4b24c4d67c089a4a90cb676",
+        "editorial": "sha256:49213f082a1cb2ed3401a3cc4abafcf6f03302ff272b11501423c9dd1c130ff7",
+        "midnight": "sha256:5b375b5d937b6adc0bd1c93ffc996ecc62edf5f92229048681641d9150525b66",
+        "neutral": "sha256:1c9963b6ceb77c03a2023c007eb225776df3307ec8c4ccbc9b2bfc5b92fb6c08",
+        "technical": "sha256:fd0cf978558fb0b8f2c5864db8b360b7dd2fc73bd51d4f8a7e699d1cd60d7d98"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The large serif dollar figures have no bars beside them."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "The three assumptions jointly describe each case without a ranking."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Only ordinary bullet dots mark the entries."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The metric appears as text with no horizontal bars."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "The entries are peer assumptions, with no sequence or rank."
+          }
+        },
+        "consulting": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "The entries are concurrent forecast inputs rather than steps or ranks."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Simple dots mark every entry with no icons."
+          }
+        },
+        "midnight": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "The assumptions are simultaneous inputs and have no ranking."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "The bullet markers are plain circles without icons."
+          }
+        },
+        "neutral": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "The entries are led by plain dots only."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

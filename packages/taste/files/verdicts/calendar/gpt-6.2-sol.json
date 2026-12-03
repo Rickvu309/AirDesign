@@ -237,10 +237,6 @@
         "answer": "yes",
         "evidence": "Book drive matches in the cells and the dated note below the grid."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The calendar has no bars with category labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark gray weekday labels and dark or blue event names stand out on light fills."
@@ -619,6 +615,35 @@
           "rule": "label-bar-category-alignment",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:c7627339dd246dbd8c543fccd30ea9343618df8a293bb19d475b7a580d466343",
+      "checklist": "sha256:e4394a292cd3a9d7f32f4c199e83c3609d835be76cd16b493e3fa9ded54528a7",
+      "images": {
+        "clinical": "sha256:448044137dab63ca9db11bee050d33ab9332a560195f37a062b96d2cbcb31c6a",
+        "consulting": "sha256:bd158939c79d8800d6d77359a9573bd0bf9f37213f8fff70f9f5d530fa0d5a9b",
+        "editorial": "sha256:74579052c08992592b0c1764b6fe420957c23fc5c1baa3c2e99818057daf2293",
+        "midnight": "sha256:5916957788416f0c3112232ba1c750b48499c1baea66733281112aa22bc591c3",
+        "neutral": "sha256:f8a38acf89e1f2cc514f74ee7615b7cfadb15e8714ce081048843c218c9c5021",
+        "technical": "sha256:7f21028486309352e06a51155aa8bf53e1bbff4a9ed451d7a25abe147a201526"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The calendar has no bars with category labels."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

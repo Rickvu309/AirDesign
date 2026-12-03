@@ -37,17 +37,9 @@
         "answer": "yes",
         "evidence": "Bristol Cabot reads New."
       },
-      "rt-uncertainty": {
-        "answer": "n/a",
-        "evidence": "The heading reports net sales without labelling them estimates."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Store, Rank, sales and rank movement head distinct columns."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars accompany the store labels."
       },
       "label-contrast": {
         "answer": "yes",
@@ -95,17 +87,9 @@
         "answer": "yes",
         "evidence": "The Bristol Cabot change cell says New."
       },
-      "rt-uncertainty": {
-        "answer": "n/a",
-        "evidence": "The heading is 2025 net sales without an estimated measure."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "The header aligns each label with its data column."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The sales are values without bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -157,10 +141,6 @@
         "answer": "yes",
         "evidence": "The named columns align with ranks, store names, sales and changes."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The table contains no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark brown headers and near-black rows contrast with cream."
@@ -206,10 +186,6 @@
       "rt-new-entry": {
         "answer": "yes",
         "evidence": "New is printed in white for Bristol Cabot."
-      },
-      "rt-uncertainty": {
-        "answer": "n/a",
-        "evidence": "The measure is listed as sales without an estimate caveat."
       },
       "label-identifies-target": {
         "answer": "yes",
@@ -955,6 +931,91 @@
           "rule": "rt-uncertainty",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:43de92829828f4e00d4b5c4bbff05530e39bb53904c9045af5d3267ad81e889d",
+      "checklist": "sha256:a33e7d2dcf7ae63526b4c01ab5d4ad4a6d2fd29bcbae0ef3ea8c4d24184d5e5f",
+      "images": {
+        "clinical": "sha256:3415bb8b8f500a9c5d53ad61977c0ba30be79bcb7042326a4d774361f5bc56e7",
+        "consulting": "sha256:a0629f06844c867db5a20286f58e1ee0ac348cc906096cf187629fa323dde84f",
+        "editorial": "sha256:948ca3719466d612b16ae8903051e19ce9adf69dd8992020a9ae5b3804fca73e",
+        "midnight": "sha256:ad4ef98641bc62ee9b4453c94d0b5f5e0383e59af1b8acf44fe0118edc200cfb",
+        "neutral": "sha256:9b8aa3908f85cdc92296a363c327bf72aeb47d853c147f4fb200bab4b6b4d489",
+        "technical": "sha256:301dbba6f7ed2d8cfb4bf9ed0596b82fd3db0ec7de893f096d32c009d859d25a"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "rt-uncertainty": {
+            "answer": "n/a",
+            "evidence": "The heading reports net sales without labelling them estimates."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars accompany the store labels."
+          }
+        },
+        "consulting": {
+          "rt-uncertainty": {
+            "answer": "n/a",
+            "evidence": "The heading is 2025 net sales without an estimated measure."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The sales are values without bars."
+          }
+        },
+        "midnight": {
+          "rt-uncertainty": {
+            "answer": "n/a",
+            "evidence": "The measure is listed as sales without an estimate caveat."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The table contains no horizontal bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "rt-uncertainty",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "rt-uncertainty",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "rt-uncertainty",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

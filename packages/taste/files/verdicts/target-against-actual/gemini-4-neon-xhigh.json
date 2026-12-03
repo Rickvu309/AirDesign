@@ -1,0 +1,28 @@
+{
+  "block": "target-against-actual",
+  "definition": "sha256:95fb4900f430b950ccc877029cafa40de24822e053c752756a9949c253c92f79",
+  "checklist": "sha256:9148848fdf27ef59f0b4f0e62ef13f3e3b8d71c7da52dc9d9f344e2084f908bf",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:c354525375e4edda50dc3eebd51fa22f2523cf372c3e6c7ebbb722436e306de6",
+    "editorial": "sha256:6b2f0da82fc883b093fd7051dd14c152fe1f6d30934827560d2c7ae19f868c52"
+  },
+  "answers": {
+    "clinical": {
+      "target-bands": {
+        "answer": "n/a",
+        "evidence": "No shaded bands behind the bars: the white plot area behind the three horizontal actual bars (Women at 54.5, First Nations staff at 3.6, and blue-highlighted First language other than English at 3.8) is completely plain, showing only single vertical Benchmark tick lines."
+      }
+    },
+    "editorial": {
+      "target-bands": {
+        "answer": "n/a",
+        "evidence": "No shaded bands behind the bars: over a uniform warm-cream canvas, two grey bars (Women labelled Actual at 54.5, First Nations staff at 3.6) and one rust-brown bar (First language other than English at 3.8) are judged only against vertical black benchmark strokes with no poor/satisfactory/good background ranges."
+      }
+    }
+  }
+}

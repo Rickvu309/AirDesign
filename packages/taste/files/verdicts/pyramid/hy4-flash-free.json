@@ -45,10 +45,6 @@
         "answer": "yes",
         "evidence": "Each right-side text line names its tier's invested band and client count at that tier's height."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The labels use plain words like 'clients' and 'invested' with no separate exhibit text renaming the tiers."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The dark grey labels on the white background and white text on blue are both legible."
@@ -191,10 +187,6 @@
         "answer": "yes",
         "evidence": "Each side label identifies the invested band and client count of the tier beside it."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain client and invested wording is used with no separate exhibit terminology."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light grey labels on navy and dark text on light blue both have strong contrast."
@@ -278,10 +270,6 @@
       "axis-round-ticks": {
         "answer": "yes",
         "evidence": "No labelled tick increments are drawn."
-      },
-      "axis-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal and no tick labels exist."
       },
       "axis-contrast": {
         "answer": "yes",
@@ -849,6 +837,59 @@
           "rule": "axis-same-scale",
           "reasons": ["absence-evidence"],
           "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:6abbba1867fc8fc7014606ea8f3a8d4c057fa447e31272c3dcc7300488311127",
+      "checklist": "sha256:cb23b201a22246ab9fe61f1653559326157d352bcb1a970b9d7dbf25778b593e",
+      "images": {
+        "clinical": "sha256:7e4566088bfd5019a17cbe413ed392880f4cc5776bdbc5ba2b0a84f304e23aad",
+        "consulting": "sha256:134f3e5b8a582b195e9de5a0e429a08efce4b0443a66b594fe37e753cf5e57a2",
+        "editorial": "sha256:25958eaf740312d1ef179b98cd4fa77d72d2672a0658a51baceb886345beff0f",
+        "midnight": "sha256:4129581be8ee6038b40da08ea16a88d490c244144ea05d69483dc8080f7bb858",
+        "neutral": "sha256:3ec81ec09c65ba94526917e1f42f7fecea043b953a0374f4879310f1c6053747",
+        "technical": "sha256:acd099f2bfcf5d86d56aebc8b19cb158dd50954a88b2eab5e9c7577498e73275"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "technical": {
+          "axis-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal and no tick labels exist."
+          }
+        },
+        "clinical": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The labels use plain words like 'clients' and 'invested' with no separate exhibit text renaming the tiers."
+          }
+        },
+        "midnight": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain client and invested wording is used with no separate exhibit terminology."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "technical",
+          "rule": "axis-horizontal",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

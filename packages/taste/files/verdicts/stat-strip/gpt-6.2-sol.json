@@ -71,10 +71,6 @@
         "answer": "yes",
         "evidence": "Every label begins immediately beneath the left edge of its own figure."
       },
-      "strip-icons-labelled": {
-        "answer": "n/a",
-        "evidence": "The exhibit uses a text label for each figure with no icon."
-      },
       "strip-sources": {
         "answer": "yes",
         "evidence": "The Q4 finance pack, December CRM extract and November survey each have a separate note."
@@ -82,10 +78,6 @@
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "1.9M is paired with ‘Loyalty members in the Nordics’, and the other two pairings are equally direct."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The strip contains no chart bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -159,10 +151,6 @@
         "answer": "yes",
         "evidence": "Each white label sits directly under the figure in its own column."
       },
-      "strip-icons-one-set": {
-        "answer": "n/a",
-        "evidence": "The dark strip uses no icons."
-      },
       "strip-sources": {
         "answer": "yes",
         "evidence": "Each label has an individual light-slate source note for its different dataset."
@@ -174,10 +162,6 @@
       "label-plain-terms": {
         "answer": "n/a",
         "evidence": "The three metric phrases appear once as labels, with separate lines only for the source names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The horizontal lines above the figures are separators without data values."
       },
       "label-contrast": {
         "answer": "yes",
@@ -208,10 +192,6 @@
       "strip-pairing": {
         "answer": "yes",
         "evidence": "A short vertical gap pairs each description with its own number, with wide space between columns."
-      },
-      "strip-icons-labelled": {
-        "answer": "n/a",
-        "evidence": "Labels appear directly under values without icons."
       },
       "strip-sources": {
         "answer": "yes",
@@ -250,10 +230,6 @@
       "strip-pairing": {
         "answer": "yes",
         "evidence": "Labels and figures share left edges within each of the three columns."
-      },
-      "strip-icons-one-set": {
-        "answer": "n/a",
-        "evidence": "The presentation has no icons."
       },
       "strip-sources": {
         "answer": "yes",
@@ -534,6 +510,91 @@
           "rule": "strip-icons-labelled",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:52d1ab16a99990df7da62831c4f682a3f21fc7d6eae7cb9e55d37080100eb1e5",
+      "checklist": "sha256:a7d4af2a5e3ad346c1fa20a6b694f9abb433b02bea53dcd9384f7e0c9cfe91a6",
+      "images": {
+        "clinical": "sha256:21a9470d7b0a16ff5b07d3699ce2b1e4878274b750109450357b526196158cb8",
+        "consulting": "sha256:e78e73f0ad92daefaaadb47552f1b71f4fad56a48dc9504effab5581e2e3e129",
+        "editorial": "sha256:9278dd5ea7bdaa767a12a11fefdd25623ad96d5ce09a0e0cdbdf8cda517594a9",
+        "midnight": "sha256:a2fa40b8382446a9c19bd99446e882fcc131cbcaff7c08f5caf7ca826373e7e3",
+        "neutral": "sha256:44d60dbba718764bcc846c19095087ad8f3d1198dcbb0c2048f7f0f6605c4dea",
+        "technical": "sha256:af47f6acde10ec8ac9222c2ee9c8f5da9b3928629ae48f94f17c2370ccd0fb48"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "strip-icons-one-set": {
+            "answer": "n/a",
+            "evidence": "The dark strip uses no icons."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The horizontal lines above the figures are separators without data values."
+          }
+        },
+        "technical": {
+          "strip-icons-one-set": {
+            "answer": "n/a",
+            "evidence": "The presentation has no icons."
+          }
+        },
+        "consulting": {
+          "strip-icons-labelled": {
+            "answer": "n/a",
+            "evidence": "The exhibit uses a text label for each figure with no icon."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The strip contains no chart bars."
+          }
+        },
+        "neutral": {
+          "strip-icons-labelled": {
+            "answer": "n/a",
+            "evidence": "Labels appear directly under values without icons."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
+          "rule": "strip-icons-one-set",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "strip-icons-one-set",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "strip-icons-labelled",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "strip-icons-labelled",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

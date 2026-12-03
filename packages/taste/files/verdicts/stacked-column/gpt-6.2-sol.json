@@ -7,7 +7,15 @@
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:56275248e20609a0affa3712e62238111348b655c2f76a18620d9a0cec358203",
+    "consulting": "sha256:4052a91ca877ea9099409765a458a9198882c149c891fb2773b1d19993834f28",
+    "editorial": "sha256:8d13ae1fc5b55364cd0565df0764860a879c88ae754df8b5f3329095f651945a",
+    "midnight": "sha256:f74244ccf0a0f4a1dc5440740329d5f29ece8e90891f34fa5abad1b4851d0a94",
+    "neutral": "sha256:572570dbd3c494a9b505e4bd5ce7c34fc313f032b150770ff00672c16674586b",
+    "technical": "sha256:c7bdd5fcfb7e75bda05d927e319b14186b2539838da57b1b234e0641a34c6f3a"
+  },
   "answers": {
     "clinical": {
       "stack-parts": {
@@ -41,14 +49,6 @@
       "stack-hundred": {
         "answer": "n/a",
         "evidence": "The chart shows annual counts in millions, with varying totals."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There is no line series."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No IBCS report or negative values appear."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -93,6 +93,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "The source is dark slate on white."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "There is no line chart. The 1958 stack has four filled segments with their own numbers, and the 4.57 total sits by itself above the column."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values are shown. The 1959 column's four labels read 1.57, 1.11, 1.29 and 1.17 from bottom to top, all above the shared baseline."
       }
     },
     "consulting": {
@@ -123,22 +131,6 @@
       "stack-negative": {
         "answer": "n/a",
         "evidence": "All segment amounts are above zero."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The chart contains no horizontal bars."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "Labels show quarterly amounts and annual totals without variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS line series."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative value or IBCS reporting context appears."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -183,6 +175,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Dark grey citation text sits on white."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The figure has no line chart. It shows Jul–Sep as a vivid blue block at the base of each annual stack, with quarter names aligned to the last column."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "There are no negative values in the passenger counts. The 1957 stack contains positive values including 0.972 and 0.988 and has a 4.42 total above it."
       }
     },
     "editorial": {
@@ -209,14 +209,6 @@
       "stack-part-names": {
         "answer": "yes",
         "evidence": "Each quarter name sits at the height of its 1960 segment on the right."
-      },
-      "stack-negative": {
-        "answer": "n/a",
-        "evidence": "The component amounts are all positive."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line series is drawn."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -261,6 +253,10 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "The citation uses dark brown-grey on cream."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "There is no line chart. The rust-colored July–September segments sit on a single baseline with three separate gray rectangles stacked above each one."
       }
     },
     "midnight": {
@@ -288,14 +284,6 @@
         "answer": "yes",
         "evidence": "The labels at right align vertically with the segments of the last column."
       },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "There are count labels without variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The chart shows no line series."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Values use near-black on light blue and white on slate segments and navy."
@@ -311,10 +299,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "Quarter and year labels read left to right on horizontal baselines."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The chart has no horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -343,6 +327,10 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "The light slate source stands out on navy."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The exhibit contains no line chart. White totals sit above five separate stacks on the dark background, and black numerals sit inside the light blue bottom blocks."
       }
     },
     "neutral": {
@@ -369,14 +357,6 @@
       "stack-part-names": {
         "answer": "yes",
         "evidence": "The four names sit to the right at the heights of their 1960 segments."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line-series marks are shown."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Only positive counts appear without IBCS framing."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -418,13 +398,17 @@
         "answer": "yes",
         "evidence": "The source names AirPassengers (R datasets) and Box, Jenkins and Reinsel."
       },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "No ONS standalone chart framing is indicated."
-      },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "The attribution is dark grey against white."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart is present. At the right edge of the 1960 stack, Jan–Mar aligns with the 1.23 rectangle and Apr–Jun aligns with 1.47."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The plotted passenger counts include no negative values. The shortest stack is 1956, which still totals 3.94 million and includes a positive 0.878 segment."
       }
     },
     "technical": {
@@ -451,14 +435,6 @@
       "stack-part-names": {
         "answer": "yes",
         "evidence": "Oct–Dec, Apr–Jun, Jan–Mar and Jul–Sep sit level with the corresponding final segments."
-      },
-      "stack-negative": {
-        "answer": "n/a",
-        "evidence": "There are no negative quarter segments."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The marks give direct volumes without deltas."
       },
       "value-label-selective-line": {
         "answer": "n/a",
@@ -507,59 +483,11 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Dark slate citation text sits on pale grey."
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "There are no negative segments. All stacks rise from the baseline, including the 1956 stack with 1.17 at the base and 0.883 in the top segment."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:56275248e20609a0affa3712e62238111348b655c2f76a18620d9a0cec358203",
-    "consulting": "sha256:4052a91ca877ea9099409765a458a9198882c149c891fb2773b1d19993834f28",
-    "editorial": "sha256:8d13ae1fc5b55364cd0565df0764860a879c88ae754df8b5f3329095f651945a",
-    "midnight": "sha256:f74244ccf0a0f4a1dc5440740329d5f29ece8e90891f34fa5abad1b4851d0a94",
-    "neutral": "sha256:572570dbd3c494a9b505e4bd5ce7c34fc313f032b150770ff00672c16674586b",
-    "technical": "sha256:c7bdd5fcfb7e75bda05d927e319b14186b2539838da57b1b234e0641a34c6f3a"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:56275248e20609a0affa3712e62238111348b655c2f76a18620d9a0cec358203",
-      "freshHash": "sha256:56275248e20609a0affa3712e62238111348b655c2f76a18620d9a0cec358203",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:4052a91ca877ea9099409765a458a9198882c149c891fb2773b1d19993834f28",
-      "freshHash": "sha256:4052a91ca877ea9099409765a458a9198882c149c891fb2773b1d19993834f28",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:8d13ae1fc5b55364cd0565df0764860a879c88ae754df8b5f3329095f651945a",
-      "freshHash": "sha256:8d13ae1fc5b55364cd0565df0764860a879c88ae754df8b5f3329095f651945a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:f74244ccf0a0f4a1dc5440740329d5f29ece8e90891f34fa5abad1b4851d0a94",
-      "freshHash": "sha256:f74244ccf0a0f4a1dc5440740329d5f29ece8e90891f34fa5abad1b4851d0a94",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:572570dbd3c494a9b505e4bd5ce7c34fc313f032b150770ff00672c16674586b",
-      "freshHash": "sha256:572570dbd3c494a9b505e4bd5ce7c34fc313f032b150770ff00672c16674586b",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:c7bdd5fcfb7e75bda05d927e319b14186b2539838da57b1b234e0641a34c6f3a",
-      "freshHash": "sha256:c7bdd5fcfb7e75bda05d927e319b14186b2539838da57b1b234e0641a34c6f3a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -1501,6 +1429,210 @@
           "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
+    },
+    {
+      "definition": "sha256:5d5770130e1e6444e5f6d82d1c5b81470264e8d2753600b0cdad2810a347ae26",
+      "checklist": "sha256:458bfab0d5c6cd6e295697027a8500ae29e7b58d53a86d514acbfdbfb1a1da82",
+      "images": {
+        "clinical": "sha256:56275248e20609a0affa3712e62238111348b655c2f76a18620d9a0cec358203",
+        "consulting": "sha256:4052a91ca877ea9099409765a458a9198882c149c891fb2773b1d19993834f28",
+        "editorial": "sha256:8d13ae1fc5b55364cd0565df0764860a879c88ae754df8b5f3329095f651945a",
+        "midnight": "sha256:f74244ccf0a0f4a1dc5440740329d5f29ece8e90891f34fa5abad1b4851d0a94",
+        "neutral": "sha256:572570dbd3c494a9b505e4bd5ce7c34fc313f032b150770ff00672c16674586b",
+        "technical": "sha256:c7bdd5fcfb7e75bda05d927e319b14186b2539838da57b1b234e0641a34c6f3a"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "stack-negative": {
+            "answer": "n/a",
+            "evidence": "The component amounts are all positive."
+          }
+        },
+        "consulting": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The chart contains no horizontal bars."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "Labels show quarterly amounts and annual totals without variance marks."
+          }
+        },
+        "midnight": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "There are count labels without variance marks."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The chart has no horizontal bars."
+          }
+        },
+        "technical": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The marks give direct volumes without deltas."
+          }
+        },
+        "neutral": {
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "No ONS standalone chart framing is indicated."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "stack-negative",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-left-aligned",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:5d5770130e1e6444e5f6d82d1c5b81470264e8d2753600b0cdad2810a347ae26",
+      "checklist": "sha256:458bfab0d5c6cd6e295697027a8500ae29e7b58d53a86d514acbfdbfb1a1da82",
+      "images": {
+        "clinical": "sha256:56275248e20609a0affa3712e62238111348b655c2f76a18620d9a0cec358203",
+        "consulting": "sha256:4052a91ca877ea9099409765a458a9198882c149c891fb2773b1d19993834f28",
+        "editorial": "sha256:8d13ae1fc5b55364cd0565df0764860a879c88ae754df8b5f3329095f651945a",
+        "midnight": "sha256:f74244ccf0a0f4a1dc5440740329d5f29ece8e90891f34fa5abad1b4851d0a94",
+        "neutral": "sha256:572570dbd3c494a9b505e4bd5ce7c34fc313f032b150770ff00672c16674586b",
+        "technical": "sha256:c7bdd5fcfb7e75bda05d927e319b14186b2539838da57b1b234e0641a34c6f3a"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no line series."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No IBCS report or negative values appear."
+          }
+        },
+        "consulting": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS line series."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative value or IBCS reporting context appears."
+          }
+        },
+        "editorial": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line series is drawn."
+          }
+        },
+        "midnight": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The chart shows no line series."
+          }
+        },
+        "neutral": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line-series marks are shown."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Only positive counts appear without IBCS framing."
+          }
+        },
+        "technical": {
+          "stack-negative": {
+            "answer": "n/a",
+            "evidence": "There are no negative quarter segments."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:56275248e20609a0affa3712e62238111348b655c2f76a18620d9a0cec358203",
+      "freshHash": "sha256:56275248e20609a0affa3712e62238111348b655c2f76a18620d9a0cec358203",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:4052a91ca877ea9099409765a458a9198882c149c891fb2773b1d19993834f28",
+      "freshHash": "sha256:4052a91ca877ea9099409765a458a9198882c149c891fb2773b1d19993834f28",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:8d13ae1fc5b55364cd0565df0764860a879c88ae754df8b5f3329095f651945a",
+      "freshHash": "sha256:8d13ae1fc5b55364cd0565df0764860a879c88ae754df8b5f3329095f651945a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:f74244ccf0a0f4a1dc5440740329d5f29ece8e90891f34fa5abad1b4851d0a94",
+      "freshHash": "sha256:f74244ccf0a0f4a1dc5440740329d5f29ece8e90891f34fa5abad1b4851d0a94",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:572570dbd3c494a9b505e4bd5ce7c34fc313f032b150770ff00672c16674586b",
+      "freshHash": "sha256:572570dbd3c494a9b505e4bd5ce7c34fc313f032b150770ff00672c16674586b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:c7bdd5fcfb7e75bda05d927e319b14186b2539838da57b1b234e0641a34c6f3a",
+      "freshHash": "sha256:c7bdd5fcfb7e75bda05d927e319b14186b2539838da57b1b234e0641a34c6f3a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

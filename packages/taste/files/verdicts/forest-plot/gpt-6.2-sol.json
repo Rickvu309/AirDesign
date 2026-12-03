@@ -393,10 +393,6 @@
         "answer": "yes",
         "evidence": "Study labels and tick labels are unrotated."
       },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "There are no invented abbreviations in the plot labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black plot labels contrast with white."
@@ -693,6 +689,35 @@
           "rule": "label-long-category",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:13185e416f3a06e8509372e220127880186802f4057c8dbb79616f840188be13",
+      "checklist": "sha256:27a37521bd2f519e3d8d043b3d5e97d965a47017ba6fae5a9f759119a607390b",
+      "images": {
+        "clinical": "sha256:86fed19d6ba37a71bf7d0fb90cd69364e8d8ff75bac8eab87847c2c744f9609f",
+        "consulting": "sha256:a456d6d4421afe1986c2ea4193b9b1f0dd3f2ebf0ef4df3cbc3e26ae25b0e714",
+        "editorial": "sha256:4cf1fd03a80308f9a6135db7697e2bafa0a117d06eef079eeb8c786b5f8cb19f",
+        "midnight": "sha256:06894092354721e46fc5c3c1b7db41322069c47f3abce5198e3e09fa56e1381d",
+        "neutral": "sha256:a5f53ef74e6f52d6440c80455bc277cd9e19003719d015c2d3cfba2e9bc29fb9",
+        "technical": "sha256:116e5309dd395b2a2fb43e7c381418cb224d4251ab7198e58c0d5005370121d0"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "neutral": {
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "There are no invented abbreviations in the plot labels."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "neutral",
+          "rule": "label-new-abbreviations",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

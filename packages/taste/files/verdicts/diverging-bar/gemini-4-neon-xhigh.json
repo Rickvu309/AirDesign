@@ -8,13 +8,27 @@
   },
   "date": "2026-12-03",
   "images": {
-    "clinical": "sha256:49b466c8c5ed364d830f1822eb6fdc9f2e3dc680e16dba9df85dbe5e3de44158"
+    "clinical": "sha256:49b466c8c5ed364d830f1822eb6fdc9f2e3dc680e16dba9df85dbe5e3de44158",
+    "consulting": "sha256:550e90538fde60d67c7ac0b5d85b410ba96187fb964bf51c1c0011ea6f3a520f",
+    "technical": "sha256:b76a45fa8257e444dd79f5dc90ace4c1d0056a44fed9f4aea49a2d7a0027fe88"
   },
   "answers": {
     "clinical": {
       "label-long-category": {
         "answer": "n/a",
         "evidence": "No very long category name: the five row labels along the left (All adults, 16–29, 30–49, 50–69, 70 and over) and three attitude column headers (Disagree, Neither, Agree) are concise labels of 11 characters or fewer."
+      }
+    },
+    "consulting": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the five age-group stubs ('All adults', '16–29', '30–49', '50–69', '70 and over') sit comfortably on single lines beside the 60%–52% Disagree segments."
+      }
+    },
+    "technical": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the longest row stub is eleven characters ('70 and over'), paired with compact numeric age spans such as '30–49' and one-word column headers ('Disagree', 'Neither', 'Agree')."
       }
     }
   }

@@ -8,17 +8,24 @@
   },
   "date": "2026-12-03",
   "images": {
-    "technical": "sha256:7901951cfb752297393a51d671e71d76214f5414799ac8632521e317f942a170",
-    "editorial": "sha256:a076a4f1845882cd28b8bf71fadb4d8bf90b57ebf96339c37d7117ee92022266",
-    "neutral": "sha256:97456b7b6b30bbc86f25d6bccd1e0b2706f14746af2bf34892c10cae8a9e5d87",
     "clinical": "sha256:9e8a8b5bc8d6716e4dff2c7cffa9324d5697b4520f07c3c8de0abe3cd03e99de",
-    "midnight": "sha256:5f96b5a18d1c26e90a61c78fc829d4ca1efb450db62957c9f30596486b247a38"
+    "editorial": "sha256:a076a4f1845882cd28b8bf71fadb4d8bf90b57ebf96339c37d7117ee92022266",
+    "midnight": "sha256:5f96b5a18d1c26e90a61c78fc829d4ca1efb450db62957c9f30596486b247a38",
+    "neutral": "sha256:97456b7b6b30bbc86f25d6bccd1e0b2706f14746af2bf34892c10cae8a9e5d87",
+    "technical": "sha256:7901951cfb752297393a51d671e71d76214f5414799ac8632521e317f942a170",
+    "consulting": "sha256:2b6f89f0d3d27e69c84cb077caaf27f9900301dc696c175d6d80161a7ca213c3"
   },
   "answers": {
     "clinical": {
       "list-item-icon-consistency": {
         "answer": "n/a",
         "evidence": "No icons precede list entries: the five square-cornered grey force panels use plain typographic bullets rather than icons, such as beside 'Weak: Scarce airport slots' in Threat of new entrants and 'Strong: Two aircraft makers' in Supplier power."
+      }
+    },
+    "consulting": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: five force panels under 'Buyers have the upper hand on short UK flights' sit in a cross pointing into Industry rivalry, and every panel carries only one bulleted assessment such as 'Weak: Scarce airport slots' or 'Strong (highest): Low switching costs'."
       }
     },
     "editorial": {
@@ -31,6 +38,10 @@
       "list-item-icon-consistency": {
         "answer": "n/a",
         "evidence": "No list-item icons appear: inside the five rounded dark-navy cards pointing inward with pale arrows, each force carries a single white text bullet dot—seen next to 'Weak: Few direct rail routes' at bottom and 'Strong (highest): Low switching costs' on the right."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: each rounded force card (Threat of new entrants, Supplier power, Industry rivalry, Buyer power, Threat of substitutes) displays a single bullet line such as 'Strong: Overlapping routes', with four perimeter arrows converging on the centre."
       }
     },
     "neutral": {
@@ -47,6 +58,10 @@
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "In the cool light-gray technical five-forces diagram with Buyer power outlined in steel navy, all five bullet items ('Weak: Scarce airport slots', 'Strong: Two aircraft makers', 'Strong: Overlapping routes', 'Strong (highest): Low switching costs', 'Weak: Few direct rail routes') omit trailing semicolons, commas, and conjunctions."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered items: the UK domestic routes diagram arranges five non-sequential force cards spatially around Industry rivalry, where Supplier power ('Two aircraft makers') and Threat of substitutes ('Few direct rail routes') each hold just one standalone bullet."
       }
     }
   }

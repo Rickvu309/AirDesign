@@ -8,11 +8,11 @@
   },
   "date": "2026-12-03",
   "images": {
+    "clinical": "sha256:1481cc8ce380f429a0e628e358f0f6774ed1f22452c980f849821f10eae6a4b0",
     "consulting": "sha256:fee7aef31f39ad09af5e6c1c68948e048e91f3f93bea242c155d1b914bf52f0d",
     "editorial": "sha256:89debcd62a46e937999578611980c737a3a1b64e573d00e919b422574260148d",
     "midnight": "sha256:0d7091cdbb47ec04225f989160c11545b9f7460b680faab83f3b971ae011cb7f",
     "neutral": "sha256:40442372d3e1617ab15ccc9d9449ee7e1ac7000f3cbe32fa5b14c999a0a9825d",
-    "clinical": "sha256:1481cc8ce380f429a0e628e358f0f6774ed1f22452c980f849821f10eae6a4b0",
     "technical": "sha256:f83a066f50aa3329d3b15374ac1ad4cfd6d9db6d7efd6e55a4ecb464a053f2a0"
   },
   "answers": {
@@ -66,6 +66,10 @@
       "cb-warning": {
         "answer": "n/a",
         "evidence": "No warning of a serious consequence: rendered in a clean technical grotesque spanning the width of the eight bars, the bottom caveat band documents data-preparation boundaries (Oct–Nov extrapolation and excluding Lyon, sold March 2025)."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars anywhere on the slide: the callout-box block is a pale blue-grey Caveat note explaining the Q4 26 sales estimate and March 2025 Lyon store sale, positioned under an eight-bar vertical column chart (Q1 25 to Q4 26, values 38 to 59) whose labels sit below the x-axis."
       }
     }
   }

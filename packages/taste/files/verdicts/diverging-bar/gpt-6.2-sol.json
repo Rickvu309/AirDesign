@@ -143,10 +143,6 @@
         "answer": "yes",
         "evidence": "The key, row labels and percentages are all horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All ages and the All adults row fit on one line."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The five left-side row labels share their right edge."
@@ -526,10 +522,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "The chart's category, response and value text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All groups fit as short labels, including 70 and over."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
@@ -1012,6 +1004,47 @@
           "rule": "label-long-category",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:2185f574ae00308581c6807f0003f198f44ffd3af7329129877f3fee10f73718",
+      "checklist": "sha256:96ff23a71611a5480b5774045a0b03e3692095c758d2857f8fb5264766e50a1e",
+      "images": {
+        "clinical": "sha256:49b466c8c5ed364d830f1822eb6fdc9f2e3dc680e16dba9df85dbe5e3de44158",
+        "consulting": "sha256:550e90538fde60d67c7ac0b5d85b410ba96187fb964bf51c1c0011ea6f3a520f",
+        "editorial": "sha256:ea2027d6566683d4fc7b0b6b114e2372e7e18f0062b1cce2734e8e4d2bd9a75b",
+        "midnight": "sha256:bf20a20eac744a4c79b132b02254b435310f30595cd27cff9ac0379e5c900852",
+        "neutral": "sha256:09e05afb6877a94c9f60af096e3a83af3d95e4ff8dce6087441a467f5f5d62c5",
+        "technical": "sha256:b76a45fa8257e444dd79f5dc90ace4c1d0056a44fed9f4aea49a2d7a0027fe88"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All ages and the All adults row fit on one line."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All groups fit as short labels, including 70 and over."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

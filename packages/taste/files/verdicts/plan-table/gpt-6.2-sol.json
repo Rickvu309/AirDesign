@@ -129,10 +129,6 @@
         "answer": "yes",
         "evidence": "Each brown-gray heading aligns with its field below."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The data area contains no bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark brown-gray headings contrast with the ivory background."
@@ -221,10 +217,6 @@
         "answer": "yes",
         "evidence": "The headings line up with their particular data fields."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The table has no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The dark gray column headings are distinct on white."
@@ -251,10 +243,6 @@
         "answer": "yes",
         "evidence": "The displayed 2027 deadlines run from 15 Jan through 26 Feb in ascending order."
       },
-      "plan-status-defined": {
-        "answer": "n/a",
-        "evidence": "The table shows only task, owner and deadline."
-      },
       "plan-action-widest": {
         "answer": "yes",
         "evidence": "The left action column spans far more horizontal space than Owner or Due."
@@ -270,10 +258,6 @@
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "The labels point to the text beneath, including Due, 2027 over January and February dates."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The exhibit contains no bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -790,6 +774,69 @@
           "rule": "plan-status-defined",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:e10ddb71cc074cf7d994baaab6c4ee96587355867687ae1589c37f71716bcd59",
+      "checklist": "sha256:0e2fdba011e27108f467b9a965ac3a685a33ba5820eaee6e141c902a9a91c277",
+      "images": {
+        "clinical": "sha256:29c4eadbae81050715b256a93dd3006b535f182e17804798d5cd8e1b82385f28",
+        "consulting": "sha256:7a1ea4aa76e7439cdcb72f8dacf70487df0a29064562c859c545cc32001f8775",
+        "editorial": "sha256:cfca782a33ea6e695fd3c6e333b7a087bed8ea19415207dbaa2485cfee57e47d",
+        "midnight": "sha256:5f19b51f5b0801d33f7c974e1e2c96093cba9944c9a183d26f265a85973a64db",
+        "neutral": "sha256:f42ef7706d84df69935b90a628114afaa040c90802dcdd792604d1b8a8388392",
+        "technical": "sha256:cf8760bf16254bcfc6ec0835b26614c0f5b8be7870f86059f86b187d0acd49a0"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "technical": {
+          "plan-status-defined": {
+            "answer": "n/a",
+            "evidence": "The table shows only task, owner and deadline."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The exhibit contains no bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The data area contains no bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The table has no horizontal bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "technical",
+          "rule": "plan-status-defined",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

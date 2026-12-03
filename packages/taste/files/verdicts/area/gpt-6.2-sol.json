@@ -127,10 +127,6 @@
         "answer": "yes",
         "evidence": "The series names and both axes’ ticks are level."
       },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text around the plot is on white, with no essential label on a fill."
-      },
       "header-present": {
         "answer": "yes",
         "evidence": "A bold headline states Online’s 2025 order share."
@@ -884,6 +880,35 @@
           "rule": "label-bar-category-alignment",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:4ea471f3c4769f53b83381093d8c42a7bd29943bbf4ed73883479b1900d01194",
+      "checklist": "sha256:81feb858b1e85f9e029df7ca998812f1b226cd62d727ac34ee8005bce557c08a",
+      "images": {
+        "clinical": "sha256:814d50812166cb390d71366dc4a4f9d1561bfed58441e978540e842b5aa62911",
+        "consulting": "sha256:a8c7384593f082e48f9fde8dcc47fd6c3deb87a48dd13b24db92841489d46dbf",
+        "editorial": "sha256:fa2d327c8a9b873d7320647c985170e35c53e2d1695422324f7a464fe27a07d4",
+        "midnight": "sha256:b872acece2501babe4a0fd547c649f0debe21145f98fbb213e3124112bdfeb94",
+        "neutral": "sha256:b40e7ee824d4d73a66673da86098f97d6a331b551a43ff0bb3f2d02613004265",
+        "technical": "sha256:7b514d93866e866b7ad06f397e69f30037dcdd70d9f798265dd854f92f113c9c"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text around the plot is on white, with no essential label on a fill."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

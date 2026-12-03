@@ -183,10 +183,6 @@
         "answer": "yes",
         "evidence": "The final white sentence repeats Use% exactly and points to the mounted-at row."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The dark output panel contains no horizontal data bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White monospace column labels contrast strongly with the navy fill."
@@ -274,10 +270,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The check instruction below the block names Use% exactly as the terminal header does."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Numeric disk usage appears without horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -741,6 +733,47 @@
           "rule": "terminal-output-prompt",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high", "hy4-flash-free"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:0de23691052431019af62bafa32edb3b9977b7bed29c7d95d37a7e1f195c0512",
+      "checklist": "sha256:b0c74acbd5befde1b2e31ab31b5d11dcff209becbc1fab70512b1f529751dbfa",
+      "images": {
+        "clinical": "sha256:fa01ab77d3c3e03bedb47a28b715ea2dda4771f3e115db58d6b1bba0efb26ede",
+        "consulting": "sha256:78e2a652e4ed27242435af39a7a0ae0d2196f7565efa241cd9a9cfafa2cc9f8a",
+        "editorial": "sha256:4962da484c44c702344bd74f8ca9b1ffc3e13dd207a2f88cd740ff46401eec24",
+        "midnight": "sha256:38efcb16c93a6f41bfd5ecc394ae18537c13001fc0c419ae6a6a59ee00f17864",
+        "neutral": "sha256:b3a49922347ccb7bcd732e91e7670994f05395fd6d98c9dad3cdf6a65f3a3766",
+        "technical": "sha256:0b1ea9e33dd5bca9a9d589e6bfa53d5f899df04f6644dc2806fd215820ce9243"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The dark output panel contains no horizontal data bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Numeric disk usage appears without horizontal bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

@@ -227,10 +227,6 @@
         "answer": "yes",
         "evidence": "A labelled Start and a labelled End are linked by the complete action sequence."
       },
-      "swim-decision-exits": {
-        "answer": "n/a",
-        "evidence": "The single sequence never branches at a decision."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Navy task and endpoint lettering stands out on pale blue-grey."
@@ -714,6 +710,35 @@
           "rule": "swim-decision-exits",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:5a95706e99dba02664ae83b8f7830b05bb16a2d290369d2c5824e3fd15fd62ad",
+      "checklist": "sha256:e9fd698bbd2e2c266c75f72509e57ed29ad021b61b85a191258a72e038947a8e",
+      "images": {
+        "clinical": "sha256:df36ff7675fab2f1597c4dadbfb9ed4cf4304c7b574d6feb62ffbb45e9f596e6",
+        "consulting": "sha256:b1fd315b6b266e3ae5ded247e88a014e758baf0b14246a3549ee9c46d5e182ca",
+        "editorial": "sha256:6a5ac9bb6681453d4e04559d9c47910f00c1f5f1f4ede65a159b4573a31cbd5a",
+        "midnight": "sha256:9aa770821b1f8dc363611743b745ae9114fd0f397989703557c28eb278046a2e",
+        "neutral": "sha256:9bcff86988cbace56bcaca3421ab7b21d79f532cbf0ad4b1c7b7c81c7bb0ca82",
+        "technical": "sha256:9bbad9d8c47b6390d7b96328affd7d99b871a47bbbe79a8312132d4b35d9e500"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "technical": {
+          "swim-decision-exits": {
+            "answer": "n/a",
+            "evidence": "The single sequence never branches at a decision."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "technical",
+          "rule": "swim-decision-exits",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

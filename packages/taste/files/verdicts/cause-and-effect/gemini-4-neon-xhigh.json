@@ -10,7 +10,8 @@
   "images": {
     "clinical": "sha256:28ad631dc5cea347bab8973083dff778a685266bcd5087bb064ec8523832febf",
     "consulting": "sha256:4451789cda2b7b3aaf6e8fd93798e73cf08fb99e89f9ac9929d0c5cd0c560a12",
-    "editorial": "sha256:df8265097610dcb59fbc50b6f4e52eb84957151fc25584e96c6f8251f60db27e"
+    "editorial": "sha256:df8265097610dcb59fbc50b6f4e52eb84957151fc25584e96c6f8251f60db27e",
+    "midnight": "sha256:0aff059b06439c484f9fe3382ca8cf77c91b496ffcfd67f2aeff59914bc2f01b"
   },
   "answers": {
     "clinical": {
@@ -29,6 +30,12 @@
       "cause-presumed-marked": {
         "answer": "n/a",
         "evidence": "No presumed causes exist on the slide: every beige cause strip feeding the terracotta outcome box gives an explicit operational log source—such as two carrier contracts ending 30 June in the contract register and nine hours of weekly Leeds scanner downtime from July—rather than unverified assumptions."
+      }
+    },
+    "midnight": {
+      "cause-presumed-marked": {
+        "answer": "n/a",
+        "evidence": "No assumed cause: all five stacked cause boxes feeding into 'Late deliveries rose from 4% to 11% in Q3 2026' cite concrete sources—HR records (31% turnover), contract register (30 June), order logs (14,200 daily orders), scanner logs (nine hours downtime), and highways agency (12 closed days)."
       }
     }
   }

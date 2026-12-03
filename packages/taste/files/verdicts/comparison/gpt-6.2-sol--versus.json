@@ -7,58 +7,411 @@
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
-  "answers": {},
+  "date": "2026-12-03",
   "images": {
-    "clinical": "sha256:9550eddb6443722557705793b577847b43932181f6bad4688f3dbca362c0ed70",
-    "consulting": "sha256:05a43fd7f5b45af1dd425a241324004b4ed85855406c7ea30a9dcbfcffde1350",
-    "editorial": "sha256:93ced01ca900a1d72a97b4d0fc6ed05623617d7665a19ead72fcc68117a75e8e",
-    "midnight": "sha256:059dd1cb837270e8ac5171fa34161b0bfed9dc4b5727255108ffd078ef2f8f1d",
-    "neutral": "sha256:fa36fd6dd215f45af95f39b01befc8d092edc81fe6be282689e7955a208a5be1",
-    "technical": "sha256:13c6c736b9f677d5bf90b6af49d6ac1e58f08b25001c88019edff5b8e666123b"
+    "clinical": "sha256:f50b3067022c9d7992545b1725303f32a1d32bcc8adfe657bdb4599392e6ce98",
+    "consulting": "sha256:650299d32a73e9501f8fbf721bd0029e2fe911abc1ea32d7bc0004f4055a91e9",
+    "editorial": "sha256:18b6c0cd78fdd06549b09f7bbf696234b6295bb82f54af19cd5572db4d395524",
+    "midnight": "sha256:d9b2f38d157c37035d7b63f501955443505ccba750ff3d0dcb495ef23272203f",
+    "neutral": "sha256:d02a183075e4506e624a7b741ce12f416b6f62d5a2e20f24a913b004c8bc9f64",
+    "technical": "sha256:48426e01be2ff599b70abcffef3a830f263d788e65363f546ad7ae9fe9e64055"
   },
-  "imageDiffs": {
+  "answers": {
     "clinical": {
-      "judgedHash": "sha256:9550eddb6443722557705793b577847b43932181f6bad4688f3dbca362c0ed70",
-      "freshHash": "sha256:9550eddb6443722557705793b577847b43932181f6bad4688f3dbca362c0ed70",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
+      "comparison-subject-count": {
+        "answer": "yes",
+        "evidence": "Branch dispatch and Shared dispatch are the two subjects flanking the central VS."
+      },
+      "comparison-column-heading": {
+        "answer": "yes",
+        "evidence": "The left list opens under Current · Branch dispatch; the list starting with One team assigns jobs opens under Proposed · Shared dispatch."
+      },
+      "comparison-matching-points": {
+        "answer": "yes",
+        "evidence": "Overnight assignment pairs with assignment as calls arrive, separate queues pair with a shared queue, and waiting for a planner pairs with sending the next free crew."
+      },
+      "comparison-shared-columns": {
+        "answer": "yes",
+        "evidence": "The two long top rules span equal-width columns on the same white field, with the opposite current and proposed bullets level across the VS gutter."
+      },
+      "comparison-same-parts": {
+        "answer": "yes",
+        "evidence": "Under each horizontal rule comes a single heading and three rows of inset text with round bullets. The blue stroke changes the proposed column's emphasis."
+      },
+      "comparison-heading-band": {
+        "answer": "yes",
+        "evidence": "The thin gray and thicker blue rules start at the same height. The dispatch headings share a baseline, and Branches assign jobs starts level with One team assigns jobs."
+      },
+      "comparison-one-accent": {
+        "answer": "yes",
+        "evidence": "A strong blue top rule marks Proposed · Shared dispatch. The stroke over Current · Branch dispatch is light gray."
+      },
+      "comparison-versus-order": {
+        "answer": "yes",
+        "evidence": "Current · Branch dispatch stands on the left of VS, and Proposed · Shared dispatch stands on the right."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold summary beginning Shared dispatch would assign jobs and both large state headings are deep ink against a white field."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The current points start with Branches assign, Each branch uses and Urgent calls wait. Their counterparts use the same declarative form with One team assigns, All branches use and Urgent calls go."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "There is no ordered list. Under the clinical slide's light gray rule, three small dots introduce branch dispatch practices covering overnight assignment, local queues and planner availability."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Small filled dots mark the independent shared-dispatch points about immediate assignment, the common queue and the next free crew."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Current · Branch dispatch introduces the branch practices, and Proposed · Shared dispatch introduces the one-team practices."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The current list lines end with overnight, queue and planner. The proposed lines end with arrive, queue and crew. All six ends are unpunctuated."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "There are no icons on list items. Plain round bullets precede both queue statements and the four surrounding points."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The regular-weight lines Each branch uses its own queue and All branches use a shared queue appear in near-black ink directly on white."
+      }
     },
     "consulting": {
-      "judgedHash": "sha256:05a43fd7f5b45af1dd425a241324004b4ed85855406c7ea30a9dcbfcffde1350",
-      "freshHash": "sha256:05a43fd7f5b45af1dd425a241324004b4ed85855406c7ea30a9dcbfcffde1350",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
+      "comparison-subject-count": {
+        "answer": "yes",
+        "evidence": "The two large serif subject names identify Branch dispatch and Shared dispatch, one on each side of the small serif VS."
+      },
+      "comparison-column-heading": {
+        "answer": "yes",
+        "evidence": "The large serif Current · Branch dispatch label sits above Branches assign jobs overnight, and Proposed · Shared dispatch sits above One team assigns jobs as calls arrive."
+      },
+      "comparison-matching-points": {
+        "answer": "yes",
+        "evidence": "Reading across each row compares when jobs are assigned, whose queue they enter, and how urgent calls are handled. The two Urgent calls sentences close the lists at the same level."
+      },
+      "comparison-shared-columns": {
+        "answer": "yes",
+        "evidence": "The column-width top strokes share a top edge, and the white center gutter separates the serif heading row and three aligned sans-serif point rows."
+      },
+      "comparison-same-parts": {
+        "answer": "yes",
+        "evidence": "Both sides repeat the sequence of a top stroke, a serif state-and-subject heading, and three sans-serif bullets with the same hanging indent."
+      },
+      "comparison-heading-band": {
+        "answer": "yes",
+        "evidence": "The serif Current and Proposed labels occupy the same height below the rules, with the two job-assignment lines starting together on the next row."
+      },
+      "comparison-one-accent": {
+        "answer": "yes",
+        "evidence": "The vivid blue-violet stroke spans the Proposed column above its serif label. The Current column opens with a fine neutral-gray stroke."
+      },
+      "comparison-versus-order": {
+        "answer": "yes",
+        "evidence": "The serif state labels identify Branch dispatch as Current to the left of the divider and Shared dispatch as Proposed to its right."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The black serif subject lines and the bold sans-serif takeaway above them stand on unshaded white."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each bullet is a present-tense subject–verb statement. The paired queue entries use Each branch uses and All branches use, and both closing statements start with Urgent calls."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "The slide has no ordered list. Beneath the large serif headings, the statements about each branch's own queue and the shared queue describe alternative setups on the middle row."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The independent observations use round dots in the left margin of each list, including across from Urgent calls wait for a planner and Urgent calls go to the next free crew."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The prominent serif dispatch labels orient their lists. The branch label leads into the overnight practice, and the shared label leads into the as-calls-arrive practice."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The six bullets end on words. The urgent-call lines stop at planner and crew, and the two queue lines stop at queue without punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "There are no icons on the list items. The marker before One team assigns jobs has the same plain circular bullet shape as the marker before the next free crew line."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The two urgent-call statements use near-black sans-serif letters directly on the white background."
+      }
     },
     "editorial": {
-      "judgedHash": "sha256:93ced01ca900a1d72a97b4d0fc6ed05623617d7665a19ead72fcc68117a75e8e",
-      "freshHash": "sha256:93ced01ca900a1d72a97b4d0fc6ed05623617d7665a19ead72fcc68117a75e8e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
+      "comparison-subject-count": {
+        "answer": "yes",
+        "evidence": "Beneath the takeaway there are two subjects on the cream field, each with a serif dispatch label and a three-point list."
+      },
+      "comparison-column-heading": {
+        "answer": "yes",
+        "evidence": "The serif line under the gray rule names Current · Branch dispatch, and the serif line under the rust rule names Proposed · Shared dispatch. Their points begin below both labels."
+      },
+      "comparison-matching-points": {
+        "answer": "yes",
+        "evidence": "The queue comparison sits in the middle on both sides. Overnight and as calls arrive share the row above it, with the planner and free-crew responses sharing the row below."
+      },
+      "comparison-shared-columns": {
+        "answer": "yes",
+        "evidence": "The warm page background continues through the gutter. Matching column widths and indents keep the large dots and their text in a common set of three rows."
+      },
+      "comparison-same-parts": {
+        "answer": "yes",
+        "evidence": "The branch and shared sections both stack a full-width hairline or stripe, a serif heading, and a three-entry list. Each row uses a filled dot followed by a single text line."
+      },
+      "comparison-heading-band": {
+        "answer": "yes",
+        "evidence": "The left and right serif headings begin and end at the same height under the horizontal rules, and the first pair of bullet dots share a centerline below them."
+      },
+      "comparison-one-accent": {
+        "answer": "yes",
+        "evidence": "A rust-colored stripe over Shared dispatch is the sole subject accent. Branch dispatch has a pale neutral line over its heading."
+      },
+      "comparison-versus-order": {
+        "answer": "yes",
+        "evidence": "The left-hand Current label identifies Branch dispatch below the light rule. The right-hand Proposed label identifies Shared dispatch below the rust stripe."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark headline and near-black serif labels have strong contrast on the pale cream canvas. The smaller VS appears in dark brown-gray in the open gutter."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Verbs follow subjects throughout. Branches assign and One team assigns describe timing, Each branch uses and All branches use describe queues, and both last sentences begin Urgent calls."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "There is no ordered or ranked list on the cream slide. The two Urgent calls lines sit next to each other, contrasting the planner wait with sending the next free crew."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The middle queue facts and the timing and urgency facts above and below them use prominent filled-dot bullets in both columns."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The serif subject names introduce the text before the first filled dots. The branch heading covers the overnight and own-queue practices, and the shared heading covers immediate assignment and the common queue."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The lists stop at the last content word without a mark. The top pair ends at overnight and arrive, the middle pair at queue, and the bottom pair at planner and crew."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "There are no icons on the list items. Each branch uses its own queue and All branches use a shared queue each have one solid circular bullet."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark sans-serif text sits directly on cream, including the long proposed line One team assigns jobs as calls arrive."
+      }
     },
     "midnight": {
-      "judgedHash": "sha256:059dd1cb837270e8ac5171fa34161b0bfed9dc4b5727255108ffd078ef2f8f1d",
-      "freshHash": "sha256:059dd1cb837270e8ac5171fa34161b0bfed9dc4b5727255108ffd078ef2f8f1d",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
+      "comparison-subject-count": {
+        "answer": "yes",
+        "evidence": "One white Branch dispatch heading and one white Shared dispatch heading sit on opposite sides of the slate-colored VS."
+      },
+      "comparison-column-heading": {
+        "answer": "yes",
+        "evidence": "At the top of the left list, the white Current · Branch dispatch label names the model behind the three bullets. The right list begins with its own white Proposed · Shared dispatch label."
+      },
+      "comparison-matching-points": {
+        "answer": "yes",
+        "evidence": "Across the dark gutter, the first row contrasts overnight with as calls arrive, the second contrasts own with shared queues, and the third contrasts the planner with the free crew."
+      },
+      "comparison-shared-columns": {
+        "answer": "yes",
+        "evidence": "A single navy plane holds both lists. The opposing white bullets line up over three rows, and the equal-length rules start at each column's heading edge."
+      },
+      "comparison-same-parts": {
+        "answer": "yes",
+        "evidence": "The gray and blue top strokes lead into the same content pattern on their respective sides. Each has a single bold white heading followed by three white bullet lines."
+      },
+      "comparison-heading-band": {
+        "answer": "yes",
+        "evidence": "The two white heading lines have the same top and baseline. The first white bullets below them also align horizontally, beneath the gray and blue strokes."
+      },
+      "comparison-one-accent": {
+        "answer": "yes",
+        "evidence": "The bright periwinkle line sits above Proposed · Shared dispatch. The line above Current · Branch dispatch blends into the slate tones of the dark canvas."
+      },
+      "comparison-versus-order": {
+        "answer": "yes",
+        "evidence": "The dark slide places the white Current · Branch dispatch text left of VS, with the blue-rule Proposed · Shared dispatch column to the right."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White type carries the main takeaway and both subject headings on deep navy. The muted VS is still visibly lighter than its background."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The six white bullet lines are all active present-tense statements. The first pair starts Branches assign and One team assigns, and the last pair starts Urgent calls wait and Urgent calls go."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "The dark slide shows no ordered list. The three white bullets below the blue stroke describe independent aspects of shared dispatch, including one team assigning jobs and all branches using one queue."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "White dots mark three independent statements per subject, including the two middle points about separate and shared queues."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Under each top stroke, a large white dispatch heading introduces its own list before the smaller white assignment statement."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The first white bullet on the left stops after overnight and the first on the right after arrive. The four lower white lines likewise stop on their last word without a trailing mark."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "The lists contain no item icons. The light dots before Branches assign jobs overnight and One team assigns jobs as calls arrive are simple bullets."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The regular white type on navy gives the queue and urgent-call lines strong text-to-background contrast on both sides."
+      }
     },
     "neutral": {
-      "judgedHash": "sha256:fa36fd6dd215f45af95f39b01befc8d092edc81fe6be282689e7955a208a5be1",
-      "freshHash": "sha256:fa36fd6dd215f45af95f39b01befc8d092edc81fe6be282689e7955a208a5be1",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
+      "comparison-subject-count": {
+        "answer": "yes",
+        "evidence": "The slide compares two dispatch models in two open columns, with the gray VS occupying the gap between their bold labels."
+      },
+      "comparison-column-heading": {
+        "answer": "yes",
+        "evidence": "The large dark heading above the left bullets identifies Current · Branch dispatch. The one set flush left underneath the blue rule identifies Proposed · Shared dispatch."
+      },
+      "comparison-matching-points": {
+        "answer": "yes",
+        "evidence": "The Branches and One team statements pair at the top, Each branch and All branches pair in the middle, and the two matching Urgent calls openings mark the bottom pair."
+      },
+      "comparison-shared-columns": {
+        "answer": "yes",
+        "evidence": "The first three bullet dots on the left have counterparts directly across the white gutter. Both inset text blocks and their bold headings use the same spacing beneath their respective top strokes."
+      },
+      "comparison-same-parts": {
+        "answer": "yes",
+        "evidence": "Both columns have a top line, a bold sans-serif state label joined to a dispatch name by a middle dot, and three identically indented bulleted statements."
+      },
+      "comparison-heading-band": {
+        "answer": "yes",
+        "evidence": "The large Current and Proposed words are aligned along their top and baseline. A matching gap below them places the overnight and as-calls-arrive entries exactly opposite each other."
+      },
+      "comparison-one-accent": {
+        "answer": "yes",
+        "evidence": "The saturated royal-blue line runs over the proposed model only. Above the current model, the corresponding line is fine and light gray."
+      },
+      "comparison-versus-order": {
+        "answer": "yes",
+        "evidence": "Reading left to right across the heading row gives Current · Branch dispatch, the gray VS, and Proposed · Shared dispatch."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dispatch takeaway and both state labels are near-black on white, with the smaller VS set in a darker gray than the top divider stroke."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The six points each have an expressed subject and a present-tense verb. The queue sentences make the matching construction especially clear with Each branch uses and All branches use."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "There is no ordered list under either bold state label. The top two black bullets compare assigning jobs overnight with assigning jobs as calls arrive, two alternatives on a single row."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "A dark dot leads each standalone point, from Branches assign jobs overnight on the left to Urgent calls go to the next free crew on the right."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The bold state-and-subject labels immediately precede the bullets. The existing-branch list starts with overnight assignments, and the shared model starts with assigning jobs as calls arrive."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The middle statements both end on queue with no punctuation. The assignment and urgent-call lines also finish on their last content words without a comma, semicolon or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No list items have icons. The last point on each side, about the planner or next free crew, starts with a filled round bullet."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The body text for Branches assign jobs overnight and One team assigns jobs as calls arrive is nearly black on white, matching the other four points."
+      }
     },
     "technical": {
-      "judgedHash": "sha256:13c6c736b9f677d5bf90b6af49d6ac1e58f08b25001c88019edff5b8e666123b",
-      "freshHash": "sha256:13c6c736b9f677d5bf90b6af49d6ac1e58f08b25001c88019edff5b8e666123b",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
+      "comparison-subject-count": {
+        "answer": "yes",
+        "evidence": "Two dispatch subjects occupy the pale blue-gray canvas. Each is introduced by a bold state label, with VS standing in the space between them."
+      },
+      "comparison-column-heading": {
+        "answer": "yes",
+        "evidence": "The left-side title directly beneath the muted rule names the current branch model, while the bold title under the blue rule names the proposed shared model before its list."
+      },
+      "comparison-matching-points": {
+        "answer": "yes",
+        "evidence": "Reading down the right side gives jobs as calls arrive, a shared queue and the next free crew. Each has its counterpart on the left at the same position with overnight jobs, own queues and a planner."
+      },
+      "comparison-shared-columns": {
+        "answer": "yes",
+        "evidence": "The rules occupy matching spans on the pale background. The two point lists use closely spaced rows, with each right-hand line sitting level with its counterpart to the left of VS."
+      },
+      "comparison-same-parts": {
+        "answer": "yes",
+        "evidence": "Each column gives a top stroke, a compact bold dispatch heading, and three single-line bullets with a narrow dot-to-text gap."
+      },
+      "comparison-heading-band": {
+        "answer": "yes",
+        "evidence": "Both horizontal rules start at the same vertical position and lead into equal-height one-line heading bands. The assignment statements begin at the same height across the two columns."
+      },
+      "comparison-one-accent": {
+        "answer": "yes",
+        "evidence": "The dark blue stroke marks the proposed shared model. The corresponding narrow line over the branch model uses a pale slate neutral."
+      },
+      "comparison-versus-order": {
+        "answer": "yes",
+        "evidence": "Current · Branch dispatch opens the left column above the overnight point. Proposed · Shared dispatch opens the right column above the as-calls-arrive point."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The take-away and state-heading letters are deep navy, while VS is dark slate. All sit directly on the very pale blue-gray background."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The bullet grammar remains declarative from the assignment pair with assign and assigns, through the queue pair with uses and use, to the urgent pair with wait and go."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "There is no ordered or ranked list. Assigning overnight and assigning as calls arrive contrast the timing of two dispatch approaches in the opening row."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The small dot markers on the pale field introduce one statement per aspect, including the paired Each branch and All branches queue lines in the middle."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The short bold state headers introduce both groups immediately above the first small dots. Current names the branch system, and Proposed names the shared system."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The technical slide leaves each point ending bare. Queue ends the middle line of each group, while planner and crew close the lists without punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "There are no item icons in either list. The compact dark round bullets used for the queue row are repeated on the timing and urgent-call rows."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The text of the bullets, including Urgent calls go to the next free crew, is dark navy against the pale blue-gray canvas."
+      }
     }
   },
   "history": [

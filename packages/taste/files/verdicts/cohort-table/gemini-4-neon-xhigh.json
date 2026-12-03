@@ -1,0 +1,21 @@
+{
+  "block": "cohort-table",
+  "definition": "sha256:55d6632ed4b4372f0810ea960164b92182b42dfadc41e83d050ee280b293e3fd",
+  "checklist": "sha256:cd942c82f732f5a90284e0eb50738180d08864b9b2f08041ff1b7af27dba41db",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "midnight": "sha256:80efd1560f65a49d168cc4e2e5409313242f077f34448a60fb585ece21ea579c"
+  },
+  "answers": {
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: this slide shows a triangular subscriber-retention heatmap with left-aligned cohort rows (2025-01 through 2025-06), subscriber counts, and shaded blue percentage cells across M1–M8."
+      }
+    }
+  }
+}

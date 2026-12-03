@@ -1,0 +1,21 @@
+{
+  "block": "sensitivity-table",
+  "definition": "sha256:7d7ba8009e40fd29cf610714142e897bda0f8a7f15a1f8d0f52789c14b4f06ce",
+  "checklist": "sha256:c234fa818e34f69f98cdafb3cbe7a70386610d9b23c7ca9a02711b2b24874fb7",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "midnight": "sha256:d31997fd974f9adc0545a036e460e5b86a71d07e718f4d8145a6a5bb30a24e68"
+  },
+  "answers": {
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars or bar-side category labels: the slide is a 5x5 numeric sensitivity matrix crossing discount rates (7.0%–9.0%) against perpetuity growth rates (1.0%–3.0%), with the base case $39.20 cell outlined in blue."
+      }
+    }
+  }
+}

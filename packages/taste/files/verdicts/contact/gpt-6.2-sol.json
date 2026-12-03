@@ -9,6 +9,8 @@
   "date": "2026-12-03",
   "images": {
     "clinical": "sha256:2a66d8ce75357e6e7c3e5780ec91fc8e68a60ef652dd85b072238d8cec00d572",
+    "consulting": "sha256:fbd15d4e6cea3a03128c9028c179cc58df895c42419003bb5c312ab7e1310eac",
+    "technical": "sha256:b1b73af3c0785fba298c440333c916ac01d81134b147374e28502cf074c3cd67",
     "neutral": "sha256:a9dda53fa8163d18448620c4024180b4e5a12366ef0d0810ee0d95dcbab65862"
   },
   "answers": {
@@ -16,13 +18,48 @@
       "label-plain-terms": {
         "answer": "no",
         "evidence": "The slide stacks roles such as Engagement partner above a bare phone number and email address. It has no field label and accompanying exhibit text that name the same item."
+      },
+      "contact-real-portrait": {
+        "answer": "n/a",
+        "evidence": "There are no photos. The three pale disks in the contact row carry the monograms MC, SO, and LB beside each person's details."
+      }
+    },
+    "consulting": {
+      "contact-real-portrait": {
+        "answer": "n/a",
+        "evidence": "No photos appear anywhere in the row. Sam Okafor's center entry pairs a gray SO disk with the Operations lead title, flanked by MC and LB disks."
       }
     },
     "neutral": {
       "contact-real-portrait": {
-        "answer": "yes",
-        "evidence": "The cool-grey circle beside Maya Chen’s bold name shows MC. Sam and Lena also have lettered circles, so the row uses initials for every contact."
+        "answer": "n/a",
+        "evidence": "There are no photos. The left contact for Engagement partner Maya Chen has MC in a flat circle, and the other two entries use the same circle treatment for their initials."
+      }
+    },
+    "technical": {
+      "contact-real-portrait": {
+        "answer": "n/a",
+        "evidence": "No photos appear in this blue-gray contact strip. Lena Berg's right-hand block starts with an LB circle and then lists her Finance lead role, phone, and email."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:327492fc01b34127f10971be54b0fbf2d303ac782d005b700a21811384e06e6b",
+      "checklist": "sha256:29ef8706dadec379656bc5ce49883188240db349898b0ad53dee8ae10c293772",
+      "images": {
+        "clinical": "sha256:2a66d8ce75357e6e7c3e5780ec91fc8e68a60ef652dd85b072238d8cec00d572",
+        "neutral": "sha256:a9dda53fa8163d18448620c4024180b4e5a12366ef0d0810ee0d95dcbab65862"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "neutral": {
+          "contact-real-portrait": {
+            "answer": "yes",
+            "evidence": "The cool-grey circle beside Maya Chen’s bold name shows MC. Sam and Lena also have lettered circles, so the row uses initials for every contact."
+          }
+        }
+      }
+    }
+  ]
 }

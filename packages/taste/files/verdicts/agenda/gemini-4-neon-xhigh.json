@@ -8,10 +8,10 @@
   },
   "date": "2026-12-03",
   "images": {
-    "consulting": "sha256:ee4ac8513e07365d847f2694bdcdfd4c4a0d5960482df9d32aa20e1655935540",
-    "midnight": "sha256:36e2a35a23a3789f110b62e8359f2c7a6adf0ce2ae3bd2a9fc59bd47c37a0874",
     "clinical": "sha256:4516564f805a6e6f9aa811a0716ec7d90ba049d4d3af27a788048306588d1920",
+    "consulting": "sha256:ee4ac8513e07365d847f2694bdcdfd4c4a0d5960482df9d32aa20e1655935540",
     "editorial": "sha256:08867d0a6a6be5b6cad8f645441962dca466f8f65f8d4192acb31819d25d248e",
+    "midnight": "sha256:36e2a35a23a3789f110b62e8359f2c7a6adf0ce2ae3bd2a9fc59bd47c37a0874",
     "neutral": "sha256:ff3d558028250dfad1ceb26261161cc734829a20bc6d2f343a91efd4bb9dd27b",
     "technical": "sha256:05acbf4b56f1211b4bfdc7b9a6d7f35593233b77789048b6f0f9b5270d801d6d"
   },
@@ -28,6 +28,34 @@
       "label-contrast": {
         "answer": "n/a",
         "evidence": "No exhibit labels are shown: instead of annotated graphic elements, the crisp white slide holds four numbered agenda rows in cool slate text with deep blue styling on '3 Germany entry decision' and '30 min · Lea · Decision' below it."
+      },
+      "agenda-deck-order": {
+        "answer": "yes",
+        "evidence": "Four circular-numbered rows run sequentially from 1 ('Nordic pilot results') through 2 ('Benelux launch and store plan') and 3 ('Germany entry decision') to 4 ('Germany hiring plan'), progressing chronologically from past pilot findings to rollout, entry decision, and hiring."
+      },
+      "agenda-item-count": {
+        "answer": "yes",
+        "evidence": "Exactly four numbered agenda rows appear down the left side of the crisp white canvas, comfortably within the 2–7 ceiling, with no nested sub-topics listed beneath any section."
+      },
+      "agenda-topic-names": {
+        "answer": "yes",
+        "evidence": "All four titles fit on a single short line as compact noun phrases ('Nordic pilot results', 'Benelux launch and store plan', 'Germany entry decision', 'Germany hiring plan') without full sentences or sub-bullets."
+      },
+      "agenda-current-marked": {
+        "answer": "yes",
+        "evidence": "Step 3 ('Germany entry decision') stands out via a solid royal-blue circular badge with a white numeral and matching blue title, while items 1, 2, and 4 remain fixed in order with pale blue-grey circles and subdued slate headings."
+      },
+      "agenda-meeting-fields": {
+        "answer": "yes",
+        "evidence": "Directly under every topic sits a single dot-separated slate metadata line specifying duration, lead, and purpose: '20 min · Ana · Information', '25 min · Jonas · Information', '30 min · Lea · Decision', and '15 min · Jonas · Discussion'."
+      },
+      "agenda-not-a-summary": {
+        "answer": "yes",
+        "evidence": "Each entry names only its discussion subject and meeting logistics, omitting pilot metrics, store targets, and decision recommendations so findings remain on subsequent slides."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the slide contains a left-aligned four-step vertical meeting agenda with circular number badges and no bar chart."
       }
     },
     "consulting": {
@@ -46,6 +74,30 @@
       "label-contrast": {
         "answer": "n/a",
         "evidence": "The exhibit shows no diagram or chart labels: the entire slide consists of four left-aligned numbered agenda items, with 'Germany entry decision' highlighted in bright blue and items 1, 2, and 4 set in charcoal."
+      },
+      "agenda-deck-order": {
+        "answer": "yes",
+        "evidence": "Steps 1 to 4 follow a coherent meeting arc—reviewing the Nordic pilot first, covering the Benelux store rollout second, deciding Germany entry third, and discussing Germany hiring last—with each label matching its listed session type."
+      },
+      "agenda-item-count": {
+        "answer": "yes",
+        "evidence": "The vertical list contains four top-level topics (1 through 4), staying within 2–7 entries and keeping detailed sub-items off the agenda slide."
+      },
+      "agenda-topic-names": {
+        "answer": "yes",
+        "evidence": "Each numbered row pairs a three- to five-word single-line topic heading in open humanist sans-serif with one compact metadata line, avoiding prose sentences or bulleted breakdowns."
+      },
+      "agenda-current-marked": {
+        "answer": "yes",
+        "evidence": "Item 3 is clearly active with a vivid electric-blue filled badge and bright blue 'Germany entry decision' heading, whereas items 1, 2, and 4 stay anchored in their slots using soft neutral-grey circles and warm charcoal-grey muted labels."
+      },
+      "agenda-meeting-fields": {
+        "answer": "yes",
+        "evidence": "All four agenda rows include time allocation (15–30 min), named facilitator (Ana, Jonas, or Lea), and session intent (Information, Decision, or Discussion) on a smaller sub-line beneath each title."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars or beside-bar category labels: the white slide consists solely of four stacked numbered meeting entries with circular step indicators and duration/owner captions."
       }
     },
     "editorial": {
@@ -60,6 +112,34 @@
       "label-contrast": {
         "answer": "n/a",
         "evidence": "The exhibit shows no labels on a figure or chart: the ivory slide displays solely four stacked numbered agenda topics from 'Nordic pilot results' (20 min) through 'Germany hiring plan' (15 min), with terracotta highlighting on item 3."
+      },
+      "agenda-deck-order": {
+        "answer": "yes",
+        "evidence": "On the warm ivory sheet, items progress logically in numbered sequence from 'Nordic pilot results' (1) and 'Benelux launch and store plan' (2) into 'Germany entry decision' (3) and 'Germany hiring plan' (4), with each name directly introducing its discussion."
+      },
+      "agenda-item-count": {
+        "answer": "yes",
+        "evidence": "Only four top-level items make up the agenda, keeping the count inside 2–7 with zero nested sub-topics underneath."
+      },
+      "agenda-topic-names": {
+        "answer": "yes",
+        "evidence": "Every numbered item uses a concise single-line topic phrase of three to five words without sentence punctuation, verb-led takeaways, or sub-bullets."
+      },
+      "agenda-current-marked": {
+        "answer": "yes",
+        "evidence": "Item 3 ('Germany entry decision') is singled out in burnt rust-terracotta with a solid terracotta circle badge and white '3', while entries 1, 2, and 4 stay positioned around it in pale sand badges and muted taupe-grey lettering."
+      },
+      "agenda-meeting-fields": {
+        "answer": "yes",
+        "evidence": "Beneath each topic heading, smaller warm-grey text explicitly lists minutes, owner, and meeting role across all four entries (Ana 20 min Information, Jonas 25 min Information, Lea 30 min Decision, Jonas 15 min Discussion)."
+      },
+      "agenda-not-a-summary": {
+        "answer": "yes",
+        "evidence": "The block restricts itself to bare section titles and session logistics—no pilot conclusions, Benelux numbers, or Germany recommendations are previewed here."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: instead of horizontal bars, the cream slide renders four vertically spaced agenda items marked by small circular badges."
       }
     },
     "midnight": {
@@ -78,6 +158,30 @@
       "label-contrast": {
         "answer": "n/a",
         "evidence": "No exhibit labels appear to evaluate: the layout is purely a four-row vertical agenda list with muted slate-blue badges for rows 1, 2, and 4 and light blue emphasis on row 3 ('Germany entry decision')."
+      },
+      "agenda-deck-order": {
+        "answer": "yes",
+        "evidence": "Numbered 1 through 4 down the dark canvas, the sequence moves cleanly from historical Nordic pilot results to Benelux store planning, then to the active Germany entry decision and follow-up hiring discussion."
+      },
+      "agenda-item-count": {
+        "answer": "yes",
+        "evidence": "The meeting list holds four items total, falling right in the middle of the 2–7 limit without expanding any section into sub-topics."
+      },
+      "agenda-topic-names": {
+        "answer": "yes",
+        "evidence": "All four entries are brief one-line noun phrases ('Nordic pilot results' through 'Germany hiring plan'), carrying no full sentences and no nested bullet lists."
+      },
+      "agenda-current-marked": {
+        "answer": "yes",
+        "evidence": "Row 3 lights up in bright periwinkle-sky blue with a solid light-blue '3' badge holding a dark numeral, while rows 1, 2, and 4 keep their original positions in low-contrast dark-slate circles and dimmed silver-grey type."
+      },
+      "agenda-meeting-fields": {
+        "answer": "yes",
+        "evidence": "Every row displays a complete trio of meeting fields directly below its title: time in minutes (20, 25, 30, 15 min), presenter name (Ana, Jonas, Lea, Jonas), and item type (Information, Decision, or Discussion)."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars or beside-bar labels are present: this dark-ground slide shows a four-item numbered agenda stack with round step markers and metadata captions."
       }
     },
     "neutral": {
@@ -92,6 +196,34 @@
       "label-contrast": {
         "answer": "n/a",
         "evidence": "No exhibit labels exist on this slide: all ink belongs to a four-item numbered agenda list (three gray circles plus one cobalt circle 3) with plain duration, owner, and session-kind metadata underneath each topic."
+      },
+      "agenda-deck-order": {
+        "answer": "yes",
+        "evidence": "The four numbered rows trace the natural meeting progression—pilot outcomes (1), Benelux launch plan (2), Germany entry decision (3), and Germany hiring plan (4)—with each title matching the section it opens."
+      },
+      "agenda-item-count": {
+        "answer": "yes",
+        "evidence": "Four distinct items make up the block, staying comfortably within 2 to 7 entries and leaving detailed agenda breakdowns to their respective slides."
+      },
+      "agenda-topic-names": {
+        "answer": "yes",
+        "evidence": "Set in clean neo-grotesque sans-serif, all four headings stay on one short line as crisp topic labels with neither explanatory sentences nor sub-bullets."
+      },
+      "agenda-current-marked": {
+        "answer": "yes",
+        "evidence": "Current section 3 is emphasized with a saturated cobalt-blue circle badge and cobalt title ('Germany entry decision'), while inactive items 1, 2, and 4 remain in place with light grey circles and softened medium-grey text."
+      },
+      "agenda-meeting-fields": {
+        "answer": "yes",
+        "evidence": "Each numbered topic carries its full schedule line beneath it, pairing duration, lead person, and purpose ('20 min · Ana · Information' through '15 min · Jonas · Discussion')."
+      },
+      "agenda-not-a-summary": {
+        "answer": "yes",
+        "evidence": "Only topic labels and time/owner/purpose tags appear on the slide, keeping analytical findings, numbers, and conclusions for the slides that follow."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the white layout displays four stacked agenda items beside circular indices 1–4 rather than any horizontal bar chart."
       }
     },
     "technical": {
@@ -106,6 +238,34 @@
       "label-contrast": {
         "answer": "n/a",
         "evidence": "The exhibit shows no chart or diagram labels; the cool off-white canvas contains only four numbered agenda topics and their middot metadata lines ('20 min · Ana · Information' through '15 min · Jonas · Discussion')."
+      },
+      "agenda-deck-order": {
+        "answer": "yes",
+        "evidence": "Items 1 through 4 proceed in clear operational order—from reviewing Nordic pilot results and the Benelux store plan to deciding Germany entry and discussing hiring—matching each listed section."
+      },
+      "agenda-item-count": {
+        "answer": "yes",
+        "evidence": "The cool-tinted slide presents four numbered sections in total, inside the 2–7 range and free of nested sub-topics."
+      },
+      "agenda-topic-names": {
+        "answer": "yes",
+        "evidence": "Rendered in wide geometric sans-serif, every agenda entry is a brief single-line topic name of three to five words with no prose sentences or bulleted sub-items."
+      },
+      "agenda-current-marked": {
+        "answer": "yes",
+        "evidence": "Step 3 ('Germany entry decision') is called out by a solid deep-navy circle and matching navy title text, while steps 1, 2, and 4 stay fixed in their 1–4 slots with pale grey-blue badges and muted blue-grey labels."
+      },
+      "agenda-meeting-fields": {
+        "answer": "yes",
+        "evidence": "Under every heading, a secondary line specifies all three meeting fields—duration in minutes, session leader, and purpose (Information, Information, Decision, Discussion)."
+      },
+      "agenda-not-a-summary": {
+        "answer": "yes",
+        "evidence": "The agenda lists only section names and meeting logistics without stating pilot outcomes, launch figures, or recommended decisions."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars or adjacent bar category labels: the pale cool-grey slide contains a four-row vertical numbered agenda with circular badges."
       }
     }
   }

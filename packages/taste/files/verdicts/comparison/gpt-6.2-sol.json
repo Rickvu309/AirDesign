@@ -37,10 +37,6 @@
         "answer": "yes",
         "evidence": "Only the Build option emphasized by the savings headline has a blue rule. Buy's is gray."
       },
-      "comparison-versus-order": {
-        "answer": "n/a",
-        "evidence": "Build and Buy are choices, with no current or proposed-state labels."
-      },
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "Takes, Costs, Keeps and Shares are parallel present-tense verb openings."
@@ -99,10 +95,6 @@
         "answer": "yes",
         "evidence": "All items open with third-person verbs such as Takes, Costs and Shares."
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Time, cost and roadmap control are attributes without a stated rank."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "Each attribute starts with a plain dot in both columns."
@@ -153,17 +145,9 @@
         "answer": "yes",
         "evidence": "Only the Build column has a rust rule. Buy uses a neutral gray rule."
       },
-      "comparison-versus-order": {
-        "answer": "n/a",
-        "evidence": "Build and Buy are alternative options, with neither named as the current state."
-      },
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "Takes, Costs, Keeps and Shares start all items as present-tense verb phrases."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "The points describe three comparison criteria without a sequence or ranking."
       },
       "list-item-unordered": {
         "answer": "yes",
@@ -176,10 +160,6 @@
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "Every bullet ends after its last content word."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "There are plain bullets with no icons."
       },
       "list-item-contrast": {
         "answer": "yes",
@@ -218,10 +198,6 @@
       "comparison-one-accent": {
         "answer": "yes",
         "evidence": "Build has the only light blue rule, and Buy's rule is muted gray."
-      },
-      "comparison-versus-order": {
-        "answer": "n/a",
-        "evidence": "Build and Buy describe two sourcing options without current and proposed designations."
       },
       "list-item-parallel": {
         "answer": "yes",
@@ -804,6 +780,91 @@
           "rule": "list-item-numbering",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:c5fae97ab65021f70f210800f5f6609953b5da17cd4da0ca103534e1f1e3e07e",
+      "checklist": "sha256:f4f0af4c89b36c5f5310b0a4f4addf2ac53a62d5ea898474e8df6c3044a614f8",
+      "images": {
+        "clinical": "sha256:3be570b80c743da3bc4d378565cd1a063beb0e0b6ea27e664343a53a100a3a03",
+        "consulting": "sha256:c9c7bdee8144e5145fb16c0924ad1796cf173903251bdd64134e1c4f0d78f6aa",
+        "editorial": "sha256:71b0f39d346fde7a60cd018354ad426eccfa2b60281649896e0ab5bca3d74c14",
+        "midnight": "sha256:af62019f26ada08251cad2caf60cefcfeda347a4ec784149188b346fa4c380cb",
+        "neutral": "sha256:76c93fa24ef2088ed4056089422131b37a093cbf2843432736f2428a25ce5b27",
+        "technical": "sha256:fda10b5633ad95e31bafd6b90d3549b5d0165d533f84fc957586178970b4a990"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "comparison-versus-order": {
+            "answer": "n/a",
+            "evidence": "Build and Buy are choices, with no current or proposed-state labels."
+          }
+        },
+        "editorial": {
+          "comparison-versus-order": {
+            "answer": "n/a",
+            "evidence": "Build and Buy are alternative options, with neither named as the current state."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "The points describe three comparison criteria without a sequence or ranking."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "There are plain bullets with no icons."
+          }
+        },
+        "midnight": {
+          "comparison-versus-order": {
+            "answer": "n/a",
+            "evidence": "Build and Buy describe two sourcing options without current and proposed designations."
+          }
+        },
+        "consulting": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Time, cost and roadmap control are attributes without a stated rank."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "comparison-versus-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "comparison-versus-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "comparison-versus-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

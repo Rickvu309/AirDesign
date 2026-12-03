@@ -6,58 +6,315 @@
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
-  "answers": {},
+  "date": "2026-12-03",
   "images": {
-    "clinical": "sha256:c838ef38d0cfd40fbb29acedf372663be591149c6f861d80283b310df5cf177f",
-    "consulting": "sha256:ef7a86d5653b65eeb2d376ffd78906091e891ebba4de5c93d29040ca9492d487",
-    "editorial": "sha256:7929fa97ea06ed95b95aa8d222a27d1a1dd6c0f1bb1327d87eb6f9f88665db67",
-    "midnight": "sha256:f10f9b9dc4ceb2884a865ab3582a16a9f02ae40200d5d8fabcee9a49a52351b1",
-    "neutral": "sha256:64923a4892e5fedf17d727605cfb55129a5332694fbb1f79a6690352a63f8219",
-    "technical": "sha256:fa801b33d9ad9776de0bda12eaaa318754b0ba37f86c86e35243b14318ba2828"
+    "clinical": "sha256:e1a042ea9ea26e7bc227213430ef1221e2d5ca0f7a9468223b7f4f6e89c484a3",
+    "consulting": "sha256:b43b22b509194561eccda39008bf9b89f8e8d6d550f7d6050bb012d65661a8d2",
+    "editorial": "sha256:450047531bd833f1baf16b38b54a2c2a57cabb2a934f851b662f570ccddc8be6",
+    "midnight": "sha256:e1515fd05032549144809cd32c2420eaaf3060d14b6c4ba330b4590147de0516",
+    "neutral": "sha256:3fa0523205679e69ae4855649556390915bd9b99fb214289f63ed598e042d38a",
+    "technical": "sha256:085759dbb76d157e98c196ee5a0470291e5986cc4ec2699e2a161c743e0161a8"
   },
-  "imageDiffs": {
+  "answers": {
     "clinical": {
-      "judgedHash": "sha256:c838ef38d0cfd40fbb29acedf372663be591149c6f861d80283b310df5cf177f",
-      "freshHash": "sha256:c838ef38d0cfd40fbb29acedf372663be591149c6f861d80283b310df5cf177f",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
+      "conversation-speaker-each-turn": {
+        "answer": "yes",
+        "evidence": "Bold Commander appears above both left-hand utterances, while Capsule communicator heads the right-hand request to repeat."
+      },
+      "conversation-order": {
+        "answer": "yes",
+        "evidence": "The initial problem report opens the column, Houston asks to hear it again in the middle, and the report addressed to Houston closes it."
+      },
+      "conversation-focus": {
+        "answer": "yes",
+        "evidence": "A thin blue rectangle singles out the bottom block where the Commander repeats the report. The two setup blocks have plain borderless fills."
+      },
+      "conversation-editor-marks": {
+        "answer": "yes",
+        "evidence": "Below the spoken line ending in ‘a problem.’ the main B bus undervolt note is smaller and wrapped in double parentheses."
+      },
+      "conversation-provenance": {
+        "answer": "yes",
+        "evidence": "The Source credit above the first turn connects the exchange to NASA’s Apollo 13 voice transcription and locates it by ground elapsed time."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The heavy dark navy headline is printed on a clear white field, with ‘its problem twice’ on the second line."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The citation names the Apollo 13 Technical Air-to-Ground Voice Transcription and specifies April 1970, page 160 and GET 02 07 55 20–35."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Dark blue-gray text on white keeps the source readable through the final short line ‘55 20–35’ just above the bubbles."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The Capsule communicator label is inside the same offset box as ‘This is Houston,’ and Commander sits inside each box it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The first and repeated reports both use the full role word Commander, and the middle role is spelled out as Capsule communicator."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars with category labels. Commander sits above a two-line utterance inside a message box."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The nearly black role headings sit on pale blue-gray cards, including Commander at the top of the blue-framed repeat."
+      }
     },
     "consulting": {
-      "judgedHash": "sha256:ef7a86d5653b65eeb2d376ffd78906091e891ebba4de5c93d29040ca9492d487",
-      "freshHash": "sha256:ef7a86d5653b65eeb2d376ffd78906091e891ebba4de5c93d29040ca9492d487",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
+      "conversation-speaker-each-turn": {
+        "answer": "yes",
+        "evidence": "The opening card beginning ‘I believe’ names Commander. The Houston card names Capsule communicator and the bottom card prints Commander again."
+      },
+      "conversation-order": {
+        "answer": "yes",
+        "evidence": "The stepped stack reads down from ‘problem here’ to ‘Say again, please’ and ends with ‘Houston, we've had a problem.’"
+      },
+      "conversation-focus": {
+        "answer": "yes",
+        "evidence": "The vivid blue frame picks out the repeat beneath the communicator’s request. The first report and the request are both unframed gray cards."
+      },
+      "conversation-editor-marks": {
+        "answer": "yes",
+        "evidence": "The gray ‘((Then reports a main B / bus undervolt))’ annotation starts on a fresh line under the last black line of speech."
+      },
+      "conversation-provenance": {
+        "answer": "yes",
+        "evidence": "The three-line Source note below the headline attributes the dialogue to a dated NASA transcript and gives a page and time range for the extract."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Both lines of the large near-black heading stand out against white, including the first line ending at ‘report.’"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "‘Ground Voice Transcription, April 1970, p. 160, GET 02 07’ continues the NASA Apollo 13 title, with ‘55 20–35’ completing the locator below."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The gray credit is dark against the white background across the long middle line that includes April 1970 and p. 160."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The bold role headings align with the start of their respective speech. The offset heading is directly over ‘This is Houston. Say’."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The two problem statements share the label Commander. The role above the request to say it again is written out in words as Capsule communicator."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The slide has no bar categories. The inset gray block headed Capsule communicator contains the request ‘Say again, please.’"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black Capsule communicator heading is distinct against the flat light-gray fill of the stepped middle card, as are the two Commander headings."
+      }
     },
     "editorial": {
-      "judgedHash": "sha256:7929fa97ea06ed95b95aa8d222a27d1a1dd6c0f1bb1327d87eb6f9f88665db67",
-      "freshHash": "sha256:7929fa97ea06ed95b95aa8d222a27d1a1dd6c0f1bb1327d87eb6f9f88665db67",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
+      "conversation-speaker-each-turn": {
+        "answer": "yes",
+        "evidence": "Each of the three square-cornered panels begins with a bold role. Commander returns in the rust-outlined panel, and the middle panel names Capsule communicator."
+      },
+      "conversation-order": {
+        "answer": "yes",
+        "evidence": "The top-left panel introduces the problem, the indented panel asks for a repeat, and the final panel back on the left supplies that repeat."
+      },
+      "conversation-focus": {
+        "answer": "yes",
+        "evidence": "The rust border traces just the square-edged panel containing ‘Houston, we've had a problem.’ The preceding two panels use unbordered beige fills."
+      },
+      "conversation-editor-marks": {
+        "answer": "yes",
+        "evidence": "A muted note beginning ‘((Then reports a main B’ sits under ‘a problem.’ and closes with two parentheses after ‘undervolt’."
+      },
+      "conversation-provenance": {
+        "answer": "yes",
+        "evidence": "The transcript credit above the square beige panels identifies the exchange as NASA Apollo 13 air-to-ground material and points to page 160."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark bold headline sits on uninterrupted ivory, including ‘Apollo 13’ at the start and ‘twice’ at the end."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The named NASA April 1970 Apollo 13 transcription has its own final citation line reading ‘GET 02 07 55 20–35’ beneath page 160."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The NASA credit is dark brown-gray on the light cream canvas. The hyphenated ‘Air-to-’ and the following ‘Ground Voice Transcription’ are both distinct."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The left-aligned Commander headings stay within their own beige panels. The Capsule communicator heading shifts right together with the Houston reply."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The beige panel with ‘I believe’ and the outlined panel with ‘Houston’ call the reporting speaker Commander. The reply’s label spells out Capsule communicator."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no category labels beside bars. The flat beige rectangles each hold dialogue, and the bottom one also holds a parenthesized note."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black bold role words are clear on the beige rectangles, including the long Capsule communicator label in the square middle panel."
+      }
     },
     "midnight": {
-      "judgedHash": "sha256:f10f9b9dc4ceb2884a865ab3582a16a9f02ae40200d5d8fabcee9a49a52351b1",
-      "freshHash": "sha256:f10f9b9dc4ceb2884a865ab3582a16a9f02ae40200d5d8fabcee9a49a52351b1",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
+      "conversation-speaker-each-turn": {
+        "answer": "yes",
+        "evidence": "Both left dark bubbles are headed Commander in white, and the rounded bubble that begins ‘This is Houston’ is headed Capsule communicator."
+      },
+      "conversation-order": {
+        "answer": "yes",
+        "evidence": "The opening ‘I believe’ is highest, the offset Houston reply comes next, and the Commander’s repeated statement anchors the foot of the stack."
+      },
+      "conversation-focus": {
+        "answer": "yes",
+        "evidence": "A light blue rounded outline makes the final Commander bubble stand out. The initial report and Houston’s request use plain dark fills."
+      },
+      "conversation-editor-marks": {
+        "answer": "yes",
+        "evidence": "Under the repeated report, lighter blue-gray text with paired parentheses describes the main B bus undervolt. The spoken lines above are white."
+      },
+      "conversation-provenance": {
+        "answer": "yes",
+        "evidence": "The blue-gray Source note above the dark dialogue cards ties the exchange to the NASA technical air-to-ground transcription and gives an elapsed-time locator."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold white ‘Apollo 13 had to report’ and its second line sit on a solid very dark navy background."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The note above the first navy bubble names NASA’s Apollo 13 Technical Air-to-Ground Voice Transcription, with April 1970, page 160 and a discrete GET range."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The light blue-gray credit separates clearly from the near-black navy canvas, from ‘Source’ to the time range on the third line."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Capsule communicator sits immediately above Houston’s words inside the right-shifted rounded card, and the roles in the left cards likewise sit with their speech."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The dark panel that asks for a repeat uses the readable role name Capsule communicator. The two panels carrying the problem report both use Commander."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars or bar categories are present. The dark rounded rectangles contain speech, including the blue-outlined Commander reply at the bottom."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bright white bold text on deep slate makes the role heading legible in the indented card and in both Commander bubbles."
+      }
     },
     "neutral": {
-      "judgedHash": "sha256:64923a4892e5fedf17d727605cfb55129a5332694fbb1f79a6690352a63f8219",
-      "freshHash": "sha256:64923a4892e5fedf17d727605cfb55129a5332694fbb1f79a6690352a63f8219",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
+      "conversation-speaker-each-turn": {
+        "answer": "yes",
+        "evidence": "The role words appear in bold inside all three rounded cards. The repeat keeps its own Commander heading above ‘Houston, we've had’."
+      },
+      "conversation-order": {
+        "answer": "yes",
+        "evidence": "The pale rounded cards progress from a report ending ‘problem here,’ through ‘Say again, please,’ to the outlined repeat with the technical note below it."
+      },
+      "conversation-focus": {
+        "answer": "yes",
+        "evidence": "Only the repeat in the lower left has a rounded cobalt stroke. The report above it and offset reply are plain pale gray."
+      },
+      "conversation-editor-marks": {
+        "answer": "yes",
+        "evidence": "The text about reporting a main B bus undervolt is contained in double parentheses and set in gray beneath the black ‘a problem.’"
+      },
+      "conversation-provenance": {
+        "answer": "yes",
+        "evidence": "The credit between the headline and first rounded card names the real NASA mission voice transcript and gives the mission clock interval for the exchange."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black headline has strong contrast with the white slide, including the shorter second line ending in ‘twice.’"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The citation identifies the April 1970 technical recording transcription for Apollo 13 and locates the passage on p. 160 at GET 02 07 55 20–35."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The slate-gray credit sits on white with ‘GET 02 07 55 20–35’ clearly visible immediately above the first rounded card."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The right-shifted rounded card owns the Capsule communicator label and Houston’s request beneath it. The top and bottom left cards each own their Commander heading."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "‘Commander’ stays the same across the two left cards even as the words move from an initial report to one addressed to Houston. The right card spells out the other role."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The exhibit has no horizontal bar categories. The right-hand rounded card pairs a role with two lines of Houston dialogue."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold text against pale cool gray distinguishes Commander at the upper left and Capsule communicator in the next rounded card."
+      }
     },
     "technical": {
-      "judgedHash": "sha256:fa801b33d9ad9776de0bda12eaaa318754b0ba37f86c86e35243b14318ba2828",
-      "freshHash": "sha256:fa801b33d9ad9776de0bda12eaaa318754b0ba37f86c86e35243b14318ba2828",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
+      "conversation-speaker-each-turn": {
+        "answer": "yes",
+        "evidence": "The short first card and the outlined one-line repeat each carry a Commander heading. The indented request carries Capsule communicator."
+      },
+      "conversation-order": {
+        "answer": "yes",
+        "evidence": "The compact stack runs from the initial two-line report to the two-line request from Houston and then to the single-line repeated report."
+      },
+      "conversation-focus": {
+        "answer": "yes",
+        "evidence": "A dark-blue keyline frames the card with the one-line repeat and its note. Neither of the two shorter cards above has a keyline."
+      },
+      "conversation-editor-marks": {
+        "answer": "yes",
+        "evidence": "The compact last card holds the quote on one line and the blue-gray ‘((Then reports a main B / bus undervolt))’ on two separate lines below."
+      },
+      "conversation-provenance": {
+        "answer": "yes",
+        "evidence": "The Source block between the heading and the compact cards ties the exchange to NASA’s April 1970 mission transcript, with a page and GET pointer."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold dark navy heading, split after ‘report,’ stands out against a very light blue-gray canvas."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The NASA Apollo 13 Technical Air-to-Ground Voice Transcription credit ends its second line at p. 160 and uses a third line for GET 02 07 55 20–35."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The compact slate-blue citation, including the separate GET line, sits on a light blue-gray background with clear dark-on-light contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The last Commander heading sits directly above the single-line report within the outline. The indented Capsule communicator heading and ‘Say again’ reply share a separate card."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The role over ‘I believe we've had a’ is Commander, the same word above the compact one-line repeat. Capsule communicator names the Houston voice in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no bars with side labels. The compact pale cards label dialogue by speaker above each utterance."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy Commander headings and the longer Capsule communicator label read clearly on the same pale slate fill, including in the indented middle card."
+      }
     }
   },
   "history": [

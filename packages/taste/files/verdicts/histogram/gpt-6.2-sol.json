@@ -349,10 +349,6 @@
         "answer": "yes",
         "evidence": "The axis caption, numeric edges and percentages read horizontally."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "There are only numeric time thresholds."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The dark axis text stands out against white."
@@ -1049,6 +1045,35 @@
           "rule": "label-bar-category-alignment",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:3e5e5e4901773271f6827cae3dad54e781a869af9be0dd07042e7b14eb6fa03b",
+      "checklist": "sha256:5fe5bf857b3c37d98d47d2aeeeaa7113df31c6a62b179cf43406fcbc60ed14c4",
+      "images": {
+        "clinical": "sha256:e67d1b431092b08fd6b7ce77be5b7e0503332145f57d6fb19e6f231d9bc4b5dc",
+        "consulting": "sha256:c84779541b7b13185606c8aac5bda54948a2df601369c36d31332bfa434d533e",
+        "editorial": "sha256:3da4f863fc35880afd2b55596699ad82f85b93a04c3ee30d4a85ba2bdfd33517",
+        "midnight": "sha256:99256da4381fbd7d5396f839bce181141bd975be4ed0a734d17905039938c026",
+        "neutral": "sha256:5d6a4e5d2110d2de41721b34249105f9c58f85839db71f64b293dd84304ad93e",
+        "technical": "sha256:924398413fc5f9fb8c324bd4eeedeebda3fa3bfc86bb5d5cef6ea82e3a64148a"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There are only numeric time thresholds."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

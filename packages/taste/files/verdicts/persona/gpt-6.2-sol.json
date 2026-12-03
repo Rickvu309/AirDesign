@@ -45,10 +45,6 @@
         "answer": "yes",
         "evidence": "The introduction uses Mara for the same person named Mara Ortiz at the top."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Goals and Frustrations are bullet lists without horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark role and section labels sit on the light blue-gray panel."
@@ -131,10 +127,6 @@
         "answer": "yes",
         "evidence": "The profile text calls the dispatcher Mara, consistent with the Mara Ortiz heading."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The four entries are bullets without bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The navy section headings and role label stand out from the gray card."
@@ -142,10 +134,6 @@
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "Both goal bullets start with base verbs, and both frustration bullets start with gerunds."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "The two groups describe needs and friction without a stated rank or sequence."
       },
       "list-item-unordered": {
         "answer": "yes",
@@ -225,10 +213,6 @@
         "answer": "yes",
         "evidence": "The prose opens with Mara, using the same given name as the profile label."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The exhibit contains no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The dark Goals and Frustrations labels have high contrast on the cream panel."
@@ -236,10 +220,6 @@
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "See and Send share a base verb form, while Finding and Relaying share an -ing form within their list."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "The headings introduce sets of needs and pain points without ranking."
       },
       "list-item-unordered": {
         "answer": "yes",
@@ -318,10 +298,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The name in the heading is carried into the body as Mara."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The profile has no horizontal bars and associated labels."
       },
       "label-contrast": {
         "answer": "yes",
@@ -416,10 +392,6 @@
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "The goals pair See with Send and the frustrations pair Finding with Relaying."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "The goals and frustrations are grouped by subject with no explicit rank or sequence."
       },
       "list-item-unordered": {
         "answer": "yes",
@@ -1263,6 +1235,103 @@
           "rule": "list-item-numbering",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:8e2c2e975c25c09e4e5c1a1f5c94660e967c19d1d8be73b39dc2a44be434a40c",
+      "checklist": "sha256:f26fdfcd7b6217ab46aa0168df3e52ba8a02a34f21a26e54bea7e25240102959",
+      "images": {
+        "clinical": "sha256:2d8dab0550e1d5dd966557a3b1b068c19f8040357e1658fd7b725c3da1b0c26d",
+        "consulting": "sha256:a6e8de144dece5110a5bc3160ddff417affa6901ac4ca28b54461ce6ff7cd8ca",
+        "editorial": "sha256:f86b011b61b45d89edd9edc3bd2d814c4bc86a2fcf8e86c1850af958f1739551",
+        "midnight": "sha256:0a758b70b84be5bee094a67d413c657924e478217e0e8997563abe3087fa1e18",
+        "neutral": "sha256:3f98ebca00e27187163d0fea769f42153dfb0d057c8222ae6753fa8c7e676766",
+        "technical": "sha256:7ea24450f25cc9e5729f0971a6a1ead4cd9d1731a58f8b0502e5340c12afb4b3"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Goals and Frustrations are bullet lists without horizontal bars."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The four entries are bullets without bars."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "The two groups describe needs and friction without a stated rank or sequence."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The exhibit contains no horizontal bars."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "The headings introduce sets of needs and pain points without ranking."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The profile has no horizontal bars and associated labels."
+          }
+        },
+        "neutral": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "The goals and frustrations are grouped by subject with no explicit rank or sequence."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

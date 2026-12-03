@@ -9,10 +9,10 @@
   "date": "2026-12-03",
   "images": {
     "clinical": "sha256:df36ff7675fab2f1597c4dadbfb9ed4cf4304c7b574d6feb62ffbb45e9f596e6",
+    "consulting": "sha256:b1fd315b6b266e3ae5ded247e88a014e758baf0b14246a3549ee9c46d5e182ca",
     "editorial": "sha256:6a5ac9bb6681453d4e04559d9c47910f00c1f5f1f4ede65a159b4573a31cbd5a",
     "midnight": "sha256:9aa770821b1f8dc363611743b745ae9114fd0f397989703557c28eb278046a2e",
     "neutral": "sha256:9bcff86988cbace56bcaca3421ab7b21d79f532cbf0ad4b1c7b7c81c7bb0ca82",
-    "consulting": "sha256:b1fd315b6b266e3ae5ded247e88a014e758baf0b14246a3549ee9c46d5e182ca",
     "technical": "sha256:9bbad9d8c47b6390d7b96328affd7d99b871a47bbbe79a8312132d4b35d9e500"
   },
   "answers": {
@@ -62,6 +62,10 @@
       "swim-marks-explained": {
         "answer": "n/a",
         "evidence": "No steps bear any special visual mark: all five two-line rectangular nodes across Customer, Store team and Finance ('Returns the item' to 'Sees the refund') share uniform borderless styling."
+      },
+      "swim-decision-exits": {
+        "answer": "n/a",
+        "evidence": "No decision steps: the 'Customer', 'Store team', and 'Finance' lanes contain only five rectangular action boxes ('Returns the item' through 'Sees the refund') linked in a single unbranched chain from the 'Start' oval to the 'End' oval."
       }
     }
   }

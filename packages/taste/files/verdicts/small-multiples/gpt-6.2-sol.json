@@ -229,10 +229,6 @@
         "answer": "yes",
         "evidence": "Regional titles, dates and shares read horizontally."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The chart has no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark titles and brown-grey ticks sit on cream."
@@ -314,10 +310,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "The names and both kinds of values are set horizontally."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Each panel is a line chart."
       },
       "label-contrast": {
         "answer": "yes",
@@ -956,6 +948,47 @@
           "rule": "label-bar-category-alignment",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:1c2afe503f490d5643f0d857ecf443189b6d2ca01cb28165627e5572a0422eb2",
+      "checklist": "sha256:1dc10a14192989a55411e3e8aaab34bec2524439d084fc427e39931e3379c26b",
+      "images": {
+        "clinical": "sha256:538487cb715e915cb9e0ada083c9e716366be1ae159b1f5ba88fff4d8ca8eaa5",
+        "consulting": "sha256:7dae7f4de928646867cc796ed0c97fa7c3c31312a3633cdc25740efbac2fa4a3",
+        "editorial": "sha256:1c735c4f4ef9ba3b15e03143574b565a13c88bcccbffcb6eff68c5f87d15029d",
+        "midnight": "sha256:939aec48d0402fe6216ed6533d6b7e18903d601c7bd04fccb2eaf24ff81434d7",
+        "neutral": "sha256:fa572bd8ee72a67b268313350c2c857b86107cfe56fed8eca9068413f8a0894d",
+        "technical": "sha256:62eb8d1bcf6aa029f8b881524b6ab348996c3afa4d1274dba0ee0e634e57e447"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The chart has no horizontal bars."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Each panel is a line chart."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

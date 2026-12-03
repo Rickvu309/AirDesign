@@ -6,7 +6,15 @@
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:c354525375e4edda50dc3eebd51fa22f2523cf372c3e6c7ebbb722436e306de6",
+    "consulting": "sha256:c9e14887f2fd29d39929dfb909bd90b368a5b847ec212954290fe25eb38021ab",
+    "editorial": "sha256:6b2f0da82fc883b093fd7051dd14c152fe1f6d30934827560d2c7ae19f868c52",
+    "midnight": "sha256:f61117a0f27c09ca3469382da6a08d530ad9828e9f930625d035f6936da69e9c",
+    "neutral": "sha256:e94da8952d6d91e50159c4ea47b558b9c747e05f1f69c5a26c96bceea8fe1ccd",
+    "technical": "sha256:fd5b5456b5c87ab41a36948c0fa03a5249e7392675f60ee4c5aeb38d9865f4bc"
+  },
   "answers": {
     "clinical": {
       "target-marker-form": {
@@ -28,10 +36,6 @@
       "target-miss-readable": {
         "answer": "yes",
         "evidence": "The blue language row ends well before its marker, making the shortfall visible by position."
-      },
-      "target-bands": {
-        "answer": "n/a",
-        "evidence": "The bars and markers sit on a plain white field without performance bands."
       },
       "target-order": {
         "answer": "yes",
@@ -65,14 +69,6 @@
         "answer": "n/a",
         "evidence": "The right column gives staff shares and the ticks show benchmarks, with no labeled IBCS variance marks."
       },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The exhibit has bars and benchmark ticks, with no IBCS line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The chart has only positive staff shares and no visible IBCS scenario notation."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "All three right-side numbers are dark slate against white."
@@ -100,6 +96,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "The citation uses dark blue-gray text on white."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "There is no line chart. A short gray First Nations staff bar crosses its black benchmark tick, with the 3.6 value printed at the far right of the row."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values are shown. The bold 3.8 labels a positive staff share even though its blue bar falls short of the benchmark."
       }
     },
     "consulting": {
@@ -163,10 +167,6 @@
         "answer": "n/a",
         "evidence": "The bar numbers are actual staff shares and there are no labeled IBCS variance marks."
       },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "This is a bar-and-tick chart with no line series."
-      },
       "value-label-number-precision": {
         "answer": "n/a",
         "evidence": "These are staff survey-style percentage labels in a statistical benchmark comparison, with no IBCS designation."
@@ -198,6 +198,10 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Dark gray source lettering stands out against white."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart is shown. The word Actual is printed within the long horizontal Women bar, and Benchmark sits above the vertical tick near its right end."
       }
     },
     "editorial": {
@@ -220,10 +224,6 @@
       "target-miss-readable": {
         "answer": "yes",
         "evidence": "The brown bottom bar ends far to the left of the benchmark tick, showing the miss even in grayscale."
-      },
-      "target-bands": {
-        "answer": "n/a",
-        "evidence": "The cream plot area has no shaded performance ranges."
       },
       "target-order": {
         "answer": "yes",
@@ -265,10 +265,6 @@
         "answer": "n/a",
         "evidence": "Only actual staff shares are labeled numerically, with no IBCS variance mark."
       },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There are no line series or labeled line points."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "The three values appear in near-black against cream."
@@ -296,6 +292,10 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Dark taupe source text contrasts with the warm cream field."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The exhibit has no line chart. Two gray horizontal bars reach past their benchmark ticks, while the rust-colored bottom bar ends before its tick."
       }
     },
     "midnight": {
@@ -359,14 +359,6 @@
         "answer": "n/a",
         "evidence": "The exhibit shows actual shares and reference ticks with no labeled IBCS variance mark."
       },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line series or labeled line points appear."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The shown workforce shares are all positive and the exhibit has no IBCS scenario notation."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "All three value labels are near-white on dark navy."
@@ -394,6 +386,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "The citation is light slate text against the dark navy field."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "There is no line chart. Three distinct white benchmark strokes are drawn on a dark field, one per horizontal staff-share bar."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "There are no negative values. The right edge lists three positive shares of staff (54.5, 3.6 and 3.8 percent), and all three bars extend rightward from the same baseline."
       }
     },
     "neutral": {
@@ -531,17 +531,9 @@
         "answer": "yes",
         "evidence": "Dark navy text contrasts with the pale blue-gray field and the top bar's light fill."
       },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical IBCS columns are present in the horizontal exhibit."
-      },
       "value-label-variance": {
         "answer": "n/a",
         "evidence": "The labels give actual staff shares and the benchmark gap is shown by position without a labeled IBCS variance mark."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS line series or point-value labeling."
       },
       "value-label-number-precision": {
         "answer": "n/a",
@@ -574,59 +566,15 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "The dark slate source is clear against pale blue-gray."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "There are no outside labels on vertical columns. The bars extend horizontally, and 54.5 appears just to the right of the Women bar."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "There is no line chart. In the bottom row the bar for staff whose first language is other than English stops well short of a standalone vertical benchmark mark."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:c354525375e4edda50dc3eebd51fa22f2523cf372c3e6c7ebbb722436e306de6",
-    "consulting": "sha256:c9e14887f2fd29d39929dfb909bd90b368a5b847ec212954290fe25eb38021ab",
-    "editorial": "sha256:6b2f0da82fc883b093fd7051dd14c152fe1f6d30934827560d2c7ae19f868c52",
-    "midnight": "sha256:f61117a0f27c09ca3469382da6a08d530ad9828e9f930625d035f6936da69e9c",
-    "neutral": "sha256:e94da8952d6d91e50159c4ea47b558b9c747e05f1f69c5a26c96bceea8fe1ccd",
-    "technical": "sha256:fd5b5456b5c87ab41a36948c0fa03a5249e7392675f60ee4c5aeb38d9865f4bc"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:c354525375e4edda50dc3eebd51fa22f2523cf372c3e6c7ebbb722436e306de6",
-      "freshHash": "sha256:c354525375e4edda50dc3eebd51fa22f2523cf372c3e6c7ebbb722436e306de6",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:c9e14887f2fd29d39929dfb909bd90b368a5b847ec212954290fe25eb38021ab",
-      "freshHash": "sha256:c9e14887f2fd29d39929dfb909bd90b368a5b847ec212954290fe25eb38021ab",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:6b2f0da82fc883b093fd7051dd14c152fe1f6d30934827560d2c7ae19f868c52",
-      "freshHash": "sha256:6b2f0da82fc883b093fd7051dd14c152fe1f6d30934827560d2c7ae19f868c52",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:f61117a0f27c09ca3469382da6a08d530ad9828e9f930625d035f6936da69e9c",
-      "freshHash": "sha256:f61117a0f27c09ca3469382da6a08d530ad9828e9f930625d035f6936da69e9c",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:e94da8952d6d91e50159c4ea47b558b9c747e05f1f69c5a26c96bceea8fe1ccd",
-      "freshHash": "sha256:e94da8952d6d91e50159c4ea47b558b9c747e05f1f69c5a26c96bceea8fe1ccd",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:fd5b5456b5c87ab41a36948c0fa03a5249e7392675f60ee4c5aeb38d9865f4bc",
-      "freshHash": "sha256:fd5b5456b5c87ab41a36948c0fa03a5249e7392675f60ee4c5aeb38d9865f4bc",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -936,6 +884,148 @@
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
         }
       ]
+    },
+    {
+      "definition": "sha256:95fb4900f430b950ccc877029cafa40de24822e053c752756a9949c253c92f79",
+      "checklist": "sha256:9148848fdf27ef59f0b4f0e62ef13f3e3b8d71c7da52dc9d9f344e2084f908bf",
+      "images": {
+        "clinical": "sha256:c354525375e4edda50dc3eebd51fa22f2523cf372c3e6c7ebbb722436e306de6",
+        "consulting": "sha256:c9e14887f2fd29d39929dfb909bd90b368a5b847ec212954290fe25eb38021ab",
+        "editorial": "sha256:6b2f0da82fc883b093fd7051dd14c152fe1f6d30934827560d2c7ae19f868c52",
+        "midnight": "sha256:f61117a0f27c09ca3469382da6a08d530ad9828e9f930625d035f6936da69e9c",
+        "neutral": "sha256:e94da8952d6d91e50159c4ea47b558b9c747e05f1f69c5a26c96bceea8fe1ccd",
+        "technical": "sha256:fd5b5456b5c87ab41a36948c0fa03a5249e7392675f60ee4c5aeb38d9865f4bc"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "target-bands": {
+            "answer": "n/a",
+            "evidence": "The bars and markers sit on a plain white field without performance bands."
+          }
+        },
+        "editorial": {
+          "target-bands": {
+            "answer": "n/a",
+            "evidence": "The cream plot area has no shaded performance ranges."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "target-bands",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "target-bands",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:95fb4900f430b950ccc877029cafa40de24822e053c752756a9949c253c92f79",
+      "checklist": "sha256:9148848fdf27ef59f0b4f0e62ef13f3e3b8d71c7da52dc9d9f344e2084f908bf",
+      "images": {
+        "clinical": "sha256:c354525375e4edda50dc3eebd51fa22f2523cf372c3e6c7ebbb722436e306de6",
+        "consulting": "sha256:c9e14887f2fd29d39929dfb909bd90b368a5b847ec212954290fe25eb38021ab",
+        "editorial": "sha256:6b2f0da82fc883b093fd7051dd14c152fe1f6d30934827560d2c7ae19f868c52",
+        "midnight": "sha256:f61117a0f27c09ca3469382da6a08d530ad9828e9f930625d035f6936da69e9c",
+        "neutral": "sha256:e94da8952d6d91e50159c4ea47b558b9c747e05f1f69c5a26c96bceea8fe1ccd",
+        "technical": "sha256:fd5b5456b5c87ab41a36948c0fa03a5249e7392675f60ee4c5aeb38d9865f4bc"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The exhibit has bars and benchmark ticks, with no IBCS line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The chart has only positive staff shares and no visible IBCS scenario notation."
+          }
+        },
+        "consulting": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "This is a bar-and-tick chart with no line series."
+          }
+        },
+        "editorial": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There are no line series or labeled line points."
+          }
+        },
+        "midnight": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line series or labeled line points appear."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The shown workforce shares are all positive and the exhibit has no IBCS scenario notation."
+          }
+        },
+        "technical": {
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical IBCS columns are present in the horizontal exhibit."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS line series or point-value labeling."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:c354525375e4edda50dc3eebd51fa22f2523cf372c3e6c7ebbb722436e306de6",
+      "freshHash": "sha256:c354525375e4edda50dc3eebd51fa22f2523cf372c3e6c7ebbb722436e306de6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:c9e14887f2fd29d39929dfb909bd90b368a5b847ec212954290fe25eb38021ab",
+      "freshHash": "sha256:c9e14887f2fd29d39929dfb909bd90b368a5b847ec212954290fe25eb38021ab",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:6b2f0da82fc883b093fd7051dd14c152fe1f6d30934827560d2c7ae19f868c52",
+      "freshHash": "sha256:6b2f0da82fc883b093fd7051dd14c152fe1f6d30934827560d2c7ae19f868c52",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:f61117a0f27c09ca3469382da6a08d530ad9828e9f930625d035f6936da69e9c",
+      "freshHash": "sha256:f61117a0f27c09ca3469382da6a08d530ad9828e9f930625d035f6936da69e9c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:e94da8952d6d91e50159c4ea47b558b9c747e05f1f69c5a26c96bceea8fe1ccd",
+      "freshHash": "sha256:e94da8952d6d91e50159c4ea47b558b9c747e05f1f69c5a26c96bceea8fe1ccd",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:fd5b5456b5c87ab41a36948c0fa03a5249e7392675f60ee4c5aeb38d9865f4bc",
+      "freshHash": "sha256:fd5b5456b5c87ab41a36948c0fa03a5249e7392675f60ee4c5aeb38d9865f4bc",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

@@ -6,16 +6,20 @@
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:e403efcf0dc7c35945022548f04f3eaaffc18070dff93df0eea7ed851bd9d499",
+    "consulting": "sha256:3b38f0ab48cd0f70c5ea630ae34a279f24640b7c0c627fbf0f8ad3afa499a523",
+    "editorial": "sha256:d0b4632415257a89b67c9204711da4c80f94b0768f756cae93cc25a9e61a1a9d",
+    "midnight": "sha256:9324f0aec3314322ba637e9ad3d4ea41509c758ad422ce010ecac861d8186b56",
+    "neutral": "sha256:696c0c57d19b1b1c354270b49e04fd270723c4f70160b96186095acbe6be21d0",
+    "technical": "sha256:7cc11cca7e80bf5c9e989a60ad4b4ed712d867cb5cf5511eafa81af9fff5ac7a"
+  },
   "answers": {
     "clinical": {
       "references-01": {
         "answer": "yes",
         "evidence": "The references run 1 through 7 without gaps and no in-text citations are shown."
-      },
-      "references-02": {
-        "answer": "n/a",
-        "evidence": "Only the bibliography is visible, with no inline number to compare."
       },
       "references-03": {
         "answer": "yes",
@@ -33,14 +37,6 @@
         "answer": "yes",
         "evidence": "Each number sits beside its own citation, with 1 beside the literate programming paper."
       },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "The bibliography has no accompanying exhibit text for a label-to-prose comparison."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars are present beside the numbered citations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The blue-gray reference numerals and dark heading are easy to distinguish on white."
@@ -53,21 +49,21 @@
         "answer": "yes",
         "evidence": "The bibliography's sequence is explicitly marked 1–7."
       },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "The references form a numbered citation sequence."
-      },
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "A bold “References” heading sits above source 1."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Reference numbers serve as markers without icons."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark names and publication details and slate numbers remain readable on white."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The plain heading 'References' introduces the citations, and key 1 labels Knuth's 'Literate programming' next to its full title and the Comput J. line."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "This is a keyed list, outside the unordered condition. In the slim left gutter, 2 identifies Hoare's 'Quicksort,' with its journal details indented underneath the title."
       }
     },
     "consulting": {
@@ -91,10 +87,6 @@
         "answer": "yes",
         "evidence": "The numeral 2 sits on the line with Hoare's Quicksort, and each other number is paired the same way."
       },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No separate exhibit text accompanies the numbered references."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The reference numbers do not sit beside any bars."
@@ -111,21 +103,21 @@
         "answer": "yes",
         "evidence": "The source sequence has individual markers 1 through 7."
       },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "This is an explicitly sequenced reference list."
-      },
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "“References” appears in bold above the entries."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "The left margin uses numbers only."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "The navy references and dark gray numbering are clear on white."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Under 'References,' the key 3 is printed next to Tukey's full article title, 'The future of data analysis,' with the publication data on a separate line."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "The entries are keyed to citations and therefore outside the unordered condition. The number 4 alongside 'Paxos made simple' identifies the Lamport entry, which gives ACM SIGACT News underneath."
       }
     },
     "editorial": {
@@ -149,10 +141,6 @@
         "answer": "yes",
         "evidence": "The left numerals sit at the starts of the articles they index, such as 3 beside Tukey's paper."
       },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "There is no separate body text citing the numbered entries."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The dark brown-gray numbers have clear contrast against cream."
@@ -164,10 +152,6 @@
       "list-item-numbering": {
         "answer": "yes",
         "evidence": "The cream list marks the sequence with consecutive Arabic numerals."
-      },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "The bibliography presents an explicit numerical sequence."
       },
       "list-item-lead-in": {
         "answer": "yes",
@@ -184,6 +168,14 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-black bibliography copy and brown-gray numbering are visible against cream."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The spaced heading calls the entries 'References.' The numeral 5 in the left margin supplies the citation key for Harel's spelled-out title 'On visual formalisms.'"
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "There is no unordered list here. On the cream background, the two Knuth articles retain separate citation keys, with 'Literate programming' at 1 and 'The complexity of songs' at 6."
       }
     },
     "midnight": {
@@ -211,10 +203,6 @@
         "answer": "yes",
         "evidence": "The numbers align to the first line of their papers, such as 4 for “Paxos made simple.”"
       },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "The slide has no accompanying prose using alternate terminology for the numbered works."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The light slate numerals and white heading stand out against navy."
@@ -227,10 +215,6 @@
         "answer": "yes",
         "evidence": "Light blue-gray digits 1–7 visibly give the reference sequence."
       },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "The references are explicitly sequential."
-      },
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "White “References” introduces the entries above number 1."
@@ -238,6 +222,14 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "The white records and light slate numerals are clearly visible against dark navy."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The white 'References' heading introduces the bibliography. The blue-gray key 7 points to Hoare's full FIND title in white, above its Commun ACM publication line."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "The unordered condition is absent because the list has blue-gray citation keys. Hoare's white-text entries have distinct lookup numbers, 2 for 'Quicksort' and 7 for the FIND paper."
       }
     },
     "neutral": {
@@ -260,10 +252,6 @@
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Number 5 is level with Harel's title, and the other numerals occupy the same first-line position."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "The white slide includes no accompanying exhibit prose to match to the labels."
       },
       "label-contrast": {
         "answer": "yes",
@@ -288,113 +276,21 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark gray numbers and nearly black reference lines contrast against white."
-      }
-    },
-    "technical": {
-      "references-01": {
-        "answer": "yes",
-        "evidence": "The number column runs consecutively down the pale slide from 1 to 7 without visible in-text citations."
-      },
-      "references-02": {
-        "answer": "n/a",
-        "evidence": "The only citation numbers are the bibliography's own markers."
-      },
-      "references-03": {
-        "answer": "yes",
-        "evidence": "Each paper line supplies author and title and the next line provides a journal and exact publication locator."
-      },
-      "references-04": {
-        "answer": "yes",
-        "evidence": "All entries follow the same journal citation sequence, from author and article through volume, issue and pages."
-      },
-      "references-05": {
-        "answer": "yes",
-        "evidence": "The second line stays aligned to the title text, and the next number marks a new record after a gap."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Left-column numbers sit beside their papers, from 1 at Knuth through 7 at Hoare."
       },
       "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "The bibliography is the only exhibit and has no accompanying prose that names its numbered sources."
-      },
-      "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark blue-gray numbers and the navy label separate clearly from light blue-gray."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Every numbered record uses the same author–title and journal–locator form."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Number markers 1 through 7 label the records in consecutive order."
-      },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "These are sequenced bibliography entries."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "The bold “References” heading appears above the first article."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "The dark navy citations and dark slate numbers contrast with the light blue-gray field."
+        "evidence": "The black 'References' heading gives the list a plain name. The gray 6 identifies 'The complexity of songs,' with the article title written out and its ACM SIGACT News details directly underneath."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:e403efcf0dc7c35945022548f04f3eaaffc18070dff93df0eea7ed851bd9d499",
-    "consulting": "sha256:3b38f0ab48cd0f70c5ea630ae34a279f24640b7c0c627fbf0f8ad3afa499a523",
-    "editorial": "sha256:d0b4632415257a89b67c9204711da4c80f94b0768f756cae93cc25a9e61a1a9d",
-    "midnight": "sha256:9324f0aec3314322ba637e9ad3d4ea41509c758ad422ce010ecac861d8186b56",
-    "neutral": "sha256:696c0c57d19b1b1c354270b49e04fd270723c4f70160b96186095acbe6be21d0",
-    "technical": "sha256:cf702212faaf35a4e8a0fcc481bce383e11af4231361f085a72d4619cd17ddf1"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:8698f26b9964d686639a1c45f6243d65817494a849a846564e7538242f6735b6",
-      "freshHash": "sha256:e403efcf0dc7c35945022548f04f3eaaffc18070dff93df0eea7ed851bd9d499",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 9
-    },
-    "consulting": {
-      "judgedHash": "sha256:71174f8fe62d07a19d21d9438b43358ee33c9c145a817ee6db27714b1cc1607c",
-      "freshHash": "sha256:3b38f0ab48cd0f70c5ea630ae34a279f24640b7c0c627fbf0f8ad3afa499a523",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 10
-    },
-    "editorial": {
-      "judgedHash": "sha256:d0b4632415257a89b67c9204711da4c80f94b0768f756cae93cc25a9e61a1a9d",
-      "freshHash": "sha256:d0b4632415257a89b67c9204711da4c80f94b0768f756cae93cc25a9e61a1a9d",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:be965f06ad3375dc5bbce0514be26277f8aab94fa5ed23601585a4072d7c7790",
-      "freshHash": "sha256:9324f0aec3314322ba637e9ad3d4ea41509c758ad422ce010ecac861d8186b56",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 4
-    },
-    "neutral": {
-      "judgedHash": "sha256:e1d2b96a920cdb3a81ed4247d82d039a11f9ade8015b895567304faf44f67ced",
-      "freshHash": "sha256:696c0c57d19b1b1c354270b49e04fd270723c4f70160b96186095acbe6be21d0",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 5
     },
     "technical": {
-      "judgedHash": "sha256:cf702212faaf35a4e8a0fcc481bce383e11af4231361f085a72d4619cd17ddf1",
-      "freshHash": "sha256:cf702212faaf35a4e8a0fcc481bce383e11af4231361f085a72d4619cd17ddf1",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "This bibliography uses lookup keys, so the unordered condition is absent. The tightly stacked entries give Tukey's paper key 3 and Harel's paper key 5, each on the author-and-title line."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The compact 'References' heading sits above rows that pair each citation key with the work's title. At 4 the title is 'Paxos made simple,' and the second line gives the journal, year and pages."
+      }
     }
   },
   "history": [
@@ -818,6 +714,219 @@
           "settledBy": ["gemini-4-hydrogen-high", "hy4-flash-free"]
         }
       ]
+    },
+    {
+      "definition": "sha256:7693f489de39d8b1f176a880fa2dfdd721884c2cf3f5cca39d632b6df13ae304",
+      "checklist": "sha256:532fba9fb29dfeabd2063f3bdd60dc3aa946209334ca0a60d9cd6bdffe0289e9",
+      "images": {
+        "clinical": "sha256:e403efcf0dc7c35945022548f04f3eaaffc18070dff93df0eea7ed851bd9d499",
+        "consulting": "sha256:3b38f0ab48cd0f70c5ea630ae34a279f24640b7c0c627fbf0f8ad3afa499a523",
+        "editorial": "sha256:d0b4632415257a89b67c9204711da4c80f94b0768f756cae93cc25a9e61a1a9d",
+        "midnight": "sha256:9324f0aec3314322ba637e9ad3d4ea41509c758ad422ce010ecac861d8186b56",
+        "neutral": "sha256:696c0c57d19b1b1c354270b49e04fd270723c4f70160b96186095acbe6be21d0",
+        "technical": "sha256:cf702212faaf35a4e8a0fcc481bce383e11af4231361f085a72d4619cd17ddf1"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "references-02": {
+            "answer": "n/a",
+            "evidence": "Only the bibliography is visible, with no inline number to compare."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars are present beside the numbered citations."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Reference numbers serve as markers without icons."
+          }
+        },
+        "consulting": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "The left margin uses numbers only."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "references-02",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:7693f489de39d8b1f176a880fa2dfdd721884c2cf3f5cca39d632b6df13ae304",
+      "checklist": "sha256:532fba9fb29dfeabd2063f3bdd60dc3aa946209334ca0a60d9cd6bdffe0289e9",
+      "images": {
+        "clinical": "sha256:e403efcf0dc7c35945022548f04f3eaaffc18070dff93df0eea7ed851bd9d499",
+        "consulting": "sha256:3b38f0ab48cd0f70c5ea630ae34a279f24640b7c0c627fbf0f8ad3afa499a523",
+        "editorial": "sha256:d0b4632415257a89b67c9204711da4c80f94b0768f756cae93cc25a9e61a1a9d",
+        "midnight": "sha256:9324f0aec3314322ba637e9ad3d4ea41509c758ad422ce010ecac861d8186b56",
+        "neutral": "sha256:696c0c57d19b1b1c354270b49e04fd270723c4f70160b96186095acbe6be21d0",
+        "technical": "sha256:cf702212faaf35a4e8a0fcc481bce383e11af4231361f085a72d4619cd17ddf1"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "The bibliography has no accompanying exhibit text for a label-to-prose comparison."
+          },
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "The references form a numbered citation sequence."
+          }
+        },
+        "consulting": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No separate exhibit text accompanies the numbered references."
+          },
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "This is an explicitly sequenced reference list."
+          }
+        },
+        "editorial": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "There is no separate body text citing the numbered entries."
+          },
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "The bibliography presents an explicit numerical sequence."
+          }
+        },
+        "midnight": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "The slide has no accompanying prose using alternate terminology for the numbered works."
+          },
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "The references are explicitly sequential."
+          }
+        },
+        "neutral": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "The white slide includes no accompanying exhibit prose to match to the labels."
+          }
+        },
+        "technical": {
+          "references-01": {
+            "answer": "yes",
+            "evidence": "The number column runs consecutively down the pale slide from 1 to 7 without visible in-text citations."
+          },
+          "references-02": {
+            "answer": "n/a",
+            "evidence": "The only citation numbers are the bibliography's own markers."
+          },
+          "references-03": {
+            "answer": "yes",
+            "evidence": "Each paper line supplies author and title and the next line provides a journal and exact publication locator."
+          },
+          "references-04": {
+            "answer": "yes",
+            "evidence": "All entries follow the same journal citation sequence, from author and article through volume, issue and pages."
+          },
+          "references-05": {
+            "answer": "yes",
+            "evidence": "The second line stays aligned to the title text, and the next number marks a new record after a gap."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Left-column numbers sit beside their papers, from 1 at Knuth through 7 at Hoare."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "The bibliography is the only exhibit and has no accompanying prose that names its numbered sources."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark blue-gray numbers and the navy label separate clearly from light blue-gray."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Every numbered record uses the same author–title and journal–locator form."
+          },
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "Number markers 1 through 7 label the records in consecutive order."
+          },
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "These are sequenced bibliography entries."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The bold “References” heading appears above the first article."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "The dark navy citations and dark slate numbers contrast with the light blue-gray field."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:8698f26b9964d686639a1c45f6243d65817494a849a846564e7538242f6735b6",
+      "freshHash": "sha256:e403efcf0dc7c35945022548f04f3eaaffc18070dff93df0eea7ed851bd9d499",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 9
+    },
+    "consulting": {
+      "judgedHash": "sha256:71174f8fe62d07a19d21d9438b43358ee33c9c145a817ee6db27714b1cc1607c",
+      "freshHash": "sha256:3b38f0ab48cd0f70c5ea630ae34a279f24640b7c0c627fbf0f8ad3afa499a523",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 10
+    },
+    "editorial": {
+      "judgedHash": "sha256:d0b4632415257a89b67c9204711da4c80f94b0768f756cae93cc25a9e61a1a9d",
+      "freshHash": "sha256:d0b4632415257a89b67c9204711da4c80f94b0768f756cae93cc25a9e61a1a9d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:be965f06ad3375dc5bbce0514be26277f8aab94fa5ed23601585a4072d7c7790",
+      "freshHash": "sha256:9324f0aec3314322ba637e9ad3d4ea41509c758ad422ce010ecac861d8186b56",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 4
+    },
+    "neutral": {
+      "judgedHash": "sha256:e1d2b96a920cdb3a81ed4247d82d039a11f9ade8015b895567304faf44f67ced",
+      "freshHash": "sha256:696c0c57d19b1b1c354270b49e04fd270723c4f70160b96186095acbe6be21d0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    }
+  }
 }

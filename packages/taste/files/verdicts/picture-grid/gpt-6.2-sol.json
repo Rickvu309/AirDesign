@@ -85,10 +85,6 @@
         "answer": "yes",
         "evidence": "Each left-aligned line under an image names its machine with a short noun phrase."
       },
-      "picture-grid-name-people": {
-        "answer": "n/a",
-        "evidence": "The exhibit features machines and does not present people for identification."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The bold near-black headline and dark captions are distinct on the warm ivory background."
@@ -467,6 +463,35 @@
           "rule": "picture-grid-name-people",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:a039b50901397b132cbc851850c6e4e989676d938e6685f4e9bef6767bad7a0d",
+      "checklist": "sha256:b198dc383e8ecd5aae3ad285aa8aade7d6a2f2a6b688579d76b883a19a27441f",
+      "images": {
+        "clinical": "sha256:6789292f443847d588cc46f386bd30665572d6d2a4b051df18d21bf829664e28",
+        "consulting": "sha256:e82e48f1f575164c5387bb297363a42271ea197db9758a1f8f91639f43acf15e",
+        "editorial": "sha256:42dda85aae798c43078433b12a76a59a738e2170d8ab5cf383af4673a7c9f3b2",
+        "midnight": "sha256:21f5cf23777b0aba1517df668859c1f4490b6bb61c7b3419baffcc0de8c34ad6",
+        "neutral": "sha256:d0db54bc656af7a0db47d9c4f96ba7de4bf08b85ea6240f45785b3602266ebad",
+        "technical": "sha256:4a31fe224ab999e915eec2b1b3324a10f1d2950f77e69f374b8e11987277c5cc"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "picture-grid-name-people": {
+            "answer": "n/a",
+            "evidence": "The exhibit features machines and does not present people for identification."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "picture-grid-name-people",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

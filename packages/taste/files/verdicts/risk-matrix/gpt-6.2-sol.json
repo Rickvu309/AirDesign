@@ -6,7 +6,15 @@
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:85fefae13d06be9945bc5f72f287eaca3646cfdfe74b1fe38e7d929673625e5b",
+    "consulting": "sha256:c8ce09cbf9227b1841343f268c187630c448df364f4bb8dac269819b48bddd81",
+    "editorial": "sha256:ca6ad9fe1978fa1b9ea489988b6e66f2acf315c249a49be89653aa4d1f4e2cd1",
+    "midnight": "sha256:4c5745ed641679a5e27421857cec7ab278c3ad25239b1c62ce481b44c2b1cee9",
+    "neutral": "sha256:d35d533c24c4088c96e2bc75b5cc533407d2dfae4b69e8cf6b25239cba59004d",
+    "technical": "sha256:ba87cb2dbf30ab312edd568bf17fadd797938a18609adb2a08e29252bff038fc"
+  },
   "answers": {
     "clinical": {
       "risk-matrix-01": {
@@ -45,10 +53,6 @@
         "answer": "n/a",
         "evidence": "There is only one panel."
       },
-      "axis-round-ticks": {
-        "answer": "n/a",
-        "evidence": "The 1–5 scores are ordinal levels."
-      },
       "axis-horizontal": {
         "answer": "yes",
         "evidence": "All impact levels and likelihood numbers are horizontal."
@@ -69,10 +73,6 @@
         "answer": "yes",
         "evidence": "The side key decodes repeated risk IDs and explains priority cutoffs once."
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "The risk squares are not a stack."
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The risk and priority keys are open on white."
@@ -88,6 +88,10 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark headline and slate subtitle stand out on white."
+      },
+      "axis-round-ticks": {
+        "answer": "yes",
+        "evidence": "Likelihood is labeled 1, 2, 3, 4, 5 at equal intervals below the grid, with the pale blue R6 cell centered over 2."
       }
     },
     "consulting": {
@@ -119,10 +123,6 @@
         "answer": "yes",
         "evidence": "The priority heading repeats the axis terms likelihood and impact."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The exhibit has no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text is on white or lighter blue and white text is on deep blue."
@@ -130,10 +130,6 @@
       "axis-same-scale": {
         "answer": "n/a",
         "evidence": "There is only one 5×5 panel."
-      },
-      "axis-round-ticks": {
-        "answer": "n/a",
-        "evidence": "The scores represent ordinal categories."
       },
       "axis-horizontal": {
         "answer": "yes",
@@ -170,6 +166,10 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "The near-black headline and dark grey subtitle sit on white."
+      },
+      "axis-round-ticks": {
+        "answer": "yes",
+        "evidence": "The indigo R2 R3 cell lines up with likelihood 4 and impact Significant 4. Each equally spaced column or row advances the rating by one whole point."
       }
     },
     "editorial": {
@@ -204,14 +204,6 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "White IDs are on deep rust and dark IDs on lighter shades."
-      },
-      "axis-same-scale": {
-        "answer": "n/a",
-        "evidence": "Only one matrix is present."
-      },
-      "axis-round-ticks": {
-        "answer": "n/a",
-        "evidence": "The headings show ordered impact and likelihood scores."
       },
       "axis-time-direction": {
         "answer": "n/a",
@@ -252,6 +244,10 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark title and subtitle appear on cream."
+      },
+      "axis-round-ticks": {
+        "answer": "yes",
+        "evidence": "R5 sits on Moderate 3 at the midpoint of five equally spaced impact rows from Minor 1 to Catastrophic 5. The terracotta grid's likelihood labels likewise step by one from 1 to 5."
       }
     },
     "midnight": {
@@ -283,10 +279,6 @@
         "answer": "yes",
         "evidence": "Priority by likelihood × impact uses the same words as the axes."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The graphic has no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light text sits in darker cells and dark text on pale blue."
@@ -294,10 +286,6 @@
       "axis-same-scale": {
         "answer": "n/a",
         "evidence": "The matrix is a single panel."
-      },
-      "axis-round-ticks": {
-        "answer": "n/a",
-        "evidence": "The axes show ordinal ratings."
       },
       "axis-horizontal": {
         "answer": "yes",
@@ -319,10 +307,6 @@
         "answer": "yes",
         "evidence": "The key explains the short IDs and thresholds without repeating them in cells."
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "The grid contains no stacked series."
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The keys are unboxed on navy."
@@ -338,6 +322,10 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "White and light slate headings contrast against navy."
+      },
+      "axis-round-ticks": {
+        "answer": "yes",
+        "evidence": "R1 sits over the middle likelihood tick, 3, with two equally spaced integer ticks on either side. The impact labels rise one point per row to R1's Catastrophic 5 row."
       }
     },
     "neutral": {
@@ -451,10 +439,6 @@
         "answer": "yes",
         "evidence": "White IDs are used on navy cells and dark IDs on lighter cells."
       },
-      "axis-same-scale": {
-        "answer": "n/a",
-        "evidence": "Only one matrix is shown."
-      },
       "axis-time-direction": {
         "answer": "n/a",
         "evidence": "Time is not one of the axes."
@@ -495,58 +479,6 @@
         "answer": "yes",
         "evidence": "Navy headline and slate subtitle sit on pale grey."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:85fefae13d06be9945bc5f72f287eaca3646cfdfe74b1fe38e7d929673625e5b",
-    "consulting": "sha256:c8ce09cbf9227b1841343f268c187630c448df364f4bb8dac269819b48bddd81",
-    "editorial": "sha256:ca6ad9fe1978fa1b9ea489988b6e66f2acf315c249a49be89653aa4d1f4e2cd1",
-    "midnight": "sha256:4c5745ed641679a5e27421857cec7ab278c3ad25239b1c62ce481b44c2b1cee9",
-    "neutral": "sha256:d35d533c24c4088c96e2bc75b5cc533407d2dfae4b69e8cf6b25239cba59004d",
-    "technical": "sha256:ba87cb2dbf30ab312edd568bf17fadd797938a18609adb2a08e29252bff038fc"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:146554f2bedb17584f4b76ccced14c42d05cc2d0ca37f1b6ae008374ebe1d384",
-      "freshHash": "sha256:85fefae13d06be9945bc5f72f287eaca3646cfdfe74b1fe38e7d929673625e5b",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00009645061728395061,
-      "maxChannelDelta": 9
-    },
-    "consulting": {
-      "judgedHash": "sha256:85a7055fdc6584b89001b378b99359ebd9db972d5df457c4f83b92e47d1f60e3",
-      "freshHash": "sha256:c8ce09cbf9227b1841343f268c187630c448df364f4bb8dac269819b48bddd81",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00009645061728395061,
-      "maxChannelDelta": 10
-    },
-    "editorial": {
-      "judgedHash": "sha256:ca6ad9fe1978fa1b9ea489988b6e66f2acf315c249a49be89653aa4d1f4e2cd1",
-      "freshHash": "sha256:ca6ad9fe1978fa1b9ea489988b6e66f2acf315c249a49be89653aa4d1f4e2cd1",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:401d0d8713903fe01e5b067028a9d7c4c281d758e91751d4250d0b1051a14d74",
-      "freshHash": "sha256:4c5745ed641679a5e27421857cec7ab278c3ad25239b1c62ce481b44c2b1cee9",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 6
-    },
-    "neutral": {
-      "judgedHash": "sha256:d35d533c24c4088c96e2bc75b5cc533407d2dfae4b69e8cf6b25239cba59004d",
-      "freshHash": "sha256:d35d533c24c4088c96e2bc75b5cc533407d2dfae4b69e8cf6b25239cba59004d",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:fb26c21637d9e16be433cbd1c6e86fbb1ea6bd218ff43b9b76e7885441bae072",
-      "freshHash": "sha256:ba87cb2dbf30ab312edd568bf17fadd797938a18609adb2a08e29252bff038fc",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00024112654320987653,
-      "maxChannelDelta": 26
     }
   },
   "history": [
@@ -1245,6 +1177,176 @@
           "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
+    },
+    {
+      "definition": "sha256:1b1b6df465f2a76fb1e078f2478aa83314b5e3a7d6f6c9ac02fc8e127331a7bc",
+      "checklist": "sha256:de90ddb1d1e0607e2451299b882f92b0a3ad04a625c771044da9165ff8ec0b87",
+      "images": {
+        "clinical": "sha256:85fefae13d06be9945bc5f72f287eaca3646cfdfe74b1fe38e7d929673625e5b",
+        "consulting": "sha256:c8ce09cbf9227b1841343f268c187630c448df364f4bb8dac269819b48bddd81",
+        "editorial": "sha256:ca6ad9fe1978fa1b9ea489988b6e66f2acf315c249a49be89653aa4d1f4e2cd1",
+        "midnight": "sha256:4c5745ed641679a5e27421857cec7ab278c3ad25239b1c62ce481b44c2b1cee9",
+        "neutral": "sha256:d35d533c24c4088c96e2bc75b5cc533407d2dfae4b69e8cf6b25239cba59004d",
+        "technical": "sha256:ba87cb2dbf30ab312edd568bf17fadd797938a18609adb2a08e29252bff038fc"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no horizontal bars."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The graphic has no horizontal bars."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "The grid contains no stacked series."
+          }
+        },
+        "editorial": {
+          "axis-same-scale": {
+            "answer": "n/a",
+            "evidence": "Only one matrix is present."
+          }
+        },
+        "technical": {
+          "axis-same-scale": {
+            "answer": "n/a",
+            "evidence": "Only one matrix is shown."
+          }
+        },
+        "clinical": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "The risk squares are not a stack."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "axis-same-scale",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "axis-same-scale",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:1b1b6df465f2a76fb1e078f2478aa83314b5e3a7d6f6c9ac02fc8e127331a7bc",
+      "checklist": "sha256:de90ddb1d1e0607e2451299b882f92b0a3ad04a625c771044da9165ff8ec0b87",
+      "images": {
+        "clinical": "sha256:85fefae13d06be9945bc5f72f287eaca3646cfdfe74b1fe38e7d929673625e5b",
+        "consulting": "sha256:c8ce09cbf9227b1841343f268c187630c448df364f4bb8dac269819b48bddd81",
+        "editorial": "sha256:ca6ad9fe1978fa1b9ea489988b6e66f2acf315c249a49be89653aa4d1f4e2cd1",
+        "midnight": "sha256:4c5745ed641679a5e27421857cec7ab278c3ad25239b1c62ce481b44c2b1cee9",
+        "neutral": "sha256:d35d533c24c4088c96e2bc75b5cc533407d2dfae4b69e8cf6b25239cba59004d",
+        "technical": "sha256:ba87cb2dbf30ab312edd568bf17fadd797938a18609adb2a08e29252bff038fc"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "axis-round-ticks": {
+            "answer": "n/a",
+            "evidence": "The 1–5 scores are ordinal levels."
+          }
+        },
+        "consulting": {
+          "axis-round-ticks": {
+            "answer": "n/a",
+            "evidence": "The scores represent ordinal categories."
+          }
+        },
+        "editorial": {
+          "axis-round-ticks": {
+            "answer": "n/a",
+            "evidence": "The headings show ordered impact and likelihood scores."
+          }
+        },
+        "midnight": {
+          "axis-round-ticks": {
+            "answer": "n/a",
+            "evidence": "The axes show ordinal ratings."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:146554f2bedb17584f4b76ccced14c42d05cc2d0ca37f1b6ae008374ebe1d384",
+      "freshHash": "sha256:85fefae13d06be9945bc5f72f287eaca3646cfdfe74b1fe38e7d929673625e5b",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 9
+    },
+    "consulting": {
+      "judgedHash": "sha256:85a7055fdc6584b89001b378b99359ebd9db972d5df457c4f83b92e47d1f60e3",
+      "freshHash": "sha256:c8ce09cbf9227b1841343f268c187630c448df364f4bb8dac269819b48bddd81",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 10
+    },
+    "editorial": {
+      "judgedHash": "sha256:ca6ad9fe1978fa1b9ea489988b6e66f2acf315c249a49be89653aa4d1f4e2cd1",
+      "freshHash": "sha256:ca6ad9fe1978fa1b9ea489988b6e66f2acf315c249a49be89653aa4d1f4e2cd1",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:401d0d8713903fe01e5b067028a9d7c4c281d758e91751d4250d0b1051a14d74",
+      "freshHash": "sha256:4c5745ed641679a5e27421857cec7ab278c3ad25239b1c62ce481b44c2b1cee9",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    },
+    "neutral": {
+      "judgedHash": "sha256:d35d533c24c4088c96e2bc75b5cc533407d2dfae4b69e8cf6b25239cba59004d",
+      "freshHash": "sha256:d35d533c24c4088c96e2bc75b5cc533407d2dfae4b69e8cf6b25239cba59004d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:fb26c21637d9e16be433cbd1c6e86fbb1ea6bd218ff43b9b76e7885441bae072",
+      "freshHash": "sha256:ba87cb2dbf30ab312edd568bf17fadd797938a18609adb2a08e29252bff038fc",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00024112654320987653,
+      "maxChannelDelta": 26
+    }
+  }
 }

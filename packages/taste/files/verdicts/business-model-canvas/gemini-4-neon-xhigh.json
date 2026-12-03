@@ -8,11 +8,11 @@
   },
   "date": "2026-12-03",
   "images": {
+    "clinical": "sha256:b26835a5cbab75f07432c6118042d8c441b7d19566e2cd4efefe8c8e53e827b4",
     "consulting": "sha256:acb8aa73ba50e898240672adea5017802dd39cde210b2fb4507e6f5e20daf8a0",
     "midnight": "sha256:bfd346e290971b55af79fe6cf54f111c494e88557ab530db612523f05e0e8604",
-    "technical": "sha256:3fc2004321f7fda44d5eda918bc77e896870430ce21a73c55935700e3d853ea2",
-    "clinical": "sha256:b26835a5cbab75f07432c6118042d8c441b7d19566e2cd4efefe8c8e53e827b4",
-    "neutral": "sha256:968048ef17034f55d9160dabcd0fba53787fe2a6990faad06911de302313852f"
+    "neutral": "sha256:968048ef17034f55d9160dabcd0fba53787fe2a6990faad06911de302313852f",
+    "technical": "sha256:3fc2004321f7fda44d5eda918bc77e896870430ce21a73c55935700e3d853ea2"
   },
   "answers": {
     "clinical": {
@@ -23,6 +23,10 @@
       "list-item-icon-consistency": {
         "answer": "n/a",
         "evidence": "No icons lead the list entries: the nine sharp-cornered panels use simple dark bullet dots next to every line, from Parts dealers and Bike shops at the top left to Wages, Van leases, and Spare parts along the bottom."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered items: all nine canvas boxes under 'Employers pay for on-site bike servicing' contain unordered peer bullets, such as Parts dealers and Bike shops in Key Partners and Wages, Van leases, and Spare parts in Cost Structure."
       }
     },
     "consulting": {

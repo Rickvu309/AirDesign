@@ -103,10 +103,6 @@
         "answer": "yes",
         "evidence": "Horizontal rules separate all consecutive features."
       },
-      "fm-feature-groups": {
-        "answer": "n/a",
-        "evidence": "Only eight feature rows are shown."
-      },
       "fm-one-focus-column": {
         "answer": "yes",
         "evidence": "Ledger alone has a gray vertical band."
@@ -333,10 +329,6 @@
         "answer": "yes",
         "evidence": "The key names statuses in ordinary words."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The data are circular marks without bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text and muted headers contrast with white and light gray."
@@ -402,10 +394,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The status key uses full words, including Not known."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The grid has no horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -939,6 +927,59 @@
           "rule": "label-bar-category-alignment",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:f22f5a8b2e6be707b9878d54d6f795c88a670739de9e678aa205737195ff0b5a",
+      "checklist": "sha256:77450be4ca64bfdaa00f91831ed927f840e976abe2423d6bf2302831ab720a46",
+      "images": {
+        "clinical": "sha256:189b8523c938de4ab1522339114dc1978a48a74af351a35a0dc57ab2b81a6a96",
+        "consulting": "sha256:20bddccbd909d60e8e8efd4ead5bbd4088b0cdc40bf1595d34ec60bc747450af",
+        "editorial": "sha256:65eead932ae417cdc928155da2d27346f9038291d2bcdeee6bc86db94432b2c8",
+        "midnight": "sha256:7da80414eac48674faad504dc8bcae3c0f131e9d4d297e25c6cd8504bbc65245",
+        "neutral": "sha256:1f28e3b0ae2b7825f62d4ab0cb5968e97d15b32490558e85fccb82c42ac3c4c1",
+        "technical": "sha256:7cef1ef87f545ae947444b097a46734a2d68c48552a853be07941f058df08d6d"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "fm-feature-groups": {
+            "answer": "n/a",
+            "evidence": "Only eight feature rows are shown."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The data are circular marks without bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The grid has no horizontal bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "fm-feature-groups",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

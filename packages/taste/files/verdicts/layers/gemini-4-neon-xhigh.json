@@ -1,0 +1,28 @@
+{
+  "block": "layers",
+  "definition": "sha256:a1c5ca33b7117a66836fb9a87270d3a0a8bd923240407fab0159744d12c2b4c8",
+  "checklist": "sha256:59230d9aea915952996a08d1d98f26173fd4a4342bacc61f95cb544cfdf61b64",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:591d5151939565bd2e5e31e8707845a4621f8ae163b5a87dcc7a30a07311096a",
+    "technical": "sha256:eda95b672aa3e18bf93acb998e601681cc824b3c555478f1f147d7951decf6e2"
+  },
+  "answers": {
+    "clinical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: four full-width architectural layer bands (Channels, Products, Data, Infrastructure) each place three equal component tiles—such as Mobile app, Web banking, Branch tablets—above a one-line layer summary."
+      }
+    },
+    "technical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with side category labels: this stacked system diagram groups banking capabilities into four equal-width tiers (from Channels down to Infrastructure), where each row pairs a left-aligned tier heading with three component cards like Customer record, Ledger, and Risk models over a caption."
+      }
+    }
+  }
+}

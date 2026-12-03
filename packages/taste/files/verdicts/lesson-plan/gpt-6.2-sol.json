@@ -25,10 +25,6 @@
         "answer": "yes",
         "evidence": "Learners submit feedback for a new case in the exit ticket."
       },
-      "lesson-plan-time-scales": {
-        "answer": "n/a",
-        "evidence": "Only activity lengths and their total are shown, with no clock or elapsed start times."
-      },
       "lesson-plan-session": {
         "answer": "yes",
         "evidence": "The five durations sum to the stated 45 min total."
@@ -106,10 +102,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Paired practice matches practice a feedback conversation in pairs."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The layout includes no bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -190,10 +182,6 @@
       "lesson-plan-checks": {
         "answer": "yes",
         "evidence": "The exit ticket calls for feedback on a new case."
-      },
-      "lesson-plan-time-scales": {
-        "answer": "n/a",
-        "evidence": "The five activity lengths and their sum use minutes, without clock or elapsed readings."
       },
       "lesson-plan-session": {
         "answer": "yes",
@@ -1028,6 +1016,59 @@
           "rule": "label-bar-category-alignment",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:d077321e567e9a51430f75c141a8abe3366213ff8b508da4909cfd2a2a7232e3",
+      "checklist": "sha256:35520e5468aee64b9c664cd5b618cf9cf1c608cde7696bd0089dedbfd254e0ce",
+      "images": {
+        "clinical": "sha256:9c0242193efc514e9ca86314e816dbc7dbf8bc3476f0e415402f1e9e35faa8ff",
+        "consulting": "sha256:74d8e3cf0ec32c04c2220afd7351a3355ac04af8143c3747f4d7913bf836089d",
+        "editorial": "sha256:6ec163ca7ea3d2074d911436e5b582566ab7ca0831ab0e94c37b1ccbc602fd43",
+        "midnight": "sha256:f594d303e9220b9ef6b9f6e102f305c75f9aebda8bcbfcd0c6331839e7477559",
+        "neutral": "sha256:6321618827ff8ebf4d6e43bfd155136f107fc56d644f6600c959433ad9f5f2fd",
+        "technical": "sha256:e353d81bcc14297e65009dc9a90116b6985aa12c6dc36b2210ea8f02279e2864"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "lesson-plan-time-scales": {
+            "answer": "n/a",
+            "evidence": "Only activity lengths and their total are shown, with no clock or elapsed start times."
+          }
+        },
+        "midnight": {
+          "lesson-plan-time-scales": {
+            "answer": "n/a",
+            "evidence": "The five activity lengths and their sum use minutes, without clock or elapsed readings."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The layout includes no bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "lesson-plan-time-scales",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "lesson-plan-time-scales",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

@@ -9,12 +9,20 @@
   },
   "date": "2026-12-03",
   "images": {
-    "neutral": "sha256:a370b6467cbf8a969e383fea23075d879f66e7d08de5f618394172ffbea9dd62",
     "consulting": "sha256:68e136216bea75e25d43fce2c393ec814c2e9620aff12205cc8aa65cdd309aa9",
     "editorial": "sha256:3447ba9bec499e05b812a2863f78aea98aa7d90fa63d7b28b852fdd48dfcc360",
-    "technical": "sha256:2944b0dd7639e27926a96dd76e645282c293b83567a55dc0e1f13a4b8d6e97ad"
+    "neutral": "sha256:a370b6467cbf8a969e383fea23075d879f66e7d08de5f618394172ffbea9dd62",
+    "technical": "sha256:2944b0dd7639e27926a96dd76e645282c293b83567a55dc0e1f13a4b8d6e97ad",
+    "clinical": "sha256:adc6efaa4f1ae172122dbe9b1b35758d0742db903f67c299f948fc18575867f6",
+    "midnight": "sha256:613d9d3079db3917e734340aceff3b67190d7438e5d978585a75bfa2b2da3f25"
   },
   "answers": {
+    "clinical": {
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Not an unordered list: 'Four Benelux markets beat the payback target, fastest first' explicitly ranks four cities in ascending payback duration with solid dark circular numerals 1 through 4 (Antwerp 20 months, Rotterdam 24, Brussels 28, Utrecht 32)."
+      }
+    },
     "consulting": {
       "list-item-unordered": {
         "answer": "n/a",
@@ -25,6 +33,16 @@
       "list-item-unordered": {
         "answer": "n/a",
         "evidence": "Not an unordered list; on warm cream with taupe row dividers, charcoal numbered discs 1 to 4 deliberately sequence the four Benelux cities in ascending payback duration from 20 to 32 months as announced by 'fastest first'."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "No bullet items: on warm cream paper separated by tan hairlines, the four Benelux payback rows use solid dark circular numbered badges 1 through 4 (Antwerp 20 months through Utrecht 32 months) rather than bullet markers."
+      }
+    },
+    "midnight": {
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Not an unordered list: set on deep navy with white circular badges 1–4 and muted slate rules, this slide orders four Benelux expansion markets strictly fastest-first from Antwerp's 20-month payback down to Utrecht's 32 months within the 36-month limit."
       }
     },
     "neutral": {

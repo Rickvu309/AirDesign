@@ -6,7 +6,15 @@
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:2894de499d89806c3f39f6c3b9868169218c3d715d48e89331dbb2f200841bde",
+    "consulting": "sha256:8acf58633817f242edf8f0f095f079e043852944a192b18359555e56f0103eb0",
+    "editorial": "sha256:b863c6c130cc7058d8e492519c563f79139a089bd4d54c279f66fcda8db97654",
+    "midnight": "sha256:cf40d9e1b257045771cfd908a892e7b2faa377ec66d0ae03b8281c964d63c116",
+    "neutral": "sha256:5205c92a9d17689ad005e548d5e099f768c3e398c90afda93d6efc14a8f89112",
+    "technical": "sha256:4583962bcdcadda3f53cb0e5e63593563f3ca4d0080816544833362ba02cd001"
+  },
   "answers": {
     "clinical": {
       "bump-rank-claim": {
@@ -103,10 +111,6 @@
         "answer": "yes",
         "evidence": "The first and last dots leave room between the lines and the rank labels."
       },
-      "bump-entries-exits": {
-        "answer": "n/a",
-        "evidence": "Every channel continues across all five years."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Every row's rank and name are level with its endpoint dot."
@@ -146,6 +150,10 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "The gray font remains dark on white."
+      },
+      "bump-entries-exits": {
+        "answer": "n/a",
+        "evidence": "No channel enters or leaves the ranking across the five years. Every path spans 2021 to 2025, including the highlighted App path moving from 4 to 3 to 2 to 1 and staying there."
       }
     },
     "editorial": {
@@ -309,10 +317,6 @@
         "answer": "yes",
         "evidence": "The lines stop at markers, clear of the adjacent rank digits and labels."
       },
-      "bump-entries-exits": {
-        "answer": "n/a",
-        "evidence": "Seven channels are present in every year."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Each endpoint's channel and rank appear on its row."
@@ -352,6 +356,10 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "The gray source is dark against white."
+      },
+      "bump-entries-exits": {
+        "answer": "n/a",
+        "evidence": "The same seven channels occupy the ranking in every year, so there is no entry or exit. Post stays on the seventh row throughout, and the crossing lines for Branch and Email both reach the 2025 column."
       }
     },
     "technical": {
@@ -423,58 +431,6 @@
         "answer": "yes",
         "evidence": "Dark slate text is readable on pale blue-gray."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:2894de499d89806c3f39f6c3b9868169218c3d715d48e89331dbb2f200841bde",
-    "consulting": "sha256:8acf58633817f242edf8f0f095f079e043852944a192b18359555e56f0103eb0",
-    "editorial": "sha256:b863c6c130cc7058d8e492519c563f79139a089bd4d54c279f66fcda8db97654",
-    "midnight": "sha256:cf40d9e1b257045771cfd908a892e7b2faa377ec66d0ae03b8281c964d63c116",
-    "neutral": "sha256:5205c92a9d17689ad005e548d5e099f768c3e398c90afda93d6efc14a8f89112",
-    "technical": "sha256:4583962bcdcadda3f53cb0e5e63593563f3ca4d0080816544833362ba02cd001"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:2894de499d89806c3f39f6c3b9868169218c3d715d48e89331dbb2f200841bde",
-      "freshHash": "sha256:2894de499d89806c3f39f6c3b9868169218c3d715d48e89331dbb2f200841bde",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:8acf58633817f242edf8f0f095f079e043852944a192b18359555e56f0103eb0",
-      "freshHash": "sha256:8acf58633817f242edf8f0f095f079e043852944a192b18359555e56f0103eb0",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:b863c6c130cc7058d8e492519c563f79139a089bd4d54c279f66fcda8db97654",
-      "freshHash": "sha256:b863c6c130cc7058d8e492519c563f79139a089bd4d54c279f66fcda8db97654",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:cf40d9e1b257045771cfd908a892e7b2faa377ec66d0ae03b8281c964d63c116",
-      "freshHash": "sha256:cf40d9e1b257045771cfd908a892e7b2faa377ec66d0ae03b8281c964d63c116",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:5205c92a9d17689ad005e548d5e099f768c3e398c90afda93d6efc14a8f89112",
-      "freshHash": "sha256:5205c92a9d17689ad005e548d5e099f768c3e398c90afda93d6efc14a8f89112",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:4583962bcdcadda3f53cb0e5e63593563f3ca4d0080816544833362ba02cd001",
-      "freshHash": "sha256:4583962bcdcadda3f53cb0e5e63593563f3ca4d0080816544833362ba02cd001",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -937,6 +893,77 @@
           "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
+    },
+    {
+      "definition": "sha256:f80483cc7671c9f0f487911767857f6304d9fd4c928b8d6829f7f6e3155c30de",
+      "checklist": "sha256:7af0eb098bc621a3106e4ad8225da6a8872a12d438bc90ba56822e8ed05f5997",
+      "images": {
+        "clinical": "sha256:2894de499d89806c3f39f6c3b9868169218c3d715d48e89331dbb2f200841bde",
+        "consulting": "sha256:8acf58633817f242edf8f0f095f079e043852944a192b18359555e56f0103eb0",
+        "editorial": "sha256:b863c6c130cc7058d8e492519c563f79139a089bd4d54c279f66fcda8db97654",
+        "midnight": "sha256:cf40d9e1b257045771cfd908a892e7b2faa377ec66d0ae03b8281c964d63c116",
+        "neutral": "sha256:5205c92a9d17689ad005e548d5e099f768c3e398c90afda93d6efc14a8f89112",
+        "technical": "sha256:4583962bcdcadda3f53cb0e5e63593563f3ca4d0080816544833362ba02cd001"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "consulting": {
+          "bump-entries-exits": {
+            "answer": "n/a",
+            "evidence": "Every channel continues across all five years."
+          }
+        },
+        "neutral": {
+          "bump-entries-exits": {
+            "answer": "n/a",
+            "evidence": "Seven channels are present in every year."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:2894de499d89806c3f39f6c3b9868169218c3d715d48e89331dbb2f200841bde",
+      "freshHash": "sha256:2894de499d89806c3f39f6c3b9868169218c3d715d48e89331dbb2f200841bde",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:8acf58633817f242edf8f0f095f079e043852944a192b18359555e56f0103eb0",
+      "freshHash": "sha256:8acf58633817f242edf8f0f095f079e043852944a192b18359555e56f0103eb0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:b863c6c130cc7058d8e492519c563f79139a089bd4d54c279f66fcda8db97654",
+      "freshHash": "sha256:b863c6c130cc7058d8e492519c563f79139a089bd4d54c279f66fcda8db97654",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:cf40d9e1b257045771cfd908a892e7b2faa377ec66d0ae03b8281c964d63c116",
+      "freshHash": "sha256:cf40d9e1b257045771cfd908a892e7b2faa377ec66d0ae03b8281c964d63c116",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:5205c92a9d17689ad005e548d5e099f768c3e398c90afda93d6efc14a8f89112",
+      "freshHash": "sha256:5205c92a9d17689ad005e548d5e099f768c3e398c90afda93d6efc14a8f89112",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:4583962bcdcadda3f53cb0e5e63593563f3ca4d0080816544833362ba02cd001",
+      "freshHash": "sha256:4583962bcdcadda3f53cb0e5e63593563f3ca4d0080816544833362ba02cd001",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

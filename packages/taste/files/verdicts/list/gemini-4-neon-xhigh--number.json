@@ -33,6 +33,10 @@
       "list-item-terminators": {
         "answer": "n/a",
         "evidence": "No bullet items: warm cream editorial slide shows five numbered entries (1. to 5.) under a dark serif title, each ending in a percentage."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Not an unordered list: 'Top complaints by share of customer interviews' ranks five items in descending percentage order with numerals 1. through 5. (42% 'Unclear delivery dates' down to 14% 'Late replies from live chat')."
       }
     },
     "midnight": {

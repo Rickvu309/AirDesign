@@ -1,0 +1,80 @@
+{
+  "block": "definition",
+  "definition": "sha256:e71bf9f9749e577dea7c2b01031d5f7315b97ca9758f6cbf2ef8e99eaa6ca603",
+  "checklist": "sha256:f9e30ca184a7b8ef2f47ce12747093408e8877859f5578714afa628f55e98991",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:c947f4a8eeef16dd815be34c2446bcb65d696693ca4eeb5f320eac569aa3a75e",
+    "consulting": "sha256:0a157377ba16faee0dd370195380eeb97cab1f06af58755d7aab1710e323f9be",
+    "editorial": "sha256:298893659dd81b1af553f27ee71d55a9498bf74086d8a0c7da3cde962fe0c21e",
+    "midnight": "sha256:f9f856386e43ba3faf8ccbeaa2253a5accdd36ca2607f4fd826740664b46e4c5",
+    "neutral": "sha256:c0c370efff6bcb5367c2c136c08d8e0d873965fa1f3d8d6a01a4977339440d2e",
+    "technical": "sha256:ae784dce6b814d83210ffe1494bae0d93e9f8808e40dc956024038938209b028"
+  },
+  "answers": {
+    "clinical": {
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The compact bold NRR sits directly over its expansion and the three-line definition. The smaller 'Our working definition' line closes that same left-aligned group."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The line under NRR spells out 'Net revenue retention,' and the definition explains retention as what the same customers still pay a year later, after upgrades, downgrades and cancellations."
+      }
+    },
+    "consulting": {
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The serif NRR is paired on the next line with 'Net revenue retention.' Both sit above the paragraph whose final line starts with 'cancellations' and explains the 100% threshold."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Net revenue retention' is printed in full beneath the initials. The sentence about the base growing above 100% without new customers uses that same existing-customer revenue measure."
+      }
+    },
+    "editorial": {
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "On the cream slide, 'Our working definition' is tucked beneath the single paragraph ending 'with no new customers.' The paragraph leads back to the expanded metric name under the serif NRR."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The exhibit gives the words 'Net revenue retention' at the point it introduces NRR. The paragraph then describes last year's recurring revenue from the same customers as the quantity being retained."
+      }
+    },
+    "midnight": {
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The large white NRR and its smaller muted expansion share the paragraph's left edge against the navy field. The paragraph opens with 'It measures,' referring back to that named metric."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "A blue-gray 'Net revenue retention' decodes the white initials. The definition makes 'net' concrete by counting upgrades, downgrades and cancellations in the revenue customers still pay."
+      }
+    },
+    "neutral": {
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The bold sans-serif NRR leads a single block on white. 'Net revenue retention' immediately below points to the same measure whose body text puts '100%' at the start of the last line."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The smaller label gives the full name 'Net revenue retention' before the body introduces the year-over-year comparison. That comparison is stated as recurring revenue the same customers still pay."
+      }
+    },
+    "technical": {
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "In the tightly spaced stack on pale blue-gray, the expanded name sits between the NRR heading and the explanatory paragraph. The final body line starts 'cancellations. Above 100%,' before the working-definition caption."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Net revenue retention' supplies the full words for NRR in the blue-gray line. The examples in the body track changes to the same customer base, including cancellations and growth with no new customers."
+      }
+    }
+  }
+}

@@ -8,18 +8,26 @@
   },
   "date": "2026-12-03",
   "images": {
-    "neutral": "sha256:b42a25ae0510b0c4129b1d62e6f7c41e9b4aaa8edeab9a57bc7c3425a13817ae",
+    "clinical": "sha256:b0246a04d529ed55d81e5b9a9241257c78541279f8d64a77ab1cb52f23976269",
+    "consulting": "sha256:637f62675be64bd22a1ef1a0435d86eb1df2247d57fda28c44987dd8da4b8ab7",
     "editorial": "sha256:ec3dfb7c823e6e816947d57fb8e4c3930a17f006bf7442309bfd2238ab94d2d9",
     "midnight": "sha256:4632ae44a049c7a7c4cd8e2afc3991e6cef2edc9c990332f5b97224c60e54f5f",
-    "technical": "sha256:efb204d818dfe61422d5e85a4543583fcf7070568a60a4993cc06e901fea9758",
-    "consulting": "sha256:637f62675be64bd22a1ef1a0435d86eb1df2247d57fda28c44987dd8da4b8ab7",
-    "clinical": "sha256:b0246a04d529ed55d81e5b9a9241257c78541279f8d64a77ab1cb52f23976269"
+    "neutral": "sha256:b42a25ae0510b0c4129b1d62e6f7c41e9b4aaa8edeab9a57bc7c3425a13817ae",
+    "technical": "sha256:efb204d818dfe61422d5e85a4543583fcf7070568a60a4993cc06e901fea9758"
   },
   "answers": {
     "clinical": {
       "value-label-negative-format": {
         "answer": "n/a",
         "evidence": "No negative values are present in the clinical blue-slate-headed table: every figure from '120' (2027 Software licences) to '4,130e' (grand total) is positive, while Store fit-out for 2029 shows a nil em-dash rather than a minus sign."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: the white slide renders a five-row financial table in '$ thousand' across columns 2027, 2028, 2029, and Total (Store fit-out through Software licences plus bold Total), with no graphical variance bars or pins."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No IBCS chart or chart value labels longer than three digits: this is a plain ruled tabular budget schedule scaled in '$ thousand' (numeric cells from 120 to 4,130e with 'e' estimate markers explained in the footnote), not a chart with data labels."
       }
     },
     "consulting": {
@@ -36,18 +44,38 @@
       "value-label-negative-format": {
         "answer": "n/a",
         "evidence": "No negative values appear anywhere in the five-column table: every numeric cell across 2027, 2028, 2029, and Total is positive ($ thousand amounts from 120 to 4,130e), and 'Store fit-out' in 2029 uses an em-dash placeholder."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No chart value labels longer than three digits: on a warm cream canvas, the slide presents a pure five-column financial table ('$ thousand', 2027, 2028, 2029, Total) whose right-aligned tabular figures span 120 to 4,130e without any IBCS chart marks."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: four cost rows ('Store fit-out', 'Crew hiring and training', 'Delivery vans', 'Software licences') and a bold 'Total' row sit in a ruled cream-background table with no horizontal bars."
       }
     },
     "midnight": {
       "budget-table-group-subtotals": {
         "answer": "n/a",
         "evidence": "No grouped rows exist in this dark-navy five-column table: four ungrouped expense items run between two crisp white horizontal rules—header ('$ thousand' through 'Total') at top and the bold Total row (2,370 / 1,020 / 740e / 4,130e) at bottom."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks appear on this dark navy slide: it shows a plain white-on-navy multi-year spend table (2027–2029 and Total in '$ thousand', with an em-dash for 2029 Store fit-out and 'e' estimates), lacking any variance column or delta bars."
       }
     },
     "neutral": {
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No category labels beside horizontal bars: a five-column budget table lists four cost categories and a bold Total row across 2027 to 2029 with right-aligned figures."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: the crisp white Inter-set table lists annual cost cells and row/column totals from 120 to 4,130e under '$ thousand', without any IBCS positive/negative variance bars or variance callouts."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart is shown: instead of plotted series or point labels, the slide contains a five-row financial budget table divided by dark header/total rules and faint grey row lines, plus the footnote 'Figures marked e are estimates.'"
       }
     },
     "technical": {

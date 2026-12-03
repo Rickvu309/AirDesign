@@ -8,9 +8,16 @@
   },
   "date": "2026-12-03",
   "images": {
-    "neutral": "sha256:71228928f70a2c0a981e7ad528550b922ce0dadd73abe4dbf551bcaa77f0beac"
+    "neutral": "sha256:71228928f70a2c0a981e7ad528550b922ce0dadd73abe4dbf551bcaa77f0beac",
+    "clinical": "sha256:6565a79edea7a74e53bc268bc70a318d9aa0534621f17f3bb5bb2fe8df7656b3"
   },
   "answers": {
+    "clinical": {
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The indented bullet sub-item beneath step 2 ('• Use the Nordic pilot's basket data') finishes directly on the bare word 'data', and every numbered step line likewise closes directly on its final noun ('agencies', 'band', 'leases', 'board', 'manager') as clean unpunctuated phrases."
+      }
+    },
     "neutral": {
       "next-steps-groups": {
         "answer": "n/a",

@@ -1,0 +1,76 @@
+{
+  "block": "question",
+  "definition": "sha256:827e88d58e1b430c34f6cce46325013917d85453e03dee4b9c0acb5517feda2a",
+  "checklist": "sha256:0eb6d90e38d13942738a09369325e417235fcb4f69b1845d674a424e5b633c9b",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:ca20838810a8230b2ee3f11e3e6e8052f54546655b62bf966c5986b828d04d2f",
+    "consulting": "sha256:f2565077face138f35934ff76253b8e4c5394f77dde1f2aabcb9606bdd589203",
+    "editorial": "sha256:036a6d8f0b29eaaf75a6e0bfaf280e7706194eec4fdd6252c4a7a2a2a863c527",
+    "midnight": "sha256:89440113e38bcd7dda8b29559e24c1cd8337a158857326d185c58c367e879021",
+    "neutral": "sha256:6fef002a4ff523bd02ad3bd45ecab4c934fe5a6be7116b1d184d87a7a7b0ac18",
+    "technical": "sha256:424930c158a93b165bbb79ae4ac9ffd483adb1eb78723ca6ffeabc47f66a8bd7"
+  },
+  "answers": {
+    "clinical": {
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "There are no exhibit labels. The slide consists of a heavy two-line question whose second line is 'exports by 2030?' and a smaller sentence about asking 40 exporters."
+      }
+    },
+    "consulting": {
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No exhibit item is labeled. The large serif text asks the deck's question, and the single line aligned beneath it states how the inquiry began."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "There are no exhibit labels with terms to compare. Here 'exports by 2030?' completes the headline, while 'We asked 40 exporters what stands in their way' is a standalone subtitle."
+      }
+    },
+    "editorial": {
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "The warm off-white slide has no exhibit labels. Its two-line serif question occupies the left half, with the narrower 'We asked 40 exporters' sentence underneath."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No exhibit label appears. The first headline line ends in 'our,' and the second completes the question about doubling exports. The smaller sentence supplies interview context."
+      }
+    },
+    "midnight": {
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "The midnight slide has no labels attached to an exhibit. The white question is the focal text on navy, with a single muted line underneath giving the interview count."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "There are no exhibit labels to compare with accompanying terms. The blue-gray text says the team asked what stands in the exporters' way, underneath the white question about the 2030 goal."
+      }
+    },
+    "neutral": {
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels are present. The bold sans-serif question spans two lines on white, and the smaller line below it ends well before the first line of the question."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The slide shows a heading and subtitle without exhibit labels. In the heading, 2030 specifies the deadline, while 40 in the subtitle counts the exporters who were asked."
+      }
+    },
+    "technical": {
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "There are no exhibit labels on the pale blue-gray field. A compact question ends in a large '2030?' and the single interview sentence sits directly below it at the same left edge."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels appear beside the main text. The title asks what would double exports, and the subtitle explains that 40 exporters were asked what stands in their way."
+      }
+    }
+  }
+}
