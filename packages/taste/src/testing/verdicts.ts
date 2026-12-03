@@ -111,7 +111,7 @@ export function auditSheet(sheet: Sheet, filed: readonly Filed[]) {
       const na = valid.filter(({ answer }) => answer?.answer === "n/a").map(({ verdict }) => verdict)
       const no = valid.filter(({ answer }) => answer?.answer === "no")
       const agrees =
-        (vendorsOf(yes).size >= 2 && yes.length > no.length) || (vendorsOf(na).size >= 2 && no.length === 0)
+        (vendorsOf(yes).size >= 2 && yes.length > no.length) || (vendorsOf(na).size >= 2 && na.length > no.length)
       const reasons = new Set(faults.flatMap(({ reasons }) => reasons))
       if (!agrees) reasons.add("no-agreement")
       if (reasons.size > 0 && counts.no === 0) {
