@@ -10,6 +10,10 @@ const overlap = { code: "overlap", note: "Its words and the rule overlap; move o
 
 const builds = slides.map((_, at) => ({ lines: [ended([call(`build-${String(at)}`, edit, { deck, script: "" })])] }))
 
+function marked(changed: readonly string[]) {
+  return new Map(changed.map((slide) => [slide, "2:1"]))
+}
+
 function landed(rev: number) {
   return { structuredContent: { ok: true, deck, rev, runId: "run-1" } }
 }
@@ -51,7 +55,7 @@ describe("slides Aira changes without a plan", () => {
       captureReview: async ({ groups }) => groups.map(() => jpeg),
       changedSlides: async (runs, rev) => {
         consulted.push([runs, rev])
-        return slides
+        return marked(slides)
       },
     })
 
@@ -133,7 +137,7 @@ describe("slides Aira changes without a plan", () => {
   it("ends a one-slide edit as today, with no check", async () => {
     const link = scripted([builds[0] ?? built, built], [edited])
     const { done } = await asking(airaChat(deck), "Retitle slide 1", link, {
-      changedSlides: async () => slides.slice(0, 1),
+      changedSlides: async () => marked(slides.slice(0, 1)),
     })
     expect(link.toolsSent()).toEqual([edit, stop])
     expect(link.turnsSent()).toHaveLength(2)
@@ -146,7 +150,9 @@ describe("slides Aira changes without a plan", () => {
       [builds[0] ?? built, built],
       [edited, read(slides[0] ?? "", "Kept"), { structuredContent: { ok: false, refusal: "dead" }, isError: true }],
     )
-    const { done } = await asking(airaChat(deck), asked, link, { changedSlides: async () => slides.slice(0, 2) })
+    const { done } = await asking(airaChat(deck), asked, link, {
+      changedSlides: async () => marked(slides.slice(0, 2)),
+    })
     expect(link.turnsSent()).toHaveLength(2)
     expect(done.exchanges[0]).toMatchObject({ end: "done" })
     expect(done.exchanges[0]).not.toHaveProperty("run")
