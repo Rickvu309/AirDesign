@@ -2,7 +2,7 @@
   "block": "bar",
   "variant": "single",
   "definition": "sha256:4c056ef4468c2ed4a77135e7dbac3fa5912ca5509b174f24aca279f540c85d1a",
-  "checklist": "sha256:3aa07f7d92d16c07f86f3ee25576329b9253c98e62a7380423b8b7b8287f4722",
+  "checklist": "sha256:ef6b7f32ae93a606de8290eacbe2d4f95c1a266f4553d08bf0af72cbf73b61a4",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"
