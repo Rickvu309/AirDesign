@@ -41,10 +41,6 @@
         "answer": "yes",
         "evidence": "The three reasons all begin with third-person verbs: Saves, Pays and Keeps."
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "The bullets give independent benefits without a ranked or sequential claim."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "Every reason is introduced by a round dot."
@@ -99,10 +95,6 @@
         "answer": "yes",
         "evidence": "Saves, Pays back and Keeps make all three bullets verb-led statements."
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "The reasons are separate benefits with no advertised order or priority."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "Three identical dots mark the three supporting reasons."
@@ -114,10 +106,6 @@
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "Each line ends on its final noun without a joining mark or word."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "There are no item icons, only simple dots."
       },
       "list-item-contrast": {
         "answer": "yes",
@@ -157,10 +145,6 @@
         "answer": "yes",
         "evidence": "Each bullet is a present-tense verb phrase beginning Saves, Pays back or Keeps."
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "The items report three benefits without ranking or sequencing them."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "Each reason has one standard black dot."
@@ -172,10 +156,6 @@
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "Costs, months and customers are the clean ends of the three items."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No meaning-bearing icon is present in the dot-led list."
       },
       "list-item-contrast": {
         "answer": "yes",
@@ -222,14 +202,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The heading Rationale sits immediately above the three white bullets."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "All three bullets finish without commas, semicolons or dangling conjunctions."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "White bullet dots are the only markers."
       },
       "list-item-contrast": {
         "answer": "yes",
@@ -281,10 +253,6 @@
         "answer": "yes",
         "evidence": "The last words costs, months and customers appear without trailing separators."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "The three reasons use bullets rather than pictograms."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "The regular-weight list has near-black lettering against near-white."
@@ -322,10 +290,6 @@
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "The list uses consistent verb-led clauses beginning Saves, Pays back and Keeps."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "The numerical claims are independent reasons, with no sequential numbering called for."
       },
       "list-item-unordered": {
         "answer": "yes",
@@ -454,6 +418,163 @@
       "retired": [
         {
           "style": "midnight",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:1b5d26094480f869965dc163123d0f3fde7add8f3c6ba01d788d34579ee726f6",
+      "checklist": "sha256:08b8041d05c256f04f5ee3b56797c8730a52018b99c9d2db2dc27ef160b82888",
+      "images": {
+        "clinical": "sha256:21de74bdc9509aa3109bbd4ce6e87b4960bc514495ecb428c7620152623ee478",
+        "consulting": "sha256:51198f2c16ef98508891589b734c3d5ecf7d0fab76e77bd6c4ebea6534380da1",
+        "editorial": "sha256:6f69ddf7e825b27199eb9179fa9e5596c644bf51af6c007b372932fe7ac761a7",
+        "midnight": "sha256:3ae7340cbf05628d8725270dad81a07270cbdc06f0022119d6187b8fae100399",
+        "neutral": "sha256:d5905f454479e8165e5350f037d0c4bbcb8539917bcfebaee6745abbb4ae9bbb",
+        "technical": "sha256:4ae23e1d668cb124f84a948536c93ef0ef351c1592d6915bbee9d781f1ea3b02"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "All three bullets finish without commas, semicolons or dangling conjunctions."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
+          "rule": "list-item-terminators",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:1b5d26094480f869965dc163123d0f3fde7add8f3c6ba01d788d34579ee726f6",
+      "checklist": "sha256:08b8041d05c256f04f5ee3b56797c8730a52018b99c9d2db2dc27ef160b82888",
+      "images": {
+        "clinical": "sha256:21de74bdc9509aa3109bbd4ce6e87b4960bc514495ecb428c7620152623ee478",
+        "consulting": "sha256:51198f2c16ef98508891589b734c3d5ecf7d0fab76e77bd6c4ebea6534380da1",
+        "editorial": "sha256:6f69ddf7e825b27199eb9179fa9e5596c644bf51af6c007b372932fe7ac761a7",
+        "midnight": "sha256:3ae7340cbf05628d8725270dad81a07270cbdc06f0022119d6187b8fae100399",
+        "neutral": "sha256:d5905f454479e8165e5350f037d0c4bbcb8539917bcfebaee6745abbb4ae9bbb",
+        "technical": "sha256:4ae23e1d668cb124f84a948536c93ef0ef351c1592d6915bbee9d781f1ea3b02"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "The bullets give independent benefits without a ranked or sequential claim."
+          }
+        },
+        "consulting": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "The reasons are separate benefits with no advertised order or priority."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "There are no item icons, only simple dots."
+          }
+        },
+        "editorial": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No meaning-bearing icon is present in the dot-led list."
+          }
+        },
+        "midnight": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "White bullet dots are the only markers."
+          }
+        },
+        "neutral": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "The three reasons use bullets rather than pictograms."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:1b5d26094480f869965dc163123d0f3fde7add8f3c6ba01d788d34579ee726f6",
+      "checklist": "sha256:08b8041d05c256f04f5ee3b56797c8730a52018b99c9d2db2dc27ef160b82888",
+      "images": {
+        "clinical": "sha256:21de74bdc9509aa3109bbd4ce6e87b4960bc514495ecb428c7620152623ee478",
+        "consulting": "sha256:51198f2c16ef98508891589b734c3d5ecf7d0fab76e77bd6c4ebea6534380da1",
+        "editorial": "sha256:6f69ddf7e825b27199eb9179fa9e5596c644bf51af6c007b372932fe7ac761a7",
+        "midnight": "sha256:3ae7340cbf05628d8725270dad81a07270cbdc06f0022119d6187b8fae100399",
+        "neutral": "sha256:d5905f454479e8165e5350f037d0c4bbcb8539917bcfebaee6745abbb4ae9bbb",
+        "technical": "sha256:4ae23e1d668cb124f84a948536c93ef0ef351c1592d6915bbee9d781f1ea3b02"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "The items report three benefits without ranking or sequencing them."
+          }
+        },
+        "technical": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "The numerical claims are independent reasons, with no sequential numbering called for."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
           "rule": "list-item-numbering",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-opus-5-5", "gemini-4-hydrogen-high"]

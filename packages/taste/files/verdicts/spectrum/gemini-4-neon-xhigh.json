@@ -1,0 +1,35 @@
+{
+  "block": "spectrum",
+  "definition": "sha256:6394d05075df603872aed6d985b465fbfe4188e5b376161d639a7757d196ce79",
+  "checklist": "sha256:aaefb842913fe13bacbd1f41c762107bf7789acb4a9c9884d95904b9a939ab9f",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:afa23307db0501a53cf07dc31dbab58a1c81e6e5d5cd4bdf207b815275d645df",
+    "consulting": "sha256:7453d4a9e2f01ff172314d7b074743b80356a6c20e8676223e6887d8212455c1",
+    "midnight": "sha256:932168c4ef4cb0b0a52323a0ff82eed1be64b9b133cc2f0c82bc6126add5cf74"
+  },
+  "answers": {
+    "clinical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a single full-width gray continuum strip runs from 'Manual' to 'Automated' with five evenly spaced dot stops and centered two-line captions underneath, highlighting 'Rule-based triage' with a rectangular blue 'Current' tag."
+      }
+    },
+    "consulting": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Absent horizontal bar chart: five claim-handling stages ('Manual handling' through 'Full automation') sit centered below circular nodes along one horizontal band, with pole headings placed above its left and right ends."
+      }
+    },
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: one dark-slate spectrum track on midnight navy carries four white circles and a periwinkle midpoint dot above centered white descriptions ('Digital forms', 'Assisted decisions') and a capsule-shaped 'Current' pill."
+      }
+    }
+  }
+}

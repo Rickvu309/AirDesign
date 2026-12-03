@@ -77,10 +77,6 @@
         "answer": "yes",
         "evidence": "The wide 'Spacebar' and 'Page down' caps are the same height as the 'D' and '1' caps."
       },
-      "keycap-square": {
-        "answer": "yes",
-        "evidence": "Single-character caps D, V, 1, !, =, H, A, C are about as wide as tall, near-square boxes."
-      },
       "keycap-centred": {
         "answer": "yes",
         "evidence": "Key names sit centred in their caps, e.g. 'F2' and '=' in the middle of their rounded boxes."
@@ -88,6 +84,10 @@
       "keycap-reads-as-key": {
         "answer": "yes",
         "evidence": "Caps have a pale grey-blue fill and a dark slate outline that stands out sharply from the white slide."
+      },
+      "keycap-square": {
+        "answer": "yes",
+        "evidence": "Single-character caps such as D, V, 1, ! and = are about 47 px wide by 46 px tall, square grey-outlined boxes on white, matching the height of the wider Ctrl caps."
       }
     },
     "consulting": {
@@ -151,10 +151,6 @@
         "answer": "yes",
         "evidence": "The 'Page down' cap matches the height of the narrow '!' and 'F9' caps."
       },
-      "keycap-square": {
-        "answer": "yes",
-        "evidence": "Single-character caps such as D, 1, = and C are roughly square, as wide as they are tall."
-      },
       "keycap-centred": {
         "answer": "yes",
         "evidence": "Names like 'Spacebar' and '!' are centred within their light grey caps."
@@ -166,6 +162,10 @@
       "keycap-contrast": {
         "answer": "yes",
         "evidence": "Dark navy key names on the very light grey cap fill are high contrast."
+      },
+      "keycap-square": {
+        "answer": "yes",
+        "evidence": "The light-grey filled caps for H, A, C in the Alt H then A then C row are each roughly as wide as tall (about 47 by 46 px), never narrower than their height."
       }
     },
     "editorial": {
@@ -229,10 +229,6 @@
         "answer": "yes",
         "evidence": "The long 'Spacebar' and 'Page down' caps are as tall as the 'D' and 'F2' caps."
       },
-      "keycap-square": {
-        "answer": "yes",
-        "evidence": "Single-character caps D, V, 1, !, =, H, A, C are near-square, at least as wide as tall."
-      },
       "keycap-centred": {
         "answer": "yes",
         "evidence": "Key names are centred in the beige caps, e.g. 'End' and 'F4'."
@@ -240,6 +236,10 @@
       "keycap-reads-as-key": {
         "answer": "yes",
         "evidence": "Caps have a beige fill with a dark brown-grey outline that stands out clearly from the cream slide."
+      },
+      "keycap-square": {
+        "answer": "yes",
+        "evidence": "Beige caps with dark outlines for single keys like '!' and '1' are square, about 47 px each way, sitting beside wider rounded Ctrl and Shift caps."
       }
     },
     "midnight": {
@@ -303,10 +303,6 @@
         "answer": "yes",
         "evidence": "All outlined caps, from '1' to 'Page down', share one height."
       },
-      "keycap-square": {
-        "answer": "yes",
-        "evidence": "Single-character caps such as D, !, = and C are near-square outlines."
-      },
       "keycap-centred": {
         "answer": "yes",
         "evidence": "White key names sit centred in the outlined caps, e.g. 'F9' and 'H'."
@@ -318,6 +314,10 @@
       "keycap-contrast": {
         "answer": "yes",
         "evidence": "White key names on the dark navy cap fill are very high contrast."
+      },
+      "keycap-square": {
+        "answer": "yes",
+        "evidence": "On the navy slide the outlined single-letter caps D and V in the Paste Special rows are about 47 px wide and 46 px tall, so at least as wide as tall."
       }
     },
     "neutral": {
@@ -381,10 +381,6 @@
         "answer": "yes",
         "evidence": "'Spacebar' and 'Page down' caps are the same height as the '=' and 'D' caps."
       },
-      "keycap-square": {
-        "answer": "yes",
-        "evidence": "Single-character caps D, V, 1, !, = are near-square, about as wide as tall."
-      },
       "keycap-centred": {
         "answer": "yes",
         "evidence": "Key names sit in the centre of their caps, e.g. 'Alt' and 'F2'."
@@ -396,6 +392,10 @@
       "keycap-contrast": {
         "answer": "yes",
         "evidence": "Black key names on the very light grey fill are high contrast."
+      },
+      "keycap-square": {
+        "answer": "yes",
+        "evidence": "The pale-grey '=' cap beside Alt in 'Insert a sum' and the '1' cap beside Ctrl are square boxes, width equal to height, with the glyph centred."
       }
     },
     "technical": {
@@ -459,10 +459,6 @@
         "answer": "yes",
         "evidence": "The 'Page down' and 'Spacebar' caps are the same height as the '1' and '=' caps."
       },
-      "keycap-square": {
-        "answer": "yes",
-        "evidence": "Single-character caps D, V, 1, !, =, H, A, C are near-square boxes."
-      },
       "keycap-centred": {
         "answer": "yes",
         "evidence": "Key names are centred in their caps, e.g. 'Shift' and 'F9'."
@@ -470,6 +466,10 @@
       "keycap-reads-as-key": {
         "answer": "yes",
         "evidence": "Caps have a light blue-grey fill with a dark navy outline that stands out clearly from the pale page."
+      },
+      "keycap-square": {
+        "answer": "yes",
+        "evidence": "Blue-grey outlined single caps for H, A and C in 'Center the contents' are about 47 px square, no narrower than the 46 px cap height shared by the row."
       }
     }
   },
@@ -521,6 +521,57 @@
           "keycap-square": {
             "answer": "yes",
             "evidence": "The pale blue caps with slate outlines for 'D', '!' and 'C' are square, and the '=' cap in 'Insert a sum' is the same square size beside the wider 'Alt' cap."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:8e99429cc24d1dc2189302b9df9f91bc0cb30321d76d616c99854f8e5068bdd7",
+      "checklist": "sha256:403ae07773ef60c94e849fbc4d2d6b7a91ae285df72e1913eeb2f1619aed20e5",
+      "images": {
+        "clinical": "sha256:8ea4d99b136bf06a3dfd9eba3a7005366bb411024de3fc3de53c2af5708c52a0",
+        "consulting": "sha256:76ba67fea58b4145632e2a0a214b1b6cea15f9c42b0a50fdaad32890ea3d7f57",
+        "editorial": "sha256:24488c0356c06fc5c69b1dbed32806acf4a8e61e3018551c493d684da2a63f68",
+        "midnight": "sha256:e006ca4a5effc28ca888d748b1cc70ac889a75b2f95834f1082eadc4a6aad6d6",
+        "neutral": "sha256:8b047a635c95e609623a3e6938020091c1ca82c438e2bc7a267a4c9cae7eac78",
+        "technical": "sha256:7aa5c49c0fa98dcfd19044d0c24bb325d306820be9c02e6187b6763389947ad7"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "keycap-square": {
+            "answer": "yes",
+            "evidence": "Single-character caps D, V, 1, !, =, H, A, C are about as wide as tall, near-square boxes."
+          }
+        },
+        "consulting": {
+          "keycap-square": {
+            "answer": "yes",
+            "evidence": "Single-character caps such as D, 1, = and C are roughly square, as wide as they are tall."
+          }
+        },
+        "editorial": {
+          "keycap-square": {
+            "answer": "yes",
+            "evidence": "Single-character caps D, V, 1, !, =, H, A, C are near-square, at least as wide as tall."
+          }
+        },
+        "midnight": {
+          "keycap-square": {
+            "answer": "yes",
+            "evidence": "Single-character caps such as D, !, = and C are near-square outlines."
+          }
+        },
+        "neutral": {
+          "keycap-square": {
+            "answer": "yes",
+            "evidence": "Single-character caps D, V, 1, !, = are near-square, about as wide as tall."
+          }
+        },
+        "technical": {
+          "keycap-square": {
+            "answer": "yes",
+            "evidence": "Single-character caps D, V, 1, !, =, H, A, C are near-square boxes."
           }
         }
       }

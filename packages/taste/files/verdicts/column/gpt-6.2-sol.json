@@ -38,10 +38,6 @@
         "answer": "n/a",
         "evidence": "All marks are vertical columns."
       },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "All counts sit above their tips, and the exhibit is a public passenger series without IBCS framing."
-      },
       "value-label-variance": {
         "answer": "n/a",
         "evidence": "The figures are monthly passenger levels without a variance reference."
@@ -144,21 +140,9 @@
         "answer": "n/a",
         "evidence": "All marks are vertical columns."
       },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "All counts sit above their tips, and the exhibit is a public passenger series without IBCS framing."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The figures are monthly passenger levels without a variance reference."
-      },
       "value-label-selective-line": {
         "answer": "n/a",
         "evidence": "The values label column ends rather than line points."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All passenger counts in the plot are positive."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -242,17 +226,9 @@
         "answer": "n/a",
         "evidence": "All eight months specified in the subtitle, January through August, have observations."
       },
-      "column-context": {
-        "answer": "n/a",
-        "evidence": "The finding compares the observed monthly values for their peak without a target or average."
-      },
       "value-label-exterior-bar": {
         "answer": "n/a",
         "evidence": "All marks are vertical columns."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "All counts sit above their tips, and the exhibit is a public passenger series without IBCS framing."
       },
       "value-label-variance": {
         "answer": "n/a",
@@ -356,14 +332,6 @@
         "answer": "n/a",
         "evidence": "All marks are vertical columns."
       },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "All counts sit above their tips, and the exhibit is a public passenger series without IBCS framing."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The figures are monthly passenger levels without a variance reference."
-      },
       "value-label-selective-line": {
         "answer": "n/a",
         "evidence": "The values label column ends rather than line points."
@@ -461,10 +429,6 @@
       "value-label-exterior-bar": {
         "answer": "n/a",
         "evidence": "All marks are vertical columns."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "All counts sit above their tips, and the exhibit is a public passenger series without IBCS framing."
       },
       "value-label-variance": {
         "answer": "n/a",
@@ -568,21 +532,9 @@
         "answer": "n/a",
         "evidence": "All marks are vertical columns."
       },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "All counts sit above their tips, and the exhibit is a public passenger series without IBCS framing."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The figures are monthly passenger levels without a variance reference."
-      },
       "value-label-selective-line": {
         "answer": "n/a",
         "evidence": "The values label column ends rather than line points."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All passenger counts in the plot are positive."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -1272,6 +1224,155 @@
           "rule": "label-long-category",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:8d6557d87deb9ce54b9f6c8710809d7f42e19332f0565e111916e0d109e654d8",
+      "checklist": "sha256:289cf263a2a7c93f02e44178a61dddbaa7a67bd6ce096f07fcf248bb0f213949",
+      "images": {
+        "clinical": "sha256:8cb59846fe7c23e7fddc52f5041ea19d22c7bd63f1c046fb0ecbccd680d8a3dd",
+        "consulting": "sha256:a6f4f3e1780f47f2ec78b9249133caa35be47e8bb3af5db786f3308d6eb5938f",
+        "editorial": "sha256:18f20f7b67ee50480f76f3f0e017f36c78954b79cb948eeb031a34ec846f6f31",
+        "midnight": "sha256:77649b9f16b2caf8034034ec731edb5b837b51c5c87797d740d28ecfecc36e48",
+        "neutral": "sha256:d33f3b239a0b38d26d9f12013ce44c6d30abc425e1da57bf53b0598b196286d0",
+        "technical": "sha256:703329e6388ce6138a3c4e558d002ef9343217047f323446ed962b620d1e2357"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "column-context": {
+            "answer": "n/a",
+            "evidence": "The finding compares the observed monthly values for their peak without a target or average."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "All counts sit above their tips, and the exhibit is a public passenger series without IBCS framing."
+          }
+        },
+        "clinical": {
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "All counts sit above their tips, and the exhibit is a public passenger series without IBCS framing."
+          }
+        },
+        "consulting": {
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "All counts sit above their tips, and the exhibit is a public passenger series without IBCS framing."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The figures are monthly passenger levels without a variance reference."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All passenger counts in the plot are positive."
+          }
+        },
+        "midnight": {
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "All counts sit above their tips, and the exhibit is a public passenger series without IBCS framing."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The figures are monthly passenger levels without a variance reference."
+          }
+        },
+        "neutral": {
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "All counts sit above their tips, and the exhibit is a public passenger series without IBCS framing."
+          }
+        },
+        "technical": {
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "All counts sit above their tips, and the exhibit is a public passenger series without IBCS framing."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The figures are monthly passenger levels without a variance reference."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All passenger counts in the plot are positive."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "column-context",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

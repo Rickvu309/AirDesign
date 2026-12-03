@@ -35,7 +35,7 @@
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "Beside the blue/indigo/plum/teal donut, the four key items stop at 'plants', 'tests', 'operators' and 'filters' with no comma, semicolon or 'and'; the 'and' in 'pumps and filters' is inside the item, not trailing."
+        "evidence": "Beside the blue, deep purple, plum and teal donut, the four numbered rows end on nouns such as 'operators' and 'filters' with no terminal punctuation."
       }
     },
     "consulting": {
@@ -49,11 +49,11 @@
       },
       "legend-stack-order": {
         "answer": "yes",
-        "evidence": "The donut's segments are numbered 1-4 clockwise from twelve o'clock (bright blue 1 at 50%, slate 2, dark grey 3, teal 4), and the separate key lists rows 1-4 top to bottom in the same order, from 'Install two pilot plants' to 'Buy spare pumps and filters'."
+        "evidence": "Donut segments are labelled 1 (bright blue half) to 4 (teal sliver) clockwise from twelve o'clock, and the key to the right lists navy badges 1, 2, 3, 4 in that same order."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "Each navy-numbered key row is a bare imperative ('Install two pilot plants', 'Run independent water tests', 'Train field operators', 'Buy spare pumps and filters') with only its amount after it, no trailing punctuation or conjunction; the bold Total row closes the list."
+        "evidence": "The four badge-numbered uses such as 'Install two pilot plants' and 'Buy spare pumps and filters' stop with no punctuation, amounts set in a separate right column."
       }
     },
     "editorial": {
@@ -71,7 +71,7 @@
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "The key next to the rust-orange segment 1 lists four items ending cleanly, e.g. 'Train field operators' then 'USD 180,000 · 15%', with no trailing punctuation before the rule line and the 'USD 1,200,000 · 100%' total."
+        "evidence": "Cream-page key next to the rust-led donut reads 'Install two pilot plants' through 'Buy spare pumps and filters', each line ending without ; , or a conjunction."
       }
     },
     "midnight": {
@@ -89,11 +89,11 @@
       },
       "legend-stack-order": {
         "answer": "yes",
-        "evidence": "The periwinkle segment 1 fills the right half, then lilac 2, coral 3 and cyan 4 run on round the ring; the key beside it lists white-circled 1-4 in that sequence with 50%, 25%, 15%, 10%."
+        "evidence": "On the dark slide the ring runs 1 periwinkle, 2 lilac, 3 coral, 4 cyan clockwise from the top, matching the white-badge key order 1 to 4 beside it."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "The four key rows end on plain nouns ('plants', 'tests', 'operators', 'filters') followed only by right-aligned amounts like 'USD 300,000 · 25%'; there is no trailing comma, semicolon or 'and'."
+        "evidence": "White-text entries like 'Run independent water tests' and 'Train field operators' end cleanly, with no trailing comma, semicolon or 'and' before the USD figures."
       }
     },
     "neutral": {
@@ -111,7 +111,7 @@
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "The four rows keyed to the blue, violet, red and pink segments end without terminators: 'Run independent water tests' is followed only by 'USD 300,000 · 25%', and no row ends in a comma, semicolon or conjunction."
+        "evidence": "Items 1-4 next to the royal blue, violet, red and pink ring are short verb phrases with no trailing marks; the only dots are the mid-dots inside 'USD 600,000 · 50%'."
       }
     },
     "technical": {
@@ -133,8 +133,69 @@
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "In the key beside the blue/brown/maroon/green donut, 'Install two pilot plants' through 'Buy spare pumps and filters' end on the noun with no punctuation, each followed by its amount such as 'USD 120,000 · 10%'."
+        "evidence": "With a blue, brown, maroon and green donut, the four rows such as 'Run independent water tests' have no trailing comma or 'and', followed by a ruled Total of USD 1,200,000."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:1de64b37559aa2a1b10487f1a47bf61d8a07bd56888d7bd9ff2f3b318cdb8f27",
+      "checklist": "sha256:2874855e2dc8a579965dfe4347c0a3db4fa31c9f1b01dcca3a6c0fa3cd9ceee3",
+      "images": {
+        "clinical": "sha256:c7fa83b284f997b01743449b1b99f03ef98a482b6d7f2a414d1a5ad8da742587",
+        "consulting": "sha256:0cab29644261af4a3321f164a21473e52e58c985d7d8a2f5cb9c2b4cc531b0ac",
+        "editorial": "sha256:91f773f6f7025a2083383acf17d05a7acc6dda87559216a56a6df6e7ce87c90f",
+        "midnight": "sha256:11ed43828b4f7cbd52033de47d7212eeb8ef419d90e24f4999a6ecd26da8a816",
+        "neutral": "sha256:cb9273655cb2bc94b942b19e06489d5920d4aca5eb0d00b2d8f3313b2d218318",
+        "technical": "sha256:9b0437cfaebf6f3ec02463e72105b29ed712e13215ac0451da0a1f8d7ecf3005"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Beside the blue/indigo/plum/teal donut, the four key items stop at 'plants', 'tests', 'operators' and 'filters' with no comma, semicolon or 'and'; the 'and' in 'pumps and filters' is inside the item, not trailing."
+          }
+        },
+        "consulting": {
+          "legend-stack-order": {
+            "answer": "yes",
+            "evidence": "The donut's segments are numbered 1-4 clockwise from twelve o'clock (bright blue 1 at 50%, slate 2, dark grey 3, teal 4), and the separate key lists rows 1-4 top to bottom in the same order, from 'Install two pilot plants' to 'Buy spare pumps and filters'."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Each navy-numbered key row is a bare imperative ('Install two pilot plants', 'Run independent water tests', 'Train field operators', 'Buy spare pumps and filters') with only its amount after it, no trailing punctuation or conjunction; the bold Total row closes the list."
+          }
+        },
+        "editorial": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "The key next to the rust-orange segment 1 lists four items ending cleanly, e.g. 'Train field operators' then 'USD 180,000 · 15%', with no trailing punctuation before the rule line and the 'USD 1,200,000 · 100%' total."
+          }
+        },
+        "midnight": {
+          "legend-stack-order": {
+            "answer": "yes",
+            "evidence": "The periwinkle segment 1 fills the right half, then lilac 2, coral 3 and cyan 4 run on round the ring; the key beside it lists white-circled 1-4 in that sequence with 50%, 25%, 15%, 10%."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "The four key rows end on plain nouns ('plants', 'tests', 'operators', 'filters') followed only by right-aligned amounts like 'USD 300,000 · 25%'; there is no trailing comma, semicolon or 'and'."
+          }
+        },
+        "neutral": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "The four rows keyed to the blue, violet, red and pink segments end without terminators: 'Run independent water tests' is followed only by 'USD 300,000 · 25%', and no row ends in a comma, semicolon or conjunction."
+          }
+        },
+        "technical": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "In the key beside the blue/brown/maroon/green donut, 'Install two pilot plants' through 'Buy spare pumps and filters' end on the noun with no punctuation, each followed by its amount such as 'USD 120,000 · 10%'."
+          }
+        }
+      }
+    }
+  ]
 }

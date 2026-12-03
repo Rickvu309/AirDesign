@@ -27,7 +27,7 @@
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "No line chart: a single 100% stacked bar of staff hours split into four segments (blue Checkout 34%, then grey 27%, 21%, 18%), each with a centred percentage label."
+        "evidence": "No line chart: one horizontal composition bar split into Checkout 34% in blue and Stocking shelves, Helping customers and Other in greys."
       }
     },
     "consulting": {
@@ -80,5 +80,28 @@
         "evidence": "No vertical columns: the exhibit is one horizontal stacked bar with values printed inside the segments."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:a822cecf36c1b09cec284d8452e4977961163f4376b7286da3fa57ebee799728",
+      "checklist": "sha256:9516a422e326b19e0a3519129a615615a56595b2ccde0a5f33aee9fa52c6855c",
+      "images": {
+        "clinical": "sha256:424e80390b66b8c72df7247d067af8a5e27b2c034ba5fbbc6b968f93f3a91200",
+        "consulting": "sha256:f82b2a194587bfef3181753aec787efcb0d3bbd70f32b4fa270552a11deb1c70",
+        "editorial": "sha256:f611219bb6abe8e1f7cb458bbcfdce56009ca58e99c72313bad83ba1b5580a49",
+        "midnight": "sha256:9c7a5562e2123917a19b711d1c4b3d86823c6a2473fdeb070ca8894dfcb50c4b",
+        "neutral": "sha256:30fd3e5956e7f585d1bf3fffed0111355868c675f0d31270f775544232820f44",
+        "technical": "sha256:69e8ee12a39274670d8697c54ddbc2c4863c1e0a9e7422211e75579630dbd223"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: a single 100% stacked bar of staff hours split into four segments (blue Checkout 34%, then grey 27%, 21%, 18%), each with a centred percentage label."
+          }
+        }
+      }
+    }
+  ]
 }

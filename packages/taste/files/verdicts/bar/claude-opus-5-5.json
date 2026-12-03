@@ -32,7 +32,7 @@
       },
       "value-label-exterior-column": {
         "answer": "n/a",
-        "evidence": "No vertical columns: six horizontal bars by state, labels placed to the right of each bar end, with North Carolina in blue at a bold 337 and the rest grey down to 279."
+        "evidence": "No vertical columns: six horizontal bars for states run left to right, with North Carolina in blue and 337 printed in bold at its right end."
       }
     },
     "consulting": {
@@ -50,7 +50,7 @@
       },
       "value-label-number-precision": {
         "answer": "n/a",
-        "evidence": "No label longer than three digits: labels are whole numbers 337, 335, 300, 294, 285, 279 beside a bright-blue lead bar and grey bars."
+        "evidence": "No value labels longer than three digits: the largest label is 337 and the smallest 279, each three digits, beside bright blue and grey bars."
       }
     },
     "editorial": {
@@ -64,7 +64,7 @@
       },
       "value-label-exterior-column": {
         "answer": "n/a",
-        "evidence": "No vertical columns: horizontal bars run right from a vertical axis line; the rust North Carolina bar is labelled 337 at its right end, the grey Maryland bar 300."
+        "evidence": "No vertical columns: the chart uses horizontal bars on a cream ground, a rust North Carolina bar and grey bars from Florida 335 down to South Carolina 279 labelled at the right."
       }
     },
     "midnight": {
@@ -82,7 +82,7 @@
       },
       "value-label-number-precision": {
         "answer": "n/a",
-        "evidence": "Labels are three-digit integers only (e.g. Arizona 294, New Mexico 285) in white beside a light-blue lead bar and charcoal bars on a dark slide."
+        "evidence": "No labels over three digits: on the dark navy slide the labels read 337, 335, 300, 294, 285 and 279 beside light blue and slate bars."
       }
     },
     "neutral": {
@@ -96,7 +96,7 @@
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "No line chart: a ranked horizontal bar chart of six states, one blue highlight bar (North Carolina, 337) and five grey bars labelled 335 to 279."
+        "evidence": "No line chart: a horizontal bar ranking of six states, one royal-blue bar for North Carolina 337 and grey bars below it."
       }
     },
     "technical": {
@@ -113,5 +113,52 @@
         "evidence": "No negative values: all six assault rates are positive, from 279 (South Carolina) to 337 (North Carolina), on bars starting at one baseline."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:4c056ef4468c2ed4a77135e7dbac3fa5912ca5509b174f24aca279f540c85d1a",
+      "checklist": "sha256:ef6b7f32ae93a606de8290eacbe2d4f95c1a266f4553d08bf0af72cbf73b61a4",
+      "images": {
+        "clinical": "sha256:9fef37b97cad9d3382767020139c48ea3626ad96acc9b1836b597a136f2f259a",
+        "consulting": "sha256:acea7dce6739abccb4a36d84ac6d3d131cb6f48592079926bd44b30acaf13cb4",
+        "editorial": "sha256:78dedcbd41f94c973f0a4576a180d9a373d2675816bbf4bfd5732017755bb556",
+        "midnight": "sha256:3d1ac2b8b6a6eb243cca971133b6f5b635b480ca1268770abe7df58afc8f6ab0",
+        "neutral": "sha256:16c47f565df01c6f4e0eb6c2d75324d0207b38119ba6544d9ec8eb5d8a89a418",
+        "technical": "sha256:b4e184462c607dc19a7092a93717d639a9eab1920d4fc7e37bbd0f0a94c4a7bc"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns: six horizontal bars by state, labels placed to the right of each bar end, with North Carolina in blue at a bold 337 and the rest grey down to 279."
+          }
+        },
+        "consulting": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No label longer than three digits: labels are whole numbers 337, 335, 300, 294, 285, 279 beside a bright-blue lead bar and grey bars."
+          }
+        },
+        "editorial": {
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns: horizontal bars run right from a vertical axis line; the rust North Carolina bar is labelled 337 at its right end, the grey Maryland bar 300."
+          }
+        },
+        "midnight": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Labels are three-digit integers only (e.g. Arizona 294, New Mexico 285) in white beside a light-blue lead bar and charcoal bars on a dark slide."
+          }
+        },
+        "neutral": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: a ranked horizontal bar chart of six states, one blue highlight bar (North Carolina, 337) and five grey bars labelled 335 to 279."
+          }
+        }
+      }
+    }
+  ]
 }

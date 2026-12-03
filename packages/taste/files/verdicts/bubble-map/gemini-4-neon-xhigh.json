@@ -8,9 +8,16 @@
   },
   "date": "2026-12-03",
   "images": {
-    "neutral": "sha256:b989edcd7183a5b978cda5f490c17d04d2d59575b03201cd3a4a1dff5a77ef25"
+    "neutral": "sha256:b989edcd7183a5b978cda5f490c17d04d2d59575b03201cd3a4a1dff5a77ef25",
+    "editorial": "sha256:e32854fb19ef40ff3078b9d069462344196acdc2b3fbeefb6c37137ce9c025bb"
   },
   "answers": {
+    "editorial": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the five UK parcel-hub markers on the map use brief single-word city labels (Glasgow, Belfast, Bristol, Hull, and London) attached via horizontal leader lines."
+      }
+    },
     "neutral": {
       "bubble-map-overlap": {
         "answer": "n/a",

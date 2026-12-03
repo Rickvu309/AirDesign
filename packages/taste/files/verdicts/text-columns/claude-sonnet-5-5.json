@@ -45,13 +45,13 @@
         "answer": "yes",
         "evidence": "Columns carry separate ideas, not attribute-by-attribute comparison."
       },
-      "tc-icons-all-or-none": {
-        "answer": "n/a",
-        "evidence": "No icons are used."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark slate bold headings on white."
+      },
+      "tc-icons-all-or-none": {
+        "answer": "n/a",
+        "evidence": "No icons in any column: three bold headings (Online orders lead our growth, Delivery gets cheaper with volume, Stores still close the sale) sit over paragraphs on a white slide with dark slate text."
       }
     },
     "consulting": {
@@ -83,13 +83,13 @@
         "answer": "yes",
         "evidence": "No attribute-by-attribute comparison."
       },
-      "tc-icons-all-or-none": {
-        "answer": "n/a",
-        "evidence": "No icons used."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black navy headings on white."
+      },
+      "tc-icons-all-or-none": {
+        "answer": "n/a",
+        "evidence": "No icons are used: the three columns are only bold navy headings above four-line paragraphs, with the first column on 38% online growth and the third ending on orders further away."
       }
     },
     "editorial": {
@@ -108,10 +108,6 @@
       "tc-heading-set-apart": {
         "answer": "yes",
         "evidence": "Bold headings set against regular body."
-      },
-      "tc-heading-statement": {
-        "answer": "yes",
-        "evidence": "No heading is a question."
       },
       "tc-similar-length": {
         "answer": "yes",
@@ -305,6 +301,62 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:bf6b420557ea167bbb509078137268f0a4775c6bdf248278f0dcd4bccf2531c1",
+      "checklist": "sha256:b8aa31537c0b6d8c21051b360e33b0818f6adbea139bea95441a4aa791b169e6",
+      "images": {
+        "clinical": "sha256:eb650d6f820840be5e4354bede34d031e946120569e8e5117a3e5a866fc1a34f",
+        "consulting": "sha256:d148eb963cf3d9600d1273a01b2b6cf7512b1e8a55ca8d12932bc8680e2f42b0",
+        "editorial": "sha256:292ee642313ed07060e6912baf6cfe196047c4bb96484ace62ccbafafb9472c9",
+        "midnight": "sha256:61dd59fdad46ded3d725e1c36e3ad28c5cbed5a1f70f613d404ff9f7d227e5f2",
+        "neutral": "sha256:b17aa29821e06f434be1d65b8cb35422c38ad9c5233e292dad299ce1dac9e919",
+        "technical": "sha256:d582d5fbe0e473dc9fdd99d4021a59eec96985cbffc158af398fe2af8179096a"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "tc-icons-all-or-none": {
+            "answer": "n/a",
+            "evidence": "No icons are used."
+          }
+        },
+        "consulting": {
+          "tc-icons-all-or-none": {
+            "answer": "n/a",
+            "evidence": "No icons used."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:bf6b420557ea167bbb509078137268f0a4775c6bdf248278f0dcd4bccf2531c1",
+      "checklist": "sha256:b8aa31537c0b6d8c21051b360e33b0818f6adbea139bea95441a4aa791b169e6",
+      "images": {
+        "clinical": "sha256:eb650d6f820840be5e4354bede34d031e946120569e8e5117a3e5a866fc1a34f",
+        "consulting": "sha256:d148eb963cf3d9600d1273a01b2b6cf7512b1e8a55ca8d12932bc8680e2f42b0",
+        "editorial": "sha256:292ee642313ed07060e6912baf6cfe196047c4bb96484ace62ccbafafb9472c9",
+        "midnight": "sha256:61dd59fdad46ded3d725e1c36e3ad28c5cbed5a1f70f613d404ff9f7d227e5f2",
+        "neutral": "sha256:b17aa29821e06f434be1d65b8cb35422c38ad9c5233e292dad299ce1dac9e919",
+        "technical": "sha256:d582d5fbe0e473dc9fdd99d4021a59eec96985cbffc158af398fe2af8179096a"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "tc-heading-statement": {
+            "answer": "yes",
+            "evidence": "No heading is a question."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "tc-heading-statement",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "gpt-6.2-sol"]
+        }
+      ]
     }
   ],
   "imageDiffs": {

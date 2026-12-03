@@ -57,10 +57,6 @@
         "answer": "yes",
         "evidence": "The key fits full use names and values beside the narrow numbered arcs."
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "The ring has wedges without stacks."
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The key has open edges and a rule above Total."
@@ -1179,6 +1175,35 @@
           "rule": "header-statistical-context",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:1de64b37559aa2a1b10487f1a47bf61d8a07bd56888d7bd9ff2f3b318cdb8f27",
+      "checklist": "sha256:2874855e2dc8a579965dfe4347c0a3db4fa31c9f1b01dcca3a6c0fa3cd9ceee3",
+      "images": {
+        "clinical": "sha256:c7fa83b284f997b01743449b1b99f03ef98a482b6d7f2a414d1a5ad8da742587",
+        "consulting": "sha256:0cab29644261af4a3321f164a21473e52e58c985d7d8a2f5cb9c2b4cc531b0ac",
+        "editorial": "sha256:91f773f6f7025a2083383acf17d05a7acc6dda87559216a56a6df6e7ce87c90f",
+        "midnight": "sha256:11ed43828b4f7cbd52033de47d7212eeb8ef419d90e24f4999a6ecd26da8a816",
+        "neutral": "sha256:cb9273655cb2bc94b942b19e06489d5920d4aca5eb0d00b2d8f3313b2d218318",
+        "technical": "sha256:9b0437cfaebf6f3ec02463e72105b29ed712e13215ac0451da0a1f8d7ecf3005"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "The ring has wedges without stacks."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

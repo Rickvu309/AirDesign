@@ -22,7 +22,7 @@
       },
       "axis-round-ticks": {
         "answer": "yes",
-        "evidence": "Likelihood ticks read 1, 2, 3, 4, 5 under equal-width columns and Impact rows are labelled Minor 1 through Catastrophic 5, so both 1-5 scales step by a whole 1 at even spacing."
+        "evidence": "Likelihood axis is labelled 1, 2, 3, 4, 5 under the five pale-to-navy columns and Impact rows read Minor 1 to Catastrophic 5, every tick one whole step apart."
       }
     },
     "consulting": {
@@ -32,7 +32,7 @@
       },
       "axis-round-ticks": {
         "answer": "yes",
-        "evidence": "The x-axis carries integer ticks 1-5 beneath five even columns of periwinkle-to-indigo cells, and the y-axis rows run Minor 1, Limited 2, Moderate 3, Significant 4, Catastrophic 5 in regular unit steps."
+        "evidence": "Periwinkle-to-indigo grid has evenly spaced likelihood ticks 1 through 5 below the cells and impact ticks 1 through 5 beside the row names, all integer steps of one."
       }
     },
     "editorial": {
@@ -42,7 +42,7 @@
       },
       "axis-round-ticks": {
         "answer": "yes",
-        "evidence": "Under the brown heat grid the Likelihood labels 1 2 3 4 5 are evenly spaced whole numbers, matching the row numbers 1-5 beside the Impact words such as 'Limited 2'."
+        "evidence": "On the cream page the brown cells sit over ticks 1-5 at equal 104px column pitch, and the rows count Minor 1, Limited 2 up to Catastrophic 5 with no skipped or fractional values."
       }
     },
     "midnight": {
@@ -56,7 +56,7 @@
       },
       "axis-round-ticks": {
         "answer": "yes",
-        "evidence": "On the dark grid the bottom ticks are 1, 2, 3, 4, 5 at equal column widths and the left rows step 1 to 5 ('Minor 1' up to 'Catastrophic 5'), all round unit increments."
+        "evidence": "Dark slide with light cells in the top right: x ticks run 1, 2, 3, 4, 5 under equal-width columns and y labels step 1 to 5, a regular whole-number scale."
       }
     },
     "technical": {
@@ -69,5 +69,45 @@
         "evidence": "No linear numeric scale: the axes are 1-5 ordinal rating bands ('Likelihood (1 lowest, 5 highest)'), with each label centred under a discrete cell rather than on a continuous axis."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:1b1b6df465f2a76fb1e078f2478aa83314b5e3a7d6f6c9ac02fc8e127331a7bc",
+      "checklist": "sha256:de90ddb1d1e0607e2451299b882f92b0a3ad04a625c771044da9165ff8ec0b87",
+      "images": {
+        "clinical": "sha256:85fefae13d06be9945bc5f72f287eaca3646cfdfe74b1fe38e7d929673625e5b",
+        "consulting": "sha256:c8ce09cbf9227b1841343f268c187630c448df364f4bb8dac269819b48bddd81",
+        "editorial": "sha256:ca6ad9fe1978fa1b9ea489988b6e66f2acf315c249a49be89653aa4d1f4e2cd1",
+        "midnight": "sha256:4c5745ed641679a5e27421857cec7ab278c3ad25239b1c62ce481b44c2b1cee9",
+        "technical": "sha256:ba87cb2dbf30ab312edd568bf17fadd797938a18609adb2a08e29252bff038fc"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "axis-round-ticks": {
+            "answer": "yes",
+            "evidence": "Likelihood ticks read 1, 2, 3, 4, 5 under equal-width columns and Impact rows are labelled Minor 1 through Catastrophic 5, so both 1-5 scales step by a whole 1 at even spacing."
+          }
+        },
+        "consulting": {
+          "axis-round-ticks": {
+            "answer": "yes",
+            "evidence": "The x-axis carries integer ticks 1-5 beneath five even columns of periwinkle-to-indigo cells, and the y-axis rows run Minor 1, Limited 2, Moderate 3, Significant 4, Catastrophic 5 in regular unit steps."
+          }
+        },
+        "editorial": {
+          "axis-round-ticks": {
+            "answer": "yes",
+            "evidence": "Under the brown heat grid the Likelihood labels 1 2 3 4 5 are evenly spaced whole numbers, matching the row numbers 1-5 beside the Impact words such as 'Limited 2'."
+          }
+        },
+        "midnight": {
+          "axis-round-ticks": {
+            "answer": "yes",
+            "evidence": "On the dark grid the bottom ticks are 1, 2, 3, 4, 5 at equal column widths and the left rows step 1 to 5 ('Minor 1' up to 'Catastrophic 5'), all round unit increments."
+          }
+        }
+      }
+    }
+  ]
 }

@@ -1,0 +1,21 @@
+{
+  "block": "text-columns",
+  "definition": "sha256:bf6b420557ea167bbb509078137268f0a4775c6bdf248278f0dcd4bccf2531c1",
+  "checklist": "sha256:b8aa31537c0b6d8c21051b360e33b0818f6adbea139bea95441a4aa791b169e6",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "editorial": "sha256:292ee642313ed07060e6912baf6cfe196047c4bb96484ace62ccbafafb9472c9"
+  },
+  "answers": {
+    "editorial": {
+      "tc-heading-statement": {
+        "answer": "yes",
+        "evidence": "All three bold column heads are declarative statements: 'Online orders lead our growth', 'Delivery gets cheaper with volume', 'Stores still close the sale'; none is a question."
+      }
+    }
+  }
+}

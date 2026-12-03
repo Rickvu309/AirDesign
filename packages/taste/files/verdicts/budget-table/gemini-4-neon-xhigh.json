@@ -8,13 +8,68 @@
   },
   "date": "2026-12-03",
   "images": {
-    "neutral": "sha256:b42a25ae0510b0c4129b1d62e6f7c41e9b4aaa8edeab9a57bc7c3425a13817ae"
+    "neutral": "sha256:b42a25ae0510b0c4129b1d62e6f7c41e9b4aaa8edeab9a57bc7c3425a13817ae",
+    "editorial": "sha256:ec3dfb7c823e6e816947d57fb8e4c3930a17f006bf7442309bfd2238ab94d2d9",
+    "midnight": "sha256:4632ae44a049c7a7c4cd8e2afc3991e6cef2edc9c990332f5b97224c60e54f5f",
+    "technical": "sha256:efb204d818dfe61422d5e85a4543583fcf7070568a60a4993cc06e901fea9758",
+    "consulting": "sha256:637f62675be64bd22a1ef1a0435d86eb1df2247d57fda28c44987dd8da4b8ab7",
+    "clinical": "sha256:b0246a04d529ed55d81e5b9a9241257c78541279f8d64a77ab1cb52f23976269"
   },
   "answers": {
+    "clinical": {
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values are present in the clinical blue-slate-headed table: every figure from '120' (2027 Software licences) to '4,130e' (grand total) is positive, while Store fit-out for 2029 shows a nil em-dash rather than a minus sign."
+      }
+    },
+    "consulting": {
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No outside labels on vertical columns exist here: the pure white slide displays a horizontal-ruled five-column numeric budget table ('$ thousand', 2027, 2028, 2029, Total) with no column bars or chart axes."
+      }
+    },
+    "editorial": {
+      "budget-table-group-subtotals": {
+        "answer": "n/a",
+        "evidence": "No grouped rows: on the warm cream canvas, 'Store fit-out', 'Crew hiring and training', 'Delivery vans', and 'Software licences' sit as four flat peer lines separated by light rules directly above the single bold Total row (4,130e)."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values appear anywhere in the five-column table: every numeric cell across 2027, 2028, 2029, and Total is positive ($ thousand amounts from 120 to 4,130e), and 'Store fit-out' in 2029 uses an em-dash placeholder."
+      }
+    },
+    "midnight": {
+      "budget-table-group-subtotals": {
+        "answer": "n/a",
+        "evidence": "No grouped rows exist in this dark-navy five-column table: four ungrouped expense items run between two crisp white horizontal rules—header ('$ thousand' through 'Total') at top and the bold Total row (2,370 / 1,020 / 740e / 4,130e) at bottom."
+      }
+    },
     "neutral": {
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No category labels beside horizontal bars: a five-column budget table lists four cost categories and a bold Total row across 2027 to 2029 with right-aligned figures."
+      }
+    },
+    "technical": {
+      "budget-table-group-subtotals": {
+        "answer": "n/a",
+        "evidence": "No grouped rows divide the four expense entries: 'Store fit-out' (1,500), 'Crew hiring and training' (1,210), 'Delivery vans' (1,000), and 'Software licences' (420e) form one ungrouped section directly above the bold Total line."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks are plotted: the slide renders a plain five-column budget table for 2027, 2028, 2029, and Total without variance bars, pins, or comparison columns."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart is shown: the pale off-white slide presents a ruled tabular budget breakdown ('Store fit-out' through 'Software licences' plus Total) rather than plotted line series."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values occur in any cell; all nineteen numeric figures are positive thousand-dollar amounts (ranging from 120 to 4,130e, with 'e' noted below as estimates) alongside one em-dash in 2029 for Store fit-out."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No chart value labels longer than three digits appear because this exhibit is a ruled five-column financial table (displaying tabular $ thousand cells up to 4,130e) rather than an IBCS chart with data-point value labels."
       }
     }
   }

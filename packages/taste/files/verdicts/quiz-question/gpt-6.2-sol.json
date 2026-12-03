@@ -115,10 +115,6 @@
         "answer": "yes",
         "evidence": "Each choice is a short currency amount matching the other choices."
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "The candidate prices are alternatives, with no priority ranks or steps."
-      },
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The two-line question supplies the lead-in to the lettered list."
@@ -185,10 +181,6 @@
         "answer": "n/a",
         "evidence": "The amounts are alternative selections identified by letters, with no steps or priority ranks."
       },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "The amount determines the visible order of the options."
-      },
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The question ending in “original price?” introduces the answers."
@@ -242,14 +234,6 @@
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "The four rows consist of equivalent dollar amounts."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "The A–D choices are candidates rather than sequential instructions or ranked results."
-      },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "The answer amounts are arranged in increasing numerical order."
       },
       "list-item-lead-in": {
         "answer": "yes",
@@ -317,10 +301,6 @@
         "answer": "n/a",
         "evidence": "The letters identify responses without indicating procedural order or rank."
       },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "The prices have a visible ascending order."
-      },
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The bold question leads directly into the four-option list."
@@ -374,14 +354,6 @@
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "Each A–D entry is a currency amount with no additional clauses."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "The choices are alternate outcomes, with no steps or priority ranks."
-      },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "The precise values are shown in numerical order."
       },
       "list-item-lead-in": {
         "answer": "yes",
@@ -746,6 +718,103 @@
           "rule": "list-item-unordered",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:17f9ea4eb92f9598aa64dd9ef06112898ffcfb62bcde8e7e3e71165819208488",
+      "checklist": "sha256:902480773073681edf8b66f89233d21e9ba1403a03ea4bcc925f74722628cd0d",
+      "images": {
+        "clinical": "sha256:cf8c6e7943da75e998887b72d8e8bdca8441bba4cb6765cd08f8a59ef22235f9",
+        "consulting": "sha256:ad91752479e05989d228653ecfa8892edebdecaa15bfe8df76f01d9719c75c58",
+        "editorial": "sha256:1258083f5e54cabb66c85d31581006adb681e35a44a2ea71115300b07441d207",
+        "midnight": "sha256:f6440575cba4fc64322fd87cf4aea854bc2988dcf43f3071319fa31ae1d8ba14",
+        "neutral": "sha256:6612d72cc3cf593212b0f240dcb1053a747981b95ce7666103e936c6dcae934c",
+        "technical": "sha256:8f96ddb8dd3f3dacfcd270d20246c06abb329a8a3a5b590e7f15736fa020930f"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "The candidate prices are alternatives, with no priority ranks or steps."
+          }
+        },
+        "midnight": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "The A–D choices are candidates rather than sequential instructions or ranked results."
+          },
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "The answer amounts are arranged in increasing numerical order."
+          }
+        },
+        "technical": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "The choices are alternate outcomes, with no steps or priority ranks."
+          },
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "The precise values are shown in numerical order."
+          }
+        },
+        "editorial": {
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "The amount determines the visible order of the options."
+          }
+        },
+        "neutral": {
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "The prices have a visible ascending order."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-unordered",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-unordered",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-unordered",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-unordered",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

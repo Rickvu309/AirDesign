@@ -9,13 +9,38 @@
   },
   "date": "2026-12-03",
   "images": {
-    "neutral": "sha256:a370b6467cbf8a969e383fea23075d879f66e7d08de5f618394172ffbea9dd62"
+    "neutral": "sha256:a370b6467cbf8a969e383fea23075d879f66e7d08de5f618394172ffbea9dd62",
+    "consulting": "sha256:68e136216bea75e25d43fce2c393ec814c2e9620aff12205cc8aa65cdd309aa9",
+    "editorial": "sha256:3447ba9bec499e05b812a2863f78aea98aa7d90fa63d7b28b852fdd48dfcc360",
+    "technical": "sha256:2944b0dd7639e27926a96dd76e645282c293b83567a55dc0e1f13a4b8d6e97ad"
   },
   "answers": {
+    "consulting": {
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Not an unordered list; the bold navy title explicitly specifies 'fastest first', and solid navy circular badges 1 through 4 rank Antwerp (20 months), Rotterdam (24 months), Brussels (28 months), and Utrecht (32 months) between horizontal hairlines."
+      }
+    },
+    "editorial": {
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Not an unordered list; on warm cream with taupe row dividers, charcoal numbered discs 1 to 4 deliberately sequence the four Benelux cities in ascending payback duration from 20 to 32 months as announced by 'fastest first'."
+      }
+    },
     "neutral": {
       "list-item-icon-consistency": {
         "answer": "n/a",
         "evidence": "No icons on list items: four Benelux payback rows use solid black circular numeral badges (1 to 4) separated by thin horizontal rules rather than pictorial icons."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Not an unordered list; solid black numbered circles 1–4 order the four Benelux markets strictly by shortest payback period (20, 24, 28, and 32 months) beneath a neo-grotesque heading promising 'fastest first'."
+      }
+    },
+    "technical": {
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Not an unordered list; on the pale cool-grey canvas, dark-slate circular badges 1 through 4 enforce a fastest-first ranking across Antwerp, Rotterdam, Brussels, and Utrecht from 20 months up to 32 months."
       }
     }
   }

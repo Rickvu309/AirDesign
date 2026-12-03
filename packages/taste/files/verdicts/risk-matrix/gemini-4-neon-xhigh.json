@@ -1,0 +1,21 @@
+{
+  "block": "risk-matrix",
+  "definition": "sha256:1b1b6df465f2a76fb1e078f2478aa83314b5e3a7d6f6c9ac02fc8e127331a7bc",
+  "checklist": "sha256:de90ddb1d1e0607e2451299b882f92b0a3ad04a625c771044da9165ff8ec0b87",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "technical": "sha256:ba87cb2dbf30ab312edd568bf17fadd797938a18609adb2a08e29252bff038fc"
+  },
+  "answers": {
+    "technical": {
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "No linear numeric scale: the 5×5 grocery supply risk heatmap plots R1–R6 inside discrete ordinal rating cells—Impact rows from 'Minor 1' to 'Catastrophic 5' and Likelihood columns 1 through 5 (1 lowest, 5 highest)—with no continuous numeric axes or tick marks."
+      }
+    }
+  }
+}

@@ -455,10 +455,6 @@
         "answer": "n/a",
         "evidence": "Only one matrix is shown."
       },
-      "axis-round-ticks": {
-        "answer": "n/a",
-        "evidence": "Ticks score ordinal levels from 1 to 5."
-      },
       "axis-time-direction": {
         "answer": "n/a",
         "evidence": "Time is not one of the axes."
@@ -1218,6 +1214,35 @@
           "rule": "label-bar-category-alignment",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:1b1b6df465f2a76fb1e078f2478aa83314b5e3a7d6f6c9ac02fc8e127331a7bc",
+      "checklist": "sha256:de90ddb1d1e0607e2451299b882f92b0a3ad04a625c771044da9165ff8ec0b87",
+      "images": {
+        "clinical": "sha256:85fefae13d06be9945bc5f72f287eaca3646cfdfe74b1fe38e7d929673625e5b",
+        "consulting": "sha256:c8ce09cbf9227b1841343f268c187630c448df364f4bb8dac269819b48bddd81",
+        "editorial": "sha256:ca6ad9fe1978fa1b9ea489988b6e66f2acf315c249a49be89653aa4d1f4e2cd1",
+        "midnight": "sha256:4c5745ed641679a5e27421857cec7ab278c3ad25239b1c62ce481b44c2b1cee9",
+        "neutral": "sha256:d35d533c24c4088c96e2bc75b5cc533407d2dfae4b69e8cf6b25239cba59004d",
+        "technical": "sha256:ba87cb2dbf30ab312edd568bf17fadd797938a18609adb2a08e29252bff038fc"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "technical": {
+          "axis-round-ticks": {
+            "answer": "n/a",
+            "evidence": "Ticks score ordinal levels from 1 to 5."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "technical",
+          "rule": "axis-round-ticks",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

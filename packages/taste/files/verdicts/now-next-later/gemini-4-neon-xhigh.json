@@ -1,0 +1,35 @@
+{
+  "block": "now-next-later",
+  "definition": "sha256:9294412bf112c471c8ef21f6f53169a49d7ddaef1c81b234d06fa3bffc3a6f63",
+  "checklist": "sha256:540d608d8291f6efd4c4790ea5aeeb20f24632b5326118d39b6823a43b888e20",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:d6e2ed3c3a6f3a6e7f12b38ac9d2b6aa90563376e4608dee1eee1e4591016ee4",
+    "editorial": "sha256:8a47921916c8596ea96889c26dad6f85ef592e99192476d97d3ea3c54bb813e2",
+    "neutral": "sha256:f20ac75788d9f09f0c5683eda241b7822c7e553d0bdb65ce534b00abf728a3c2"
+  },
+  "answers": {
+    "clinical": {
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: inside the three sharp-edged bordered columns ('Now', 'Next', 'Later'), items 1. through 6. begin with inline Arabic numerals and carry pale rectangular text tags ('Stores', 'Commercial', 'People', 'Digital') underneath."
+      }
+    },
+    "editorial": {
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons lead any list rows on the warm ivory layout; the six initiatives across 'Now' (1–3), 'Next' (4–5), and 'Later' (6) use plain numbers and sharp-cornered sand-shaded category boxes ('Stores', 'Commercial', 'People', 'Digital')."
+      }
+    },
+    "neutral": {
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No list-item icons exist inside the three rounded white cards: '40 Benelux stores opened' through 'Germany opened at Nordic margins' are prefixed only with numbers 1. to 6. above rounded capsule-pill labels ('Stores', 'Commercial', 'People', 'Digital')."
+      }
+    }
+  }
+}

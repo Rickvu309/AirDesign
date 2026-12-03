@@ -9,13 +9,31 @@
   },
   "date": "2026-12-03",
   "images": {
-    "clinical": "sha256:cdf03a00a0a7a34e829b587f4648ce5c6b3329b25aa05c072e8c55a95ff25ec0"
+    "clinical": "sha256:cdf03a00a0a7a34e829b587f4648ce5c6b3329b25aa05c072e8c55a95ff25ec0",
+    "neutral": "sha256:67215ee4ab0d8ffaa0b4c8ba6cd81699fd3ae7c394c26a743ec9edfc32256dc0",
+    "consulting": "sha256:8bfd50658ce228aa9afcc3df5aa04452ee9d73fd7e57784d850993d2a4d44004"
   },
   "answers": {
     "clinical": {
       "list-item-numbering": {
         "answer": "n/a",
         "evidence": "Not an ordered list: clinical white slide lists five unranked customer frictions using dark sans-serif text and round bullets."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons appear on the list items: set in humanist sans-serif on a white canvas, all five customer friction points under the 42-interviews heading are marked only by small identical circular bullets."
+      }
+    },
+    "consulting": {
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons are used on list items: a bold serif headline introduces five sans-serif friction statements (from vague delivery dates to late live chat answers), each preceded solely by a plain round dot bullet."
+      }
+    },
+    "neutral": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not an ordered or ranked list: beneath \"Customers named five frictions in 42 interviews\", five separate pain points (vague delivery dates, slow postal returns, app-vs-shelf price gaps, hard-to-find loyalty points, and late live chat) use uniform round black bullets with no sequence or rank implied."
       }
     }
   }

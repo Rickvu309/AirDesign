@@ -13,7 +13,8 @@
     "consulting": "sha256:4929fc9233e7ea99dca215284f62c6ffda03fbd22bfa3fe1aeddebc3cc8dd9f4",
     "editorial": "sha256:14ec0df09c62622d70409b8136f3f9e859d2c3fe62f8087117425b44054b4a08",
     "midnight": "sha256:2665ad5735ded8190f5d9cdadc3cd7878ec8e12dcd470540798527955fff437c",
-    "technical": "sha256:fe114be5b6844c7576e99d0715ee12d8c1cef5f4c8ba1f2ff242b51e444031a0"
+    "technical": "sha256:fe114be5b6844c7576e99d0715ee12d8c1cef5f4c8ba1f2ff242b51e444031a0",
+    "neutral": "sha256:1dcf03e9656433fa62d9ae1deb27199567e6dfe1a7b0638a26f0af8682f3cc24"
   },
   "answers": {
     "clinical": {
@@ -42,6 +43,12 @@
       "kpi-consistent": {
         "answer": "n/a",
         "evidence": "One figure only: a large light-blue '41%' on the navy background with a white label and muted grey-blue comparison text below; no other KPI appears."
+      }
+    },
+    "neutral": {
+      "kpi-consistent": {
+        "answer": "n/a",
+        "evidence": "Only one figure: a single large blue 41% with the label Gross margin in the Nordics and a grey comparison line beneath."
       }
     },
     "technical": {

@@ -1,0 +1,35 @@
+{
+  "block": "message-with-support",
+  "definition": "sha256:07d1f13c22c388e4801d8b47d5e989141a760b1cfbf08865b05ed5b633c7c216",
+  "checklist": "sha256:96d28ea5acdd87ff3e770f1d799108dcfa7286051a3646b46dcd23af8e1170d7",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "editorial": "sha256:80ead461f6bdba91d6b8edbd329822cfe699e383092f3ff553abe71468d00b8d",
+    "neutral": "sha256:a542fddb588f6ede9d364f5a47d54df6912e8dbe511321f68568deec1fd33c88",
+    "technical": "sha256:6e0852196d90729920a41960d913e21f40b6400e0caf705342d7e04738b19ede"
+  },
+  "answers": {
+    "editorial": {
+      "message-support-icons-all": {
+        "answer": "n/a",
+        "evidence": "No icons are used anywhere in the block: under the bold serif headline \"Benelux is the right market for our next 40 stores\", three square-cornered warm-beige cards (\"Strong demand\", \"Similar costs\", \"Ready supply\") contain purely text headings and two-line supporting sentences."
+      }
+    },
+    "neutral": {
+      "message-support-icons-all": {
+        "answer": "n/a",
+        "evidence": "No icons appear on any support card: below the grotesque sans headline, three rounded pale-gray panels present only bold titles and two-line proof points (Antwerp pilot spend, Nordic rent/wage parity, and one-day Hamburg depot reach)."
+      }
+    },
+    "technical": {
+      "message-support-icons-all": {
+        "answer": "n/a",
+        "evidence": "No icons are shown on the supports: set in technical sans inside three softly rounded pale cards (where \"18%\" and \"what\" remain on line one of the first two cards), each support relies solely on its bold title and supporting sentence."
+      }
+    }
+  }
+}

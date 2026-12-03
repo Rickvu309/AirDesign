@@ -1,0 +1,104 @@
+{
+  "block": "findings-and-implications",
+  "definition": "sha256:b0f9ca07d4877e605b1d7203dbd5c5468184c68c3178b52c54ddc458144d55a0",
+  "checklist": "sha256:58313436892e7312a3922bb9d8c1beef718da5f87f8809eca01ae90bae70de26",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:c0bdb48f936fd48acf1e252845789b96d7faba8a1fa7884c47898ad64909eebd",
+    "consulting": "sha256:5d1921831dee3a578a7d60ceaa80039557f971460d247fecb0e9d8304488d871",
+    "editorial": "sha256:24e59b322ecf5ec707f427cfe063bfd2cbce2cda0e527d289bc5decae615cfe3",
+    "midnight": "sha256:093306facb81a712c4e33c5c3496b883a6b4429ee5c98312121f337d39ab0228",
+    "neutral": "sha256:c52c757d7cab5bcd652a0efc3125dd6b1b6e4a005518d7d1b434ed0856e2e724",
+    "technical": "sha256:8f2d329f7d5f542f9a0fc30b3f2263e71b537ab178341d75c4d5b22ac867f79c"
+  },
+  "answers": {
+    "clinical": {
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels are shown: the block is a two-column text pairing with structural headers \"What we found\" and \"What it means for us\" over a full-width rule, linking three unboxed support-call findings to shaded action cards via bare unlabeled arrows."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels appear alongside accompanying text: instead of labeled diagram parts or tagged connectors, three rows pair plain humanist-sans prose statements (order-status calls, 4-minute hold waits, 82% chat resolution) with arrow-linked action boxes."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels are present on this slide: the layout contains only two column headers above a thin divider line and three horizontal rows of prose findings connected by plain arrows to softly tinted implication rectangles."
+      }
+    },
+    "consulting": {
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels exist in this block: a single horizontal divider separates the \"What we found\" and \"What it means for us\" column headings from three rows of findings and shaded implication boxes joined solely by unmarked right-pointing arrows."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels are used to compare against accompanying text: the slide holds only compact sans-serif column headers and three matched pairs of sentences (live text tracking, Monday morning peak staffing, routing routine queries to chat)."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels appear in the graphic: there are no chart, tag, or arrow labels—only dark-on-light column headings, three unboxed finding rows on the left, plain gray arrows in the gutter, and three rectangular implication cards on the right."
+      }
+    },
+    "editorial": {
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels are shown on this warm-toned slide: two column titles sit above a horizontal hairline rule, followed by three finding sentences linked across an unlabeled arrow gutter to three sand-shaded square-cornered implication panels."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels exist to match against prose: the entire exhibit consists of two column headings and six two-line sentences about support calls, hold-time cancellation risk, and chat vs phone resolution, with zero tags or connector labels."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels are rendered: only two bold column headers and three rows of paired body copy—unboxed findings on the left and warm-tinted rectangular recommendation blocks on the right—linked by bare horizontal arrows."
+      }
+    },
+    "midnight": {
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels appear on the dark slide: a thin light rule underscores the \"What we found\" and \"What it means for us\" column headers, below which three white finding paragraphs point via unlabeled arrows into three elevated dark implication cards."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels are present: rather than callout or diagram labels naming concepts in accompanying prose, the layout presents three direct statement-to-action pairs (40% fewer calls, 70% Monday wait share, 82% vs 61% one-contact closure)."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels are included: the dark canvas displays two column headings above a crisp divider and three prose rows connected by unmarked slate arrows to dark rectangular cards, without any overlaid data or diagram labels."
+      }
+    },
+    "neutral": {
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels are present: flush-left neo-grotesque column headers top a full-width rule, while three unboxed findings on white connect through bare middle arrows to three shaded right-hand boxes with no row badges or callout labels."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels appear in this block: on a crisp white slide, bold black column headings over a hairline divider introduce three unboxed left-side support findings linked by short gray arrows to three pale cool-gray action rectangles covering live tracking, Monday peak staffing, and chat triage."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels are drawn: the slide comprises only two column titles, a thin divider rule, three bare horizontal arrows, and six full-sentence prose cells (unboxed on the left, pale shaded boxes on the right)."
+      }
+    },
+    "technical": {
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels are shown: in this wider technical typeface—where \"of\" wraps onto line two of the top card and \"times\" wraps in row two—two column headers over a dark rule introduce three finding-to-action rows joined by bare arrows."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels are present on the slide: set in wider dark-navy technical grotesque over a cool off-white canvas, two column headers and a thin rule sit above three prose pairs linked by plain slate arrows into cool gray cards where \"of calls\" and \"for complaints\" wrap to the second lines."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels appear on the slide: only two structural column headers above a full-width rule, three plain left-column findings, three unlabeled arrows, and three tinted rectangular implication cards."
+      }
+    }
+  }
+}

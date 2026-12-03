@@ -9,11 +9,11 @@
   "date": "2026-12-03",
   "images": {
     "clinical": "sha256:c947f4a8eeef16dd815be34c2446bcb65d696693ca4eeb5f320eac569aa3a75e",
+    "consulting": "sha256:0a157377ba16faee0dd370195380eeb97cab1f06af58755d7aab1710e323f9be",
     "editorial": "sha256:298893659dd81b1af553f27ee71d55a9498bf74086d8a0c7da3cde962fe0c21e",
     "midnight": "sha256:f9f856386e43ba3faf8ccbeaa2253a5accdd36ca2607f4fd826740664b46e4c5",
     "neutral": "sha256:c0c370efff6bcb5367c2c136c08d8e0d873965fa1f3d8d6a01a4977339440d2e",
-    "technical": "sha256:ae784dce6b814d83210ffe1494bae0d93e9f8808e40dc956024038938209b028",
-    "consulting": "sha256:0a157377ba16faee0dd370195380eeb97cab1f06af58755d7aab1710e323f9be"
+    "technical": "sha256:ae784dce6b814d83210ffe1494bae0d93e9f8808e40dc956024038938209b028"
   },
   "answers": {
     "clinical": {
@@ -23,7 +23,11 @@
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Sans-serif 'NRR' with slate 'Net revenue retention' immediately below it; slate caption 'Our working definition' tucked under the paragraph ending '100%, the base grows with no new customers.'"
+        "evidence": "Bold sans 'NRR' sits directly over the slate subtitle 'Net revenue retention', and the small grey 'Our working definition' tag sits right under the three-line paragraph it describes, so each label clearly names its neighbour."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The slate expansion 'Net revenue retention' uses the word 'revenue' that the paragraph repeats in 'recurring revenue the same customers still pay', so label and body share one plain term."
       }
     },
     "consulting": {
@@ -33,11 +37,11 @@
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Grey 'Net revenue retention' sits directly under the serif 'NRR' it spells out, and grey 'Our working definition' sits right below the three-line paragraph it describes."
+        "evidence": "Serif 'NRR' term with the grey 'Net revenue retention' line tucked below it, and the 'Our working definition' caption placed under the wide three-line sans paragraph ending 'no new customers.'"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Label 'Net revenue retention' matches the paragraph's own wording of 'recurring revenue the same customers still pay'; 'Our working definition' matches the paragraph being a definition."
+        "evidence": "Spelled-out 'Net revenue retention' matches the body's plain wording about revenue kept from the same customers; the caption simply says 'definition', the same word for what the paragraph is."
       }
     },
     "editorial": {
@@ -47,11 +51,11 @@
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "On the cream page, warm-grey 'Net revenue retention' hangs under the serif 'NRR', and 'Our working definition' sits under the paragraph whose third line starts '100%, the base grows'."
+        "evidence": "On the cream page, the serif 'NRR' heads the block, its warm-grey expansion is one line below, and the taupe 'Our working definition' caption hugs the bottom of the paragraph it labels."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Label term 'Net revenue retention' agrees with the paragraph's 'recurring revenue' phrasing; the caption calls it a definition, which is what the paragraph is."
+        "evidence": "Label term 'Net revenue retention' and paragraph wording ('recurring revenue', 'customers still pay') describe the same thing in the same everyday words."
       }
     },
     "midnight": {
@@ -61,11 +65,11 @@
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "White bold 'NRR' on navy with muted 'Net revenue retention' right beneath; muted 'Our working definition' placed directly under the white paragraph."
+        "evidence": "White bold 'NRR' on the navy field with the muted blue-grey 'Net revenue retention' beneath, and a blue-grey 'Our working definition' tag directly under the white paragraph, so the targets are unambiguous."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Net revenue retention' is the plain expansion of NRR and lines up with the body's 'recurring revenue the same customers still pay a year later'."
+        "evidence": "The light subtitle expands the acronym in plain words that the white body text echoes with 'recurring revenue' from 'the same customers'; label and text use one vocabulary."
       }
     },
     "neutral": {
@@ -75,11 +79,11 @@
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Bold black 'NRR' with grey 'Net revenue retention' under it; grey 'Our working definition' follows the paragraph with no other text between, so each label's target is adjacent."
+        "evidence": "Heavy black 'NRR' with mid-grey 'Net revenue retention' straight beneath it on plain white, and the grey 'Our working definition' line just below the black paragraph."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The label spells out NRR in words that match the paragraph's 'recurring revenue' and 'customers' wording; the caption term 'definition' fits the paragraph."
+        "evidence": "Grey expansion and black paragraph share the plain terms revenue and customers; the 'definition' caption names the paragraph as what it is."
       }
     },
     "technical": {
@@ -89,12 +93,85 @@
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Blue-grey 'Net revenue retention' sits tight under 'NRR' on the pale blue page; 'Our working definition' sits under the paragraph that wraps after 'the same' and 'downgrades and'."
+        "evidence": "Geometric-sans 'NRR' over a slate-blue 'Net revenue retention' on the pale blue-white page, with the slate 'Our working definition' caption set under the paragraph wrapping at 'the same / customers'."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Net revenue retention' repeats the revenue term used in the paragraph ('last year's recurring revenue'); no abbreviation is left unexplained or renamed."
+        "evidence": "The slate expansion spells out the acronym in the same everyday words the body uses about recurring revenue and customers; no technical synonym appears."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:e71bf9f9749e577dea7c2b01031d5f7315b97ca9758f6cbf2ef8e99eaa6ca603",
+      "checklist": "sha256:f9e30ca184a7b8ef2f47ce12747093408e8877859f5578714afa628f55e98991",
+      "images": {
+        "clinical": "sha256:c947f4a8eeef16dd815be34c2446bcb65d696693ca4eeb5f320eac569aa3a75e",
+        "editorial": "sha256:298893659dd81b1af553f27ee71d55a9498bf74086d8a0c7da3cde962fe0c21e",
+        "midnight": "sha256:f9f856386e43ba3faf8ccbeaa2253a5accdd36ca2607f4fd826740664b46e4c5",
+        "neutral": "sha256:c0c370efff6bcb5367c2c136c08d8e0d873965fa1f3d8d6a01a4977339440d2e",
+        "technical": "sha256:ae784dce6b814d83210ffe1494bae0d93e9f8808e40dc956024038938209b028",
+        "consulting": "sha256:0a157377ba16faee0dd370195380eeb97cab1f06af58755d7aab1710e323f9be"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Sans-serif 'NRR' with slate 'Net revenue retention' immediately below it; slate caption 'Our working definition' tucked under the paragraph ending '100%, the base grows with no new customers.'"
+          }
+        },
+        "consulting": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Grey 'Net revenue retention' sits directly under the serif 'NRR' it spells out, and grey 'Our working definition' sits right below the three-line paragraph it describes."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Label 'Net revenue retention' matches the paragraph's own wording of 'recurring revenue the same customers still pay'; 'Our working definition' matches the paragraph being a definition."
+          }
+        },
+        "editorial": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "On the cream page, warm-grey 'Net revenue retention' hangs under the serif 'NRR', and 'Our working definition' sits under the paragraph whose third line starts '100%, the base grows'."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Label term 'Net revenue retention' agrees with the paragraph's 'recurring revenue' phrasing; the caption calls it a definition, which is what the paragraph is."
+          }
+        },
+        "midnight": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "White bold 'NRR' on navy with muted 'Net revenue retention' right beneath; muted 'Our working definition' placed directly under the white paragraph."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Net revenue retention' is the plain expansion of NRR and lines up with the body's 'recurring revenue the same customers still pay a year later'."
+          }
+        },
+        "neutral": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Bold black 'NRR' with grey 'Net revenue retention' under it; grey 'Our working definition' follows the paragraph with no other text between, so each label's target is adjacent."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The label spells out NRR in words that match the paragraph's 'recurring revenue' and 'customers' wording; the caption term 'definition' fits the paragraph."
+          }
+        },
+        "technical": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Blue-grey 'Net revenue retention' sits tight under 'NRR' on the pale blue page; 'Our working definition' sits under the paragraph that wraps after 'the same' and 'downgrades and'."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Net revenue retention' repeats the revenue term used in the paragraph ('last year's recurring revenue'); no abbreviation is left unexplained or renamed."
+          }
+        }
+      }
+    }
+  ]
 }

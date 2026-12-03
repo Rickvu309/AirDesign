@@ -223,10 +223,6 @@
         "answer": "yes",
         "evidence": "Two calls have filled tips, email has an open tip and the reply has dashes."
       },
-      "sequence-diagram-fragments": {
-        "answer": "n/a",
-        "evidence": "The single success path has no alternative, optional or repeat fragments."
-      },
       "sequence-diagram-scope": {
         "answer": "yes",
         "evidence": "Three participants exchange four messages for one permit payment."
@@ -1118,6 +1114,35 @@
           "rule": "label-bar-category-alignment",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:8cdc6480ecf5b577a589317a81899c301ed7820250661539934cd85e83bff949",
+      "checklist": "sha256:313c562c91a5022e30d77ffeebee5e1f39373a41692ef85b5cdebf31dc27f3e0",
+      "images": {
+        "clinical": "sha256:c5203c40d1a8e98e2f82043b89544bd85614f387abd14827873580a894ca1862",
+        "consulting": "sha256:10c45154bee75119642b12d9e4b85fdb0cc14b703ae8424af6a444381f2ec292",
+        "editorial": "sha256:5a5b87696f01d9bd041f8962764f18cd1fb20cc3745fbf3f44ba494b5ae1b96c",
+        "midnight": "sha256:15541e885b575511fe21fd78d3aea932742ff94de663c4d043d2a35a3f9dcabe",
+        "neutral": "sha256:f9a35f35477a9cf51c8af8b76d199b6386b483817819bfc3626ef7d41edb2d52",
+        "technical": "sha256:1e41becef2a39a0a0a322f57b3f27f1862f4c88d01f1128b89d78a134d517138"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "sequence-diagram-fragments": {
+            "answer": "n/a",
+            "evidence": "The single success path has no alternative, optional or repeat fragments."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
+          "rule": "sequence-diagram-fragments",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

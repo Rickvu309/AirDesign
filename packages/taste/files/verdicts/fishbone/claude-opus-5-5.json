@@ -8,9 +8,16 @@
   },
   "date": "2026-12-03",
   "images": {
-    "editorial": "sha256:4ba12b4a345a47b141425844d2f72c1e3ebb0f2bd99b88f3d06a7332229c49b7"
+    "editorial": "sha256:4ba12b4a345a47b141425844d2f72c1e3ebb0f2bd99b88f3d06a7332229c49b7",
+    "consulting": "sha256:7bb48e8264a9805cc47dc734de671f663a801083c0eea28378bcc59aaa2db46b"
   },
   "answers": {
+    "consulting": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered: the four bones People, Process, Systems, Carriers each carry two bulleted, untested possible causes with no sequence or rank, such as Label printer outages."
+      }
+    },
     "editorial": {
       "label-plain-terms": {
         "answer": "yes",

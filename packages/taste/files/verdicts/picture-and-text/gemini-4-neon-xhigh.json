@@ -8,9 +8,16 @@
   },
   "date": "2026-12-03",
   "images": {
-    "neutral": "sha256:9be600e65fd2b6900dd2b1f62403e2fd5e138438681a9353386a36da8c996271"
+    "neutral": "sha256:9be600e65fd2b6900dd2b1f62403e2fd5e138438681a9353386a36da8c996271",
+    "editorial": "sha256:2ef220bb812881e4f37a6b976d8dc8e7af25719282e26303b65980295b876612"
   },
   "answers": {
+    "editorial": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list or sequential items: under the serif title 'Koper had no queue', three round bullets give unordered observations about the container ship, its stacked deck, and the empty sea shown in the right-hand photo."
+      }
+    },
     "neutral": {
       "list-item-numbering": {
         "answer": "n/a",

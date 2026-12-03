@@ -19,58 +19,131 @@
     "clinical": {
       "label-identifies-target": {
         "answer": "n/a",
-        "evidence": "No exhibit labels: only a heavy two-line question 'What would double our exports by 2030?' and a slate subtitle 'We asked 40 exporters what stands in their way'."
+        "evidence": "No exhibit labels: only a heavy sans question 'What would double our exports by 2030?' over one slate subtitle line about 40 exporters."
       }
     },
     "consulting": {
       "label-identifies-target": {
         "answer": "n/a",
-        "evidence": "No exhibit to label: a large serif question breaking after 'our' and a grey sans subtitle about 40 exporters are the only elements on the white slide."
+        "evidence": "No labelled exhibit here: a large navy serif question on two lines and a grey sans line 'We asked 40 exporters what stands in their way'; nothing is pointed at."
       },
       "label-plain-terms": {
         "answer": "n/a",
-        "evidence": "No labels present; the slide holds just the serif headline question and one grey supporting line, with no chart, table or tags."
+        "evidence": "No labels to compare: the slide has only the two-line serif question headline and its grey supporting sentence, with no chart, diagram or tagged element."
       }
     },
     "editorial": {
       "label-identifies-target": {
         "answer": "n/a",
-        "evidence": "No labels: cream slide with a dark serif question ending '2030?' and a warm-grey subtitle beneath, nothing else."
+        "evidence": "No exhibit labels on the cream page: a dark serif two-line question ending '2030?' and a warm-taupe sentence under it, no figure or callout."
       },
       "label-plain-terms": {
         "answer": "n/a",
-        "evidence": "No exhibit labels exist; the only text is the question headline and the 'We asked 40 exporters' line under it."
+        "evidence": "No labels present: just the serif question headline and the taupe line about asking 40 exporters, with no exhibit whose parts carry names."
       }
     },
     "midnight": {
       "label-identifies-target": {
         "answer": "n/a",
-        "evidence": "No labels: white sans question on a navy field with a blue-grey subtitle, no exhibit or annotated element."
+        "evidence": "No exhibit labels: white sans question 'What would double our exports by 2030?' on deep navy with a blue-grey supporting line, nothing else on the slide."
       },
       "label-plain-terms": {
         "answer": "n/a",
-        "evidence": "Without labels there is nothing to compare; the slide shows only the white two-line question and the muted subtitle."
+        "evidence": "No labels exist to match against text: the navy slide holds only a white headline question and one muted blue-grey sentence."
       }
     },
     "neutral": {
       "label-identifies-target": {
         "answer": "n/a",
-        "evidence": "No exhibit labels: near-black sans headline 'What would double our / exports by 2030?' with a mid-grey subtitle on plain white."
+        "evidence": "No exhibit labels: a black grotesque question split after 'our' and a grey line 'We asked 40 exporters what stands in their way' on white, no chart or tag."
       },
       "label-plain-terms": {
         "answer": "n/a",
-        "evidence": "No labels on the slide; text is limited to the question and the single subtitle sentence about 40 exporters."
+        "evidence": "No labelled element: the white slide carries just the black two-line question and its grey subtitle, so there is no label term to compare."
       }
     },
     "technical": {
       "label-identifies-target": {
         "answer": "n/a",
-        "evidence": "No labels: a tightly set extra-bold navy question on pale blue-white and a slate subtitle, no exhibit."
+        "evidence": "No exhibit labels: a dark navy wide-sans question ending in '2030?' with a slate subtitle beneath on a pale blue-white page; no exhibit."
       },
       "label-plain-terms": {
         "answer": "n/a",
-        "evidence": "No exhibit labels to check; only the headline question and 'We asked 40 exporters what stands in their way' appear."
+        "evidence": "No labels to check: only the bold navy question and the slate sentence about 40 exporters appear, with nothing named or annotated."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:827e88d58e1b430c34f6cce46325013917d85453e03dee4b9c0acb5517feda2a",
+      "checklist": "sha256:0eb6d90e38d13942738a09369325e417235fcb4f69b1845d674a424e5b633c9b",
+      "images": {
+        "clinical": "sha256:ca20838810a8230b2ee3f11e3e6e8052f54546655b62bf966c5986b828d04d2f",
+        "consulting": "sha256:f2565077face138f35934ff76253b8e4c5394f77dde1f2aabcb9606bdd589203",
+        "editorial": "sha256:036a6d8f0b29eaaf75a6e0bfaf280e7706194eec4fdd6252c4a7a2a2a863c527",
+        "midnight": "sha256:89440113e38bcd7dda8b29559e24c1cd8337a158857326d185c58c367e879021",
+        "neutral": "sha256:6fef002a4ff523bd02ad3bd45ecab4c934fe5a6be7116b1d184d87a7a7b0ac18",
+        "technical": "sha256:424930c158a93b165bbb79ae4ac9ffd483adb1eb78723ca6ffeabc47f66a8bd7"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels: only a heavy two-line question 'What would double our exports by 2030?' and a slate subtitle 'We asked 40 exporters what stands in their way'."
+          }
+        },
+        "consulting": {
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No exhibit to label: a large serif question breaking after 'our' and a grey sans subtitle about 40 exporters are the only elements on the white slide."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No labels present; the slide holds just the serif headline question and one grey supporting line, with no chart, table or tags."
+          }
+        },
+        "editorial": {
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No labels: cream slide with a dark serif question ending '2030?' and a warm-grey subtitle beneath, nothing else."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels exist; the only text is the question headline and the 'We asked 40 exporters' line under it."
+          }
+        },
+        "midnight": {
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No labels: white sans question on a navy field with a blue-grey subtitle, no exhibit or annotated element."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "Without labels there is nothing to compare; the slide shows only the white two-line question and the muted subtitle."
+          }
+        },
+        "neutral": {
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels: near-black sans headline 'What would double our / exports by 2030?' with a mid-grey subtitle on plain white."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No labels on the slide; text is limited to the question and the single subtitle sentence about 40 exporters."
+          }
+        },
+        "technical": {
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No labels: a tightly set extra-bold navy question on pale blue-white and a slate subtitle, no exhibit."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels to check; only the headline question and 'We asked 40 exporters what stands in their way' appear."
+          }
+        }
+      }
+    }
+  ]
 }

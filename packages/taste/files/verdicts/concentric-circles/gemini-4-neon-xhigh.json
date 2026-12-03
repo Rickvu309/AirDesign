@@ -1,0 +1,42 @@
+{
+  "block": "concentric-circles",
+  "definition": "sha256:d6f0ee7405785e1c3072df32b5a8facbacb207fbffb37a7982411c6b84489ae4",
+  "checklist": "sha256:4b6294afec9b97f6003f90f69b6c0d8e327eaa319a640a92865da9f133fe376c",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:4e586afe1898f47d525c6a64530fdd2ff28dc7ae9e2b8a6326a1f137a78d0663",
+    "consulting": "sha256:e50172b5a73f4d2cfe15a4c11c9574473e73fb4f00a061a4d9dc5c7d2ac63d28",
+    "editorial": "sha256:f908db899f7793c31ec0e7b722ee6644f827935dd9f36d4895a19a6a698bf4a0",
+    "neutral": "sha256:acebc975542462790dce2b57926c8700b4d6ac3ffbe251ae5399db1c78356172"
+  },
+  "answers": {
+    "clinical": {
+      "conc-influence-stated": {
+        "answer": "n/a",
+        "evidence": "No rings that influence each other: the three bottom-tangent blue circles depict nested market subsets narrowing from UK van market (£9.6bn) to Fleet leasing (£3.1bn) to Small fleets (£0.9bn, 'Our focus'), labeled 'Circles not to scale' below."
+      }
+    },
+    "consulting": {
+      "conc-influence-stated": {
+        "answer": "n/a",
+        "evidence": "No mutual-influence layers: each inner circle is strictly a smaller monetary segment inside the enclosing one—£0.9bn Small fleets inside £3.1bn Fleet leasing within the £9.6bn UK van market—with only a 'Circles not to scale' note beneath."
+      }
+    },
+    "editorial": {
+      "conc-influence-stated": {
+        "answer": "n/a",
+        "evidence": "No rings representing influencing levels: the clay-shaded rings on the cream background model three-tier market containment from total UK van market down through Fleet leasing to the darker inner target circle 'Small fleets (£0.9bn, Our focus)'."
+      }
+    },
+    "neutral": {
+      "conc-influence-stated": {
+        "answer": "n/a",
+        "evidence": "No levels that influence each other: the diagram illustrates pure set inclusion across three bottom-aligned lavender-blue market slices (£9.6bn UK van market, £3.1bn Fleet leasing, and the bold-rimmed £0.9bn Small fleets core) with 'Circles not to scale' centered underneath."
+      }
+    }
+  }
+}

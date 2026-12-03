@@ -29,10 +29,6 @@
         "answer": "yes",
         "evidence": "All nine right-edge leaves have names, from Board approval to Manager approval."
       },
-      "dtree-outcomes-explained": {
-        "answer": "n/a",
-        "evidence": "Every outcome uses the same sky-blue rectangle."
-      },
       "dtree-one-direction": {
         "answer": "yes",
         "evidence": "Aligned question ranks extend rightward from the root to a final column of leaves."
@@ -96,10 +92,6 @@
       "dtree-every-path-ends": {
         "answer": "yes",
         "evidence": "Nine named peach leaves terminate every route, including Legal review and Refusal."
-      },
-      "dtree-outcomes-explained": {
-        "answer": "n/a",
-        "evidence": "All nine end states use identically styled peach bars."
       },
       "dtree-one-direction": {
         "answer": "yes",
@@ -198,10 +190,6 @@
       "dtree-every-path-ends": {
         "answer": "yes",
         "evidence": "Each branch eventually ends in a right-side card named with an outcome, including Manager approval at the foot."
-      },
-      "dtree-outcomes-explained": {
-        "answer": "n/a",
-        "evidence": "Every terminal uses the same blue-grey rectangle and dark lettering."
       },
       "dtree-one-direction": {
         "answer": "yes",
@@ -380,6 +368,59 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:a24a154a4d671d6ceaaf95afbbadeda1f95f854cf4757b3cc0162511b0638b14",
+      "checklist": "sha256:1d5fb70951b9f2f46937c76e51ff5a5f6e8ec626e28f28cb7cd9ea7d7c7150c1",
+      "images": {
+        "clinical": "sha256:817a73ecbffc3e8500a0848bc1c9062e9b242e35e9bc1dfbfe0f74033846b868",
+        "consulting": "sha256:836bd04920315c1cb30e7b449b8670f40aebc57d36db17b901b4311004cd631e",
+        "editorial": "sha256:926031495af3c231d9166b8577fa8354e7bcbe2cbe51ab2ac960f0687d6474d1",
+        "midnight": "sha256:e5313a2f058d94b50beb703eed8f4373005b5bfc271ffea10728a5da62ff9032",
+        "neutral": "sha256:df6a0d3710228036ca29906f4d748777dfc0cf1a4357877ebeeaf34376caef3e",
+        "technical": "sha256:ba9e636e5aab1906b77681529ba70825e4887bc18a085365174e48ca7d2d9b46"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "dtree-outcomes-explained": {
+            "answer": "n/a",
+            "evidence": "Every outcome uses the same sky-blue rectangle."
+          }
+        },
+        "editorial": {
+          "dtree-outcomes-explained": {
+            "answer": "n/a",
+            "evidence": "All nine end states use identically styled peach bars."
+          }
+        },
+        "technical": {
+          "dtree-outcomes-explained": {
+            "answer": "n/a",
+            "evidence": "Every terminal uses the same blue-grey rectangle and dark lettering."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "dtree-outcomes-explained",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "dtree-outcomes-explained",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "dtree-outcomes-explained",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
     }
   ]
 }

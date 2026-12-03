@@ -49,10 +49,6 @@
         "answer": "yes",
         "evidence": "The bullets are brief descriptive fragments."
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "The facts within a cell are independent."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "Round dots mark all twelve observations."
@@ -366,10 +362,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The pale blue-gray band gives each list its heading."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No bullet ends with a conjunction, comma or semicolon."
       },
       "list-item-contrast": {
         "answer": "yes",
@@ -821,6 +813,64 @@
           "rule": "list-item-numbering",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:7e28c79e8ec15a1edc690fb895608b12510ea9640ada28e1dc6af31bc186e11f",
+      "checklist": "sha256:e4ead369e6a36ae147a0b738b3400edd9c220df827cd5418ba34120bc629ed17",
+      "images": {
+        "clinical": "sha256:5beaee3fd864a004420bea4c110689a25187c74d1fa3b6016a0b812027cecc5d",
+        "consulting": "sha256:35f418cf2f78b57f052935377d57407be700f97c52bc284cdf9897b0160a8479",
+        "editorial": "sha256:a39b047cd0cb621c446716a2e4611a7e685151f9f9fec7612c428ace1ba55845",
+        "midnight": "sha256:5198add8d3d27e0fe878d414f06d7d4bd7e41bed23f1db514bc0f54f773c1d4a",
+        "neutral": "sha256:171df94653c2f484bf9c3361f1ec22a482e739973de07a899661424a0f91fab0",
+        "technical": "sha256:5bf76de4696e484931fc1b3e10901aec3b56f6bd62d74a4d3155ca924427f3eb"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "technical": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No bullet ends with a conjunction, comma or semicolon."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "technical",
+          "rule": "list-item-terminators",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:7e28c79e8ec15a1edc690fb895608b12510ea9640ada28e1dc6af31bc186e11f",
+      "checklist": "sha256:e4ead369e6a36ae147a0b738b3400edd9c220df827cd5418ba34120bc629ed17",
+      "images": {
+        "clinical": "sha256:5beaee3fd864a004420bea4c110689a25187c74d1fa3b6016a0b812027cecc5d",
+        "consulting": "sha256:35f418cf2f78b57f052935377d57407be700f97c52bc284cdf9897b0160a8479",
+        "editorial": "sha256:a39b047cd0cb621c446716a2e4611a7e685151f9f9fec7612c428ace1ba55845",
+        "midnight": "sha256:5198add8d3d27e0fe878d414f06d7d4bd7e41bed23f1db514bc0f54f773c1d4a",
+        "neutral": "sha256:171df94653c2f484bf9c3361f1ec22a482e739973de07a899661424a0f91fab0",
+        "technical": "sha256:5bf76de4696e484931fc1b3e10901aec3b56f6bd62d74a4d3155ca924427f3eb"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "The facts within a cell are independent."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "gemini-4-hydrogen-high"]
         }
       ]
     }

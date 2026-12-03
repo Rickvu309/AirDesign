@@ -259,10 +259,6 @@
         "answer": "yes",
         "evidence": "Category headings People, Systems, Process and Carriers lead into the bullets."
       },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No bullet finishes with a semicolon, comma or conjunction."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Light cause text against the dark navy canvas is comfortably above AA thresholds."
@@ -1013,6 +1009,35 @@
       "retired": [
         {
           "style": "consulting",
+          "rule": "list-item-terminators",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:24ed150562337f19e00d8535c61e50e3c131f39bcc6b08291aa58c0f79531c22",
+      "checklist": "sha256:fbcf132fcdab11eb2ba8e75b36d5b87235ab511d5fe1b0eb671455e6d5dfc601",
+      "images": {
+        "clinical": "sha256:643313ea6325f5ec031bd7b94e9986e1d9f8bf5485b3b9cc35918d670e07cf5b",
+        "consulting": "sha256:7bb48e8264a9805cc47dc734de671f663a801083c0eea28378bcc59aaa2db46b",
+        "editorial": "sha256:4ba12b4a345a47b141425844d2f72c1e3ebb0f2bd99b88f3d06a7332229c49b7",
+        "midnight": "sha256:75f6f610448e9fda4a27a5a12acf2df094e2a05e246dc474a4bb24cdd252bce7",
+        "neutral": "sha256:c123795716c29315772490343adc5facc659535ddbafa62141afbb6eb335b8bc",
+        "technical": "sha256:900698beb44b24f3eb6c687014a08ceae9a4a125c57c2aad6261918264a51487"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No bullet finishes with a semicolon, comma or conjunction."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
           "rule": "list-item-terminators",
           "reasons": ["absence-evidence"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]

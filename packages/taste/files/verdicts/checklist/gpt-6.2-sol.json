@@ -259,10 +259,6 @@
         "answer": "yes",
         "evidence": "All seven items are imperative verb phrases."
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "There is no ordering cue within a timing group."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "Each unranked item has a checkbox list marker."
@@ -336,10 +332,6 @@
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "All task phrases use the same imperative structure."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Timing headings do not specify sequencing among their items."
       },
       "list-item-unordered": {
         "answer": "yes",
@@ -982,6 +974,47 @@
           "rule": "list-item-numbering",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:1e485d256e0d094121c54ec218b3e3610a03ba1804b068ac9d068f958e13a582",
+      "checklist": "sha256:0554eb339ef08d8f0185423e96bb3074377305e357116aa9b416994f0db5fb86",
+      "images": {
+        "clinical": "sha256:821c97a7e1ba324628e5af287a10380c5482f653b47ce38d7f9e57de7ad718c3",
+        "consulting": "sha256:0cbf8ea87ffd37984a8362613bcdc1df9a92cdd64736079d1aa7b59d7c0aa9d5",
+        "editorial": "sha256:c67a8d8b52cb264e30209d1efac08de2eddb597953caf6053db5e0b8edbf29e3",
+        "midnight": "sha256:ea71522989114acfadf046b403a7ca0581baf4fb3c5be459aa0a08c30f868ddf",
+        "neutral": "sha256:2dccfd515c6f8ab60c9b7bc1dd422f67b721e591afbf39e309ce91b27476c1ac",
+        "technical": "sha256:a7936ad437bb0222ab54ddd405bab6b229fdff3eb3a315a4c74ebb02e4d8f980"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "There is no ordering cue within a timing group."
+          }
+        },
+        "neutral": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Timing headings do not specify sequencing among their items."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

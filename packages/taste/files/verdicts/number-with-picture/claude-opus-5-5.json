@@ -56,6 +56,10 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "Label is dark charcoal on white, and the credit is a mid slate grey on white that stays clearly readable, both well within AA."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The exhibit carries no labels: a photo of a yellow straddle carrier lifting a red container, with 62% and its caption set as text to the right."
       }
     },
     "consulting": {

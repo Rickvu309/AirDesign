@@ -1,0 +1,21 @@
+{
+  "block": "calendar-heat-map",
+  "definition": "sha256:0c75b4316d2a806eda81627dd070d3c2fb1c65ad9555dc50e86d0a7800de224b",
+  "checklist": "sha256:d64603dcc212cc5b99717620b5e23d5a7eca1e88f2a35c0fed78f9575ca4f172",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "neutral": "sha256:132b5077b527b18e7596f70a689953aab70e102bf91f5ae5ab6a30ad35bcdf28"
+  },
+  "answers": {
+    "neutral": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the rows read Mon, Wed, Fri and the columns use three-letter months Jan to Dec for 2024 and 2025."
+      }
+    }
+  }
+}

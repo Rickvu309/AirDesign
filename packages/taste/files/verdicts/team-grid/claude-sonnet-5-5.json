@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:08c82da2f5d0e2e03d044bd0225cfa7f3bb6a8f6298aa4fe40441cde8fbf1a7f",
+    "consulting": "sha256:b152dc3917a7f0670c1b0af0a272159b1f05198636dd34d76c58c63535d7b1fd",
+    "editorial": "sha256:ae95e73eee64c7aa5456dd115badd5d090f558daed3f94d0eeb39b41ce7ff8be",
+    "midnight": "sha256:1bb8010b0c48935c304f1986dc8fcaa25409064533e8eea79e0e522c59e317a4",
+    "neutral": "sha256:ac6ca38ca11c7356b9ab23cf0f96b1d1137e3eb0626ddb73b5c9982927228644",
+    "technical": "sha256:dd15a23cd585ce4f79feea8327671e6c64a443e674727ced65cf0908dda20277"
+  },
   "answers": {
     "clinical": {
       "team-grid-real-portraits": {
@@ -48,10 +56,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Roles use plain terms (Commander, Pilot, Mission specialist) consistent with the headline."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -99,10 +103,6 @@
         "answer": "yes",
         "evidence": "Plain role terms consistent with the headline."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars on this slide."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black names and roles and mid-grey detail text on white are legible."
@@ -148,10 +148,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Roles are plain and consistent."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -199,13 +195,13 @@
         "answer": "yes",
         "evidence": "Plain consistent role terms."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars present."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White names and roles and light grey detail lines on navy are legible."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels: the dark navy slide shows four circular astronaut portraits, each with a centred name, role and two-line note beneath it."
       }
     },
     "neutral": {
@@ -248,10 +244,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Plain role terms."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -299,24 +291,110 @@
         "answer": "yes",
         "evidence": "Roles use plain consistent terms."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars on this slide."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark names and roles and slate detail lines on near-white are legible."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bar chart: the pale technical slide holds four round crew photos in a row, with Reid Wiseman, Victor Glover, Christina Koch and Jeremy Hansen centred under their own portraits."
       }
     }
   },
-  "images": {
-    "clinical": "sha256:08c82da2f5d0e2e03d044bd0225cfa7f3bb6a8f6298aa4fe40441cde8fbf1a7f",
-    "consulting": "sha256:b152dc3917a7f0670c1b0af0a272159b1f05198636dd34d76c58c63535d7b1fd",
-    "editorial": "sha256:ae95e73eee64c7aa5456dd115badd5d090f558daed3f94d0eeb39b41ce7ff8be",
-    "midnight": "sha256:1bb8010b0c48935c304f1986dc8fcaa25409064533e8eea79e0e522c59e317a4",
-    "neutral": "sha256:ac6ca38ca11c7356b9ab23cf0f96b1d1137e3eb0626ddb73b5c9982927228644",
-    "technical": "sha256:dd15a23cd585ce4f79feea8327671e6c64a443e674727ced65cf0908dda20277"
-  },
+  "history": [
+    {
+      "definition": "sha256:53f5cd5775e8bbff5f9f18cf5c3e3f08ed416565213c3b4f925d977d34d83648",
+      "checklist": "sha256:109b057da4eed26744778d776dcca5bf40aba5ab5d704dc9538567878dcfcc9d",
+      "images": {
+        "clinical": "sha256:08c82da2f5d0e2e03d044bd0225cfa7f3bb6a8f6298aa4fe40441cde8fbf1a7f",
+        "consulting": "sha256:b152dc3917a7f0670c1b0af0a272159b1f05198636dd34d76c58c63535d7b1fd",
+        "editorial": "sha256:ae95e73eee64c7aa5456dd115badd5d090f558daed3f94d0eeb39b41ce7ff8be",
+        "midnight": "sha256:1bb8010b0c48935c304f1986dc8fcaa25409064533e8eea79e0e522c59e317a4",
+        "neutral": "sha256:ac6ca38ca11c7356b9ab23cf0f96b1d1137e3eb0626ddb73b5c9982927228644",
+        "technical": "sha256:dd15a23cd585ce4f79feea8327671e6c64a443e674727ced65cf0908dda20277"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars present."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars on this slide."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:53f5cd5775e8bbff5f9f18cf5c3e3f08ed416565213c3b4f925d977d34d83648",
+      "checklist": "sha256:109b057da4eed26744778d776dcca5bf40aba5ab5d704dc9538567878dcfcc9d",
+      "images": {
+        "clinical": "sha256:08c82da2f5d0e2e03d044bd0225cfa7f3bb6a8f6298aa4fe40441cde8fbf1a7f",
+        "consulting": "sha256:b152dc3917a7f0670c1b0af0a272159b1f05198636dd34d76c58c63535d7b1fd",
+        "editorial": "sha256:ae95e73eee64c7aa5456dd115badd5d090f558daed3f94d0eeb39b41ce7ff8be",
+        "midnight": "sha256:1bb8010b0c48935c304f1986dc8fcaa25409064533e8eea79e0e522c59e317a4",
+        "neutral": "sha256:ac6ca38ca11c7356b9ab23cf0f96b1d1137e3eb0626ddb73b5c9982927228644",
+        "technical": "sha256:dd15a23cd585ce4f79feea8327671e6c64a443e674727ced65cf0908dda20277"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars on this slide."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "gpt-6.2-sol"]
+        }
+      ]
+    }
+  ],
   "imageDiffs": {
     "clinical": {
       "judgedHash": "sha256:08c82da2f5d0e2e03d044bd0225cfa7f3bb6a8f6298aa4fe40441cde8fbf1a7f",

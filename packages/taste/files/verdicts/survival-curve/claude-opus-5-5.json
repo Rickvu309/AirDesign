@@ -15,6 +15,10 @@
       "label-new-abbreviations": {
         "answer": "yes",
         "evidence": "Labels are spelled out: 'Standard therapy', 'Test therapy', 'Days since randomization', 'Number at risk'; no shortened forms like 'Std' or 'Pts' were invented to fit."
+      },
+      "survival-curve-uncertainty": {
+        "answer": "n/a",
+        "evidence": "No uncertainty bands or bars: two bare step curves, rust solid for standard therapy and black dashed for test therapy, with only censoring ticks."
       }
     }
   }

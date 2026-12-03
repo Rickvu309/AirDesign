@@ -28,6 +28,10 @@
       "value-label-negative-format": {
         "answer": "n/a",
         "evidence": "No negative values: every figure is a positive cost (120 to 4,130e), and the empty 2029 store fit-out cell shows an em dash, not a minus value."
+      },
+      "budget-table-group-subtotals": {
+        "answer": "n/a",
+        "evidence": "No grouped rows: four flat cost lines (Store fit-out to Software licences) run straight into one bold Total row of 2,370 / 1,020 / 740e / 4,130e."
       }
     },
     "consulting": {

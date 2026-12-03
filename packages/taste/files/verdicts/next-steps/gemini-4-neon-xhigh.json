@@ -1,0 +1,21 @@
+{
+  "block": "next-steps",
+  "definition": "sha256:e5531d649964e21c54b56fb5658e2f86c8b0724cac7a13a48da26572d66bd9c7",
+  "checklist": "sha256:6d4f48483b1800a83a9f53a7f9f6cfd7122e2f3a720a7aae6c315cbd4b6756f7",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "neutral": "sha256:71228928f70a2c0a981e7ad528550b922ce0dadd73abe4dbf551bcaa77f0beac"
+  },
+  "answers": {
+    "neutral": {
+      "next-steps-groups": {
+        "answer": "n/a",
+        "evidence": "No steps owned by different organisations appear under 'Five steps set up the Benelux launch by March': all five numbered actions belong to one unified list assigned to individual people (Jonas, Ana, Lea) and one unassigned role ('Owner to be agreed') with dates from 15 Jan to 12 Mar 2027."
+      }
+    }
+  }
+}

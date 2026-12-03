@@ -1,0 +1,39 @@
+{
+  "block": "cost-benefit",
+  "definition": "sha256:bc44ef65d14dd734d3565b14b41a62ad868b51afe0da45518c27b6741063879b",
+  "checklist": "sha256:78d945a483bfaea9bea7e665485246c74858a97f5b2246a68c963976bde6a949",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "editorial": "sha256:44d9a09bd1bec2de599d03e73a8accd725483fc675e63ee99ef2ca4df3573301",
+    "clinical": "sha256:57bc82761d815d6829e42eac1281e00a9061aa6507e87359975be66bccaee201",
+    "midnight": "sha256:de2940eadc6418537137ea725caffed20b0147e2113886bb97639a53fdaf9d66"
+  },
+  "answers": {
+    "clinical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Absent horizontal bars: upright bars separated by minus and equals signs plot benefits (£10.1m to £14.6m) against build/rollout and running costs, leaving 'Net benefit' highlighted in blue below the baseline above two present-value footnotes."
+      }
+    },
+    "editorial": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the four column captions ('Benefits', 'Build and rollout', 'Running costs', 'Net benefit') are concise one- to three-word phrases sitting comfortably on a single centered line narrower than each bar."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: four vertical columns rising from a bottom baseline depict £12.4m minus £5.9m minus £2.4m equalling £4.1m, with category names and sensitivity ranges centered underneath."
+      }
+    },
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: four standing rectangles on dark navy (mint, coral, and cool gray) place central £ values above their tops and label text plus low-to-high case ranges beneath the shared horizontal axis."
+      }
+    }
+  }
+}

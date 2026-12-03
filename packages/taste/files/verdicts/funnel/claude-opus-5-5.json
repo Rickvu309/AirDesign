@@ -57,10 +57,6 @@
         "answer": "yes",
         "evidence": "Stage names (Leads, Qualified leads, Proposals sent, Deals won) and loss notes ('No budget this year') are plain sales words with no jargon or mismatched terms."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Stage names beside the horizontal tiers are right-aligned to one edge at about x=489, a fixed gap from the funnel's widest left edge."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Stage names are near-black on white and loss notes a mid slate grey on white, both reading clearly at normal size."
@@ -68,6 +64,10 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Bold white numbers sit on a saturated medium blue (#005EB8-like) fill, well above 4.5:1 even at the narrow 214 tier."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Stage labels Leads, Qualified leads, Proposals sent, Deals won sit left of the mid-blue funnel bands and all end on one right edge near x=489, despite different lengths."
       }
     },
     "consulting": {
@@ -111,10 +111,6 @@
         "answer": "yes",
         "evidence": "Labels use everyday pipeline terms (Proposals sent, Deals won) and the reasons beside them use the same plain register, e.g. 'No agreement on price or timing'."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The four stage names share a right edge at about x=489, so 'Leads' and 'Qualified leads' end on the same vertical line."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Navy stage names on white are high contrast; the mid-grey loss notes on white remain clearly legible."
@@ -122,6 +118,10 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Bold white values on the bright royal blue (about #2450FF) read clearly, comfortably over 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The four stage names beside the bright royal-blue bands are right-aligned: the long 'Qualified leads' starts further left but ends at the same edge as short 'Leads', about 30 px before the top band."
       }
     },
     "editorial": {
@@ -165,10 +165,6 @@
         "answer": "yes",
         "evidence": "Names like 'Qualified leads' and notes like 'No budget this year' are plain words, consistent with each other."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Stage names are right-aligned to a shared edge near x=489, a constant distance left of the funnel's top corner."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark brown-black stage names on cream are strong; the warm grey-brown loss notes on cream read clearly at body size."
@@ -176,6 +172,10 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "White values on the deep terracotta fill (about #A84E28) are clearly over 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "On the cream slide the labels left of the rust-brown bands end flush on a common right edge, with 'Deals won' and 'Proposals sent' both stopping just before x=490."
       }
     },
     "midnight": {
@@ -219,10 +219,6 @@
         "answer": "yes",
         "evidence": "Stage names (Leads, Proposals sent) and loss reasons ('No fit with the target segment') use plain words consistently."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The white stage names end on one right edge at about x=489 beside the funnel."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White stage names on near-black navy are very high contrast; the soft grey-blue loss notes on navy also read clearly."
@@ -230,6 +226,10 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy bold values on the light periwinkle (#6B9BFF-like) fill give strong contrast, around 7:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "White stage labels on the navy slide share one right edge beside the light cornflower bands; 'Leads' is indented left to stop at the same x as 'Qualified leads'."
       }
     },
     "neutral": {
@@ -273,10 +273,6 @@
         "answer": "yes",
         "evidence": "Labels and notes use plain shared sales vocabulary, e.g. 'Proposals sent' and 'No agreement on price or timing'."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The four stage names are right-aligned to one edge near x=489 next to the funnel."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black stage names on white and mid-grey loss notes on white are both clearly legible."
@@ -284,6 +280,10 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "White values on the cobalt (#305CD4-like) fill read well above 4.5:1, including '214' at the neck."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Black labels next to the cobalt bands are right-justified to one vertical line, each centred on its band row (12,400, 3,720, 890, 214)."
       }
     },
     "technical": {
@@ -327,10 +327,6 @@
         "answer": "yes",
         "evidence": "Stage names and loss reasons use the same plain terms, e.g. 'Qualified leads' and 'No fit with the target segment'."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Stage names share a right edge at about x=489; 'Leads' ends directly above where 'Qualified leads' ends."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark slate labels on the pale blue-white page are strong; the slate-grey loss notes are clearly legible."
@@ -338,6 +334,10 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "White values on the deep navy (#24509E-like) fill have very high contrast."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "On the pale blue-white slide the navy-band labels end on one right edge; 'Proposals sent' and 'Qualified leads' start at about x=273 and both finish where 'Leads' does."
       }
     }
   },
@@ -389,6 +389,57 @@
           "label-bar-category-alignment": {
             "answer": "yes",
             "evidence": "Beside the navy funnel all four labels, from 'Leads' to 'Deals won', end at one common right edge, with ragged left edges that show right alignment."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:6cd6eade122b906502c3fd55d91ef42591c6c84ee3193a447704225dd17a9361",
+      "checklist": "sha256:4a7bfd6bda48f8d0b6423c554f83b26f677d76c8a9840aa72132bacb5bb208cd",
+      "images": {
+        "clinical": "sha256:cc0a71a0813edd9b868ab900d49d2164466a0c9b9d0bbd3ee000d037daf90d2b",
+        "consulting": "sha256:07afaf5d25121aeb9f4f0353b989f38731fa5532ad3079ed208c39edb1f97f86",
+        "editorial": "sha256:2cf888c9c86b6c87698565cab985271bea63b39b7e442b63de384d4fa83ff7a2",
+        "midnight": "sha256:a068ecbcf0009fbad6053d800389683f03848b049503c3d5d51caf2c2d9e6fe4",
+        "neutral": "sha256:3d93f562e569d985c31a2eb936753ddfad42807d22cd4a579240c15fe420354d",
+        "technical": "sha256:2cf1264af1e81d230cc5572a8f71278cb60f38ecd7ba6aece89480421762f03a"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "Stage names beside the horizontal tiers are right-aligned to one edge at about x=489, a fixed gap from the funnel's widest left edge."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The four stage names share a right edge at about x=489, so 'Leads' and 'Qualified leads' end on the same vertical line."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "Stage names are right-aligned to a shared edge near x=489, a constant distance left of the funnel's top corner."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The white stage names end on one right edge at about x=489 beside the funnel."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The four stage names are right-aligned to one edge near x=489 next to the funnel."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "Stage names share a right edge at about x=489; 'Leads' ends directly above where 'Qualified leads' ends."
           }
         }
       }

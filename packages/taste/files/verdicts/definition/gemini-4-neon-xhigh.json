@@ -24,6 +24,10 @@
       "label-plain-terms": {
         "answer": "n/a",
         "evidence": "The exhibit shows no labels to compare against accompanying text; it is a pure clinical-style typography block on white containing the bold sans-serif headword \"NRR\", its slate-blue spelled-out subtitle, a two-sentence definition paragraph, and a muted bottom note."
+      },
+      "def-source": {
+        "answer": "n/a",
+        "evidence": "No meaning borrowed from an outside source: the muted footer directly beneath the three-line NRR explanation explicitly states \"Our working definition\", paired with the bold humanist sans heading \"NRR\" and expansion \"Net revenue retention\"."
       }
     },
     "consulting": {
@@ -44,6 +48,10 @@
       "label-plain-terms": {
         "answer": "n/a",
         "evidence": "The exhibit shows no labels to check for plain-language match; the cream editorial slide contains only stacked prose elements—serif \"NRR\", muted taupe \"Net revenue retention\", a three-line definition paragraph, and a small bottom attribution line."
+      },
+      "def-source": {
+        "answer": "n/a",
+        "evidence": "No outside body, standard, or author is cited because this is an internal definition: the slide sets \"NRR\" in a bold serif above sans-serif prose on recurring revenue retention and credits it at the bottom as \"Our working definition\"."
       }
     },
     "midnight": {
@@ -54,6 +62,10 @@
       "label-plain-terms": {
         "answer": "n/a",
         "evidence": "The exhibit shows no labels to compare with accompanying text; the dark navy slide presents only the white headword \"NRR\", cool slate expansion text, a two-sentence white prose explanation, and a muted bottom qualifier with no badges, headers, or callouts."
+      },
+      "def-source": {
+        "answer": "n/a",
+        "evidence": "No externally borrowed definition is shown: on the dark canvas, white body copy explains how recurring revenue after upgrades, downgrades, and cancellations grows above 100%, and the muted bottom line labels it \"Our working definition\"."
       }
     },
     "neutral": {
@@ -64,6 +76,10 @@
       "label-plain-terms": {
         "answer": "n/a",
         "evidence": "The exhibit shows no labels to evaluate against exhibit copy; this neutral black-on-white slide holds only a glossary-style text block made of a term, its expansion, a two-sentence explanation, and a muted closing note."
+      },
+      "def-source": {
+        "answer": "n/a",
+        "evidence": "No meaning borrowed from an external standard or author: left-aligned in stark neo-grotesque type with generous open margin to the right, the block defines \"Net revenue retention\" and closes with the small attribution \"Our working definition\"."
       }
     },
     "technical": {
@@ -74,6 +90,10 @@
       "label-plain-terms": {
         "answer": "n/a",
         "evidence": "The exhibit shows no labels to match against accompanying prose; the pale ice-blue technical layout presents only geometric sans typography for the term \"NRR\", its spelled-out name, its two-sentence definition, and \"Our working definition\"."
+      },
+      "def-source": {
+        "answer": "n/a",
+        "evidence": "No outside source is borrowed from: the wider technical grotesque wraps the definition so \"customers\" opens line two and \"cancellations.\" opens line three, and the bottom caption identifies the entry as \"Our working definition\"."
       }
     }
   }

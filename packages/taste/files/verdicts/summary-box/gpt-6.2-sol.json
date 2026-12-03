@@ -87,10 +87,6 @@
         "answer": "yes",
         "evidence": "The bullets each state a complete sentence beginning with a subject."
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "The points are supporting facts and an approval request without an indicated sequence or ranking."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "All three entries are set off by round bullet marks."
@@ -137,10 +133,6 @@
         "answer": "yes",
         "evidence": "All three entries use complete declarative sentences."
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "The facts and proposed pilot do not form steps or ranked entries."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "Each item starts with a solid round dot."
@@ -186,10 +178,6 @@
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "All three bullets are complete subject–verb statements."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "The bullets are two facts and a request without sequence or ranking."
       },
       "list-item-unordered": {
         "answer": "yes",
@@ -634,6 +622,59 @@
           "rule": "list-item-numbering",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:539882557f7fbf908e6910ffe3f6a6633e7d7d767009437814ce2e7e759ee443",
+      "checklist": "sha256:9030aeaab631dbff92b6f9aa230261782dc808283614cd2b24791a3961ff54d0",
+      "images": {
+        "clinical": "sha256:d28153f7396437be233da3edd8d0d3dd0b8aa714b1110848179df942b5f5c0f6",
+        "consulting": "sha256:338d377066de46a58e7825c11893ddcb858f975cf9f0813325ffb7b3c536756c",
+        "editorial": "sha256:34f87263542b6b6896f05c9b5dea0a363ef51e5512bc31479c39882e76cafdfe",
+        "midnight": "sha256:4ca27e0f624828f7e3bcce47830ba273545e6d4dfc4284fd6b74e9d7faf28809",
+        "neutral": "sha256:100aaad2453b2176607f65361413360229bbeffd75cca228a63038387237acf3",
+        "technical": "sha256:2ace39753132fe34f095f00d7a3141c5ae3e22d115ffb194c59861abcd2a4a61"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "The points are supporting facts and an approval request without an indicated sequence or ranking."
+          }
+        },
+        "editorial": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "The facts and proposed pilot do not form steps or ranked entries."
+          }
+        },
+        "midnight": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "The bullets are two facts and a request without sequence or ranking."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

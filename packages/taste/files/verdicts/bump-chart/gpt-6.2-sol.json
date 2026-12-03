@@ -173,10 +173,6 @@
         "answer": "yes",
         "evidence": "Both endpoint columns have an open gap between dots and rank digits."
       },
-      "bump-entries-exits": {
-        "answer": "n/a",
-        "evidence": "The same seven channels run through all five periods."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Names and rank digits align with their endpoint rows."
@@ -910,6 +906,35 @@
           "rule": "label-bar-category-alignment",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:f80483cc7671c9f0f487911767857f6304d9fd4c928b8d6829f7f6e3155c30de",
+      "checklist": "sha256:7af0eb098bc621a3106e4ad8225da6a8872a12d438bc90ba56822e8ed05f5997",
+      "images": {
+        "clinical": "sha256:2894de499d89806c3f39f6c3b9868169218c3d715d48e89331dbb2f200841bde",
+        "consulting": "sha256:8acf58633817f242edf8f0f095f079e043852944a192b18359555e56f0103eb0",
+        "editorial": "sha256:b863c6c130cc7058d8e492519c563f79139a089bd4d54c279f66fcda8db97654",
+        "midnight": "sha256:cf40d9e1b257045771cfd908a892e7b2faa377ec66d0ae03b8281c964d63c116",
+        "neutral": "sha256:5205c92a9d17689ad005e548d5e099f768c3e398c90afda93d6efc14a8f89112",
+        "technical": "sha256:4583962bcdcadda3f53cb0e5e63593563f3ca4d0080816544833362ba02cd001"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "bump-entries-exits": {
+            "answer": "n/a",
+            "evidence": "The same seven channels run through all five periods."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "bump-entries-exits",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

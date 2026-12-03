@@ -9,19 +9,37 @@
   "date": "2026-12-03",
   "images": {
     "midnight": "sha256:4129581be8ee6038b40da08ea16a88d490c244144ea05d69483dc8080f7bb858",
-    "neutral": "sha256:3ec81ec09c65ba94526917e1f42f7fecea043b953a0374f4879310f1c6053747"
+    "neutral": "sha256:3ec81ec09c65ba94526917e1f42f7fecea043b953a0374f4879310f1c6053747",
+    "technical": "sha256:acd099f2bfcf5d86d56aebc8b19cb158dd50954a88b2eab5e9c7577498e73275",
+    "consulting": "sha256:134f3e5b8a582b195e9de5a0e429a08efce4b0443a66b594fe37e753cf5e57a2"
   },
   "answers": {
+    "consulting": {
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "No time axis appears anywhere on the slide: the only directional cue is a vertical upward arrow ('Assets per client rise to the top') accompanying four wealth-tier trapezoids from 'Everyday clients' up to 'Private clients'."
+      }
+    },
     "midnight": {
       "axis-horizontal": {
         "answer": "n/a",
         "evidence": "No tick labels: a midnight-navy slide pairs four blue pyramid tiers and right-hand client-count descriptions with an unticked upward arrow titled Assets per client rise to the top."
+      },
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "No linear numeric scale or ticked axis is present: an unticked upward arrow labelled 'Assets per client rise to the top' flanks four stacked client-tier trapezoids with text brackets from 'Under $25k invested' to '$1M or more invested'."
       }
     },
     "neutral": {
       "axis-horizontal": {
         "answer": "n/a",
         "evidence": "No tick labels: on a white background, four solid royal-blue trapezoids with white segment names sit beside an unmarked dark-gray vertical arrow and right-side asset range notes."
+      }
+    },
+    "technical": {
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "No linear numeric scale is drawn: a plain upward vertical arrow sits left of four stacked solid-blue pyramid bands ('Everyday clients', 'Affluent clients', 'Premier clients', 'Private clients') paired with right-hand labels from '1.4M clients' to '2,100 clients'."
       }
     }
   }

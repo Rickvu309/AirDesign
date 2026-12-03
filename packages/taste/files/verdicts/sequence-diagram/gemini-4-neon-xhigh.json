@@ -1,0 +1,21 @@
+{
+  "block": "sequence-diagram",
+  "definition": "sha256:8cdc6480ecf5b577a589317a81899c301ed7820250661539934cd85e83bff949",
+  "checklist": "sha256:313c562c91a5022e30d77ffeebee5e1f39373a41692ef85b5cdebf31dc27f3e0",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "midnight": "sha256:15541e885b575511fe21fd78d3aea932742ff94de663c4d043d2a35a3f9dcabe"
+  },
+  "answers": {
+    "midnight": {
+      "sequence-diagram-fragments": {
+        "answer": "n/a",
+        "evidence": "No alt, opt or loop interaction frames are drawn: three lifelines (Resident, Portal, Card service) exchange four straight messages ('Pay permit fee', 'Charge card', 'Payment cleared', 'Email receipt') above a three-arrow legend."
+      }
+    }
+  }
+}

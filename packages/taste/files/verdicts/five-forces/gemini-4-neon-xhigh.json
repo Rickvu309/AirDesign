@@ -8,9 +8,41 @@
   },
   "date": "2026-12-03",
   "images": {
-    "technical": "sha256:7901951cfb752297393a51d671e71d76214f5414799ac8632521e317f942a170"
+    "technical": "sha256:7901951cfb752297393a51d671e71d76214f5414799ac8632521e317f942a170",
+    "editorial": "sha256:a076a4f1845882cd28b8bf71fadb4d8bf90b57ebf96339c37d7117ee92022266",
+    "neutral": "sha256:97456b7b6b30bbc86f25d6bccd1e0b2706f14746af2bf34892c10cae8a9e5d87",
+    "clinical": "sha256:9e8a8b5bc8d6716e4dff2c7cffa9324d5697b4520f07c3c8de0abe3cd03e99de",
+    "midnight": "sha256:5f96b5a18d1c26e90a61c78fc829d4ca1efb450db62957c9f30596486b247a38"
   },
   "answers": {
+    "clinical": {
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons precede list entries: the five square-cornered grey force panels use plain typographic bullets rather than icons, such as beside 'Weak: Scarce airport slots' in Threat of new entrants and 'Strong: Two aircraft makers' in Supplier power."
+      }
+    },
+    "editorial": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered or ranked lists: each of the five beige boxes in the Porter cross under 'Buyers have the upper hand on short UK flights' holds just one bulleted rating line, such as 'Weak: Scarce airport slots' at top and 'Strong (highest): Low switching costs' inside the brown-bordered Buyer power box."
+      }
+    },
+    "midnight": {
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No list-item icons appear: inside the five rounded dark-navy cards pointing inward with pale arrows, each force carries a single white text bullet dot—seen next to 'Weak: Few direct rail routes' at bottom and 'Strong (highest): Low switching costs' on the right."
+      }
+    },
+    "neutral": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered items appear: the five rounded force cards sit spatially around Industry rivalry with only a single bullet per box, including 'Strong: Two aircraft makers' under Supplier power and 'Weak: Few direct rail routes' under Threat of substitutes."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: each rounded card puts one standard black circular bullet in front of its rating line, seen in 'Strong: Overlapping routes' inside Industry rivalry and the bolded 'Strong (highest): Low switching costs' in the blue-outlined Buyer power box."
+      }
+    },
     "technical": {
       "list-item-terminators": {
         "answer": "yes",
