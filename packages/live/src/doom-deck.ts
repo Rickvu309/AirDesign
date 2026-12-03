@@ -85,6 +85,8 @@ function connected(
   let redoSteps: Step[] = []
   const turned = new Map<string, Pressed>()
   let notices: readonly Notice[] = []
+  const lostBlockEdits = (edit: doom.Edit) => edit.writes.some((write) => (write.rebuildDrop?.length ?? 0) > 0)
+  let rebuildNotice = firstQueue.findLast(({ edit }) => lostBlockEdits(edit))?.edit.once ?? null
   let link: Reach = "reached"
   let kept = true
   let shownStatus: DeckStatus = { kind: "saved" }
@@ -148,8 +150,13 @@ function connected(
   }
 
   function apply(edits: readonly unknown[]): boolean {
-    const next = foldCaught(server, edits, watched.watch)
+    let droppedAt = rebuildNotice
+    const next = foldCaught(server, edits, (run, edit, before) => {
+      watched.watch(run, edit, before)
+      if (lostBlockEdits(edit)) droppedAt = edit.once
+    })
     if (next === undefined) return false
+    rebuildNotice = droppedAt
     if (next !== server) adopt(next)
     return true
   }
@@ -303,6 +310,7 @@ function connected(
       },
     ]
     projection.append(server, queue, after, edit.once)
+    if (lostBlockEdits(edit)) rebuildNotice = edit.once
     const saved = save({ queue })
     tell()
     void sync()
@@ -398,7 +406,7 @@ function connected(
 
   function push(asked: readonly doom.Write[], pushing?: Parameters<DoomDeck["push"]>[1]): ReturnType<DoomDeck["push"]> {
     const now = view()
-    const read = pushing?.read
+    const read = pushing?.read ?? (asked.some((write) => write.rebuildDrop !== undefined) ? now : undefined)
     if (read !== undefined && read !== now) return { ok: false, refused: { refused: "stale" } }
     const by = pushing?.author ?? author
     const landing = doom.land(now, asked, {
@@ -461,6 +469,7 @@ function connected(
     server: () => server,
     pending: () => queue.map((each) => each.edit),
     notices: () => notices,
+    rebuildNotice: () => rebuildNotice,
     clearNotices() {
       notices = []
       tell()

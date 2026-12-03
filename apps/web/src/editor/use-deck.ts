@@ -29,6 +29,7 @@ export type EditorClient = Pick<
   | "status"
   | "caught"
   | "notices"
+  | "rebuildNotice"
   | "clearNotices"
 >
 

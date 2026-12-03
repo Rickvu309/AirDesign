@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { applyEdit } from "./apply-edit.js"
+import { intentWrites } from "./intent-edit.js"
 import { compileIntent } from "./intent-compile.js"
 import type { Intent } from "./intent-read.js"
 import { agentDeck, build, compiled, lastChild, minter } from "./testing/agent-fixtures.js"
@@ -75,6 +76,26 @@ describe("rebuild redraws a placed block from its definition", () => {
       const fresh = placed(next)
       expect(shapeOf(rebuilt, root)).toEqual(shapeOf(fresh.doom, fresh.root))
     }
+  })
+
+  it("reports hand edits on descendants of a discarded layer", () => {
+    const withoutFigures = { ...kpi(second), children: [] }
+    const { doom, root } = placed(second)
+    const label = layer(doom, root, "Figures", "Label")
+    const value = layer(doom, root, "Figures", "Value")
+    const typed = edited(doom, [
+      { node: label, prop: "text", value: words("Sales by hand") },
+      { node: value, prop: "hidden", value: true },
+    ])
+    const result = intentWrites(typed, [{ op: "rebuild", target: root, base: kpi(second), next: withoutFigures }], {
+      mint: minter("r"),
+      placement,
+      starts,
+      measure,
+    })
+    if (isRefusal(result)) throw new Error(JSON.stringify(result))
+    expect(result.droppedEdits).toEqual(expect.arrayContaining([label, value]))
+    expect(result.droppedEdits).toHaveLength(2)
   })
 
   it("keeps the ids of layers both trees hold, creates the new ones and deletes the dropped ones", () => {

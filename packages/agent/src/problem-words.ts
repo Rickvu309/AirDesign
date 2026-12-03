@@ -1,15 +1,21 @@
 import * as doom from "@airdesign/doom"
 import { type IconProblem, variablesOf } from "@airdesign/taste"
 
-export type Measured = doom.LayoutProblem | doom.PictureProblem | doom.ThemeProblem | IconProblem
-export type Problem = Measured & { readonly note: string }
+type DroppedEdits = {
+  readonly code: "block-edits-dropped"
+  readonly node: doom.NodeId
+  readonly layers: readonly doom.NodeId[]
+}
+
+export type Finding = doom.LayoutProblem | doom.PictureProblem | doom.ThemeProblem | IconProblem | DroppedEdits
+export type Problem = Finding & { readonly note: string }
 
 function named(fold: doom.Doom, id: doom.NodeId): string {
   const label = doom.propOf(fold.nodes.get(id), "name")
   return label ? `${label} (${id})` : id
 }
 
-function overflowNote(fold: doom.Doom, problem: Extract<Measured, { code: "overflow" }>): string {
+function overflowNote(fold: doom.Doom, problem: Extract<Finding, { code: "overflow" }>): string {
   const { node, need, room, ellipsis, side, lines } = problem
   if (lines !== undefined)
     return `${node}: its words run past the ${String(lines)} ${lines === 1 ? "line" : "lines"} they keep; cut words.`
@@ -23,9 +29,11 @@ function overflowNote(fold: doom.Doom, problem: Extract<Measured, { code: "overf
   return `${node}: the label was shortened to fit. Use fewer words${resize}.`
 }
 
-export function problemNote(fold: doom.Doom, problem: Measured): string {
+export function problemNote(fold: doom.Doom, problem: Finding): string {
   const { node } = problem
   switch (problem.code) {
+    case "block-edits-dropped":
+      return "The block update removed layers with hand edits. Tell the person and offer to undo the update."
     case "overflow":
       return overflowNote(fold, problem)
     case "overlap": {
@@ -76,7 +84,7 @@ function isMonoFont(fold: doom.Doom, font: string): boolean {
   return doom.familyOf(font) === variablesOf(theme, size)["font.mono"]
 }
 
-export const worded = (fold: doom.Doom, problems: readonly Measured[]): readonly Problem[] =>
+export const worded = (fold: doom.Doom, problems: readonly Finding[]): readonly Problem[] =>
   problems.flatMap((problem) =>
     problem.code === "off-font" && isMonoFont(fold, problem.font)
       ? []

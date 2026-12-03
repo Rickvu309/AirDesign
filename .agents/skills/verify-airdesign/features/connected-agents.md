@@ -26,6 +26,7 @@ Preconditions:
 - `$V doctor <run>` is ok.
 
 - **Run it.** `$V journey <run> connected-agents`. Prints `"passed":true`.
+- **Rebuild a linked table.** The `block-edits-dropped` state joins a real OAuth agent to the editor. On 2026-12-03, a typed cell stayed in its row after the agent renamed its header and appended a row. Removing the edited row gave the agent a finding and the editor a notice. Undo restored the cell in Postgres.
 - **Check layout findings.** Run `$V journey <run> consulting-mcp`. Build five slides and add an off-slide shape to the first. Check the finding in the edit and read answers. Delete the shape and read back the saved slides with clear layouts.
 - **Open from Home.** Sign in, open `/`, open the account menu (`NN-account-menu`), click `menuitem "Agents"`. Lands on `/settings/agents` showing `No agents connected yet` (`NN-agents-empty`).
 - **Copy MCP address.** Click `button "Connect an agent"` (`NN-agents-connect`), then `button "Copy"` in the dialog. Clipboard holds `mcp` from `accountRoutes.agents` and the button reads `Done` (`NN-mcp-copied`).

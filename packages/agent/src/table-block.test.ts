@@ -1,3 +1,4 @@
+import { readDeckId } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { formats, styles } from "@airdesign/taste"
 import { testTheme } from "@airdesign/doom/testing"
@@ -17,8 +18,8 @@ function agent(size = formats[0]!.size) {
   let minted = 0
   let calls = 0
   const session: Session = { agent: "aira", mint: () => `minted${String((minted += 1))}` }
-  const call = async (name: string, args: unknown) => {
-    session.once = `call${String((calls += 1))}`
+  const call = async (name: string, args: unknown, once?: string) => {
+    session.once = once ?? `call${String((calls += 1))}`
     const result = await callTool(`airdesign_${name}`, args, session, host)
     return { ...result, fields: result.fields as Answer }
   }
@@ -27,7 +28,7 @@ function agent(size = formats[0]!.size) {
     expect(ok, JSON.stringify(fields)).toBe(true)
     return fields as { deck: string; slides: string[] }
   }
-  return { call, made, fold: (deck: string) => decks.decks.get(deck as never)! }
+  return { call, made, decks, fold: (deck: string) => decks.decks.get(deck as never)! }
 }
 
 const place = (slide: string, props: object) =>
@@ -130,6 +131,41 @@ describe("an agent places a table block", () => {
     expect(textOf(growth)?.chars).toBe("18.2")
     expect(textOf(figure)).toMatchObject({ chars: "37", spans: [{ color: { var: "accent1" } }] })
     expect(origin).toMatchObject({ block: "table", props: { focus: "Enterprise" } })
+  })
+
+  it("tells the agent which hand-edited layers the rebuild removed, even on a retry", async () => {
+    const by = agent()
+    const {
+      deck,
+      slides: [slide],
+    } = await by.made()
+    const table = await by.call("execute", {
+      deck,
+      script: `insert({ parent: ${JSON.stringify(slide)}, kind: "block", block: "table", rows: [["Region","Stores"],["North","11"],["East","22"]] })`,
+    })
+    expect(table.ok, JSON.stringify(table.fields)).toBe(true)
+    const before = by.fold(deck)
+    const cell = [...before.nodes.values()].find((node) => doom.propOf(node, "text")?.chars === "11")!
+    const read = readDeckId(deck)
+    if (!read.ok) throw new Error(JSON.stringify(read))
+    expect(
+      await by.decks.edit(read.deck, {
+        once: "hide-north-stores",
+        author: { kind: "person", id: "quan" },
+        writes: [{ node: cell.id, prop: "hidden", value: true }],
+      }),
+    ).toMatchObject({ ok: true })
+    const args = {
+      deck,
+      script: `update({ target: ${JSON.stringify(table.fields.result)}, props: { rows: [["Region","Stores"],["East","22"]] } })`,
+    }
+    const first = await by.call("execute", args, "drop-north")
+    expect(first.ok, JSON.stringify(first.fields)).toBe(true)
+    const finding = expect.objectContaining({ code: "block-edits-dropped", layers: [cell.id] })
+    expect(first.fields.problems).toContainEqual(finding)
+    const retried = await by.call("execute", args, "drop-north")
+    expect(retried.fields.rev).toBe(first.fields.rev)
+    expect(retried.fields.problems).toContainEqual(finding)
   })
 
   it("refuses rows that do not fit and names what to do", async () => {

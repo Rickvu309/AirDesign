@@ -22,6 +22,7 @@ export type IntentEdit = {
   readonly after: Doom
   readonly added: readonly AddedNode[]
   readonly problems: readonly ThemeProblem[]
+  readonly droppedEdits: readonly NodeId[]
 }
 export type EditBy = {
   readonly author: Author
@@ -171,12 +172,20 @@ export function intentSession(doom: Doom, by: EditBy): IntentSession {
       return [{ id: node.id, change: at, kind: kindOf(node) }]
     })
     const added = [...made, ...filled].sort((one, two) => one.change - two.change)
-    return { edit, after: landed, added, problems: themeProblems(landed, all) }
+    return { edit, after: landed, added, problems: themeProblems(landed, all), droppedEdits: droppedEditsOf(writes) }
   }
   return { view: () => view, step, finish }
 }
 
-export type IntentWrites = { readonly writes: readonly Write[]; readonly after: Doom }
+const droppedEditsOf = (writes: readonly Write[]): readonly NodeId[] => [
+  ...new Set(writes.flatMap((write) => write.rebuildDrop ?? [])),
+]
+
+export type IntentWrites = {
+  readonly writes: readonly Write[]
+  readonly after: Doom
+  readonly droppedEdits: readonly NodeId[]
+}
 export type WritesBy = Pick<EditBy, "mint" | "placement" | "starts" | "boxes" | "measure">
 
 const compiler: Author = { kind: "person", id: "intent" }
@@ -200,7 +209,7 @@ export function intentWrites(doom: Doom, intents: readonly Intent[], by: WritesB
     writes.push(...compiled)
     after = next
   }
-  return { writes, after }
+  return { writes, after, droppedEdits: droppedEditsOf(writes) }
 }
 
 export function* intentSteps(

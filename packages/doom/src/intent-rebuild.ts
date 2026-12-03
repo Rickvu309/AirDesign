@@ -8,6 +8,7 @@ import type { NodeId } from "./ids.js"
 import { grownPiece } from "./intent-copy.js"
 import { type Draft, living, put, stop } from "./intent-draft.js"
 import type { Intent } from "./intent-read.js"
+import { labelRenamed, renamedBy } from "./rebuild-renames.js"
 import { keptByHand } from "./linked-block.js"
 import type { Bound, PropName, Props } from "./props.js"
 import type { Text } from "./text.js"
@@ -79,32 +80,6 @@ function keyedMatches(fold: Doom, target: Node, base: Tree, next: Tree): Readonl
   return matches
 }
 
-function labelRenamed(base: unknown, next: unknown): boolean {
-  let rename: readonly [string, string] | undefined
-  const matches = (was: unknown, wanted: unknown): boolean => {
-    if (was === wanted) return true
-    if (typeof was === "string" && typeof wanted === "string") {
-      rename ??= [was, wanted]
-      return rename[0] === was && rename[1] === wanted
-    }
-    if (
-      typeof was !== "object" ||
-      was === null ||
-      typeof wanted !== "object" ||
-      wanted === null ||
-      Array.isArray(was) !== Array.isArray(wanted)
-    )
-      return false
-    const fields = Object.entries(was)
-    const updated = new Map<string, unknown>(Object.entries(wanted))
-    return (
-      fields.length === updated.size &&
-      fields.every(([key, value]) => updated.has(key) && matches(value, updated.get(key)))
-    )
-  }
-  return matches(base, next) && rename !== undefined
-}
-
 function mergedFields<T extends object>(now: T, was: T, wanted: T): T {
   const field = (from: T, key: string) => (from as Readonly<Record<string, unknown>>)[key]
   const keys = new Set([...Object.keys(now), ...Object.keys(wanted)])
@@ -173,8 +148,15 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
   const reserved = new Set([...matches.values()].map(({ current }) => current.id))
   const oldOrigin = propOf(base.root, "origin")
   const newOrigin = propOf(next.root, "origin")
-  const sameForm = oldOrigin?.block === newOrigin?.block && oldOrigin?.form === newOrigin?.form
-  const keepRenamedSlots = sameForm && labelRenamed(oldOrigin?.props, newOrigin?.props)
+  const sameBlock = oldOrigin?.block === newOrigin?.block
+  const renames = sameBlock ? labelRenamed(oldOrigin?.props, newOrigin?.props) : []
+  const rename = renamedBy(renames)
+  const renamedOnce = new Map<string, Node | null>()
+  for (const [old, was] of renames.length === 0 ? [] : onceBase) {
+    if (onceNext.has(old)) continue
+    const name = rename(old)
+    if (name !== old && onceNext.has(name)) renamedOnce.set(name, renamedOnce.has(name) ? null : was)
+  }
   const pair = (current: Node | undefined, was: Node | undefined, wanted: Node): void => {
     pairs.push({ current, base: was, next: wanted })
     ids.set(wanted.id, current?.id ?? draft.mint())
@@ -182,7 +164,7 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
     const nows = current === undefined ? [] : childrenOf(draft.doom, current.id)
     const bases = was === undefined ? [] : childrenOf(base.doom, was.id)
     const children = childrenOf(next.doom, wanted.id)
-    for (const [at, child] of children.entries()) {
+    for (const child of children) {
       const keyed = matches.get(child.id)
       if (keyed !== undefined) {
         pair(keyed.current, keyed.base, child)
@@ -192,30 +174,55 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
       const once = name !== undefined && onceNext.has(name) && onceNow.has(name) && onceBase.has(name)
       const now = once ? matchingLayer([onceNow.get(name)!], child) : matchingLayer(nows, child)
       const before = once ? onceBase.get(name) : bases.find((each) => nameOf(each) === name)
-      if (now !== undefined && !reserved.has(now.id)) {
+      if (now !== undefined && before?.type === child.type && !reserved.has(now.id) && !kept.has(now.id)) {
         pair(now, before, child)
         continue
       }
-      const former =
-        keepRenamedSlots && before === undefined && bases.length === children.length ? bases[at] : undefined
-      const formerName = former === undefined ? undefined : nameOf(former)
-      if (
-        former?.type === child.type &&
-        formerName !== undefined &&
-        !children.some((each) => nameOf(each) === formerName) &&
-        !onceNext.has(formerName)
-      ) {
-        const live = matchingLayer(nows, former)
-        if (live !== undefined && !kept.has(live.id) && !reserved.has(live.id)) {
-          pair(live, former, child)
-          continue
+      if (renames.length > 0 && name !== undefined && before === undefined) {
+        const former = bases.filter((each) => {
+          const old = nameOf(each)
+          return (
+            old !== undefined &&
+            each.type === child.type &&
+            rename(old) === name &&
+            !children.some((sibling) => nameOf(sibling) === old)
+          )
+        })
+        const candidate = former.length === 1 ? former[0] : former.length === 0 ? renamedOnce.get(name) : undefined
+        if (candidate != null) {
+          const old = nameOf(candidate)
+          const live =
+            former.length === 1 ? matchingLayer(nows, candidate) : old === undefined ? undefined : onceNow.get(old)
+          if (live?.type === child.type && !kept.has(live.id) && !reserved.has(live.id)) {
+            pair(live, candidate, child)
+            continue
+          }
         }
       }
       pair(undefined, undefined, child)
     }
   }
   pair(target, base.root, next.root)
+  const baseByCurrent = new Map<NodeId, Node>()
+  const findBase = (current: Node, was: Node): void => {
+    baseByCurrent.set(current.id, was)
+    const children = childrenOf(base.doom, was.id)
+    for (const node of childrenOf(draft.doom, current.id)) {
+      const child = matchingLayer(children, node)
+      if (child !== undefined) findBase(node, child)
+    }
+  }
+  const handProps = ["text", "fills", "strokes", "hidden"] satisfies readonly PropName[]
+  const lostEdits = (node: Node): readonly NodeId[] => {
+    if (kept.has(node.id)) return []
+    const was = baseByCurrent.get(node.id)
+    return [
+      ...(handProps.some((prop) => !sameValue(propOf(node, prop), propOf(was, prop))) ? [node.id] : []),
+      ...childrenOf(draft.doom, node.id).flatMap(lostEdits),
+    ]
+  }
   const dropped = [...kept].flatMap((id) => childrenOf(draft.doom, id).filter((child) => !kept.has(child.id)))
+  if (dropped.length > 0) findBase(target, base.root)
   const writes = draft.writes
   const first = writes.length
   const seen = draft.reading.read ?? draft.doom
@@ -241,7 +248,7 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
       } else put(draft, id, { [prop]: value ?? null })
     }
   }
-  for (const node of dropped) writes.push({ node: node.id, prop: "parent", value: null })
+  for (const node of dropped) writes.push({ node: node.id, prop: "parent", value: null, rebuildDrop: lostEdits(node) })
   if (writes.length > first && sameValue(propOf(target, "origin"), propOf(next.root, "origin"))) {
     const base = seen.revs.get(target.id)?.get("origin")
     writes.push({

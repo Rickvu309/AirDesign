@@ -22,9 +22,17 @@ export type Landed = {
   readonly unchanged?: true
 }
 
+const droppedProblem = (layers: readonly doom.NodeId[]) =>
+  layers.length === 0 ? [] : [{ code: "block-edits-dropped" as const, node: layers[0]!, layers }]
+
 export type LandedBefore = { readonly rev: number; readonly problems: Problems }
 
-export async function landedBefore(opened: Opened, once: string, host: DeckHost): Promise<LandedBefore | undefined> {
+export async function landedBefore(
+  opened: Opened,
+  once: string,
+  host: DeckHost,
+  runId?: string,
+): Promise<LandedBefore | undefined> {
   const rev = opened.fold.onces.get(once)
   if (rev === undefined) return undefined
   const roots = rootsInFold(opened.fold, onceIds(once).client)
@@ -34,7 +42,17 @@ export async function landedBefore(opened: Opened, once: string, host: DeckHost)
       opened.fold,
       roots.map((node) => ({ node, prop: "type" as const })),
     )
-  return { rev, problems: await layoutOf(host, opened.deck, opened.fold, touched) }
+  const run = await host.run(opened.deck, runId ?? onceIds(once).run)
+  const layers = run.ok
+    ? run.edits.flatMap((raw) => {
+        const landed = doom.readLanded(raw, opened.fold)
+        return !doom.isRefusal(landed) && landed.once === once
+          ? landed.writes.flatMap((write) => write.rebuildDrop ?? [])
+          : []
+      })
+    : []
+  const laid = await layoutOf(host, opened.deck, opened.fold, touched)
+  return { rev, problems: { ...laid, problems: [...worded(opened.fold, droppedProblem(layers)), ...laid.problems] } }
 }
 
 export type Agent = { readonly id: string; readonly name?: string | undefined }
@@ -274,7 +292,10 @@ export async function landEdit(
         note: "A person changed this property since you read the deck. Read it with get in a separate call, then revise your edit.",
       })
   }
-  const landed = await host.edit(opened.deck, compiled.edit)
+  const edit = compiled.edit.writes.some((write) => write.rebuildDrop !== undefined)
+    ? { ...compiled.edit, readBase: opened.fold.rev }
+    : compiled.edit
+  const landed = await host.edit(opened.deck, edit)
   if (!landed.ok) return hostRefused(landed)
   const laid = await layoutOf(host, opened.deck, compiled.after, () =>
     doom.touchedSlides(opened.fold, compiled.after, compiled.edit.writes),
@@ -283,7 +304,10 @@ export async function landEdit(
     landed: true,
     rev: landed.rev,
     problems: {
-      problems: [...worded(compiled.after, compiled.problems), ...laid.problems],
+      problems: [
+        ...worded(compiled.after, [...droppedProblem(compiled.droppedEdits), ...compiled.problems]),
+        ...laid.problems,
+      ],
       layout: laid.layout,
       ...(laid.unread === undefined ? {} : { unread: laid.unread }),
     },
