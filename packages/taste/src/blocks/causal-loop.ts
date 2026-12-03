@@ -8,6 +8,7 @@ const rules = counts({ variables: 9, loops: 3, links: 12 })
 const rings = counts({ triangle: 3, regularNodes: 8, columns: 3, wideColumns: 4, sharedColumns: 5 })
 const advice = "Show the dominant feedback loop on its own slide. Use cause-and-effect for a chain without feedback."
 const { refuse, named, joined } = networkRules("causal-loop", advice)
+const serviceBacklog = "Service backlog"
 
 type Slot = { readonly row: number; readonly col: number; readonly colSpan?: number }
 type Influence = { readonly from: string; readonly to: string; readonly sign: string; readonly delay?: string }
@@ -257,14 +258,14 @@ export const causalLoop = defineBlock({
   layout: "graph",
   minimum: { w: "{sizing.causalLoop.minimum.w}", h: "{sizing.causalLoop.minimum.h}" },
   props: {
-    topic: text("Why a service backlog can feed itself"),
+    topic: text(`Why a ${serviceBacklog.toLowerCase()} can feed itself`),
     loops: items(
       ["name", "path"],
       [
-        { name: "Call spiral", path: "Requests waiting → Status calls → Hours on calls" },
+        { name: "Call spiral", path: `${serviceBacklog} → Status calls → Hours on calls` },
         {
           name: "Staffing",
-          path: "Requests waiting → Staffing pressure → Staffed hours",
+          path: `${serviceBacklog} → Staffing pressure → Staffed hours`,
           goal: "<40",
         },
       ],
@@ -275,12 +276,12 @@ export const causalLoop = defineBlock({
     links: items(
       ["from", "to", "sign"],
       [
-        { from: "Requests waiting", to: "Status calls", sign: "+" },
+        { from: serviceBacklog, to: "Status calls", sign: "+" },
         { from: "Status calls", to: "Hours on calls", sign: "+" },
-        { from: "Hours on calls", to: "Requests waiting", sign: "+" },
-        { from: "Requests waiting", to: "Staffing pressure", sign: "+" },
+        { from: "Hours on calls", to: serviceBacklog, sign: "+" },
+        { from: serviceBacklog, to: "Staffing pressure", sign: "+" },
         { from: "Staffing pressure", to: "Staffed hours", sign: "+", delay: "delay" },
-        { from: "Staffed hours", to: "Requests waiting", sign: "−" },
+        { from: "Staffed hours", to: serviceBacklog, sign: "−" },
       ],
       { min: 1, max: rules.links },
       ["delay"],
