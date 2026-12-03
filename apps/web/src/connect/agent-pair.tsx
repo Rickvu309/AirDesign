@@ -1,5 +1,5 @@
-import { Plug } from "lucide-react"
 import { AirdesignMark } from "@/components/ui/airdesign-mark"
+import { EditorIcon } from "@/components/ui/editor-icons"
 import { Skeleton } from "@/components/ui/skeleton"
 import gemini from "@/components/ui/gemini-art.svg"
 import { ClaudeMark, CodexMark } from "@/connect/agent-marks"
@@ -22,7 +22,7 @@ export function AgentPair({ agent }: { agent: ConsentAgent | null | undefined })
       {agent === undefined && <Skeleton aria-hidden="true" className="size-12" />}
       {agent === null && (
         <span className={lightTile}>
-          <Plug size={22} aria-hidden="true" className="text-quiet" />
+          <EditorIcon name="plug" size={22} tone="quiet" strokeWidth={2} />
         </span>
       )}
       {agent === "gemini" && (
