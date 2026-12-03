@@ -72,6 +72,8 @@ const serializedStructuredData = structuredData ? JSON.stringify(structuredData)
       if (import.meta.env.PROD && import.meta.env.MODE === "production" && key) {
         void import("posthog-js").then(({ default: posthog }) => {
           posthog.init(key, {
+            api_host: "https://e.airdesign.app",
+            ui_host: "https://us.posthog.com",
             persistence: "memory",
             loaded: (client) => client.register({ $geoip_disable: true }),
             autocapture: false,

@@ -8,7 +8,7 @@ import { serveSite, signedOut } from "./site-server.ts"
 
 test.use({ storageState: signedOut })
 
-test("sends a site page view without URL queries or fragments", async ({ page }) => {
+test("sends a site page view through our PostHog proxy without URL queries or fragments", async ({ page }) => {
   const site = join(process.cwd(), "apps/site")
   const output = await mkdtemp(join(site, "node_modules", ".page-views-"))
   try {
@@ -25,12 +25,12 @@ test("sends a site page view without URL queries or fragments", async ({ page })
           value: navigator.userAgent.replace("HeadlessChrome", "Chrome"),
         })
       })
-      await page.route("https://*.posthog.com/**", async (route) => {
+      await page.route("https://e.airdesign.app/**", async (route) => {
         await route.fulfill({ json: { status: 1 } })
       })
       const capture = page.waitForRequest((request) => {
         const url = new URL(request.url())
-        return url.host === "us.i.posthog.com" && url.pathname === "/e/" && request.method() === "POST"
+        return url.host === "e.airdesign.app" && url.pathname === "/e/" && request.method() === "POST"
       })
       const address = `${served.origin}/sign-in/`
       const referer = `${served.origin}/?from=referrer-secret`
