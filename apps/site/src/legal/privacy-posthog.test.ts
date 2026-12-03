@@ -10,5 +10,11 @@ it("tells people PostHog gets crash reports with the error type and code locatio
     "Crash reports carry the error type and where in our code it happened, never the error message.",
   )
   expect(policy).toContain("A crash report never includes the error message, deck content, or your email address.")
-  expect(policy).toContain("Product events and crash reports stay in PostHog")
+  expect(policy).toContain("Product events and editor crash reports stay in PostHog under the opaque ID")
+  expect(policy).toContain("Crash reports from our server carry no ID.")
+})
+
+it("lists crash reports among what keeps the service up", () => {
+  const row = /<td>Keep the service up, stop abuse, and fix a break<\/td>\s*<td>([^<]*)<\/td>/.exec(policy)?.[1]
+  expect(row).toContain("crash reports")
 })

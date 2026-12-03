@@ -50,7 +50,7 @@ import LegalPage from "../legal/legal-page.astro";
         </tr>
         <tr>
           <td>Keep the service up, stop abuse, and fix a break</td>
-          <td>Email, account events, host logs, the opaque ID</td>
+          <td>Email, account events, host logs, crash reports, the opaque ID</td>
           <td>Legitimate interest in running a service that is not abused</td>
         </tr>
         <tr>
@@ -127,7 +127,7 @@ import LegalPage from "../legal/legal-page.astro";
     We keep the account, the decks, and the Aira transcript until you delete them. Deleting the account removes the account rows, the stored files, and the agent connections. A backup may keep a deleted deck for up to {legalFacts.backupWindow}.
   </p>
   <p>Deleting your account removes the feedback reports we store. Reports already sent to Linear stay there until we delete them.</p>
-  <p>Product events and crash reports stay in PostHog under the opaque ID, without your name or email address. If you sign up again with the same email address, new events are linked to the earlier ones.</p>
+  <p>Product events and editor crash reports stay in PostHog under the opaque ID, without your name or email address. Crash reports from our server carry no ID. If you sign up again with the same email address, new events are linked to the earlier ones.</p>
   <p>Anthropic's copy of an Aira turn follows the 30-day rule above, including the longer hold if they flag it.</p>
   <p>Host logs are kept for {legalFacts.logWindow}.</p>
 
