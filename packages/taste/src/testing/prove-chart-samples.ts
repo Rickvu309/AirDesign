@@ -347,7 +347,7 @@ export const proveChartVariantSamples = {
   },
   "bar/100%": {
     title: "Most first-class passengers survived the Titanic sinking",
-    subtitle: "People aboard the Titanic by ticket class or crew status and survival outcome, April 1912",
+    subtitle: "Titanic survival by ticket class or crew, April 1912, % of each group",
     categories: classes,
     series: [
       ["Survived", [203, 118, 178, 212]],
