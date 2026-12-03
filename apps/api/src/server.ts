@@ -57,7 +57,7 @@ import { doomRouteList, doomViewHost } from "./doom/doom-route.js"
 import { sendJson, redirect, answerSize, notFound, answerNoRoute } from "./http-response.js"
 import { bodyOnce } from "./request-body.js"
 import { bearerPrincipal, revokeToken, tokenAnswer } from "./oauth/tokens.js"
-import type { ReportCrash, Track } from "./signals/signals.js"
+import { refusalOf, type ReportCrash, type Track } from "./signals/signals.js"
 import { exportRoute } from "./deck-export-route.js"
 import { crashReportRoute } from "./crash-route.js"
 import { answerThrow } from "./throw-answer.js"
@@ -398,9 +398,12 @@ async function mcpRoute(visit: Visit): Promise<void> {
       hosts: options.hosts ?? localHosts,
       origins: originsOf(options),
       bodyCap: limits.body,
-      toolCalled: (tool, ok) => {
+      toolCalled: (tool, ok, code) => {
         if (Object.values(viewTools).some((name) => name === tool)) return
-        options.track(called.email, { event: "mcp_tool_called", properties: { tool, ok, client: called.client } })
+        options.track(called.email, {
+          event: "mcp_tool_called",
+          properties: { tool, ok, client: called.client, refusal: refusalOf(ok, code) },
+        })
       },
       fail: (error) => answerThrow(visit, name, error),
     },

@@ -422,13 +422,16 @@ it("counts MCP-created decks and MCP tool results, including errors inside HTTP 
   expect(modern.status, modern.text).toBe(200)
   expect(modern.text).toContain('"isError":true')
   events("deck_created", email, [{ source: "mcp" }])
+  const thrown = await tool("airdesign_execute", { script: 'throw new Error("Private note")' }, { authorization })
+  expect(thrown.text).toContain("Private note")
   events("mcp_tool_called", email, [
-    { tool: "airdesign_execute", ok: true, client: registeredName },
-    { tool: "airdesign_execute", ok: false, client: registeredName },
-    { tool: "unknown", ok: false, client: registeredName },
-    { tool: "airdesign_execute", ok: false, client: registeredName },
+    { tool: "airdesign_execute", ok: true, client: registeredName, refusal: "none" },
+    { tool: "airdesign_execute", ok: false, client: registeredName, refusal: "field" },
+    { tool: "unknown", ok: false, client: registeredName, refusal: "unknown" },
+    { tool: "airdesign_execute", ok: false, client: registeredName, refusal: "field" },
+    { tool: "airdesign_execute", ok: false, client: registeredName, refusal: "script" },
   ])
-  expect(JSON.stringify(fetch.mock.calls)).not.toMatch(/Private title|private@example.com/)
+  expect(JSON.stringify(fetch.mock.calls)).not.toMatch(/Private title|private@example.com|Private note/)
 })
 
 it("excludes MCP App view calls from agent tool events", async () => {
@@ -451,7 +454,7 @@ it("counts a deck created through Aira's session tool call", async () => {
   const called = await tool("airdesign_execute", { script: "createDeck()" }, { cookie })
   expect(called.status).toBe(200)
   events("deck_created", email, [{ source: "aira" }])
-  events("mcp_tool_called", email, [{ tool: "airdesign_execute", ok: true, client: "Aira" }])
+  events("mcp_tool_called", email, [{ tool: "airdesign_execute", ok: true, client: "Aira", refusal: "none" }])
 })
 
 it.each(["rejects", "hangs"])("saves a deck without waiting when PostHog %s", async (behavior) => {

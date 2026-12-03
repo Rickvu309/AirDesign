@@ -7,6 +7,7 @@ export type { Crash }
 const text = (value: unknown): value is string => typeof value === "string"
 const number = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value)
 const boolean = (value: unknown): value is boolean => typeof value === "boolean"
+const refusal = (value: unknown): value is string => typeof value === "string" && /^[a-z][a-z0-9_-]{0,39}$/.test(value)
 
 const allowed = {
   signed_up: {},
@@ -16,7 +17,7 @@ const allowed = {
   aira_limit_reached: {},
   credits_waitlist_joined: {},
   mcp_connected: { client: text },
-  mcp_tool_called: { tool: text, ok: boolean, client: text },
+  mcp_tool_called: { tool: text, ok: boolean, client: text, refusal },
   feedback_sent: { from: (value: unknown) => value === "person" || value === "agent" },
 } satisfies Record<string, Record<string, (value: unknown) => boolean>>
 
@@ -52,6 +53,11 @@ type Signals = Track & { readonly drain: () => Promise<void>; readonly crash: Re
 const noSignals: Signals = Object.assign(() => undefined, { drain: async () => {}, crash: () => undefined })
 const sendBound = 2_000
 const apiDistinctId = "airdesign-api"
+
+export function refusalOf(ok: boolean, code: string | undefined): string {
+  if (ok) return "none"
+  return refusal(code) ? code : "other"
+}
 
 export function accountId(secret: string, account: string): string {
   return createHmac("sha256", secret).update(account).digest("hex")
