@@ -1,12 +1,12 @@
 import { randomBytes } from "node:crypto"
 
-import { airaTools, countryHeader, screenshotTokenCeiling } from "@airdesign/catalog"
+import { airaBodyCap, airaScreenshotCap, airaTools, countryHeader, screenshotTokenCeiling } from "@airdesign/catalog"
 import { bytesOf } from "@airdesign/doom"
 import { Client } from "pg"
 import { afterAll, beforeAll, expect, it } from "vitest"
 
-import { limits } from "@airdesign/doom"
-import { airaMaxTokens, airaSystem, airaTurnCap } from "./aira/aira.js"
+import { openLedger, usage } from "@airdesign/usage"
+import { airaMaxTokens, airaSystem } from "./aira/aira.js"
 import { Replay } from "./testing/aira-replay.js"
 import { ask, postgresInfo, serve, signInByCode } from "./testing/harness.js"
 import { DeckListen, openPool, type Mail, type Sql } from "./index.js"
@@ -24,7 +24,7 @@ const screenshotted = {
   type: "tool_result",
   tool_use_id: read.id,
   content: [
-    { type: "text", text: "Slide 1 (256) at revision 4:" },
+    { type: "text", text: `Slide 1 (256) at revision 4: ${"y".repeat(1_200_000)}` },
     { type: "image", source: { type: "base64", media_type: "image/jpeg", data } },
   ],
 }
@@ -79,14 +79,29 @@ afterAll(async () => {
   await close()
 })
 
-it("keeps a turn with screenshots inside the body cap every route shares", () => {
-  expect(airaTurnCap).toBeLessThanOrEqual(limits.body)
+it("holds a turn at the word cap with every screenshot inside a fresh week's allowance", () => {
+  const input =
+    bytesOf(airaSystem(deck)) +
+    bytesOf(JSON.stringify(airaTools)) +
+    airaBodyCap +
+    airaScreenshotCap * screenshotTokenCeiling +
+    64
+  const reserve = {
+    id: "turn",
+    input,
+    maxTokens: airaMaxTokens,
+    coldPrefix: 0,
+    search: 0,
+    searchOn: false,
+    usOnly: false,
+  }
+  expect(usage(openLedger(), { command: "reserve", ...reserve }).accepted).toBe(true)
 })
 
 it("sends a read's screenshot to the model, holds a screenshot's token ceiling and not its bytes, and still caps the words", async () => {
   const email = `airascreenshots${randomBytes(6).toString("hex")}@example.com`
   const cookie = await signInByCode(main, mails, email)
-  expect(bytesOf(JSON.stringify({ deck, messages }))).toBeGreaterThan(262_144)
+  expect(bytesOf(JSON.stringify({ deck, messages }))).toBeGreaterThan(airaBodyCap)
   replay.play({ name: "turn.sse" })
   const turn = await ask(main, "POST", "/aira/turn", { deck, messages }, cookie, vietnam)
   expect(turn.status).toBe(200)
@@ -97,7 +112,7 @@ it("sends a read's screenshot to the model, holds a screenshot's token ceiling a
   expect(Number(held.rows[0]?.ceiling)).toBe(input * 2_000 + airaMaxTokens * 10_000)
   const long = [
     ...messages.slice(0, -1),
-    { role: "user", content: [{ ...screenshotted, content: [{ type: "text", text: "x".repeat(270_000) }] }] },
+    { role: "user", content: [{ ...screenshotted, content: [{ type: "text", text: "x".repeat(airaBodyCap) }] }] },
   ]
   const calls = replay.calls.length
   const refused = await ask(main, "POST", "/aira/turn", { deck, messages: long }, cookie, vietnam)

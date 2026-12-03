@@ -433,7 +433,7 @@ describe("POST /aira/turn pins the call and logs no person data", () => {
     expect(JSON.stringify(sent?.call.tools)).not.toMatch(/"\$ref"|"\$defs"/)
     expect(sent?.call).toEqual({
       model: "claude-sonnet-5-5",
-      max_tokens: airaMaxTokens,
+      max_tokens: 32_000,
       system: airaSystem(deck),
       tools: airaTools,
       messages: asked,

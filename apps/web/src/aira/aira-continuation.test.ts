@@ -1,4 +1,4 @@
-import { airaMessageCap, airaRoutes, airaWordBytes, readTurn } from "@airdesign/catalog"
+import { airaBodyCap, airaMessageCap, airaRoutes, airaWordBytes, readTurn } from "@airdesign/catalog"
 import { describe, expect, it, vi } from "vitest"
 import { airaChat, askAira, retryAira } from "./aira-loop"
 import {
@@ -104,7 +104,7 @@ describe("long Aira requests", () => {
     for (const turn of turns) {
       const parsed = readTurn(turn.body)
       expect(parsed.ok).toBe(true)
-      if (parsed.ok) expect(airaWordBytes(parsed.messages, parsed.runContext)).toBeLessThanOrEqual(262_144)
+      if (parsed.ok) expect(airaWordBytes(parsed.messages, parsed.runContext)).toBeLessThanOrEqual(airaBodyCap)
     }
     const last = link.turnsSent().at(-1)
     expect(last?.[0]).toMatchObject({ role: "user", content: expect.stringContaining(request) })
@@ -173,7 +173,7 @@ describe("long Aira requests", () => {
     const large = call("large", read, { deck })
     const link = scripted(
       [{ lines: [ended([large, editCall])] }, { lines: [ended([{ type: "text", text: "Done" }])] }],
-      [{ text: "x".repeat(262_144) }, edited],
+      [{ text: "x".repeat(airaBodyCap) }, edited],
     )
     await asking(airaChat(deck), "Retitle", link)
     expect(link.turnsSent()[1]?.at(-1)).toEqual({
