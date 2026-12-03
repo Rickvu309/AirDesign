@@ -5,9 +5,11 @@ import { childrenOf, deckOf, propOf } from "./doom-walk.js"
 import { type Grown, type TreeNode, doomFromTree } from "./doom-tree.js"
 import type { Write } from "./doom.js"
 import type { Bound } from "./props.js"
+import type { NodeId } from "./ids.js"
 import { deckOf as deckLookOf } from "./deck-of.js"
 import { sameValue } from "./changing-writes.js"
 import { compileRebuild } from "./intent-rebuild.js"
+import { refitBox } from "./refit-box.js"
 
 export function compileCopy(draft: Draft, intent: Extract<Intent, { op: "copy" }>): void {
   for (const id of intent.targets) {
@@ -73,6 +75,27 @@ export function compileVariables(draft: Draft, intent: Extract<Intent, { op: "va
     ...(next === undefined ? {} : { theme: next }),
   })
   const look = { theme: next ?? before.theme, size: size ?? before.size }
-  if (!sameValue(before.theme, look.theme) || !sameValue(before.size, look.size))
-    for (const rebuild of draft.placement.restyle?.(draft.doom, look) ?? []) compileRebuild(draft, rebuild)
+  const resized = !sameValue(before.size, look.size)
+  if (!resized && sameValue(before.theme, look.theme)) return
+  const rebuilt = new Set<NodeId>()
+  for (const rebuild of draft.placement.restyle?.(draft.doom, look) ?? []) {
+    compileRebuild(draft, rebuild)
+    rebuilt.add(rebuild.target)
+  }
+  if (!resized) return
+  const variables = draft.placement.variables(look.theme, look.size)
+  for (const row of childrenOf(draft.doom, deck.id)) {
+    for (const slide of childrenOf(draft.doom, row.id)) {
+      for (const layer of childrenOf(draft.doom, slide.id)) {
+        if ((layer.type !== "shape" && layer.type !== "frame") || rebuilt.has(layer.id) || layer.box === undefined)
+          continue
+        const fitted = refitBox(layer, variables, before.size, look.size)
+        if (fitted === undefined) continue
+        const box = { ...layer.box }
+        for (const side of ["x", "y", "w", "h"] as const)
+          if (layer.bound?.[`box.${side}`] === undefined) box[side] = fitted[side]
+        if (!sameValue(box, layer.box)) put(draft, layer.id, { box })
+      }
+    }
+  }
 }

@@ -2,6 +2,7 @@ import { createHash } from "node:crypto"
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs"
 import path from "node:path"
 
+import { assertJudgeVendor } from "./judge-models.mjs"
 import { pixelDeltas, summarizeDeltas } from "./judge-pixels.mjs"
 import { imageOf, requested, sheetName, variantSuffix } from "./judge-sheet.mjs"
 
@@ -120,25 +121,6 @@ function retirementsOf({ verdictsDir, sheets, writes, retireSettled, date }) {
     const { filed: after, log } = retireSettled(sheet, filed, date)
     return { before: filed, after, log }
   })
-}
-
-const judgeModels = new Map([
-  ["claude-opus-5-5", { vendor: "anthropic" }],
-  ["claude-sonnet-5-5", { vendor: "anthropic" }],
-  ["gemini-4-hydrogen-high", { vendor: "google" }],
-  ["gemini-4-neon-xhigh", { vendor: "google" }],
-  ["gpt-6.2-sol", { vendor: "openai" }],
-  ["hy4-flash-free", { vendor: "tencent" }],
-  ["claude-sonnet", { vendor: "anthropic", legacy: "Version unknown." }],
-  ["gemini-4-hydrogen", { vendor: "google", legacy: "Variant unknown." }],
-])
-
-export function assertJudgeVendor({ model, vendor }, { recording = false } = {}) {
-  const known = judgeModels.get(model)
-  if (known === undefined) throw new Error(`Unknown judge model "${model}".`)
-  if (vendor !== known.vendor) throw new Error(`"${model}" requires "${known.vendor}", got "${vendor}".`)
-  if (recording && known.legacy !== undefined)
-    throw new Error(`Legacy judge "${model}". ${known.legacy} Use the exact model id.`)
 }
 
 export function recordAnswers({
@@ -427,17 +409,18 @@ export function renameModel({ verdictsDir, block, from, to, reason, date = new D
   if (!from?.trim() || !to?.trim() || from === to) throw new Error("Give --from and --to, two different model ids.")
   if (!reason?.trim()) throw new Error("Give --reason for the new model id.")
   const folder = path.join(verdictsDir, block)
-  const files = existsSync(folder)
-    ? readdirSync(folder).filter(
-        (file) => file.startsWith(slug(from)) && readJson(path.join(folder, file)).judge.model === from,
-      )
-    : []
-  if (files.length === 0) throw new Error(`${block} has no verdict from ${from}.`)
-  const moves = files.map((file) => ({ file, target: `${slug(to)}${file.slice(slug(from).length)}` }))
-  for (const { target } of moves)
-    if (existsSync(path.join(folder, target))) throw new Error(`${block}/${target} already holds a verdict.`)
-  for (const { file, target } of moves) {
+  const prefix = slug(from)
+  const moves = (existsSync(folder) ? readdirSync(folder) : []).flatMap((file) => {
+    if (!file.startsWith(prefix)) return []
     const verdict = readJson(path.join(folder, file))
+    if (verdict.judge.model !== from) return []
+    assertJudgeVendor({ model: to, vendor: verdict.judge.vendor }, { recording: true })
+    const target = `${slug(to)}${file.slice(prefix.length)}`
+    if (existsSync(path.join(folder, target))) throw new Error(`${block}/${target} already holds a verdict.`)
+    return [{ file, target, verdict }]
+  })
+  if (moves.length === 0) throw new Error(`${block} has no verdict from ${from}.`)
+  for (const { file, target, verdict } of moves) {
     const { definition, checklist, images } = verdict
     replaceJson(path.join(folder, target), {
       ...verdict,
