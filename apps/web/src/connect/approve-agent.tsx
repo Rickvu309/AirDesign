@@ -2,7 +2,7 @@ import { useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { AgentPair, type ConsentAgent } from "@/connect/agent-pair"
-import { connectPermissions, signedInAccount } from "@/copy/connect-copy"
+import { connectLoading, connectPermissions, signedInAccount } from "@/copy/connect-copy"
 
 export function ApproveAgent({
   agent,
@@ -12,6 +12,7 @@ export function ApproveAgent({
   footer,
   screenTitle,
   account = signedInAccount,
+  space,
   onDeny,
   onAllow,
   onSwitch,
@@ -24,6 +25,7 @@ export function ApproveAgent({
   footer: string
   screenTitle: string
   account?: { initials: string; name?: string; email: string } | null
+  space?: { title: string; footer: string }
   onDeny?: () => void
   onAllow?: () => void
   onSwitch?: () => void
@@ -38,17 +40,22 @@ export function ApproveAgent({
       <section className="flex w-full max-w-90 flex-col items-center gap-6">
         <AgentPair agent={agent} />
         <header className="flex w-full flex-col items-center gap-1.5 text-center">
-          <h1 className="flex min-h-7 w-full items-center justify-center text-balance [overflow-wrap:anywhere] text-[length:var(--type-title)] font-semibold tracking-dialog-title text-foreground [text-box:trim-both_cap_alphabetic]">
-            {title}
+          <h1 className="grid min-h-7 w-full items-start py-px text-balance [overflow-wrap:anywhere] text-[length:var(--type-title)] font-semibold tracking-dialog-title text-foreground [&>span]:[grid-area:1/1] [&>span]:[text-box:trim-both_cap_alphabetic]">
+            {space && (
+              <span className="invisible before:content-[attr(data-copy)]" aria-hidden="true" data-copy={space.title} />
+            )}
+            <span>{title}</span>
           </h1>
           <p className="flex min-h-[var(--space-16)] items-center justify-center text-balance [overflow-wrap:anywhere] text-[length:var(--type-dense)] text-quiet [text-box:trim-both_cap_alphabetic]">
             {subtitle}
           </p>
         </header>
         {account === null ? (
-          <div className="flex min-h-14.25 w-full items-center gap-3 px-3" aria-hidden="true">
-            <Skeleton className="size-8" />
-            <Skeleton className="h-4 w-32" />
+          <div className="flex min-h-14.25 w-full items-center gap-3 px-3">
+            <Skeleton className="size-8 shrink-0" aria-hidden="true" />
+            <p role="status" className="text-[length:var(--type-dense)] leading-ui-tight text-quiet">
+              {connectLoading}
+            </p>
           </div>
         ) : (
           <div className="flex min-h-14.25 w-full items-center gap-3 rounded-xl px-3">
@@ -74,11 +81,8 @@ export function ApproveAgent({
           </div>
         )}
         <div className="flex w-full flex-col gap-2.5">
-          <p
-            role={account === null ? "status" : undefined}
-            className="ps-1 [overflow-wrap:anywhere] text-[length:var(--type-caption)] leading-4 font-medium text-muted-foreground"
-          >
-            {account === null ? "Loading connection request…" : ability}
+          <p className="ps-1 text-[length:var(--type-caption)] leading-4 font-medium text-muted-foreground">
+            {ability}
           </p>
           <ul className="flex flex-col gap-2.5">
             {connectPermissions.map((permission) => (
@@ -130,8 +134,11 @@ export function ApproveAgent({
             </Button>
           </div>
         )}
-        <p className="min-h-[1lh] w-full text-center text-[length:var(--type-caption)] leading-[var(--leading-body)] text-quiet">
-          {footer}
+        <p className="grid min-h-[1lh] w-full text-center [overflow-wrap:anywhere] text-[length:var(--type-caption)] leading-[var(--leading-body)] text-quiet [&>span]:[grid-area:1/1]">
+          {space && (
+            <span className="invisible before:content-[attr(data-copy)]" aria-hidden="true" data-copy={space.footer} />
+          )}
+          <span>{footer}</span>
         </p>
       </section>
     </main>

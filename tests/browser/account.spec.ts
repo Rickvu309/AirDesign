@@ -1,3 +1,4 @@
+import { heldReply } from "./held-reply"
 import { expect, type Page } from "@playwright/test"
 import { test } from "./deck-test"
 import { settingsCopy } from "../../apps/web/src/copy/settings-copy"
@@ -259,3 +260,82 @@ for (const width of [390, 1440]) {
     expect(await remove.boundingBox()).toEqual(before)
   })
 }
+
+test("Account stays in place when the profile fails and can be loaded again", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await mockApp(page)
+  const profile = heldReply()
+  await page.route(
+    "**/account/profile",
+    async (route) => {
+      await profile.promise
+      await route.fulfill({ status: 503 })
+    },
+    { times: 1 },
+  )
+  await page.goto("/settings/account")
+  await page.evaluate(() => document.fonts.ready)
+  const content = page.locator("[data-settings-content]")
+  const heading = content.getByRole("heading", { name: settingsCopy.account, exact: true })
+  await heading.scrollIntoViewIfNeeded()
+  const initial = await heading.boundingBox()
+  expect(initial).not.toBeNull()
+  profile.release()
+  const error = content.getByRole("alert").filter({ hasText: accountCopy.failed })
+  await expect(error).toBeVisible()
+  expect(await heading.boundingBox()).toEqual(initial)
+  await content.getByRole("button", { name: productCopy.payTryAgain }).click()
+  await expect(content.getByText("person@example.com")).toBeVisible()
+})
+
+test("A slide size save error leaves Delete account in place at 320px", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 })
+  await mockApp(page)
+  const { accountRoutes } = await import("../../packages/catalog/src/index.ts")
+  const saved = heldReply()
+  await page.route(`**${accountRoutes.format.path}`, async (route) => {
+    await saved.promise
+    await route.fulfill({ status: 503 })
+  })
+  await page.goto("/settings/account")
+  await page.evaluate(() => document.fonts.ready)
+  const content = page.locator("[data-settings-content]")
+  const remove = content.getByRole("button", { name: settingsCopy.deleteAccount, exact: true })
+  const size = content.getByRole("button", { name: settingsCopy.slideFormats.standard, exact: true })
+  await size.click()
+  const initial = await remove.boundingBox()
+  expect(initial).not.toBeNull()
+  saved.release()
+  await expect(content.getByRole("alert").filter({ hasText: settingsCopy.slideSizeFailed })).toBeVisible()
+  expect(await remove.boundingBox()).toEqual(initial)
+})
+
+test("The full account email wraps without moving the account actions at 390px", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  const email = "north-america-quarterly-planning-review@example.com"
+  await mockApp(page, email)
+  const profile = heldReply()
+  await page.route("**/account/profile", async (route) => {
+    await profile.promise
+    await route.fallback()
+  })
+  await page.goto("/settings/account")
+  await page.evaluate(() => document.fonts.ready)
+  const content = page.locator("[data-settings-content]")
+  const signOut = content.getByRole("button", { name: settingsCopy.signOut, exact: true })
+  const remove = content.getByRole("button", { name: settingsCopy.deleteAccount, exact: true })
+  const initial = [await signOut.boundingBox(), await remove.boundingBox()]
+  expect(initial.every(Boolean)).toBe(true)
+  profile.release()
+  const address = content.getByText(email, { exact: true })
+  await expect(address).toBeVisible()
+  const lines = await address.evaluate((element) => {
+    const range = document.createRange()
+    range.selectNodeContents(element)
+    const bounds = element.getBoundingClientRect()
+    return Array.from(range.getClientRects(), (line) => line.left >= bounds.left && line.right <= bounds.right)
+  })
+  expect(lines.length).toBeGreaterThan(1)
+  expect(lines.every(Boolean)).toBe(true)
+  expect([await signOut.boundingBox(), await remove.boundingBox()]).toEqual(initial)
+})

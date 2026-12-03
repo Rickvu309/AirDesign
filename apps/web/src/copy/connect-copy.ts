@@ -5,6 +5,8 @@ export const signedInAccount = {
 } as const
 
 export const connectPermissions = ["Read and edit all your decks"] as const
+export const connectAbility = "This agent will be able to"
+export const connectLoading = "Loading connection request…"
 
 export const claudeConnect = {
   title: "Claude wants to use AirDesign",
@@ -54,7 +56,7 @@ export const unavailableConnect = {
 export function otherConnect(host: string) {
   return {
     title: `${host} wants to use AirDesign`,
-    ability: `${host} will be able to`,
+    ability: connectAbility,
     footer: `Returns you to ${host}. Disconnect anytime in Settings.`,
   }
 }
