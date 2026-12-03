@@ -7,8 +7,220 @@
     "model": "claude-sonnet-5-5"
   },
   "date": "2026-12-03",
-  "images": {},
-  "answers": {},
+  "images": {
+    "clinical": "sha256:900c3463308c75eb508aba68eb412d5abcd1d3bf337ad4171d2ae992c34ff288",
+    "consulting": "sha256:b8879026e8bf4c04bda39478c0ea09b6b91bdc26032c5df7f1fd1d58eaa144c4",
+    "editorial": "sha256:e6960a1cc011460f7414561155d03514de8438b037603d130ad73d87c42b4d91",
+    "midnight": "sha256:3100ab85ab81fed87cd7481a107502c1a9140c1d758cf3b740c2d71e72bfb0f0",
+    "neutral": "sha256:5aaab4ffbae70ec67c232cc5d0a72e6571ef52195eecb539e785164117ccc09d",
+    "technical": "sha256:bd5c3ece8801d72d2f5ef9c9c004df85dc9366c1bd637ef48c7a206711928745"
+  },
+  "answers": {
+    "clinical": {
+      "picture-caption-evidence": {
+        "answer": "yes",
+        "evidence": "Under the header 'The CMA CGM Tosca at dusk' the photo shows a dark container ship with 'CMA CGM' on its hull beneath floodlit yellow cranes at a pink dusk sky, exactly what header and caption name."
+      },
+      "picture-caption-sentence": {
+        "answer": "yes",
+        "evidence": "Caption reads 'The CMA CGM Tosca loads under floodlit cranes at dusk in the Port of Rotterdam, 29 January 2006. Photo: Alf van Beem, Wikimedia Commons, CC0.' It is a full sentence with a verb and a final full stop, describing the scene shown."
+      },
+      "picture-caption-outside": {
+        "answer": "yes",
+        "evidence": "The three caption lines sit in white space below the photo's bottom edge (photo ends near y=830, text starts near y=850); no text overlaps the water or ship."
+      },
+      "picture-caption-sharp": {
+        "answer": "yes",
+        "evidence": "The photo is drawn at about 830 px wide; hull lettering, crane lattice and window lights are readable with no blocky pixels or heavy blur, only the mild softness of a JPEG."
+      },
+      "picture-caption-credit": {
+        "answer": "yes",
+        "evidence": "The photo shows a ship, not a person, but the caption still gives the credit: 'Photo: Alf van Beem, Wikimedia Commons, CC0.'"
+      },
+      "picture-caption-short": {
+        "answer": "yes",
+        "evidence": "The caption wraps to exactly three lines, ending with 'Commons, CC0.' on the third, so it is within the limit."
+      },
+      "picture-caption-no-text-image": {
+        "answer": "yes",
+        "evidence": "Header and caption are crisp vector-like type in a humanist sans at the slide's own text scale. The only text inside the photo is the ship's 'CMA CGM' hull lettering, which is part of the scene and not something the reader must read."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Header is near-black on a pure white slide and the caption is dark slate-grey on white, roughly 7:1 or better; both are well above 4.5:1."
+      }
+    },
+    "consulting": {
+      "picture-caption-evidence": {
+        "answer": "yes",
+        "evidence": "Beneath the serif header 'The CMA CGM Tosca at dusk' the photo is of the loaded container ship under yellow floodlit cranes with a lit wake on dark blue water, which is the subject the header and caption name; it is not a decorative image."
+      },
+      "picture-caption-sentence": {
+        "answer": "yes",
+        "evidence": "The caption 'The CMA CGM Tosca loads under floodlit cranes at dusk in the Port of Rotterdam, 29 January 2006...' has subject, verb, place and date, and ends with a full stop after 'CC0'."
+      },
+      "picture-caption-outside": {
+        "answer": "yes",
+        "evidence": "The photo ends near y=828 and the grey caption starts below it near y=850 on the white background; the caption is fully outside the picture frame."
+      },
+      "picture-caption-sharp": {
+        "answer": "yes",
+        "evidence": "At roughly 828 px wide the crane trusses and the row of ship lights are cleanly resolved and the water ripples show fine detail, with no visible upscaling blockiness."
+      },
+      "picture-caption-credit": {
+        "answer": "yes",
+        "evidence": "The caption's closing sentence 'Photo: Alf van Beem, Wikimedia Commons, CC0.' names the photographer, the source and the licence for this serif-headed slide's ship photo, so the credit it needs is given."
+      },
+      "picture-caption-short": {
+        "answer": "yes",
+        "evidence": "The caption sets in three lines, breaking after 'in the Port', 'Wikimedia', and ending 'Commons, CC0.'; three is within the limit."
+      },
+      "picture-caption-no-text-image": {
+        "answer": "yes",
+        "evidence": "The serif header and grey caption are live, anti-aliased text drawn at slide scale. The only image-borne letters are the 'CMA CGM' marks on the ship's hull, which are part of the photograph."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy-black serif header on white is well above 4.5:1, and the mid-grey caption on white is still about 6:1 or more."
+      }
+    },
+    "editorial": {
+      "picture-caption-evidence": {
+        "answer": "yes",
+        "evidence": "On the cream slide the header 'The CMA CGM Tosca at dusk' is followed by a photo of that ship with 'CMA CGM' on the hull, loading beneath floodlit cranes at sunset, so the picture is the evidence for the header and caption."
+      },
+      "picture-caption-sentence": {
+        "answer": "yes",
+        "evidence": "'The CMA CGM Tosca loads under floodlit cranes at dusk in the Port of Rotterdam, 29 January 2006. Photo: Alf van Beem, Wikimedia Commons, CC0.' It is a complete sentence ending in a full stop that says what the photo shows."
+      },
+      "picture-caption-outside": {
+        "answer": "yes",
+        "evidence": "The caption lines sit on the cream background below the photo, which ends near y=825 while the first text line is near y=860; nothing is drawn over the water."
+      },
+      "picture-caption-sharp": {
+        "answer": "yes",
+        "evidence": "The photo spans about 828 px with legible cranes, a lit superstructure and fine water ripples. No stair-stepping or smearing suggests it was enlarged beyond its source."
+      },
+      "picture-caption-credit": {
+        "answer": "yes",
+        "evidence": "The picture shows a ship and no person, and the caption still names the photographer and licence: 'Photo: Alf van Beem, Wikimedia Commons, CC0.'"
+      },
+      "picture-caption-short": {
+        "answer": "yes",
+        "evidence": "The caption wraps in the grotesque face to three lines: 'in the', 'Alf van Beem,' and 'Wikimedia Commons, CC0.' That is the maximum allowed."
+      },
+      "picture-caption-no-text-image": {
+        "answer": "yes",
+        "evidence": "The serif header and sans caption are selectable-looking live type on the cream slide. The only letters inside the photo are the ship's own hull lettering, which is part of the scene."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black header on the cream slide is far above 4.5:1. The grey-brown caption on cream is lighter but still around 5.5:1 or more."
+      }
+    },
+    "midnight": {
+      "picture-caption-evidence": {
+        "answer": "yes",
+        "evidence": "On the navy slide, white header 'The CMA CGM Tosca at dusk' sits over a photo of the lit container ship under floodlit cranes, with a pink sunset sky. It matches both header and caption and is not decoration."
+      },
+      "picture-caption-sentence": {
+        "answer": "yes",
+        "evidence": "The light-grey caption 'The CMA CGM Tosca loads under floodlit cranes at dusk in the Port of Rotterdam, 29 January 2006. Photo: Alf van Beem, Wikimedia Commons, CC0.' is a full sentence with end punctuation."
+      },
+      "picture-caption-outside": {
+        "answer": "yes",
+        "evidence": "The caption lies on the dark navy slide below the photo's lower edge near y=825, starting around y=860; it is not placed on the photo itself."
+      },
+      "picture-caption-sharp": {
+        "answer": "yes",
+        "evidence": "At about 828 px wide the cranes' lattice, hull windows and moonlit ripples render cleanly against the dark slide, with no visible pixelation from upscaling."
+      },
+      "picture-caption-credit": {
+        "answer": "yes",
+        "evidence": "The pale grey caption on the navy slide runs its credit across lines two and three, 'Photo: Alf van Beem, Wikimedia Commons, CC0.', which names the photographer, source and licence of the dusk ship photo."
+      },
+      "picture-caption-short": {
+        "answer": "yes",
+        "evidence": "The caption wraps to three lines, 'in the', 'Alf van Beem,' and 'Wikimedia Commons, CC0.', which is within the limit."
+      },
+      "picture-caption-no-text-image": {
+        "answer": "yes",
+        "evidence": "The white header and pale grey caption are live text on the navy background. The only text inside the photo is the 'CMA CGM' lettering on the hull, which is part of the scene."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White header on dark navy is above 15:1. The pale blue-grey caption on navy is dimmer but about 6:1 or better, over 4.5:1."
+      }
+    },
+    "neutral": {
+      "picture-caption-evidence": {
+        "answer": "yes",
+        "evidence": "Under the bold sans header 'The CMA CGM Tosca at dusk' the photo shows that ship loading under floodlit yellow cranes at dusk, with 'CMA CGM' on its hull, so it documents what the header and caption describe."
+      },
+      "picture-caption-sentence": {
+        "answer": "yes",
+        "evidence": "The grey caption beginning 'The CMA CGM Tosca loads under floodlit cranes at dusk in the Port of Rotterdam, 29 January 2006.' is a full sentence, and its credit clause closes with 'CC0.'"
+      },
+      "picture-caption-outside": {
+        "answer": "yes",
+        "evidence": "The photo's bottom edge is near y=830 and the first caption line starts near y=865 on the white slide; the caption is wholly below and outside the picture."
+      },
+      "picture-caption-sharp": {
+        "answer": "yes",
+        "evidence": "The ship's window lights, crane lattice and wake highlights are distinct at the drawn width of about 828 px, with no pixel blocks or heavy blur."
+      },
+      "picture-caption-credit": {
+        "answer": "yes",
+        "evidence": "The photo has no person in it, but the caption includes the credit: 'Photo: Alf van Beem, Wikimedia Commons, CC0.'"
+      },
+      "picture-caption-short": {
+        "answer": "yes",
+        "evidence": "The caption takes three lines, ending with 'Wikimedia Commons, CC0.' on the third; it does not go to a fourth."
+      },
+      "picture-caption-no-text-image": {
+        "answer": "yes",
+        "evidence": "The bold sans header and grey caption are live type at the slide's native resolution. The only picture-borne lettering is the ship's own 'CMA CGM' hull name, which is part of the photograph."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black header on white is far above 4.5:1. The medium-grey caption on white is roughly 5:1 to 6:1, so it passes AA."
+      }
+    },
+    "technical": {
+      "picture-caption-evidence": {
+        "answer": "yes",
+        "evidence": "On the pale blue-white slide the header 'The CMA CGM Tosca at dusk' is followed by a photo of the container ship with 'CMA CGM' on its hull under bright floodlit cranes at sunset, which is what header and caption say."
+      },
+      "picture-caption-sentence": {
+        "answer": "yes",
+        "evidence": "Caption: 'The CMA CGM Tosca loads under floodlit cranes at dusk in the Port of Rotterdam, 29 January 2006. Photo: Alf van Beem, Wikimedia Commons, CC0.' It is a complete sentence with end punctuation that describes the picture."
+      },
+      "picture-caption-outside": {
+        "answer": "yes",
+        "evidence": "The slate-blue caption begins near y=870 on the slide background, below the photo's lower edge at about y=838; it is not drawn over the water or the ship."
+      },
+      "picture-caption-sharp": {
+        "answer": "yes",
+        "evidence": "At about 828 px wide the cranes' trusses, the lit hull windows and the ripples in the moon-path on the water all stay crisp, with no sign of upscaling."
+      },
+      "picture-caption-credit": {
+        "answer": "yes",
+        "evidence": "The picture shows a ship, not a person, yet the caption names the photographer and licence: 'Photo: Alf van Beem, Wikimedia Commons, CC0.'"
+      },
+      "picture-caption-short": {
+        "answer": "yes",
+        "evidence": "The caption breaks into three lines: 'in', 'Photo: Alf van' and 'Beem, Wikimedia Commons, CC0.'; this is the limit and no more."
+      },
+      "picture-caption-no-text-image": {
+        "answer": "yes",
+        "evidence": "The header and caption are live text in a geometric grotesque with some looseness, sized for the slide. Only the ship's 'CMA CGM' hull marks are lettering inside the photo, as part of the scene."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy header on a near-white blue slide is above 12:1, and the slate-blue caption on the same pale background is about 7:1, so both pass 4.5:1."
+      }
+    }
+  },
   "history": [
     {
       "definition": "sha256:2f07c8b9b5a162414172ab44452811c975a5c0c18539616ece77a6c26070869d",
