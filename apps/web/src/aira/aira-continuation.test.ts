@@ -33,21 +33,29 @@ describe("long Aira requests", () => {
     expect(done.exchanges[0]?.end).toBe("done")
   })
 
-  it("ends a third consecutive cut as cut off, even when the tool input cap leaves no reply blocks", async () => {
+  it("ends as cut off after a continued cut adds nothing, even when the tool input cap leaves no reply blocks", async () => {
     const cut = { lines: [{ ...ended([]), stop: "max_tokens" }] }
-    const link = scripted([cut, cut, cut, { lines: [ended([{ type: "text", text: "Done" }])] }], [])
+    const link = scripted([cut, cut, { lines: [ended([{ type: "text", text: "Done" }])] }], [])
     const { done, shown } = await asking(airaChat(deck), "Retitle", link)
     expect(done.exchanges[0]?.end).toBe("cut-off")
     expect(shown.map((chat) => chat.exchanges[0]?.end)).not.toContain("done")
-    expect(link.turnsSent()).toHaveLength(3)
+    expect(link.turnsSent()).toHaveLength(2)
     for (const messages of link.turnsSent()) expect(readTurn({ deck, messages }).ok).toBe(true)
     const retried = await retryAira(done, { fetch: link.send, signal: new AbortController().signal, show: () => {} })
     expect(retried.exchanges[0]?.end).toBe("done")
-    expect(link.turnsSent()[3]?.at(-1)).toMatchObject({ role: "user", content: expect.stringMatching(/continue/iu) })
+    expect(link.turnsSent()[2]?.at(-1)).toMatchObject({ role: "user", content: expect.stringMatching(/continue/iu) })
     expect(link.toolsSent()).toEqual([])
   })
 
-  it("starts a new continuation budget after a complete tool turn", async () => {
+  it("keeps continuing a cut reply while each cut adds to the answer", async () => {
+    const cut = { lines: [{ ...ended([{ type: "text", text: "Still working" }]), stop: "max_tokens" }] }
+    const link = scripted([cut, cut, cut, cut, cut, { lines: [ended([{ type: "text", text: "Done" }])] }], [])
+    const { done } = await asking(airaChat(deck), "Write the presenter notes", link)
+    expect(done.exchanges[0]?.end).toBe("done")
+    expect(link.turnsSent()).toHaveLength(6)
+  })
+
+  it("continues cut replies on both sides of a complete tool turn", async () => {
     const cut = { lines: [{ ...ended([{ type: "text", text: "Still working" }]), stop: "max_tokens" }] }
     const link = scripted(
       [cut, cut, { lines: [ended([editCall])] }, cut, cut, { lines: [ended([{ type: "text", text: "Done" }])] }],
@@ -84,7 +92,7 @@ describe("long Aira requests", () => {
       [
         { lines: [ended([plan])] },
         ...calls.map((each) => ({ lines: [ended([each])] })),
-        ...Array.from({ length: 3 }, () => ({ lines: [ended([{ type: "text", text: "Done" }])] })),
+        ...Array.from({ length: 2 }, () => ({ lines: [ended([{ type: "text", text: "Done" }])] })),
       ],
       calls.map(() => ({ text: result })),
     )
@@ -109,7 +117,7 @@ describe("long Aira requests", () => {
       outline: expect.stringContaining("The results use consistent units"),
       progress: expect.stringContaining("Unlisted rows are planned"),
     })
-    expect(link.turnsSent().at(-3)?.at(-1)).toMatchObject({
+    expect(link.turnsSent().at(-2)?.at(-1)).toMatchObject({
       content: [{ tool_use_id: `call_${String(count - 1)}`, content: result }],
     })
   })

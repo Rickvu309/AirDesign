@@ -209,11 +209,11 @@ test("Aira names five interrupted replies and each card offers a working action"
   await recover("turn-open")
 
   const cut = { name: "cut-tool.sse", fill: { deck: opened.deck } }
-  stack.aira(cut, cut, cut, { name: "turn.sse" })
+  stack.aira(cut, cut, { name: "turn.sse" })
   const from = paths.length
   await ask(page, asked)
   await expect(side.getByText(airaCopy.interrupted["cut-off"].title, { exact: true })).toBeVisible()
-  expect(paths.slice(from).filter((path) => path === airaRoutes.turn.path)).toHaveLength(3)
+  expect(paths.slice(from).filter((path) => path === airaRoutes.turn.path)).toHaveLength(2)
   await expect(side.locator("[data-tool-state]")).toHaveCount(0)
   await recover("cut-off", airaCopy.continueReply)
   expect(paths).not.toContain(stack.mcp)

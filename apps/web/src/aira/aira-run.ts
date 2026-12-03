@@ -22,17 +22,16 @@ export type PlanEvent =
   | { readonly type: "plan-result"; readonly answer: ToolAnswer; readonly run?: Run }
 
 const executeTool = projectTools(catalog).find((tool) => tool.op === "execute")?.name ?? ""
-const continuationLimit = 2
 const rowLimit = 40
 
-export function checkedCount(run: Run): number {
-  return run.rows.filter((row) => row.state === "done").length
+export function checkedCount(run: Run | undefined): number {
+  return run?.rows.filter((row) => row.state === "done").length ?? 0
 }
 
-export function runEndGate(run: Run, continuations: number) {
+export function runEndGate(run: Run, stalled: boolean) {
   const keys = run.rows.filter(unfinished).map(({ key }) => key)
   if (keys.length === 0) return { kind: "complete" } as const
-  if (continuations < continuationLimit) {
+  if (!stalled) {
     const text =
       keys.length === 1
         ? `Row ${keys[0]} is not checked. Check it, or leave it with a reason.`

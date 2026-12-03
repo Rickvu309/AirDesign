@@ -123,7 +123,6 @@ describe("slides Aira changes without a plan", () => {
 
     const exchange = done.exchanges[0]
     expect(exchange?.end).toBe("done")
-    expect(exchange?.continuations).toBe(2)
     expect(exchange?.steps).toContainEqual({ kind: "review", state: "done", fixes: 0 })
     expect(exchange?.run?.rows.map(({ state }) => state)).toEqual([
       ...Array.from({ length: 9 }, () => "done"),

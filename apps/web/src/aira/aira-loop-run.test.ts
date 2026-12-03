@@ -13,7 +13,7 @@ const slide = "s:256"
 const plan = (id: string, input: Record<string, unknown>) => ({ lines: [ended([call(id, "airdesign_plan", input)])] })
 const check = (id: string, key = "s1") => plan(id, { check: key, slide })
 const finished = { lines: [ended([{ type: "text", text: "Done" }])] }
-const earlyFinishes = [finished, finished, finished]
+const earlyFinishes = [finished, finished]
 const jpeg = "/9j/4AAQSkZJRgABAQ=="
 
 function checked(problems: readonly { code: string; note: string }[], slideId = slide) {
@@ -48,17 +48,10 @@ describe("Aira's Run", () => {
     expect(shown.some((chat) => chat.exchanges[0]?.run?.rows[0]?.problems?.includes(problem.note))).toBe(true)
     expect(link.toolsSent()).toEqual([edit, edit])
     expect(done.exchanges[0]?.end).toBe("done")
-    expect(
-      link
-        .turnsSent()
-        .slice(-2)
-        .map((messages) => messages.at(-1)),
-    ).toEqual(
-      Array.from({ length: 2 }, () => ({
-        role: "user",
-        content: "Row s2 is not checked. Check it, or leave it with a reason.",
-      })),
-    )
+    expect(link.turnsSent().at(-1)?.at(-1)).toEqual({
+      role: "user",
+      content: "Row s2 is not checked. Check it, or leave it with a reason.",
+    })
     expect(link.sent.find((sent) => sent.path === "/mcp")?.body).toMatchObject({
       params: {
         arguments: {
@@ -78,6 +71,29 @@ describe("Aira's Run", () => {
         },
       ],
     })
+  })
+
+  it("keeps pushing unchecked rows while each push checks one, and leaves them after a push that checks none", async () => {
+    const link = scripted(
+      [
+        plan("plan", { brief, rows }),
+        finished,
+        check("first", "s1"),
+        finished,
+        plan("second", { check: "s2", slide: "s:300" }),
+        finished,
+        finished,
+      ],
+      [checked([]), checked([], "s:300")],
+    )
+    const { done } = await asking(airaChat(deck), "Build the board update", link)
+    expect(link.turnsSent()).toHaveLength(7)
+    expect(done.exchanges[0]?.run?.rows).toMatchObject([
+      { key: "s1", state: "done" },
+      { key: "s2", state: "done" },
+      { key: "s3", state: "left", reason: "not finished" },
+    ])
+    expect(done.exchanges[0]?.end).toBe("done")
   })
 
   it("keeps progress by row key and refuses to move a done row", async () => {
