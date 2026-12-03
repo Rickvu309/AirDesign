@@ -22,7 +22,18 @@ import type { AiraRequest, AiraTarget } from "@/aira/aira-target"
 import { reviewInstructions, reviewRows, reviewSlides, type CaptureReview } from "@/aira/aira-review"
 export { airaStep } from "@/aira/aira-step"
 
-import { callPlan, changedSlidesRun, reopenReviewedRows, runEndGate, type PlanEvent } from "@/aira/aira-run"
+import {
+  callPlan,
+  changedSlidesRun,
+  editedDoneRows,
+  markCheckedRows,
+  reopenRows,
+  runEndGate,
+  unmarkedDoneRows,
+  type CheckedMarks,
+  type PlanEvent,
+  type SlideMarks,
+} from "@/aira/aira-run"
 import type { Attachment } from "@/aira/aira-attachments"
 import type { AiraChat, AiraEnd, AiraExchange, ToolState } from "@/aira/aira-chat"
 
@@ -42,7 +53,7 @@ export type AiraEvent =
   | { readonly type: "tool"; readonly id: string; readonly name: string }
   | PlanEvent
   | { readonly type: "continue-run" }
-  | { readonly type: "run-left"; readonly run: Run }
+  | { readonly type: "run-left" | "run-reopened"; readonly run: Run }
   | { readonly type: "run-unplanned"; readonly run: Run }
   | { readonly type: "review-start"; readonly slides: number }
   | { readonly type: "review-done"; readonly fixes: number; readonly usage: WeekUsage; readonly run: Run }
@@ -85,7 +96,7 @@ export type AskOptions = {
   readonly opened?: Promise<unknown>
   readonly pendingFonts?: () => readonly string[]
   readonly captureReview?: CaptureReview
-  readonly changedSlides?: (runs: readonly string[], rev: number, signal: AbortSignal) => Promise<readonly string[]>
+  readonly changedSlides?: (runs: readonly string[], rev: number, signal: AbortSignal) => Promise<SlideMarks>
 }
 
 const continuationLimit = 2
@@ -218,6 +229,8 @@ async function converse(
   let landedRev = 0
   let stopped: Promise<unknown> = Promise.resolve()
   let cut: { readonly once: string; readonly id: string } | undefined
+  const checked: CheckedMarks = new WeakMap()
+  const slideMarks = () => options.changedSlides?.(chat.exchanges.at(-1)?.runs ?? [], landedRev, signal)
   for (;;) {
     const run = chat.exchanges.at(-1)?.run
     const context = conversationContext(chat.history, sent, chat.requestAt ?? 0, run)
@@ -256,7 +269,7 @@ async function converse(
       const exchange = chat.exchanges.at(-1)
       let run = exchange?.run
       if (run === undefined && exchange !== undefined && options.changedSlides !== undefined) {
-        const slides = await options.changedSlides(exchange.runs, landedRev, signal)
+        const slides = [...(await options.changedSlides(exchange.runs, landedRev, signal)).keys()]
         run = await changedSlidesRun({ asked: exchange.asked, slides, deck: chat.deck, send, rpc, signal })
         rpc += slides.length
         if (signal.aborted) {
@@ -299,8 +312,8 @@ async function converse(
           }
           const { findings, usage } = reviewed
           const fixes = [...findings.values()].reduce((sum, faults) => sum + faults.length, 0)
-          const checked = fixes === 0 ? run : reopenReviewedRows(run, new Set(findings.keys()))
-          update({ type: "review-done", fixes, usage, run: checked })
+          const reviewedRun = fixes === 0 ? run : reopenRows(run, new Set(findings.keys()))
+          update({ type: "review-done", fixes, usage, run: reviewedRun })
           if (fixes > 0) {
             sent = userMessage([], { text: reviewInstructions(findings) })
             continue
@@ -347,9 +360,12 @@ async function converse(
           signal,
           update,
         })
-        rpc += 1
+        rpc += 2
         continue
       }
+      const unmarked = unmarkedDoneRows(chat.exchanges.at(-1)?.run, checked)
+      const baseline = unmarked.length === 0 ? undefined : await slideMarks()
+      if (baseline !== undefined) markCheckedRows(unmarked, checked, baseline)
       options.onToolStart?.(call)
       const called = await callTool(send, rpc, call, signal, `${ask}-${String(rpc)}`, options.pendingFonts)
       rpc += 1
@@ -367,6 +383,11 @@ async function converse(
         fontIssue: called.fontIssue,
         bakedLayouts: called.bakedLayouts,
       })
+      const current = chat.exchanges.at(-1)?.run
+      if (called.landed?.deck !== chat.deck || current?.rows.some((row) => checked.has(row)) !== true) continue
+      const marks = await slideMarks()
+      const edited = marks === undefined ? new Set<string>() : editedDoneRows(current, checked, marks)
+      if (edited.size > 0) update({ type: "run-reopened", run: reopenRows(current, edited) })
     }
     if (signal.aborted) {
       update({ type: "end", end: "stopped" })

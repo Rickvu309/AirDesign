@@ -14,6 +14,9 @@ import { sendTool, type ToolOutcome } from "@/aira/aira-wire"
 import { fieldsOf } from "@/lib/fields-of"
 import { airaCopy } from "@/copy/aira-copy"
 
+export type SlideMarks = ReadonlyMap<string, string>
+export type CheckedMarks = WeakMap<RunRow, string | undefined>
+
 export type PlanEvent =
   | { readonly type: "plan-checking"; readonly run: Run; readonly key: string }
   | { readonly type: "plan-result"; readonly answer: ToolAnswer; readonly run?: Run }
@@ -85,11 +88,26 @@ export async function changedSlidesRun({
   return rows.length < 2 ? undefined : { brief: unplannedBrief(asked), rows }
 }
 
-export function reopenReviewedRows(run: Run, keys: ReadonlySet<string>): Run {
+export function reopenRows(run: Run, keys: ReadonlySet<string>): Run {
   return {
     ...run,
     rows: run.rows.map((row) => (keys.has(row.key) ? { ...row, state: "checking", looked: false } : row)),
   }
+}
+
+export function unmarkedDoneRows(run: Run | undefined, checked: CheckedMarks): readonly RunRow[] {
+  return run?.rows.filter((row) => row.state === "done" && !checked.has(row)) ?? []
+}
+
+export function markCheckedRows(rows: readonly RunRow[], checked: CheckedMarks, marks: SlideMarks): void {
+  for (const row of rows) checked.set(row, marks.get(row.slide ?? ""))
+}
+
+export function editedDoneRows(run: Run, checked: CheckedMarks, marks: SlideMarks): ReadonlySet<string> {
+  const edited = run.rows.filter(
+    (row) => row.state === "done" && checked.has(row) && checked.get(row) !== marks.get(row.slide ?? ""),
+  )
+  return new Set(edited.map(({ key }) => key))
 }
 
 export function unfinished(row: RunRow): boolean {
@@ -218,6 +236,11 @@ export async function callPlan({
 }): Promise<void> {
   const input = readAiraPlan(call.input)
   const refuse = (message: string) => update({ type: "plan-result", answer: toolAnswer(call.id, message, false) })
+  const slideGone = async (slide: string) => {
+    const read = { deck, script: runCheckScript(slide, false) }
+    const outcome = await sendTool(send, rpc, executeTool, read, signal).catch(() => undefined)
+    return outcome?.ok === false && outcome.fields?.refusal === "dead"
+  }
   if (input === undefined)
     return refuse(
       "Send one form: {brief, rows}, {check, slide}, or {leave, reason}. Use 1 to 40 rows with unique keys.",
@@ -242,14 +265,18 @@ export async function callPlan({
     })
     return
   }
-  if (row.slide !== undefined && row.slide !== input.slide)
-    return refuse("Check this row against its original slide ID.")
   if (previous.rows.some((each) => each.key !== row.key && each.slide === input.slide))
     return refuse("Use a different slide. This slide already belongs to another row.")
+  if (row.slide !== undefined && row.slide !== input.slide && !(await slideGone(row.slide)))
+    return refuse("Check this row against its original slide ID. It is still on the deck.")
   update({ type: "plan-checking", key, run: replaceRunRow(previous, { ...row, state: "checking", looked: false }) })
-  const outcome = await sendTool(send, rpc, executeTool, { deck, script: runCheckScript(input.slide) }, signal).catch(
-    () => undefined,
-  )
+  const outcome = await sendTool(
+    send,
+    rpc + 1,
+    executeTool,
+    { deck, script: runCheckScript(input.slide) },
+    signal,
+  ).catch(() => undefined)
   if (signal.aborted) return refuse("The check stopped. Check the slide again before relying on it.")
   const checked = checkedRunRow({ id: call.id, row, slide: input.slide, outcome, answers })
   update({ type: "plan-result", run: replaceRunRow(previous, checked.row), answer: checked.answer })

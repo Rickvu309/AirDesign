@@ -55,7 +55,7 @@ export function AgentPanel({
           const slide = byId.get(id)?.slide
           if (slide !== undefined) onSlide?.(slide)
         },
-        changed: (runs) => slidesChangedByRuns(view, runs),
+        changed: (runs) => [...slidesChangedByRuns(view, runs).keys()],
       }}
       changedSlides={async (runs, rev, signal) => slidesChangedByRuns(await viewAtRev(deck, rev, signal), runs)}
       {...(start === undefined ? {} : { start })}

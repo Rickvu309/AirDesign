@@ -3,7 +3,7 @@ import type { DoomView } from "@airdesign/live"
 
 const syncWaitMs = 10_000
 
-export function slidesChangedByRuns(view: doom.Doom, runs: readonly string[]): readonly doom.NodeId[] {
+export function slidesChangedByRuns(view: doom.Doom, runs: readonly string[]): ReadonlyMap<doom.NodeId, string> {
   const changed = new Set<doom.NodeId>()
   let appearanceAt = 0
   for (const id of runs) {
@@ -12,10 +12,16 @@ export function slidesChangedByRuns(view: doom.Doom, runs: readonly string[]): r
     for (const slide of run.changedSlides ?? []) changed.add(slide)
     appearanceAt = Math.max(appearanceAt, run.deckAppearanceRev ?? 0)
   }
-  return doom
+  const slides = doom
     .slidesOf(view)
-    .map(({ id }) => id)
-    .filter((slide) => changed.has(slide) || (view.revs.get(slide)?.get("type") ?? Infinity) <= appearanceAt)
+    .filter(({ id }) => changed.has(id) || (view.revs.get(id)?.get("type") ?? Infinity) <= appearanceAt)
+  return new Map(slides.map((slide) => [slide.id, slideMark(view, slide, appearanceAt)]))
+}
+
+function slideMark(view: doom.Doom, slide: doom.Node, appearanceAt: number): string {
+  const nodes = [slide, ...doom.descendantsOf(view, slide.id)]
+  const newest = nodes.reduce((rev, node) => Math.max(rev, node.rev), appearanceAt)
+  return `${String(newest)}:${String(nodes.length)}`
 }
 
 export function viewAtRev(
