@@ -176,7 +176,7 @@ function inputCeiling(
   { system, tools, messages, runContext }: ModelCall,
   review: ReviewScreenshots | undefined,
 ): number {
-  const count = review?.count ?? screenshotsIn(messages).length + Number(runContext?.screenshot !== undefined)
+  const count = review?.count ?? screenshotsIn(messages).length
   const words = review === undefined ? airaInputBytes(messages, runContext) : airaWordBytes(messages) - review.bytes
   return bytesOf(system) + bytesOf(JSON.stringify(tools)) + words + count * screenshotTokenCeiling + framing
 }

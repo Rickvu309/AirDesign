@@ -142,12 +142,6 @@ export function airaStep(chat: AiraChat, event: AiraEvent): AiraChat {
       const run = event.run
       return run === undefined ? next : changeLast(next, (last) => ({ ...last, run }))
     }
-    case "plan-screenshot-omitted": {
-      const answers = chat.answers.map(
-        (answer) => event.answers.find((replaced) => replaced.tool_use_id === answer.tool_use_id) ?? answer,
-      )
-      return changeLast({ ...chat, answers }, (last) => ({ ...last, run: event.run }))
-    }
     case "continue-run":
       return changeLast(chat, (last) => ({ ...last, continuations: (last.continuations ?? 0) + 1 }))
     case "run-left":

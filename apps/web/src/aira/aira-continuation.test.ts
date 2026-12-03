@@ -1,4 +1,4 @@
-import { airaRoutes, airaWordBytes, readTurn } from "@airdesign/catalog"
+import { airaMessageCap, airaRoutes, airaWordBytes, readTurn } from "@airdesign/catalog"
 import { describe, expect, it, vi } from "vitest"
 import { airaChat, askAira, retryAira } from "./aira-loop"
 import {
@@ -74,7 +74,7 @@ describe("long Aira requests", () => {
   it.each([
     { count: 105, result: "A slide read" },
     { count: 30, result: "🟢".repeat(2_500) },
-  ])("keeps the request and recent tool calls after $count calls", async ({ count, result }) => {
+  ])("keeps the request, its plan and recent tool calls after $count calls", async ({ count, result }) => {
     const calls = Array.from({ length: count }, (_, index) => call(`call_${String(index)}`, read, { deck }))
     const plan = call("plan", "airdesign_plan", {
       brief: { audience: "Board", answer: "Show consistent figures", style: "Quiet" },
@@ -100,7 +100,11 @@ describe("long Aira requests", () => {
     }
     const last = link.turnsSent().at(-1)
     expect(last?.[0]).toMatchObject({ role: "user", content: expect.stringContaining(request) })
-    expect(last).toHaveLength(3)
+    expect(last?.length).toBeLessThanOrEqual(airaMessageCap)
+    expect(last?.slice(1, 3)).toMatchObject([
+      { role: "assistant", content: [{ id: "plan" }] },
+      { role: "user", content: [{ tool_use_id: "plan" }] },
+    ])
     expect(turns.at(-1)?.body.runContext).toMatchObject({
       outline: expect.stringContaining("The results use consistent units"),
       progress: expect.stringContaining("Unlisted rows are planned"),

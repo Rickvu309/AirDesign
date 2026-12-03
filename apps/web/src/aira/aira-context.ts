@@ -1,15 +1,14 @@
 import {
+  catalog,
+  projectTools,
   airaAskTool,
   airaBodyCap,
   airaMessageCap,
   airaPlanTool,
   airaWordBytes,
-  readAiraQuestion,
-  screenshotsIn,
   type AiraRunContext,
   type ModelMessage,
   type SourceBlock,
-  type ResultBlock,
   type Run,
   type ToolAnswer,
   airaTargetPrefix,
@@ -17,6 +16,12 @@ import {
 import type { AiraRequest } from "@/aira/aira-target"
 import { cappedScreenshots } from "@/aira/aira-answers"
 import { unfinished } from "@/aira/aira-run"
+
+const referenceTools = new Set(
+  projectTools(catalog)
+    .filter((tool) => tool.readOnlyHint)
+    .map((tool) => tool.name),
+)
 
 type IndexedMessage = { readonly at: number; readonly message: ModelMessage }
 
@@ -73,19 +78,38 @@ function acceptedCall(name: string, reply: ModelMessage, answer: ModelMessage | 
   )
 }
 
-function fitToolResults(messages: IndexedMessage[], bytes: number, cap: number, keepScreenshot = false): number {
+function referenceReads(reply: ModelMessage, answer: ModelMessage | undefined): readonly string[] {
+  if (reply.role !== "assistant" || answer?.role !== "user" || typeof answer.content === "string") return []
+  const results = answer.content
+  return reply.content.flatMap((call) =>
+    call.type === "tool_use" &&
+    referenceTools.has(call.name) &&
+    results.some((result) => result.type === "tool_result" && result.tool_use_id === call.id && !result.is_error)
+      ? [`${call.name} ${JSON.stringify(call.input)}`]
+      : [],
+  )
+}
+
+function newestReads(messages: readonly ModelMessage[], requestAt: number): ReadonlySet<number> {
+  const read = new Set<string>()
+  const newest = new Set<number>()
+  for (let at = messages.length - 2; at > requestAt; at -= 1) {
+    const reply = messages[at]
+    if (reply === undefined) continue
+    const unread = referenceReads(reply, messages[at + 1]).filter((key) => !read.has(key))
+    for (const key of unread) read.add(key)
+    if (unread.length > 0) newest.add(at)
+  }
+  return newest
+}
+
+function fitToolResults(messages: IndexedMessage[], bytes: number, cap: number): number {
   const results = messages.flatMap(({ message }, index) =>
     message.role !== "user" || typeof message.content === "string"
       ? []
       : message.content.flatMap((block, at) => {
           if (block.type !== "tool_result") return []
-          const images =
-            typeof block.content === "string" || !keepScreenshot
-              ? []
-              : block.content.filter((part) => part.type === "image")
-          const content: ToolAnswer["content"] =
-            images.length === 0 ? resultTooLarge : [{ type: "text", text: resultTooLarge }, ...images]
-          const trimmed = { ...block, content }
+          const trimmed = { ...block, content: resultTooLarge }
           const saving = resultBytes(block) - resultBytes(trimmed)
           return saving <= 0 ? [] : [{ index, at, trimmed, saving }]
         }),
@@ -119,13 +143,14 @@ export function turnContext(
   const planAt = messages.findLastIndex(
     (message, at) => at > requestAt && acceptedCall(airaPlanTool.name, message, messages[at + 1]),
   )
+  const reads = newestReads(messages, requestAt)
   for (let at = 1; at < messages.length; at += 2) {
     const reply = messages[at]
     const answer = messages[at + 1]
     if (reply === undefined || answer === undefined) break
     const active = at + 1 === requestAt || (at + 1 > requestAt && hasInstructions(answer))
     const question = at >= requestAt && acceptedCall(airaAskTool.name, reply, answer)
-    if (active || question || at === planAt || at + 1 === history.length) {
+    if (active || question || reads.has(at) || at === planAt || at + 1 === history.length) {
       kept.push({ at, message: reply }, { at: at + 1, message: answer })
     } else {
       older.push({ at, reply, answer })
@@ -149,53 +174,13 @@ export function turnContext(
   }
 }
 
-function personInstructions(message: ModelMessage, reply?: ModelMessage): readonly string[] {
-  if (message.role !== "user") return []
-  if (typeof message.content === "string") return message.content === continueRequest ? [] : [message.content]
-  const calls = reply?.role === "assistant" ? reply.content : []
-  return message.content.flatMap((block) => {
-    if (block.type === "text") return block.text === continueRequest ? [] : [block.text]
-    if (block.type !== "tool_result" || block.is_error || typeof block.content !== "string") return []
-    const call = calls.find(
-      (call) => call.type === "tool_use" && call.name === airaAskTool.name && call.id === block.tool_use_id,
-    )
-    const question = call?.type === "tool_use" ? readAiraQuestion(call.input) : undefined
-    return question === undefined ? [] : [`${question.question}\n${block.content}`]
-  })
-}
-
-function onlyNewestScreenshot(message: ModelMessage): ModelMessage {
-  if (message.role !== "user" || typeof message.content === "string") return message
-  let remaining = screenshotsIn([message]).length
-  if (remaining <= 1) return message
-  return {
-    ...message,
-    content: message.content.map((block) => {
-      if (block.type !== "tool_result" || typeof block.content === "string") return block
-      const content = block.content.filter((part) => part.type !== "image" || --remaining === 0)
-      return { ...block, content: content.length === 0 ? "" : content }
-    }),
-  }
-}
-
 export function runTurnContext(
   history: readonly ModelMessage[],
   sent: ModelMessage,
   requestAt: number,
   run: Run,
-  latest?: Extract<ResultBlock, { type: "image" }>,
 ): { readonly messages: readonly ModelMessage[]; readonly runContext: AiraRunContext } | undefined {
-  const opening = history[requestAt]
-  const sourceOpening =
-    opening?.role === "user" &&
-    typeof opening.content !== "string" &&
-    opening.content.some((block) => block.type === "document" || block.type === "image")
-      ? { role: "user" as const, content: opening.content.filter((block) => block.type !== "tool_result") }
-      : undefined
-  const first = sourceOpening ?? history[0] ?? sent
-  const reply = history.at(-1)
   const current = run.rows.find(unfinished)
-  const recent = onlyNewestScreenshot(sent)
   const outline = run.rows.map(({ key, title, job, evidence, block }) =>
     block !== undefined
       ? [key, title, job, evidence ?? "", block]
@@ -219,31 +204,27 @@ export function runTurnContext(
     .sort((one, two) => Number(two === current) - Number(one === current))
     .slice(0, 5)
     .map(({ key, attempts }) => [key, attempts])
-  const start = Math.max(1, requestAt + Number(sourceOpening !== undefined))
-  const instructions = history
-    .slice(start, -1)
-    .flatMap((message, offset) => personInstructions(message, history[start + offset - 1]))
   const runContext: AiraRunContext = {
     outline: `Run brief: ${JSON.stringify(run.brief)}\nSlide outline [key, title, job, evidence, kit block]: ${JSON.stringify(outline)}`,
     progress: [
       `Run progress [key, state (+ done, ? checking, - left), slide ID, last problems, reason left]. Unlisted rows are planned. ${JSON.stringify(rows)}`,
       ...(current === undefined ? [] : [`Current row: ${JSON.stringify(current.key)}`]),
       ...(failures.length === 0 ? [] : [`Failed attempts [key, count]: ${JSON.stringify(failures)}`]),
-      ...(instructions.length === 0 ? [] : [`Earlier instructions from the person:\n${instructions.join("\n")}`]),
     ].join("\n"),
-    ...(latest === undefined || screenshotsIn([recent]).length > 0 ? {} : { screenshot: latest }),
   }
-  const planSaved =
-    reply?.role === "assistant" &&
-    reply.content.length === 1 &&
-    acceptedCall(airaPlanTool.name, reply, recent) &&
-    personInstructions(recent).length === 0
-  const messages = reply === undefined || planSaved ? [first] : [first, reply, recent]
-  const kept = messages.map((message, at) => ({ at, message }))
-  const bytes = airaWordBytes(messages, runContext)
-  const fitted = bytes <= airaBodyCap ? bytes : fitToolResults(kept, bytes, airaBodyCap, true)
-  if (fitted > airaBodyCap) return undefined
-  return { messages: kept.map(({ message }) => message), runContext }
+  const exchange = requestOnward(history, requestAt)
+  const contextBytes = airaWordBytes([], runContext) - airaWordBytes([])
+  const context = turnContext(exchange, sent, 0, airaBodyCap - contextBytes)
+  return context === undefined ? undefined : { messages: context.messages, runContext }
+}
+
+function requestOnward(history: readonly ModelMessage[], requestAt: number): readonly ModelMessage[] {
+  const request = history[requestAt]
+  if (request === undefined) return []
+  if (request.role !== "user" || typeof request.content === "string") return history.slice(requestAt)
+  const content = request.content.filter((block) => block.type !== "tool_result")
+  const opening = content.length > 0 ? { role: "user" as const, content } : history[0]
+  return opening === undefined ? [] : [opening, ...history.slice(requestAt + 1)]
 }
 
 export function conversationContext(
@@ -251,11 +232,9 @@ export function conversationContext(
   sent: ModelMessage,
   requestAt: number,
   run: Run | undefined,
-  screenshot: AiraRunContext["screenshot"],
 ) {
   const stored = turnContext(history, sent, requestAt)
   if (stored === undefined) return undefined
-  const request =
-    run === undefined ? { messages: stored.messages } : runTurnContext(history, sent, requestAt, run, screenshot)
+  const request = run === undefined ? { messages: stored.messages } : runTurnContext(history, sent, requestAt, run)
   return request === undefined ? undefined : { request, stored }
 }

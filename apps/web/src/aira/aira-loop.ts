@@ -3,7 +3,6 @@ import {
   airaPlanTool,
   airaRoutes,
   readAiraQuestion,
-  screenshotsIn,
   type AiraQuestion,
   type Run,
   type ModelMessage,
@@ -23,7 +22,7 @@ import type { AiraRequest, AiraTarget } from "@/aira/aira-target"
 import { reviewInstructions, reviewRows, reviewSlides, type CaptureReview } from "@/aira/aira-review"
 export { airaStep } from "@/aira/aira-step"
 
-import { callPlan, omittedCheckScreenshots, reopenReviewedRows, runEndGate, type PlanEvent } from "@/aira/aira-run"
+import { callPlan, reopenReviewedRows, runEndGate, type PlanEvent } from "@/aira/aira-run"
 import type { Attachment } from "@/aira/aira-attachments"
 import type { AiraChat, AiraEnd, AiraExchange, ToolState } from "@/aira/aira-chat"
 
@@ -216,10 +215,9 @@ async function converse(
   let continuations = 0
   let stopped: Promise<unknown> = Promise.resolve()
   let cut: { readonly once: string; readonly id: string } | undefined
-  let screenshot: ReturnType<typeof screenshotsIn>[number] | undefined
   for (;;) {
     const run = chat.exchanges.at(-1)?.run
-    const context = conversationContext(chat.history, sent, chat.requestAt ?? 0, run, screenshot)
+    const context = conversationContext(chat.history, sent, chat.requestAt ?? 0, run)
     if (context === undefined) {
       update({ type: "end", end: "malformed" })
       break
@@ -244,7 +242,6 @@ async function converse(
       update({ type: "end", end: turned.end, usage: turned.usage })
       break
     }
-    if (run !== undefined) screenshot = screenshotsIn(context.request.messages).at(-1) ?? screenshot
     const capped = turned.stop === "max_tokens"
     if (!capped) continuations = 0
     const content: readonly ReplyBlock[] =
@@ -370,14 +367,6 @@ async function converse(
     if (more !== undefined) update({ type: "add", ...more })
     const instruction = more ?? (capped ? { text: continueRequest } : undefined)
     sent = userMessage(chat.answers, instruction)
-    const updatedRun = chat.exchanges.at(-1)?.run
-    if (updatedRun !== undefined) {
-      const omitted = omittedCheckScreenshots(updatedRun, calls, sent)
-      if (omitted !== undefined) {
-        update(omitted)
-        sent = userMessage(chat.answers, instruction)
-      }
-    }
   }
   const landed = cut === undefined ? undefined : await stopAsk(send, ask, { deck: chat.deck, once: cut.once })
   if (landed !== undefined && cut !== undefined) update({ type: "landed", run: landed, id: cut.id })

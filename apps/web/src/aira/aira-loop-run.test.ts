@@ -138,7 +138,7 @@ describe("Aira's Run", () => {
     })
   })
 
-  it("keeps an earlier checked row open if its screenshot was replaced in the same turn", async () => {
+  it("sends every screenshot when one turn checks two rows", async () => {
     const secondSlide = "s:257"
     const link = scripted(
       [
@@ -159,15 +159,18 @@ describe("Aira's Run", () => {
     const { done } = await asking(airaChat(deck), "Build the board update", link)
     const sent = link.sent.filter((one) => one.path === airaRoutes.turn.path).at(2)
     const turn = readTurn(sent?.body)
-    expect(turn.ok && screenshotsIn(turn.messages)).toHaveLength(1)
+    expect(turn.ok && screenshotsIn(turn.messages)).toHaveLength(2)
     expect(done.exchanges[0]?.run?.rows).toMatchObject([
-      { key: "s1", state: "checking", looked: false },
+      { key: "s1", state: "done", looked: true },
       { key: "s2", state: "done", looked: true },
       { key: "s3", state: "planned", looked: false },
     ])
     expect(link.turnsSent()[2]?.at(-1)).toMatchObject({
       content: [
-        { tool_use_id: "first", content: expect.stringContaining("Check this slide again") },
+        {
+          tool_use_id: "first",
+          content: [expect.objectContaining({ type: "text" }), expect.objectContaining({ type: "image" })],
+        },
         {
           tool_use_id: "second",
           content: [expect.objectContaining({ type: "text" }), expect.objectContaining({ type: "image" })],
