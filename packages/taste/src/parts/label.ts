@@ -29,6 +29,7 @@ export const label = definePart({
       "regular",
     ),
     align: choice(aligns, "left"),
+    alignV: choice(["top", "center"], "top"),
     side: choice(["none", ...sides], "none"),
     fit: choice(["wrap", "hug"], "wrap"),
     on: choice(["page", "accent"], "page"),
@@ -63,7 +64,7 @@ export const label = definePart({
     backdrop: "{part.label.backdrop}",
   },
   build: (
-    { size, side, fit, on, backdrop, lines, lastWords, treatment, table, weight, figures, detail, ...words },
+    { size, side, fit, on, backdrop, lines, lastWords, treatment, table, weight, figures, detail, alignV, ...words },
     { looks, table: treatments, missing, gap, onAccent, backdrop: page },
   ) => {
     if (size === "byline") return byline(words.name, words.text, detail)
@@ -76,6 +77,7 @@ export const label = definePart({
       return cellText({ ...words, role: table, align: words.align === "right" ? "end" : "start", weight })
     const look = {
       ...looks[size],
+      ...(alignV === "center" ? { alignV } : {}),
       ...(on === "accent" ? { color: onAccent } : {}),
       ...(figures === "tabular" ? { figures } : {}),
       ...(weight === "bold" ? { bold: true } : {}),

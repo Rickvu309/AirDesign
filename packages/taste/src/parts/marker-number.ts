@@ -12,6 +12,7 @@ export const markerNumber = definePart({
     treatment: choice(["badge", "axis", "rank", "letter", "citation"], "badge"),
     letter: choice(["", ..."ABCDEFabcdRL"], ""),
     size: choice(["regular", "large"], "regular"),
+    on: choice(["page", "accent"], "page"),
     emphasis,
   },
   variants: emphases,
@@ -28,11 +29,17 @@ export const markerNumber = definePart({
     fills: { default: "text", emphasised: "accent1", muted: "background2" },
     inks: { default: "background", emphasised: "background", muted: "text2" },
   },
-  build: ({ name, number, letter, size, emphasis, treatment }, { sizes, numbers, radius, fills, inks, plain }) => {
+  build: ({ name, number, letter, size, on, emphasis, treatment }, { sizes, numbers, radius, fills, inks, plain }) => {
     if (treatment !== "badge") {
       const mark = letter || String(number)
       const suffix = treatment === "letter" || treatment === "citation" ? "." : ""
-      return textLayer({ name, text: mark + suffix, emphasis }, plain[treatment])
+      return textLayer(
+        { name, text: mark + suffix, emphasis },
+        {
+          ...plain[treatment],
+          ...(on === "accent" ? { color: { var: "background" } } : {}),
+        },
+      )
     }
     const side = sizes[size]
     const layer = textLayer(

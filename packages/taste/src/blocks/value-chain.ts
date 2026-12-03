@@ -20,6 +20,11 @@ type Stage = Item<"name" | "detail" | "value">
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const gutter = { t: 0, r: "{gap.group}", b: 0, l: 0 } as const
 const inset = { t: "{inset.text}", r: "{inset.text}", b: "{inset.text}", l: "{inset.text}" } as const
+const headerInset = {
+  t: "{part.chevron.inset}",
+  r: "{space.200}",
+  b: "{part.chevron.inset}",
+} as const
 const notMeasured = "Not measured"
 
 const refuse = (field: string, note: string): never => {
@@ -51,6 +56,51 @@ const rowOf = (name: string, children: readonly Child[]): LayoutFrame => ({
   },
   children,
 })
+
+function header(
+  kit: Kit,
+  name: string,
+  key: string,
+  at: number,
+  { lit, height }: { lit: boolean; height: (typeof heights)[keyof typeof heights] },
+): Child[] {
+  const cell = { row: 0, col: at }
+  const on = lit ? "accent" : "page"
+  const padding = {
+    ...headerInset,
+    l: at === 0 ? "{space.300}" : height === "short" ? "{space.500}" : "{space.700}",
+  } as const
+  return [
+    kit.part(
+      "chevron",
+      {
+        name: `Chevron: ${key}`,
+        tail: at === 0 ? "flat" : "notched",
+        tone: "light",
+        height,
+        emphasis: lit ? "emphasised" : "default",
+      },
+      { cell },
+    ),
+    {
+      type: "frame",
+      name: `Stage header: ${key}`,
+      props: {
+        cell,
+        sizing: { w: "fill", h: "fill" },
+        layout: { mode: "row", gap: "{part.chevron.inset}", padding, align: "center-left" },
+      },
+      children: [
+        kit.part("marker-number", { name: `Stage number: ${key}`, number: at + 1, treatment: "axis", on }),
+        kit.part(
+          "label",
+          { name: `Stage: ${key}`, text: name, size: "subheading", alignV: "center", on },
+          { sizing: { w: "fill", h: "fill" } },
+        ),
+      ],
+    },
+  ]
+}
 
 function detail(kit: Kit, { detail: said, value }: Stage, key: string, valued: boolean, marker: ListMarker): Child {
   return {
@@ -152,19 +202,23 @@ export const valueChain = defineBlock({
       },
       children: [
         ...band,
-        rowOf(
-          "Chain",
-          names.map((name, at) =>
-            kit.part("chevron", {
-              name: `Stage: ${keys[at]!}`,
-              text: name,
-              tail: at === 0 ? "flat" : "notched",
-              tone: "light",
-              height: heights[form],
-              emphasis: name === lit ? "emphasised" : "default",
-            }),
+        {
+          type: "frame",
+          name: "Chain",
+          props: {
+            sizing: { w: "fill", h: "hug" },
+            layout: {
+              mode: "grid",
+              columns: names.map(() => ({ fr: 1 })),
+              rows: ["hug"],
+              gap: "{gap.related}",
+              padding: flat,
+            },
+          },
+          children: names.flatMap((name, at) =>
+            header(kit, name, keys[at]!, at, { lit: name === lit, height: heights[form] }),
           ),
-        ),
+        },
         rowOf(
           "Details",
           stages.map((stage, at) => detail(kit, stage, keys[at]!, valued, marker)),
