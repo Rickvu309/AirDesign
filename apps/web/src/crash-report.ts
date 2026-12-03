@@ -1,8 +1,7 @@
 import { crashRoute, crashStackLimit, type CrashReport } from "@airdesign/catalog"
-import type { RootOptions } from "react-dom/client"
 
 type Send = (report: CrashReport) => void
-type CrashOptions = Pick<RootOptions, "onUncaughtError" | "onCaughtError">
+type CrashOptions = Record<"onUncaughtError" | "onCaughtError" | "onRecoverableError", (error: unknown) => void>
 
 const reportsPerLoad = 10
 
@@ -43,5 +42,6 @@ export function watchCrashes(target: Window, send: Send = post): CrashOptions {
       report(error, true)
       console.error(error)
     },
+    onRecoverableError: (error) => target.reportError(error),
   }
 }

@@ -4,10 +4,12 @@ import "./index.css"
 import App from "./App.tsx"
 import { watchCrashes } from "./crash-report"
 import { quietFocusUntilTab } from "./lib/quiet-focus"
+import { startSentry, withSentry } from "./sentry"
 
+startSentry(import.meta.env, navigator)
 quietFocusUntilTab(document.documentElement)
 
-createRoot(document.getElementById("root")!, watchCrashes(window)).render(
+createRoot(document.getElementById("root")!, withSentry(watchCrashes(window))).render(
   <StrictMode>
     <App />
   </StrictMode>,
