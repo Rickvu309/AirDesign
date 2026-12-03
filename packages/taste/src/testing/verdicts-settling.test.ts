@@ -272,3 +272,27 @@ describe("a pair that only Anthropic models settle", () => {
     )
   })
 })
+
+describe("a judge's whole file retired by the recorder", () => {
+  const retiredFile = (judge: keyof typeof judges): Filed => {
+    const full = verdict(judge)
+    return {
+      ...full,
+      verdict: { ...full.verdict, images: {}, answers: {}, history: [{ ...full.verdict, retired: [] }] },
+    }
+  }
+
+  it("counts no answer from that judge and is not stale", () => {
+    const { current, stale, pairs } = auditSheet(sheet, [retiredFile("sonnet")])
+    expect(current).toHaveLength(1)
+    expect(stale).toEqual([])
+    expect(pairs.map(({ counts }) => counts)).toEqual(pairs.map(() => ({ yes: 0, no: 0, "n/a": 0 })))
+  })
+
+  it("leaves the pairs to the two vendors still answering", () => {
+    expect(standing(sheet, [retiredFile("sonnet"), verdict("codex"), verdict("gemini")])).toEqual([])
+    expect(standing(sheet, [retiredFile("sonnet"), verdict("codex")])).toContain(
+      "kpi-unit in neutral needs valid answers from two vendors; it has gpt-6.2-sol.",
+    )
+  })
+})

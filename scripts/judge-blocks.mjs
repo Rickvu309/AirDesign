@@ -4,7 +4,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 
 import { migrateVerdicts } from "./judge-migrate.mjs"
-import { pngHash, readJson, recordAnswers, renameModel, writeJson } from "./judge-record.mjs"
+import { pngHash, readJson, recordAnswers, renameModel, retireVerdicts, writeJson } from "./judge-record.mjs"
 import { imageOf, judgeText, requested, sheetName } from "./judge-sheet.mjs"
 import { drawings, formatOf, restamp } from "./judge-restamp.mjs"
 import { packageBuild } from "./package-build.mjs"
@@ -39,6 +39,10 @@ const usage = `usage:
   node scripts/judge-blocks.mjs rename-model <block> --from <model> --to <model> --reason <text>
       gives a judge's verdicts on <block> the model id the provider reports, keeping vendor and answers;
       the change is logged in each verdict's history
+  node scripts/judge-blocks.mjs retire <sheet> <judge-model> --reason <text>
+      retires a judge's whole verdict file on <sheet> (a block, or block--variant, as the verdict files are named):
+      its answers and image bindings move to one history entry with a retired item per style and rule, and the
+      file is left current and empty, so the sheet counts no answers from that judge until it judges again
   node scripts/judge-blocks.mjs restamp [--judged-at <commit>]
       lays out each stale verdict's block with the code that wrote its answers. The same drawing takes today's
       definition, as does a change limited to new no-break spaces with identical painted line breaks across
@@ -302,6 +306,17 @@ async function migrate(out, provenanceFile, freshRoot) {
   })
 }
 
+async function currentSheets() {
+  const { sheetOf } = await inventory()
+  return ({ block, format, variant }) => {
+    try {
+      return sheetOf(block, format, variant)
+    } catch {
+      return undefined
+    }
+  }
+}
+
 async function record(folder, answersFile, { vendor, model, dryRun, decides, freshRoot }) {
   const { sheetOf } = await inventory()
   const { answerIssues, pixelTolerance, templatedEvidence } = await packageBuild(
@@ -393,6 +408,15 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         reason: flag("reason"),
       }))
         process.stdout.write(`${from} -> ${to}\n`)
+    else if (command === "retire" && folder !== undefined && rest[0] !== undefined)
+      for (const { file, answers } of retireVerdicts({
+        verdictsDir: path.join(repo, verdictsDir),
+        sheet: folder,
+        model: rest[0],
+        reason: flag("reason"),
+        currentSheet: await currentSheets(),
+      }))
+        process.stdout.write(`retired ${file}: ${answers} answers\n`)
     else if (command === "restamp") await restamp(folder === "--judged-at" ? rest[0] : undefined)
     else if (command === "drawings" && folder !== undefined)
       await drawings(path.resolve(folder), names, format, flag("variant"), withChecklist)
