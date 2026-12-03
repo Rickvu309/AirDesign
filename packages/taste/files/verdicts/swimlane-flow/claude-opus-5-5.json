@@ -1,0 +1,61 @@
+{
+  "block": "swimlane-flow",
+  "definition": "sha256:5a95706e99dba02664ae83b8f7830b05bb16a2d290369d2c5824e3fd15fd62ad",
+  "checklist": "sha256:e9fd698bbd2e2c266c75f72509e57ed29ad021b61b85a191258a72e038947a8e",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "technical": "sha256:9bbad9d8c47b6390d7b96328affd7d99b871a47bbbe79a8312132d4b35d9e500",
+    "consulting": "sha256:b1fd315b6b266e3ae5ded247e88a014e758baf0b14246a3549ee9c46d5e182ca",
+    "editorial": "sha256:6a5ac9bb6681453d4e04559d9c47910f00c1f5f1f4ede65a159b4573a31cbd5a",
+    "midnight": "sha256:9aa770821b1f8dc363611743b745ae9114fd0f397989703557c28eb278046a2e",
+    "neutral": "sha256:9bcff86988cbace56bcaca3421ab7b21d79f532cbf0ad4b1c7b7c81c7bb0ca82"
+  },
+  "answers": {
+    "consulting": {
+      "swim-marks-explained": {
+        "answer": "n/a",
+        "evidence": "No step carries a mark: Returns the item through Sees the refund are identical grey boxes with no icon, tint, badge or outline singling any out."
+      }
+    },
+    "editorial": {
+      "swim-decision-exits": {
+        "answer": "n/a",
+        "evidence": "No decisions: on the cream slide the flow is linear, Checks the item arrowing right to Logs the return, then down to Finance and up to Sees the refund."
+      },
+      "swim-marks-explained": {
+        "answer": "n/a",
+        "evidence": "No marked steps: every beige step box looks the same, with no warning icon, accent colour or highlight on any one; Start and End are plain ovals."
+      }
+    },
+    "midnight": {
+      "swim-marks-explained": {
+        "answer": "n/a",
+        "evidence": "No step is marked: all navy boxes share one fill and white text, including Refunds the card in the Finance lane; nothing is called out."
+      }
+    },
+    "neutral": {
+      "swim-decision-exits": {
+        "answer": "n/a",
+        "evidence": "No decision steps: Refunds the card has a single exit up to Sees the refund and every other step has one arrow out; there is no yes/no branch."
+      },
+      "swim-marks-explained": {
+        "answer": "n/a",
+        "evidence": "No marks on steps: the light-grey boxes are uniform with dark bold text; the only variation is the heavier outlined End oval terminator."
+      }
+    },
+    "technical": {
+      "swim-decision-exits": {
+        "answer": "n/a",
+        "evidence": "No decision step: every step box has one outgoing arrow, e.g. Logs the return drops straight to Refunds the card in the Finance lane; no branch or diamond."
+      },
+      "swim-marks-explained": {
+        "answer": "n/a",
+        "evidence": "No marked steps: all six step boxes share the same pale fill and bold dark text; only the End oval has a heavier outline, which is the terminator, not a step mark."
+      }
+    }
+  }
+}

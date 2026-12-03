@@ -1,0 +1,28 @@
+{
+  "block": "diverging-bar",
+  "definition": "sha256:2185f574ae00308581c6807f0003f198f44ffd3af7329129877f3fee10f73718",
+  "checklist": "sha256:96ff23a71611a5480b5774045a0b03e3692095c758d2857f8fb5264766e50a1e",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "editorial": "sha256:ea2027d6566683d4fc7b0b6b114e2372e7e18f0062b1cce2734e8e4d2bd9a75b",
+    "neutral": "sha256:09e05afb6877a94c9f60af096e3a83af3d95e4ff8dce6087441a467f5f5d62c5"
+  },
+  "answers": {
+    "editorial": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Only with a very long category name: the five age-band labels (All adults, 16–29, 30–49, 50–69, 70 and over) are short and fit on one line."
+      }
+    },
+    "neutral": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Only with a very long category name: age group labels (All adults through 70 and over) are short labels beside the red-grey-blue bars."
+      }
+    }
+  }
+}

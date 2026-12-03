@@ -1,0 +1,64 @@
+{
+  "block": "questions-and-answers",
+  "definition": "sha256:f7847c3fceb0e8d006415d60e0dc6724a804dd71c53e4fc697de6be9704e112a",
+  "checklist": "sha256:146d32e1b8c706059ac27f4b63af3a19b1e76cd941fe3782559aa7d8d03483bc",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "editorial": "sha256:60ee10f8933f1ec24e28a7f4843bd9555e4d91f8b86b5f4639584f328fa313e5",
+    "midnight": "sha256:eacf96913b2d4c20dce67ac30b27ce5ea552c070809ba8bc33360a872305e90b",
+    "clinical": "sha256:568f68d2c6d2ea5fe9a886220e1f66bc610b60b2f53413a6d61b40e8f694af43",
+    "consulting": "sha256:0f4d87b831216c0972fe4dfb3b13df0cec782fea9838712ab3db43b396982444",
+    "neutral": "sha256:79688b318293d4b95ff19540f42199c7427f88c21a32a0f3da6ec866907fb4a0",
+    "technical": "sha256:1814cb9f24d72031e1b83844322f5a23e5da6481bb0bc332ee383bf0be816c76"
+  },
+  "answers": {
+    "clinical": {
+      "label-plain-terms": {
+        "answer": "no",
+        "evidence": "Bold row label 'Will anyone lose their job?' uses 'job' while its answer and the title say 'keep their roles'; other rows match ('When do we move?' / 'Billing moves')."
+      }
+    },
+    "consulting": {
+      "label-plain-terms": {
+        "answer": "no",
+        "evidence": "Navy bold question 'Will anyone lose their job?' sits beside 'No. All 140 agents keep their roles', so the label's 'job' and the answer's 'roles' name the same thing differently."
+      }
+    },
+    "editorial": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: four bold questions left-aligned at x~120 with plain-text answers in a second column starting near x~712, on a cream ground."
+      },
+      "label-plain-terms": {
+        "answer": "no",
+        "evidence": "On cream, the first label asks about losing a 'job' but the answer and headline 'All 140 agents keep their roles' use 'roles'; 'wait times' row is consistent ('They should drop')."
+      }
+    },
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars or category labels: white bold questions and lighter answer sentences sit in two text columns on a dark navy ground, e.g. 'Who pays to relocate?' beside the EUR 8,000 answer."
+      },
+      "label-plain-terms": {
+        "answer": "no",
+        "evidence": "White bold label 'Will anyone lose their job?' versus answer 'keep their roles, at home or in Porto.' on navy: two terms for the same position."
+      }
+    },
+    "neutral": {
+      "label-plain-terms": {
+        "answer": "no",
+        "evidence": "Black bold 'Will anyone lose their job?' paired with 'All 140 agents keep their roles'; 'Who pays to relocate?' / 'We cover up to €8,000' is consistent, but job/roles is not."
+      }
+    },
+    "technical": {
+      "label-plain-terms": {
+        "answer": "no",
+        "evidence": "Pale-blue slide: label 'Will anyone lose their job?' and answer 'No. All 140 agents keep their roles' differ in term ('job' vs 'roles') for the same thing."
+      }
+    }
+  }
+}

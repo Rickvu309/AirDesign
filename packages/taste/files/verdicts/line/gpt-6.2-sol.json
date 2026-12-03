@@ -65,25 +65,9 @@
         "answer": "n/a",
         "evidence": "The plot contains curves without bars."
       },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No column is plotted."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The W8 bracket annotates an illustrative pilot comparison without IBCS notation."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The line plot has a narrative study header without IBCS notation."
-      },
       "value-label-negative-format": {
         "answer": "n/a",
         "evidence": "The chart labels no negative values."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The chart presents illustrative store rates without IBCS reporting notation."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -100,10 +84,6 @@
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle identifies conversion percent, the store cohorts and weeks 1–8."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The header expresses an illustrative pilot finding without an IBCS scenario."
       },
       "header-contrast": {
         "answer": "yes",
@@ -131,10 +111,6 @@
         "answer": "yes",
         "evidence": "Pilot stores and Control stores are printed just right of their W8 ends."
       },
-      "line-gaps": {
-        "answer": "n/a",
-        "evidence": "No missing week appears in either store history."
-      },
       "line-markers": {
         "answer": "yes",
         "evidence": "The series are plain connected strokes."
@@ -142,10 +118,6 @@
       "line-dashes": {
         "answer": "yes",
         "evidence": "The blue and gray data strokes are solid."
-      },
-      "line-stepped": {
-        "answer": "n/a",
-        "evidence": "The metric reports measured weekly conversion."
       },
       "label-identifies-target": {
         "answer": "yes",
@@ -159,10 +131,6 @@
         "answer": "yes",
         "evidence": "The ticks and in-plot annotations read horizontally."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The labels for both store types are short."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The exhibit uses time-series strokes without horizontal bars."
@@ -170,30 +138,6 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark endpoint names and gray ticks stand out on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars carry outside labels."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The data marks are lines."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The blue difference annotates a store pilot without IBCS scenario notation."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The lines belong to a finding-led pilot chart without IBCS scenario notation."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The plot shows zero and positive numbers."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The chart presents a pilot finding without IBCS reporting conventions."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -210,10 +154,6 @@
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The second line names the rate with its unit, both cohorts and the eight-week window."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The heading is a narrative store comparison without IBCS reporting notation."
       },
       "header-contrast": {
         "answer": "yes",
@@ -241,10 +181,6 @@
         "answer": "yes",
         "evidence": "Each name sits directly beside its right endpoint."
       },
-      "line-gaps": {
-        "answer": "n/a",
-        "evidence": "No missing observation is indicated from W1 to W8."
-      },
       "line-markers": {
         "answer": "yes",
         "evidence": "Neither the rust nor gray line has weekly dots."
@@ -252,10 +188,6 @@
       "line-dashes": {
         "answer": "yes",
         "evidence": "Both observed series use solid strokes."
-      },
-      "line-stepped": {
-        "answer": "n/a",
-        "evidence": "The rates are reported as weekly observations."
       },
       "label-identifies-target": {
         "answer": "yes",
@@ -281,22 +213,6 @@
         "answer": "yes",
         "evidence": "Near-black group names and brown-gray week labels stand out on cream."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "There is no horizontal bar."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The history is drawn as curves."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The rust gap annotates a general store pilot without IBCS reporting notation."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The chart presents illustrative store results without IBCS scenarios."
-      },
       "value-label-negative-format": {
         "answer": "n/a",
         "evidence": "All printed rates and the annotated gap are positive."
@@ -320,10 +236,6 @@
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle gives the rate and unit, the two store cohorts and weeks 1–8."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The header describes a store study without IBCS reporting notation."
       },
       "header-contrast": {
         "answer": "yes",
@@ -351,10 +263,6 @@
         "answer": "yes",
         "evidence": "The W8 endpoints are named at right."
       },
-      "line-gaps": {
-        "answer": "n/a",
-        "evidence": "No missing week is shown."
-      },
       "line-markers": {
         "answer": "yes",
         "evidence": "Weekly observations are drawn without dots."
@@ -362,10 +270,6 @@
       "line-dashes": {
         "answer": "yes",
         "evidence": "Both data strokes are solid."
-      },
-      "line-stepped": {
-        "answer": "n/a",
-        "evidence": "The chart shows measured weekly conversion."
       },
       "label-identifies-target": {
         "answer": "yes",
@@ -379,10 +283,6 @@
         "answer": "yes",
         "evidence": "The week ticks, group names and notes are horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Both group names are short."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The plot has lines without bars."
@@ -390,30 +290,6 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "White names and pale blue-gray ticks stand apart from navy."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bar is drawn."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical column is drawn."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The bracket is on a narrative pilot comparison without IBCS notation."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "These store histories are shown without IBCS reporting scenarios."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative value is labelled."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "This is an illustrative conversion study without IBCS reporting notation."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -430,10 +306,6 @@
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle identifies weekly conversion percent, the cohorts and weeks 1–8."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The headline states a study finding without an IBCS scenario."
       },
       "header-contrast": {
         "answer": "yes",
@@ -473,10 +345,6 @@
         "answer": "yes",
         "evidence": "Both observed series are solid lines."
       },
-      "line-stepped": {
-        "answer": "n/a",
-        "evidence": "The rates are weekly measurements."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "The start note is over W4 and the right labels identify the closest endings."
@@ -489,41 +357,17 @@
         "answer": "yes",
         "evidence": "The axis and direct labels are horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The two store names are short."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars are plotted."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The dark group names and gray ticks contrast with white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The data marks are lines."
       },
       "value-label-exterior-column": {
         "answer": "n/a",
         "evidence": "The plot uses no columns."
       },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The blue bracket is on a company study without IBCS reporting notation."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The two time series are shown without IBCS reporting notation."
-      },
       "value-label-negative-format": {
         "answer": "n/a",
         "evidence": "The rates and gap carry no negative values."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The pilot chart has no IBCS reporting scenario."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -540,10 +384,6 @@
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle names the percent conversion rate, cohorts and weeks 1–8."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title reports an illustrative pilot without IBCS conventions."
       },
       "header-contrast": {
         "answer": "yes",
@@ -571,10 +411,6 @@
         "answer": "yes",
         "evidence": "The pilot and control names align with their W8 endpoints."
       },
-      "line-gaps": {
-        "answer": "n/a",
-        "evidence": "No absent observation is indicated."
-      },
       "line-markers": {
         "answer": "yes",
         "evidence": "The weekly line vertices have no marker symbols."
@@ -582,10 +418,6 @@
       "line-dashes": {
         "answer": "yes",
         "evidence": "The data traces use continuous strokes."
-      },
-      "line-stepped": {
-        "answer": "n/a",
-        "evidence": "The reported conversion is an observed weekly rate."
       },
       "label-identifies-target": {
         "answer": "yes",
@@ -603,37 +435,13 @@
         "answer": "n/a",
         "evidence": "The two group names each fit as two words."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars appear beside category labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark endpoint labels and slate ticks contrast with the pale blue field."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bar is plotted."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No column is plotted."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The end gap is an annotation on a pilot exhibit without IBCS notation."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The store lines are presented without IBCS scenario notation."
-      },
       "value-label-negative-format": {
         "answer": "n/a",
         "evidence": "The figure displays no negative values."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The narrative study has no IBCS reporting notation."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -650,10 +458,6 @@
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle gives weekly conversion in percent, the cohorts and weeks 1–8."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The headline is a study conclusion without an IBCS reporting scenario."
       },
       "header-contrast": {
         "answer": "yes",
@@ -956,6 +760,623 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:ba07df0a51e0a1787afdfc69cf6774725988f01d81d1d69d9e1bf6f5ce167fb3",
+      "checklist": "sha256:1760833484860d04357133c6bd95a583011c3556fd9dd903a509692c9ab7e032",
+      "images": {
+        "clinical": "sha256:9f39bbb2ed062c0773cf5d277ef407dfe40114cf7f2ec52ecc50464959e956f0",
+        "consulting": "sha256:30a4565a72717ae681efdd15c3af95896008092b76a7a1499e6e910f41a2e4de",
+        "editorial": "sha256:ccaea888c9bba451439f0ffc3db3a79d333452efff77b5306de9b6eb475045ab",
+        "midnight": "sha256:40a6b3a5d72eac1b150d55489c2147b87877a5f47eb5eb4c5925708416317123",
+        "neutral": "sha256:2a72294e1305f07e7fa37b9f1a63e61e855da8dff6870f20ea6af08d1be1c631",
+        "technical": "sha256:c01e4a6e2ad44f2e87d5b5e03c980c6315abeece7bc33e3615f75ffc4357eae5"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The line plot has a narrative study header without IBCS notation."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The header expresses an illustrative pilot finding without an IBCS scenario."
+          }
+        },
+        "consulting": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The lines belong to a finding-led pilot chart without IBCS scenario notation."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The heading is a narrative store comparison without IBCS reporting notation."
+          }
+        },
+        "editorial": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The chart presents illustrative store results without IBCS scenarios."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The header describes a store study without IBCS reporting notation."
+          }
+        },
+        "midnight": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "These store histories are shown without IBCS reporting scenarios."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The headline states a study finding without an IBCS scenario."
+          }
+        },
+        "neutral": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The two time series are shown without IBCS reporting notation."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title reports an illustrative pilot without IBCS conventions."
+          }
+        },
+        "technical": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The store lines are presented without IBCS scenario notation."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The headline is a study conclusion without an IBCS reporting scenario."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:ba07df0a51e0a1787afdfc69cf6774725988f01d81d1d69d9e1bf6f5ce167fb3",
+      "checklist": "sha256:1760833484860d04357133c6bd95a583011c3556fd9dd903a509692c9ab7e032",
+      "images": {
+        "clinical": "sha256:9f39bbb2ed062c0773cf5d277ef407dfe40114cf7f2ec52ecc50464959e956f0",
+        "consulting": "sha256:30a4565a72717ae681efdd15c3af95896008092b76a7a1499e6e910f41a2e4de",
+        "editorial": "sha256:ccaea888c9bba451439f0ffc3db3a79d333452efff77b5306de9b6eb475045ab",
+        "midnight": "sha256:40a6b3a5d72eac1b150d55489c2147b87877a5f47eb5eb4c5925708416317123",
+        "neutral": "sha256:2a72294e1305f07e7fa37b9f1a63e61e855da8dff6870f20ea6af08d1be1c631",
+        "technical": "sha256:c01e4a6e2ad44f2e87d5b5e03c980c6315abeece7bc33e3615f75ffc4357eae5"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "line-gaps": {
+            "answer": "n/a",
+            "evidence": "No missing week appears in either store history."
+          },
+          "line-stepped": {
+            "answer": "n/a",
+            "evidence": "The metric reports measured weekly conversion."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The labels for both store types are short."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars carry outside labels."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The data marks are lines."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The blue difference annotates a store pilot without IBCS scenario notation."
+          }
+        },
+        "editorial": {
+          "line-gaps": {
+            "answer": "n/a",
+            "evidence": "No missing observation is indicated from W1 to W8."
+          },
+          "line-stepped": {
+            "answer": "n/a",
+            "evidence": "The rates are reported as weekly observations."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The history is drawn as curves."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The rust gap annotates a general store pilot without IBCS reporting notation."
+          }
+        },
+        "technical": {
+          "line-gaps": {
+            "answer": "n/a",
+            "evidence": "No absent observation is indicated."
+          },
+          "line-stepped": {
+            "answer": "n/a",
+            "evidence": "The reported conversion is an observed weekly rate."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars appear beside category labels."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bar is plotted."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No column is plotted."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The end gap is an annotation on a pilot exhibit without IBCS notation."
+          }
+        },
+        "midnight": {
+          "line-stepped": {
+            "answer": "n/a",
+            "evidence": "The chart shows measured weekly conversion."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Both group names are short."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bar is drawn."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical column is drawn."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The bracket is on a narrative pilot comparison without IBCS notation."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative value is labelled."
+          }
+        },
+        "neutral": {
+          "line-stepped": {
+            "answer": "n/a",
+            "evidence": "The rates are weekly measurements."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The two store names are short."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars are plotted."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The blue bracket is on a company study without IBCS reporting notation."
+          }
+        },
+        "clinical": {
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No column is plotted."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "line-gaps",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "line-gaps",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "line-gaps",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "line-stepped",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "line-stepped",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "line-stepped",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "line-stepped",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "line-stepped",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:ba07df0a51e0a1787afdfc69cf6774725988f01d81d1d69d9e1bf6f5ce167fb3",
+      "checklist": "sha256:1760833484860d04357133c6bd95a583011c3556fd9dd903a509692c9ab7e032",
+      "images": {
+        "clinical": "sha256:9f39bbb2ed062c0773cf5d277ef407dfe40114cf7f2ec52ecc50464959e956f0",
+        "consulting": "sha256:30a4565a72717ae681efdd15c3af95896008092b76a7a1499e6e910f41a2e4de",
+        "editorial": "sha256:ccaea888c9bba451439f0ffc3db3a79d333452efff77b5306de9b6eb475045ab",
+        "midnight": "sha256:40a6b3a5d72eac1b150d55489c2147b87877a5f47eb5eb4c5925708416317123",
+        "neutral": "sha256:2a72294e1305f07e7fa37b9f1a63e61e855da8dff6870f20ea6af08d1be1c631",
+        "technical": "sha256:c01e4a6e2ad44f2e87d5b5e03c980c6315abeece7bc33e3615f75ffc4357eae5"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "line-gaps": {
+            "answer": "n/a",
+            "evidence": "No missing week is shown."
+          }
+        },
+        "consulting": {
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The plot shows zero and positive numbers."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
+          "rule": "line-gaps",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:ba07df0a51e0a1787afdfc69cf6774725988f01d81d1d69d9e1bf6f5ce167fb3",
+      "checklist": "sha256:1760833484860d04357133c6bd95a583011c3556fd9dd903a509692c9ab7e032",
+      "images": {
+        "clinical": "sha256:9f39bbb2ed062c0773cf5d277ef407dfe40114cf7f2ec52ecc50464959e956f0",
+        "consulting": "sha256:30a4565a72717ae681efdd15c3af95896008092b76a7a1499e6e910f41a2e4de",
+        "editorial": "sha256:ccaea888c9bba451439f0ffc3db3a79d333452efff77b5306de9b6eb475045ab",
+        "midnight": "sha256:40a6b3a5d72eac1b150d55489c2147b87877a5f47eb5eb4c5925708416317123",
+        "neutral": "sha256:2a72294e1305f07e7fa37b9f1a63e61e855da8dff6870f20ea6af08d1be1c631",
+        "technical": "sha256:c01e4a6e2ad44f2e87d5b5e03c980c6315abeece7bc33e3615f75ffc4357eae5"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "There is no horizontal bar."
+          }
+        },
+        "neutral": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The data marks are lines."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:ba07df0a51e0a1787afdfc69cf6774725988f01d81d1d69d9e1bf6f5ce167fb3",
+      "checklist": "sha256:1760833484860d04357133c6bd95a583011c3556fd9dd903a509692c9ab7e032",
+      "images": {
+        "clinical": "sha256:9f39bbb2ed062c0773cf5d277ef407dfe40114cf7f2ec52ecc50464959e956f0",
+        "consulting": "sha256:30a4565a72717ae681efdd15c3af95896008092b76a7a1499e6e910f41a2e4de",
+        "editorial": "sha256:ccaea888c9bba451439f0ffc3db3a79d333452efff77b5306de9b6eb475045ab",
+        "midnight": "sha256:40a6b3a5d72eac1b150d55489c2147b87877a5f47eb5eb4c5925708416317123",
+        "neutral": "sha256:2a72294e1305f07e7fa37b9f1a63e61e855da8dff6870f20ea6af08d1be1c631",
+        "technical": "sha256:c01e4a6e2ad44f2e87d5b5e03c980c6315abeece7bc33e3615f75ffc4357eae5"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The W8 bracket annotates an illustrative pilot comparison without IBCS notation."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The chart presents illustrative store rates without IBCS reporting notation."
+          }
+        },
+        "consulting": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The chart presents a pilot finding without IBCS reporting conventions."
+          }
+        },
+        "midnight": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "This is an illustrative conversion study without IBCS reporting notation."
+          }
+        },
+        "neutral": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The pilot chart has no IBCS reporting scenario."
+          }
+        },
+        "technical": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The narrative study has no IBCS reporting notation."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

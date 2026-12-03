@@ -1,0 +1,21 @@
+{
+  "block": "trade-off-scale",
+  "definition": "sha256:0c17253d79ea2774786dc0f4b51d0ac5cf02aff2dcc50f344ac10c6b21534f6e",
+  "checklist": "sha256:03496dfcecd373c4c09979e5cb6038c7b269685c5105563bdaa8744f4329f941",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "technical": "sha256:29ce5eb881a75082c8b5904f595d869df7ebcb97dc933b425e5898333acb63b7"
+  },
+  "answers": {
+    "technical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: a single five-stop gray slider line with a large blue marker at stop two spans between Centralized and Decentralized endpoint labels below the track."
+      }
+    }
+  }
+}

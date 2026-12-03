@@ -1,0 +1,21 @@
+{
+  "block": "gauge",
+  "definition": "sha256:4b0dafea04e82c3fa151285faaea7dc0b05fa59efb5d6ff813c5f3588b620646",
+  "checklist": "sha256:16124244e85ed21beff1d8000c9ff2354287ec2be7a9ce40abbf0c5a30811d6e",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "editorial": "sha256:063232409b709a893083b7ebf82a8de85f121119d064389d2af81a7ad4a2fa24"
+  },
+  "answers": {
+    "editorial": {
+      "gauge-bands": {
+        "answer": "n/a",
+        "evidence": "Only with poor, fair and good bands: the cream editorial semicircle shows a single 48.2% terracotta arc on a grey 0–100% track with one black Target 50.9% tick, and no qualitative bands."
+      }
+    }
+  }
+}

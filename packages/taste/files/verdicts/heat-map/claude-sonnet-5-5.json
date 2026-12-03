@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:1c7a3fbc4a7eff9155237b927e2e7b288c9e487ab6ee3594ceab9fa6b1e40e89",
+    "consulting": "sha256:01e91cb2d8ae894889b8538b1fb4a653ad6231d436c958fc315158b76fcba05f",
+    "editorial": "sha256:9a6a298986fa6492a101865e78cf85a35eefc7e3b8535faab6ed5f29421d8571",
+    "midnight": "sha256:72b18b1be625eea90ab4a35609452468f248377a4e44e1d46dc6f16a27814746",
+    "neutral": "sha256:079efe0044714af32c4fe3bed81e19d5cf01394e1e350b85a63e154c911fde28",
+    "technical": "sha256:8d536404b53306ebf25164a24bb8797f1c3b452d4301c4e551d7a8d0353c15e0"
+  },
   "answers": {
     "clinical": {
       "heat-pattern-job": {
@@ -16,10 +24,6 @@
       "heat-one-scale": {
         "answer": "yes",
         "evidence": "One five-step blue key; all cells binned consistently (e.g. 55% and 51-59% share the 40-59% shade)."
-      },
-      "heat-midpoint": {
-        "answer": "n/a",
-        "evidence": "Sequential single-hue scale, no diverging midpoint."
       },
       "heat-values-readable": {
         "answer": "yes",
@@ -32,10 +36,6 @@
       "heat-totals-apart": {
         "answer": "yes",
         "evidence": "'Overall' column is bold text with no fill, separated by a gap."
-      },
-      "heat-focus": {
-        "answer": "n/a",
-        "evidence": "Title names no particular rows, columns or cells."
       },
       "heat-size-limit": {
         "answer": "yes",
@@ -52,14 +52,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "Column headers and row labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Labels are short."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars; a grid."
       },
       "label-contrast": {
         "answer": "yes",
@@ -92,6 +84,22 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate source on white above 4.5:1."
+      },
+      "heat-midpoint": {
+        "answer": "n/a",
+        "evidence": "Five-step single-hue blue scale from 0-19% to 80-100%; the colours run one way, not diverging from a middle."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the five age-band row labels and six region column labels all fit on one short line, the longest being 75 and over and South West."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the slide is a grid of blue shaded cells with percentages, and the age labels are a flush-left column beside cells, not beside bars."
+      },
+      "heat-focus": {
+        "answer": "n/a",
+        "evidence": "No title naming particular rows, columns or cells: the title states a pattern across all regions, and the steel-blue grid with an Overall column has no outlined cell."
       }
     },
     "consulting": {
@@ -102,10 +110,6 @@
       "heat-one-scale": {
         "answer": "yes",
         "evidence": "Single blue five-step key; same shade for same band across cells."
-      },
-      "heat-midpoint": {
-        "answer": "n/a",
-        "evidence": "Sequential scale."
       },
       "heat-values-readable": {
         "answer": "yes",
@@ -118,10 +122,6 @@
       "heat-totals-apart": {
         "answer": "yes",
         "evidence": "Overall column uncoloured and bold, set off by a gap."
-      },
-      "heat-focus": {
-        "answer": "n/a",
-        "evidence": "Title names no rows or columns."
       },
       "heat-size-limit": {
         "answer": "yes",
@@ -138,14 +138,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All labels horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short labels."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -178,6 +170,22 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey source on white about 5.7:1."
+      },
+      "heat-midpoint": {
+        "answer": "n/a",
+        "evidence": "Sequential light-to-dark blue legend 0-19% through 80-100%; no diverging scale with a neutral middle."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: row labels such as 35 to 49 and 75 and over and region headers such as Midlands and London are all short single-line text in the bright blue grid."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: bright blue heat cells with percentage values fill a five-row grid, and the left-hand age labels are flush left beside cells rather than bars."
+      },
+      "heat-focus": {
+        "answer": "n/a",
+        "evidence": "No title naming particular rows, columns or cells: the headline describes a whole-grid trend with age, and no row, column or cell is banded or outlined in the bright blue scale."
       }
     },
     "editorial": {
@@ -188,10 +196,6 @@
       "heat-one-scale": {
         "answer": "yes",
         "evidence": "One five-step brown key applied uniformly."
-      },
-      "heat-midpoint": {
-        "answer": "n/a",
-        "evidence": "Sequential scale."
       },
       "heat-values-readable": {
         "answer": "yes",
@@ -204,10 +208,6 @@
       "heat-totals-apart": {
         "answer": "yes",
         "evidence": "Overall column bold, no fill, apart from the grid."
-      },
-      "heat-focus": {
-        "answer": "n/a",
-        "evidence": "Title names no specific rows or columns."
       },
       "heat-size-limit": {
         "answer": "yes",
@@ -224,14 +224,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "Horizontal labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short labels."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -264,6 +256,22 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Warm grey on cream above 4.5:1."
+      },
+      "heat-midpoint": {
+        "answer": "n/a",
+        "evidence": "Tan-to-dark-brown sequential bins from 0-19% to 80-100%; the colours do not run two ways from a middle."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the age-band rows and region columns carry short labels on one line each, in the rust-toned grid on cream."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the rust-shaded cells form a grid with percentages in each, and row labels are a flush-left text column, not labels beside bars."
+      },
+      "heat-focus": {
+        "answer": "n/a",
+        "evidence": "No title naming particular rows, columns or cells: the headline is a general claim about age and region, and the brown-to-cocoa cells show no outline or muted rest."
       }
     },
     "midnight": {
@@ -274,10 +282,6 @@
       "heat-one-scale": {
         "answer": "yes",
         "evidence": "Single navy-to-light-blue five-step key, consistent across cells."
-      },
-      "heat-midpoint": {
-        "answer": "n/a",
-        "evidence": "Sequential scale."
       },
       "heat-values-readable": {
         "answer": "yes",
@@ -290,10 +294,6 @@
       "heat-totals-apart": {
         "answer": "yes",
         "evidence": "Overall column has no fill, bold white text, apart from grid."
-      },
-      "heat-focus": {
-        "answer": "n/a",
-        "evidence": "Title names no rows or columns."
       },
       "heat-size-limit": {
         "answer": "yes",
@@ -310,14 +310,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All labels horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short labels."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -350,6 +342,22 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Light grey-blue on dark navy above 4.5:1."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Dark grid with age-band rows and short region columns; no long category name."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Cell grid with row labels at left, no horizontal bars."
+      },
+      "heat-midpoint": {
+        "answer": "n/a",
+        "evidence": "No diverging colour scale: the five legend bins 0-19% to 80-100% run in one direction from dark navy to pale blue on the dark slide, with no neutral middle."
+      },
+      "heat-focus": {
+        "answer": "n/a",
+        "evidence": "No title naming particular rows, columns or cells: the headline covers every region, and the dark-navy grid brightens to pale blue by value with no outlined group."
       }
     },
     "neutral": {
@@ -360,10 +368,6 @@
       "heat-one-scale": {
         "answer": "yes",
         "evidence": "One blue five-step key used for all cells."
-      },
-      "heat-midpoint": {
-        "answer": "n/a",
-        "evidence": "Sequential scale."
       },
       "heat-values-readable": {
         "answer": "yes",
@@ -376,10 +380,6 @@
       "heat-totals-apart": {
         "answer": "yes",
         "evidence": "Overall column unfilled and bold, set apart."
-      },
-      "heat-focus": {
-        "answer": "n/a",
-        "evidence": "Title names no rows or columns."
       },
       "heat-size-limit": {
         "answer": "yes",
@@ -396,14 +396,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "Horizontal labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short labels."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -436,6 +428,22 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey on white about 5.7:1."
+      },
+      "heat-midpoint": {
+        "answer": "n/a",
+        "evidence": "Sequential periwinkle-to-navy ramp from 0-19% to 80-100%; no diverging scale around a middle value."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Heat-map grid of cells with age-band row labels; no horizontal bars."
+      },
+      "heat-focus": {
+        "answer": "n/a",
+        "evidence": "No title naming particular rows, columns or cells: it says uptake rises with age in every region, and all 30 cells in the blue five-step grid are equally weighted."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: row labels such as 18 to 34 and 75 and over and column labels South West to London are all short."
       }
     },
     "technical": {
@@ -446,10 +454,6 @@
       "heat-one-scale": {
         "answer": "yes",
         "evidence": "Single five-step navy key across all cells."
-      },
-      "heat-midpoint": {
-        "answer": "n/a",
-        "evidence": "Sequential scale."
       },
       "heat-values-readable": {
         "answer": "yes",
@@ -462,10 +466,6 @@
       "heat-totals-apart": {
         "answer": "yes",
         "evidence": "Overall column bold and uncoloured, apart from grid."
-      },
-      "heat-focus": {
-        "answer": "n/a",
-        "evidence": "Title names no rows or columns."
       },
       "heat-size-limit": {
         "answer": "yes",
@@ -482,14 +482,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "Horizontal labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short labels."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -522,17 +514,202 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate on off-white above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Navy-ramp grid with row labels beside cells, not bars."
+      },
+      "heat-midpoint": {
+        "answer": "n/a",
+        "evidence": "No diverging colour scale: the legend runs one way from pale grey-blue (0-19%) to deep navy (80-100%), a sequential single-hue ramp with no middle value."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: row labels are short age bands (18 to 34 ... 75 and over) and column labels are short regions (South West, South East, East, Midlands, North, London, Overall)."
+      },
+      "heat-focus": {
+        "answer": "n/a",
+        "evidence": "No title naming particular rows, columns or cells: the title speaks of every region, and the slate-blue grid ends in a bold Overall column with no outlined cell."
       }
     }
   },
-  "images": {
-    "clinical": "sha256:1c7a3fbc4a7eff9155237b927e2e7b288c9e487ab6ee3594ceab9fa6b1e40e89",
-    "consulting": "sha256:01e91cb2d8ae894889b8538b1fb4a653ad6231d436c958fc315158b76fcba05f",
-    "editorial": "sha256:9a6a298986fa6492a101865e78cf85a35eefc7e3b8535faab6ed5f29421d8571",
-    "midnight": "sha256:72b18b1be625eea90ab4a35609452468f248377a4e44e1d46dc6f16a27814746",
-    "neutral": "sha256:079efe0044714af32c4fe3bed81e19d5cf01394e1e350b85a63e154c911fde28",
-    "technical": "sha256:8d536404b53306ebf25164a24bb8797f1c3b452d4301c4e551d7a8d0353c15e0"
-  },
+  "history": [
+    {
+      "definition": "sha256:3f812cb260f4100dac5f959ec32e3548b9fe838883f09100b692469892e73082",
+      "checklist": "sha256:30c79ac40552d24c05e195f72c9247f4eb0e802666245ec8b0cf36f288a9d6dd",
+      "images": {
+        "clinical": "sha256:1c7a3fbc4a7eff9155237b927e2e7b288c9e487ab6ee3594ceab9fa6b1e40e89",
+        "consulting": "sha256:01e91cb2d8ae894889b8538b1fb4a653ad6231d436c958fc315158b76fcba05f",
+        "editorial": "sha256:9a6a298986fa6492a101865e78cf85a35eefc7e3b8535faab6ed5f29421d8571",
+        "midnight": "sha256:72b18b1be625eea90ab4a35609452468f248377a4e44e1d46dc6f16a27814746",
+        "neutral": "sha256:079efe0044714af32c4fe3bed81e19d5cf01394e1e350b85a63e154c911fde28",
+        "technical": "sha256:8d536404b53306ebf25164a24bb8797f1c3b452d4301c4e551d7a8d0353c15e0"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "heat-midpoint": {
+            "answer": "n/a",
+            "evidence": "Sequential single-hue scale, no diverging midpoint."
+          }
+        },
+        "consulting": {
+          "heat-midpoint": {
+            "answer": "n/a",
+            "evidence": "Sequential scale."
+          }
+        },
+        "editorial": {
+          "heat-midpoint": {
+            "answer": "n/a",
+            "evidence": "Sequential scale."
+          }
+        },
+        "midnight": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short labels."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "neutral": {
+          "heat-midpoint": {
+            "answer": "n/a",
+            "evidence": "Sequential scale."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:3f812cb260f4100dac5f959ec32e3548b9fe838883f09100b692469892e73082",
+      "checklist": "sha256:30c79ac40552d24c05e195f72c9247f4eb0e802666245ec8b0cf36f288a9d6dd",
+      "images": {
+        "clinical": "sha256:1c7a3fbc4a7eff9155237b927e2e7b288c9e487ab6ee3594ceab9fa6b1e40e89",
+        "consulting": "sha256:01e91cb2d8ae894889b8538b1fb4a653ad6231d436c958fc315158b76fcba05f",
+        "editorial": "sha256:9a6a298986fa6492a101865e78cf85a35eefc7e3b8535faab6ed5f29421d8571",
+        "midnight": "sha256:72b18b1be625eea90ab4a35609452468f248377a4e44e1d46dc6f16a27814746",
+        "neutral": "sha256:079efe0044714af32c4fe3bed81e19d5cf01394e1e350b85a63e154c911fde28",
+        "technical": "sha256:8d536404b53306ebf25164a24bb8797f1c3b452d4301c4e551d7a8d0353c15e0"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Labels are short."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars; a grid."
+          }
+        },
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short labels."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short labels."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "midnight": {
+          "heat-midpoint": {
+            "answer": "n/a",
+            "evidence": "Sequential scale."
+          }
+        },
+        "technical": {
+          "heat-midpoint": {
+            "answer": "n/a",
+            "evidence": "Sequential scale."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short labels."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:3f812cb260f4100dac5f959ec32e3548b9fe838883f09100b692469892e73082",
+      "checklist": "sha256:30c79ac40552d24c05e195f72c9247f4eb0e802666245ec8b0cf36f288a9d6dd",
+      "images": {
+        "clinical": "sha256:1c7a3fbc4a7eff9155237b927e2e7b288c9e487ab6ee3594ceab9fa6b1e40e89",
+        "consulting": "sha256:01e91cb2d8ae894889b8538b1fb4a653ad6231d436c958fc315158b76fcba05f",
+        "editorial": "sha256:9a6a298986fa6492a101865e78cf85a35eefc7e3b8535faab6ed5f29421d8571",
+        "midnight": "sha256:72b18b1be625eea90ab4a35609452468f248377a4e44e1d46dc6f16a27814746",
+        "neutral": "sha256:079efe0044714af32c4fe3bed81e19d5cf01394e1e350b85a63e154c911fde28",
+        "technical": "sha256:8d536404b53306ebf25164a24bb8797f1c3b452d4301c4e551d7a8d0353c15e0"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "heat-focus": {
+            "answer": "n/a",
+            "evidence": "Title names no particular rows, columns or cells."
+          }
+        },
+        "consulting": {
+          "heat-focus": {
+            "answer": "n/a",
+            "evidence": "Title names no rows or columns."
+          }
+        },
+        "editorial": {
+          "heat-focus": {
+            "answer": "n/a",
+            "evidence": "Title names no specific rows or columns."
+          }
+        },
+        "midnight": {
+          "heat-focus": {
+            "answer": "n/a",
+            "evidence": "Title names no rows or columns."
+          }
+        },
+        "neutral": {
+          "heat-focus": {
+            "answer": "n/a",
+            "evidence": "Title names no rows or columns."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short labels."
+          }
+        },
+        "technical": {
+          "heat-focus": {
+            "answer": "n/a",
+            "evidence": "Title names no rows or columns."
+          }
+        }
+      }
+    }
+  ],
   "imageDiffs": {
     "clinical": {
       "judgedHash": "sha256:38d601acda1591e94a483c1f25408acb2d28b4ad10fbf7c83880121cbc824a11",

@@ -231,7 +231,11 @@ assert.deepEqual(updated.answers, { standard: { ...fullKpi, "label.rule": replac
 assert.deepEqual(updated.history[0].answers, { standard: { "label.rule": yes } })
 assert.deepEqual(updated.history[0].images, recorded.images)
 
-const changed = { ...sheets[0], checklist: "sha256:new-rules" }
+const changed = {
+  ...sheets[0],
+  checklist: "sha256:new-rules",
+  rules: sheets[0].rules.map((rule, at) => (at === 0 ? { ...rule, rule: `${rule.rule} Now?` } : rule)),
+}
 assert.throws(
   () => record({ "kpi-standard.png": { "label.rule": replacement } }, [changed]),
   /checklist changed since rendering/,

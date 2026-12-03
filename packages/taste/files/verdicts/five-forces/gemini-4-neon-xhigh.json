@@ -1,0 +1,21 @@
+{
+  "block": "five-forces",
+  "definition": "sha256:74ff17f0ba52a29740111b80c9202360bda69f82b29b9212e36364b6a8e14570",
+  "checklist": "sha256:7764b41b7bbd65b27dd8535b16b177b57a9c4982be808c01a73c212ea5467fdb",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "technical": "sha256:7901951cfb752297393a51d671e71d76214f5414799ac8632521e317f942a170"
+  },
+  "answers": {
+    "technical": {
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "In the cool light-gray technical five-forces diagram with Buyer power outlined in steel navy, all five bullet items ('Weak: Scarce airport slots', 'Strong: Two aircraft makers', 'Strong: Overlapping routes', 'Strong (highest): Low switching costs', 'Weak: Few direct rail routes') omit trailing semicolons, commas, and conjunctions."
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "block": "stacked-column",
+  "variant": "absolute",
+  "definition": "sha256:5d5770130e1e6444e5f6d82d1c5b81470264e8d2753600b0cdad2810a347ae26",
+  "checklist": "sha256:458bfab0d5c6cd6e295697027a8500ae29e7b58d53a86d514acbfdbfb1a1da82",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:56275248e20609a0affa3712e62238111348b655c2f76a18620d9a0cec358203",
+    "editorial": "sha256:8d13ae1fc5b55364cd0565df0764860a879c88ae754df8b5f3329095f651945a",
+    "neutral": "sha256:572570dbd3c494a9b505e4bd5ce7c34fc313f032b150770ff00672c16674586b"
+  },
+  "answers": {
+    "clinical": {
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: five stacked quarterly columns (1956-1960) with a royal-blue Jul-Sep base and three stepped gray segments holding centered values and totals above."
+      }
+    },
+    "editorial": {
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: warm cream slide showing five terracotta-and-stone stacked passenger columns with totals 3.94 to 5.71 above each bar."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with outside labels: five vertical stacked columns (1956–1960) rise from a horizontal baseline with quarterly passenger counts inside each terracotta or grey segment and annual totals (3.94 to 5.71) centered above the columns."
+      }
+    },
+    "neutral": {
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: white neutral chart with five four-tier stacked columns accented in cobalt indigo on Jul-Sep and direct quarter labels on the right."
+      }
+    }
+  }
+}

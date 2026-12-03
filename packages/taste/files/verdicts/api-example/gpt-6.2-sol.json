@@ -49,10 +49,6 @@
         "answer": "yes",
         "evidence": "The service note repeats standard as shown in the field, and the heading expresses the code's grams and cents in familiar units."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The slide contains two code panels and no horizontal bars."
-      },
       "label-new-abbreviations": {
         "answer": "yes",
         "evidence": "The headers use standard POST and 200 OK notation, and the g in the title is spelled out in weightGrams."
@@ -102,10 +98,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The field note uses standard verbatim, and the title gives the same price and weight in reader-facing units."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The panel backgrounds enclose code and the example contains no data bars."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -157,10 +149,6 @@
         "answer": "yes",
         "evidence": "The service note repeats standard from the code, and the headline explains weight and price in familiar units."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are two rectangular code backgrounds and no bars of data."
-      },
       "label-new-abbreviations": {
         "answer": "yes",
         "evidence": "POST and 200 OK serve their standard protocol roles and weightGrams makes the title's g intelligible."
@@ -210,10 +198,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Standard appears both as the code value and in the prose options, and the title translates the numeric units."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The two navy panels contain plain text with no horizontal bars."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -265,10 +249,6 @@
         "answer": "yes",
         "evidence": "The note calls the service option standard just as the code does, and the headline uses familiar price and weight wording."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The example is textual and contains no horizontal bars."
-      },
       "label-new-abbreviations": {
         "answer": "yes",
         "evidence": "The panel labels use the literal HTTP method and status, while g maps directly to weightGrams."
@@ -318,10 +298,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The familiar units in the headline match the code fields, and the service note repeats the verbatim choice standard."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars are used in the paired code boxes."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -644,6 +620,95 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:8670c8b90e61d3978bf8b2b0c372b98c19cdb9486a1d10d5f4ee9b624a92653d",
+      "checklist": "sha256:197e104008acd021afdec39baefec36e3f83cd5edaec26a5ba4888c2e136dc8d",
+      "images": {
+        "clinical": "sha256:c83dc3918f18e93b8aa4afb0a353da04488b0050aae30db58358c2d015157389",
+        "consulting": "sha256:d21c4097080a47d145b3d3357f7e9e2d4520becbace008d3a26a699f8ee8e81c",
+        "editorial": "sha256:fc2adebc7c5108517307bd620f89f7c28389dd8bd2d8292849c3941b7e7b7a74",
+        "midnight": "sha256:f8cc6d3d76a2f5d174db4a9afed97dd2f20e8ebbd6a9e38ab74b04de6d1b544e",
+        "neutral": "sha256:a5c7e0a3683bce7c97b2548a18a46949104110032749ffcc008612f9ebc42485",
+        "technical": "sha256:0485f6714be0479b9c936acb9302530d2fe950a61e8543d04a940f7d1d2e94b0"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The slide contains two code panels and no horizontal bars."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The panel backgrounds enclose code and the example contains no data bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are two rectangular code backgrounds and no bars of data."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The two navy panels contain plain text with no horizontal bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The example is textual and contains no horizontal bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars are used in the paired code boxes."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:4770374e5db48510a503190d41ba6e3e80449b4b280c6bad707e5e8c851b3dfe",
+    "consulting": "sha256:6d41258dcf9c5b64bd31a90adb43315db06ad1e783eddae2aa0e7a7cb84e9f63",
+    "editorial": "sha256:8fb819d60f3a7d000e25b8337e76fc8213480597a49bce0e4afa42d1391dae1a",
+    "midnight": "sha256:f884f5e71f0c5ad0ac45c2cecc4cbbf3c79e70f0a63c6945f93805f68afacf0a",
+    "neutral": "sha256:ad1593d02372f54344214624dc466a0822547197596cabdfa2e313159a51460d",
+    "technical": "sha256:09d0a37e15b1b2892cd584661bfe733ecb96155deb9ac5918ee5a9677c8e1cbf"
+  },
   "answers": {
     "clinical": {
       "goals-and-measures-measure-per-goal": {
@@ -111,10 +119,6 @@
         "answer": "yes",
         "evidence": "Consistent plain terms."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside the in-table bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey headings on white about 5:1."
@@ -122,6 +126,10 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Dark percentages on white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Measure names sit in a left-aligned table column, separated from the thin progress bars by Baseline and Target 2027 number columns, so the labels are not beside the bars; the bars carry no labels of their own."
       }
     },
     "editorial": {
@@ -169,10 +177,6 @@
         "answer": "yes",
         "evidence": "Consistent plain terms."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Brown-grey headings on cream above 4.5:1."
@@ -180,6 +184,10 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Dark percentages on cream."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Cream table where terracotta progress bars sit after the Baseline and Target columns; the Measure labels are table cells far to the left, not category labels beside the bars."
       }
     },
     "midnight": {
@@ -227,10 +235,6 @@
         "answer": "yes",
         "evidence": "Consistent plain terms."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey-blue headings on dark navy above 4.5:1."
@@ -238,6 +242,10 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "White percentages on dark navy."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark table with light-blue progress bars in their own column; the Measure labels are row text separated from the bars by two numeric columns."
       }
     },
     "neutral": {
@@ -285,10 +293,6 @@
         "answer": "yes",
         "evidence": "Consistent plain terms."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey headings on white above 4.5:1."
@@ -296,6 +300,10 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Dark percentages on white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Progress bars are a table column with a percentage after each; the goal and measure names are separate left columns, not labels beside the bars."
       }
     },
     "technical": {
@@ -343,10 +351,6 @@
         "answer": "yes",
         "evidence": "Consistent plain terms."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate headings on near-white above 4.5:1."
@@ -354,59 +358,11 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Dark percentages on near-white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Navy progress bars sit in the Progress to target column; the left-aligned measure names are table row headers, not bar labels."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:4770374e5db48510a503190d41ba6e3e80449b4b280c6bad707e5e8c851b3dfe",
-    "consulting": "sha256:6d41258dcf9c5b64bd31a90adb43315db06ad1e783eddae2aa0e7a7cb84e9f63",
-    "editorial": "sha256:8fb819d60f3a7d000e25b8337e76fc8213480597a49bce0e4afa42d1391dae1a",
-    "midnight": "sha256:f884f5e71f0c5ad0ac45c2cecc4cbbf3c79e70f0a63c6945f93805f68afacf0a",
-    "neutral": "sha256:ad1593d02372f54344214624dc466a0822547197596cabdfa2e313159a51460d",
-    "technical": "sha256:09d0a37e15b1b2892cd584661bfe733ecb96155deb9ac5918ee5a9677c8e1cbf"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:4770374e5db48510a503190d41ba6e3e80449b4b280c6bad707e5e8c851b3dfe",
-      "freshHash": "sha256:4770374e5db48510a503190d41ba6e3e80449b4b280c6bad707e5e8c851b3dfe",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:6d41258dcf9c5b64bd31a90adb43315db06ad1e783eddae2aa0e7a7cb84e9f63",
-      "freshHash": "sha256:6d41258dcf9c5b64bd31a90adb43315db06ad1e783eddae2aa0e7a7cb84e9f63",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:8fb819d60f3a7d000e25b8337e76fc8213480597a49bce0e4afa42d1391dae1a",
-      "freshHash": "sha256:8fb819d60f3a7d000e25b8337e76fc8213480597a49bce0e4afa42d1391dae1a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:f884f5e71f0c5ad0ac45c2cecc4cbbf3c79e70f0a63c6945f93805f68afacf0a",
-      "freshHash": "sha256:f884f5e71f0c5ad0ac45c2cecc4cbbf3c79e70f0a63c6945f93805f68afacf0a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:ad1593d02372f54344214624dc466a0822547197596cabdfa2e313159a51460d",
-      "freshHash": "sha256:ad1593d02372f54344214624dc466a0822547197596cabdfa2e313159a51460d",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:e3eea6cd613c7fc83b83043cae93cb98f681631f017bcab3ebead3bb07808a55",
-      "freshHash": "sha256:09d0a37e15b1b2892cd584661bfe733ecb96155deb9ac5918ee5a9677c8e1cbf",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 6
     }
   },
   "history": [
@@ -788,6 +744,95 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:91fe418e79c52d8b4b57228ee8dcafce8332be38d486813205aca503c11b8903",
+      "checklist": "sha256:832069c40ff19354302168d964718e017d837a40f0ddf2d4e9d77329c8875e0c",
+      "images": {
+        "clinical": "sha256:4770374e5db48510a503190d41ba6e3e80449b4b280c6bad707e5e8c851b3dfe",
+        "consulting": "sha256:6d41258dcf9c5b64bd31a90adb43315db06ad1e783eddae2aa0e7a7cb84e9f63",
+        "editorial": "sha256:8fb819d60f3a7d000e25b8337e76fc8213480597a49bce0e4afa42d1391dae1a",
+        "midnight": "sha256:f884f5e71f0c5ad0ac45c2cecc4cbbf3c79e70f0a63c6945f93805f68afacf0a",
+        "neutral": "sha256:ad1593d02372f54344214624dc466a0822547197596cabdfa2e313159a51460d",
+        "technical": "sha256:09d0a37e15b1b2892cd584661bfe733ecb96155deb9ac5918ee5a9677c8e1cbf"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside the in-table bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside bars."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside bars."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:4770374e5db48510a503190d41ba6e3e80449b4b280c6bad707e5e8c851b3dfe",
+      "freshHash": "sha256:4770374e5db48510a503190d41ba6e3e80449b4b280c6bad707e5e8c851b3dfe",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:6d41258dcf9c5b64bd31a90adb43315db06ad1e783eddae2aa0e7a7cb84e9f63",
+      "freshHash": "sha256:6d41258dcf9c5b64bd31a90adb43315db06ad1e783eddae2aa0e7a7cb84e9f63",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:8fb819d60f3a7d000e25b8337e76fc8213480597a49bce0e4afa42d1391dae1a",
+      "freshHash": "sha256:8fb819d60f3a7d000e25b8337e76fc8213480597a49bce0e4afa42d1391dae1a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:f884f5e71f0c5ad0ac45c2cecc4cbbf3c79e70f0a63c6945f93805f68afacf0a",
+      "freshHash": "sha256:f884f5e71f0c5ad0ac45c2cecc4cbbf3c79e70f0a63c6945f93805f68afacf0a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:ad1593d02372f54344214624dc466a0822547197596cabdfa2e313159a51460d",
+      "freshHash": "sha256:ad1593d02372f54344214624dc466a0822547197596cabdfa2e313159a51460d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:e3eea6cd613c7fc83b83043cae93cb98f681631f017bcab3ebead3bb07808a55",
+      "freshHash": "sha256:09d0a37e15b1b2892cd584661bfe733ecb96155deb9ac5918ee5a9677c8e1cbf",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    }
+  }
 }

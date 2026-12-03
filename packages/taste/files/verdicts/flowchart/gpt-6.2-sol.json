@@ -6,7 +6,15 @@
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:89a004d85202f0c778349737816d2ed64e3ee9ad456133d042359605532159bc",
+    "consulting": "sha256:9b5718f915dc85994f33046bcfb1e08485eba5e32387745ba5584c9fb29674a6",
+    "editorial": "sha256:3ff2fad78a456cc4ec177e5cc254cedf5d76d08c6152997002aac048e33b56c0",
+    "midnight": "sha256:eac356bcab31c02fa3133f305219cf721e1fa1edb682449049d6b484f4bf21c7",
+    "neutral": "sha256:521634404c066efc4b74a0aaaf7952ed2711c3314766dd0d1f55a1ca0e781bbf",
+    "technical": "sha256:30bcc9bb18a96d37a59916bff8cf0116d6f0dab09869aa0a796f7656cb5687a4"
+  },
   "answers": {
     "clinical": {
       "flowchart-decision-splits": {
@@ -33,10 +41,6 @@
         "answer": "yes",
         "evidence": "Rectangles mark actions, a diamond marks the question, and ovals mark endpoints."
       },
-      "flowchart-link-key": {
-        "answer": "n/a",
-        "evidence": "All links use solid slate lines with triangular tips."
-      },
       "flowchart-routing": {
         "answer": "yes",
         "evidence": "The return stays beneath the main row and the two answer labels occupy separate gaps."
@@ -48,6 +52,10 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark text sits on pale slate shapes."
+      },
+      "flowchart-link-key": {
+        "answer": "yes",
+        "evidence": "Solid blue-gray lines with filled triangular heads connect the entire claim route, including the downward No path and its bend back to Check the receipts."
       }
     },
     "consulting": {
@@ -75,10 +83,6 @@
         "answer": "yes",
         "evidence": "Rectangles mark actions, a diamond marks the decision and ovals mark endpoints."
       },
-      "flowchart-link-key": {
-        "answer": "n/a",
-        "evidence": "Every link is a solid gray arrow."
-      },
       "flowchart-routing": {
         "answer": "yes",
         "evidence": "Connectors clear unrelated shapes and the answers occupy separate gaps."
@@ -90,6 +94,10 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Navy text stands on pale-gray fills."
+      },
+      "flowchart-link-key": {
+        "answer": "yes",
+        "evidence": "The arrow from Claim filed and the elbow returning from the correction step have the same solid gray line and arrowhead as the payment path."
       }
     },
     "editorial": {
@@ -117,10 +125,6 @@
         "answer": "yes",
         "evidence": "Three actions use rectangles and only the test uses a diamond."
       },
-      "flowchart-link-key": {
-        "answer": "n/a",
-        "evidence": "Brown connectors share a stroke and tip."
-      },
       "flowchart-routing": {
         "answer": "yes",
         "evidence": "The brown elbow clears the boxes and answers sit in separate gaps."
@@ -132,6 +136,10 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black text stands on beige nodes."
+      },
+      "flowchart-link-key": {
+        "answer": "yes",
+        "evidence": "Both exits from the beige decision diamond and the rework route use the same brown stroke and filled arrowhead as the arrow into Claim paid."
       }
     },
     "midnight": {
@@ -159,10 +167,6 @@
         "answer": "yes",
         "evidence": "Rectangles mark actions, one diamond marks the test, and ovals mark endpoints."
       },
-      "flowchart-link-key": {
-        "answer": "n/a",
-        "evidence": "All links repeat the solid light-slate arrow."
-      },
       "flowchart-routing": {
         "answer": "yes",
         "evidence": "Arrows stay between shapes and answer labels have separate gaps."
@@ -174,6 +178,10 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "White lettering stands out on navy shapes."
+      },
+      "flowchart-link-key": {
+        "answer": "yes",
+        "evidence": "The pale slate connector from Check the receipts to the diamond matches the line and arrowhead on the return from Ask the employee to fix them."
       }
     },
     "neutral": {
@@ -201,10 +209,6 @@
         "answer": "yes",
         "evidence": "Actions share rectangles and the question is the only diamond."
       },
-      "flowchart-link-key": {
-        "answer": "n/a",
-        "evidence": "A single solid gray arrow style serves all links."
-      },
       "flowchart-routing": {
         "answer": "yes",
         "evidence": "The return stays clear of the main row and answer labels do not overlap."
@@ -216,6 +220,10 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black labels stand out on pale gray."
+      },
+      "flowchart-link-key": {
+        "answer": "yes",
+        "evidence": "Yes and No are written on matching dark-gray connectors with the same triangular heads, and the rest of the links use that treatment too."
       }
     },
     "technical": {
@@ -243,10 +251,6 @@
         "answer": "yes",
         "evidence": "Actions use rectangles, the decision a diamond, and endpoints ovals."
       },
-      "flowchart-link-key": {
-        "answer": "n/a",
-        "evidence": "All arrows have the same solid slate stroke and tip."
-      },
       "flowchart-routing": {
         "answer": "yes",
         "evidence": "The return and the two answer labels clear unrelated nodes."
@@ -258,59 +262,11 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Navy type is distinct on blue-gray shapes."
+      },
+      "flowchart-link-key": {
+        "answer": "yes",
+        "evidence": "The pale blue flow uses a single slate arrow treatment through the two-line decision diamond, the return loop and the route into the heavier outlined end oval."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:89a004d85202f0c778349737816d2ed64e3ee9ad456133d042359605532159bc",
-    "consulting": "sha256:9b5718f915dc85994f33046bcfb1e08485eba5e32387745ba5584c9fb29674a6",
-    "editorial": "sha256:3ff2fad78a456cc4ec177e5cc254cedf5d76d08c6152997002aac048e33b56c0",
-    "midnight": "sha256:eac356bcab31c02fa3133f305219cf721e1fa1edb682449049d6b484f4bf21c7",
-    "neutral": "sha256:521634404c066efc4b74a0aaaf7952ed2711c3314766dd0d1f55a1ca0e781bbf",
-    "technical": "sha256:30bcc9bb18a96d37a59916bff8cf0116d6f0dab09869aa0a796f7656cb5687a4"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:89a004d85202f0c778349737816d2ed64e3ee9ad456133d042359605532159bc",
-      "freshHash": "sha256:89a004d85202f0c778349737816d2ed64e3ee9ad456133d042359605532159bc",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:9b5718f915dc85994f33046bcfb1e08485eba5e32387745ba5584c9fb29674a6",
-      "freshHash": "sha256:9b5718f915dc85994f33046bcfb1e08485eba5e32387745ba5584c9fb29674a6",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:3ff2fad78a456cc4ec177e5cc254cedf5d76d08c6152997002aac048e33b56c0",
-      "freshHash": "sha256:3ff2fad78a456cc4ec177e5cc254cedf5d76d08c6152997002aac048e33b56c0",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:eac356bcab31c02fa3133f305219cf721e1fa1edb682449049d6b484f4bf21c7",
-      "freshHash": "sha256:eac356bcab31c02fa3133f305219cf721e1fa1edb682449049d6b484f4bf21c7",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:521634404c066efc4b74a0aaaf7952ed2711c3314766dd0d1f55a1ca0e781bbf",
-      "freshHash": "sha256:521634404c066efc4b74a0aaaf7952ed2711c3314766dd0d1f55a1ca0e781bbf",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:30bcc9bb18a96d37a59916bff8cf0116d6f0dab09869aa0a796f7656cb5687a4",
-      "freshHash": "sha256:30bcc9bb18a96d37a59916bff8cf0116d6f0dab09869aa0a796f7656cb5687a4",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -692,6 +648,101 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:eb90789e89a40f9a7ce5df6faaf86799d085f426c64922184f17320ead2ba358",
+      "checklist": "sha256:0dc75dbaca36f213256dd3b7d9fc86f2ab94fd7ebc3cdc16830d5eb7b1fb82fa",
+      "images": {
+        "clinical": "sha256:89a004d85202f0c778349737816d2ed64e3ee9ad456133d042359605532159bc",
+        "consulting": "sha256:9b5718f915dc85994f33046bcfb1e08485eba5e32387745ba5584c9fb29674a6",
+        "editorial": "sha256:3ff2fad78a456cc4ec177e5cc254cedf5d76d08c6152997002aac048e33b56c0",
+        "midnight": "sha256:eac356bcab31c02fa3133f305219cf721e1fa1edb682449049d6b484f4bf21c7",
+        "neutral": "sha256:521634404c066efc4b74a0aaaf7952ed2711c3314766dd0d1f55a1ca0e781bbf",
+        "technical": "sha256:30bcc9bb18a96d37a59916bff8cf0116d6f0dab09869aa0a796f7656cb5687a4"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "flowchart-link-key": {
+            "answer": "n/a",
+            "evidence": "All links use solid slate lines with triangular tips."
+          }
+        },
+        "consulting": {
+          "flowchart-link-key": {
+            "answer": "n/a",
+            "evidence": "Every link is a solid gray arrow."
+          }
+        },
+        "editorial": {
+          "flowchart-link-key": {
+            "answer": "n/a",
+            "evidence": "Brown connectors share a stroke and tip."
+          }
+        },
+        "midnight": {
+          "flowchart-link-key": {
+            "answer": "n/a",
+            "evidence": "All links repeat the solid light-slate arrow."
+          }
+        },
+        "neutral": {
+          "flowchart-link-key": {
+            "answer": "n/a",
+            "evidence": "A single solid gray arrow style serves all links."
+          }
+        },
+        "technical": {
+          "flowchart-link-key": {
+            "answer": "n/a",
+            "evidence": "All arrows have the same solid slate stroke and tip."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:89a004d85202f0c778349737816d2ed64e3ee9ad456133d042359605532159bc",
+      "freshHash": "sha256:89a004d85202f0c778349737816d2ed64e3ee9ad456133d042359605532159bc",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:9b5718f915dc85994f33046bcfb1e08485eba5e32387745ba5584c9fb29674a6",
+      "freshHash": "sha256:9b5718f915dc85994f33046bcfb1e08485eba5e32387745ba5584c9fb29674a6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:3ff2fad78a456cc4ec177e5cc254cedf5d76d08c6152997002aac048e33b56c0",
+      "freshHash": "sha256:3ff2fad78a456cc4ec177e5cc254cedf5d76d08c6152997002aac048e33b56c0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:eac356bcab31c02fa3133f305219cf721e1fa1edb682449049d6b484f4bf21c7",
+      "freshHash": "sha256:eac356bcab31c02fa3133f305219cf721e1fa1edb682449049d6b484f4bf21c7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:521634404c066efc4b74a0aaaf7952ed2711c3314766dd0d1f55a1ca0e781bbf",
+      "freshHash": "sha256:521634404c066efc4b74a0aaaf7952ed2711c3314766dd0d1f55a1ca0e781bbf",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:30bcc9bb18a96d37a59916bff8cf0116d6f0dab09869aa0a796f7656cb5687a4",
+      "freshHash": "sha256:30bcc9bb18a96d37a59916bff8cf0116d6f0dab09869aa0a796f7656cb5687a4",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

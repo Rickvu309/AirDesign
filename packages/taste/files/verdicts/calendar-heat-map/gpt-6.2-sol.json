@@ -41,10 +41,6 @@
         "answer": "yes",
         "evidence": "The month abbreviations, weekday names and scale lettering all read horizontally."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The calendar categories are short month, weekday and year labels."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "Weekday labels sit beside rows of daily cells. The exhibit has no horizontal bars."
@@ -213,10 +209,6 @@
         "answer": "yes",
         "evidence": "The calendar month names, row labels and color-scale text are horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The row and column categories are abbreviated weekdays and months with short names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The browns fill equal calendar squares, with no horizontal bars to label."
@@ -298,10 +290,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "The pale month headings and weekday labels, as well as the scale numerals, read left to right on horizontal baselines."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The named calendar categories are compact labels such as Sep and Fri."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -471,10 +459,6 @@
         "answer": "yes",
         "evidence": "Month abbreviations, weekday names and the scale labels all sit on horizontal baselines."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The calendar headings use short year, month and weekday categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The calendar has rows of equal daily squares and no horizontal data bars."
@@ -576,5 +560,72 @@
       "percentOverDelta": 0,
       "maxChannelDelta": 0
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:0c75b4316d2a806eda81627dd070d3c2fb1c65ad9555dc50e86d0a7800de224b",
+      "checklist": "sha256:d64603dcc212cc5b99717620b5e23d5a7eca1e88f2a35c0fed78f9575ca4f172",
+      "images": {
+        "clinical": "sha256:31070558e0a38ae13782314910df85f1baf7e15014b35a3b6a6286e1ddf140f7",
+        "consulting": "sha256:63447b59ff24c639541c9e84239c25902af3b342c48b084fc5b9c6f5184b3243",
+        "editorial": "sha256:5585cdd1d924c26d281e89aab2bc289bf2aea08299e23e4d0d41a0c2afb5f81b",
+        "midnight": "sha256:01fdd9b6213d91c6fd6ba1b63a7851e115b30cfa3207a5674671bf82afd2199b",
+        "neutral": "sha256:132b5077b527b18e7596f70a689953aab70e102bf91f5ae5ab6a30ad35bcdf28",
+        "technical": "sha256:d73778ec50cfeb691af7764a970e2f8c8ae2a99ce5749ae769d19ba8b69b76df"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The calendar categories are short month, weekday and year labels."
+          }
+        },
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The row and column categories are abbreviated weekdays and months with short names."
+          }
+        },
+        "midnight": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The named calendar categories are compact labels such as Sep and Fri."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The calendar headings use short year, month and weekday categories."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    }
+  ]
 }

@@ -1,0 +1,22 @@
+{
+  "block": "list",
+  "variant": "bullet",
+  "definition": "sha256:f3c6771ad83c2576d5167e82c6acb9fd177729919ba69fececb12add0ccd2640",
+  "checklist": "sha256:3e3410561c39d28c7f32ada91aad322a236d5f5fca2cdd0a1d39173949820836",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:cdf03a00a0a7a34e829b587f4648ce5c6b3329b25aa05c072e8c55a95ff25ec0"
+  },
+  "answers": {
+    "clinical": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not an ordered list: clinical white slide lists five unranked customer frictions using dark sans-serif text and round bullets."
+      }
+    }
+  }
+}

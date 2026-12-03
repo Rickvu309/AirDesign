@@ -1,0 +1,25 @@
+{
+  "block": "30-60-90",
+  "definition": "sha256:29780f8298726b3b8687a02e114cd32efcd965f2d85f74a8ce014edf8095d351",
+  "checklist": "sha256:3d1c329323d0e5316147388c316f41deae89d8e77db397d9aefd25061325a8a0",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "editorial": "sha256:2ce8b9783b29f10e55f53fec2c5634df20588343acc7ff799b29a94de228591a"
+  },
+  "answers": {
+    "editorial": {
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "On warm cream, the unordered lists in Days 1–30: Learn and Days 31–60: Decide use round bullets, while only the sequential Days 61–90: Deliver steps are numbered 1–4."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The warm-cream slide shows three vertical phase cards (Days 1–30: Learn, Days 31–60: Decide, Days 61–90: Deliver) with lists and Result footers, with no horizontal bars beside category labels."
+      }
+    }
+  }
+}

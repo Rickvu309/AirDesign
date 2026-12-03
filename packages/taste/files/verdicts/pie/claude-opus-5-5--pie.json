@@ -1,0 +1,36 @@
+{
+  "block": "pie",
+  "variant": "pie",
+  "definition": "sha256:e8accce50399faf58b17e806a27182bdc3d4c20a8aedfd611f71f44e31bbfd55",
+  "checklist": "sha256:8a985cd41d698336cefdf95671fca73a82178ab4d797dd3ffec6bf27d79e44c2",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:a2acb166baef247d4f39fb6f7ef091e821263c63b8c9dc3a4003d9c07d4f04af",
+    "editorial": "sha256:cdf74214b4e4ac3e0796b7e443c34c5803a2942fbd9d316df255f0409a1f3c8e",
+    "technical": "sha256:dd8f64bc740481583bd160a4f649f7a2413f752c6fc821f5f55c7e369628b349"
+  },
+  "answers": {
+    "clinical": {
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "'Source: British Board of Trade inquiry (1912), Titanic table in R datasets' starts at the same left edge as the title and subtitle, below the blue/grey pie."
+      }
+    },
+    "editorial": {
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The grey source line under the rust and taupe pie is flush left, beginning at the same x as 'About two in three people aboard the Titanic died'."
+      }
+    },
+    "technical": {
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Source text is left-aligned on the title's left margin, sitting just under the navy 67.7% Died slice, while the pie itself is indented to the right."
+      }
+    }
+  }
+}

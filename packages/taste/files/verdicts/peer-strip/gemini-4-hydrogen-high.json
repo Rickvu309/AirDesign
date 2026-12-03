@@ -1,0 +1,53 @@
+{
+  "block": "peer-strip",
+  "definition": "sha256:9a27f027f9c5f57ea84e0b9c223904a05e1e0296037b5351bfc94f0bc3f020ee",
+  "checklist": "sha256:608b873249582482279c0a68b39c99df94c619def0c6fd546d28b9c2a7be19dd",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "technical": "sha256:bbad3a0eadbd9c3200fb9eacb6bed4543d09f828f2dcf44dfb538d2c0a3c5bef",
+    "clinical": "sha256:411a8c8aa48895adfeb444a4c25e25e70ee1566ff28f0ac4f57d7ece7a983fcc",
+    "consulting": "sha256:37cf7761702a0f4dc766729cf7ff30ac39dba849230d1b04765be269bdefb56d",
+    "midnight": "sha256:c1bd4f0883d1265e5de915366a9b1c41fa9d438b4af3b3f31004e7b59877b53d",
+    "neutral": "sha256:cf2aebce3645c2ee8600024243f9d7ff690b3d1ba575e823f0848b19be750d05"
+  },
+  "answers": {
+    "clinical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the clinical peer-strip shows dot markers along a single horizontal track with alternating top/bottom labels and no bars."
+      }
+    },
+    "consulting": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the consulting slide uses a horizontal dot-strip with a bright cobalt North hub dot and labels above/below the line."
+      }
+    },
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the dark midnight slide plots peer points along a horizontal axis line with periwinkle highlight on North hub."
+      }
+    },
+    "neutral": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the neutral white slide renders a horizontal dot-strip track with labels above and below the markers, rather than horizontal bars."
+      }
+    },
+    "technical": {
+      "peer-strip-04": {
+        "answer": "n/a",
+        "evidence": "No tied values; the five markers along the horizontal strip have distinct percentages (West hub 81, South hub 87, East hub 90, Service target 92, North hub 96)."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the technical peer-strip plots circular dot markers along a horizontal number line with labels positioned above and below the track."
+      }
+    }
+  }
+}

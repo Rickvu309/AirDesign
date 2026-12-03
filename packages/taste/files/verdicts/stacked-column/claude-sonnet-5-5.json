@@ -7,7 +7,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:56275248e20609a0affa3712e62238111348b655c2f76a18620d9a0cec358203",
+    "consulting": "sha256:4052a91ca877ea9099409765a458a9198882c149c891fb2773b1d19993834f28",
+    "editorial": "sha256:8d13ae1fc5b55364cd0565df0764860a879c88ae754df8b5f3329095f651945a",
+    "midnight": "sha256:f74244ccf0a0f4a1dc5440740329d5f29ece8e90891f34fa5abad1b4851d0a94",
+    "neutral": "sha256:572570dbd3c494a9b505e4bd5ce7c34fc313f032b150770ff00672c16674586b",
+    "technical": "sha256:c7bdd5fcfb7e75bda05d927e319b14186b2539838da57b1b234e0641a34c6f3a"
+  },
   "answers": {
     "clinical": {
       "stack-parts": {
@@ -34,38 +42,6 @@
         "answer": "yes",
         "evidence": "Oct-Dec, Apr-Jun, Jan-Mar, Jul-Sep are named right of the last column, level with its segments, with no separate key."
       },
-      "stack-negative": {
-        "answer": "n/a",
-        "evidence": "No negative segments."
-      },
-      "stack-hundred": {
-        "answer": "n/a",
-        "evidence": "Absolute totals chart, not the 100% variant."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Vertical columns, no horizontal bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart; the totals sit above the columns anyway."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no negative values."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; labels such as 0.883 and 5.71 are at most three digits anyway."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "White on strong blue and dark text on the three greys."
@@ -82,14 +58,6 @@
         "answer": "yes",
         "evidence": "All labels horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short labels only."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels on white."
@@ -102,21 +70,9 @@
         "answer": "yes",
         "evidence": "Jul-Sep is the largest segment in every column (1.17, 1.34, 1.4, 1.57, 1.74)."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure (international airline passengers by quarter), period 1956-1960 and unit millions."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS financial."
       },
       "header-contrast": {
         "answer": "yes",
@@ -126,17 +82,69 @@
         "answer": "yes",
         "evidence": "Names Box, Jenkins and Reinsel and the AirPassengers series in R datasets."
       },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate source text on white."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The totals 3.94, 4.42, 4.57, 5.14, 5.71 sit above their columns; all values are positive, with segment values inside."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Labels use at most three digits such as 0.883, 1.17, 3.94, already scaled to millions."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Year labels 1956 to 1960 and the legend labels Oct–Dec, Apr–Jun, Jan–Mar, Jul–Sep are short and complete."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Headline 'July to September was the busiest quarter every year' is 9 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title starts with the finding 'July to September was the busiest quarter'."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle 'International airline passengers by quarter, 1956–1960, millions' gives the subject, quarterly measure with unit millions, and the period."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The grey Source line sits directly under the year axis labels."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Source text starts at the left margin like the headline."
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "Quarterly segments (1.17, 0.878, 1.01, 0.883 for 1956 ...) are all positive; nothing is drawn below zero."
+      },
+      "stack-hundred": {
+        "answer": "n/a",
+        "evidence": "Columns have different totals 3.94 to 5.71 so this is an absolute stack, not 100%."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No outside labels on horizontal bars: segment values are inside vertical columns and the totals 3.94 to 5.71 are above them."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: five absolute stacked columns only, with no delta or change indicator."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: vertical stacks with a medical-blue Jul-Sep base, year labels below and the quarter key at the right edge."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: five vertical stacks with clinical blue Jul-Sep bases, grey quarters and total labels above."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: segment labels such as 1.11 and 1.29 and totals like 5.14 are all positive."
       }
     },
     "consulting": {
@@ -164,38 +172,6 @@
         "answer": "yes",
         "evidence": "Quarter names right of the last column, level with its segments; no key."
       },
-      "stack-negative": {
-        "answer": "n/a",
-        "evidence": "No negatives."
-      },
-      "stack-hundred": {
-        "answer": "n/a",
-        "evidence": "Not the 100% variant."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; totals sit above columns anyway."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; at most three digits anyway."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "White on bright blue (about 5.7:1) and dark text on the greys."
@@ -212,14 +188,6 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short labels."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels on white."
@@ -232,21 +200,9 @@
         "answer": "yes",
         "evidence": "Jul-Sep is the largest segment each year."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives passengers by quarter, 1956-1960, millions."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS financial."
       },
       "header-contrast": {
         "answer": "yes",
@@ -256,17 +212,69 @@
         "answer": "yes",
         "evidence": "Box, Jenkins and Reinsel, AirPassengers series (R datasets)."
       },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey source on white, about 5.7:1."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Totals 3.94 through 5.71 are printed above each column; none is negative."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Labels such as 0.972, 1.34 and 5.71 have at most three digits, in millions."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Axis years and quarter labels Jul–Sep, Jan–Mar are short and unclipped."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The dark bold headline has 9 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline leads with 'July to September', the key finding."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The grey subtitle names international airline passengers by quarter, 1956–1960, in millions: subject, unit and period."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Source line is placed directly below the year labels."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The source line is flush left with the title."
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "All four quarters are positive for each year; no segment goes below zero."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "Labels are absolute millions of passengers; no variance marks."
+      },
+      "stack-hundred": {
+        "answer": "n/a",
+        "evidence": "Not a 100% stacked chart: five absolute-value stacked columns (1956-1960) with different heights and totals 3.94 to 5.71 million printed above them."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the columns are vertical, with year labels beneath and quarter names Oct-Dec to Jul-Sep as a right-hand series key."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the columns are vertical, with labels inside the segments and totals above."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: five stacked columns of bright blue and grey segments with totals above."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: labels range from 0.883 to 1.74 and totals from 3.94 to 5.71."
       }
     },
     "editorial": {
@@ -294,38 +302,6 @@
         "answer": "yes",
         "evidence": "Quarter names right of last column, level with segments."
       },
-      "stack-negative": {
-        "answer": "n/a",
-        "evidence": "No negatives."
-      },
-      "stack-hundred": {
-        "answer": "n/a",
-        "evidence": "Not the 100% variant."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; totals above columns anyway."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; at most three digits anyway."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "White on rust (about 5.5:1) and dark text on the warm greys."
@@ -342,14 +318,6 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short labels."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels on cream."
@@ -362,21 +330,9 @@
         "answer": "yes",
         "evidence": "Jul-Sep is the largest segment each year."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives passengers by quarter, 1956-1960, millions."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS financial."
       },
       "header-contrast": {
         "answer": "yes",
@@ -386,17 +342,69 @@
         "answer": "yes",
         "evidence": "Box, Jenkins and Reinsel, AirPassengers series (R datasets)."
       },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Brown-grey source on cream, about 5:1."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Totals 3.94 to 5.71 sit above the columns, with positive segment labels inside."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "Every value shown is positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Labels are limited to three digits (0.883, 1.57, 5.14), already scaled to millions."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Years and quarter labels such as Apr–Jun are short and complete."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The bold black headline is 9 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key information 'July to September was the busiest quarter' comes first."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Warm grey subtitle states airline passengers by quarter, 1956–1960, millions."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The source line sits right under the axis labels."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The source starts at the left margin matching the title."
+      },
+      "stack-hundred": {
+        "answer": "n/a",
+        "evidence": "Not a 100% stacked chart: five rust-and-grey stacked columns of rising height, totals 3.94 up to 5.71 printed above each."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No outside labels on horizontal bars: values sit inside vertical column segments and the totals sit above the columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: the chart shows only absolute quarterly passenger stacks, with no delta bars or change markers."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: vertical columns with year labels centred beneath; the quarter names on the right are a stack key, not bar labels."
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "No negative segments: all four quarter segments in each column stack upward from the zero axis."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: five stacked columns with rust Jul-Sep bases and grey upper quarters, with totals above."
       }
     },
     "midnight": {
@@ -424,38 +432,6 @@
         "answer": "yes",
         "evidence": "Quarter names right of last column, level with segments."
       },
-      "stack-negative": {
-        "answer": "n/a",
-        "evidence": "No negatives."
-      },
-      "stack-hundred": {
-        "answer": "n/a",
-        "evidence": "Not the 100% variant."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; totals above columns anyway."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; at most three digits."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on light blue and white on the slate segments; the lightest slate (Jan-Mar) is about 4.8:1."
@@ -472,14 +448,6 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short labels."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light labels on dark navy."
@@ -492,21 +460,9 @@
         "answer": "yes",
         "evidence": "Jul-Sep is the largest segment each year."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives passengers by quarter, 1956-1960, millions."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS financial."
       },
       "header-contrast": {
         "answer": "yes",
@@ -516,17 +472,69 @@
         "answer": "yes",
         "evidence": "Box, Jenkins and Reinsel, AirPassengers series (R datasets)."
       },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Light grey-blue on dark navy, about 8:1."
+      },
+      "stack-negative": {
+        "answer": "yes",
+        "evidence": "On navy, the light-blue Jul–Sep base and the slate segments above are all positive; nothing falls below zero."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "White totals 3.94 through 5.71 sit above each column and no value is negative."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All labelled values are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Labels have at most three digits (e.g. 0.878, 1.74, 4.57), expressed in millions."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Year labels and quarter names Oct–Dec to Jul–Sep are brief and fully displayed."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "White headline is 9 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with 'July to September was the busiest quarter'."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Pale subtitle names the airline passenger subject, quarterly measure in millions and years 1956–1960."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Muted grey-blue source line is beneath the year axis."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Source is left-aligned with the headline."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "Labels are absolute millions (1.17 ... 5.71); no variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Dark stacked columns with quarter segments; no line chart."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Vertical columns with years below and quarter names at right of the last column; no horizontal bars."
+      },
+      "stack-hundred": {
+        "answer": "n/a",
+        "evidence": "Not a 100% stacked chart: dark-theme stacks in slate with a bright-blue Jul-Sep base, heights growing with totals 3.94 to 5.71."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No outside labels on horizontal bars: the bars are vertical, segment values sit inside the segments and totals sit above each column."
       }
     },
     "neutral": {
@@ -554,38 +562,6 @@
         "answer": "yes",
         "evidence": "Quarter names right of last column, level with segments."
       },
-      "stack-negative": {
-        "answer": "n/a",
-        "evidence": "No negatives."
-      },
-      "stack-hundred": {
-        "answer": "n/a",
-        "evidence": "Not the 100% variant."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; totals above columns anyway."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; at most three digits."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "White on royal blue and dark text on the greys."
@@ -602,14 +578,6 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short labels."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels on white."
@@ -622,21 +590,9 @@
         "answer": "yes",
         "evidence": "Jul-Sep is the largest segment each year."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives passengers by quarter, 1956-1960, millions."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS financial."
       },
       "header-contrast": {
         "answer": "yes",
@@ -646,17 +602,69 @@
         "answer": "yes",
         "evidence": "Box, Jenkins and Reinsel, AirPassengers series (R datasets)."
       },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey source on white, about 5.7:1."
+      },
+      "stack-negative": {
+        "answer": "yes",
+        "evidence": "The blue Jul–Sep base and grey quarters stack upward and are all positive, so no net-total marker is needed."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Totals above the five columns read 3.94, 4.42, 4.57, 5.14, 5.71, none negative."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Labels carry at most three digits like 1.02, 1.4 and 5.71."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The year and quarter labels are short and complete."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The black headline is 9 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The finding 'July to September was the busiest quarter' is first."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Grey subtitle gives international airline passengers by quarter, 1956–1960, in millions."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The source line is immediately below the axis labels."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "It starts at the left margin like the title."
+      },
+      "stack-hundred": {
+        "answer": "n/a",
+        "evidence": "Not a 100% stacked chart: white-background stacks in greys with a royal-blue Jul-Sep base, columns of unequal height and totals 3.94 to 5.71."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No outside labels on horizontal bars: values are inside vertical column segments and totals stand above the columns."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: five vertical columns with years beneath and a right-hand quarter key (Oct-Dec, Apr-Jun, Jan-Mar, Jul-Sep)."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: five yearly stacks of quarterly passenger millions, with Jul-Sep in blue and the totals above."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: stacked columns for 1956 to 1960 with totals from 3.94 to 5.71 above them."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: every label is a positive figure such as 0.878, 1.74 or 5.14."
       }
     },
     "technical": {
@@ -684,38 +692,6 @@
         "answer": "yes",
         "evidence": "Quarter names right of last column, level with segments."
       },
-      "stack-negative": {
-        "answer": "n/a",
-        "evidence": "No negatives."
-      },
-      "stack-hundred": {
-        "answer": "n/a",
-        "evidence": "Not the 100% variant."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; totals above columns anyway."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; at most three digits."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "White on dark blue and dark text on the blue-greys."
@@ -732,14 +708,6 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short labels."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels on near-white."
@@ -752,21 +720,9 @@
         "answer": "yes",
         "evidence": "Jul-Sep is the largest segment each year."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives passengers by quarter, 1956-1960, millions."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS financial."
       },
       "header-contrast": {
         "answer": "yes",
@@ -776,70 +732,70 @@
         "answer": "yes",
         "evidence": "Box, Jenkins and Reinsel, AirPassengers series (R datasets)."
       },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate source on near-white, about 7:1."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Totals 3.94 to 5.71 are placed above the columns; all positive."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All displayed numbers are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Labels such as 0.972, 1.29 and 5.14 stay within three digits and are in millions."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Years 1956 to 1960 and quarter names Jan–Mar, Jul–Sep are short and whole."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The navy headline is 9 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline begins with the key finding about July to September."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Slate subtitle states international airline passengers by quarter, 1956–1960, millions."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The source line sits directly below the year axis."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Source is flush left at the same margin as the title."
+      },
+      "stack-hundred": {
+        "answer": "n/a",
+        "evidence": "Not a 100% stacked chart: pale-blue background stacks with a navy Jul-Sep base, columns rising in height with printed totals 3.94 to 5.71."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No outside labels on horizontal bars: segment values sit inside vertical columns and the totals sit above them."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: vertical stacked columns, years centred below each and the quarter key listed at the far right."
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "No negative segments: every navy and grey segment is drawn above the baseline, from 0.878 to 1.74."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: navy Jul-Sep and grey quarter segments show passenger volumes, not differences."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: five stacked columns with totals 3.94, 4.42, 4.57, 5.14 and 5.71 above them."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:56275248e20609a0affa3712e62238111348b655c2f76a18620d9a0cec358203",
-    "consulting": "sha256:4052a91ca877ea9099409765a458a9198882c149c891fb2773b1d19993834f28",
-    "editorial": "sha256:8d13ae1fc5b55364cd0565df0764860a879c88ae754df8b5f3329095f651945a",
-    "midnight": "sha256:f74244ccf0a0f4a1dc5440740329d5f29ece8e90891f34fa5abad1b4851d0a94",
-    "neutral": "sha256:572570dbd3c494a9b505e4bd5ce7c34fc313f032b150770ff00672c16674586b",
-    "technical": "sha256:c7bdd5fcfb7e75bda05d927e319b14186b2539838da57b1b234e0641a34c6f3a"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:56275248e20609a0affa3712e62238111348b655c2f76a18620d9a0cec358203",
-      "freshHash": "sha256:56275248e20609a0affa3712e62238111348b655c2f76a18620d9a0cec358203",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:4052a91ca877ea9099409765a458a9198882c149c891fb2773b1d19993834f28",
-      "freshHash": "sha256:4052a91ca877ea9099409765a458a9198882c149c891fb2773b1d19993834f28",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:8d13ae1fc5b55364cd0565df0764860a879c88ae754df8b5f3329095f651945a",
-      "freshHash": "sha256:8d13ae1fc5b55364cd0565df0764860a879c88ae754df8b5f3329095f651945a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:f74244ccf0a0f4a1dc5440740329d5f29ece8e90891f34fa5abad1b4851d0a94",
-      "freshHash": "sha256:f74244ccf0a0f4a1dc5440740329d5f29ece8e90891f34fa5abad1b4851d0a94",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:572570dbd3c494a9b505e4bd5ce7c34fc313f032b150770ff00672c16674586b",
-      "freshHash": "sha256:572570dbd3c494a9b505e4bd5ce7c34fc313f032b150770ff00672c16674586b",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:c7bdd5fcfb7e75bda05d927e319b14186b2539838da57b1b234e0641a34c6f3a",
-      "freshHash": "sha256:c7bdd5fcfb7e75bda05d927e319b14186b2539838da57b1b234e0641a34c6f3a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -981,6 +937,510 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:5d5770130e1e6444e5f6d82d1c5b81470264e8d2753600b0cdad2810a347ae26",
+      "checklist": "sha256:458bfab0d5c6cd6e295697027a8500ae29e7b58d53a86d514acbfdbfb1a1da82",
+      "images": {
+        "clinical": "sha256:56275248e20609a0affa3712e62238111348b655c2f76a18620d9a0cec358203",
+        "consulting": "sha256:4052a91ca877ea9099409765a458a9198882c149c891fb2773b1d19993834f28",
+        "editorial": "sha256:8d13ae1fc5b55364cd0565df0764860a879c88ae754df8b5f3329095f651945a",
+        "midnight": "sha256:f74244ccf0a0f4a1dc5440740329d5f29ece8e90891f34fa5abad1b4851d0a94",
+        "neutral": "sha256:572570dbd3c494a9b505e4bd5ce7c34fc313f032b150770ff00672c16674586b",
+        "technical": "sha256:c7bdd5fcfb7e75bda05d927e319b14186b2539838da57b1b234e0641a34c6f3a"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart; the totals sit above the columns anyway."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; labels such as 0.883 and 5.71 are at most three digits anyway."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short labels only."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS financial."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          }
+        },
+        "consulting": {
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; totals sit above columns anyway."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; at most three digits anyway."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short labels."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS financial."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          }
+        },
+        "editorial": {
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; totals above columns anyway."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; at most three digits anyway."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short labels."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS financial."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          }
+        },
+        "midnight": {
+          "stack-negative": {
+            "answer": "n/a",
+            "evidence": "No negatives."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; totals above columns anyway."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; at most three digits."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short labels."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS financial."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          }
+        },
+        "neutral": {
+          "stack-negative": {
+            "answer": "n/a",
+            "evidence": "No negatives."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; totals above columns anyway."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; at most three digits."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short labels."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS financial."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          }
+        },
+        "technical": {
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; totals above columns anyway."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; at most three digits."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short labels."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS financial."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:5d5770130e1e6444e5f6d82d1c5b81470264e8d2753600b0cdad2810a347ae26",
+      "checklist": "sha256:458bfab0d5c6cd6e295697027a8500ae29e7b58d53a86d514acbfdbfb1a1da82",
+      "images": {
+        "clinical": "sha256:56275248e20609a0affa3712e62238111348b655c2f76a18620d9a0cec358203",
+        "consulting": "sha256:4052a91ca877ea9099409765a458a9198882c149c891fb2773b1d19993834f28",
+        "editorial": "sha256:8d13ae1fc5b55364cd0565df0764860a879c88ae754df8b5f3329095f651945a",
+        "midnight": "sha256:f74244ccf0a0f4a1dc5440740329d5f29ece8e90891f34fa5abad1b4851d0a94",
+        "neutral": "sha256:572570dbd3c494a9b505e4bd5ce7c34fc313f032b150770ff00672c16674586b",
+        "technical": "sha256:c7bdd5fcfb7e75bda05d927e319b14186b2539838da57b1b234e0641a34c6f3a"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "stack-negative": {
+            "answer": "n/a",
+            "evidence": "No negative segments."
+          },
+          "stack-hundred": {
+            "answer": "n/a",
+            "evidence": "Absolute totals chart, not the 100% variant."
+          }
+        },
+        "consulting": {
+          "stack-negative": {
+            "answer": "n/a",
+            "evidence": "No negatives."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          }
+        },
+        "midnight": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:5d5770130e1e6444e5f6d82d1c5b81470264e8d2753600b0cdad2810a347ae26",
+      "checklist": "sha256:458bfab0d5c6cd6e295697027a8500ae29e7b58d53a86d514acbfdbfb1a1da82",
+      "images": {
+        "clinical": "sha256:56275248e20609a0affa3712e62238111348b655c2f76a18620d9a0cec358203",
+        "consulting": "sha256:4052a91ca877ea9099409765a458a9198882c149c891fb2773b1d19993834f28",
+        "editorial": "sha256:8d13ae1fc5b55364cd0565df0764860a879c88ae754df8b5f3329095f651945a",
+        "midnight": "sha256:f74244ccf0a0f4a1dc5440740329d5f29ece8e90891f34fa5abad1b4851d0a94",
+        "neutral": "sha256:572570dbd3c494a9b505e4bd5ce7c34fc313f032b150770ff00672c16674586b",
+        "technical": "sha256:c7bdd5fcfb7e75bda05d927e319b14186b2539838da57b1b234e0641a34c6f3a"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Vertical columns, no horizontal bars."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "consulting": {
+          "stack-hundred": {
+            "answer": "n/a",
+            "evidence": "Not the 100% variant."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "editorial": {
+          "stack-hundred": {
+            "answer": "n/a",
+            "evidence": "Not the 100% variant."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "midnight": {
+          "stack-hundred": {
+            "answer": "n/a",
+            "evidence": "Not the 100% variant."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "neutral": {
+          "stack-hundred": {
+            "answer": "n/a",
+            "evidence": "Not the 100% variant."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "technical": {
+          "stack-hundred": {
+            "answer": "n/a",
+            "evidence": "Not the 100% variant."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:5d5770130e1e6444e5f6d82d1c5b81470264e8d2753600b0cdad2810a347ae26",
+      "checklist": "sha256:458bfab0d5c6cd6e295697027a8500ae29e7b58d53a86d514acbfdbfb1a1da82",
+      "images": {
+        "clinical": "sha256:56275248e20609a0affa3712e62238111348b655c2f76a18620d9a0cec358203",
+        "consulting": "sha256:4052a91ca877ea9099409765a458a9198882c149c891fb2773b1d19993834f28",
+        "editorial": "sha256:8d13ae1fc5b55364cd0565df0764860a879c88ae754df8b5f3329095f651945a",
+        "midnight": "sha256:f74244ccf0a0f4a1dc5440740329d5f29ece8e90891f34fa5abad1b4851d0a94",
+        "neutral": "sha256:572570dbd3c494a9b505e4bd5ce7c34fc313f032b150770ff00672c16674586b",
+        "technical": "sha256:c7bdd5fcfb7e75bda05d927e319b14186b2539838da57b1b234e0641a34c6f3a"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no negative values."
+          }
+        },
+        "consulting": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no negatives."
+          }
+        },
+        "editorial": {
+          "stack-negative": {
+            "answer": "n/a",
+            "evidence": "No negatives."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          }
+        },
+        "neutral": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no negatives."
+          }
+        },
+        "technical": {
+          "stack-negative": {
+            "answer": "n/a",
+            "evidence": "No negatives."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:56275248e20609a0affa3712e62238111348b655c2f76a18620d9a0cec358203",
+      "freshHash": "sha256:56275248e20609a0affa3712e62238111348b655c2f76a18620d9a0cec358203",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:4052a91ca877ea9099409765a458a9198882c149c891fb2773b1d19993834f28",
+      "freshHash": "sha256:4052a91ca877ea9099409765a458a9198882c149c891fb2773b1d19993834f28",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:8d13ae1fc5b55364cd0565df0764860a879c88ae754df8b5f3329095f651945a",
+      "freshHash": "sha256:8d13ae1fc5b55364cd0565df0764860a879c88ae754df8b5f3329095f651945a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:f74244ccf0a0f4a1dc5440740329d5f29ece8e90891f34fa5abad1b4851d0a94",
+      "freshHash": "sha256:f74244ccf0a0f4a1dc5440740329d5f29ece8e90891f34fa5abad1b4851d0a94",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:572570dbd3c494a9b505e4bd5ce7c34fc313f032b150770ff00672c16674586b",
+      "freshHash": "sha256:572570dbd3c494a9b505e4bd5ce7c34fc313f032b150770ff00672c16674586b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:c7bdd5fcfb7e75bda05d927e319b14186b2539838da57b1b234e0641a34c6f3a",
+      "freshHash": "sha256:c7bdd5fcfb7e75bda05d927e319b14186b2539838da57b1b234e0641a34c6f3a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

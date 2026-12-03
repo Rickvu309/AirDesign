@@ -41,10 +41,6 @@
         "answer": "yes",
         "evidence": "London and South East match the names used in the headline."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars appear."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Region names and phase numbers are charcoal on white."
@@ -115,10 +111,6 @@
         "answer": "yes",
         "evidence": "London and South East are named the same way in the title and map."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark callouts are on the white page."
@@ -130,10 +122,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "The phase key resolves numbered labels into dates and also explains the pin and dashed area."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "There are colored regions and no stack."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -188,10 +176,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The same two region names appear in the title and callouts."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -279,10 +263,6 @@
         "answer": "yes",
         "evidence": "The legend names dates for compact phase-number callouts and distinguishes the undated outline and pin."
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack is plotted."
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The key is unenclosed on the navy page."
@@ -336,10 +316,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "London is named consistently in title, key and map."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The marks are regional areas."
       },
       "label-contrast": {
         "answer": "yes",
@@ -410,10 +386,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Both first-phase names repeat the title's wording."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no bar axes or labels."
       },
       "label-contrast": {
         "answer": "yes",
@@ -932,6 +904,105 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:5d18f89165609c88245d3ec4322490cba6eef4be55b38e6399b9cc8e1e9fbbe9",
+      "checklist": "sha256:7a7a8a9bc32ea64631dc630b80cf858af7360b4763e05882ce4fadd5c6cf1b2f",
+      "images": {
+        "clinical": "sha256:4996f9bef9d7ce3dd94e77984ae602f5482738513d46983566c8641f40fd09ca",
+        "consulting": "sha256:26773a2c76813674376658085fa174c1ac5d9cebb316de188caf82578c989e97",
+        "editorial": "sha256:72fb4e65c04b3a0de7eec1f8a1fb8923eb05ba66a8ddf83a77c246c8d0089bbc",
+        "midnight": "sha256:18d046c01efd994ec549404189b821bdf528a519c7c754f14319843cfaa4593c",
+        "neutral": "sha256:71d88fbd96e9d33e5088c6003d7c900e61c5a31c2bcce56a29cdf99ea9285014",
+        "technical": "sha256:3ce17a7cc4afcb200c6edfd35807a7756e88144f4763866de79d013fc9b0dd23"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars appear."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no bars."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "There are colored regions and no stack."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The marks are regional areas."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no bar axes or labels."
+          }
+        },
+        "midnight": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack is plotted."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

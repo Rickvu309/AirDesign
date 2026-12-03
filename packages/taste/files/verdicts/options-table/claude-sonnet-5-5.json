@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:6b12efcad03c280a676e865c047fba3cfab4c43746798323dc63eff27e059b14",
+    "consulting": "sha256:95db73ef3dc3fd24973bc0da1efb2e54179148fa2086d47c9264e5b0fb09d087",
+    "editorial": "sha256:47e09a1fc2577e0458a2a3155197b7fa1fa4b7a845ecd04ad8ef4397f044aad4",
+    "midnight": "sha256:3e23228e691931fe40a94bc0251f954e8d5c5843c92f0fd2218d84b4aed42437",
+    "neutral": "sha256:300e303d9e00c31f2143d8ca374e3fda0fe9f3ae08be26382bad81fc8cae0f1f",
+    "technical": "sha256:abab68db043ca9a7e71344f48334ea2f9742a13b9dc0bc7541d57968869db4df"
+  },
   "answers": {
     "clinical": {
       "options-grid": {
@@ -49,10 +57,6 @@
         "answer": "yes",
         "evidence": "Labels use plain words and the cell text reuses them (partner, vendor, launch)."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars; the row labels share one left edge."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark bold labels on white, and the slate Criterion label on white, exceed 4.5:1."
@@ -80,6 +84,10 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "White bold text on deep blue badge is roughly 6:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "A three-option comparison table (Build in-house, Buy a platform, Partner) with plus, minus and exclamation icons beside text; no horizontal bars."
       }
     },
     "consulting": {
@@ -123,10 +131,6 @@
         "answer": "yes",
         "evidence": "Plain terms are reused between labels and cells."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars; row labels share a left edge."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy labels on white and mid-grey Criterion on white pass 4.5:1."
@@ -154,6 +158,10 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "White on saturated blue is about 5.7:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Grey-shaded recommended column with icon-and-text cells; criteria are table row headers, not bar labels."
       }
     },
     "editorial": {
@@ -197,10 +205,6 @@
         "answer": "yes",
         "evidence": "Same plain wording is used across labels and cells."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars; row labels share a left edge."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on cream and the muted Criterion label stay above 4.5:1."
@@ -228,6 +232,10 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "White on dark rust is about 5.9:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Cream table with a terracotta Recommended tag and icon cells; no bars exist."
       }
     },
     "midnight": {
@@ -246,10 +254,6 @@
       "options-distinct-rows": {
         "answer": "yes",
         "evidence": "Thin lighter rules separate the five rows across all columns, including the raised panel."
-      },
-      "options-complete-comparison": {
-        "answer": "yes",
-        "evidence": "No empty cells; every one has text and an icon."
       },
       "options-visible-recommendation": {
         "answer": "yes",
@@ -270,10 +274,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Labels and cell text use the same plain terms."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars; row labels share a left edge."
       },
       "label-contrast": {
         "answer": "yes",
@@ -302,6 +302,14 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "Dark navy text on bright periwinkle pill is well above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark table with teal, red and amber status icons next to values; no horizontal bars."
+      },
+      "options-complete-comparison": {
+        "answer": "yes",
+        "evidence": "All 15 cells (five criteria across Build in-house, Buy a platform and Partner) carry a value such as $6.2M, 14 months or Held by us plus a plus, minus or exclamation icon; no cell is blank, and none needs a gap marker."
       }
     },
     "neutral": {
@@ -345,10 +353,6 @@
         "answer": "yes",
         "evidence": "Consistent plain wording."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars; row labels share a left edge."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels on white pass easily; grey Criterion above 4.5:1."
@@ -376,6 +380,10 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "White on mid-blue about 6:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Five criteria rows in bold at left with icon-and-value cells; no horizontal bars."
       }
     },
     "technical": {
@@ -419,10 +427,6 @@
         "answer": "yes",
         "evidence": "Plain terms are reused between labels and cells."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars; row labels share a left edge."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black bold labels on pale background exceed 4.5:1."
@@ -450,59 +454,11 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "White on dark blue is well above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Table with navy Recommended tag over the middle column and icon-text cells; no bars."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:6b12efcad03c280a676e865c047fba3cfab4c43746798323dc63eff27e059b14",
-    "consulting": "sha256:95db73ef3dc3fd24973bc0da1efb2e54179148fa2086d47c9264e5b0fb09d087",
-    "editorial": "sha256:47e09a1fc2577e0458a2a3155197b7fa1fa4b7a845ecd04ad8ef4397f044aad4",
-    "midnight": "sha256:3e23228e691931fe40a94bc0251f954e8d5c5843c92f0fd2218d84b4aed42437",
-    "neutral": "sha256:300e303d9e00c31f2143d8ca374e3fda0fe9f3ae08be26382bad81fc8cae0f1f",
-    "technical": "sha256:abab68db043ca9a7e71344f48334ea2f9742a13b9dc0bc7541d57968869db4df"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:865bd4ecff0596dac56925579839c790307544855084d7f5c63ce20c75d5b0e5",
-      "freshHash": "sha256:6b12efcad03c280a676e865c047fba3cfab4c43746798323dc63eff27e059b14",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 14
-    },
-    "consulting": {
-      "judgedHash": "sha256:1460918c3bee6a2b1769f6d526e951afc1d55583729040abc9e2792ffbc3e5d3",
-      "freshHash": "sha256:95db73ef3dc3fd24973bc0da1efb2e54179148fa2086d47c9264e5b0fb09d087",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 16
-    },
-    "editorial": {
-      "judgedHash": "sha256:efe4d59558a2d76eb51edf3b3c8c55d12bfb0b3db45f830c7d8443fe580aa048",
-      "freshHash": "sha256:47e09a1fc2577e0458a2a3155197b7fa1fa4b7a845ecd04ad8ef4397f044aad4",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 21
-    },
-    "midnight": {
-      "judgedHash": "sha256:112a342cb48c2d99c5460632d117c5d1c463e2ac5bd177f8ff5b2f12c68046a3",
-      "freshHash": "sha256:3e23228e691931fe40a94bc0251f954e8d5c5843c92f0fd2218d84b4aed42437",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00014467592592592592,
-      "maxChannelDelta": 26
-    },
-    "neutral": {
-      "judgedHash": "sha256:8c66e00cc645fd34272094efbe1a9dd4cc8d461e0f1918a05fea405c1e3f818b",
-      "freshHash": "sha256:300e303d9e00c31f2143d8ca374e3fda0fe9f3ae08be26382bad81fc8cae0f1f",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 22
-    },
-    "technical": {
-      "judgedHash": "sha256:d1f813bff272ba706d6e638fd7e28920c88a26e48971721dce0f5965324e76b0",
-      "freshHash": "sha256:abab68db043ca9a7e71344f48334ea2f9742a13b9dc0bc7541d57968869db4df",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00019290123456790122,
-      "maxChannelDelta": 26
     }
   },
   "history": [
@@ -788,6 +744,122 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:a3782e4d350ece70f1014a80ee6de5dc22f74288c80d070bc0f5fb55f6bf65db",
+      "checklist": "sha256:946ad6b627885b9a56cee38e1c66280606051b7d0b39544327e5fb51e14bfda3",
+      "images": {
+        "clinical": "sha256:6b12efcad03c280a676e865c047fba3cfab4c43746798323dc63eff27e059b14",
+        "consulting": "sha256:95db73ef3dc3fd24973bc0da1efb2e54179148fa2086d47c9264e5b0fb09d087",
+        "editorial": "sha256:47e09a1fc2577e0458a2a3155197b7fa1fa4b7a845ecd04ad8ef4397f044aad4",
+        "midnight": "sha256:3e23228e691931fe40a94bc0251f954e8d5c5843c92f0fd2218d84b4aed42437",
+        "neutral": "sha256:300e303d9e00c31f2143d8ca374e3fda0fe9f3ae08be26382bad81fc8cae0f1f",
+        "technical": "sha256:abab68db043ca9a7e71344f48334ea2f9742a13b9dc0bc7541d57968869db4df"
+      },
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars; the row labels share one left edge."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars; row labels share a left edge."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars; row labels share a left edge."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars; row labels share a left edge."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars; row labels share a left edge."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars; row labels share a left edge."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:a3782e4d350ece70f1014a80ee6de5dc22f74288c80d070bc0f5fb55f6bf65db",
+      "checklist": "sha256:946ad6b627885b9a56cee38e1c66280606051b7d0b39544327e5fb51e14bfda3",
+      "images": {
+        "clinical": "sha256:6b12efcad03c280a676e865c047fba3cfab4c43746798323dc63eff27e059b14",
+        "consulting": "sha256:95db73ef3dc3fd24973bc0da1efb2e54179148fa2086d47c9264e5b0fb09d087",
+        "editorial": "sha256:47e09a1fc2577e0458a2a3155197b7fa1fa4b7a845ecd04ad8ef4397f044aad4",
+        "midnight": "sha256:3e23228e691931fe40a94bc0251f954e8d5c5843c92f0fd2218d84b4aed42437",
+        "neutral": "sha256:300e303d9e00c31f2143d8ca374e3fda0fe9f3ae08be26382bad81fc8cae0f1f",
+        "technical": "sha256:abab68db043ca9a7e71344f48334ea2f9742a13b9dc0bc7541d57968869db4df"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "options-complete-comparison": {
+            "answer": "yes",
+            "evidence": "No empty cells; every one has text and an icon."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:865bd4ecff0596dac56925579839c790307544855084d7f5c63ce20c75d5b0e5",
+      "freshHash": "sha256:6b12efcad03c280a676e865c047fba3cfab4c43746798323dc63eff27e059b14",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 14
+    },
+    "consulting": {
+      "judgedHash": "sha256:1460918c3bee6a2b1769f6d526e951afc1d55583729040abc9e2792ffbc3e5d3",
+      "freshHash": "sha256:95db73ef3dc3fd24973bc0da1efb2e54179148fa2086d47c9264e5b0fb09d087",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 16
+    },
+    "editorial": {
+      "judgedHash": "sha256:efe4d59558a2d76eb51edf3b3c8c55d12bfb0b3db45f830c7d8443fe580aa048",
+      "freshHash": "sha256:47e09a1fc2577e0458a2a3155197b7fa1fa4b7a845ecd04ad8ef4397f044aad4",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 21
+    },
+    "midnight": {
+      "judgedHash": "sha256:112a342cb48c2d99c5460632d117c5d1c463e2ac5bd177f8ff5b2f12c68046a3",
+      "freshHash": "sha256:3e23228e691931fe40a94bc0251f954e8d5c5843c92f0fd2218d84b4aed42437",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00014467592592592592,
+      "maxChannelDelta": 26
+    },
+    "neutral": {
+      "judgedHash": "sha256:8c66e00cc645fd34272094efbe1a9dd4cc8d461e0f1918a05fea405c1e3f818b",
+      "freshHash": "sha256:300e303d9e00c31f2143d8ca374e3fda0fe9f3ae08be26382bad81fc8cae0f1f",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 22
+    },
+    "technical": {
+      "judgedHash": "sha256:d1f813bff272ba706d6e638fd7e28920c88a26e48971721dce0f5965324e76b0",
+      "freshHash": "sha256:abab68db043ca9a7e71344f48334ea2f9742a13b9dc0bc7541d57968869db4df",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00019290123456790122,
+      "maxChannelDelta": 26
+    }
+  }
 }

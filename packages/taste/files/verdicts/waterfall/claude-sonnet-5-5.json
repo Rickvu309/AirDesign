@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:0910c2c4263776402b31093eddf1eec62183f38f888d1aed40cd37b58e7a0503",
+    "consulting": "sha256:571814d4b64d4203036b1898dc52f65c90bbb6aa491945d917255eaf733ae282",
+    "editorial": "sha256:c60b214fb5d36c587bcd41379aab9ff50b1e4cbd8a60b9415d3c17fcd000bdde",
+    "midnight": "sha256:03741351b7c1d7f03ab528321ab2521294c468041d30c3ffe68250494dc10ba4",
+    "neutral": "sha256:d7ed17089060335d31178ecbc3a83baebd97470442cfe200848b4cd7be12ad1f",
+    "technical": "sha256:01e0f0e37a8e57a135d5696fd0a25d24b5b1415e212629b5387afed5919ae632"
+  },
   "answers": {
     "clinical": {
       "wf-ends": {
@@ -25,10 +33,6 @@
         "answer": "yes",
         "evidence": "Steps run Jan to Sep in calendar order between the Dec 1959 and Sep 1960 totals."
       },
-      "wf-subtotals": {
-        "answer": "n/a",
-        "evidence": "No subtotal bars are shown."
-      },
       "wf-direction": {
         "answer": "yes",
         "evidence": "Labels carry +/- signs (+12, -26) and bars step up or down, so direction reads without colour."
@@ -41,10 +45,6 @@
         "answer": "yes",
         "evidence": "Eleven bars in total, under fifteen."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Vertical columns, no horizontal bars."
-      },
       "value-label-exterior-column": {
         "answer": "yes",
         "evidence": "Positive labels (+12, +87, 405) sit above their bars; negative labels (-26, -16, -98) sit below their bars."
@@ -52,10 +52,6 @@
       "value-label-variance": {
         "answer": "yes",
         "evidence": "Each change label is outside its bar in the direction of the change: +87 above, -98 below."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
       },
       "value-label-negative-format": {
         "answer": "yes",
@@ -80,14 +76,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All labels horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Longest category is 'Sep 1960'."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Vertical bars; no labels beside horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -120,6 +108,26 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate text on white, about 7:1."
+      },
+      "wf-subtotals": {
+        "answer": "n/a",
+        "evidence": "Only the 405 start and 508 end totals appear as dark gray bars; the monthly +12 to -98 steps contain no subtotal bar."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Vertical floating columns with month names below; no horizontal bars."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: vertical waterfall columns from Dec 1959 405 to Sep 1960 508, with +12 style labels above rising columns and -26 below falling ones."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: green rises, red falls and grey totals are columns joined only by thin grey connector steps, with no plotted line series."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the axis labels are Dec 1959, Jan through Sep and Sep 1960, all short and shown in full."
       }
     },
     "consulting": {
@@ -139,10 +147,6 @@
         "answer": "yes",
         "evidence": "Jan to Sep in time order between the two totals."
       },
-      "wf-subtotals": {
-        "answer": "n/a",
-        "evidence": "No subtotals shown."
-      },
       "wf-direction": {
         "answer": "yes",
         "evidence": "Signed labels (+63, -98) and visible up/down steps."
@@ -155,10 +159,6 @@
         "answer": "yes",
         "evidence": "Eleven bars."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Vertical columns."
-      },
       "value-label-exterior-column": {
         "answer": "yes",
         "evidence": "Positive labels above bars, negative labels (-26, -16, -98) below bars."
@@ -166,10 +166,6 @@
       "value-label-variance": {
         "answer": "yes",
         "evidence": "Change labels sit outside the bar in the direction of change."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
       },
       "value-label-negative-format": {
         "answer": "yes",
@@ -194,14 +190,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Longest is 'Sep 1960'."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Vertical bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -234,6 +222,26 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey on white, about 5.7:1."
+      },
+      "wf-subtotals": {
+        "answer": "n/a",
+        "evidence": "Just the opening 405 and closing 508 gray totals bracket the monthly changes; no intermediate subtotal bars."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Month labels sit beneath vertical columns, not beside horizontal bars."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: vertical waterfall columns in dark green, red and grey, with value labels such as +87 above and -98 below the column ends."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: the exhibit is a column waterfall whose only lines are thin grey connectors between column tops, with no point-labelled series."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: month abbreviations (Jan to Sep) and the two totals Dec 1959 and Sep 1960 sit untruncated under the axis."
       }
     },
     "editorial": {
@@ -253,10 +261,6 @@
         "answer": "yes",
         "evidence": "Jan to Sep in time order."
       },
-      "wf-subtotals": {
-        "answer": "n/a",
-        "evidence": "No subtotals."
-      },
       "wf-direction": {
         "answer": "yes",
         "evidence": "Signed labels and visible up/down steps."
@@ -269,10 +273,6 @@
         "answer": "yes",
         "evidence": "Eleven bars."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Vertical columns."
-      },
       "value-label-exterior-column": {
         "answer": "yes",
         "evidence": "Positive labels above bars, negative labels below."
@@ -280,10 +280,6 @@
       "value-label-variance": {
         "answer": "yes",
         "evidence": "Change labels outside the bars in the direction of change."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
       },
       "value-label-negative-format": {
         "answer": "yes",
@@ -308,14 +304,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Longest is 'Sep 1960'."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Vertical bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -348,6 +336,26 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Warm grey on cream, about 5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Vertical columns with the month axis along the bottom; no horizontal bars."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: warm cream slide with vertical waterfall columns, +63 above the June rise and -16 below the August fall."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: dark green and crimson columns with grey step connectors only; the labels belong to columns, not to line points."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: short month labels and the endpoints Dec 1959 and Sep 1960 fit on the axis in full."
+      },
+      "wf-subtotals": {
+        "answer": "n/a",
+        "evidence": "No subtotal bars: only the grey Dec 1959 start (405) and Sep 1960 end (508) totals stand from zero, and the months between are floating green and red delta bars."
       }
     },
     "midnight": {
@@ -367,10 +375,6 @@
         "answer": "yes",
         "evidence": "Jan to Sep in time order."
       },
-      "wf-subtotals": {
-        "answer": "n/a",
-        "evidence": "No subtotals."
-      },
       "wf-direction": {
         "answer": "yes",
         "evidence": "Signed labels and visible up/down steps."
@@ -383,10 +387,6 @@
         "answer": "yes",
         "evidence": "Eleven bars."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Vertical columns."
-      },
       "value-label-exterior-column": {
         "answer": "yes",
         "evidence": "Positive labels above bars, negative below."
@@ -394,10 +394,6 @@
       "value-label-variance": {
         "answer": "yes",
         "evidence": "Change labels outside the bar in the direction of change."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
       },
       "value-label-negative-format": {
         "answer": "yes",
@@ -422,14 +418,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Longest is 'Sep 1960'."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Vertical bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -462,6 +450,26 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Light grey-blue on near-black, about 7:1."
+      },
+      "wf-subtotals": {
+        "answer": "n/a",
+        "evidence": "Light-gray 405 and 508 totals at the ends and mint/coral monthly steps; no subtotal bar in between."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark waterfall of vertical columns labelled by month underneath; no horizontal bars."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: dark navy waterfall of mint rises, coral falls and light grey totals as vertical columns, labels +87 above and -98 below."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: only vertical columns with thin connector rules between them, no line series or markers."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: axis labels are short months plus Dec 1959 and Sep 1960, none shortened or wrapped."
       }
     },
     "neutral": {
@@ -481,10 +489,6 @@
         "answer": "yes",
         "evidence": "Jan to Sep in time order."
       },
-      "wf-subtotals": {
-        "answer": "n/a",
-        "evidence": "No subtotals."
-      },
       "wf-direction": {
         "answer": "yes",
         "evidence": "Signed labels and visible up/down steps."
@@ -497,10 +501,6 @@
         "answer": "yes",
         "evidence": "Eleven bars."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Vertical columns."
-      },
       "value-label-exterior-column": {
         "answer": "yes",
         "evidence": "Positive labels above bars, negative below."
@@ -508,10 +508,6 @@
       "value-label-variance": {
         "answer": "yes",
         "evidence": "Change labels outside the bar in the direction of change."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
       },
       "value-label-negative-format": {
         "answer": "yes",
@@ -536,14 +532,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Longest is 'Sep 1960'."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Vertical bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -576,6 +564,26 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey on white, about 5.7:1."
+      },
+      "wf-subtotals": {
+        "answer": "n/a",
+        "evidence": "Only the gray 405 and 508 totals bookend the green and red monthly deltas; no subtotals."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Vertical columns with the axis labels Dec 1959 to Sep 1960 below; no horizontal bars."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: white-background vertical waterfall with teal rises, red falls and grey end totals 405 and 508, labelled above or below each column."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: the chart is a column waterfall with grey connector steps between columns and no plotted line points."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the axis shows Dec 1959, Jan to Sep, Sep 1960, all brief and complete."
       }
     },
     "technical": {
@@ -595,10 +603,6 @@
         "answer": "yes",
         "evidence": "Jan to Sep in time order."
       },
-      "wf-subtotals": {
-        "answer": "n/a",
-        "evidence": "No subtotals."
-      },
       "wf-direction": {
         "answer": "yes",
         "evidence": "Signed labels and visible up/down steps."
@@ -611,10 +615,6 @@
         "answer": "yes",
         "evidence": "Eleven bars."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Vertical columns."
-      },
       "value-label-exterior-column": {
         "answer": "yes",
         "evidence": "Positive labels above bars, negative below."
@@ -622,10 +622,6 @@
       "value-label-variance": {
         "answer": "yes",
         "evidence": "Change labels outside the bar in the direction of change."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
       },
       "value-label-negative-format": {
         "answer": "yes",
@@ -650,14 +646,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Longest is 'Sep 1960'."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Vertical bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -690,59 +678,27 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate text on pale background, about 7:1."
+      },
+      "wf-subtotals": {
+        "answer": "n/a",
+        "evidence": "Slate 405 start and 508 end totals with teal and red monthly steps; no subtotal bar."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Vertical waterfall columns with month labels along the x-axis; no horizontal bars."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: pale-blue slide with vertical waterfall columns, +87 printed above the July rise and -98 below the September fall."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: dark teal and red columns joined by thin grey step connectors; there is no line series with point value labels."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: month labels Jan to Sep and the totals Dec 1959 and Sep 1960 are short and fully visible."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:0910c2c4263776402b31093eddf1eec62183f38f888d1aed40cd37b58e7a0503",
-    "consulting": "sha256:571814d4b64d4203036b1898dc52f65c90bbb6aa491945d917255eaf733ae282",
-    "editorial": "sha256:c60b214fb5d36c587bcd41379aab9ff50b1e4cbd8a60b9415d3c17fcd000bdde",
-    "midnight": "sha256:03741351b7c1d7f03ab528321ab2521294c468041d30c3ffe68250494dc10ba4",
-    "neutral": "sha256:d7ed17089060335d31178ecbc3a83baebd97470442cfe200848b4cd7be12ad1f",
-    "technical": "sha256:01e0f0e37a8e57a135d5696fd0a25d24b5b1415e212629b5387afed5919ae632"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:0910c2c4263776402b31093eddf1eec62183f38f888d1aed40cd37b58e7a0503",
-      "freshHash": "sha256:0910c2c4263776402b31093eddf1eec62183f38f888d1aed40cd37b58e7a0503",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:571814d4b64d4203036b1898dc52f65c90bbb6aa491945d917255eaf733ae282",
-      "freshHash": "sha256:571814d4b64d4203036b1898dc52f65c90bbb6aa491945d917255eaf733ae282",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:c6bf461501f65ee9a6dbc88158fb1a8d9b7049cbb967380e4c9b3955d3fb968f",
-      "freshHash": "sha256:c60b214fb5d36c587bcd41379aab9ff50b1e4cbd8a60b9415d3c17fcd000bdde",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 27
-    },
-    "midnight": {
-      "judgedHash": "sha256:30811e671b7c5e18649ce9821ff00871944bd00b85234d6e8c2e7b2120adde46",
-      "freshHash": "sha256:03741351b7c1d7f03ab528321ab2521294c468041d30c3ffe68250494dc10ba4",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 39
-    },
-    "neutral": {
-      "judgedHash": "sha256:fd25a1db489c0d3eb5e54db8c7e6d866d3e95ae8e3f40934a0d9bf0dc17d5339",
-      "freshHash": "sha256:d7ed17089060335d31178ecbc3a83baebd97470442cfe200848b4cd7be12ad1f",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 29
-    },
-    "technical": {
-      "judgedHash": "sha256:01e0f0e37a8e57a135d5696fd0a25d24b5b1415e212629b5387afed5919ae632",
-      "freshHash": "sha256:01e0f0e37a8e57a135d5696fd0a25d24b5b1415e212629b5387afed5919ae632",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -980,6 +936,241 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:0df3805ce69beeb9cdc5285236e744c468e124bd85715500ccc5a52a7054facb",
+      "checklist": "sha256:fc0b4520f0bfd8f16b8a0a8c081d5d17b022bef9724c7bc2e0f457997bffc0f0",
+      "images": {
+        "clinical": "sha256:0910c2c4263776402b31093eddf1eec62183f38f888d1aed40cd37b58e7a0503",
+        "consulting": "sha256:571814d4b64d4203036b1898dc52f65c90bbb6aa491945d917255eaf733ae282",
+        "editorial": "sha256:c60b214fb5d36c587bcd41379aab9ff50b1e4cbd8a60b9415d3c17fcd000bdde",
+        "midnight": "sha256:03741351b7c1d7f03ab528321ab2521294c468041d30c3ffe68250494dc10ba4",
+        "neutral": "sha256:d7ed17089060335d31178ecbc3a83baebd97470442cfe200848b4cd7be12ad1f",
+        "technical": "sha256:01e0f0e37a8e57a135d5696fd0a25d24b5b1415e212629b5387afed5919ae632"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "wf-subtotals": {
+            "answer": "n/a",
+            "evidence": "No subtotal bars are shown."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Vertical bars; no labels beside horizontal bars."
+          }
+        },
+        "consulting": {
+          "wf-subtotals": {
+            "answer": "n/a",
+            "evidence": "No subtotals shown."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Vertical bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Vertical bars."
+          }
+        },
+        "midnight": {
+          "wf-subtotals": {
+            "answer": "n/a",
+            "evidence": "No subtotals."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Vertical bars."
+          }
+        },
+        "neutral": {
+          "wf-subtotals": {
+            "answer": "n/a",
+            "evidence": "No subtotals."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Vertical bars."
+          }
+        },
+        "technical": {
+          "wf-subtotals": {
+            "answer": "n/a",
+            "evidence": "No subtotals."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Vertical bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:0df3805ce69beeb9cdc5285236e744c468e124bd85715500ccc5a52a7054facb",
+      "checklist": "sha256:fc0b4520f0bfd8f16b8a0a8c081d5d17b022bef9724c7bc2e0f457997bffc0f0",
+      "images": {
+        "clinical": "sha256:0910c2c4263776402b31093eddf1eec62183f38f888d1aed40cd37b58e7a0503",
+        "consulting": "sha256:571814d4b64d4203036b1898dc52f65c90bbb6aa491945d917255eaf733ae282",
+        "editorial": "sha256:c60b214fb5d36c587bcd41379aab9ff50b1e4cbd8a60b9415d3c17fcd000bdde",
+        "midnight": "sha256:03741351b7c1d7f03ab528321ab2521294c468041d30c3ffe68250494dc10ba4",
+        "neutral": "sha256:d7ed17089060335d31178ecbc3a83baebd97470442cfe200848b4cd7be12ad1f",
+        "technical": "sha256:01e0f0e37a8e57a135d5696fd0a25d24b5b1415e212629b5387afed5919ae632"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Vertical columns, no horizontal bars."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Longest category is 'Sep 1960'."
+          }
+        },
+        "consulting": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Vertical columns."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Longest is 'Sep 1960'."
+          }
+        },
+        "editorial": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Vertical columns."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Longest is 'Sep 1960'."
+          }
+        },
+        "midnight": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Vertical columns."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Longest is 'Sep 1960'."
+          }
+        },
+        "neutral": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Vertical columns."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Longest is 'Sep 1960'."
+          }
+        },
+        "technical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Vertical columns."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Longest is 'Sep 1960'."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:0df3805ce69beeb9cdc5285236e744c468e124bd85715500ccc5a52a7054facb",
+      "checklist": "sha256:fc0b4520f0bfd8f16b8a0a8c081d5d17b022bef9724c7bc2e0f457997bffc0f0",
+      "images": {
+        "clinical": "sha256:0910c2c4263776402b31093eddf1eec62183f38f888d1aed40cd37b58e7a0503",
+        "consulting": "sha256:571814d4b64d4203036b1898dc52f65c90bbb6aa491945d917255eaf733ae282",
+        "editorial": "sha256:c60b214fb5d36c587bcd41379aab9ff50b1e4cbd8a60b9415d3c17fcd000bdde",
+        "midnight": "sha256:03741351b7c1d7f03ab528321ab2521294c468041d30c3ffe68250494dc10ba4",
+        "neutral": "sha256:d7ed17089060335d31178ecbc3a83baebd97470442cfe200848b4cd7be12ad1f",
+        "technical": "sha256:01e0f0e37a8e57a135d5696fd0a25d24b5b1415e212629b5387afed5919ae632"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "wf-subtotals": {
+            "answer": "n/a",
+            "evidence": "No subtotals."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:0910c2c4263776402b31093eddf1eec62183f38f888d1aed40cd37b58e7a0503",
+      "freshHash": "sha256:0910c2c4263776402b31093eddf1eec62183f38f888d1aed40cd37b58e7a0503",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:571814d4b64d4203036b1898dc52f65c90bbb6aa491945d917255eaf733ae282",
+      "freshHash": "sha256:571814d4b64d4203036b1898dc52f65c90bbb6aa491945d917255eaf733ae282",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:c6bf461501f65ee9a6dbc88158fb1a8d9b7049cbb967380e4c9b3955d3fb968f",
+      "freshHash": "sha256:c60b214fb5d36c587bcd41379aab9ff50b1e4cbd8a60b9415d3c17fcd000bdde",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 27
+    },
+    "midnight": {
+      "judgedHash": "sha256:30811e671b7c5e18649ce9821ff00871944bd00b85234d6e8c2e7b2120adde46",
+      "freshHash": "sha256:03741351b7c1d7f03ab528321ab2521294c468041d30c3ffe68250494dc10ba4",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 39
+    },
+    "neutral": {
+      "judgedHash": "sha256:fd25a1db489c0d3eb5e54db8c7e6d866d3e95ae8e3f40934a0d9bf0dc17d5339",
+      "freshHash": "sha256:d7ed17089060335d31178ecbc3a83baebd97470442cfe200848b4cd7be12ad1f",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 29
+    },
+    "technical": {
+      "judgedHash": "sha256:01e0f0e37a8e57a135d5696fd0a25d24b5b1415e212629b5387afed5919ae632",
+      "freshHash": "sha256:01e0f0e37a8e57a135d5696fd0a25d24b5b1415e212629b5387afed5919ae632",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

@@ -1,360 +1,875 @@
 {
   "block": "agenda",
   "definition": "sha256:ff5b8741759cd372725b4db4c2487c7684675835d82ec468c1afb138f85479f9",
-  "checklist": "sha256:7ff7e5cbdf5e5a946886fbd623f260ca81a9e2a1a0672356b3955c80bed2dc10",
+  "checklist": "sha256:d53665642b9c7379e7ce3bd92df101ac31303f8b460ca16dc6ffc64d56b15eb7",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"
   },
   "date": "2026-11-30",
-  "answers": {
-    "clinical": {
-      "agenda-deck-order": {
-        "answer": "yes",
-        "evidence": "Items 1-4 run Nordic pilot results, Benelux launch, Germany entry decision, Germany hiring plan, each a topic that names its own discussion."
-      },
-      "agenda-item-count": {
-        "answer": "yes",
-        "evidence": "Four numbered items, within 2 to 7, and no sub-topics nested under them."
-      },
-      "agenda-topic-names": {
-        "answer": "yes",
-        "evidence": "Each topic is a short one-line phrase such as 'Germany hiring plan'; the second line is only timing, owner and purpose, not a sentence or sub-bullet."
-      },
-      "agenda-current-marked": {
-        "answer": "yes",
-        "evidence": "Item 3 'Germany entry decision' has a solid blue badge and blue title while 1, 2 and 4 stay gray, all four in place."
-      },
-      "agenda-meeting-fields": {
-        "answer": "yes",
-        "evidence": "Each item shows a duration, a lead and a purpose, for example '30 min · Lea · Decision'."
-      },
-      "agenda-not-a-summary": {
-        "answer": "yes",
-        "evidence": "Only topic names and logistics appear; there are no findings or takeaways from the pilot or launch."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The number badges sit directly left of each named item, so each numeral identifies the item it belongs to."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The item names are plain language and the small metadata uses the same words 'Information', 'Decision' and 'Discussion', with no renamed thing."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every item name and metadata line reads left to right on a horizontal baseline."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The longest name, 'Benelux launch and store plan', fits on one line with no truncation."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars or bar-side labels appear on this slide."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The labels are set in a clean sans serif and there is no UK government chart to which a different rule would apply."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviation appears in any item name; all words are written out."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark slate titles and gray metadata read clearly on the white background, and the marked blue title is legible too."
-      }
-    },
-    "consulting": {
-      "agenda-deck-order": {
-        "answer": "yes",
-        "evidence": "The four items proceed from Nordic pilot results through Benelux launch and the two Germany topics, matching the discussions they introduce."
-      },
-      "agenda-item-count": {
-        "answer": "yes",
-        "evidence": "There are exactly four numbered items, no sub-bullets, inside the 2 to 7 range."
-      },
-      "agenda-topic-names": {
-        "answer": "yes",
-        "evidence": "Names like 'Benelux launch and store plan' are short one-line topics; the line beneath only carries time, lead and purpose."
-      },
-      "agenda-current-marked": {
-        "answer": "yes",
-        "evidence": "Only the 'Germany entry decision' badge is filled blue and its title blued; the other three remain gray in their original positions."
-      },
-      "agenda-meeting-fields": {
-        "answer": "yes",
-        "evidence": "Every line carries a time, an owner and a purpose, such as '15 min · Jonas · Discussion'."
-      },
-      "agenda-not-a-summary": {
-        "answer": "yes",
-        "evidence": "The slide contains only topic names and logistics, with no results, conclusions or messages."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each numeral is placed beside its own item name, so the numbering clearly points to that item."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Item names and the purpose words 'Information', 'Decision' and 'Discussion' are plain and used consistently, with no exhibit text renaming them."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All item and metadata text is set horizontally across the slide."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Even the longest label, 'Benelux launch and store plan', sits on a single line without abbreviation."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bar chart is present, so there are no bar-side label boxes to align."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The letterforms are sans serif and nothing here is a UK government chart needing a different treatment."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviation is introduced in the item names or metadata."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Warm dark-gray text on white and the vivid blue current item are all comfortably readable."
-      }
-    },
-    "editorial": {
-      "agenda-deck-order": {
-        "answer": "yes",
-        "evidence": "Numbered 1 to 4, the items move Nordic pilot, Benelux launch, Germany entry decision, Germany hiring plan, each naming its section."
-      },
-      "agenda-item-count": {
-        "answer": "yes",
-        "evidence": "Four items with no nested sub-topics, within the 2 to 7 limit."
-      },
-      "agenda-topic-names": {
-        "answer": "yes",
-        "evidence": "Each name is a brief one-line topic, 'Nordic pilot results' for instance, and the smaller line is only logistics."
-      },
-      "agenda-current-marked": {
-        "answer": "yes",
-        "evidence": "Item 3 alone has a rust-filled badge and rust title while items 1, 2 and 4 are muted brown in place."
-      },
-      "agenda-meeting-fields": {
-        "answer": "yes",
-        "evidence": "Times, leads and purposes are given for all four items, for example '25 min · Jonas · Information'."
-      },
-      "agenda-not-a-summary": {
-        "answer": "yes",
-        "evidence": "No findings or messages are stated; the slide only lists what each section will cover."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The numbered circles sit immediately beside the matching topics, so their targets are unambiguous."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The plain item names match the plain purpose words beneath them, and there is no exhibit text using a different term."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels are horizontal on the cream field."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "'Benelux launch and store plan' is the longest and remains fully readable on one line."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars and hence no bar-adjacent labels."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Text is sans serif, and the slide is not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviation is coined in any label."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Brown text and the rust highlight have enough contrast against the warm off-white background."
-      }
-    },
-    "midnight": {
-      "agenda-deck-order": {
-        "answer": "yes",
-        "evidence": "The agenda runs in numbered order from the Nordic pilot through Benelux to the two Germany items, each name signalling its discussion."
-      },
-      "agenda-item-count": {
-        "answer": "yes",
-        "evidence": "Four items only, no sub-topics, within 2 to 7."
-      },
-      "agenda-topic-names": {
-        "answer": "yes",
-        "evidence": "Each topic is a short one-line label such as 'Germany hiring plan'; the secondary line is time, lead and purpose."
-      },
-      "agenda-current-marked": {
-        "answer": "yes",
-        "evidence": "Item 3 is highlighted with a light blue badge and blue title while the other three are muted light gray, all retained in order."
-      },
-      "agenda-meeting-fields": {
-        "answer": "yes",
-        "evidence": "Every item lists a duration, a lead and an intent, for example '30 min · Lea · Decision'."
-      },
-      "agenda-not-a-summary": {
-        "answer": "yes",
-        "evidence": "Only topics and meeting logistics appear; there are no conclusions or results."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each numbered circle is aligned with one item name, so it is clear which item it labels."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The labels use the same plain terms as their metadata, 'Information' and 'Discussion', with no exhibit text contradicting them."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All item names and metadata lines run horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The longest name fits on one line without being cut or shortened."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars are drawn, so bar-label alignment does not arise."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The sans-serif lettering is clear and this is not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "There are no abbreviations in the labels."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Light gray titles and metadata stand out against the dark navy background, and the blue current item is legible too."
-      }
-    },
-    "neutral": {
-      "agenda-deck-order": {
-        "answer": "yes",
-        "evidence": "Items 1 to 4 follow the meeting sequence Nordic pilot, Benelux launch, Germany entry decision, Germany hiring plan, each naming its section."
-      },
-      "agenda-item-count": {
-        "answer": "yes",
-        "evidence": "Four numbered items with no sub-bullets, inside the 2 to 7 range."
-      },
-      "agenda-topic-names": {
-        "answer": "yes",
-        "evidence": "Each entry is a compact one-line topic name, and the line beneath is only time, lead and purpose, never a sentence."
-      },
-      "agenda-current-marked": {
-        "answer": "yes",
-        "evidence": "The third item alone is marked with a deep blue circle and blue title; the other three stay gray and in place."
-      },
-      "agenda-meeting-fields": {
-        "answer": "yes",
-        "evidence": "All four items carry a time, a lead and a purpose, for instance '20 min · Ana · Information'."
-      },
-      "agenda-not-a-summary": {
-        "answer": "yes",
-        "evidence": "The slide lists topics only and does not report any findings or messages."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Number badges sit directly to the left of the item they number."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Item names and the plain purpose words beneath them use the same language, with no different exhibit term appearing."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "'Benelux launch and store plan' is shown in full on one line, with no awkward shortening."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars or bar labels are present."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The typeface is sans serif and there is no UK government chart here."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations appear in any item name or metadata."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark gray text on white and the saturated blue highlight are legible."
-      }
-    },
-    "technical": {
-      "agenda-deck-order": {
-        "answer": "yes",
-        "evidence": "The numbered list moves from Nordic pilot results to Benelux launch to the two Germany topics, each matching the discussion it opens."
-      },
-      "agenda-item-count": {
-        "answer": "yes",
-        "evidence": "Four items, no sub-topics, within 2 to 7."
-      },
-      "agenda-topic-names": {
-        "answer": "yes",
-        "evidence": "Names such as 'Germany entry decision' are short single-line topics, and the second line is only logistics."
-      },
-      "agenda-current-marked": {
-        "answer": "yes",
-        "evidence": "Item 3 is picked out with a solid blue badge and blue title while items 1, 2 and 4 remain muted in their positions."
-      },
-      "agenda-meeting-fields": {
-        "answer": "yes",
-        "evidence": "Each item includes a duration, a lead and a purpose, for example '15 min · Jonas · Discussion'."
-      },
-      "agenda-not-a-summary": {
-        "answer": "yes",
-        "evidence": "No results or takeaways are stated; the block only names upcoming topics."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each badge numeral is clearly attached to its item name."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The plain-language item names and matching purpose words are consistent, with no exhibit text renaming them."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every label reads horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The longest name, 'Benelux launch and store plan', fits on one line intact."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no bars, so there are no bar-side labels to check."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are sans serif, and the slide is not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviation is invented in any label."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Slate-blue text on the near-white ground and the blue current item are all readable."
-      }
+  "answers": {},
+  "images": {},
+  "history": [
+    {
+      "definition": "sha256:ff5b8741759cd372725b4db4c2487c7684675835d82ec468c1afb138f85479f9",
+      "checklist": "sha256:7ff7e5cbdf5e5a946886fbd623f260ca81a9e2a1a0672356b3955c80bed2dc10",
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "agenda-deck-order": {
+            "answer": "yes",
+            "evidence": "Items 1-4 run Nordic pilot results, Benelux launch, Germany entry decision, Germany hiring plan, each a topic that names its own discussion."
+          },
+          "agenda-item-count": {
+            "answer": "yes",
+            "evidence": "Four numbered items, within 2 to 7, and no sub-topics nested under them."
+          },
+          "agenda-topic-names": {
+            "answer": "yes",
+            "evidence": "Each topic is a short one-line phrase such as 'Germany hiring plan'; the second line is only timing, owner and purpose, not a sentence or sub-bullet."
+          },
+          "agenda-current-marked": {
+            "answer": "yes",
+            "evidence": "Item 3 'Germany entry decision' has a solid blue badge and blue title while 1, 2 and 4 stay gray, all four in place."
+          },
+          "agenda-meeting-fields": {
+            "answer": "yes",
+            "evidence": "Each item shows a duration, a lead and a purpose, for example '30 min · Lea · Decision'."
+          },
+          "agenda-not-a-summary": {
+            "answer": "yes",
+            "evidence": "Only topic names and logistics appear; there are no findings or takeaways from the pilot or launch."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The number badges sit directly left of each named item, so each numeral identifies the item it belongs to."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The item names are plain language and the small metadata uses the same words 'Information', 'Decision' and 'Discussion', with no renamed thing."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every item name and metadata line reads left to right on a horizontal baseline."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The longest name, 'Benelux launch and store plan', fits on one line with no truncation."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars or bar-side labels appear on this slide."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The labels are set in a clean sans serif and there is no UK government chart to which a different rule would apply."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviation appears in any item name; all words are written out."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate titles and gray metadata read clearly on the white background, and the marked blue title is legible too."
+          }
+        },
+        "consulting": {
+          "agenda-deck-order": {
+            "answer": "yes",
+            "evidence": "The four items proceed from Nordic pilot results through Benelux launch and the two Germany topics, matching the discussions they introduce."
+          },
+          "agenda-item-count": {
+            "answer": "yes",
+            "evidence": "There are exactly four numbered items, no sub-bullets, inside the 2 to 7 range."
+          },
+          "agenda-topic-names": {
+            "answer": "yes",
+            "evidence": "Names like 'Benelux launch and store plan' are short one-line topics; the line beneath only carries time, lead and purpose."
+          },
+          "agenda-current-marked": {
+            "answer": "yes",
+            "evidence": "Only the 'Germany entry decision' badge is filled blue and its title blued; the other three remain gray in their original positions."
+          },
+          "agenda-meeting-fields": {
+            "answer": "yes",
+            "evidence": "Every line carries a time, an owner and a purpose, such as '15 min · Jonas · Discussion'."
+          },
+          "agenda-not-a-summary": {
+            "answer": "yes",
+            "evidence": "The slide contains only topic names and logistics, with no results, conclusions or messages."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each numeral is placed beside its own item name, so the numbering clearly points to that item."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Item names and the purpose words 'Information', 'Decision' and 'Discussion' are plain and used consistently, with no exhibit text renaming them."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All item and metadata text is set horizontally across the slide."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Even the longest label, 'Benelux launch and store plan', sits on a single line without abbreviation."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bar chart is present, so there are no bar-side label boxes to align."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The letterforms are sans serif and nothing here is a UK government chart needing a different treatment."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviation is introduced in the item names or metadata."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Warm dark-gray text on white and the vivid blue current item are all comfortably readable."
+          }
+        },
+        "editorial": {
+          "agenda-deck-order": {
+            "answer": "yes",
+            "evidence": "Numbered 1 to 4, the items move Nordic pilot, Benelux launch, Germany entry decision, Germany hiring plan, each naming its section."
+          },
+          "agenda-item-count": {
+            "answer": "yes",
+            "evidence": "Four items with no nested sub-topics, within the 2 to 7 limit."
+          },
+          "agenda-topic-names": {
+            "answer": "yes",
+            "evidence": "Each name is a brief one-line topic, 'Nordic pilot results' for instance, and the smaller line is only logistics."
+          },
+          "agenda-current-marked": {
+            "answer": "yes",
+            "evidence": "Item 3 alone has a rust-filled badge and rust title while items 1, 2 and 4 are muted brown in place."
+          },
+          "agenda-meeting-fields": {
+            "answer": "yes",
+            "evidence": "Times, leads and purposes are given for all four items, for example '25 min · Jonas · Information'."
+          },
+          "agenda-not-a-summary": {
+            "answer": "yes",
+            "evidence": "No findings or messages are stated; the slide only lists what each section will cover."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The numbered circles sit immediately beside the matching topics, so their targets are unambiguous."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The plain item names match the plain purpose words beneath them, and there is no exhibit text using a different term."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels are horizontal on the cream field."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "'Benelux launch and store plan' is the longest and remains fully readable on one line."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars and hence no bar-adjacent labels."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Text is sans serif, and the slide is not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviation is coined in any label."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Brown text and the rust highlight have enough contrast against the warm off-white background."
+          }
+        },
+        "midnight": {
+          "agenda-deck-order": {
+            "answer": "yes",
+            "evidence": "The agenda runs in numbered order from the Nordic pilot through Benelux to the two Germany items, each name signalling its discussion."
+          },
+          "agenda-item-count": {
+            "answer": "yes",
+            "evidence": "Four items only, no sub-topics, within 2 to 7."
+          },
+          "agenda-topic-names": {
+            "answer": "yes",
+            "evidence": "Each topic is a short one-line label such as 'Germany hiring plan'; the secondary line is time, lead and purpose."
+          },
+          "agenda-current-marked": {
+            "answer": "yes",
+            "evidence": "Item 3 is highlighted with a light blue badge and blue title while the other three are muted light gray, all retained in order."
+          },
+          "agenda-meeting-fields": {
+            "answer": "yes",
+            "evidence": "Every item lists a duration, a lead and an intent, for example '30 min · Lea · Decision'."
+          },
+          "agenda-not-a-summary": {
+            "answer": "yes",
+            "evidence": "Only topics and meeting logistics appear; there are no conclusions or results."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each numbered circle is aligned with one item name, so it is clear which item it labels."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The labels use the same plain terms as their metadata, 'Information' and 'Discussion', with no exhibit text contradicting them."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All item names and metadata lines run horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The longest name fits on one line without being cut or shortened."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars are drawn, so bar-label alignment does not arise."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The sans-serif lettering is clear and this is not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "There are no abbreviations in the labels."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Light gray titles and metadata stand out against the dark navy background, and the blue current item is legible too."
+          }
+        },
+        "neutral": {
+          "agenda-deck-order": {
+            "answer": "yes",
+            "evidence": "Items 1 to 4 follow the meeting sequence Nordic pilot, Benelux launch, Germany entry decision, Germany hiring plan, each naming its section."
+          },
+          "agenda-item-count": {
+            "answer": "yes",
+            "evidence": "Four numbered items with no sub-bullets, inside the 2 to 7 range."
+          },
+          "agenda-topic-names": {
+            "answer": "yes",
+            "evidence": "Each entry is a compact one-line topic name, and the line beneath is only time, lead and purpose, never a sentence."
+          },
+          "agenda-current-marked": {
+            "answer": "yes",
+            "evidence": "The third item alone is marked with a deep blue circle and blue title; the other three stay gray and in place."
+          },
+          "agenda-meeting-fields": {
+            "answer": "yes",
+            "evidence": "All four items carry a time, a lead and a purpose, for instance '20 min · Ana · Information'."
+          },
+          "agenda-not-a-summary": {
+            "answer": "yes",
+            "evidence": "The slide lists topics only and does not report any findings or messages."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Number badges sit directly to the left of the item they number."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Item names and the plain purpose words beneath them use the same language, with no different exhibit term appearing."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "'Benelux launch and store plan' is shown in full on one line, with no awkward shortening."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars or bar labels are present."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The typeface is sans serif and there is no UK government chart here."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations appear in any item name or metadata."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark gray text on white and the saturated blue highlight are legible."
+          }
+        },
+        "technical": {
+          "agenda-deck-order": {
+            "answer": "yes",
+            "evidence": "The numbered list moves from Nordic pilot results to Benelux launch to the two Germany topics, each matching the discussion it opens."
+          },
+          "agenda-item-count": {
+            "answer": "yes",
+            "evidence": "Four items, no sub-topics, within 2 to 7."
+          },
+          "agenda-topic-names": {
+            "answer": "yes",
+            "evidence": "Names such as 'Germany entry decision' are short single-line topics, and the second line is only logistics."
+          },
+          "agenda-current-marked": {
+            "answer": "yes",
+            "evidence": "Item 3 is picked out with a solid blue badge and blue title while items 1, 2 and 4 remain muted in their positions."
+          },
+          "agenda-meeting-fields": {
+            "answer": "yes",
+            "evidence": "Each item includes a duration, a lead and a purpose, for example '15 min · Jonas · Discussion'."
+          },
+          "agenda-not-a-summary": {
+            "answer": "yes",
+            "evidence": "No results or takeaways are stated; the block only names upcoming topics."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each badge numeral is clearly attached to its item name."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The plain-language item names and matching purpose words are consistent, with no exhibit text renaming them."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every label reads horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The longest name, 'Benelux launch and store plan', fits on one line intact."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no bars, so there are no bar-side labels to check."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Labels are sans serif, and the slide is not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviation is invented in any label."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Slate-blue text on the near-white ground and the blue current item are all readable."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "agenda-deck-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "agenda-item-count",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "agenda-topic-names",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "agenda-current-marked",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "agenda-meeting-fields",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "agenda-not-a-summary",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-sans-serif",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-new-abbreviations",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "agenda-deck-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "agenda-item-count",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "agenda-topic-names",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "agenda-current-marked",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "agenda-meeting-fields",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "agenda-not-a-summary",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-sans-serif",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-new-abbreviations",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "agenda-deck-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "agenda-item-count",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "agenda-topic-names",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "agenda-current-marked",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "agenda-meeting-fields",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "agenda-not-a-summary",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-sans-serif",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-new-abbreviations",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "agenda-deck-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "agenda-item-count",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "agenda-topic-names",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "agenda-current-marked",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "agenda-meeting-fields",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "agenda-not-a-summary",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-sans-serif",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-new-abbreviations",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "agenda-deck-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "agenda-item-count",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "agenda-topic-names",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "agenda-current-marked",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "agenda-meeting-fields",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "agenda-not-a-summary",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-sans-serif",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-new-abbreviations",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "agenda-deck-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "agenda-item-count",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "agenda-topic-names",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "agenda-current-marked",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "agenda-meeting-fields",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "agenda-not-a-summary",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-sans-serif",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-new-abbreviations",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

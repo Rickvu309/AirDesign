@@ -1,0 +1,73 @@
+{
+  "block": "positioning-map",
+  "definition": "sha256:dc3064a7dbd23aedd1d7b13b7291741c2c76df3566302bad5d5668e3e4c75ea8",
+  "checklist": "sha256:f02c329bb30c20657932a28d7092b61de8254f12e3e76990d21d321fd8e89522",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "editorial": "sha256:1206feac8728aea4466aced1a8f33da0bba131167683500e2d78cc835fb0b048",
+    "neutral": "sha256:17e512a6729f7ba89eabf24fba267a1d36aefc6bcdb587672b7104f56fc26cee",
+    "consulting": "sha256:0bac9fad8ffd950301691f7a0d2c6da415e0e4f5a7f593fb1d137221319e1ba1",
+    "midnight": "sha256:23c41cb2ff4a816d96ee9ae99405fdd25b1569ae0c5fe0ae6fd3d11f97189d36",
+    "clinical": "sha256:ef0bcf55b4ee33d0f57e6128491741f935835af8aa7c0d6b374167b9fa54a360"
+  },
+  "answers": {
+    "clinical": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the key under 'Offerings' shows six short car names in full, with 'Cadillac Lyriq 19 kW' in bold matching the blue disc."
+      }
+    },
+    "consulting": {
+      "positioning-map-05": {
+        "answer": "n/a",
+        "evidence": "No coinciding players: disc 2 sits low at about 200 mi, disc 6 is alone at the right near 14 h, and no two discs overlap."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the key's longest entry, 'Chevrolet Equinox EV', is set in full in the condensed sans next to the scatter."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the chart plots six navy discs and one bright-blue disc '1' against a 0-15 hour x axis and a 0-400 mile y axis."
+      }
+    },
+    "editorial": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the longest key entry is 'Chevrolet Equinox EV', and all six offerings fit on one line in the 'Offerings' key, with the Lyriq in rust bold."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a range-vs-charge-time scatter with six numbered black discs and one rust disc '1' on a cream plot area."
+      },
+      "positioning-map-05": {
+        "answer": "n/a",
+        "evidence": "No players at the same position: the six discs sit apart, e.g. 3 at about (9.5, 305) and 5 at about (12, 310), with gaps between all of them."
+      }
+    },
+    "midnight": {
+      "positioning-map-05": {
+        "answer": "n/a",
+        "evidence": "No shared position: discs 3 and 5 sit near the 300 line but about 2 hours apart, and disc 4 is alone near (11, 245)."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the white key text on navy lists names like 'Toyota bZ4X' and 'Nissan Ariya' in full, the longest being 'Chevrolet Equinox EV'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: white numbered discs and one light-blue disc '1' are scattered over faint gridlines on a dark plot."
+      }
+    },
+    "neutral": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the white-background key lists six car names of two to three words, such as 'Mini Countryman SE' and 'Tesla Model Y', each shown in full."
+      }
+    }
+  }
+}

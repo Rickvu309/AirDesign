@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:21a9470d7b0a16ff5b07d3699ce2b1e4878274b750109450357b526196158cb8",
+    "consulting": "sha256:e78e73f0ad92daefaaadb47552f1b71f4fad56a48dc9504effab5581e2e3e129",
+    "editorial": "sha256:9278dd5ea7bdaa767a12a11fefdd25623ad96d5ce09a0e0cdbdf8cda517594a9",
+    "midnight": "sha256:a2fa40b8382446a9c19bd99446e882fcc131cbcaff7c08f5caf7ca826373e7e3",
+    "neutral": "sha256:44d60dbba718764bcc846c19095087ad8f3d1198dcbb0c2048f7f0f6605c4dea",
+    "technical": "sha256:af47f6acde10ec8ac9222c2ee9c8f5da9b3928629ae48f94f17c2370ccd0fb48"
+  },
   "answers": {
     "clinical": {
       "strip-count": {
@@ -25,14 +33,6 @@
         "answer": "yes",
         "evidence": "Each label sits directly under its own figure, about 40 px away, far from neighbouring figures."
       },
-      "strip-icons-one-set": {
-        "answer": "n/a",
-        "evidence": "No icons are shown."
-      },
-      "strip-icons-labelled": {
-        "answer": "n/a",
-        "evidence": "No icons are shown."
-      },
       "strip-sources": {
         "answer": "yes",
         "evidence": "Each figure has its own source line: Finance close pack, CRM extract, Delivery survey."
@@ -45,10 +45,6 @@
         "answer": "yes",
         "evidence": "Labels use plain terms consistent with their source lines (sales/Finance, members/CRM, delivery rating/Delivery survey)."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black labels on white."
@@ -60,6 +56,18 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate grey on white about 6:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Three stat figures with rules above and source lines below; no horizontal bars."
+      },
+      "strip-icons-one-set": {
+        "answer": "n/a",
+        "evidence": "No icons shown: three figures ($96M, 1.9M, 4.6) sit under thin top rules with a label and source line each and no pictograms."
+      },
+      "strip-icons-labelled": {
+        "answer": "n/a",
+        "evidence": "No icons shown: the strip is only big numerals, captions such as 'Loyalty members in the Nordics' and source lines, with no icon beside any label."
       }
     },
     "consulting": {
@@ -79,14 +87,6 @@
         "answer": "yes",
         "evidence": "Each label sits directly under its own figure."
       },
-      "strip-icons-one-set": {
-        "answer": "n/a",
-        "evidence": "No icons are shown."
-      },
-      "strip-icons-labelled": {
-        "answer": "n/a",
-        "evidence": "No icons are shown."
-      },
       "strip-sources": {
         "answer": "yes",
         "evidence": "Each figure has its own source line."
@@ -99,10 +99,6 @@
         "answer": "yes",
         "evidence": "Labels consistent with source lines."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black labels on white."
@@ -114,6 +110,18 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Mid-grey on white about 5.5:1."
+      },
+      "strip-icons-labelled": {
+        "answer": "n/a",
+        "evidence": "Each statistic is text only; no icon sits beside any label."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Serif stat figures with captions; no horizontal bars."
+      },
+      "strip-icons-one-set": {
+        "answer": "n/a",
+        "evidence": "No icons shown: three serif numerals ($96M, 1.9M, 4.6) with captions and source lines under grey rules, and no pictograms anywhere."
       }
     },
     "editorial": {
@@ -133,14 +141,6 @@
         "answer": "yes",
         "evidence": "Each label sits directly under its own figure."
       },
-      "strip-icons-one-set": {
-        "answer": "n/a",
-        "evidence": "No icons are shown."
-      },
-      "strip-icons-labelled": {
-        "answer": "n/a",
-        "evidence": "No icons are shown."
-      },
       "strip-sources": {
         "answer": "yes",
         "evidence": "Each figure has its own source line."
@@ -153,10 +153,6 @@
         "answer": "yes",
         "evidence": "Labels consistent with source lines."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black labels on cream."
@@ -168,6 +164,18 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Warm grey on cream about 5:1."
+      },
+      "strip-icons-one-set": {
+        "answer": "n/a",
+        "evidence": "No icons shown: cream-background strip of three serif figures ($96M, 1.9M, 4.6) with plain captions and source lines, no pictograms."
+      },
+      "strip-icons-labelled": {
+        "answer": "n/a",
+        "evidence": "No icons shown: each stat has only a numeral, a caption like 'Average delivery rating out of 5' and a source line, nothing icon-like beside the labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels: the image is three side-by-side headline figures separated by thin rules, with no bars at all."
       }
     },
     "midnight": {
@@ -187,14 +195,6 @@
         "answer": "yes",
         "evidence": "Each label sits directly under its own figure."
       },
-      "strip-icons-one-set": {
-        "answer": "n/a",
-        "evidence": "No icons are shown."
-      },
-      "strip-icons-labelled": {
-        "answer": "n/a",
-        "evidence": "No icons are shown."
-      },
       "strip-sources": {
         "answer": "yes",
         "evidence": "Each figure has its own source line."
@@ -207,10 +207,6 @@
         "answer": "yes",
         "evidence": "Labels consistent with source lines."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White labels on dark navy."
@@ -222,6 +218,18 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Light grey-blue on dark navy about 6:1."
+      },
+      "strip-icons-one-set": {
+        "answer": "n/a",
+        "evidence": "Three large white figures ($96M, 1.9M, 4.6) with captions and sources; no icons are shown."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Stat strip of three numbers with rules above; no horizontal bars."
+      },
+      "strip-icons-labelled": {
+        "answer": "n/a",
+        "evidence": "No icons shown: dark navy slide with three white figures ($96M, 1.9M, 4.6), captions and grey source lines, and no pictogram beside any label."
       }
     },
     "neutral": {
@@ -241,14 +249,6 @@
         "answer": "yes",
         "evidence": "Each label sits directly under its own figure."
       },
-      "strip-icons-one-set": {
-        "answer": "n/a",
-        "evidence": "No icons are shown."
-      },
-      "strip-icons-labelled": {
-        "answer": "n/a",
-        "evidence": "No icons are shown."
-      },
       "strip-sources": {
         "answer": "yes",
         "evidence": "Each figure has its own source line."
@@ -261,10 +261,6 @@
         "answer": "yes",
         "evidence": "Labels consistent with source lines."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black labels on white."
@@ -276,6 +272,18 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Mid-grey on white about 5.5:1."
+      },
+      "strip-icons-labelled": {
+        "answer": "n/a",
+        "evidence": "The strip shows $96M, 1.9M and 4.6 with text captions only; there are no icons."
+      },
+      "strip-icons-one-set": {
+        "answer": "n/a",
+        "evidence": "No icons shown: white slide with three sans-serif figures ($96M, 1.9M, 4.6) over grey rules, each with caption and source, no pictograms."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels: only three large numerals with captions and source lines, no bars drawn."
       }
     },
     "technical": {
@@ -295,14 +303,6 @@
         "answer": "yes",
         "evidence": "Each label sits directly under its own figure."
       },
-      "strip-icons-one-set": {
-        "answer": "n/a",
-        "evidence": "No icons are shown."
-      },
-      "strip-icons-labelled": {
-        "answer": "n/a",
-        "evidence": "No icons are shown."
-      },
       "strip-sources": {
         "answer": "yes",
         "evidence": "Each figure has its own source line."
@@ -315,10 +315,6 @@
         "answer": "yes",
         "evidence": "Labels consistent with source lines."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels on near-white."
@@ -330,17 +326,164 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate grey on near-white about 6:1."
+      },
+      "strip-icons-one-set": {
+        "answer": "n/a",
+        "evidence": "Bold navy figures with captions and source lines; no icons anywhere."
+      },
+      "strip-icons-labelled": {
+        "answer": "n/a",
+        "evidence": "No icons shown: pale-blue slide with three bold navy figures ($96M, 1.9M, 4.6), captions and source lines, and no icon next to any caption."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: three big figures, $96M, 1.9M and 4.6, sit under thin rules with left-aligned captions and source lines."
       }
     }
   },
-  "images": {
-    "clinical": "sha256:21a9470d7b0a16ff5b07d3699ce2b1e4878274b750109450357b526196158cb8",
-    "consulting": "sha256:e78e73f0ad92daefaaadb47552f1b71f4fad56a48dc9504effab5581e2e3e129",
-    "editorial": "sha256:9278dd5ea7bdaa767a12a11fefdd25623ad96d5ce09a0e0cdbdf8cda517594a9",
-    "midnight": "sha256:a2fa40b8382446a9c19bd99446e882fcc131cbcaff7c08f5caf7ca826373e7e3",
-    "neutral": "sha256:44d60dbba718764bcc846c19095087ad8f3d1198dcbb0c2048f7f0f6605c4dea",
-    "technical": "sha256:af47f6acde10ec8ac9222c2ee9c8f5da9b3928629ae48f94f17c2370ccd0fb48"
-  },
+  "history": [
+    {
+      "definition": "sha256:52d1ab16a99990df7da62831c4f682a3f21fc7d6eae7cb9e55d37080100eb1e5",
+      "checklist": "sha256:a7d4af2a5e3ad346c1fa20a6b694f9abb433b02bea53dcd9384f7e0c9cfe91a6",
+      "images": {
+        "clinical": "sha256:21a9470d7b0a16ff5b07d3699ce2b1e4878274b750109450357b526196158cb8",
+        "consulting": "sha256:e78e73f0ad92daefaaadb47552f1b71f4fad56a48dc9504effab5581e2e3e129",
+        "editorial": "sha256:9278dd5ea7bdaa767a12a11fefdd25623ad96d5ce09a0e0cdbdf8cda517594a9",
+        "midnight": "sha256:a2fa40b8382446a9c19bd99446e882fcc131cbcaff7c08f5caf7ca826373e7e3",
+        "neutral": "sha256:44d60dbba718764bcc846c19095087ad8f3d1198dcbb0c2048f7f0f6605c4dea",
+        "technical": "sha256:af47f6acde10ec8ac9222c2ee9c8f5da9b3928629ae48f94f17c2370ccd0fb48"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "consulting": {
+          "strip-icons-labelled": {
+            "answer": "n/a",
+            "evidence": "No icons are shown."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "midnight": {
+          "strip-icons-one-set": {
+            "answer": "n/a",
+            "evidence": "No icons are shown."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "neutral": {
+          "strip-icons-labelled": {
+            "answer": "n/a",
+            "evidence": "No icons are shown."
+          }
+        },
+        "technical": {
+          "strip-icons-one-set": {
+            "answer": "n/a",
+            "evidence": "No icons are shown."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:52d1ab16a99990df7da62831c4f682a3f21fc7d6eae7cb9e55d37080100eb1e5",
+      "checklist": "sha256:a7d4af2a5e3ad346c1fa20a6b694f9abb433b02bea53dcd9384f7e0c9cfe91a6",
+      "images": {
+        "clinical": "sha256:21a9470d7b0a16ff5b07d3699ce2b1e4878274b750109450357b526196158cb8",
+        "consulting": "sha256:e78e73f0ad92daefaaadb47552f1b71f4fad56a48dc9504effab5581e2e3e129",
+        "editorial": "sha256:9278dd5ea7bdaa767a12a11fefdd25623ad96d5ce09a0e0cdbdf8cda517594a9",
+        "midnight": "sha256:a2fa40b8382446a9c19bd99446e882fcc131cbcaff7c08f5caf7ca826373e7e3",
+        "neutral": "sha256:44d60dbba718764bcc846c19095087ad8f3d1198dcbb0c2048f7f0f6605c4dea",
+        "technical": "sha256:af47f6acde10ec8ac9222c2ee9c8f5da9b3928629ae48f94f17c2370ccd0fb48"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "strip-icons-one-set": {
+            "answer": "n/a",
+            "evidence": "No icons are shown."
+          },
+          "strip-icons-labelled": {
+            "answer": "n/a",
+            "evidence": "No icons are shown."
+          }
+        },
+        "consulting": {
+          "strip-icons-one-set": {
+            "answer": "n/a",
+            "evidence": "No icons are shown."
+          }
+        },
+        "editorial": {
+          "strip-icons-one-set": {
+            "answer": "n/a",
+            "evidence": "No icons are shown."
+          },
+          "strip-icons-labelled": {
+            "answer": "n/a",
+            "evidence": "No icons are shown."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "midnight": {
+          "strip-icons-labelled": {
+            "answer": "n/a",
+            "evidence": "No icons are shown."
+          }
+        },
+        "neutral": {
+          "strip-icons-one-set": {
+            "answer": "n/a",
+            "evidence": "No icons are shown."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "technical": {
+          "strip-icons-labelled": {
+            "answer": "n/a",
+            "evidence": "No icons are shown."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:52d1ab16a99990df7da62831c4f682a3f21fc7d6eae7cb9e55d37080100eb1e5",
+      "checklist": "sha256:a7d4af2a5e3ad346c1fa20a6b694f9abb433b02bea53dcd9384f7e0c9cfe91a6",
+      "images": {
+        "clinical": "sha256:21a9470d7b0a16ff5b07d3699ce2b1e4878274b750109450357b526196158cb8",
+        "consulting": "sha256:e78e73f0ad92daefaaadb47552f1b71f4fad56a48dc9504effab5581e2e3e129",
+        "editorial": "sha256:9278dd5ea7bdaa767a12a11fefdd25623ad96d5ce09a0e0cdbdf8cda517594a9",
+        "midnight": "sha256:a2fa40b8382446a9c19bd99446e882fcc131cbcaff7c08f5caf7ca826373e7e3",
+        "neutral": "sha256:44d60dbba718764bcc846c19095087ad8f3d1198dcbb0c2048f7f0f6605c4dea",
+        "technical": "sha256:af47f6acde10ec8ac9222c2ee9c8f5da9b3928629ae48f94f17c2370ccd0fb48"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        }
+      }
+    }
+  ],
   "imageDiffs": {
     "clinical": {
       "judgedHash": "sha256:b5bc4bbde810a10146af49c6671203f87e5aafc3ef9b05b7e1eb50c2a8b6db0a",

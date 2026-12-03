@@ -1,0 +1,21 @@
+{
+  "block": "control-chart",
+  "definition": "sha256:2237028abdeaef11f96a89dc3d8abbf7578ebe7122418556ee2c6df02911f819",
+  "checklist": "sha256:f8ffd2ba8e64d61b8ca3e73409fcb298cadae4b2f47221394f6e34e35df9764a",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "editorial": "sha256:0235c9aa014d6bad9c25d71664b1f268069ddfee2db9ab79e5a56b1fe536cb93"
+  },
+  "answers": {
+    "editorial": {
+      "control-chart-limits": {
+        "answer": "n/a",
+        "evidence": "No warning limits: only grey upper and lower control limit lines (stepping down after the W8 desk change) plus a dotted centre line, labelled 'Upper control limit', 'Centre line', 'Lower control limit' at right; note says 3 sigma limits."
+      }
+    }
+  }
+}

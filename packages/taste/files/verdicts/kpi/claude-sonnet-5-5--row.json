@@ -7,7 +7,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:efea5d5dd8923b91936e080015cd9970a5162face0b1cf0a4c2e6b0f6d91eb65",
+    "consulting": "sha256:28a3155c9cbd67564a29f78b6beae6c63e07023aca01e477e40477a0af045cc1",
+    "editorial": "sha256:c3fbc8493bd8bd4e282550719b85c74eba0293dbcd3da3c27827ef33324ffcaa",
+    "midnight": "sha256:aa5dedd65c2d2c78f4bf754f9605ffb33ef155ab0e672c7ee3c18a561dca250b",
+    "neutral": "sha256:dac3a9bd10585ee4e0745e889e4bc9c70d9e13e9c682709960cc7c7c528ab9c5",
+    "technical": "sha256:f8fb4a47701fda880228b17c45ba931b32a47300bd0beae86be1ab7b9af0eb4b"
+  },
   "answers": {
     "clinical": {
       "kpi-comparison": {
@@ -46,13 +54,13 @@
         "answer": "yes",
         "evidence": "Labels use plain terms and 'vs plan' consistently."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels and slate comparison text on white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Row of three KPIs (41%, $18M, 92%) with captions below each; no horizontal bars."
       }
     },
     "consulting": {
@@ -92,13 +100,13 @@
         "answer": "yes",
         "evidence": "Consistent plain wording."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy labels and grey comparison text (about 5.7:1) on white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: three serif figures (41%, $18M, 92%) sit side by side under thin rules with labels like Nordics renewal rate beneath, each flush left in its own column."
       }
     },
     "editorial": {
@@ -138,13 +146,13 @@
         "answer": "yes",
         "evidence": "Plain consistent wording."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black labels and warm grey comparison on cream above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Three serif KPI figures on cream with plan-delta captions; no bars."
       }
     },
     "midnight": {
@@ -184,13 +192,13 @@
         "answer": "yes",
         "evidence": "Consistent wording."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White labels and light grey-blue comparison on dark navy."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark slide with three white KPI numbers and captions; no horizontal bars."
       }
     },
     "neutral": {
@@ -230,13 +238,13 @@
         "answer": "yes",
         "evidence": "Consistent wording."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black labels and grey comparison text on white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: three KPI columns of 41%, $18M and 92% each under a thin top rule."
       }
     },
     "technical": {
@@ -276,24 +284,99 @@
         "answer": "yes",
         "evidence": "Consistent wording."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy labels and slate comparison on off-white above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Three bold navy KPI figures with rules above; no bars."
       }
     }
   },
-  "images": {
-    "clinical": "sha256:efea5d5dd8923b91936e080015cd9970a5162face0b1cf0a4c2e6b0f6d91eb65",
-    "consulting": "sha256:28a3155c9cbd67564a29f78b6beae6c63e07023aca01e477e40477a0af045cc1",
-    "editorial": "sha256:c3fbc8493bd8bd4e282550719b85c74eba0293dbcd3da3c27827ef33324ffcaa",
-    "midnight": "sha256:aa5dedd65c2d2c78f4bf754f9605ffb33ef155ab0e672c7ee3c18a561dca250b",
-    "neutral": "sha256:dac3a9bd10585ee4e0745e889e4bc9c70d9e13e9c682709960cc7c7c528ab9c5",
-    "technical": "sha256:f8fb4a47701fda880228b17c45ba931b32a47300bd0beae86be1ab7b9af0eb4b"
-  },
+  "history": [
+    {
+      "definition": "sha256:9c2c27a20cd52b06cdd20021e6e8ece8d1b2aaae309982d8b4f3595ea94f6e14",
+      "checklist": "sha256:9e6938a23d51612289c3f55dcc992aa9c6735b8effdfc4e628c222eec29d97d5",
+      "images": {
+        "clinical": "sha256:efea5d5dd8923b91936e080015cd9970a5162face0b1cf0a4c2e6b0f6d91eb65",
+        "consulting": "sha256:28a3155c9cbd67564a29f78b6beae6c63e07023aca01e477e40477a0af045cc1",
+        "editorial": "sha256:c3fbc8493bd8bd4e282550719b85c74eba0293dbcd3da3c27827ef33324ffcaa",
+        "midnight": "sha256:aa5dedd65c2d2c78f4bf754f9605ffb33ef155ab0e672c7ee3c18a561dca250b",
+        "neutral": "sha256:dac3a9bd10585ee4e0745e889e4bc9c70d9e13e9c682709960cc7c7c528ab9c5",
+        "technical": "sha256:f8fb4a47701fda880228b17c45ba931b32a47300bd0beae86be1ab7b9af0eb4b"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:9c2c27a20cd52b06cdd20021e6e8ece8d1b2aaae309982d8b4f3595ea94f6e14",
+      "checklist": "sha256:9e6938a23d51612289c3f55dcc992aa9c6735b8effdfc4e628c222eec29d97d5",
+      "images": {
+        "clinical": "sha256:efea5d5dd8923b91936e080015cd9970a5162face0b1cf0a4c2e6b0f6d91eb65",
+        "consulting": "sha256:28a3155c9cbd67564a29f78b6beae6c63e07023aca01e477e40477a0af045cc1",
+        "editorial": "sha256:c3fbc8493bd8bd4e282550719b85c74eba0293dbcd3da3c27827ef33324ffcaa",
+        "midnight": "sha256:aa5dedd65c2d2c78f4bf754f9605ffb33ef155ab0e672c7ee3c18a561dca250b",
+        "neutral": "sha256:dac3a9bd10585ee4e0745e889e4bc9c70d9e13e9c682709960cc7c7c528ab9c5",
+        "technical": "sha256:f8fb4a47701fda880228b17c45ba931b32a47300bd0beae86be1ab7b9af0eb4b"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:9c2c27a20cd52b06cdd20021e6e8ece8d1b2aaae309982d8b4f3595ea94f6e14",
+      "checklist": "sha256:9e6938a23d51612289c3f55dcc992aa9c6735b8effdfc4e628c222eec29d97d5",
+      "images": {
+        "clinical": "sha256:efea5d5dd8923b91936e080015cd9970a5162face0b1cf0a4c2e6b0f6d91eb65",
+        "consulting": "sha256:28a3155c9cbd67564a29f78b6beae6c63e07023aca01e477e40477a0af045cc1",
+        "editorial": "sha256:c3fbc8493bd8bd4e282550719b85c74eba0293dbcd3da3c27827ef33324ffcaa",
+        "midnight": "sha256:aa5dedd65c2d2c78f4bf754f9605ffb33ef155ab0e672c7ee3c18a561dca250b",
+        "neutral": "sha256:dac3a9bd10585ee4e0745e889e4bc9c70d9e13e9c682709960cc7c7c528ab9c5",
+        "technical": "sha256:f8fb4a47701fda880228b17c45ba931b32a47300bd0beae86be1ab7b9af0eb4b"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        }
+      }
+    }
+  ],
   "imageDiffs": {
     "clinical": {
       "judgedHash": "sha256:efea5d5dd8923b91936e080015cd9970a5162face0b1cf0a4c2e6b0f6d91eb65",

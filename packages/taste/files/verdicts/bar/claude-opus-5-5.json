@@ -1,0 +1,117 @@
+{
+  "block": "bar",
+  "variant": "single",
+  "definition": "sha256:4c056ef4468c2ed4a77135e7dbac3fa5912ca5509b174f24aca279f540c85d1a",
+  "checklist": "sha256:3aa07f7d92d16c07f86f3ee25576329b9253c98e62a7380423b8b7b8287f4722",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:9fef37b97cad9d3382767020139c48ea3626ad96acc9b1836b597a136f2f259a",
+    "consulting": "sha256:acea7dce6739abccb4a36d84ac6d3d131cb6f48592079926bd44b30acaf13cb4",
+    "editorial": "sha256:78dedcbd41f94c973f0a4576a180d9a373d2675816bbf4bfd5732017755bb556",
+    "midnight": "sha256:3d1ac2b8b6a6eb243cca971133b6f5b635b480ca1268770abe7df58afc8f6ab0",
+    "neutral": "sha256:16c47f565df01c6f4e0eb6c2d75324d0207b38119ba6544d9ec8eb5d8a89a418",
+    "technical": "sha256:b4e184462c607dc19a7092a93717d639a9eab1920d4fc7e37bbd0f0a94c4a7bc"
+  },
+  "answers": {
+    "clinical": {
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "No stacked bars: six single bars, blue North Carolina 337 and grey bars for Florida 335 down to South Carolina 279."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All six values are positive and printed just right of each bar end: 337 (bold) through 279."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: arrest rates run 279 to 337, all positive."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: six horizontal bars by state, labels placed to the right of each bar end, with North Carolina in blue at a bold 337 and the rest grey down to 279."
+      }
+    },
+    "consulting": {
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "No stacked bars: one bright blue bar for North Carolina and five light grey single bars for the other states."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Every label sits to the right of its bar end: bold 337 after the blue bar, then 335, 300, 294, 285, 279 after the grey bars."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: the smallest value is South Carolina at 279."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No label longer than three digits: labels are whole numbers 337, 335, 300, 294, 285, 279 beside a bright-blue lead bar and grey bars."
+      }
+    },
+    "editorial": {
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "No stacked bars: a rust North Carolina bar and warm grey single bars for Florida to South Carolina on cream."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Positive values sit right of the bar ends, e.g. 300 after Maryland's bar and 285 after New Mexico's."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: horizontal bars run right from a vertical axis line; the rust North Carolina bar is labelled 337 at its right end, the grey Maryland bar 300."
+      }
+    },
+    "midnight": {
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "No stacked bars: one light blue North Carolina bar and five dark slate single bars on the navy slide."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "White labels 337 (bold), 335, 300, 294, 285, 279 sit just right of each bar end; all values are positive."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: all six bars extend right from the axis with positive rates 279-337."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Labels are three-digit integers only (e.g. Arizona 294, New Mexico 285) in white beside a light-blue lead bar and charcoal bars on a dark slide."
+      }
+    },
+    "neutral": {
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "No stacked bars: a royal-blue North Carolina bar above five light grey single bars."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Each positive value is outside on the right of its bar, e.g. Arizona's 294 and New Mexico's 285 follow the grey bar ends."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: a ranked horizontal bar chart of six states, one blue highlight bar (North Carolina, 337) and five grey bars labelled 335 to 279."
+      }
+    },
+    "technical": {
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "No stacked bars: a deep navy North Carolina bar and cool grey single bars for the other five states."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All labels are right of the bar ends: bold 337 after the navy bar, 335 after Florida, down to 279 after South Carolina."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: all six assault rates are positive, from 279 (South Carolina) to 337 (North Carolina), on bars starting at one baseline."
+      }
+    }
+  }
+}

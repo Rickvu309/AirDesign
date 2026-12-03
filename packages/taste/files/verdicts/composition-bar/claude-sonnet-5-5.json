@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:424e80390b66b8c72df7247d067af8a5e27b2c034ba5fbbc6b968f93f3a91200",
+    "consulting": "sha256:f82b2a194587bfef3181753aec787efcb0d3bbd70f32b4fa270552a11deb1c70",
+    "editorial": "sha256:f611219bb6abe8e1f7cb458bbcfdce56009ca58e99c72313bad83ba1b5580a49",
+    "midnight": "sha256:9c7a5562e2123917a19b711d1c4b3d86823c6a2473fdeb070ca8894dfcb50c4b",
+    "neutral": "sha256:30fd3e5956e7f585d1bf3fffed0111355868c675f0d31270f775544232820f44",
+    "technical": "sha256:69e8ee12a39274670d8697c54ddbc2c4863c1e0a9e7422211e75579630dbd223"
+  },
   "answers": {
     "clinical": {
       "comp-one-total": {
@@ -40,26 +48,6 @@
       "comp-neighbours": {
         "answer": "yes",
         "evidence": "White gaps separate the segments and names sit by position."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No outside value labels; all are inside."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "There are no vertical columns."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance mark appears."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart appears."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negative values are present."
       },
       "value-label-number-precision": {
         "answer": "yes",
@@ -112,6 +100,18 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark title and slate subtitle on white exceed 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "One 100% horizontal bar whose 34%/27%/21%/18% labels sit inside the segments, not outside the bar ends."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "Labels are shares of 1.2M staff hours; no variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: one horizontal 100% bar split into blue 34%, then gray 27%, 21% and 18% segments with names below."
       }
     },
     "consulting": {
@@ -151,17 +151,9 @@
         "answer": "yes",
         "evidence": "Values are internal, so the outside placement rule is unused."
       },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No column chart here."
-      },
       "value-label-variance": {
         "answer": "yes",
         "evidence": "Nothing shows a variance."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "Not a line chart."
       },
       "value-label-negative-format": {
         "answer": "yes",
@@ -182,18 +174,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Headline and label both say Checkout."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "No rotated text."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No name needed cutting."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No side-placed bar labels."
       },
       "label-contrast": {
         "answer": "yes",
@@ -218,6 +198,26 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Mid-grey subtitle on white is above 4.5:1."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "One horizontal bar with the bright-blue Checkout segment 34% and three grey segments; labels are inside and nothing is a vertical column or negative."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Checkout, Stocking shelves, Helping customers and Other, plus the percentages, all read horizontally, none rotated."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Longest name 'Helping customers' is two short words, not very long."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Labels are centred below each segment of a single bar, not beside horizontal bars."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: a single stacked bar with a bright blue Checkout 34% segment and three graded gray segments."
       }
     },
     "editorial": {
@@ -253,22 +253,6 @@
         "answer": "yes",
         "evidence": "Cream gaps divide the segments."
       },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No exterior value labels."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No columns to label."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance values."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line series."
-      },
       "value-label-negative-format": {
         "answer": "yes",
         "evidence": "Nothing negative."
@@ -297,10 +281,6 @@
         "answer": "yes",
         "evidence": "Helping customers fits on one line unshortened."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Labels under the bar, so the rule does not apply."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark names on cream background."
@@ -324,6 +304,22 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Warm grey subtitle on cream remains above 4.5:1."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No lines or points anywhere; it is a single stacked bar."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Percent labels (34%, 27%, 21%, 18%) are inside the rust and gray segments; none placed outside bar ends."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks, only shares of the whole."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Task names (Checkout, Stocking shelves...) are centred beneath each segment of one bar, not stacked beside horizontal bars."
       }
     },
     "midnight": {
@@ -363,22 +359,6 @@
         "answer": "yes",
         "evidence": "All values are inside the bar."
       },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No vertical columns exist."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No difference marks."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No points on a line."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No minus values."
-      },
       "value-label-number-precision": {
         "answer": "yes",
         "evidence": "Short figures only."
@@ -403,10 +383,6 @@
         "answer": "yes",
         "evidence": "Names are short and whole."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Not a beside-the-bar label layout."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White names on navy are very clear."
@@ -430,6 +406,18 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Grey-blue subtitle on navy is above 4.5:1."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "The four labels are positive percentages only."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "Dark slide with percent shares only; no variance marks."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Category names sit centred under their segments of one bar; not labels beside a set of horizontal bars."
       }
     },
     "neutral": {
@@ -469,18 +457,6 @@
         "answer": "yes",
         "evidence": "Nothing is labelled outside the bar ends."
       },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No column marks."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance shown."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart."
-      },
       "value-label-negative-format": {
         "answer": "yes",
         "evidence": "Only positive percentages."
@@ -500,10 +476,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Plain task names agree with header wording."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "No angled labels."
       },
       "label-long-category": {
         "answer": "yes",
@@ -536,6 +508,14 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Grey subtitle on white passes 4.5:1."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text including Stocking shelves and Helping customers under the bar is horizontal."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "Blue/gray segments labelled 34%, 27%, 21%, 18%; no variance marks."
       }
     },
     "technical": {
@@ -574,22 +554,6 @@
       "value-label-exterior-bar": {
         "answer": "yes",
         "evidence": "Labels are interior, rule not triggered."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "Chart has no columns."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance mark to judge."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line to label."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "There are no negatives."
       },
       "value-label-number-precision": {
         "answer": "yes",
@@ -642,59 +606,19 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Slate subtitle on off-white is above 4.5:1."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All labels are positive percentages; no negatives appear."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "Horizontal single bar with labels inside segments; no vertical columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "Shares only (34% to 18%); no variance marks."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:424e80390b66b8c72df7247d067af8a5e27b2c034ba5fbbc6b968f93f3a91200",
-    "consulting": "sha256:f82b2a194587bfef3181753aec787efcb0d3bbd70f32b4fa270552a11deb1c70",
-    "editorial": "sha256:f611219bb6abe8e1f7cb458bbcfdce56009ca58e99c72313bad83ba1b5580a49",
-    "midnight": "sha256:9c7a5562e2123917a19b711d1c4b3d86823c6a2473fdeb070ca8894dfcb50c4b",
-    "neutral": "sha256:30fd3e5956e7f585d1bf3fffed0111355868c675f0d31270f775544232820f44",
-    "technical": "sha256:69e8ee12a39274670d8697c54ddbc2c4863c1e0a9e7422211e75579630dbd223"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:424e80390b66b8c72df7247d067af8a5e27b2c034ba5fbbc6b968f93f3a91200",
-      "freshHash": "sha256:424e80390b66b8c72df7247d067af8a5e27b2c034ba5fbbc6b968f93f3a91200",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:f82b2a194587bfef3181753aec787efcb0d3bbd70f32b4fa270552a11deb1c70",
-      "freshHash": "sha256:f82b2a194587bfef3181753aec787efcb0d3bbd70f32b4fa270552a11deb1c70",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:f611219bb6abe8e1f7cb458bbcfdce56009ca58e99c72313bad83ba1b5580a49",
-      "freshHash": "sha256:f611219bb6abe8e1f7cb458bbcfdce56009ca58e99c72313bad83ba1b5580a49",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:9c7a5562e2123917a19b711d1c4b3d86823c6a2473fdeb070ca8894dfcb50c4b",
-      "freshHash": "sha256:9c7a5562e2123917a19b711d1c4b3d86823c6a2473fdeb070ca8894dfcb50c4b",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:30fd3e5956e7f585d1bf3fffed0111355868c675f0d31270f775544232820f44",
-      "freshHash": "sha256:30fd3e5956e7f585d1bf3fffed0111355868c675f0d31270f775544232820f44",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:69e8ee12a39274670d8697c54ddbc2c4863c1e0a9e7422211e75579630dbd223",
-      "freshHash": "sha256:69e8ee12a39274670d8697c54ddbc2c4863c1e0a9e7422211e75579630dbd223",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -836,6 +760,328 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:a822cecf36c1b09cec284d8452e4977961163f4376b7286da3fa57ebee799728",
+      "checklist": "sha256:9516a422e326b19e0a3519129a615615a56595b2ccde0a5f33aee9fa52c6855c",
+      "images": {
+        "clinical": "sha256:424e80390b66b8c72df7247d067af8a5e27b2c034ba5fbbc6b968f93f3a91200",
+        "consulting": "sha256:f82b2a194587bfef3181753aec787efcb0d3bbd70f32b4fa270552a11deb1c70",
+        "editorial": "sha256:f611219bb6abe8e1f7cb458bbcfdce56009ca58e99c72313bad83ba1b5580a49",
+        "midnight": "sha256:9c7a5562e2123917a19b711d1c4b3d86823c6a2473fdeb070ca8894dfcb50c4b",
+        "neutral": "sha256:30fd3e5956e7f585d1bf3fffed0111355868c675f0d31270f775544232820f44",
+        "technical": "sha256:69e8ee12a39274670d8697c54ddbc2c4863c1e0a9e7422211e75579630dbd223"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "There are no vertical columns."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "No negative values are present."
+          }
+        },
+        "consulting": {
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "No column chart here."
+          }
+        },
+        "editorial": {
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "No columns to label."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "No line series."
+          }
+        },
+        "midnight": {
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "No vertical columns exist."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "No points on a line."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "No minus values."
+          }
+        },
+        "neutral": {
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "No column marks."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "No line chart."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "No angled labels."
+          }
+        },
+        "technical": {
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "No line to label."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-horizontal",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:a822cecf36c1b09cec284d8452e4977961163f4376b7286da3fa57ebee799728",
+      "checklist": "sha256:9516a422e326b19e0a3519129a615615a56595b2ccde0a5f33aee9fa52c6855c",
+      "images": {
+        "clinical": "sha256:424e80390b66b8c72df7247d067af8a5e27b2c034ba5fbbc6b968f93f3a91200",
+        "consulting": "sha256:f82b2a194587bfef3181753aec787efcb0d3bbd70f32b4fa270552a11deb1c70",
+        "editorial": "sha256:f611219bb6abe8e1f7cb458bbcfdce56009ca58e99c72313bad83ba1b5580a49",
+        "midnight": "sha256:9c7a5562e2123917a19b711d1c4b3d86823c6a2473fdeb070ca8894dfcb50c4b",
+        "neutral": "sha256:30fd3e5956e7f585d1bf3fffed0111355868c675f0d31270f775544232820f44",
+        "technical": "sha256:69e8ee12a39274670d8697c54ddbc2c4863c1e0a9e7422211e75579630dbd223"
+      },
+      "date": "2026-11-30",
+      "answers": {
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "No rotated text."
+          }
+        },
+        "technical": {
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "There are no negatives."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:a822cecf36c1b09cec284d8452e4977961163f4376b7286da3fa57ebee799728",
+      "checklist": "sha256:9516a422e326b19e0a3519129a615615a56595b2ccde0a5f33aee9fa52c6855c",
+      "images": {
+        "clinical": "sha256:424e80390b66b8c72df7247d067af8a5e27b2c034ba5fbbc6b968f93f3a91200",
+        "consulting": "sha256:f82b2a194587bfef3181753aec787efcb0d3bbd70f32b4fa270552a11deb1c70",
+        "editorial": "sha256:f611219bb6abe8e1f7cb458bbcfdce56009ca58e99c72313bad83ba1b5580a49",
+        "midnight": "sha256:9c7a5562e2123917a19b711d1c4b3d86823c6a2473fdeb070ca8894dfcb50c4b",
+        "neutral": "sha256:30fd3e5956e7f585d1bf3fffed0111355868c675f0d31270f775544232820f44",
+        "technical": "sha256:69e8ee12a39274670d8697c54ddbc2c4863c1e0a9e7422211e75579630dbd223"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "No outside value labels; all are inside."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "No variance mark appears."
+          }
+        },
+        "consulting": {
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No name needed cutting."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No side-placed bar labels."
+          }
+        },
+        "editorial": {
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "No exterior value labels."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "No variance values."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "Labels under the bar, so the rule does not apply."
+          }
+        },
+        "midnight": {
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "No difference marks."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "Not a beside-the-bar label layout."
+          }
+        },
+        "neutral": {
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "No variance shown."
+          }
+        },
+        "technical": {
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "Chart has no columns."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "No variance mark to judge."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:a822cecf36c1b09cec284d8452e4977961163f4376b7286da3fa57ebee799728",
+      "checklist": "sha256:9516a422e326b19e0a3519129a615615a56595b2ccde0a5f33aee9fa52c6855c",
+      "images": {
+        "clinical": "sha256:424e80390b66b8c72df7247d067af8a5e27b2c034ba5fbbc6b968f93f3a91200",
+        "consulting": "sha256:f82b2a194587bfef3181753aec787efcb0d3bbd70f32b4fa270552a11deb1c70",
+        "editorial": "sha256:f611219bb6abe8e1f7cb458bbcfdce56009ca58e99c72313bad83ba1b5580a49",
+        "midnight": "sha256:9c7a5562e2123917a19b711d1c4b3d86823c6a2473fdeb070ca8894dfcb50c4b",
+        "neutral": "sha256:30fd3e5956e7f585d1bf3fffed0111355868c675f0d31270f775544232820f44",
+        "technical": "sha256:69e8ee12a39274670d8697c54ddbc2c4863c1e0a9e7422211e75579630dbd223"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "No line chart appears."
+          }
+        },
+        "consulting": {
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "Not a line chart."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:424e80390b66b8c72df7247d067af8a5e27b2c034ba5fbbc6b968f93f3a91200",
+      "freshHash": "sha256:424e80390b66b8c72df7247d067af8a5e27b2c034ba5fbbc6b968f93f3a91200",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:f82b2a194587bfef3181753aec787efcb0d3bbd70f32b4fa270552a11deb1c70",
+      "freshHash": "sha256:f82b2a194587bfef3181753aec787efcb0d3bbd70f32b4fa270552a11deb1c70",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:f611219bb6abe8e1f7cb458bbcfdce56009ca58e99c72313bad83ba1b5580a49",
+      "freshHash": "sha256:f611219bb6abe8e1f7cb458bbcfdce56009ca58e99c72313bad83ba1b5580a49",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:9c7a5562e2123917a19b711d1c4b3d86823c6a2473fdeb070ca8894dfcb50c4b",
+      "freshHash": "sha256:9c7a5562e2123917a19b711d1c4b3d86823c6a2473fdeb070ca8894dfcb50c4b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:30fd3e5956e7f585d1bf3fffed0111355868c675f0d31270f775544232820f44",
+      "freshHash": "sha256:30fd3e5956e7f585d1bf3fffed0111355868c675f0d31270f775544232820f44",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:69e8ee12a39274670d8697c54ddbc2c4863c1e0a9e7422211e75579630dbd223",
+      "freshHash": "sha256:69e8ee12a39274670d8697c54ddbc2c4863c1e0a9e7422211e75579630dbd223",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

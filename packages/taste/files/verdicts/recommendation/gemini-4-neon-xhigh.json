@@ -1,0 +1,21 @@
+{
+  "block": "recommendation",
+  "definition": "sha256:1b5d26094480f869965dc163123d0f3fde7add8f3c6ba01d788d34579ee726f6",
+  "checklist": "sha256:08b8041d05c256f04f5ee3b56797c8730a52018b99c9d2db2dc27ef160b82888",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "neutral": "sha256:d5905f454479e8165e5350f037d0c4bbcb8539917bcfebaee6745abbb4ae9bbb"
+  },
+  "answers": {
+    "neutral": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not an ordered list: neutral slide pairs a bordered Recommendation card with three unranked bulleted Rationale points (savings, payback, delivery coverage)."
+      }
+    }
+  }
+}

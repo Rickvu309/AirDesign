@@ -1,0 +1,60 @@
+{
+  "block": "then-and-now",
+  "definition": "sha256:2c50937587b6c337fad12e773ed35e76725d1f717b3336588017489465bf0173",
+  "checklist": "sha256:b2ea3898d275ddf1fcf5286725f558d7171adcfedbbaab03ef45fb3a9c430967",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:5184988eeb4a9589bd32b5d3defc99be1eba3785a2b0c7c01abca03e9ed3d3ef",
+    "consulting": "sha256:be2f028083bb4b1ba30bd8f930521edf41e3bd15f5295b4d900731ed9e5d0f14",
+    "editorial": "sha256:47859e4452538f799159cb3c764131ead26280e7a6853083fd04602e2fb1a7d7",
+    "midnight": "sha256:d9f6c00a6922918db3e548e8775ad9bf1ca488f89f45e0f9469269c724b96fa2",
+    "neutral": "sha256:af2e0391dce42a9e790c0b72f1d564bb14ccb8748af682b60c92f9712d6d0b83",
+    "technical": "sha256:ee6f7695fc0873d5f99fe56646c80b0e327f3ccb6a222dec2d86f78e8ba1d7b3"
+  },
+  "answers": {
+    "clinical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the clinical slide shows three sequential specification cards ('Sensor 1', 'Sensor 2', 'Sensor 3') linked by arrows."
+      }
+    },
+    "consulting": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the consulting slide displays three evolution cards ('Sensor 1', 'Sensor 2', 'Sensor 3') connected by arrows."
+      }
+    },
+    "editorial": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the editorial cream slide presents three warm-tinted sensor cards linked by arrows, with a terracotta 'Current' badge."
+      }
+    },
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the dark navy midnight slide shows three sensor generation cards joined by arrows and no horizontal bars."
+      }
+    },
+    "neutral": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the neutral slide shows three pale-grey sensor timeline cards connected left-to-right by arrows."
+      }
+    },
+    "technical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the technical slide arranges three slate-tinted sensor cards with arrows between them and no horizontal bars."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag; only a single 'Current' tag appears beside 'Sensor 3' on the right card."
+      }
+    }
+  }
+}

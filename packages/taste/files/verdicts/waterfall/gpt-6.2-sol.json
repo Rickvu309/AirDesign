@@ -29,41 +29,9 @@
         "answer": "n/a",
         "evidence": "Only the opening and closing levels are drawn to zero. There is no intermediate subtotal."
       },
-      "wf-direction": {
-        "answer": "yes",
-        "evidence": "Plus labels accompany upward steps, and minus labels accompany downward steps."
-      },
-      "wf-variance-colour": {
-        "answer": "n/a",
-        "evidence": "This is a historical series of successive passenger changes without an IBCS reporting comparison."
-      },
       "wf-count": {
         "answer": "yes",
         "evidence": "There are eleven bars including the ends, and all nine monthly steps are distinguishable."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The bridge uses vertical marks."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The chart shows historical passenger changes without IBCS reporting context."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The labels show successive changes in the public passenger series, without an IBCS comparison scenario."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The thin lines are connectors between bars and have no data points."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The historical passenger chart is outside IBCS scope. Its three decreases use leading minus signs."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The counts are from a general-audience passenger series rather than IBCS reporting."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -80,10 +48,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "The dates and step values all read horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Dates are compact labels such as Dec 1959 and Sep 1960."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -104,10 +68,6 @@
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle names international airline passengers in thousands for December 1959 to September 1960."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title describes historical passenger levels without an IBCS reporting context."
       },
       "header-contrast": {
         "answer": "yes",
@@ -143,41 +103,9 @@
         "answer": "n/a",
         "evidence": "Only the opening and closing levels are drawn to zero. There is no intermediate subtotal."
       },
-      "wf-direction": {
-        "answer": "yes",
-        "evidence": "Plus labels accompany upward steps, and minus labels accompany downward steps."
-      },
-      "wf-variance-colour": {
-        "answer": "n/a",
-        "evidence": "This is a historical series of successive passenger changes without an IBCS reporting comparison."
-      },
       "wf-count": {
         "answer": "yes",
         "evidence": "There are eleven bars including the ends, and all nine monthly steps are distinguishable."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The bridge uses vertical marks."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The chart shows historical passenger changes without IBCS reporting context."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The labels show successive changes in the public passenger series, without an IBCS comparison scenario."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The thin lines are connectors between bars and have no data points."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The historical passenger chart is outside IBCS scope. Its three decreases use leading minus signs."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The counts are from a general-audience passenger series rather than IBCS reporting."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -194,10 +122,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "The dates and step values all read horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Dates are compact labels such as Dec 1959 and Sep 1960."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -218,10 +142,6 @@
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle names international airline passengers in thousands for December 1959 to September 1960."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title describes historical passenger levels without an IBCS reporting context."
       },
       "header-contrast": {
         "answer": "yes",
@@ -257,41 +177,9 @@
         "answer": "n/a",
         "evidence": "Only the opening and closing levels are drawn to zero. There is no intermediate subtotal."
       },
-      "wf-direction": {
-        "answer": "yes",
-        "evidence": "Plus labels accompany upward steps, and minus labels accompany downward steps."
-      },
-      "wf-variance-colour": {
-        "answer": "n/a",
-        "evidence": "This is a historical series of successive passenger changes without an IBCS reporting comparison."
-      },
       "wf-count": {
         "answer": "yes",
         "evidence": "There are eleven bars including the ends, and all nine monthly steps are distinguishable."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The bridge uses vertical marks."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The chart shows historical passenger changes without IBCS reporting context."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The labels show successive changes in the public passenger series, without an IBCS comparison scenario."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The thin lines are connectors between bars and have no data points."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The historical passenger chart is outside IBCS scope. Its three decreases use leading minus signs."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The counts are from a general-audience passenger series rather than IBCS reporting."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -308,10 +196,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "The dates and step values all read horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Dates are compact labels such as Dec 1959 and Sep 1960."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -332,10 +216,6 @@
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle names international airline passengers in thousands for December 1959 to September 1960."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title describes historical passenger levels without an IBCS reporting context."
       },
       "header-contrast": {
         "answer": "yes",
@@ -371,41 +251,9 @@
         "answer": "n/a",
         "evidence": "Only the opening and closing levels are drawn to zero. There is no intermediate subtotal."
       },
-      "wf-direction": {
-        "answer": "yes",
-        "evidence": "Plus labels accompany upward steps, and minus labels accompany downward steps."
-      },
-      "wf-variance-colour": {
-        "answer": "n/a",
-        "evidence": "This is a historical series of successive passenger changes without an IBCS reporting comparison."
-      },
       "wf-count": {
         "answer": "yes",
         "evidence": "There are eleven bars including the ends, and all nine monthly steps are distinguishable."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The bridge uses vertical marks."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The chart shows historical passenger changes without IBCS reporting context."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The labels show successive changes in the public passenger series, without an IBCS comparison scenario."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The thin lines are connectors between bars and have no data points."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The historical passenger chart is outside IBCS scope. Its three decreases use leading minus signs."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The counts are from a general-audience passenger series rather than IBCS reporting."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -422,10 +270,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "The dates and step values all read horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Dates are compact labels such as Dec 1959 and Sep 1960."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -446,10 +290,6 @@
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle names international airline passengers in thousands for December 1959 to September 1960."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title describes historical passenger levels without an IBCS reporting context."
       },
       "header-contrast": {
         "answer": "yes",
@@ -485,41 +325,9 @@
         "answer": "n/a",
         "evidence": "Only the opening and closing levels are drawn to zero. There is no intermediate subtotal."
       },
-      "wf-direction": {
-        "answer": "yes",
-        "evidence": "Plus labels accompany upward steps, and minus labels accompany downward steps."
-      },
-      "wf-variance-colour": {
-        "answer": "n/a",
-        "evidence": "This is a historical series of successive passenger changes without an IBCS reporting comparison."
-      },
       "wf-count": {
         "answer": "yes",
         "evidence": "There are eleven bars including the ends, and all nine monthly steps are distinguishable."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The bridge uses vertical marks."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The chart shows historical passenger changes without IBCS reporting context."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The labels show successive changes in the public passenger series, without an IBCS comparison scenario."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The thin lines are connectors between bars and have no data points."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The historical passenger chart is outside IBCS scope. Its three decreases use leading minus signs."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The counts are from a general-audience passenger series rather than IBCS reporting."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -536,10 +344,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "The dates and step values all read horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Dates are compact labels such as Dec 1959 and Sep 1960."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -560,10 +364,6 @@
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle names international airline passengers in thousands for December 1959 to September 1960."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title describes historical passenger levels without an IBCS reporting context."
       },
       "header-contrast": {
         "answer": "yes",
@@ -599,41 +399,9 @@
         "answer": "n/a",
         "evidence": "Only the opening and closing levels are drawn to zero. There is no intermediate subtotal."
       },
-      "wf-direction": {
-        "answer": "yes",
-        "evidence": "Plus labels accompany upward steps, and minus labels accompany downward steps."
-      },
-      "wf-variance-colour": {
-        "answer": "n/a",
-        "evidence": "This is a historical series of successive passenger changes without an IBCS reporting comparison."
-      },
       "wf-count": {
         "answer": "yes",
         "evidence": "There are eleven bars including the ends, and all nine monthly steps are distinguishable."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The bridge uses vertical marks."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The chart shows historical passenger changes without IBCS reporting context."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The labels show successive changes in the public passenger series, without an IBCS comparison scenario."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The thin lines are connectors between bars and have no data points."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The historical passenger chart is outside IBCS scope. Its three decreases use leading minus signs."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The counts are from a general-audience passenger series rather than IBCS reporting."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -650,10 +418,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "The dates and step values all read horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Dates are compact labels such as Dec 1959 and Sep 1960."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -674,10 +438,6 @@
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle names international airline passengers in thousands for December 1959 to September 1960."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title describes historical passenger levels without an IBCS reporting context."
       },
       "header-contrast": {
         "answer": "yes",
@@ -980,6 +740,712 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:0df3805ce69beeb9cdc5285236e744c468e124bd85715500ccc5a52a7054facb",
+      "checklist": "sha256:fc0b4520f0bfd8f16b8a0a8c081d5d17b022bef9724c7bc2e0f457997bffc0f0",
+      "images": {
+        "clinical": "sha256:0910c2c4263776402b31093eddf1eec62183f38f888d1aed40cd37b58e7a0503",
+        "consulting": "sha256:571814d4b64d4203036b1898dc52f65c90bbb6aa491945d917255eaf733ae282",
+        "editorial": "sha256:c60b214fb5d36c587bcd41379aab9ff50b1e4cbd8a60b9415d3c17fcd000bdde",
+        "midnight": "sha256:03741351b7c1d7f03ab528321ab2521294c468041d30c3ffe68250494dc10ba4",
+        "neutral": "sha256:d7ed17089060335d31178ecbc3a83baebd97470442cfe200848b4cd7be12ad1f",
+        "technical": "sha256:01e0f0e37a8e57a135d5696fd0a25d24b5b1415e212629b5387afed5919ae632"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "wf-direction": {
+            "answer": "yes",
+            "evidence": "Plus labels accompany upward steps, and minus labels accompany downward steps."
+          },
+          "wf-variance-colour": {
+            "answer": "n/a",
+            "evidence": "This is a historical series of successive passenger changes without an IBCS reporting comparison."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The chart shows historical passenger changes without IBCS reporting context."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The labels show successive changes in the public passenger series, without an IBCS comparison scenario."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The historical passenger chart is outside IBCS scope. Its three decreases use leading minus signs."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title describes historical passenger levels without an IBCS reporting context."
+          }
+        },
+        "consulting": {
+          "wf-direction": {
+            "answer": "yes",
+            "evidence": "Plus labels accompany upward steps, and minus labels accompany downward steps."
+          },
+          "wf-variance-colour": {
+            "answer": "n/a",
+            "evidence": "This is a historical series of successive passenger changes without an IBCS reporting comparison."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The chart shows historical passenger changes without IBCS reporting context."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The labels show successive changes in the public passenger series, without an IBCS comparison scenario."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The historical passenger chart is outside IBCS scope. Its three decreases use leading minus signs."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title describes historical passenger levels without an IBCS reporting context."
+          }
+        },
+        "editorial": {
+          "wf-direction": {
+            "answer": "yes",
+            "evidence": "Plus labels accompany upward steps, and minus labels accompany downward steps."
+          },
+          "wf-variance-colour": {
+            "answer": "n/a",
+            "evidence": "This is a historical series of successive passenger changes without an IBCS reporting comparison."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The chart shows historical passenger changes without IBCS reporting context."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The labels show successive changes in the public passenger series, without an IBCS comparison scenario."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The historical passenger chart is outside IBCS scope. Its three decreases use leading minus signs."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title describes historical passenger levels without an IBCS reporting context."
+          }
+        },
+        "midnight": {
+          "wf-direction": {
+            "answer": "yes",
+            "evidence": "Plus labels accompany upward steps, and minus labels accompany downward steps."
+          },
+          "wf-variance-colour": {
+            "answer": "n/a",
+            "evidence": "This is a historical series of successive passenger changes without an IBCS reporting comparison."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The chart shows historical passenger changes without IBCS reporting context."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The labels show successive changes in the public passenger series, without an IBCS comparison scenario."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The historical passenger chart is outside IBCS scope. Its three decreases use leading minus signs."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title describes historical passenger levels without an IBCS reporting context."
+          }
+        },
+        "neutral": {
+          "wf-direction": {
+            "answer": "yes",
+            "evidence": "Plus labels accompany upward steps, and minus labels accompany downward steps."
+          },
+          "wf-variance-colour": {
+            "answer": "n/a",
+            "evidence": "This is a historical series of successive passenger changes without an IBCS reporting comparison."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The chart shows historical passenger changes without IBCS reporting context."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The labels show successive changes in the public passenger series, without an IBCS comparison scenario."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The historical passenger chart is outside IBCS scope. Its three decreases use leading minus signs."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title describes historical passenger levels without an IBCS reporting context."
+          }
+        },
+        "technical": {
+          "wf-direction": {
+            "answer": "yes",
+            "evidence": "Plus labels accompany upward steps, and minus labels accompany downward steps."
+          },
+          "wf-variance-colour": {
+            "answer": "n/a",
+            "evidence": "This is a historical series of successive passenger changes without an IBCS reporting comparison."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The chart shows historical passenger changes without IBCS reporting context."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The labels show successive changes in the public passenger series, without an IBCS comparison scenario."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The historical passenger chart is outside IBCS scope. Its three decreases use leading minus signs."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title describes historical passenger levels without an IBCS reporting context."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "wf-direction",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "wf-direction",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "wf-direction",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "wf-direction",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "wf-direction",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "wf-direction",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "wf-variance-colour",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "wf-variance-colour",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "wf-variance-colour",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "wf-variance-colour",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "wf-variance-colour",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "wf-variance-colour",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:0df3805ce69beeb9cdc5285236e744c468e124bd85715500ccc5a52a7054facb",
+      "checklist": "sha256:fc0b4520f0bfd8f16b8a0a8c081d5d17b022bef9724c7bc2e0f457997bffc0f0",
+      "images": {
+        "clinical": "sha256:0910c2c4263776402b31093eddf1eec62183f38f888d1aed40cd37b58e7a0503",
+        "consulting": "sha256:571814d4b64d4203036b1898dc52f65c90bbb6aa491945d917255eaf733ae282",
+        "editorial": "sha256:c60b214fb5d36c587bcd41379aab9ff50b1e4cbd8a60b9415d3c17fcd000bdde",
+        "midnight": "sha256:03741351b7c1d7f03ab528321ab2521294c468041d30c3ffe68250494dc10ba4",
+        "neutral": "sha256:d7ed17089060335d31178ecbc3a83baebd97470442cfe200848b4cd7be12ad1f",
+        "technical": "sha256:01e0f0e37a8e57a135d5696fd0a25d24b5b1415e212629b5387afed5919ae632"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Dates are compact labels such as Dec 1959 and Sep 1960."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:0df3805ce69beeb9cdc5285236e744c468e124bd85715500ccc5a52a7054facb",
+      "checklist": "sha256:fc0b4520f0bfd8f16b8a0a8c081d5d17b022bef9724c7bc2e0f457997bffc0f0",
+      "images": {
+        "clinical": "sha256:0910c2c4263776402b31093eddf1eec62183f38f888d1aed40cd37b58e7a0503",
+        "consulting": "sha256:571814d4b64d4203036b1898dc52f65c90bbb6aa491945d917255eaf733ae282",
+        "editorial": "sha256:c60b214fb5d36c587bcd41379aab9ff50b1e4cbd8a60b9415d3c17fcd000bdde",
+        "midnight": "sha256:03741351b7c1d7f03ab528321ab2521294c468041d30c3ffe68250494dc10ba4",
+        "neutral": "sha256:d7ed17089060335d31178ecbc3a83baebd97470442cfe200848b4cd7be12ad1f",
+        "technical": "sha256:01e0f0e37a8e57a135d5696fd0a25d24b5b1415e212629b5387afed5919ae632"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The bridge uses vertical marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The thin lines are connectors between bars and have no data points."
+          }
+        },
+        "consulting": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The bridge uses vertical marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The thin lines are connectors between bars and have no data points."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Dates are compact labels such as Dec 1959 and Sep 1960."
+          }
+        },
+        "editorial": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The bridge uses vertical marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The thin lines are connectors between bars and have no data points."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Dates are compact labels such as Dec 1959 and Sep 1960."
+          }
+        },
+        "midnight": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The bridge uses vertical marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The thin lines are connectors between bars and have no data points."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Dates are compact labels such as Dec 1959 and Sep 1960."
+          }
+        },
+        "neutral": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The bridge uses vertical marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The thin lines are connectors between bars and have no data points."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Dates are compact labels such as Dec 1959 and Sep 1960."
+          }
+        },
+        "technical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The bridge uses vertical marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The thin lines are connectors between bars and have no data points."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Dates are compact labels such as Dec 1959 and Sep 1960."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:0df3805ce69beeb9cdc5285236e744c468e124bd85715500ccc5a52a7054facb",
+      "checklist": "sha256:fc0b4520f0bfd8f16b8a0a8c081d5d17b022bef9724c7bc2e0f457997bffc0f0",
+      "images": {
+        "clinical": "sha256:0910c2c4263776402b31093eddf1eec62183f38f888d1aed40cd37b58e7a0503",
+        "consulting": "sha256:571814d4b64d4203036b1898dc52f65c90bbb6aa491945d917255eaf733ae282",
+        "editorial": "sha256:c60b214fb5d36c587bcd41379aab9ff50b1e4cbd8a60b9415d3c17fcd000bdde",
+        "midnight": "sha256:03741351b7c1d7f03ab528321ab2521294c468041d30c3ffe68250494dc10ba4",
+        "neutral": "sha256:d7ed17089060335d31178ecbc3a83baebd97470442cfe200848b4cd7be12ad1f",
+        "technical": "sha256:01e0f0e37a8e57a135d5696fd0a25d24b5b1415e212629b5387afed5919ae632"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The counts are from a general-audience passenger series rather than IBCS reporting."
+          }
+        },
+        "consulting": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The counts are from a general-audience passenger series rather than IBCS reporting."
+          }
+        },
+        "editorial": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The counts are from a general-audience passenger series rather than IBCS reporting."
+          }
+        },
+        "midnight": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The counts are from a general-audience passenger series rather than IBCS reporting."
+          }
+        },
+        "neutral": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The counts are from a general-audience passenger series rather than IBCS reporting."
+          }
+        },
+        "technical": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The counts are from a general-audience passenger series rather than IBCS reporting."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high", "hy4-flash-free"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high", "hy4-flash-free"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high", "hy4-flash-free"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high", "hy4-flash-free"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high", "hy4-flash-free"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high", "hy4-flash-free"]
+        }
+      ]
     }
   ]
 }

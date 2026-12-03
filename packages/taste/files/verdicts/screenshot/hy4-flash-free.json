@@ -1,192 +1,455 @@
 {
   "block": "screenshot",
   "definition": "sha256:55685db40f04568a145f14ee4be5f7978f8676d5ab5b9806d9429346fc451eaa",
-  "checklist": "sha256:85a7e8a2f2d0b162bb920303272823624a52a4df75f0e9dfc378b1195964320b",
+  "checklist": "sha256:3a3752b9a684d9e817f64a6ab80da6db84719bc09ea131d15a3243b56d3bf346",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"
   },
   "date": "2026-11-30",
-  "answers": {
-    "clinical": {
-      "screenshot-cropped": {
-        "answer": "yes",
-        "evidence": "The frame shows only the editor's tab bar and slide 2, cropped from the full window rather than a whole window shrunk to fit."
+  "answers": {},
+  "images": {},
+  "history": [
+    {
+      "definition": "sha256:55685db40f04568a145f14ee4be5f7978f8676d5ab5b9806d9429346fc451eaa",
+      "checklist": "sha256:85a7e8a2f2d0b162bb920303272823624a52a4df75f0e9dfc378b1195964320b",
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "screenshot-cropped": {
+            "answer": "yes",
+            "evidence": "The frame shows only the editor's tab bar and slide 2, cropped from the full window rather than a whole window shrunk to fit."
+          },
+          "screenshot-legible": {
+            "answer": "yes",
+            "evidence": "The point-carrying words 'Agent's slide named' and 'Planning agent is editing slide 3' are readable at slide size."
+          },
+          "screenshot-introduced": {
+            "answer": "yes",
+            "evidence": "The caption 'While you review slide 2, the editor shows that an agent is changing slide 3.' states what the screen shows."
+          },
+          "screenshot-private-data": {
+            "answer": "yes",
+            "evidence": "The only data shown is fictional country revenue figures; no real person's data appears and nothing is blurred."
+          },
+          "screenshot-straight-on": {
+            "answer": "yes",
+            "evidence": "The editor screen is flat and straight-on with no tilt, 3D perspective or device outline around it."
+          },
+          "screenshot-few-callouts": {
+            "answer": "yes",
+            "evidence": "There is a single callout, 'Agent's slide named', as a few words on one solid blue shape."
+          },
+          "screenshot-one-style": {
+            "answer": "yes",
+            "evidence": "Only one screen is shown, so there is no mix of devices, OS looks or scales."
+          }
+        },
+        "consulting": {
+          "screenshot-cropped": {
+            "answer": "yes",
+            "evidence": "The frame shows only the editor's tab bar and slide 2, cropped from the full window rather than a whole window shrunk to fit."
+          },
+          "screenshot-legible": {
+            "answer": "yes",
+            "evidence": "The point-carrying words 'Agent's slide named' and 'Planning agent is editing slide 3' are readable at slide size."
+          },
+          "screenshot-introduced": {
+            "answer": "yes",
+            "evidence": "The caption 'While you review slide 2, the editor shows that an agent is changing slide 3.' states what the screen shows."
+          },
+          "screenshot-private-data": {
+            "answer": "yes",
+            "evidence": "The only data shown is fictional country revenue figures; no real person's data appears and nothing is blurred."
+          },
+          "screenshot-straight-on": {
+            "answer": "yes",
+            "evidence": "The editor screen is flat and straight-on with no tilt, 3D perspective or device outline around it."
+          },
+          "screenshot-few-callouts": {
+            "answer": "yes",
+            "evidence": "There is a single callout, 'Agent's slide named', as a few words on one solid blue shape."
+          },
+          "screenshot-one-style": {
+            "answer": "yes",
+            "evidence": "Only one screen is shown, so there is no mix of devices, OS looks or scales."
+          }
+        },
+        "editorial": {
+          "screenshot-cropped": {
+            "answer": "yes",
+            "evidence": "The frame shows only the editor's tab bar and slide 2, cropped from the full window rather than a whole window shrunk to fit."
+          },
+          "screenshot-legible": {
+            "answer": "yes",
+            "evidence": "The point-carrying words 'Agent's slide named' and 'Planning agent is editing slide 3' are readable at slide size."
+          },
+          "screenshot-introduced": {
+            "answer": "yes",
+            "evidence": "The caption 'While you review slide 2, the editor shows that an agent is changing slide 3.' states what the screen shows."
+          },
+          "screenshot-private-data": {
+            "answer": "yes",
+            "evidence": "The only data shown is fictional country revenue figures; no real person's data appears and nothing is blurred."
+          },
+          "screenshot-straight-on": {
+            "answer": "yes",
+            "evidence": "The editor screen is flat and straight-on with no tilt, 3D perspective or device outline around it."
+          },
+          "screenshot-few-callouts": {
+            "answer": "yes",
+            "evidence": "There is a single callout, 'Agent's slide named', as a few words on one solid brown shape."
+          },
+          "screenshot-one-style": {
+            "answer": "yes",
+            "evidence": "Only one screen is shown, so there is no mix of devices, OS looks or scales."
+          }
+        },
+        "midnight": {
+          "screenshot-cropped": {
+            "answer": "yes",
+            "evidence": "The frame shows only the editor's tab bar and slide 2, cropped from the full window rather than a whole window shrunk to fit."
+          },
+          "screenshot-legible": {
+            "answer": "yes",
+            "evidence": "The point-carrying words 'Agent's slide named' and 'Planning agent is editing slide 3' are readable at slide size."
+          },
+          "screenshot-introduced": {
+            "answer": "yes",
+            "evidence": "The caption 'While you review slide 2, the editor shows that an agent is changing slide 3.' states what the screen shows."
+          },
+          "screenshot-private-data": {
+            "answer": "yes",
+            "evidence": "The only data shown is fictional country revenue figures; no real person's data appears and nothing is blurred."
+          },
+          "screenshot-straight-on": {
+            "answer": "yes",
+            "evidence": "The editor screen is flat and straight-on with no tilt, 3D perspective or device outline around it."
+          },
+          "screenshot-few-callouts": {
+            "answer": "yes",
+            "evidence": "There is a single callout, 'Agent's slide named', as a few words on one solid steel-blue shape."
+          },
+          "screenshot-one-style": {
+            "answer": "yes",
+            "evidence": "Only one screen is shown, so there is no mix of devices, OS looks or scales."
+          }
+        },
+        "neutral": {
+          "screenshot-cropped": {
+            "answer": "yes",
+            "evidence": "The frame shows only the editor's tab bar and slide 2, cropped from the full window rather than a whole window shrunk to fit."
+          },
+          "screenshot-legible": {
+            "answer": "yes",
+            "evidence": "The point-carrying words 'Agent's slide named' and 'Planning agent is editing slide 3' are readable at slide size."
+          },
+          "screenshot-introduced": {
+            "answer": "yes",
+            "evidence": "The caption 'While you review slide 2, the editor shows that an agent is changing slide 3.' states what the screen shows."
+          },
+          "screenshot-private-data": {
+            "answer": "yes",
+            "evidence": "The only data shown is fictional country revenue figures; no real person's data appears and nothing is blurred."
+          },
+          "screenshot-straight-on": {
+            "answer": "yes",
+            "evidence": "The editor screen is flat and straight-on with no tilt, 3D perspective or device outline around it."
+          },
+          "screenshot-few-callouts": {
+            "answer": "yes",
+            "evidence": "There is a single callout, 'Agent's slide named', as a few words on one solid blue shape."
+          },
+          "screenshot-one-style": {
+            "answer": "yes",
+            "evidence": "Only one screen is shown, so there is no mix of devices, OS looks or scales."
+          }
+        },
+        "technical": {
+          "screenshot-cropped": {
+            "answer": "yes",
+            "evidence": "The frame shows only the editor's tab bar and slide 2, cropped from the full window rather than a whole window shrunk to fit."
+          },
+          "screenshot-legible": {
+            "answer": "yes",
+            "evidence": "The point-carrying words 'Agent's slide named' and 'Planning agent is editing slide 3' are readable at slide size."
+          },
+          "screenshot-introduced": {
+            "answer": "yes",
+            "evidence": "The caption 'While you review slide 2, the editor shows that an agent is changing slide 3.' states what the screen shows."
+          },
+          "screenshot-private-data": {
+            "answer": "yes",
+            "evidence": "The only data shown is fictional country revenue figures; no real person's data appears and nothing is blurred."
+          },
+          "screenshot-straight-on": {
+            "answer": "yes",
+            "evidence": "The editor screen is flat and straight-on with no tilt, 3D perspective or device outline around it."
+          },
+          "screenshot-few-callouts": {
+            "answer": "yes",
+            "evidence": "There is a single callout, 'Agent's slide named', as a few words on one solid blue shape."
+          },
+          "screenshot-one-style": {
+            "answer": "yes",
+            "evidence": "Only one screen is shown, so there is no mix of devices, OS looks or scales."
+          }
+        }
       },
-      "screenshot-legible": {
-        "answer": "yes",
-        "evidence": "The point-carrying words 'Agent's slide named' and 'Planning agent is editing slide 3' are readable at slide size."
-      },
-      "screenshot-introduced": {
-        "answer": "yes",
-        "evidence": "The caption 'While you review slide 2, the editor shows that an agent is changing slide 3.' states what the screen shows."
-      },
-      "screenshot-private-data": {
-        "answer": "yes",
-        "evidence": "The only data shown is fictional country revenue figures; no real person's data appears and nothing is blurred."
-      },
-      "screenshot-straight-on": {
-        "answer": "yes",
-        "evidence": "The editor screen is flat and straight-on with no tilt, 3D perspective or device outline around it."
-      },
-      "screenshot-few-callouts": {
-        "answer": "yes",
-        "evidence": "There is a single callout, 'Agent's slide named', as a few words on one solid blue shape."
-      },
-      "screenshot-one-style": {
-        "answer": "yes",
-        "evidence": "Only one screen is shown, so there is no mix of devices, OS looks or scales."
-      }
-    },
-    "consulting": {
-      "screenshot-cropped": {
-        "answer": "yes",
-        "evidence": "The frame shows only the editor's tab bar and slide 2, cropped from the full window rather than a whole window shrunk to fit."
-      },
-      "screenshot-legible": {
-        "answer": "yes",
-        "evidence": "The point-carrying words 'Agent's slide named' and 'Planning agent is editing slide 3' are readable at slide size."
-      },
-      "screenshot-introduced": {
-        "answer": "yes",
-        "evidence": "The caption 'While you review slide 2, the editor shows that an agent is changing slide 3.' states what the screen shows."
-      },
-      "screenshot-private-data": {
-        "answer": "yes",
-        "evidence": "The only data shown is fictional country revenue figures; no real person's data appears and nothing is blurred."
-      },
-      "screenshot-straight-on": {
-        "answer": "yes",
-        "evidence": "The editor screen is flat and straight-on with no tilt, 3D perspective or device outline around it."
-      },
-      "screenshot-few-callouts": {
-        "answer": "yes",
-        "evidence": "There is a single callout, 'Agent's slide named', as a few words on one solid blue shape."
-      },
-      "screenshot-one-style": {
-        "answer": "yes",
-        "evidence": "Only one screen is shown, so there is no mix of devices, OS looks or scales."
-      }
-    },
-    "editorial": {
-      "screenshot-cropped": {
-        "answer": "yes",
-        "evidence": "The frame shows only the editor's tab bar and slide 2, cropped from the full window rather than a whole window shrunk to fit."
-      },
-      "screenshot-legible": {
-        "answer": "yes",
-        "evidence": "The point-carrying words 'Agent's slide named' and 'Planning agent is editing slide 3' are readable at slide size."
-      },
-      "screenshot-introduced": {
-        "answer": "yes",
-        "evidence": "The caption 'While you review slide 2, the editor shows that an agent is changing slide 3.' states what the screen shows."
-      },
-      "screenshot-private-data": {
-        "answer": "yes",
-        "evidence": "The only data shown is fictional country revenue figures; no real person's data appears and nothing is blurred."
-      },
-      "screenshot-straight-on": {
-        "answer": "yes",
-        "evidence": "The editor screen is flat and straight-on with no tilt, 3D perspective or device outline around it."
-      },
-      "screenshot-few-callouts": {
-        "answer": "yes",
-        "evidence": "There is a single callout, 'Agent's slide named', as a few words on one solid brown shape."
-      },
-      "screenshot-one-style": {
-        "answer": "yes",
-        "evidence": "Only one screen is shown, so there is no mix of devices, OS looks or scales."
-      }
-    },
-    "midnight": {
-      "screenshot-cropped": {
-        "answer": "yes",
-        "evidence": "The frame shows only the editor's tab bar and slide 2, cropped from the full window rather than a whole window shrunk to fit."
-      },
-      "screenshot-legible": {
-        "answer": "yes",
-        "evidence": "The point-carrying words 'Agent's slide named' and 'Planning agent is editing slide 3' are readable at slide size."
-      },
-      "screenshot-introduced": {
-        "answer": "yes",
-        "evidence": "The caption 'While you review slide 2, the editor shows that an agent is changing slide 3.' states what the screen shows."
-      },
-      "screenshot-private-data": {
-        "answer": "yes",
-        "evidence": "The only data shown is fictional country revenue figures; no real person's data appears and nothing is blurred."
-      },
-      "screenshot-straight-on": {
-        "answer": "yes",
-        "evidence": "The editor screen is flat and straight-on with no tilt, 3D perspective or device outline around it."
-      },
-      "screenshot-few-callouts": {
-        "answer": "yes",
-        "evidence": "There is a single callout, 'Agent's slide named', as a few words on one solid steel-blue shape."
-      },
-      "screenshot-one-style": {
-        "answer": "yes",
-        "evidence": "Only one screen is shown, so there is no mix of devices, OS looks or scales."
-      }
-    },
-    "neutral": {
-      "screenshot-cropped": {
-        "answer": "yes",
-        "evidence": "The frame shows only the editor's tab bar and slide 2, cropped from the full window rather than a whole window shrunk to fit."
-      },
-      "screenshot-legible": {
-        "answer": "yes",
-        "evidence": "The point-carrying words 'Agent's slide named' and 'Planning agent is editing slide 3' are readable at slide size."
-      },
-      "screenshot-introduced": {
-        "answer": "yes",
-        "evidence": "The caption 'While you review slide 2, the editor shows that an agent is changing slide 3.' states what the screen shows."
-      },
-      "screenshot-private-data": {
-        "answer": "yes",
-        "evidence": "The only data shown is fictional country revenue figures; no real person's data appears and nothing is blurred."
-      },
-      "screenshot-straight-on": {
-        "answer": "yes",
-        "evidence": "The editor screen is flat and straight-on with no tilt, 3D perspective or device outline around it."
-      },
-      "screenshot-few-callouts": {
-        "answer": "yes",
-        "evidence": "There is a single callout, 'Agent's slide named', as a few words on one solid blue shape."
-      },
-      "screenshot-one-style": {
-        "answer": "yes",
-        "evidence": "Only one screen is shown, so there is no mix of devices, OS looks or scales."
-      }
-    },
-    "technical": {
-      "screenshot-cropped": {
-        "answer": "yes",
-        "evidence": "The frame shows only the editor's tab bar and slide 2, cropped from the full window rather than a whole window shrunk to fit."
-      },
-      "screenshot-legible": {
-        "answer": "yes",
-        "evidence": "The point-carrying words 'Agent's slide named' and 'Planning agent is editing slide 3' are readable at slide size."
-      },
-      "screenshot-introduced": {
-        "answer": "yes",
-        "evidence": "The caption 'While you review slide 2, the editor shows that an agent is changing slide 3.' states what the screen shows."
-      },
-      "screenshot-private-data": {
-        "answer": "yes",
-        "evidence": "The only data shown is fictional country revenue figures; no real person's data appears and nothing is blurred."
-      },
-      "screenshot-straight-on": {
-        "answer": "yes",
-        "evidence": "The editor screen is flat and straight-on with no tilt, 3D perspective or device outline around it."
-      },
-      "screenshot-few-callouts": {
-        "answer": "yes",
-        "evidence": "There is a single callout, 'Agent's slide named', as a few words on one solid blue shape."
-      },
-      "screenshot-one-style": {
-        "answer": "yes",
-        "evidence": "Only one screen is shown, so there is no mix of devices, OS looks or scales."
-      }
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "screenshot-cropped",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "screenshot-legible",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "screenshot-introduced",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "screenshot-private-data",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "screenshot-straight-on",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "screenshot-few-callouts",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "screenshot-one-style",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "screenshot-cropped",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "screenshot-legible",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "screenshot-introduced",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "screenshot-private-data",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "screenshot-straight-on",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "screenshot-few-callouts",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "screenshot-one-style",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "screenshot-cropped",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "screenshot-legible",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "screenshot-introduced",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "screenshot-private-data",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "screenshot-straight-on",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "screenshot-few-callouts",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "screenshot-one-style",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "screenshot-cropped",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "screenshot-legible",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "screenshot-introduced",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "screenshot-private-data",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "screenshot-straight-on",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "screenshot-few-callouts",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "screenshot-one-style",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "screenshot-cropped",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "screenshot-legible",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "screenshot-introduced",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "screenshot-private-data",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "screenshot-straight-on",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "screenshot-few-callouts",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "screenshot-one-style",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "screenshot-cropped",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "screenshot-legible",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "screenshot-introduced",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "screenshot-private-data",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "screenshot-straight-on",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "screenshot-few-callouts",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "screenshot-one-style",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

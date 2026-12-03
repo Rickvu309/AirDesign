@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:11538a0c9be374ca6642f30c8468b6861006aedfd6b35ced2a4294f22addda5f",
+    "consulting": "sha256:5162de1239ae665c70da7391f2dcee64eacb95418e58cb51806742be9197baa4",
+    "editorial": "sha256:0d0a2537acb7fd0e56014d9ebca322981df24e0c93dcf241a78e65c5db45bb1b",
+    "midnight": "sha256:e34b2559720ca9595b8c53b8e2c05a2f3784a12f7bf927bc2ca99b7106b0092b",
+    "neutral": "sha256:022612c92f0c228bbdfb79e6e9041864462aa590ad845794e20be3ad0673d0fe",
+    "technical": "sha256:5d7d06262986ef41fcd60af58a47c3f79d0b232c98a95409567e3bbc0c1c1c9d"
+  },
   "answers": {
     "clinical": {
       "tiers-levels-of-one-offer": {
@@ -69,18 +77,6 @@
         "answer": "yes",
         "evidence": "Tier names are near-black on a pale grey card and the muted subtitles are dark slate on the same card, both clearly above the thresholds."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "No chart labels are shown; the tier names clearly name their cards."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No chart labels are shown; the wording is plain throughout."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars appear, so the rule does not apply."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The gray 'per user a month' lines are dark enough on the pale card to pass 4.5:1."
@@ -101,17 +97,29 @@
         "answer": "yes",
         "evidence": "Each list is introduced by 'Includes' or 'Everything in <tier>, plus'."
       },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No bullet ends in a semicolon, comma or conjunction."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "Every bullet uses the same dot, so no icon change implies meaning."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark text on a pale grey card gives high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The blue 'Recommended' tag sits inside the middle card directly above 'Team' and the card has a blue outline, so it unmistakably names the Team tier; Starter and Enterprise have their own headings."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The Team card's 'Everything in Starter, plus' and the Enterprise card's 'Everything in Team, plus' use the same tier names as the headings 'Starter' and 'Team'; the prices read 'per user a month, billed yearly'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Three plan cards (Starter $0, Team $8, Enterprise $16) with bullets; no horizontal bars."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Bullets such as 'Timeline view', 'Guest access' and 'Email support on working days' end with no semicolon, comma or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Every bullet in all three cards leads with the same small round dot; there are no icons."
       }
     },
     "consulting": {
@@ -175,18 +183,6 @@
         "answer": "yes",
         "evidence": "Near-black navy names on light grey cards, and mid-grey subtitles that still look above 4.5:1."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "No chart labels; tier names clearly identify their cards."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Wording is plain and consistent."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars, so it does not apply."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey 'per user a month' text on the light grey card is around 5:1."
@@ -194,10 +190,6 @@
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "All bullets are short noun phrases."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "The features have no required order."
       },
       "list-item-unordered": {
         "answer": "yes",
@@ -207,10 +199,6 @@
         "answer": "yes",
         "evidence": "Each list opens with 'Includes' or 'Everything in <tier>, plus'."
       },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No trailing punctuation or conjunctions on bullets."
-      },
       "list-item-icon-consistency": {
         "answer": "yes",
         "evidence": "All bullets are identical dots."
@@ -218,6 +206,26 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-black bullet text on light grey is high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The bright-blue 'Recommended' tag sits at the top of the outlined Team card above 'Team', so the label clearly applies to that tier."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Everything in Starter, plus' and 'Everything in Team, plus' match the tier headings 'Starter' and 'Team' exactly; billing is stated as 'per user a month, billed yearly'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Grey cards with a blue-outlined Team card and serif prices; no bars."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Items like 'Audit log' and 'Phone support around the clock' end with no trailing semicolon, comma or conjunction."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered: Starter, Team and Enterprise cards list dot-bulleted features like 'Audit log' and 'Guest access', and the Recommended badge marks a choice rather than a rank."
       }
     },
     "editorial": {
@@ -281,18 +289,6 @@
         "answer": "yes",
         "evidence": "Near-black names on a beige card; the brown-grey subtitles read about 5:1."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "No chart labels; the card titles name each tier."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain wording throughout."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars shown."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Taupe unit lines on the beige card look to pass 4.5:1, though close."
@@ -324,6 +320,18 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-black on beige is high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The rust-orange 'Recommended' tag is in the Team card above its title, and that card alone has a rust outline, so the recommendation belongs to Team."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Everything in Starter, plus' and 'Everything in Team, plus' reuse the card names 'Starter' and 'Team', and the price captions are consistent across the three cards."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Beige plan cards with a terracotta-outlined Recommended Team card; text bullets only, no bars."
       }
     },
     "midnight": {
@@ -387,18 +395,6 @@
         "answer": "yes",
         "evidence": "White names on dark navy and light grey-blue subtitles, both clearly above thresholds."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "No chart labels; tier names clearly identify their cards."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain wording."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Muted grey-blue unit lines on dark navy are about 6:1."
@@ -430,6 +426,18 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "White text on dark navy."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The light-blue rounded 'Recommended' pill sits above 'Team' inside the card with the light-blue outline, so it identifies the Team tier."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Everything in Starter, plus' and 'Everything in Team, plus' use the plain tier names that head the neighbouring cards, and 'per user a month, billed yearly' is repeated verbatim."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark navy plan cards with a light-blue outline on the middle card; no bars."
       }
     },
     "neutral": {
@@ -493,18 +501,6 @@
         "answer": "yes",
         "evidence": "Near-black names and grey subtitles on very pale grey; the grey is around 5:1."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "No chart labels; names identify cards."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain wording."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey unit lines on pale grey look about 5:1."
@@ -512,10 +508,6 @@
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "Bullets are noun phrases."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "No ordering among features."
       },
       "list-item-unordered": {
         "answer": "yes",
@@ -536,6 +528,22 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-black on pale grey."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The blue rounded 'Recommended' pill is inside the Team card above its title, and the Team card has the blue outline, so the target is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Everything in Starter, plus' and 'Everything in Team, plus' echo the headings 'Starter' and 'Team'; the price captions are identical in all three cards."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Light-grey plan cards with a blue-outlined Team card; bullets and prices only, no bars."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered: the grey sans-serif plan cards carry round-bulleted feature lists under 'Includes' and 'Everything in Team, plus', with prices $0, $8 and $16 giving the only ladder."
       }
     },
     "technical": {
@@ -599,18 +607,6 @@
         "answer": "yes",
         "evidence": "Very dark navy names and slate subtitles on a pale blue-grey card."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "No chart labels; names identify cards."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain wording."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate unit lines on pale card are above 6:1."
@@ -618,10 +614,6 @@
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "Bullets are noun phrases."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "No ordering among features."
       },
       "list-item-unordered": {
         "answer": "yes",
@@ -642,59 +634,23 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-black on pale card."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The deep-blue 'Recommended' badge is placed in the Team card, above 'Team', which also has the deep-blue outline, so the label points to that tier."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Everything in Starter, plus' and 'Everything in Team, plus' use the same names as the tier headings, and the billing line 'per user a month, billed yearly' is the same in each card."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Pale cards with a navy-outlined Team card; no horizontal bars."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered: the pale-blue plan cards hold tiny-dot bullets such as 'Phone support around the clock' and a rounded dark-blue Recommended badge, without any numbered items."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:11538a0c9be374ca6642f30c8468b6861006aedfd6b35ced2a4294f22addda5f",
-    "consulting": "sha256:5162de1239ae665c70da7391f2dcee64eacb95418e58cb51806742be9197baa4",
-    "editorial": "sha256:0d0a2537acb7fd0e56014d9ebca322981df24e0c93dcf241a78e65c5db45bb1b",
-    "midnight": "sha256:e34b2559720ca9595b8c53b8e2c05a2f3784a12f7bf927bc2ca99b7106b0092b",
-    "neutral": "sha256:022612c92f0c228bbdfb79e6e9041864462aa590ad845794e20be3ad0673d0fe",
-    "technical": "sha256:5d7d06262986ef41fcd60af58a47c3f79d0b232c98a95409567e3bbc0c1c1c9d"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:11538a0c9be374ca6642f30c8468b6861006aedfd6b35ced2a4294f22addda5f",
-      "freshHash": "sha256:11538a0c9be374ca6642f30c8468b6861006aedfd6b35ced2a4294f22addda5f",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:5162de1239ae665c70da7391f2dcee64eacb95418e58cb51806742be9197baa4",
-      "freshHash": "sha256:5162de1239ae665c70da7391f2dcee64eacb95418e58cb51806742be9197baa4",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:0d0a2537acb7fd0e56014d9ebca322981df24e0c93dcf241a78e65c5db45bb1b",
-      "freshHash": "sha256:0d0a2537acb7fd0e56014d9ebca322981df24e0c93dcf241a78e65c5db45bb1b",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:e34b2559720ca9595b8c53b8e2c05a2f3784a12f7bf927bc2ca99b7106b0092b",
-      "freshHash": "sha256:e34b2559720ca9595b8c53b8e2c05a2f3784a12f7bf927bc2ca99b7106b0092b",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:022612c92f0c228bbdfb79e6e9041864462aa590ad845794e20be3ad0673d0fe",
-      "freshHash": "sha256:022612c92f0c228bbdfb79e6e9041864462aa590ad845794e20be3ad0673d0fe",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:5d7d06262986ef41fcd60af58a47c3f79d0b232c98a95409567e3bbc0c1c1c9d",
-      "freshHash": "sha256:5d7d06262986ef41fcd60af58a47c3f79d0b232c98a95409567e3bbc0c1c1c9d",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -1052,6 +1008,221 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:99bcd71d92bdf15e4eb47ed98d62eba664a7670936fd4ee19792f842a14f3390",
+      "checklist": "sha256:c9c108ad6c7ee099f7bf8f84f304d6147943d2a6154a9d02619d7ed59267e59a",
+      "images": {
+        "clinical": "sha256:11538a0c9be374ca6642f30c8468b6861006aedfd6b35ced2a4294f22addda5f",
+        "consulting": "sha256:5162de1239ae665c70da7391f2dcee64eacb95418e58cb51806742be9197baa4",
+        "editorial": "sha256:0d0a2537acb7fd0e56014d9ebca322981df24e0c93dcf241a78e65c5db45bb1b",
+        "midnight": "sha256:e34b2559720ca9595b8c53b8e2c05a2f3784a12f7bf927bc2ca99b7106b0092b",
+        "neutral": "sha256:022612c92f0c228bbdfb79e6e9041864462aa590ad845794e20be3ad0673d0fe",
+        "technical": "sha256:5d7d06262986ef41fcd60af58a47c3f79d0b232c98a95409567e3bbc0c1c1c9d"
+      },
+      "date": "2026-12-01",
+      "answers": {
+        "clinical": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "No chart labels are shown; the tier names clearly name their cards."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "No chart labels are shown; the wording is plain throughout."
+          }
+        },
+        "consulting": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "No chart labels; tier names clearly identify their cards."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Wording is plain and consistent."
+          }
+        },
+        "editorial": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "No chart labels; the card titles name each tier."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain wording throughout."
+          }
+        },
+        "midnight": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "No chart labels; tier names clearly identify their cards."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain wording."
+          }
+        },
+        "neutral": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "No chart labels; names identify cards."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain wording."
+          }
+        },
+        "technical": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "No chart labels; names identify cards."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain wording."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:99bcd71d92bdf15e4eb47ed98d62eba664a7670936fd4ee19792f842a14f3390",
+      "checklist": "sha256:c9c108ad6c7ee099f7bf8f84f304d6147943d2a6154a9d02619d7ed59267e59a",
+      "images": {
+        "clinical": "sha256:11538a0c9be374ca6642f30c8468b6861006aedfd6b35ced2a4294f22addda5f",
+        "consulting": "sha256:5162de1239ae665c70da7391f2dcee64eacb95418e58cb51806742be9197baa4",
+        "editorial": "sha256:0d0a2537acb7fd0e56014d9ebca322981df24e0c93dcf241a78e65c5db45bb1b",
+        "midnight": "sha256:e34b2559720ca9595b8c53b8e2c05a2f3784a12f7bf927bc2ca99b7106b0092b",
+        "neutral": "sha256:022612c92f0c228bbdfb79e6e9041864462aa590ad845794e20be3ad0673d0fe",
+        "technical": "sha256:5d7d06262986ef41fcd60af58a47c3f79d0b232c98a95409567e3bbc0c1c1c9d"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars appear, so the rule does not apply."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No bullet ends in a semicolon, comma or conjunction."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "Every bullet uses the same dot, so no icon change implies meaning."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars, so it does not apply."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No trailing punctuation or conjunctions on bullets."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars shown."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:99bcd71d92bdf15e4eb47ed98d62eba664a7670936fd4ee19792f842a14f3390",
+      "checklist": "sha256:c9c108ad6c7ee099f7bf8f84f304d6147943d2a6154a9d02619d7ed59267e59a",
+      "images": {
+        "clinical": "sha256:11538a0c9be374ca6642f30c8468b6861006aedfd6b35ced2a4294f22addda5f",
+        "consulting": "sha256:5162de1239ae665c70da7391f2dcee64eacb95418e58cb51806742be9197baa4",
+        "editorial": "sha256:0d0a2537acb7fd0e56014d9ebca322981df24e0c93dcf241a78e65c5db45bb1b",
+        "midnight": "sha256:e34b2559720ca9595b8c53b8e2c05a2f3784a12f7bf927bc2ca99b7106b0092b",
+        "neutral": "sha256:022612c92f0c228bbdfb79e6e9041864462aa590ad845794e20be3ad0673d0fe",
+        "technical": "sha256:5d7d06262986ef41fcd60af58a47c3f79d0b232c98a95409567e3bbc0c1c1c9d"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "The features have no required order."
+          }
+        },
+        "neutral": {
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "No ordering among features."
+          }
+        },
+        "technical": {
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "No ordering among features."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:11538a0c9be374ca6642f30c8468b6861006aedfd6b35ced2a4294f22addda5f",
+      "freshHash": "sha256:11538a0c9be374ca6642f30c8468b6861006aedfd6b35ced2a4294f22addda5f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:5162de1239ae665c70da7391f2dcee64eacb95418e58cb51806742be9197baa4",
+      "freshHash": "sha256:5162de1239ae665c70da7391f2dcee64eacb95418e58cb51806742be9197baa4",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:0d0a2537acb7fd0e56014d9ebca322981df24e0c93dcf241a78e65c5db45bb1b",
+      "freshHash": "sha256:0d0a2537acb7fd0e56014d9ebca322981df24e0c93dcf241a78e65c5db45bb1b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:e34b2559720ca9595b8c53b8e2c05a2f3784a12f7bf927bc2ca99b7106b0092b",
+      "freshHash": "sha256:e34b2559720ca9595b8c53b8e2c05a2f3784a12f7bf927bc2ca99b7106b0092b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:022612c92f0c228bbdfb79e6e9041864462aa590ad845794e20be3ad0673d0fe",
+      "freshHash": "sha256:022612c92f0c228bbdfb79e6e9041864462aa590ad845794e20be3ad0673d0fe",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:5d7d06262986ef41fcd60af58a47c3f79d0b232c98a95409567e3bbc0c1c1c9d",
+      "freshHash": "sha256:5d7d06262986ef41fcd60af58a47c3f79d0b232c98a95409567e3bbc0c1c1c9d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

@@ -1,0 +1,49 @@
+{
+  "block": "concentric-circles",
+  "definition": "sha256:d6f0ee7405785e1c3072df32b5a8facbacb207fbffb37a7982411c6b84489ae4",
+  "checklist": "sha256:4b6294afec9b97f6003f90f69b6c0d8e327eaa319a640a92865da9f133fe376c",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:4e586afe1898f47d525c6a64530fdd2ff28dc7ae9e2b8a6326a1f137a78d0663",
+    "consulting": "sha256:e50172b5a73f4d2cfe15a4c11c9574473e73fb4f00a061a4d9dc5c7d2ac63d28",
+    "editorial": "sha256:f908db899f7793c31ec0e7b722ee6644f827935dd9f36d4895a19a6a698bf4a0",
+    "neutral": "sha256:acebc975542462790dce2b57926c8700b4d6ac3ffbe251ae5399db1c78356172",
+    "technical": "sha256:056cc0ec18f7596ff7dcbf930203ca715f63997d44b07b960cd4e6bd75e43cfa"
+  },
+  "answers": {
+    "clinical": {
+      "conc-influence-stated": {
+        "answer": "n/a",
+        "evidence": "Rings are nested subsets, not influencing levels: UK van market £9.6bn contains Fleet leasing £3.1bn contains Small fleets £0.9bn 'Our focus', with note 'Circles not to scale'."
+      }
+    },
+    "consulting": {
+      "conc-influence-stated": {
+        "answer": "n/a",
+        "evidence": "No mutual influence: the three bright-blue rings shrink as market segments sized in £bn, the innermost Small fleets ring drawn with a thicker stroke as the focus."
+      }
+    },
+    "editorial": {
+      "conc-influence-stated": {
+        "answer": "n/a",
+        "evidence": "No influencing rings: terracotta rings show a market narrowing from £9.6bn to £3.1bn to £0.9bn, each a share of the one outside it, captioned 'Circles not to scale'."
+      }
+    },
+    "neutral": {
+      "conc-influence-stated": {
+        "answer": "n/a",
+        "evidence": "No influence relation: periwinkle rings are bottom-aligned subsets of the UK van market, labelled with segment sizes, the 'Our focus' note on the smallest ring."
+      }
+    },
+    "technical": {
+      "conc-influence-stated": {
+        "answer": "n/a",
+        "evidence": "The rings do not influence each other: they are nested market subsets, UK van market £9.6bn ⊃ Fleet leasing £3.1bn ⊃ Small fleets £0.9bn 'Our focus', with the note 'Circles not to scale'."
+      }
+    }
+  }
+}

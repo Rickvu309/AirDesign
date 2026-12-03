@@ -6,7 +6,15 @@
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:28b9b71c4d3748e03fc6401288e7e5722cf77e64552b14c34f54279abf6f1243",
+    "consulting": "sha256:6cb727695f8cd2c561d4d42ff59f1eaa0a4bbc7aabe3b07185ce8bf5488a9409",
+    "editorial": "sha256:d1d5b37691431f3ab1e98ce417bcf28750fc2dee2921f58d9331ddba8a4e3a06",
+    "midnight": "sha256:d4245cb8f1e6a173fdf0aab38448d177c37da01675d3af19511afda6e774b6b6",
+    "neutral": "sha256:aff9fbc6f04fb2aea1624cd59a5a9d588bf9a60c273ce5050565587e680cf801",
+    "technical": "sha256:d500e0a037a2653d87f0e167f45d9cdad94b6129abc934363f6014b55a325969"
+  },
   "answers": {
     "clinical": {
       "dependency-map-direction": {
@@ -16,10 +24,6 @@
       "dependency-map-mutual": {
         "answer": "yes",
         "evidence": "The line between Identity service and Key store has an arrowhead at both ends."
-      },
-      "dependency-map-boundaries": {
-        "answer": "yes",
-        "evidence": "The rectangles enclose individual items, with no named layer boundaries on the slide."
       },
       "dependency-map-transitive": {
         "answer": "yes",
@@ -49,13 +53,13 @@
         "answer": "yes",
         "evidence": "Booking portal is spelled the same way in the heading and top node."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The only boxes represent named items, and no bars are drawn."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Charcoal names and the blue-grey note contrast with their light backgrounds."
+      },
+      "dependency-map-boundaries": {
+        "answer": "yes",
+        "evidence": "The blue portal and pale Booking service are individual nodes. The two lower dependencies sit in separate rectangles with open white space around them."
       }
     },
     "consulting": {
@@ -66,10 +70,6 @@
       "dependency-map-mutual": {
         "answer": "yes",
         "evidence": "One head points up at Identity service and a second points down at Key store on the same connector."
-      },
-      "dependency-map-boundaries": {
-        "answer": "yes",
-        "evidence": "The boxes each hold one item and no broader layer boxes are present."
       },
       "dependency-map-transitive": {
         "answer": "yes",
@@ -99,10 +99,6 @@
         "answer": "yes",
         "evidence": "The heading and the highlighted root use the identical words Booking portal."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The visual has no categories beside horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The navy names contrast with their fills and the grey direction note contrasts with white."
@@ -116,10 +112,6 @@
       "dependency-map-mutual": {
         "answer": "yes",
         "evidence": "The Identity service and Key store connector visibly points into both boxes."
-      },
-      "dependency-map-boundaries": {
-        "answer": "yes",
-        "evidence": "Only individual software items have enclosures, with no layer boundaries."
       },
       "dependency-map-transitive": {
         "answer": "yes",
@@ -149,13 +141,13 @@
         "answer": "yes",
         "evidence": "Booking portal in the title matches the wording in the top box exactly."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The slide shows dependency nodes and no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The dark labels contrast with their fills and the brown arrow note stands out on cream."
+      },
+      "dependency-map-boundaries": {
+        "answer": "yes",
+        "evidence": "The taupe elbow at the far right ends at Availability index. The cream space around both lower dependency nodes is open."
       }
     },
     "midnight": {
@@ -199,10 +191,6 @@
         "answer": "yes",
         "evidence": "The highlighted node repeats Booking portal from the title."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bar chart appears in the dependency map."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The white names and light slate direction note contrast with their dark backgrounds."
@@ -216,10 +204,6 @@
       "dependency-map-mutual": {
         "answer": "yes",
         "evidence": "Opposite ends of the lower connector carry heads pointing at Identity service and Key store."
-      },
-      "dependency-map-boundaries": {
-        "answer": "yes",
-        "evidence": "Individual item boxes are visible, with no enclosing layers."
       },
       "dependency-map-transitive": {
         "answer": "yes",
@@ -249,13 +233,13 @@
         "answer": "yes",
         "evidence": "Booking portal in the root matches Booking portal in the title."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no labels beside horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark box names and the grey note are clear against their light backgrounds."
+      },
+      "dependency-map-boundaries": {
+        "answer": "yes",
+        "evidence": "Identity service and Availability index are aligned on one row but have distinct light gray boxes without a surrounding named boundary."
       }
     },
     "technical": {
@@ -266,10 +250,6 @@
       "dependency-map-mutual": {
         "answer": "yes",
         "evidence": "The bottom connection visibly points upward to Identity service and downward to Key store."
-      },
-      "dependency-map-boundaries": {
-        "answer": "yes",
-        "evidence": "The boxes belong to individual items and there are no layer groupings."
       },
       "dependency-map-transitive": {
         "answer": "yes",
@@ -299,66 +279,14 @@
         "answer": "yes",
         "evidence": "The term Booking portal is used consistently in the heading and root box."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The visual depicts dependency links and has no data bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Navy box labels and the slate footer stand out against their light backgrounds."
+      },
+      "dependency-map-boundaries": {
+        "answer": "yes",
+        "evidence": "All five boxes, from blue Booking portal to pale Key store, contain one label apiece. The tall slate line ends in an arrowhead at the index."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:28b9b71c4d3748e03fc6401288e7e5722cf77e64552b14c34f54279abf6f1243",
-    "consulting": "sha256:6cb727695f8cd2c561d4d42ff59f1eaa0a4bbc7aabe3b07185ce8bf5488a9409",
-    "editorial": "sha256:d1d5b37691431f3ab1e98ce417bcf28750fc2dee2921f58d9331ddba8a4e3a06",
-    "midnight": "sha256:d4245cb8f1e6a173fdf0aab38448d177c37da01675d3af19511afda6e774b6b6",
-    "neutral": "sha256:aff9fbc6f04fb2aea1624cd59a5a9d588bf9a60c273ce5050565587e680cf801",
-    "technical": "sha256:d500e0a037a2653d87f0e167f45d9cdad94b6129abc934363f6014b55a325969"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:28b9b71c4d3748e03fc6401288e7e5722cf77e64552b14c34f54279abf6f1243",
-      "freshHash": "sha256:28b9b71c4d3748e03fc6401288e7e5722cf77e64552b14c34f54279abf6f1243",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:6cb727695f8cd2c561d4d42ff59f1eaa0a4bbc7aabe3b07185ce8bf5488a9409",
-      "freshHash": "sha256:6cb727695f8cd2c561d4d42ff59f1eaa0a4bbc7aabe3b07185ce8bf5488a9409",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:d1d5b37691431f3ab1e98ce417bcf28750fc2dee2921f58d9331ddba8a4e3a06",
-      "freshHash": "sha256:d1d5b37691431f3ab1e98ce417bcf28750fc2dee2921f58d9331ddba8a4e3a06",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:d4245cb8f1e6a173fdf0aab38448d177c37da01675d3af19511afda6e774b6b6",
-      "freshHash": "sha256:d4245cb8f1e6a173fdf0aab38448d177c37da01675d3af19511afda6e774b6b6",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:aff9fbc6f04fb2aea1624cd59a5a9d588bf9a60c273ce5050565587e680cf801",
-      "freshHash": "sha256:aff9fbc6f04fb2aea1624cd59a5a9d588bf9a60c273ce5050565587e680cf801",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:d500e0a037a2653d87f0e167f45d9cdad94b6129abc934363f6014b55a325969",
-      "freshHash": "sha256:d500e0a037a2653d87f0e167f45d9cdad94b6129abc934363f6014b55a325969",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -812,6 +740,188 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:cecdf617eb647b544b45f55334e1df7a06231394f041589400274f4e9850d4aa",
+      "checklist": "sha256:be35484df107b305cef7b31c37232aedf18914d56239690ca52e3c9b8a95ad19",
+      "images": {
+        "clinical": "sha256:28b9b71c4d3748e03fc6401288e7e5722cf77e64552b14c34f54279abf6f1243",
+        "consulting": "sha256:6cb727695f8cd2c561d4d42ff59f1eaa0a4bbc7aabe3b07185ce8bf5488a9409",
+        "editorial": "sha256:d1d5b37691431f3ab1e98ce417bcf28750fc2dee2921f58d9331ddba8a4e3a06",
+        "midnight": "sha256:d4245cb8f1e6a173fdf0aab38448d177c37da01675d3af19511afda6e774b6b6",
+        "neutral": "sha256:aff9fbc6f04fb2aea1624cd59a5a9d588bf9a60c273ce5050565587e680cf801",
+        "technical": "sha256:d500e0a037a2653d87f0e167f45d9cdad94b6129abc934363f6014b55a325969"
+      },
+      "date": "2026-12-01",
+      "answers": {
+        "clinical": {
+          "dependency-map-boundaries": {
+            "answer": "yes",
+            "evidence": "The rectangles enclose individual items, with no named layer boundaries on the slide."
+          }
+        },
+        "editorial": {
+          "dependency-map-boundaries": {
+            "answer": "yes",
+            "evidence": "Only individual software items have enclosures, with no layer boundaries."
+          }
+        },
+        "neutral": {
+          "dependency-map-boundaries": {
+            "answer": "yes",
+            "evidence": "Individual item boxes are visible, with no enclosing layers."
+          }
+        },
+        "technical": {
+          "dependency-map-boundaries": {
+            "answer": "yes",
+            "evidence": "The boxes belong to individual items and there are no layer groupings."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:cecdf617eb647b544b45f55334e1df7a06231394f041589400274f4e9850d4aa",
+      "checklist": "sha256:be35484df107b305cef7b31c37232aedf18914d56239690ca52e3c9b8a95ad19",
+      "images": {
+        "clinical": "sha256:28b9b71c4d3748e03fc6401288e7e5722cf77e64552b14c34f54279abf6f1243",
+        "consulting": "sha256:6cb727695f8cd2c561d4d42ff59f1eaa0a4bbc7aabe3b07185ce8bf5488a9409",
+        "editorial": "sha256:d1d5b37691431f3ab1e98ce417bcf28750fc2dee2921f58d9331ddba8a4e3a06",
+        "midnight": "sha256:d4245cb8f1e6a173fdf0aab38448d177c37da01675d3af19511afda6e774b6b6",
+        "neutral": "sha256:aff9fbc6f04fb2aea1624cd59a5a9d588bf9a60c273ce5050565587e680cf801",
+        "technical": "sha256:d500e0a037a2653d87f0e167f45d9cdad94b6129abc934363f6014b55a325969"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "dependency-map-boundaries": {
+            "answer": "yes",
+            "evidence": "The boxes each hold one item and no broader layer boxes are present."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The visual has no categories beside horizontal bars."
+          }
+        },
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The only boxes represent named items, and no bars are drawn."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The slide shows dependency nodes and no horizontal bars."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bar chart appears in the dependency map."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no labels beside horizontal bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The visual depicts dependency links and has no data bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "dependency-map-boundaries",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:28b9b71c4d3748e03fc6401288e7e5722cf77e64552b14c34f54279abf6f1243",
+      "freshHash": "sha256:28b9b71c4d3748e03fc6401288e7e5722cf77e64552b14c34f54279abf6f1243",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:6cb727695f8cd2c561d4d42ff59f1eaa0a4bbc7aabe3b07185ce8bf5488a9409",
+      "freshHash": "sha256:6cb727695f8cd2c561d4d42ff59f1eaa0a4bbc7aabe3b07185ce8bf5488a9409",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:d1d5b37691431f3ab1e98ce417bcf28750fc2dee2921f58d9331ddba8a4e3a06",
+      "freshHash": "sha256:d1d5b37691431f3ab1e98ce417bcf28750fc2dee2921f58d9331ddba8a4e3a06",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:d4245cb8f1e6a173fdf0aab38448d177c37da01675d3af19511afda6e774b6b6",
+      "freshHash": "sha256:d4245cb8f1e6a173fdf0aab38448d177c37da01675d3af19511afda6e774b6b6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:aff9fbc6f04fb2aea1624cd59a5a9d588bf9a60c273ce5050565587e680cf801",
+      "freshHash": "sha256:aff9fbc6f04fb2aea1624cd59a5a9d588bf9a60c273ce5050565587e680cf801",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:d500e0a037a2653d87f0e167f45d9cdad94b6129abc934363f6014b55a325969",
+      "freshHash": "sha256:d500e0a037a2653d87f0e167f45d9cdad94b6129abc934363f6014b55a325969",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

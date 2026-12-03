@@ -1,0 +1,104 @@
+{
+  "block": "scatter",
+  "definition": "sha256:f876f7f1f32992bf3c7adfd89073acda33d83803bf205312bffb0b2d8058be9f",
+  "checklist": "sha256:9e17f68ca8104845080d957349b2c51ce2ee2ee4f8a18de62d83e0ba894d8953",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:791b7301381780601c90c63ed3eb7306c776c9495414eb84c9cae1785e95c6af",
+    "consulting": "sha256:5bde2e62db5d4f81a7f794883bbe4a8b78efaaa995f5e517afe19fb5c631a03e",
+    "editorial": "sha256:2a78096377437ca21ed6dac214c1b46d06c99eb90d24665b476111429f23f8c2",
+    "midnight": "sha256:3102fd43dc51881fa3edcdc259817107d29ee5715829c8c059cdb8bb9f19b77b",
+    "neutral": "sha256:7226511638cb03652a4e6d6df7cf2c1ba0a90e2b018435259d579b200eecea5a",
+    "technical": "sha256:72254052e682ec9877cdf00af4cafed93a444a7b1cd57a557a409f1ebe6bb696"
+  },
+  "answers": {
+    "clinical": {
+      "scatter-groups": {
+        "answer": "yes",
+        "evidence": "Clinical scatter plot uses two visual groups—cobalt accent dots directly named Leeds and Bath on the plot, and 16 muted gray store dots."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Clinical scatter plot keeps direct labels Leeds, Bath, Average reference tags, and metric axis titles concise and legible."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: the clinical scatter plot shows 18 store dots with Leeds and Bath annotated beside circular points."
+      }
+    },
+    "consulting": {
+      "scatter-groups": {
+        "answer": "yes",
+        "evidence": "Consulting scatter plot distinguishes two electric-blue focal stores named Leeds and Bath on the canvas from 16 uniform gray dots (two groups total)."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Consulting scatter plot displays short point labels Leeds and Bath plus unclipped axis labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: the consulting scatter plot places Leeds and Bath labels beside royal-blue dots in a 2D quadrant."
+      }
+    },
+    "editorial": {
+      "scatter-groups": {
+        "answer": "yes",
+        "evidence": "Editorial scatter plot on cream marks two named focal stores (Leeds and Bath) in terracotta against 16 gray stores, staying well under four groups."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Editorial scatter plot renders Leeds, Bath, Average lines, and axis labels cleanly without truncation."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: on cream, terracotta points for Leeds and Bath are labelled directly on a scatter plot with no bars."
+      }
+    },
+    "midnight": {
+      "scatter-groups": {
+        "answer": "yes",
+        "evidence": "Midnight scatter plot on dark navy pairs two periwinkle dots named Leeds and Bath with 16 muted slate dots (two groups, focal points named)."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Midnight scatter plot prints crisp white labels Leeds, Bath, Average, and axis captions with zero overlap."
+      }
+    },
+    "neutral": {
+      "scatter-groups": {
+        "answer": "yes",
+        "evidence": "Neutral scatter plot uses two point groups—cobalt-blue dots directly labeled Leeds and Bath, and 16 gray background dots."
+      },
+      "scatter-no-clipped-outlier": {
+        "answer": "yes",
+        "evidence": "Neutral scatter plot renders all 18 store points—including high-productivity Leeds (~13.7) and low outlier Bath (~5.2)—completely inside the 0–8 by 0–15 frame."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Neutral scatter plot shows brief labels Leeds, Bath, and Average cleanly beside the plotted features."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: the neutral scatter plot annotates two cobalt dots (Leeds and Bath) among grey store points."
+      }
+    },
+    "technical": {
+      "scatter-groups": {
+        "answer": "yes",
+        "evidence": "Technical scatter plot on pale slate separates two deep-navy dots named Leeds and Bath from 16 gray store markers (two groups total)."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Technical scatter plot keeps Leeds, Bath, Average tags, and axis descriptions clean and unshortened."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: on cool grey, store size vs productivity dots include no horizontal bars."
+      }
+    }
+  }
+}

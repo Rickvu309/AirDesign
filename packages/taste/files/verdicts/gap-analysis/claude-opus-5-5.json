@@ -1,0 +1,32 @@
+{
+  "block": "gap-analysis",
+  "definition": "sha256:cff9f86000d496a9d4af31a15fd1eeff0cee77fa94240142041588907ac8a379",
+  "checklist": "sha256:16335a6fa73366e29b86f72b92f5d5b1910d3edcbac5e2e577d18655f8f76dea",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "editorial": "sha256:b86fbaa93e1e5fe8ffb6a75913c7995bacfe942dea1c944ddad5fff223bed318",
+    "technical": "sha256:148ad240580f4eb500f90c81c0f61aa3a66906736c9bc6064a5a90b3e359c851"
+  },
+  "answers": {
+    "editorial": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the depot labels are single short words, Harbor, North, Central and East, placed left of rust Current and grey Target bars."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: each depot has separate paired horizontal bars (rust current above, grey target below) with gap annotations like 'Shortfall · 14 min'. The Current/Target key does not describe stacked segments."
+      }
+    },
+    "technical": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: on the 0-40 minute axis, the labels Harbor, North, Central and East are short and set beside navy current bars and light-grey target bars."
+      }
+    }
+  }
+}

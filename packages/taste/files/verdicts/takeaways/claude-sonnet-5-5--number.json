@@ -7,7 +7,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:adc6efaa4f1ae172122dbe9b1b35758d0742db903f67c299f948fc18575867f6",
+    "consulting": "sha256:68e136216bea75e25d43fce2c393ec814c2e9620aff12205cc8aa65cdd309aa9",
+    "editorial": "sha256:3447ba9bec499e05b812a2863f78aea98aa7d90fa63d7b28b852fdd48dfcc360",
+    "midnight": "sha256:613d9d3079db3917e734340aceff3b67190d7438e5d978585a75bfa2b2da3f25",
+    "neutral": "sha256:a370b6467cbf8a969e383fea23075d879f66e7d08de5f618394172ffbea9dd62",
+    "technical": "sha256:2944b0dd7639e27926a96dd76e645282c293b83567a55dc0e1f13a4b8d6e97ad"
+  },
   "answers": {
     "clinical": {
       "takeaways-conclusions": {
@@ -50,17 +58,9 @@
         "answer": "yes",
         "evidence": "Dark circled numerals 1 to 4 mark the ranked order."
       },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "The items are ranked (fastest first), so order matters and the bullet rule does not apply."
-      },
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Bold heading 'Four Benelux markets beat the payback target, fastest first' sits above the list."
-      },
-      "list-item-terminators": {
-        "answer": "n/a",
-        "evidence": "The list is numbered, not bulleted; in any case no item ends in a semicolon, comma or conjunction."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
@@ -69,6 +69,14 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Slate-grey support text on white looks about 7:1 and bold leads are near-black."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "List is not unordered: the heading says 'fastest first' and four rows carry dark circle numbers 1 to 4, ranking Antwerp 20 to Utrecht 32 months."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "No bullet items: the rows use numbered dark circle badges with bold city lines and grey sublines, none ending in a semicolon, comma or conjunction."
       }
     },
     "consulting": {
@@ -112,17 +120,9 @@
         "answer": "yes",
         "evidence": "Dark filled circles numbered 1 to 4 show the order."
       },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "Items are ranked by payback time, so order matters and bullets are not expected."
-      },
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The bold heading above the first rule introduces the list."
-      },
-      "list-item-terminators": {
-        "answer": "n/a",
-        "evidence": "Numbered list, not bullets; no item ends in a semicolon, comma or conjunction anyway."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
@@ -131,6 +131,14 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Mid-grey support text on white is roughly 5.5 to 6:1, and leads are near-black."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "The four items use numbered circles rather than bullets, so the bullet-terminator condition does not apply."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Not an unordered list: navy numbered badges 1 to 4 rank the Benelux markets by payback speed under a 'fastest first' headline."
       }
     },
     "editorial": {
@@ -174,17 +182,9 @@
         "answer": "yes",
         "evidence": "Black circles with white numerals 1 to 4 sit left of each point."
       },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "Ranked list, so sequence is material and bullets do not apply."
-      },
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Heading 'Four Benelux markets beat the payback target, fastest first' leads in."
-      },
-      "list-item-terminators": {
-        "answer": "n/a",
-        "evidence": "Numbered rather than bulleted; no trailing semicolons, commas or conjunctions present."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
@@ -193,6 +193,14 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Warm grey support text on cream is about 5.5:1 or better; leads are near-black."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "Items on cream are marked with numbered discs 1 to 4, not bullets."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Ranking matters here, so no unordered condition: near-black numbered circles 1 to 4 on the cream slide order Antwerp, Rotterdam, Brussels, Utrecht by months."
       }
     },
     "midnight": {
@@ -236,17 +244,9 @@
         "answer": "yes",
         "evidence": "White circles with dark numerals 1 to 4 mark the ranking."
       },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "The list is ranked, so numbering rather than bullets applies."
-      },
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "White bold heading above the first divider introduces the items."
-      },
-      "list-item-terminators": {
-        "answer": "n/a",
-        "evidence": "Numbered list; no item ends in a semicolon, comma or conjunction regardless."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
@@ -255,6 +255,14 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Support text is light grey-blue on dark navy, about 6:1 or more; leads are white."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "White-on-navy items carry numbered white discs 1 to 4, not bullets, so the bullet-terminator condition is absent."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Order is material, not unordered: white numbered circles 1 to 4 on the dark navy slide mark payback from 20 to 32 months."
       }
     },
     "neutral": {
@@ -298,10 +306,6 @@
         "answer": "yes",
         "evidence": "Black numbered circles 1 to 4 show rank."
       },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "Items are ranked, so the unordered-bullet rule does not apply."
-      },
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Heading line 'Four Benelux markets beat the payback target, fastest first' precedes the list."
@@ -317,6 +321,10 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Grey support text on white is about 5.5:1, leads are near-black."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Not an unordered list: black numbered badges 1 to 4 sit left of each city row, matching the 'fastest first' ranking in the headline."
       }
     },
     "technical": {
@@ -360,10 +368,6 @@
         "answer": "yes",
         "evidence": "Navy circles with white numerals 1 to 4 mark the order."
       },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "The list is ranked, so bullets are not the expected form."
-      },
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Bold heading above the list introduces the four markets."
@@ -379,17 +383,103 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Slate support text on near-white is about 7:1; leads are dark navy."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Sequence is the point, so no unordered condition: dark navy numbered circles 1 to 4 run down the left of rows with rising payback months."
       }
     }
   },
-  "images": {
-    "clinical": "sha256:adc6efaa4f1ae172122dbe9b1b35758d0742db903f67c299f948fc18575867f6",
-    "consulting": "sha256:68e136216bea75e25d43fce2c393ec814c2e9620aff12205cc8aa65cdd309aa9",
-    "editorial": "sha256:3447ba9bec499e05b812a2863f78aea98aa7d90fa63d7b28b852fdd48dfcc360",
-    "midnight": "sha256:613d9d3079db3917e734340aceff3b67190d7438e5d978585a75bfa2b2da3f25",
-    "neutral": "sha256:a370b6467cbf8a969e383fea23075d879f66e7d08de5f618394172ffbea9dd62",
-    "technical": "sha256:2944b0dd7639e27926a96dd76e645282c293b83567a55dc0e1f13a4b8d6e97ad"
-  },
+  "history": [
+    {
+      "definition": "sha256:35b3eaa757ba76606e2aa56505b9d8a672bf7f1dd47a994ed0fbc3a41364b5a8",
+      "checklist": "sha256:ff30bfefff71fb28a519f1ed0a105e8a49c7808575f408d67506629bbacb0901",
+      "images": {
+        "clinical": "sha256:adc6efaa4f1ae172122dbe9b1b35758d0742db903f67c299f948fc18575867f6",
+        "consulting": "sha256:68e136216bea75e25d43fce2c393ec814c2e9620aff12205cc8aa65cdd309aa9",
+        "editorial": "sha256:3447ba9bec499e05b812a2863f78aea98aa7d90fa63d7b28b852fdd48dfcc360",
+        "midnight": "sha256:613d9d3079db3917e734340aceff3b67190d7438e5d978585a75bfa2b2da3f25",
+        "neutral": "sha256:a370b6467cbf8a969e383fea23075d879f66e7d08de5f618394172ffbea9dd62",
+        "technical": "sha256:2944b0dd7639e27926a96dd76e645282c293b83567a55dc0e1f13a4b8d6e97ad"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "consulting": {
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "Numbered list, not bullets; no item ends in a semicolon, comma or conjunction anyway."
+          }
+        },
+        "editorial": {
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "Numbered rather than bulleted; no trailing semicolons, commas or conjunctions present."
+          }
+        },
+        "midnight": {
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "Numbered list; no item ends in a semicolon, comma or conjunction regardless."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:35b3eaa757ba76606e2aa56505b9d8a672bf7f1dd47a994ed0fbc3a41364b5a8",
+      "checklist": "sha256:ff30bfefff71fb28a519f1ed0a105e8a49c7808575f408d67506629bbacb0901",
+      "images": {
+        "clinical": "sha256:adc6efaa4f1ae172122dbe9b1b35758d0742db903f67c299f948fc18575867f6",
+        "consulting": "sha256:68e136216bea75e25d43fce2c393ec814c2e9620aff12205cc8aa65cdd309aa9",
+        "editorial": "sha256:3447ba9bec499e05b812a2863f78aea98aa7d90fa63d7b28b852fdd48dfcc360",
+        "midnight": "sha256:613d9d3079db3917e734340aceff3b67190d7438e5d978585a75bfa2b2da3f25",
+        "neutral": "sha256:a370b6467cbf8a969e383fea23075d879f66e7d08de5f618394172ffbea9dd62",
+        "technical": "sha256:2944b0dd7639e27926a96dd76e645282c293b83567a55dc0e1f13a4b8d6e97ad"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "The items are ranked (fastest first), so order matters and the bullet rule does not apply."
+          },
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "The list is numbered, not bulleted; in any case no item ends in a semicolon, comma or conjunction."
+          }
+        },
+        "consulting": {
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "Items are ranked by payback time, so order matters and bullets are not expected."
+          }
+        },
+        "editorial": {
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "Ranked list, so sequence is material and bullets do not apply."
+          }
+        },
+        "midnight": {
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "The list is ranked, so numbering rather than bullets applies."
+          }
+        },
+        "neutral": {
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "Items are ranked, so the unordered-bullet rule does not apply."
+          }
+        },
+        "technical": {
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "The list is ranked, so bullets are not the expected form."
+          }
+        }
+      }
+    }
+  ],
   "imageDiffs": {
     "clinical": {
       "judgedHash": "sha256:e836aa8061d57fb898a7c0f1e8fceae65c828f9c638b8faf93fb8f1f9daade5b",

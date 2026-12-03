@@ -243,10 +243,6 @@
         "answer": "yes",
         "evidence": "The source’s ‘FY26 revenue and growth by segment’ wording matches the table."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no bars beside the row names."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White row labels and light-slate column heads have strong contrast on navy."
@@ -308,10 +304,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The measured terms in the headings match ‘FY26 revenue and growth by segment’ in the source."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars are drawn in the table."
       },
       "label-contrast": {
         "answer": "yes",
@@ -456,5 +448,48 @@
       "percentOverDelta": 0.00019290123456790122,
       "maxChannelDelta": 26
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:140405ad4a11bb88e1d53d793bd9ef84096025d8099412026b153c10b66e7134",
+      "checklist": "sha256:484d81f7589801ba7813ac2ad99db2b9b29af6ae26fe40f40dd6ec827a134c05",
+      "images": {
+        "clinical": "sha256:27be5598b14f1aa6365a6533c614e90341bc72993857125dca253962906fd058",
+        "consulting": "sha256:64bafac42bedad6a4a358750b1dac7fbdd95d2268df40186999f81411a6e148d",
+        "editorial": "sha256:5eeb2252145a75b18724ee20b35e2469d123d56be114e9378655df6a5fe05e58",
+        "midnight": "sha256:80850fb9d6e52ee031ae928f2cf2066f3817fe0066af339b96992dcec803169e",
+        "neutral": "sha256:0f8db8b616079a8a0269dc69156cf73ef88ce3f8c8588151ee2116c770b5c107",
+        "technical": "sha256:dc51a2cf0a384359f061b61d935a5cdcbd8f07d76fa438255c5a8dc85de380d1"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no bars beside the row names."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars are drawn in the table."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    }
+  ]
 }

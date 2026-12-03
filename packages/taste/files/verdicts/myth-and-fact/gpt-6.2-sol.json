@@ -49,10 +49,6 @@
         "answer": "yes",
         "evidence": "The two heading words plainly describe their respective columns."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The block uses prose cells and has no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The two dark headings are clearly legible against white."
@@ -106,10 +102,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "“Myth” and “Fact” name the two types of content in ordinary language."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "This two-column text layout includes no horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -165,10 +157,6 @@
         "answer": "yes",
         "evidence": "The headings are the plain labels “Myth” and “Fact.”"
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The block has text and dividing rules and contains no horizontal data bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The dark headings stand out clearly on the pale cream field."
@@ -222,10 +210,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The headings use simple familiar words to identify claims and corrections."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bar glyphs represent any values in this text block."
       },
       "label-contrast": {
         "answer": "yes",
@@ -281,10 +265,6 @@
         "answer": "yes",
         "evidence": "Myth and Fact are clear plain-language descriptions of those groups."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The block shows written statements and no bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black headings contrast clearly with the white background."
@@ -338,10 +318,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The two group labels use the simple words Myth and Fact."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The block has no horizontal bars beside category labels."
       },
       "label-contrast": {
         "answer": "yes",
@@ -644,6 +620,95 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:5ef256a2aa0341cbd4eae0d55303cdeff9ebf5730af820421e25e2286868f814",
+      "checklist": "sha256:1a8eeda165d5e52e44624ff6169ffe7352c1294e0e8f15182d93a33fe5f10eab",
+      "images": {
+        "clinical": "sha256:cc5e3274beda267f483d3ff2d0edb1a79daeca6df36c3015ed518ec638baf9d0",
+        "consulting": "sha256:ad1c4cb7379d88ace6d3cc632b47625a67185acc13349b5174d26ec73201690f",
+        "editorial": "sha256:e68c2a7b1c38ba9a8a3c2cf2c6bb49a345f811991d5832ede45d988398d0f818",
+        "midnight": "sha256:66e90c2c96548783e83281a19aa2eddfc235037f02532ce5eac74a0a494c5344",
+        "neutral": "sha256:0c681253e959cce313703f7d74de07c85673412832989cd877f0b2d9b5498859",
+        "technical": "sha256:812c2b99bd54294f240803ef9a0132fcf28e6fd8d367a788f5ec1244e53f104a"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The block uses prose cells and has no horizontal bars."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "This two-column text layout includes no horizontal bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The block has text and dividing rules and contains no horizontal data bars."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bar glyphs represent any values in this text block."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The block shows written statements and no bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The block has no horizontal bars beside category labels."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

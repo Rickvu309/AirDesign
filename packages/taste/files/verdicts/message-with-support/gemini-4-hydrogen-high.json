@@ -1,0 +1,68 @@
+{
+  "block": "message-with-support",
+  "definition": "sha256:07d1f13c22c388e4801d8b47d5e989141a760b1cfbf08865b05ed5b633c7c216",
+  "checklist": "sha256:96d28ea5acdd87ff3e770f1d799108dcfa7286051a3646b46dcd23af8e1170d7",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:c54a3e76bb5adf80d10b83c8385456d7bba7a2e75e825f76936db339b8f68c94",
+    "consulting": "sha256:5e6736b7b93bb092dbaa98c6aa3b20eef6c42e486fc31de9a10a4a2043ca67c3",
+    "midnight": "sha256:ce648794e28f7bb9e88b4cdd5df3b5ce9715bdb3a7c67461e9a3f9c7f83b1cc7",
+    "editorial": "sha256:80ead461f6bdba91d6b8edbd329822cfe699e383092f3ff553abe71468d00b8d",
+    "neutral": "sha256:a542fddb588f6ede9d364f5a47d54df6912e8dbe511321f68568deec1fd33c88",
+    "technical": "sha256:6e0852196d90729920a41960d913e21f40b6400e0caf705342d7e04738b19ede"
+  },
+  "answers": {
+    "clinical": {
+      "message-support-icons-all": {
+        "answer": "n/a",
+        "evidence": "Condition absent (icons): the three pale mint-grey support cards ('Strong demand', 'Similar costs', 'Ready supply') contain only headings and two-line descriptions, with no icons."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Condition absent (category labels beside horizontal bars): the slide shows a headline above three side-by-side mint-grey text cards, with no horizontal bars."
+      }
+    },
+    "consulting": {
+      "message-support-icons-all": {
+        "answer": "n/a",
+        "evidence": "Condition absent (icons): the three light-grey support cards beneath the serif headline contain bold titles and body text only, with no icons."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Condition absent (category labels beside horizontal bars): the slide arranges a serif headline over three light-grey support cards, with no horizontal bars."
+      }
+    },
+    "editorial": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Condition absent (category labels beside horizontal bars): the warm cream slide shows a serif headline above three beige text cards, with no horizontal bars."
+      }
+    },
+    "midnight": {
+      "message-support-icons-all": {
+        "answer": "n/a",
+        "evidence": "Condition absent (icons): the three dark-slate rounded cards on the navy slide display white headings and muted light-blue body text with no icons."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Condition absent (category labels beside horizontal bars): the dark navy slide displays a headline and three dark rounded-corner text cards, with no horizontal bars."
+      }
+    },
+    "neutral": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Condition absent (category labels beside horizontal bars): the white slide presents a sans-serif headline above three rounded light-grey cards, with no horizontal bars."
+      }
+    },
+    "technical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Condition absent (category labels beside horizontal bars): the cool off-white slide presents a headline above three pale slate-grey support cards, with no horizontal bars."
+      }
+    }
+  }
+}

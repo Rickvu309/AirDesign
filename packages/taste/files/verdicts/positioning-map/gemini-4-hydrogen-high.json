@@ -1,0 +1,43 @@
+{
+  "block": "positioning-map",
+  "definition": "sha256:dc3064a7dbd23aedd1d7b13b7291741c2c76df3566302bad5d5668e3e4c75ea8",
+  "checklist": "sha256:f02c329bb30c20657932a28d7092b61de8254f12e3e76990d21d321fd8e89522",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "neutral": "sha256:17e512a6729f7ba89eabf24fba267a1d36aefc6bcdb587672b7104f56fc26cee",
+    "technical": "sha256:7a01a987654e638bf5f6f280b844603943315e0bfa43c52f80ca82c5d7285f43",
+    "clinical": "sha256:ef0bcf55b4ee33d0f57e6128491741f935835af8aa7c0d6b374167b9fa54a360"
+  },
+  "answers": {
+    "clinical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the clinical positioning map plots six numbered vehicle dots on a two-axis scatter chart rather than horizontal bars."
+      }
+    },
+    "neutral": {
+      "positioning-map-05": {
+        "answer": "n/a",
+        "evidence": "No players at the same position; all six numbered offerings (1 through 6) sit at distinct, well-separated coordinates on the scatter plot."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the neutral slide shows an XY scatter positioning map with numbered circle markers and a numbered 'Offerings' key on the right."
+      }
+    },
+    "technical": {
+      "positioning-map-05": {
+        "answer": "n/a",
+        "evidence": "No players at the same position; on the technical scatter plot, all six numbered points (1–6) occupy separate positions with no overlapping dots."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the technical slide displays a 2D scatter plot (EPA range vs. 240 V charge time) with a right-hand offerings legend and no horizontal bars."
+      }
+    }
+  }
+}

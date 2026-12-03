@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:0d03d784e8be144ac11320fa558acac1a73603b5cff180d6453e36fab39b71f9",
+    "consulting": "sha256:1d18c30a2fac16456b49c10900f2fafbc49b3d87ae74236b7a9c597840ee82fe",
+    "editorial": "sha256:cf282ec4a3f5d50923008d7bb9ea94b42a5f85dde875ebef8dc711dec2ff70b4",
+    "midnight": "sha256:d31997fd974f9adc0545a036e460e5b86a71d07e718f4d8145a6a5bb30a24e68",
+    "neutral": "sha256:5d73754e062c99369c154001f4e8ac42f953d2928c1886d4139307ba68de2edf",
+    "technical": "sha256:e232774b16a47a29d4e644a42c44578737d1e0d59f38a28fc8451f65bde6e739"
+  },
   "answers": {
     "clinical": {
       "sensitivity-table-assumptions": {
@@ -57,13 +65,13 @@
         "answer": "yes",
         "evidence": "Title's 'discount rate' matches the row header."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate header labels and dark row labels on white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the slide is a 5 by 5 grid of equity values per share with the 39.20 base case outlined in blue, no bars."
       }
     },
     "consulting": {
@@ -115,13 +123,13 @@
         "answer": "yes",
         "evidence": "'Discount rate' used in title and header."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey header labels about 5.7:1 on white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: a navy-ruled sensitivity grid of discount rate against perpetuity growth with the 39.20 cell outlined in blue, no bars."
       }
     },
     "editorial": {
@@ -173,13 +181,13 @@
         "answer": "yes",
         "evidence": "'Discount rate' consistent."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Warm grey header labels on cream above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Valuation grid with discount-rate row headers 7.0-9.0 and growth-rate columns; no bars."
       }
     },
     "midnight": {
@@ -231,13 +239,13 @@
         "answer": "yes",
         "evidence": "Consistent term."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light grey-blue labels on dark navy above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark equity-value grid with discount-rate row headers and growth-rate columns, base case 39.20 outlined; no bars."
       }
     },
     "neutral": {
@@ -289,13 +297,13 @@
         "answer": "yes",
         "evidence": "Consistent term."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey header labels on white about 5.7:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: a numeric table with bold discount-rate row headers 7.0 to 9.0 and the 39.20 base cell boxed, no bar marks."
       }
     },
     "technical": {
@@ -347,24 +355,84 @@
         "answer": "yes",
         "evidence": "Consistent term."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate headers on off-white above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Table of per-share values with a boxed 39.20 cell; row headers are numbers 7.0-9.0, not bar labels."
       }
     }
   },
-  "images": {
-    "clinical": "sha256:0d03d784e8be144ac11320fa558acac1a73603b5cff180d6453e36fab39b71f9",
-    "consulting": "sha256:1d18c30a2fac16456b49c10900f2fafbc49b3d87ae74236b7a9c597840ee82fe",
-    "editorial": "sha256:cf282ec4a3f5d50923008d7bb9ea94b42a5f85dde875ebef8dc711dec2ff70b4",
-    "midnight": "sha256:d31997fd974f9adc0545a036e460e5b86a71d07e718f4d8145a6a5bb30a24e68",
-    "neutral": "sha256:5d73754e062c99369c154001f4e8ac42f953d2928c1886d4139307ba68de2edf",
-    "technical": "sha256:e232774b16a47a29d4e644a42c44578737d1e0d59f38a28fc8451f65bde6e739"
-  },
+  "history": [
+    {
+      "definition": "sha256:7d7ba8009e40fd29cf610714142e897bda0f8a7f15a1f8d0f52789c14b4f06ce",
+      "checklist": "sha256:c234fa818e34f69f98cdafb3cbe7a70386610d9b23c7ca9a02711b2b24874fb7",
+      "images": {
+        "clinical": "sha256:0d03d784e8be144ac11320fa558acac1a73603b5cff180d6453e36fab39b71f9",
+        "consulting": "sha256:1d18c30a2fac16456b49c10900f2fafbc49b3d87ae74236b7a9c597840ee82fe",
+        "editorial": "sha256:cf282ec4a3f5d50923008d7bb9ea94b42a5f85dde875ebef8dc711dec2ff70b4",
+        "midnight": "sha256:d31997fd974f9adc0545a036e460e5b86a71d07e718f4d8145a6a5bb30a24e68",
+        "neutral": "sha256:5d73754e062c99369c154001f4e8ac42f953d2928c1886d4139307ba68de2edf",
+        "technical": "sha256:e232774b16a47a29d4e644a42c44578737d1e0d59f38a28fc8451f65bde6e739"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:7d7ba8009e40fd29cf610714142e897bda0f8a7f15a1f8d0f52789c14b4f06ce",
+      "checklist": "sha256:c234fa818e34f69f98cdafb3cbe7a70386610d9b23c7ca9a02711b2b24874fb7",
+      "images": {
+        "clinical": "sha256:0d03d784e8be144ac11320fa558acac1a73603b5cff180d6453e36fab39b71f9",
+        "consulting": "sha256:1d18c30a2fac16456b49c10900f2fafbc49b3d87ae74236b7a9c597840ee82fe",
+        "editorial": "sha256:cf282ec4a3f5d50923008d7bb9ea94b42a5f85dde875ebef8dc711dec2ff70b4",
+        "midnight": "sha256:d31997fd974f9adc0545a036e460e5b86a71d07e718f4d8145a6a5bb30a24e68",
+        "neutral": "sha256:5d73754e062c99369c154001f4e8ac42f953d2928c1886d4139307ba68de2edf",
+        "technical": "sha256:e232774b16a47a29d4e644a42c44578737d1e0d59f38a28fc8451f65bde6e739"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        }
+      }
+    }
+  ],
   "imageDiffs": {
     "clinical": {
       "judgedHash": "sha256:0d03d784e8be144ac11320fa558acac1a73603b5cff180d6453e36fab39b71f9",

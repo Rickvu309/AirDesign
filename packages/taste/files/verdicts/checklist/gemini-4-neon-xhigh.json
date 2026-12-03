@@ -1,0 +1,21 @@
+{
+  "block": "checklist",
+  "definition": "sha256:1e485d256e0d094121c54ec218b3e3610a03ba1804b068ac9d068f958e13a582",
+  "checklist": "sha256:0554eb339ef08d8f0185423e96bb3074377305e357116aa9b416994f0db5fb86",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "consulting": "sha256:0cbf8ea87ffd37984a8362613bcdc1df9a92cdd64736079d1aa7b59d7c0aa9d5"
+  },
+  "answers": {
+    "consulting": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: two vertical checklist groups (Before opening and During opening week) pair seven action items with checked, empty, and minus square checkboxes."
+      }
+    }
+  }
+}

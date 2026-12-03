@@ -45,10 +45,6 @@
         "answer": "yes",
         "evidence": "The labels say 'Current' and 'Target' in plain words with no competing exhibit wording."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars appear in this ladder."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on light cards and white tag text on blue are both legible."
@@ -72,10 +68,6 @@
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The words themselves state the status without relying on the blue fill."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "Each tag appears only once, so there is no repeated status to compare."
       },
       "tag-contrast": {
         "answer": "yes",
@@ -119,10 +111,6 @@
         "answer": "yes",
         "evidence": "Plain 'Current' and 'Target' wording is used."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark card text and white tag text on blue are readable."
@@ -146,10 +134,6 @@
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The status is readable from the words alone."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "No status tag is repeated in the image."
       },
       "tag-contrast": {
         "answer": "yes",
@@ -193,10 +177,6 @@
         "answer": "yes",
         "evidence": "The plain terms 'Current' and 'Target' are used."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars are drawn."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on cream cards and white text on brown tags are readable."
@@ -220,10 +200,6 @@
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The words 'Current' and 'Target' give the status without colour."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "Neither tag repeats, so colour consistency is not at issue."
       },
       "tag-contrast": {
         "answer": "yes",
@@ -267,10 +243,6 @@
         "answer": "yes",
         "evidence": "Plain 'Current' and 'Target' wording is used."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars are present."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White text on dark cards and dark text on light periwinkle tags are both readable."
@@ -290,14 +262,6 @@
       "tag-status-phrase": {
         "answer": "yes",
         "evidence": "'Current' and 'Target' are descriptive status words."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "The tag words convey the status without depending on the fill colour."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "No tag status is repeated."
       },
       "tag-contrast": {
         "answer": "yes",
@@ -340,10 +304,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The plain words 'Current' and 'Target' are used."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -415,10 +375,6 @@
         "answer": "yes",
         "evidence": "Plain 'Current' and 'Target' terms are used."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars appear in this ladder."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark card text and white tag text on the muted blue are legible."
@@ -442,10 +398,6 @@
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The status is readable from the words 'Current' and 'Target' alone."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "No status tag appears more than once."
       },
       "tag-contrast": {
         "answer": "yes",
@@ -836,6 +788,235 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:eea910f9f07375eb74152b57291a3832e8679db8b38e195d3513b48e73fa8479",
+      "checklist": "sha256:3a5178756f55e57e5ae71972678ac1d043ee2d05cac3321c6805787d0ddafb20",
+      "images": {
+        "clinical": "sha256:d26df2f167e78f3b790d545cb65512dbda638957c412f82bdb1c25dc29c0e54b",
+        "consulting": "sha256:5d6b0a4c284b82a08151c8600c4e0d4160cd9f1f6013d35313f7932476fef52a",
+        "editorial": "sha256:f01e36503c9bb671fbcb138acebef5b003bcde87bc8df89af6c7dafc13c28018",
+        "midnight": "sha256:17cac24f61681dad7f2b4a2b056105442cd7a642381e65cb8dddd2793448009f",
+        "neutral": "sha256:0553bd627dc4581b12caae21990a46df2591f8776799c40cd4aebc4a73259bc6",
+        "technical": "sha256:13ee35ecb6f94decc54963acfe4cd98832183c809a6734d6234eeb5ce2880620"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "tag-consistent-colour": {
+            "answer": "yes",
+            "evidence": "No status tag is repeated in the image."
+          }
+        },
+        "technical": {
+          "tag-consistent-colour": {
+            "answer": "yes",
+            "evidence": "No status tag appears more than once."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "tag-consistent-colour",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "technical",
+          "rule": "tag-consistent-colour",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:eea910f9f07375eb74152b57291a3832e8679db8b38e195d3513b48e73fa8479",
+      "checklist": "sha256:3a5178756f55e57e5ae71972678ac1d043ee2d05cac3321c6805787d0ddafb20",
+      "images": {
+        "clinical": "sha256:d26df2f167e78f3b790d545cb65512dbda638957c412f82bdb1c25dc29c0e54b",
+        "consulting": "sha256:5d6b0a4c284b82a08151c8600c4e0d4160cd9f1f6013d35313f7932476fef52a",
+        "editorial": "sha256:f01e36503c9bb671fbcb138acebef5b003bcde87bc8df89af6c7dafc13c28018",
+        "midnight": "sha256:17cac24f61681dad7f2b4a2b056105442cd7a642381e65cb8dddd2793448009f",
+        "neutral": "sha256:0553bd627dc4581b12caae21990a46df2591f8776799c40cd4aebc4a73259bc6",
+        "technical": "sha256:13ee35ecb6f94decc54963acfe4cd98832183c809a6734d6234eeb5ce2880620"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "tag-consistent-colour": {
+            "answer": "yes",
+            "evidence": "No tag status is repeated."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
+          "rule": "tag-consistent-colour",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:eea910f9f07375eb74152b57291a3832e8679db8b38e195d3513b48e73fa8479",
+      "checklist": "sha256:3a5178756f55e57e5ae71972678ac1d043ee2d05cac3321c6805787d0ddafb20",
+      "images": {
+        "clinical": "sha256:d26df2f167e78f3b790d545cb65512dbda638957c412f82bdb1c25dc29c0e54b",
+        "consulting": "sha256:5d6b0a4c284b82a08151c8600c4e0d4160cd9f1f6013d35313f7932476fef52a",
+        "editorial": "sha256:f01e36503c9bb671fbcb138acebef5b003bcde87bc8df89af6c7dafc13c28018",
+        "midnight": "sha256:17cac24f61681dad7f2b4a2b056105442cd7a642381e65cb8dddd2793448009f",
+        "neutral": "sha256:0553bd627dc4581b12caae21990a46df2591f8776799c40cd4aebc4a73259bc6",
+        "technical": "sha256:13ee35ecb6f94decc54963acfe4cd98832183c809a6734d6234eeb5ce2880620"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars appear in this ladder."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars are drawn."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars are present."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars appear in this ladder."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:eea910f9f07375eb74152b57291a3832e8679db8b38e195d3513b48e73fa8479",
+      "checklist": "sha256:3a5178756f55e57e5ae71972678ac1d043ee2d05cac3321c6805787d0ddafb20",
+      "images": {
+        "clinical": "sha256:d26df2f167e78f3b790d545cb65512dbda638957c412f82bdb1c25dc29c0e54b",
+        "consulting": "sha256:5d6b0a4c284b82a08151c8600c4e0d4160cd9f1f6013d35313f7932476fef52a",
+        "editorial": "sha256:f01e36503c9bb671fbcb138acebef5b003bcde87bc8df89af6c7dafc13c28018",
+        "midnight": "sha256:17cac24f61681dad7f2b4a2b056105442cd7a642381e65cb8dddd2793448009f",
+        "neutral": "sha256:0553bd627dc4581b12caae21990a46df2591f8776799c40cd4aebc4a73259bc6",
+        "technical": "sha256:13ee35ecb6f94decc54963acfe4cd98832183c809a6734d6234eeb5ce2880620"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "The tag words convey the status without depending on the fill colour."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
+          "rule": "tag-visible-meaning",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:eea910f9f07375eb74152b57291a3832e8679db8b38e195d3513b48e73fa8479",
+      "checklist": "sha256:3a5178756f55e57e5ae71972678ac1d043ee2d05cac3321c6805787d0ddafb20",
+      "images": {
+        "clinical": "sha256:d26df2f167e78f3b790d545cb65512dbda638957c412f82bdb1c25dc29c0e54b",
+        "consulting": "sha256:5d6b0a4c284b82a08151c8600c4e0d4160cd9f1f6013d35313f7932476fef52a",
+        "editorial": "sha256:f01e36503c9bb671fbcb138acebef5b003bcde87bc8df89af6c7dafc13c28018",
+        "midnight": "sha256:17cac24f61681dad7f2b4a2b056105442cd7a642381e65cb8dddd2793448009f",
+        "neutral": "sha256:0553bd627dc4581b12caae21990a46df2591f8776799c40cd4aebc4a73259bc6",
+        "technical": "sha256:13ee35ecb6f94decc54963acfe4cd98832183c809a6734d6234eeb5ce2880620"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "tag-consistent-colour": {
+            "answer": "yes",
+            "evidence": "Each tag appears only once, so there is no repeated status to compare."
+          }
+        },
+        "editorial": {
+          "tag-consistent-colour": {
+            "answer": "yes",
+            "evidence": "Neither tag repeats, so colour consistency is not at issue."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "tag-consistent-colour",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-consistent-colour",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

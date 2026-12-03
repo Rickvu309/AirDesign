@@ -45,10 +45,6 @@
         "answer": "yes",
         "evidence": "The label spells out Gross margin, and the comparison line introduces no alternate name for it."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The thin line above the figure is a divider and there are no bars with category labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The label is near-black and the comparison is dark blue-gray on a near-white field."
@@ -90,10 +86,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Gross margin is written in full and is the sole name given to the measure."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The slide shows a typographic KPI with no horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -137,10 +129,6 @@
         "answer": "yes",
         "evidence": "The metric appears in ordinary words and the comparison refers back to the single named measure."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bar series appears alongside the text."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The nearly black label and dark warm-gray comparison sit on a light cream background."
@@ -182,10 +170,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The figure uses Gross margin as its only metric term, with both comparisons under that wording."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no bar labels because the value is shown only in text."
       },
       "label-contrast": {
         "answer": "yes",
@@ -229,10 +213,6 @@
         "answer": "yes",
         "evidence": "The metric is described once as Gross margin and the adjacent comparison has no conflicting metric wording."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The KPI has no horizontal bar encoding or bar categories."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The metric is nearly black and the comparison is dark slate against white."
@@ -274,10 +254,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The name Gross margin is written out and no other metric term competes with it."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The line over 41% is a divider with no categories or horizontal data bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -452,6 +428,95 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:c39e1b1afc6a65f0370fd417a33c1dc3d773d545d9883b026c202b6d237cb337",
+      "checklist": "sha256:9e6938a23d51612289c3f55dcc992aa9c6735b8effdfc4e628c222eec29d97d5",
+      "images": {
+        "clinical": "sha256:08e8ebe238ef6e375bc77858efe24b0b4b40b968cabb70177f5dda26e5b60c1d",
+        "consulting": "sha256:363b310b30e135785706522a59a8dc001d68416eb4be0bdacb9cbad4ee1fdbea",
+        "editorial": "sha256:56f9669075ec12385055286310942a73a580d5f19f5f4b35d27ff18b2435b71b",
+        "midnight": "sha256:59eff9d748bd1e8a8e88964926f2110f92fff0ed9c73bd4acb8b5c64c38da489",
+        "neutral": "sha256:5003b040f13507ec546028ed18cc492bdedbd61fec1a2a40f983cfd3dae4f889",
+        "technical": "sha256:b333c20dc16f1827702961323b1979fa7a6b65e9b9b138cbb389f02f662eeadd"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The thin line above the figure is a divider and there are no bars with category labels."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The slide shows a typographic KPI with no horizontal bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bar series appears alongside the text."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no bar labels because the value is shown only in text."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The KPI has no horizontal bar encoding or bar categories."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The line over 41% is a divider with no categories or horizontal data bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

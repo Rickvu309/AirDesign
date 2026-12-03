@@ -77,10 +77,6 @@
         "answer": "yes",
         "evidence": "The figure labels repeat the headline's operating profit wording and year."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no bars next to the card labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Each slate Operating profit, 2028 caption contrasts with pale gray."
@@ -89,10 +85,6 @@
         "answer": "yes",
         "evidence": "All bullets open with a subject and a present-tense verb, such as Volume falls and Prices stay."
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Volume, price and steel costs are concurrent assumptions, with no steps or rankings."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "Three dot bullets enumerate the unordered assumptions in every card."
@@ -100,10 +92,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Assumes appears directly over each list."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "All nine items end at the final word without trailing punctuation or conjunctions."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
@@ -395,10 +383,6 @@
         "answer": "yes",
         "evidence": "The caption uses operating profit, the measure named in the headline."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No card contains a horizontal bar."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The light blue-gray figure captions are visible against the navy panels."
@@ -501,10 +485,6 @@
         "answer": "yes",
         "evidence": "Caption and headline use the same operating profit wording."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars sit next to the labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Gray metric captions sit on very light gray."
@@ -513,10 +493,6 @@
         "answer": "yes",
         "evidence": "All bullets use simple present-tense statements about their inputs."
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "There is no sequence or rank among the three assumptions."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "Every assumption begins with a dot bullet."
@@ -524,10 +500,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Each list opens immediately beneath Assumes."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "None of the displayed items ends with a comma, semicolon or conjunction."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
@@ -1052,6 +1024,139 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:b7d397b4f46187ff2571a5486c5a0a0d70052b7b9d466428fa1430b25cc62202",
+      "checklist": "sha256:6bc69b92461b9a597307d7701dfe0938935309f52f4ebf3c890551a5e0962f0a",
+      "images": {
+        "clinical": "sha256:fc7e18bc9efea8265bfb4003989c20b637101dd47005f3ee31d23cc31286e906",
+        "consulting": "sha256:542de1dc525cb7f0048aafd5785851621c547187a4b24c4d67c089a4a90cb676",
+        "editorial": "sha256:49213f082a1cb2ed3401a3cc4abafcf6f03302ff272b11501423c9dd1c130ff7",
+        "midnight": "sha256:5b375b5d937b6adc0bd1c93ffc996ecc62edf5f92229048681641d9150525b66",
+        "neutral": "sha256:1c9963b6ceb77c03a2023c007eb225776df3307ec8c4ccbc9b2bfc5b92fb6c08",
+        "technical": "sha256:fd0cf978558fb0b8f2c5864db8b360b7dd2fc73bd51d4f8a7e699d1cd60d7d98"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no bars next to the card labels."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "All nine items end at the final word without trailing punctuation or conjunctions."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No card contains a horizontal bar."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars sit next to the labels."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-terminators",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:b7d397b4f46187ff2571a5486c5a0a0d70052b7b9d466428fa1430b25cc62202",
+      "checklist": "sha256:6bc69b92461b9a597307d7701dfe0938935309f52f4ebf3c890551a5e0962f0a",
+      "images": {
+        "clinical": "sha256:fc7e18bc9efea8265bfb4003989c20b637101dd47005f3ee31d23cc31286e906",
+        "consulting": "sha256:542de1dc525cb7f0048aafd5785851621c547187a4b24c4d67c089a4a90cb676",
+        "editorial": "sha256:49213f082a1cb2ed3401a3cc4abafcf6f03302ff272b11501423c9dd1c130ff7",
+        "midnight": "sha256:5b375b5d937b6adc0bd1c93ffc996ecc62edf5f92229048681641d9150525b66",
+        "neutral": "sha256:1c9963b6ceb77c03a2023c007eb225776df3307ec8c4ccbc9b2bfc5b92fb6c08",
+        "technical": "sha256:fd0cf978558fb0b8f2c5864db8b360b7dd2fc73bd51d4f8a7e699d1cd60d7d98"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "neutral": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "None of the displayed items ends with a comma, semicolon or conjunction."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "neutral",
+          "rule": "list-item-terminators",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:b7d397b4f46187ff2571a5486c5a0a0d70052b7b9d466428fa1430b25cc62202",
+      "checklist": "sha256:6bc69b92461b9a597307d7701dfe0938935309f52f4ebf3c890551a5e0962f0a",
+      "images": {
+        "clinical": "sha256:fc7e18bc9efea8265bfb4003989c20b637101dd47005f3ee31d23cc31286e906",
+        "consulting": "sha256:542de1dc525cb7f0048aafd5785851621c547187a4b24c4d67c089a4a90cb676",
+        "editorial": "sha256:49213f082a1cb2ed3401a3cc4abafcf6f03302ff272b11501423c9dd1c130ff7",
+        "midnight": "sha256:5b375b5d937b6adc0bd1c93ffc996ecc62edf5f92229048681641d9150525b66",
+        "neutral": "sha256:1c9963b6ceb77c03a2023c007eb225776df3307ec8c4ccbc9b2bfc5b92fb6c08",
+        "technical": "sha256:fd0cf978558fb0b8f2c5864db8b360b7dd2fc73bd51d4f8a7e699d1cd60d7d98"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Volume, price and steel costs are concurrent assumptions, with no steps or rankings."
+          }
+        },
+        "neutral": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "There is no sequence or rank among the three assumptions."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

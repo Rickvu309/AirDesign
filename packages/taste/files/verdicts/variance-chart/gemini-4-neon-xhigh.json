@@ -1,0 +1,21 @@
+{
+  "block": "variance-chart",
+  "definition": "sha256:40a60b79537ec6709926d649cf2153dfafcb4116c4751d0963af17687e18fc8e",
+  "checklist": "sha256:d7a5f020f620f0bccc168d4b8485b7d34e26d8fa2c902ce288489cd3a4dfc304",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:19c04b2debdacc610a65bab012cb0f2e4ee9f8014abb8c153df450b7893d57b3"
+  },
+  "answers": {
+    "clinical": {
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns with outside labels: this diverging variance chart uses horizontal bars branching from a central vertical median axis—four red positive bars for North Carolina (+178) to California (+117) labeled to the right and three dark-green negative bars for Iowa (−103) to Ohio (−39) labeled to the left."
+      }
+    }
+  }
+}

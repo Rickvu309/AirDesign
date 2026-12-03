@@ -45,10 +45,6 @@
         "answer": "yes",
         "evidence": "Store, Rank, sales and rank movement head distinct columns."
       },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No surrounding prose renames the measures."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars accompany the store labels."
@@ -107,10 +103,6 @@
         "answer": "yes",
         "evidence": "The header aligns each label with its data column."
       },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "There is no separate text describing the measure."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The sales are values without bars."
@@ -161,17 +153,9 @@
         "answer": "yes",
         "evidence": "Bristol has the word New in place of a movement number."
       },
-      "rt-uncertainty": {
-        "answer": "n/a",
-        "evidence": "No estimate is indicated in Net sales 2025, £M."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "The named columns align with ranks, store names, sales and changes."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "The table has no accompanying narrative."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -231,14 +215,6 @@
         "answer": "yes",
         "evidence": "The muted headers line up directly with each measure."
       },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No prose accompanies the columns."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars are present."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Blue-gray headers and white names stand out on navy."
@@ -285,21 +261,9 @@
         "answer": "yes",
         "evidence": "The Bristol Cabot row has New in the change column."
       },
-      "rt-uncertainty": {
-        "answer": "n/a",
-        "evidence": "There is no indication that net sales are estimated."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "The four headers align with the information in their own columns."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "There is no accompanying exhibit prose."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars are drawn."
       },
       "label-contrast": {
         "answer": "yes",
@@ -347,21 +311,9 @@
         "answer": "yes",
         "evidence": "The fifth row's change reads New."
       },
-      "rt-uncertainty": {
-        "answer": "n/a",
-        "evidence": "The column reports net sales without labelling an estimate."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Rank, Store, sales and change are distinguished by their header positions."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "The table is presented without narrative text."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars are attached to the labels."
       },
       "label-contrast": {
         "answer": "yes",
@@ -812,6 +764,199 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:43de92829828f4e00d4b5c4bbff05530e39bb53904c9045af5d3267ad81e889d",
+      "checklist": "sha256:a33e7d2dcf7ae63526b4c01ab5d4ad4a6d2fd29bcbae0ef3ea8c4d24184d5e5f",
+      "images": {
+        "clinical": "sha256:3415bb8b8f500a9c5d53ad61977c0ba30be79bcb7042326a4d774361f5bc56e7",
+        "consulting": "sha256:a0629f06844c867db5a20286f58e1ee0ac348cc906096cf187629fa323dde84f",
+        "editorial": "sha256:948ca3719466d612b16ae8903051e19ce9adf69dd8992020a9ae5b3804fca73e",
+        "midnight": "sha256:ad4ef98641bc62ee9b4453c94d0b5f5e0383e59af1b8acf44fe0118edc200cfb",
+        "neutral": "sha256:9b8aa3908f85cdc92296a363c327bf72aeb47d853c147f4fb200bab4b6b4d489",
+        "technical": "sha256:301dbba6f7ed2d8cfb4bf9ed0596b82fd3db0ec7de893f096d32c009d859d25a"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "rt-uncertainty": {
+            "answer": "n/a",
+            "evidence": "No estimate is indicated in Net sales 2025, £M."
+          }
+        },
+        "neutral": {
+          "rt-uncertainty": {
+            "answer": "n/a",
+            "evidence": "There is no indication that net sales are estimated."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars are drawn."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars are present."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars are attached to the labels."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "rt-uncertainty",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "rt-uncertainty",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:43de92829828f4e00d4b5c4bbff05530e39bb53904c9045af5d3267ad81e889d",
+      "checklist": "sha256:a33e7d2dcf7ae63526b4c01ab5d4ad4a6d2fd29bcbae0ef3ea8c4d24184d5e5f",
+      "images": {
+        "clinical": "sha256:3415bb8b8f500a9c5d53ad61977c0ba30be79bcb7042326a4d774361f5bc56e7",
+        "consulting": "sha256:a0629f06844c867db5a20286f58e1ee0ac348cc906096cf187629fa323dde84f",
+        "editorial": "sha256:948ca3719466d612b16ae8903051e19ce9adf69dd8992020a9ae5b3804fca73e",
+        "midnight": "sha256:ad4ef98641bc62ee9b4453c94d0b5f5e0383e59af1b8acf44fe0118edc200cfb",
+        "neutral": "sha256:9b8aa3908f85cdc92296a363c327bf72aeb47d853c147f4fb200bab4b6b4d489",
+        "technical": "sha256:301dbba6f7ed2d8cfb4bf9ed0596b82fd3db0ec7de893f096d32c009d859d25a"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No surrounding prose renames the measures."
+          }
+        },
+        "consulting": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "There is no separate text describing the measure."
+          }
+        },
+        "editorial": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "The table has no accompanying narrative."
+          }
+        },
+        "midnight": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No prose accompanies the columns."
+          }
+        },
+        "neutral": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "There is no accompanying exhibit prose."
+          }
+        },
+        "technical": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "The table is presented without narrative text."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:43de92829828f4e00d4b5c4bbff05530e39bb53904c9045af5d3267ad81e889d",
+      "checklist": "sha256:a33e7d2dcf7ae63526b4c01ab5d4ad4a6d2fd29bcbae0ef3ea8c4d24184d5e5f",
+      "images": {
+        "clinical": "sha256:3415bb8b8f500a9c5d53ad61977c0ba30be79bcb7042326a4d774361f5bc56e7",
+        "consulting": "sha256:a0629f06844c867db5a20286f58e1ee0ac348cc906096cf187629fa323dde84f",
+        "editorial": "sha256:948ca3719466d612b16ae8903051e19ce9adf69dd8992020a9ae5b3804fca73e",
+        "midnight": "sha256:ad4ef98641bc62ee9b4453c94d0b5f5e0383e59af1b8acf44fe0118edc200cfb",
+        "neutral": "sha256:9b8aa3908f85cdc92296a363c327bf72aeb47d853c147f4fb200bab4b6b4d489",
+        "technical": "sha256:301dbba6f7ed2d8cfb4bf9ed0596b82fd3db0ec7de893f096d32c009d859d25a"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "technical": {
+          "rt-uncertainty": {
+            "answer": "n/a",
+            "evidence": "The column reports net sales without labelling an estimate."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "technical",
+          "rule": "rt-uncertainty",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

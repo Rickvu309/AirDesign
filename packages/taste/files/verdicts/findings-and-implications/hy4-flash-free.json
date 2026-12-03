@@ -1,360 +1,875 @@
 {
   "block": "findings-and-implications",
   "definition": "sha256:b0f9ca07d4877e605b1d7203dbd5c5468184c68c3178b52c54ddc458144d55a0",
-  "checklist": "sha256:7a750f604f39562c65e1d595bb7e0fefc0c1129cb440d0b9dd77dcb54ab013a1",
+  "checklist": "sha256:58313436892e7312a3922bb9d8c1beef718da5f87f8809eca01ae90bae70de26",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"
   },
   "date": "2026-11-30",
-  "answers": {
-    "clinical": {
-      "fi-columns-named": {
-        "answer": "yes",
-        "evidence": "The left column is headed 'What we found' and the right 'What it means for us', each underlined."
-      },
-      "fi-level": {
-        "answer": "yes",
-        "evidence": "Three findings line up row for row with three implications in the same order."
-      },
-      "fi-so-what": {
-        "answer": "yes",
-        "evidence": "Implications tell us what to do — send tracking, staff the peak, route routine questions — rather than repeat the findings."
-      },
-      "fi-specific": {
-        "answer": "yes",
-        "evidence": "Findings cite two in three calls, three times the cancellation risk, and 82% against 61% closure."
-      },
-      "fi-parallel": {
-        "answer": "yes",
-        "evidence": "All three implications are imperative actions beginning 'Send', 'Staff' and 'Move'."
-      },
-      "fi-direction": {
-        "answer": "yes",
-        "evidence": "A right-pointing arrow sits between each finding and its implication."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The two column headings clearly name the findings and implications beneath them."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No exhibit labels are present; the headings use the same plain words as the text."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All headings and body text are set horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "There are no long chart category names to shorten."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars or bar-side labels in this block."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "No UK government chart is present to which this rule applies."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No technical figure or invented abbreviation appears."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text is legible on both the white background and the pale grey implication boxes."
-      }
-    },
-    "consulting": {
-      "fi-columns-named": {
-        "answer": "yes",
-        "evidence": "Column heads 'What we found' and 'What it means for us' name each role, underlined across the slide."
-      },
-      "fi-level": {
-        "answer": "yes",
-        "evidence": "Each implication box is level with the finding it follows, in three matching rows."
-      },
-      "fi-so-what": {
-        "answer": "yes",
-        "evidence": "The right column converts each finding into an action rather than restating it."
-      },
-      "fi-specific": {
-        "answer": "yes",
-        "evidence": "Findings give measured facts: two in three calls, three times cancellation likelihood, 82% versus 61%."
-      },
-      "fi-parallel": {
-        "answer": "yes",
-        "evidence": "Implications are consistently phrased as commands: Send, Staff, Move."
-      },
-      "fi-direction": {
-        "answer": "yes",
-        "evidence": "Rightward arrows connect each finding to its implication."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each column heading tells the reader exactly what that column contains."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No exhibit labels exist; the plain headings match the wording of the text."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every line of text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No chart categories appear at all."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bar labels to align."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "There is no UK government chart in this block."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No new or unexplained abbreviations appear."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text stays readable on white and on the light grey implication boxes."
-      }
-    },
-    "editorial": {
-      "fi-columns-named": {
-        "answer": "yes",
-        "evidence": "The left column is labelled 'What we found' and the right 'What it means for us'."
-      },
-      "fi-level": {
-        "answer": "yes",
-        "evidence": "Findings and implications are paired on the same three horizontal levels."
-      },
-      "fi-so-what": {
-        "answer": "yes",
-        "evidence": "Each implication states a concrete next action, not a paraphrase of the finding."
-      },
-      "fi-specific": {
-        "answer": "yes",
-        "evidence": "The findings are specific figures: two in three, three times as likely, 82% against 61%."
-      },
-      "fi-parallel": {
-        "answer": "yes",
-        "evidence": "All implications are actions in the imperative: Send, Staff, Move."
-      },
-      "fi-direction": {
-        "answer": "yes",
-        "evidence": "Arrows in the gap point right from findings to implications."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The bold column headings identify which side holds findings and which holds implications."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No separate exhibit labels are used; headings are plain language."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text, including headings, is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "There is no chart with long category names here."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bar labels are present."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "No UK government chart is present."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No technical abbreviations are introduced."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text reads clearly on cream and on the beige implication panels."
-      }
-    },
-    "midnight": {
-      "fi-columns-named": {
-        "answer": "yes",
-        "evidence": "Headings 'What we found' and 'What it means for us' sit above the two columns."
-      },
-      "fi-level": {
-        "answer": "yes",
-        "evidence": "The three implications are aligned row by row with their findings in order."
-      },
-      "fi-so-what": {
-        "answer": "yes",
-        "evidence": "The right column gives actions — send tracking, staff the peak, move routine questions — not a restatement."
-      },
-      "fi-specific": {
-        "answer": "yes",
-        "evidence": "Findings contain hard figures: two in three calls, three times as likely, 82% against 61%."
-      },
-      "fi-parallel": {
-        "answer": "yes",
-        "evidence": "All implications are imperative instructions: Send, Staff, Move."
-      },
-      "fi-direction": {
-        "answer": "yes",
-        "evidence": "Each arrow between the columns points to the right."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The two headings make clear what each column names."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No exhibit labels are present; the plain headings match the text."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All label and body text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "There are no chart category labels to shorten."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no bar labels anywhere on this slide."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "No UK government chart is present."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No new abbreviations are introduced."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White text on dark navy and on the darker boxes is high contrast."
-      }
-    },
-    "neutral": {
-      "fi-columns-named": {
-        "answer": "yes",
-        "evidence": "Left column headed 'What we found', right column headed 'What it means for us'."
-      },
-      "fi-level": {
-        "answer": "yes",
-        "evidence": "Each implication sits directly opposite its finding in the same order."
-      },
-      "fi-so-what": {
-        "answer": "yes",
-        "evidence": "Implications convert the evidence into actions instead of repeating it."
-      },
-      "fi-specific": {
-        "answer": "yes",
-        "evidence": "Specific facts appear: two in three calls, threefold cancellation risk, 82% versus 61%."
-      },
-      "fi-parallel": {
-        "answer": "yes",
-        "evidence": "All three implications are imperative actions: Send, Staff, Move."
-      },
-      "fi-direction": {
-        "answer": "yes",
-        "evidence": "Three arrows point right from the findings toward the implications."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The column headings plainly identify the content below each one."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No separate exhibit labels; headings use plain terms."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No categories or category labels are shown."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars are drawn."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "No UK government chart is shown."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations are invented."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text is readable on white and on the pale grey implication boxes."
-      }
-    },
-    "technical": {
-      "fi-columns-named": {
-        "answer": "yes",
-        "evidence": "The two columns are named 'What we found' and 'What it means for us'."
-      },
-      "fi-level": {
-        "answer": "yes",
-        "evidence": "Findings and implications are paired on three aligned rows in matching order."
-      },
-      "fi-so-what": {
-        "answer": "yes",
-        "evidence": "Each implication recommends an action rather than restating the finding."
-      },
-      "fi-specific": {
-        "answer": "yes",
-        "evidence": "Findings are factual measurements: two in three calls, three times the risk, 82% against 61%."
-      },
-      "fi-parallel": {
-        "answer": "yes",
-        "evidence": "Implications share one grammatical form, all imperative commands."
-      },
-      "fi-direction": {
-        "answer": "yes",
-        "evidence": "Right-pointing arrows show the step from finding to implication."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The headings identify clearly which column holds findings and which holds implications."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No chart labels exist; the headings are plain-language."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text on the slide is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "There are no chart categories present."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars or bar labels are present."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "No UK government chart is present."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Nothing introduces a new abbreviation."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on pale grey boxes and light background remains clear."
-      }
+  "answers": {},
+  "images": {},
+  "history": [
+    {
+      "definition": "sha256:b0f9ca07d4877e605b1d7203dbd5c5468184c68c3178b52c54ddc458144d55a0",
+      "checklist": "sha256:7a750f604f39562c65e1d595bb7e0fefc0c1129cb440d0b9dd77dcb54ab013a1",
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "fi-columns-named": {
+            "answer": "yes",
+            "evidence": "The left column is headed 'What we found' and the right 'What it means for us', each underlined."
+          },
+          "fi-level": {
+            "answer": "yes",
+            "evidence": "Three findings line up row for row with three implications in the same order."
+          },
+          "fi-so-what": {
+            "answer": "yes",
+            "evidence": "Implications tell us what to do — send tracking, staff the peak, route routine questions — rather than repeat the findings."
+          },
+          "fi-specific": {
+            "answer": "yes",
+            "evidence": "Findings cite two in three calls, three times the cancellation risk, and 82% against 61% closure."
+          },
+          "fi-parallel": {
+            "answer": "yes",
+            "evidence": "All three implications are imperative actions beginning 'Send', 'Staff' and 'Move'."
+          },
+          "fi-direction": {
+            "answer": "yes",
+            "evidence": "A right-pointing arrow sits between each finding and its implication."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The two column headings clearly name the findings and implications beneath them."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "No exhibit labels are present; the headings use the same plain words as the text."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All headings and body text are set horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "There are no long chart category names to shorten."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars or bar-side labels in this block."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "No UK government chart is present to which this rule applies."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No technical figure or invented abbreviation appears."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text is legible on both the white background and the pale grey implication boxes."
+          }
+        },
+        "consulting": {
+          "fi-columns-named": {
+            "answer": "yes",
+            "evidence": "Column heads 'What we found' and 'What it means for us' name each role, underlined across the slide."
+          },
+          "fi-level": {
+            "answer": "yes",
+            "evidence": "Each implication box is level with the finding it follows, in three matching rows."
+          },
+          "fi-so-what": {
+            "answer": "yes",
+            "evidence": "The right column converts each finding into an action rather than restating it."
+          },
+          "fi-specific": {
+            "answer": "yes",
+            "evidence": "Findings give measured facts: two in three calls, three times cancellation likelihood, 82% versus 61%."
+          },
+          "fi-parallel": {
+            "answer": "yes",
+            "evidence": "Implications are consistently phrased as commands: Send, Staff, Move."
+          },
+          "fi-direction": {
+            "answer": "yes",
+            "evidence": "Rightward arrows connect each finding to its implication."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each column heading tells the reader exactly what that column contains."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "No exhibit labels exist; the plain headings match the wording of the text."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every line of text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No chart categories appear at all."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bar labels to align."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "There is no UK government chart in this block."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No new or unexplained abbreviations appear."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text stays readable on white and on the light grey implication boxes."
+          }
+        },
+        "editorial": {
+          "fi-columns-named": {
+            "answer": "yes",
+            "evidence": "The left column is labelled 'What we found' and the right 'What it means for us'."
+          },
+          "fi-level": {
+            "answer": "yes",
+            "evidence": "Findings and implications are paired on the same three horizontal levels."
+          },
+          "fi-so-what": {
+            "answer": "yes",
+            "evidence": "Each implication states a concrete next action, not a paraphrase of the finding."
+          },
+          "fi-specific": {
+            "answer": "yes",
+            "evidence": "The findings are specific figures: two in three, three times as likely, 82% against 61%."
+          },
+          "fi-parallel": {
+            "answer": "yes",
+            "evidence": "All implications are actions in the imperative: Send, Staff, Move."
+          },
+          "fi-direction": {
+            "answer": "yes",
+            "evidence": "Arrows in the gap point right from findings to implications."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The bold column headings identify which side holds findings and which holds implications."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "No separate exhibit labels are used; headings are plain language."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text, including headings, is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "There is no chart with long category names here."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bar labels are present."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "No UK government chart is present."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No technical abbreviations are introduced."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text reads clearly on cream and on the beige implication panels."
+          }
+        },
+        "midnight": {
+          "fi-columns-named": {
+            "answer": "yes",
+            "evidence": "Headings 'What we found' and 'What it means for us' sit above the two columns."
+          },
+          "fi-level": {
+            "answer": "yes",
+            "evidence": "The three implications are aligned row by row with their findings in order."
+          },
+          "fi-so-what": {
+            "answer": "yes",
+            "evidence": "The right column gives actions — send tracking, staff the peak, move routine questions — not a restatement."
+          },
+          "fi-specific": {
+            "answer": "yes",
+            "evidence": "Findings contain hard figures: two in three calls, three times as likely, 82% against 61%."
+          },
+          "fi-parallel": {
+            "answer": "yes",
+            "evidence": "All implications are imperative instructions: Send, Staff, Move."
+          },
+          "fi-direction": {
+            "answer": "yes",
+            "evidence": "Each arrow between the columns points to the right."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The two headings make clear what each column names."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "No exhibit labels are present; the plain headings match the text."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All label and body text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "There are no chart category labels to shorten."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no bar labels anywhere on this slide."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "No UK government chart is present."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No new abbreviations are introduced."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White text on dark navy and on the darker boxes is high contrast."
+          }
+        },
+        "neutral": {
+          "fi-columns-named": {
+            "answer": "yes",
+            "evidence": "Left column headed 'What we found', right column headed 'What it means for us'."
+          },
+          "fi-level": {
+            "answer": "yes",
+            "evidence": "Each implication sits directly opposite its finding in the same order."
+          },
+          "fi-so-what": {
+            "answer": "yes",
+            "evidence": "Implications convert the evidence into actions instead of repeating it."
+          },
+          "fi-specific": {
+            "answer": "yes",
+            "evidence": "Specific facts appear: two in three calls, threefold cancellation risk, 82% versus 61%."
+          },
+          "fi-parallel": {
+            "answer": "yes",
+            "evidence": "All three implications are imperative actions: Send, Staff, Move."
+          },
+          "fi-direction": {
+            "answer": "yes",
+            "evidence": "Three arrows point right from the findings toward the implications."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The column headings plainly identify the content below each one."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "No separate exhibit labels; headings use plain terms."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No categories or category labels are shown."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars are drawn."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "No UK government chart is shown."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations are invented."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text is readable on white and on the pale grey implication boxes."
+          }
+        },
+        "technical": {
+          "fi-columns-named": {
+            "answer": "yes",
+            "evidence": "The two columns are named 'What we found' and 'What it means for us'."
+          },
+          "fi-level": {
+            "answer": "yes",
+            "evidence": "Findings and implications are paired on three aligned rows in matching order."
+          },
+          "fi-so-what": {
+            "answer": "yes",
+            "evidence": "Each implication recommends an action rather than restating the finding."
+          },
+          "fi-specific": {
+            "answer": "yes",
+            "evidence": "Findings are factual measurements: two in three calls, three times the risk, 82% against 61%."
+          },
+          "fi-parallel": {
+            "answer": "yes",
+            "evidence": "Implications share one grammatical form, all imperative commands."
+          },
+          "fi-direction": {
+            "answer": "yes",
+            "evidence": "Right-pointing arrows show the step from finding to implication."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The headings identify clearly which column holds findings and which holds implications."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "No chart labels exist; the headings are plain-language."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text on the slide is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "There are no chart categories present."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars or bar labels are present."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "No UK government chart is present."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Nothing introduces a new abbreviation."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on pale grey boxes and light background remains clear."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "fi-columns-named",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "fi-level",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "fi-so-what",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "fi-specific",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "fi-parallel",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "fi-direction",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-sans-serif",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-new-abbreviations",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "fi-columns-named",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "fi-level",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "fi-so-what",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "fi-specific",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "fi-parallel",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "fi-direction",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-sans-serif",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-new-abbreviations",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "fi-columns-named",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "fi-level",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "fi-so-what",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "fi-specific",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "fi-parallel",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "fi-direction",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-sans-serif",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-new-abbreviations",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "fi-columns-named",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "fi-level",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "fi-so-what",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "fi-specific",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "fi-parallel",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "fi-direction",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-sans-serif",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-new-abbreviations",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "fi-columns-named",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "fi-level",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "fi-so-what",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "fi-specific",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "fi-parallel",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "fi-direction",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-sans-serif",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-new-abbreviations",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "fi-columns-named",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "fi-level",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "fi-so-what",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "fi-specific",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "fi-parallel",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "fi-direction",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-sans-serif",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-new-abbreviations",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

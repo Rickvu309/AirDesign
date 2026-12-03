@@ -1,0 +1,69 @@
+{
+  "block": "heat-map",
+  "definition": "sha256:3f812cb260f4100dac5f959ec32e3548b9fe838883f09100b692469892e73082",
+  "checklist": "sha256:30c79ac40552d24c05e195f72c9247f4eb0e802666245ec8b0cf36f288a9d6dd",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "midnight": "sha256:72b18b1be625eea90ab4a35609452468f248377a4e44e1d46dc6f16a27814746",
+    "technical": "sha256:8d536404b53306ebf25164a24bb8797f1c3b452d4301c4e551d7a8d0353c15e0",
+    "clinical": "sha256:1c7a3fbc4a7eff9155237b927e2e7b288c9e487ab6ee3594ceab9fa6b1e40e89",
+    "consulting": "sha256:01e91cb2d8ae894889b8538b1fb4a653ad6231d436c958fc315158b76fcba05f",
+    "editorial": "sha256:9a6a298986fa6492a101865e78cf85a35eefc7e3b8535faab6ed5f29421d8571"
+  },
+  "answers": {
+    "clinical": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Only with a very long category name: the five age labels and six English region headers are concise."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: age bands label rows of a 5x6 shaded percentage matrix rather than horizontal bars."
+      }
+    },
+    "consulting": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Only with a very long category name: row and column headings (18 to 34–75 and over; South West–London) fit cleanly without wrapping."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: the consulting heat map places percentages inside a 5x6 grid of blue-tinted cells, with no bars."
+      }
+    },
+    "editorial": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Only with a very long category name: all age-group and English-region names on the cream matrix are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: brown-shaded grid cells encode flu uptake percentages across rows and columns with no horizontal bars."
+      }
+    },
+    "midnight": {
+      "heat-focus": {
+        "answer": "n/a",
+        "evidence": "Only with a title naming particular rows, columns or cells: the title ('Flu vaccine uptake rises with age in every region') states an overall trend without naming any specific age band, region, or cell."
+      },
+      "heat-midpoint": {
+        "answer": "n/a",
+        "evidence": "Only with a diverging colour scale: on dark navy, the legend shows a sequential five-step blue ramp (0–19% up to 80–100%) rather than diverging colours."
+      }
+    },
+    "technical": {
+      "heat-midpoint": {
+        "answer": "n/a",
+        "evidence": "Only with a diverging colour scale: the cool-grey heat map uses a sequential single-hue blue ramp from 0–19% to 80–100%, not a diverging scale."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Only with a very long category name: age rows (18 to 34 through 75 and over) and region columns (South West through London) are short labels."
+      }
+    }
+  }
+}

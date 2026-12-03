@@ -1,0 +1,28 @@
+{
+  "block": "participant-flow",
+  "definition": "sha256:bddf02afda7166ce9035301b69142e899af5dd0b11cc67445956136996a93f56",
+  "checklist": "sha256:a312ceadd15b455f4e5c999ce37ebddd385c1c1eabf6d795b6219b701b1f4ca8",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:007e1104760bf87da34fa7b0d37e574380fb6e136e1b2764d24515ff3a78a701",
+    "consulting": "sha256:273da8f834471cd5e0691483cd801f098096a0f1c898bfeabd6cb07c1d320212"
+  },
+  "answers": {
+    "clinical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a CONSORT-style flow with stage names (Enrolment, Allocation, Follow-up, Primary analysis) at left and two columns of n-count text boxes, blue for Randomised and allocation."
+      }
+    },
+    "consulting": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars beside labels: Text reminders and Usual care arms run as lavender and grey count boxes (Analysed n = 51 / n = 53) under left-hand stage headings."
+      }
+    }
+  }
+}

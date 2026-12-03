@@ -157,10 +157,6 @@
         "answer": "yes",
         "evidence": "Each item completes ‘will be able to’ with the same verb-first construction."
       },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "The wording gives no required order among finding, calculating, and explaining."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "The three unranked lines each have their own filled round bullet."
@@ -226,10 +222,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The bold heading ends with ‘will be able to’ immediately above the three actions."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "Each item ends after ‘file’ or ‘total’ without a trailing separator or conjunction."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
@@ -620,6 +612,64 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:4ce3b413c71cf8d5147bdfaf37001cb6d84de899019ff4d56a6cb46a25790162",
+      "checklist": "sha256:6d428aed7333c94ac9fd60e50653cd68f612fe97b3ada8c8e2ba890c9818bf9f",
+      "images": {
+        "clinical": "sha256:3b8269d929714cd48afaf64e7a7b40813e947822073803b5c251a26497fde9dd",
+        "consulting": "sha256:1a5affbf064231bcc87e2ef796fa2f06b076863099bfadf0cd3c8334cd8d9f14",
+        "editorial": "sha256:5ca3ba72d6ce045a53cdfde5087ff2723bb48e80d57d69314f600980de6beab0",
+        "midnight": "sha256:c22d155cbc8d27e05dd23eaba08ab2e9ebf81b40fe7bd22f805cf25b4c472644",
+        "neutral": "sha256:c829a80eeca64f53dae303519502af79b4cf166948c806c41f150f32d36d55fa",
+        "technical": "sha256:d5b550c63bb579c4d1f4dbff1be62538463a0660c2e18c4eef262ade4303691c"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Each item ends after ‘file’ or ‘total’ without a trailing separator or conjunction."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
+          "rule": "list-item-terminators",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:4ce3b413c71cf8d5147bdfaf37001cb6d84de899019ff4d56a6cb46a25790162",
+      "checklist": "sha256:6d428aed7333c94ac9fd60e50653cd68f612fe97b3ada8c8e2ba890c9818bf9f",
+      "images": {
+        "clinical": "sha256:3b8269d929714cd48afaf64e7a7b40813e947822073803b5c251a26497fde9dd",
+        "consulting": "sha256:1a5affbf064231bcc87e2ef796fa2f06b076863099bfadf0cd3c8334cd8d9f14",
+        "editorial": "sha256:5ca3ba72d6ce045a53cdfde5087ff2723bb48e80d57d69314f600980de6beab0",
+        "midnight": "sha256:c22d155cbc8d27e05dd23eaba08ab2e9ebf81b40fe7bd22f805cf25b4c472644",
+        "neutral": "sha256:c829a80eeca64f53dae303519502af79b4cf166948c806c41f150f32d36d55fa",
+        "technical": "sha256:d5b550c63bb579c4d1f4dbff1be62538463a0660c2e18c4eef262ade4303691c"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "The wording gives no required order among finding, calculating, and explaining."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

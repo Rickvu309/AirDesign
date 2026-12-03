@@ -1,0 +1,56 @@
+{
+  "block": "now-next-later",
+  "definition": "sha256:9294412bf112c471c8ef21f6f53169a49d7ddaef1c81b234d06fa3bffc3a6f63",
+  "checklist": "sha256:540d608d8291f6efd4c4790ea5aeeb20f24632b5326118d39b6823a43b888e20",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:d6e2ed3c3a6f3a6e7f12b38ac9d2b6aa90563376e4608dee1eee1e4591016ee4",
+    "consulting": "sha256:f86cf855b336d3997fc1f2d1fb7112648e82038fd3f1c0b910da345f632ddfc6",
+    "editorial": "sha256:8a47921916c8596ea96889c26dad6f85ef592e99192476d97d3ea3c54bb813e2",
+    "midnight": "sha256:844c058abeee0449309684609ff7b44a656d80e169396ea537c0cbb49ba985c0",
+    "neutral": "sha256:f20ac75788d9f09f0c5683eda241b7822c7e553d0bdb65ce534b00abf728a3c2",
+    "technical": "sha256:b172791f894f60db94ef434a6b3b27a6ecd944b4561a799b9597ee5b86d103ec"
+  },
+  "answers": {
+    "clinical": {
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "On white, pale slate pills under the numbered cards label functional workstreams (Stores, Commercial, People, Digital) rather than status tags."
+      }
+    },
+    "consulting": {
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "In the consulting layout, light-grey card tags name team areas (Stores, Commercial, People, Digital) while columns hold Now, Next, and Later, with no status tags."
+      }
+    },
+    "editorial": {
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "On warm cream, beige rectangular tags below each item show workstreams (Stores, Commercial, People, Digital), with no status tags."
+      }
+    },
+    "midnight": {
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "On dark navy, dark-slate pills identify workstreams (Stores, Commercial, People, Digital) rather than status tags."
+      }
+    },
+    "neutral": {
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "On white, rounded pale-grey pills tag items by area (Stores, Commercial, People, Digital), with no status tags."
+      }
+    },
+    "technical": {
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "On cool off-white, cool-tinted badges mark workstreams (Stores, Commercial, People, Digital) rather than status tags."
+      }
+    }
+  }
+}

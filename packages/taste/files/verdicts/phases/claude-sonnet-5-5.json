@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:16ed4f1967a2041cd8fb46880fb67e803baa21aac3e573ea1e87104595d5a94c",
+    "consulting": "sha256:711c40e90264c73c4df9585c319b804e530cb26fdce18a4f81bfb56262d499b5",
+    "editorial": "sha256:0b025dfabc2bfdc70c920e8e9c63bacbe3e6206a0bcff734fe45d50d74b2c4f0",
+    "midnight": "sha256:31bc4c173b6cc7618abc86d407ad278f9fd98d881bb1603c191d0f6fdfe364a7",
+    "neutral": "sha256:d4e3eae3d22e8bb3c17d297a85b28133423333e25fea3651ab1234fc85855ca6",
+    "technical": "sha256:58f600f85ddbffb26a6ffaa4ce3d06ea120e7e90d4e9e2443e06fe4e8aa7d651"
+  },
   "answers": {
     "clinical": {
       "phases-one-direction": {
@@ -49,17 +57,17 @@
         "answer": "yes",
         "evidence": "Each list is introduced by the chevron name above it and a 'Done/Now/Later · dates' line."
       },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No item ends in a semicolon, comma or 'and'; none has end punctuation at all."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "The lists use plain numerals with no icons, so there are no icon changes to explain."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-black list text on a white background is far above 4.5:1."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Items are numbered 1-3 in each phase with no icons on list items; the only graphics are the chevron headers."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "Items under Pilot in the Nordics, Open in Benelux and Enter Germany are numbered 1-3 lines such as Open 40 stores in two regions, not bullets (they also carry no trailing punctuation)."
       }
     },
     "consulting": {
@@ -95,25 +103,25 @@
         "answer": "yes",
         "evidence": "The steps are numbered 1., 2., 3. in each column, showing their order."
       },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "The items read as ordered steps, so numerals are appropriate and no unordered list is mis-styled."
-      },
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Each list sits under a chevron title and a status-and-dates line that introduce it."
       },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No item ends with a semicolon, comma or conjunction."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "No icons are used, only numerals, so there is no icon variation."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-black list text on white is far above 4.5:1."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "The three phase lists are numbered 1., 2., 3. rather than bulleted; no bullet items on the slide."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "List items carry numerals only; the sole graphics are the chevron headers, no icons on items."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Not an unordered list: each phase under the blue chevrons lists numbered steps 1 to 3, with Done, Now and Later stages, so order is shown."
       }
     },
     "editorial": {
@@ -157,17 +165,17 @@
         "answer": "yes",
         "evidence": "Every list follows a chevron title and a 'Done/Now/Later · dates' line."
       },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No item ends in a semicolon, comma or conjunction."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "The lists use numerals only, with no icons."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-black list text on the cream background is well above 4.5:1."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "Numbered lists beneath terracotta chevrons; no bullet items."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on the list entries, only numerals and the Done/Now/Later date lines."
       }
     },
     "midnight": {
@@ -211,17 +219,17 @@
         "answer": "yes",
         "evidence": "Each list is led by the chevron title and a status-and-dates line."
       },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No item ends with a semicolon, comma or conjunction."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "Only numerals are used, no icons."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-white list text on the dark navy background is far above 4.5:1."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "Dark slide uses numbered lines 1-3 under each chevron, not bullets."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Items are plain numbered text; no icons beside them."
       }
     },
     "neutral": {
@@ -265,17 +273,17 @@
         "answer": "yes",
         "evidence": "Each list is introduced by its chevron title and a 'Done/Now/Later · dates' line."
       },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No item ends in a semicolon, comma or conjunction."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "The lists use numerals only, no icons."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-black list text on white is well above 4.5:1."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "Entries such as Sign the two staffing agencies are numbered, not bulleted."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on any list item; chevrons only head each column."
       }
     },
     "technical": {
@@ -319,70 +327,18 @@
         "answer": "yes",
         "evidence": "Each list is introduced by a chevron title and a status-and-dates line above it."
       },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No item ends in a semicolon, comma or conjunction."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "Only numerals are used, no icons."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-black list text on the near-white background is far above 4.5:1."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "Technical slide numbers its entries 1-3 per phase; there are no bullet items."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: each of the three chevron phases has plain numbered text lines (1. to 3.) such as 'Sign the two staffing agencies' with no glyphs."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:16ed4f1967a2041cd8fb46880fb67e803baa21aac3e573ea1e87104595d5a94c",
-    "consulting": "sha256:711c40e90264c73c4df9585c319b804e530cb26fdce18a4f81bfb56262d499b5",
-    "editorial": "sha256:0b025dfabc2bfdc70c920e8e9c63bacbe3e6206a0bcff734fe45d50d74b2c4f0",
-    "midnight": "sha256:31bc4c173b6cc7618abc86d407ad278f9fd98d881bb1603c191d0f6fdfe364a7",
-    "neutral": "sha256:d4e3eae3d22e8bb3c17d297a85b28133423333e25fea3651ab1234fc85855ca6",
-    "technical": "sha256:58f600f85ddbffb26a6ffaa4ce3d06ea120e7e90d4e9e2443e06fe4e8aa7d651"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:16ed4f1967a2041cd8fb46880fb67e803baa21aac3e573ea1e87104595d5a94c",
-      "freshHash": "sha256:16ed4f1967a2041cd8fb46880fb67e803baa21aac3e573ea1e87104595d5a94c",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:711c40e90264c73c4df9585c319b804e530cb26fdce18a4f81bfb56262d499b5",
-      "freshHash": "sha256:711c40e90264c73c4df9585c319b804e530cb26fdce18a4f81bfb56262d499b5",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:c0cfbabfff8951d1f15c2a216111a8224cc98aa741f7e6ddb9042c46c32e0013",
-      "freshHash": "sha256:0b025dfabc2bfdc70c920e8e9c63bacbe3e6206a0bcff734fe45d50d74b2c4f0",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
-    },
-    "midnight": {
-      "judgedHash": "sha256:e4b2b08f02839df7aaf705ca75a67eebc5cef5a9ac2a8082e55bdba9b7fa888b",
-      "freshHash": "sha256:31bc4c173b6cc7618abc86d407ad278f9fd98d881bb1603c191d0f6fdfe364a7",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 13
-    },
-    "neutral": {
-      "judgedHash": "sha256:b1853eef1b9878a1871ec0c100a9bd8e5cb16171b6df9c0127fbd4b4b9c16f63",
-      "freshHash": "sha256:d4e3eae3d22e8bb3c17d297a85b28133423333e25fea3651ab1234fc85855ca6",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 8
-    },
-    "technical": {
-      "judgedHash": "sha256:58f600f85ddbffb26a6ffaa4ce3d06ea120e7e90d4e9e2443e06fe4e8aa7d651",
-      "freshHash": "sha256:58f600f85ddbffb26a6ffaa4ce3d06ea120e7e90d4e9e2443e06fe4e8aa7d651",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -620,6 +576,180 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:a9063ac462bb4e21e63bb7bb5bb054ae8a8c3461ebb733c850752126830bdc1c",
+      "checklist": "sha256:6a18d9c4f065d1f5e65747e759d2210564582e26c8f16914a583adc61f20fa58",
+      "images": {
+        "clinical": "sha256:16ed4f1967a2041cd8fb46880fb67e803baa21aac3e573ea1e87104595d5a94c",
+        "consulting": "sha256:711c40e90264c73c4df9585c319b804e530cb26fdce18a4f81bfb56262d499b5",
+        "editorial": "sha256:0b025dfabc2bfdc70c920e8e9c63bacbe3e6206a0bcff734fe45d50d74b2c4f0",
+        "midnight": "sha256:31bc4c173b6cc7618abc86d407ad278f9fd98d881bb1603c191d0f6fdfe364a7",
+        "neutral": "sha256:d4e3eae3d22e8bb3c17d297a85b28133423333e25fea3651ab1234fc85855ca6",
+        "technical": "sha256:58f600f85ddbffb26a6ffaa4ce3d06ea120e7e90d4e9e2443e06fe4e8aa7d651"
+      },
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "The lists use plain numerals with no icons, so there are no icon changes to explain."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:a9063ac462bb4e21e63bb7bb5bb054ae8a8c3461ebb733c850752126830bdc1c",
+      "checklist": "sha256:6a18d9c4f065d1f5e65747e759d2210564582e26c8f16914a583adc61f20fa58",
+      "images": {
+        "clinical": "sha256:16ed4f1967a2041cd8fb46880fb67e803baa21aac3e573ea1e87104595d5a94c",
+        "consulting": "sha256:711c40e90264c73c4df9585c319b804e530cb26fdce18a4f81bfb56262d499b5",
+        "editorial": "sha256:0b025dfabc2bfdc70c920e8e9c63bacbe3e6206a0bcff734fe45d50d74b2c4f0",
+        "midnight": "sha256:31bc4c173b6cc7618abc86d407ad278f9fd98d881bb1603c191d0f6fdfe364a7",
+        "neutral": "sha256:d4e3eae3d22e8bb3c17d297a85b28133423333e25fea3651ab1234fc85855ca6",
+        "technical": "sha256:58f600f85ddbffb26a6ffaa4ce3d06ea120e7e90d4e9e2443e06fe4e8aa7d651"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No item ends in a semicolon, comma or 'and'; none has end punctuation at all."
+          }
+        },
+        "consulting": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No item ends with a semicolon, comma or conjunction."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "No icons are used, only numerals, so there is no icon variation."
+          }
+        },
+        "editorial": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No item ends in a semicolon, comma or conjunction."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "The lists use numerals only, with no icons."
+          }
+        },
+        "midnight": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No item ends with a semicolon, comma or conjunction."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "Only numerals are used, no icons."
+          }
+        },
+        "neutral": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No item ends in a semicolon, comma or conjunction."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "The lists use numerals only, no icons."
+          }
+        },
+        "technical": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No item ends in a semicolon, comma or conjunction."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:a9063ac462bb4e21e63bb7bb5bb054ae8a8c3461ebb733c850752126830bdc1c",
+      "checklist": "sha256:6a18d9c4f065d1f5e65747e759d2210564582e26c8f16914a583adc61f20fa58",
+      "images": {
+        "clinical": "sha256:16ed4f1967a2041cd8fb46880fb67e803baa21aac3e573ea1e87104595d5a94c",
+        "consulting": "sha256:711c40e90264c73c4df9585c319b804e530cb26fdce18a4f81bfb56262d499b5",
+        "editorial": "sha256:0b025dfabc2bfdc70c920e8e9c63bacbe3e6206a0bcff734fe45d50d74b2c4f0",
+        "midnight": "sha256:31bc4c173b6cc7618abc86d407ad278f9fd98d881bb1603c191d0f6fdfe364a7",
+        "neutral": "sha256:d4e3eae3d22e8bb3c17d297a85b28133423333e25fea3651ab1234fc85855ca6",
+        "technical": "sha256:58f600f85ddbffb26a6ffaa4ce3d06ea120e7e90d4e9e2443e06fe4e8aa7d651"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "technical": {
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "Only numerals are used, no icons."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:a9063ac462bb4e21e63bb7bb5bb054ae8a8c3461ebb733c850752126830bdc1c",
+      "checklist": "sha256:6a18d9c4f065d1f5e65747e759d2210564582e26c8f16914a583adc61f20fa58",
+      "images": {
+        "clinical": "sha256:16ed4f1967a2041cd8fb46880fb67e803baa21aac3e573ea1e87104595d5a94c",
+        "consulting": "sha256:711c40e90264c73c4df9585c319b804e530cb26fdce18a4f81bfb56262d499b5",
+        "editorial": "sha256:0b025dfabc2bfdc70c920e8e9c63bacbe3e6206a0bcff734fe45d50d74b2c4f0",
+        "midnight": "sha256:31bc4c173b6cc7618abc86d407ad278f9fd98d881bb1603c191d0f6fdfe364a7",
+        "neutral": "sha256:d4e3eae3d22e8bb3c17d297a85b28133423333e25fea3651ab1234fc85855ca6",
+        "technical": "sha256:58f600f85ddbffb26a6ffaa4ce3d06ea120e7e90d4e9e2443e06fe4e8aa7d651"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "The items read as ordered steps, so numerals are appropriate and no unordered list is mis-styled."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:16ed4f1967a2041cd8fb46880fb67e803baa21aac3e573ea1e87104595d5a94c",
+      "freshHash": "sha256:16ed4f1967a2041cd8fb46880fb67e803baa21aac3e573ea1e87104595d5a94c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:711c40e90264c73c4df9585c319b804e530cb26fdce18a4f81bfb56262d499b5",
+      "freshHash": "sha256:711c40e90264c73c4df9585c319b804e530cb26fdce18a4f81bfb56262d499b5",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:c0cfbabfff8951d1f15c2a216111a8224cc98aa741f7e6ddb9042c46c32e0013",
+      "freshHash": "sha256:0b025dfabc2bfdc70c920e8e9c63bacbe3e6206a0bcff734fe45d50d74b2c4f0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "midnight": {
+      "judgedHash": "sha256:e4b2b08f02839df7aaf705ca75a67eebc5cef5a9ac2a8082e55bdba9b7fa888b",
+      "freshHash": "sha256:31bc4c173b6cc7618abc86d407ad278f9fd98d881bb1603c191d0f6fdfe364a7",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 13
+    },
+    "neutral": {
+      "judgedHash": "sha256:b1853eef1b9878a1871ec0c100a9bd8e5cb16171b6df9c0127fbd4b4b9c16f63",
+      "freshHash": "sha256:d4e3eae3d22e8bb3c17d297a85b28133423333e25fea3651ab1234fc85855ca6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    },
+    "technical": {
+      "judgedHash": "sha256:58f600f85ddbffb26a6ffaa4ce3d06ea120e7e90d4e9e2443e06fe4e8aa7d651",
+      "freshHash": "sha256:58f600f85ddbffb26a6ffaa4ce3d06ea120e7e90d4e9e2443e06fe4e8aa7d651",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

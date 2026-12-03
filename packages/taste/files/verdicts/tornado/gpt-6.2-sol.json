@@ -45,10 +45,6 @@
         "answer": "yes",
         "evidence": "The row names, annotations and scale numbers are all horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Even Lung cancer risk coefficient fits at full length within the row label column."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "All five bold input names end at a common right edge left of the bars."
@@ -267,10 +263,6 @@
         "answer": "yes",
         "evidence": "The category, percent, base-case and tick labels read left to right."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The full input names fit on one line without crowding."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The five white input names end on a common vertical edge."
@@ -415,10 +407,6 @@
         "answer": "yes",
         "evidence": "All names, scenario labels and scale values are horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The input terms, including Lung cancer risk coefficient, fit in full on one line."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "All five bar category names share a right edge."
@@ -504,5 +492,60 @@
       "percentOverDelta": 0,
       "maxChannelDelta": 0
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:24f0d8365a8dd9fed2db0cb076caa7b2d1e1856ef1468c8719b05a2817adbcf2",
+      "checklist": "sha256:f4a8c191a7c3ed8f4271b0cbac5fce887f5bd135693f06532ad1df346c0b215d",
+      "images": {
+        "clinical": "sha256:37d15ffd2bd7aba7d63d2f3d10dfe12035bba7eedf006ac23fed40fcd4f3a221",
+        "consulting": "sha256:edfeb0a4d48019266c46f021155e2da8582fd01956d3b69b89dee3c9aeee6867",
+        "editorial": "sha256:463eb402dc3c14034d27fe65fd48fde73feb2af8f1d71ad32d1a266c673b889d",
+        "midnight": "sha256:7e560f7bf8c49c6a20f94895b97444a2f429060d3dd38850856e4b3b8628afa3",
+        "neutral": "sha256:ae2a95de30769953da5b31b5f392a3d7426a556fa63377291b30e81f5a465a12",
+        "technical": "sha256:0b5995b4f0da8f1d5cbde2756b42d0c209ec3c811765b7162d38f7a792eeeb83"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Even Lung cancer risk coefficient fits at full length within the row label column."
+          }
+        },
+        "midnight": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The full input names fit on one line without crowding."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The input terms, including Lung cancer risk coefficient, fit in full on one line."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    }
+  ]
 }

@@ -1,0 +1,84 @@
+{
+  "block": "stat-strip",
+  "definition": "sha256:52d1ab16a99990df7da62831c4f682a3f21fc7d6eae7cb9e55d37080100eb1e5",
+  "checklist": "sha256:a7d4af2a5e3ad346c1fa20a6b694f9abb433b02bea53dcd9384f7e0c9cfe91a6",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:21a9470d7b0a16ff5b07d3699ce2b1e4878274b750109450357b526196158cb8",
+    "consulting": "sha256:e78e73f0ad92daefaaadb47552f1b71f4fad56a48dc9504effab5581e2e3e129",
+    "editorial": "sha256:9278dd5ea7bdaa767a12a11fefdd25623ad96d5ce09a0e0cdbdf8cda517594a9",
+    "midnight": "sha256:a2fa40b8382446a9c19bd99446e882fcc131cbcaff7c08f5caf7ca826373e7e3",
+    "neutral": "sha256:44d60dbba718764bcc846c19095087ad8f3d1198dcbb0c2048f7f0f6605c4dea",
+    "technical": "sha256:af47f6acde10ec8ac9222c2ee9c8f5da9b3928629ae48f94f17c2370ccd0fb48"
+  },
+  "answers": {
+    "clinical": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The three clinical tiles use plain-language labels ('Online sales in FY26', 'Loyalty members in the Nordics', 'Average delivery rating out of 5') matching their source notes."
+      },
+      "strip-icons-one-set": {
+        "answer": "n/a",
+        "evidence": "Only with icons: the three clinical stat-strip tiles ($96M, 1.9M, 4.6) display only rules, figures, labels, and sources with no icons."
+      }
+    },
+    "consulting": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Each serif-numbered tile carries a plain-English label ('Online sales in FY26', 'Loyalty members in the Nordics', 'Average delivery rating out of 5') aligned with its source line."
+      },
+      "strip-icons-one-set": {
+        "answer": "n/a",
+        "evidence": "Only with icons: the consulting strip shows three serif figures ($96M, 1.9M, 4.6) and text only, without icons."
+      }
+    },
+    "editorial": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "On cream, the three labels ('Online sales in FY26', 'Loyalty members in the Nordics', 'Average delivery rating out of 5') use plain terms matching their finance, CRM, and survey sources."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: the editorial stat strip consists of three text-only metric columns with no horizontal bars."
+      }
+    },
+    "midnight": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "White text on dark navy uses plain labels ('Online sales in FY26', 'Loyalty members in the Nordics', 'Average delivery rating out of 5') consistent with each tile's source."
+      },
+      "strip-icons-labelled": {
+        "answer": "n/a",
+        "evidence": "Only with icons: on dark navy, the three white stat tiles ($96M, 1.9M, 4.6) have no icons."
+      }
+    },
+    "neutral": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The three neutral tiles pair $96M, 1.9M, and 4.6 with plain-language descriptions matching their Finance close pack, CRM extract, and Delivery survey sources."
+      },
+      "strip-icons-one-set": {
+        "answer": "n/a",
+        "evidence": "Only with icons: the neutral stat strip renders three numeric tiles and captions with zero icons."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: the neutral stat strip displays three typographic tiles under hairline rules, not horizontal bars."
+      }
+    },
+    "technical": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "On cool grey, all three tiles use clear plain terms ('Online sales in FY26', 'Loyalty members in the Nordics', 'Average delivery rating out of 5') matching their source captions."
+      },
+      "strip-icons-labelled": {
+        "answer": "n/a",
+        "evidence": "Only with icons: on cool grey, the three technical stat tiles show numbers and captions without icons."
+      }
+    }
+  }
+}

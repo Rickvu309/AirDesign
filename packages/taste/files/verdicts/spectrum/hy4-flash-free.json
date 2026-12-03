@@ -185,10 +185,6 @@
         "answer": "yes",
         "evidence": "The descriptions, for example 'Claims settle unaided', are plain wording."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars with side labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on the cream ground and the rust highlight are legible."
@@ -279,10 +275,6 @@
         "answer": "yes",
         "evidence": "The status is readable from the word itself, not the blue pill."
       },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "No repeated tag exists to create a colour mismatch."
-      },
       "tag-contrast": {
         "answer": "yes",
         "evidence": "Dark text on the light blue pill has good contrast."
@@ -324,10 +316,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The descriptors are short plain-language sentences."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars are present."
       },
       "label-contrast": {
         "answer": "yes",
@@ -394,10 +382,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Descriptions such as 'Model suggests, staff decide' are plain wording."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars requiring side-label alignment."
       },
       "label-contrast": {
         "answer": "yes",
@@ -644,6 +628,88 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:6394d05075df603872aed6d985b465fbfe4188e5b376161d639a7757d196ce79",
+      "checklist": "sha256:aaefb842913fe13bacbd1f41c762107bf7789acb4a9c9884d95904b9a939ab9f",
+      "images": {
+        "clinical": "sha256:afa23307db0501a53cf07dc31dbab58a1c81e6e5d5cd4bdf207b815275d645df",
+        "consulting": "sha256:7453d4a9e2f01ff172314d7b074743b80356a6c20e8676223e6887d8212455c1",
+        "editorial": "sha256:34f2ea2200f973805e30c1823b574bd94eeb101fd141a0cb4fd05fa5bdefd512",
+        "midnight": "sha256:932168c4ef4cb0b0a52323a0ff82eed1be64b9b133cc2f0c82bc6126add5cf74",
+        "neutral": "sha256:0d7ad3830170368628590f4e4747129940c5eb032c340a765244c0a624b23393",
+        "technical": "sha256:53ef613b48220b9ea832c810dcdf0f4b19b695e75297de8b5f2e08fdb7d9edeb"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars with side labels."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars are present."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars requiring side-label alignment."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:6394d05075df603872aed6d985b465fbfe4188e5b376161d639a7757d196ce79",
+      "checklist": "sha256:aaefb842913fe13bacbd1f41c762107bf7789acb4a9c9884d95904b9a939ab9f",
+      "images": {
+        "clinical": "sha256:afa23307db0501a53cf07dc31dbab58a1c81e6e5d5cd4bdf207b815275d645df",
+        "consulting": "sha256:7453d4a9e2f01ff172314d7b074743b80356a6c20e8676223e6887d8212455c1",
+        "editorial": "sha256:34f2ea2200f973805e30c1823b574bd94eeb101fd141a0cb4fd05fa5bdefd512",
+        "midnight": "sha256:932168c4ef4cb0b0a52323a0ff82eed1be64b9b133cc2f0c82bc6126add5cf74",
+        "neutral": "sha256:0d7ad3830170368628590f4e4747129940c5eb032c340a765244c0a624b23393",
+        "technical": "sha256:53ef613b48220b9ea832c810dcdf0f4b19b695e75297de8b5f2e08fdb7d9edeb"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "tag-consistent-colour": {
+            "answer": "yes",
+            "evidence": "No repeated tag exists to create a colour mismatch."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
+          "rule": "tag-consistent-colour",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

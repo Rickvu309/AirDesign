@@ -1,0 +1,76 @@
+{
+  "block": "resource-plan",
+  "definition": "sha256:49a00376ad1f4a40a6ccb8bdc226bb729b554ca969828e9bf57a94629f879f00",
+  "checklist": "sha256:fb9721fc3b7262156c9801a6c601c9dad19819a9f0c197f933d8d5f1258e600b",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:b24331b5a2cd46948a90a6de16e002b8688438981006f7d4ac0981d9e56ac35b",
+    "consulting": "sha256:b0ea28ab05b7649898f41da5edf4430beb3d9a154404422b60c361edf6642dcd",
+    "editorial": "sha256:195912492214ddb0b0aa9e0b51a25ea9a980a3a7e755bab265dfdceec43b36d1",
+    "midnight": "sha256:b936fe9e78f7e7a5f288078fcc974c0c236bf9ef334dd0fdb81393993817d9d2",
+    "neutral": "sha256:6c7ec6fa2c9e185dc6a1095b13e548849f91f35e41d558aa20771b20acbb4f18",
+    "technical": "sha256:b17194737c5eeb1f6068d6ab37e131de1f254afe4a29a5670b74e6b4794444f9"
+  },
+  "answers": {
+    "clinical": {
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "On pure white, black row figures, dark-slate headers and footnote, and medium-dark blue over-capacity text (↑ 216) all maintain clear high contrast."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "On white, a monthly staff-hours table (Apr '27 to Jul '27) lists resources, Total demand, and Capacity, with no horizontal bars."
+      }
+    },
+    "consulting": {
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "On white, dark-grey headers and footnote, black hour values, and bright royal-blue ↑ 216 text all read crisply against the background."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The consulting table displays staff-hour numbers and a bright-blue over-capacity indicator (216) in tabular cells, with no horizontal bars."
+      }
+    },
+    "editorial": {
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "On warm cream, dark-brownish headers and footnote, near-black numeric figures, and deep rust ↑ 216 all stand out with strong contrast."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "On warm cream, resource categories sit in the left column of a ruled hours table with a terracotta 216 highlight, with no horizontal bars."
+      }
+    },
+    "midnight": {
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "On dark navy, white numbers, light-slate headers and footnote, and sky-blue ↑ 216 text all remain clearly legible above WCAG AA contrast."
+      }
+    },
+    "neutral": {
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "On white, dark-grey headings and key text, black demand/capacity numbers, and royal-blue ↑ 216 maintain high contrast."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "On white, the neutral staff-hours grid places resource names in a text column beside four monthly number columns, with no horizontal bars."
+      }
+    },
+    "technical": {
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "On cool off-white, dark-slate headers and footnote, near-black figures, and deep-blue ↑ 216 all achieve strong contrast."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "On cool off-white, slate-headed resource rows lead to monthly hour counts and Capacity figures, with no horizontal bars."
+      }
+    }
+  }
+}

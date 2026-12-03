@@ -1,0 +1,21 @@
+{
+  "block": "resource-plan",
+  "definition": "sha256:49a00376ad1f4a40a6ccb8bdc226bb729b554ca969828e9bf57a94629f879f00",
+  "checklist": "sha256:fb9721fc3b7262156c9801a6c601c9dad19819a9f0c197f933d8d5f1258e600b",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "midnight": "sha256:b936fe9e78f7e7a5f288078fcc974c0c236bf9ef334dd0fdb81393993817d9d2"
+  },
+  "answers": {
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: dark table of staff hours by month (Apr–Jul '27) for Site surveys, Installation, Training, with Total demand row and a blue '↑ 216' over-capacity flag."
+      }
+    }
+  }
+}

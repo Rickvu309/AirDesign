@@ -1,0 +1,28 @@
+{
+  "block": "milestones",
+  "definition": "sha256:58d2960d9e17ec6d5bddcdad04497dd04b8a7c8837767aab63c10112a2a34fc0",
+  "checklist": "sha256:b09380781f84a532a2caf2442febd401c66826d6e7a70863888e66b9e561a4dd",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:24edd1a7f1fe30b56192317ed568e62854d6e73054a7ec34945df843fff956d0",
+    "midnight": "sha256:f3dd29490c4970ba8c6888386287dabe0c62babaad1cd8f1d4b095c482f35c3d"
+  },
+  "answers": {
+    "clinical": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use one plain phrasing per event: 'First Nordic store opens' and 'First German store opens' share 'store opens', and 'Board decides on Germany' leads to the German store."
+      }
+    },
+    "midnight": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "White labels alternate above and below the line in plain words ('Plan approved', 'Pilot review', '40 stores open in Benelux'); 'stores open' wording repeats consistently with no jargon."
+      }
+    }
+  }
+}

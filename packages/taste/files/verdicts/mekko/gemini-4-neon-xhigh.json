@@ -1,0 +1,72 @@
+{
+  "block": "mekko",
+  "definition": "sha256:d946dd6bb86e841ac23b5401f783df801070ba2a73ebc390568f00a908a73e55",
+  "checklist": "sha256:30e04b1704611a3d70a31495b26f111c94c63e87b2db0e8e692e636449e8a22b",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:590c7b499a9b2531c2a279b8a1aef128a15a70c6a2f151f1e59a159349eb6252",
+    "consulting": "sha256:db926d4c332e581618cdba7d68f9132eb6d66619d657b7443e14e0453f8f51eb",
+    "editorial": "sha256:0e912e4ec7d5a746028f6097e84a6662d46a7ac865088dd2f02636e6a9805c38",
+    "midnight": "sha256:02ac901050e22a92cb70a24c25a0a78241dde4d4d24d46eb103095b70ef980a2",
+    "neutral": "sha256:7ffefe8397baf984b67ca3515390dba36b6f57dcfbb5c42439f4f0304324df96",
+    "technical": "sha256:f38c0d50c775ae8748bfc1006f9b8a6e79eca90ce237e7439fefde0b9e5a1462"
+  },
+  "answers": {
+    "clinical": {
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: clinical Marimekko chart on white shows deep navy (Survived) and powder-blue (Died) proportion rectangles across First (325), Second (285), and Third class (706)."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart: this Marimekko chart partitions Titanic passengers across three variable-width columns—First class (325), Second class (285) and Third class (706)—with interior percentage labels (62%/38%, 41%/59%, 25%/75%) centered inside stacked Survived and Died rectangles."
+      }
+    },
+    "consulting": {
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: consulting Marimekko chart uses dark royal-blue (Survived) and pale periwinkle (Died) proportional blocks for three Titanic classes with no variance bars or pins."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: every figure on the consulting Marimekko chart is positive or zero, spanning 0%–100% axes, segment shares (25%–75%), and class counts (325, 285, 706)."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart: the slide uses a 100%-by-100% mosaic grid with percentage scales along both top and left edges, encoding survival outcomes as six stacked tiles whose widths reflect class headcounts and whose text labels sit inside each tile ('Survived 62%', 'Died 38%', '41%', '59%', '25%', '75%')."
+      }
+    },
+    "editorial": {
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: on a warm cream editorial canvas, dark brown (Survived) and dusty-blush (Died) proportional Mekko segments plot Titanic class survival shares without variance marks."
+      }
+    },
+    "midnight": {
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: on a dark midnight-navy canvas, pale ice-blue (Survived) and dark slate-blue (Died) Marimekko rectangles display Titanic survival shares and counts."
+      }
+    },
+    "neutral": {
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: neutral sans-serif Marimekko chart on white pairs deep cobalt (Survived) and soft periwinkle (Died) share rectangles with class totals underneath."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: neutral Marimekko chart displays only zero-to-100% axis ticks, positive survival/death percentages (62%, 38%, 41%, 59%, 25%, 75%), and positive totals."
+      }
+    },
+    "technical": {
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: on a pale cool-slate technical background, dark navy (Survived) and cool gray-blue (Died) Mekko columns depict Titanic class shares and passenger totals."
+      }
+    }
+  }
+}

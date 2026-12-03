@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:5069d2ef11917d8dfeae68cf1529150e5301936428be7ad8c7936134712f1b1e",
+    "consulting": "sha256:4a9b4ab54dd21fb535a28c51d6923c2e6e96e5f6622fb7b5b5ac3ba1f7a3a58c",
+    "editorial": "sha256:9a4ead90a10ba6b5afd1b330128e70797748a9dce04eb62aabef37f3d09e43a0",
+    "midnight": "sha256:241f088ae830ec3feae741005acfa76562795980629bd2734f34f9bf88b8a262",
+    "neutral": "sha256:82eee5b539e31b5c1a80d200ab5423c45a6b422b0547e809b476d7b5d9c0a91c",
+    "technical": "sha256:e6be131c3d2d1e6ed91cee1c4471676e60cbf7c343569415ec9e80400c1227b5"
+  },
   "answers": {
     "clinical": {
       "bfly-two-groups": {
@@ -24,10 +32,6 @@
       "bfly-order": {
         "answer": "yes",
         "evidence": "Classes run First, Second, Third, Crew, the natural ticket order with crew last"
-      },
-      "bfly-even-bands": {
-        "answer": "n/a",
-        "evidence": "Categories are ticket classes and crew, not bands of a number such as age"
       },
       "bfly-shares-for-unequal-groups": {
         "answer": "yes",
@@ -56,10 +60,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All category, half and value labels are horizontal"
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names; longest is Second class"
       },
       "label-bar-category-alignment": {
         "answer": "yes",
@@ -96,6 +96,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate grey source text on white, about 7:1"
+      },
+      "bfly-even-bands": {
+        "answer": "yes",
+        "evidence": "Rows are ticket classes (First, Second, Third, Crew), not numeric bands, and each blue/green bar pair has the same thickness and even spacing."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Row labels First class, Second class, Third class, Crew are short, right-aligned and shown in full left of the blue female bars."
       }
     },
     "consulting": {
@@ -114,10 +122,6 @@
       "bfly-order": {
         "answer": "yes",
         "evidence": "First, Second, Third class then Crew, natural order"
-      },
-      "bfly-even-bands": {
-        "answer": "n/a",
-        "evidence": "Categories are classes, not numeric bands"
       },
       "bfly-shares-for-unequal-groups": {
         "answer": "yes",
@@ -146,10 +150,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All labels horizontal"
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names"
       },
       "label-bar-category-alignment": {
         "answer": "yes",
@@ -186,6 +186,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey source text on white at about 5.7:1"
+      },
+      "bfly-even-bands": {
+        "answer": "yes",
+        "evidence": "Categories are class names rather than number bands; the four bright-blue and navy bar pairs are identical in height with equal gaps."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The four category labels are short and fully written; none truncated or wrapped."
       }
     },
     "editorial": {
@@ -204,10 +212,6 @@
       "bfly-order": {
         "answer": "yes",
         "evidence": "First class, Second class, Third class, Crew in natural order"
-      },
-      "bfly-even-bands": {
-        "answer": "n/a",
-        "evidence": "Classes are not bands of a number"
       },
       "bfly-shares-for-unequal-groups": {
         "answer": "yes",
@@ -236,10 +240,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All text horizontal"
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names"
       },
       "label-bar-category-alignment": {
         "answer": "yes",
@@ -276,6 +276,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Warm grey source text on cream, about 5.5:1"
+      },
+      "bfly-even-bands": {
+        "answer": "yes",
+        "evidence": "Rows are named classes, not numeric bands; rust and olive-green bar pairs share one thickness and equal row spacing on the cream slide."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "First class, Second class, Third class and Crew appear in full at the left with no shortening."
       }
     },
     "midnight": {
@@ -294,10 +302,6 @@
       "bfly-order": {
         "answer": "yes",
         "evidence": "First, Second, Third class, Crew in natural order"
-      },
-      "bfly-even-bands": {
-        "answer": "n/a",
-        "evidence": "Classes are not numeric bands"
       },
       "bfly-shares-for-unequal-groups": {
         "answer": "yes",
@@ -326,10 +330,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All text horizontal"
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names"
       },
       "label-bar-category-alignment": {
         "answer": "yes",
@@ -366,6 +366,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Light grey-blue source text on dark navy, about 8:1"
+      },
+      "bfly-even-bands": {
+        "answer": "yes",
+        "evidence": "Row categories are not numeric bands; the periwinkle and mint bar pairs on navy are all the same height and evenly spaced."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels are short and complete in white, e.g. Second class and Crew, nothing clipped."
       }
     },
     "neutral": {
@@ -384,10 +392,6 @@
       "bfly-order": {
         "answer": "yes",
         "evidence": "First, Second, Third class, Crew in natural order"
-      },
-      "bfly-even-bands": {
-        "answer": "n/a",
-        "evidence": "Classes are not numeric bands"
       },
       "bfly-shares-for-unequal-groups": {
         "answer": "yes",
@@ -416,10 +420,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All text horizontal"
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names"
       },
       "label-bar-category-alignment": {
         "answer": "yes",
@@ -456,6 +456,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey source text on white about 5.7:1"
+      },
+      "bfly-even-bands": {
+        "answer": "yes",
+        "evidence": "Rows are ticket classes rather than a numeric range; blue and teal bars have uniform thickness and identical spacing."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The four row names are short and visible in full beside the left bars."
       }
     },
     "technical": {
@@ -474,10 +482,6 @@
       "bfly-order": {
         "answer": "yes",
         "evidence": "First, Second, Third class, Crew natural order"
-      },
-      "bfly-even-bands": {
-        "answer": "n/a",
-        "evidence": "Classes are not numeric bands"
       },
       "bfly-shares-for-unequal-groups": {
         "answer": "yes",
@@ -506,10 +510,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All text horizontal"
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names"
       },
       "label-bar-category-alignment": {
         "answer": "yes",
@@ -546,59 +546,15 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate source text on near-white, above 7:1"
+      },
+      "bfly-even-bands": {
+        "answer": "yes",
+        "evidence": "Categories are named classes not numeric bands; the navy and dark-teal bar pairs on the pale slide have equal height and gaps."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "First class, Second class, Third class and Crew are fully displayed, short labels."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:5069d2ef11917d8dfeae68cf1529150e5301936428be7ad8c7936134712f1b1e",
-    "consulting": "sha256:4a9b4ab54dd21fb535a28c51d6923c2e6e96e5f6622fb7b5b5ac3ba1f7a3a58c",
-    "editorial": "sha256:9a4ead90a10ba6b5afd1b330128e70797748a9dce04eb62aabef37f3d09e43a0",
-    "midnight": "sha256:241f088ae830ec3feae741005acfa76562795980629bd2734f34f9bf88b8a262",
-    "neutral": "sha256:82eee5b539e31b5c1a80d200ab5423c45a6b422b0547e809b476d7b5d9c0a91c",
-    "technical": "sha256:e6be131c3d2d1e6ed91cee1c4471676e60cbf7c343569415ec9e80400c1227b5"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:5069d2ef11917d8dfeae68cf1529150e5301936428be7ad8c7936134712f1b1e",
-      "freshHash": "sha256:5069d2ef11917d8dfeae68cf1529150e5301936428be7ad8c7936134712f1b1e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:4a9b4ab54dd21fb535a28c51d6923c2e6e96e5f6622fb7b5b5ac3ba1f7a3a58c",
-      "freshHash": "sha256:4a9b4ab54dd21fb535a28c51d6923c2e6e96e5f6622fb7b5b5ac3ba1f7a3a58c",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:9a4ead90a10ba6b5afd1b330128e70797748a9dce04eb62aabef37f3d09e43a0",
-      "freshHash": "sha256:9a4ead90a10ba6b5afd1b330128e70797748a9dce04eb62aabef37f3d09e43a0",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:241f088ae830ec3feae741005acfa76562795980629bd2734f34f9bf88b8a262",
-      "freshHash": "sha256:241f088ae830ec3feae741005acfa76562795980629bd2734f34f9bf88b8a262",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:82eee5b539e31b5c1a80d200ab5423c45a6b422b0547e809b476d7b5d9c0a91c",
-      "freshHash": "sha256:82eee5b539e31b5c1a80d200ab5423c45a6b422b0547e809b476d7b5d9c0a91c",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:e6be131c3d2d1e6ed91cee1c4471676e60cbf7c343569415ec9e80400c1227b5",
-      "freshHash": "sha256:e6be131c3d2d1e6ed91cee1c4471676e60cbf7c343569415ec9e80400c1227b5",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -1004,6 +960,125 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:a2a7391cad150d9edeb5cf6a626ba613fda6ac89f2a9189d846c879c1e796b06",
+      "checklist": "sha256:61821906ebfa4d91139059fcf0fb00a7dc466fb4a216e64ea72a974a4a2f5b57",
+      "images": {
+        "clinical": "sha256:5069d2ef11917d8dfeae68cf1529150e5301936428be7ad8c7936134712f1b1e",
+        "consulting": "sha256:4a9b4ab54dd21fb535a28c51d6923c2e6e96e5f6622fb7b5b5ac3ba1f7a3a58c",
+        "editorial": "sha256:9a4ead90a10ba6b5afd1b330128e70797748a9dce04eb62aabef37f3d09e43a0",
+        "midnight": "sha256:241f088ae830ec3feae741005acfa76562795980629bd2734f34f9bf88b8a262",
+        "neutral": "sha256:82eee5b539e31b5c1a80d200ab5423c45a6b422b0547e809b476d7b5d9c0a91c",
+        "technical": "sha256:e6be131c3d2d1e6ed91cee1c4471676e60cbf7c343569415ec9e80400c1227b5"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "bfly-even-bands": {
+            "answer": "n/a",
+            "evidence": "Categories are ticket classes and crew, not bands of a number such as age"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names; longest is Second class"
+          }
+        },
+        "consulting": {
+          "bfly-even-bands": {
+            "answer": "n/a",
+            "evidence": "Categories are classes, not numeric bands"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names"
+          }
+        },
+        "editorial": {
+          "bfly-even-bands": {
+            "answer": "n/a",
+            "evidence": "Classes are not bands of a number"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names"
+          }
+        },
+        "midnight": {
+          "bfly-even-bands": {
+            "answer": "n/a",
+            "evidence": "Classes are not numeric bands"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names"
+          }
+        },
+        "neutral": {
+          "bfly-even-bands": {
+            "answer": "n/a",
+            "evidence": "Classes are not numeric bands"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names"
+          }
+        },
+        "technical": {
+          "bfly-even-bands": {
+            "answer": "n/a",
+            "evidence": "Classes are not numeric bands"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names"
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:5069d2ef11917d8dfeae68cf1529150e5301936428be7ad8c7936134712f1b1e",
+      "freshHash": "sha256:5069d2ef11917d8dfeae68cf1529150e5301936428be7ad8c7936134712f1b1e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:4a9b4ab54dd21fb535a28c51d6923c2e6e96e5f6622fb7b5b5ac3ba1f7a3a58c",
+      "freshHash": "sha256:4a9b4ab54dd21fb535a28c51d6923c2e6e96e5f6622fb7b5b5ac3ba1f7a3a58c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:9a4ead90a10ba6b5afd1b330128e70797748a9dce04eb62aabef37f3d09e43a0",
+      "freshHash": "sha256:9a4ead90a10ba6b5afd1b330128e70797748a9dce04eb62aabef37f3d09e43a0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:241f088ae830ec3feae741005acfa76562795980629bd2734f34f9bf88b8a262",
+      "freshHash": "sha256:241f088ae830ec3feae741005acfa76562795980629bd2734f34f9bf88b8a262",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:82eee5b539e31b5c1a80d200ab5423c45a6b422b0547e809b476d7b5d9c0a91c",
+      "freshHash": "sha256:82eee5b539e31b5c1a80d200ab5423c45a6b422b0547e809b476d7b5d9c0a91c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:e6be131c3d2d1e6ed91cee1c4471676e60cbf7c343569415ec9e80400c1227b5",
+      "freshHash": "sha256:e6be131c3d2d1e6ed91cee1c4471676e60cbf7c343569415ec9e80400c1227b5",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

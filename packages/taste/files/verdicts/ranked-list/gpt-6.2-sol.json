@@ -49,10 +49,6 @@
         "answer": "yes",
         "evidence": "The subtitle gives European cities, store sales in $M and FY26."
       },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "This is a finding-led city ranking without an IBCS reporting scenario."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy headline and slate subtitle sit on white."
@@ -84,26 +80,6 @@
       "value-label-exterior-bar": {
         "answer": "n/a",
         "evidence": "The horizontal bars are part of a general-audience ranking."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The marks are horizontal bars."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks appear in the ranking."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line is plotted."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The city ranking is a general-audience exhibit with no signed figures."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No IBCS chart convention is indicated."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -159,10 +135,6 @@
         "answer": "yes",
         "evidence": "European cities, store sales, FY26 and $M are all in the subtitle."
       },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title is a city-sales finding with no IBCS reporting scenario."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "An almost-black headline and dark grey subtitle contrast with white."
@@ -195,25 +167,9 @@
         "answer": "n/a",
         "evidence": "These outside numbers belong to a general-audience city ranking."
       },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "There are no vertical columns."
-      },
       "value-label-variance": {
         "answer": "n/a",
         "evidence": "The bars show sales levels, with no separate variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There is no line series."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No IBCS reporting scenario or negative labels are shown."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The chart is presented as a general-audience ranked finding."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -269,10 +225,6 @@
         "answer": "yes",
         "evidence": "The smaller line names European cities, store sales, FY26 and millions of dollars."
       },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The exhibit leads with a finding about a city ranking and shows no IBCS scenario."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The near-black title and dark warm-grey subtitle stand out on cream."
@@ -288,10 +240,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "Names, ranks and values are all set horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Place names such as Copenhagen fit intact."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
@@ -309,21 +257,9 @@
         "answer": "n/a",
         "evidence": "This plot contains no vertical columns."
       },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No difference or deviation bars are drawn."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There are no data points on a line chart."
-      },
       "value-label-negative-format": {
         "answer": "n/a",
         "evidence": "This is a city ranking with no negative labels or IBCS scenario."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The editorial ranking is outside the IBCS-specific scope."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -379,10 +315,6 @@
         "answer": "yes",
         "evidence": "Store sales, European cities and FY26 appear together beneath the headline."
       },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "No IBCS reporting scenario appears in this city ranking."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White title and light slate subtitle are clear against deep navy."
@@ -415,25 +347,13 @@
         "answer": "n/a",
         "evidence": "The values are attached to a finding-led city ranking outside IBCS framing."
       },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical columns appear."
-      },
       "value-label-variance": {
         "answer": "n/a",
         "evidence": "The exhibit has sales bars only, with no separate variance marks."
       },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There are no lines or line-point labels."
-      },
       "value-label-negative-format": {
         "answer": "n/a",
         "evidence": "The ranking has unsigned sales values and no IBCS reporting scenario."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The slide is a general-audience city ranking."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -489,10 +409,6 @@
         "answer": "yes",
         "evidence": "The subtitle states store sales for European cities in FY26, with a $M unit."
       },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title is written as a general-audience finding with no IBCS scenario."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Black headline and dark grey subtitle contrast with the white field."
@@ -521,29 +437,13 @@
         "answer": "yes",
         "evidence": "Names are dark on white, with dark ranks on pale badges and a white first rank on blue."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "This ranked city comparison does not use an IBCS reporting scenario."
-      },
       "value-label-exterior-column": {
         "answer": "n/a",
         "evidence": "There are horizontal bars only."
       },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks are present."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line or point value labels appear."
-      },
       "value-label-negative-format": {
         "answer": "n/a",
         "evidence": "The general-audience chart prints positive sales only."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The ranked exhibit does not identify itself as IBCS."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -599,10 +499,6 @@
         "answer": "yes",
         "evidence": "The subtitle identifies the measure, European city coverage and FY26."
       },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Technical styling accompanies a finding-led city comparison with no IBCS scenario."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy and dark slate header text sit on a very light blue-grey surface."
@@ -631,29 +527,9 @@
         "answer": "yes",
         "evidence": "Dark city names and rank digits stand out against their light fields, with white on the dark first disc."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "This is a general-audience city ranking without an IBCS reporting scenario."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "There are no vertical column marks."
-      },
       "value-label-variance": {
         "answer": "n/a",
         "evidence": "The exhibit contains no labelled variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart is drawn."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "There are no negative values or IBCS reporting scenario."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The ranking uses a general-audience exhibit format."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -720,5 +596,447 @@
       "percentOverDelta": 0.00014467592592592592,
       "maxChannelDelta": 19
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:64e39a6d7bb26011b2ea01a6b32a341a1ceb5becbac8b9921f9ef5235bceb05a",
+      "checklist": "sha256:7005e33b195549f056360f664194fb7442efd38a93914b40f2a95432955114a7",
+      "images": {
+        "clinical": "sha256:96f1151282a9684994010eea08ee8726cc6d9b733dd1b2f3e297525cc17fe7d8",
+        "consulting": "sha256:8e1f5acf236aa840f2581a44621ffa66f16dc6081f4735246a2353c0afaa2ec6",
+        "editorial": "sha256:cd0cdb45f177df66c6f21989cdb901e4ff9cbb843dfc3d554e3c709acec2c0e2",
+        "midnight": "sha256:cdcbf7d82f73ff13f2e5b06e6aee69a4a25c43d1dd9c661a500442d7d5bcd0c7",
+        "neutral": "sha256:042efed44232e3b7a7abf7eda241eef8bceb92a998f4bda0b8af28252ace4938",
+        "technical": "sha256:7e4019b927fbc862f5a627e05ebf247bbf8c3d599d0c4008f6380e2965e40573"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No IBCS chart convention is indicated."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:64e39a6d7bb26011b2ea01a6b32a341a1ceb5becbac8b9921f9ef5235bceb05a",
+      "checklist": "sha256:7005e33b195549f056360f664194fb7442efd38a93914b40f2a95432955114a7",
+      "images": {
+        "clinical": "sha256:96f1151282a9684994010eea08ee8726cc6d9b733dd1b2f3e297525cc17fe7d8",
+        "consulting": "sha256:8e1f5acf236aa840f2581a44621ffa66f16dc6081f4735246a2353c0afaa2ec6",
+        "editorial": "sha256:cd0cdb45f177df66c6f21989cdb901e4ff9cbb843dfc3d554e3c709acec2c0e2",
+        "midnight": "sha256:cdcbf7d82f73ff13f2e5b06e6aee69a4a25c43d1dd9c661a500442d7d5bcd0c7",
+        "neutral": "sha256:042efed44232e3b7a7abf7eda241eef8bceb92a998f4bda0b8af28252ace4938",
+        "technical": "sha256:7e4019b927fbc862f5a627e05ebf247bbf8c3d599d0c4008f6380e2965e40573"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "This is a finding-led city ranking without an IBCS reporting scenario."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The marks are horizontal bars."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line is plotted."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The city ranking is a general-audience exhibit with no signed figures."
+          }
+        },
+        "consulting": {
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title is a city-sales finding with no IBCS reporting scenario."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "There are no vertical columns."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No IBCS reporting scenario or negative labels are shown."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The chart is presented as a general-audience ranked finding."
+          }
+        },
+        "editorial": {
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The exhibit leads with a finding about a city ranking and shows no IBCS scenario."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Place names such as Copenhagen fit intact."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There are no data points on a line chart."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The editorial ranking is outside the IBCS-specific scope."
+          }
+        },
+        "midnight": {
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "No IBCS reporting scenario appears in this city ranking."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns appear."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There are no lines or line-point labels."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The slide is a general-audience city ranking."
+          }
+        },
+        "neutral": {
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title is written as a general-audience finding with no IBCS scenario."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line or point value labels appear."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The ranked exhibit does not identify itself as IBCS."
+          }
+        },
+        "technical": {
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Technical styling accompanies a finding-led city comparison with no IBCS scenario."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "This is a general-audience city ranking without an IBCS reporting scenario."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "There are no negative values or IBCS reporting scenario."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:64e39a6d7bb26011b2ea01a6b32a341a1ceb5becbac8b9921f9ef5235bceb05a",
+      "checklist": "sha256:7005e33b195549f056360f664194fb7442efd38a93914b40f2a95432955114a7",
+      "images": {
+        "clinical": "sha256:96f1151282a9684994010eea08ee8726cc6d9b733dd1b2f3e297525cc17fe7d8",
+        "consulting": "sha256:8e1f5acf236aa840f2581a44621ffa66f16dc6081f4735246a2353c0afaa2ec6",
+        "editorial": "sha256:cd0cdb45f177df66c6f21989cdb901e4ff9cbb843dfc3d554e3c709acec2c0e2",
+        "midnight": "sha256:cdcbf7d82f73ff13f2e5b06e6aee69a4a25c43d1dd9c661a500442d7d5bcd0c7",
+        "neutral": "sha256:042efed44232e3b7a7abf7eda241eef8bceb92a998f4bda0b8af28252ace4938",
+        "technical": "sha256:7e4019b927fbc862f5a627e05ebf247bbf8c3d599d0c4008f6380e2965e40573"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no line series."
+          }
+        },
+        "technical": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The ranking uses a general-audience exhibit format."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:64e39a6d7bb26011b2ea01a6b32a341a1ceb5becbac8b9921f9ef5235bceb05a",
+      "checklist": "sha256:7005e33b195549f056360f664194fb7442efd38a93914b40f2a95432955114a7",
+      "images": {
+        "clinical": "sha256:96f1151282a9684994010eea08ee8726cc6d9b733dd1b2f3e297525cc17fe7d8",
+        "consulting": "sha256:8e1f5acf236aa840f2581a44621ffa66f16dc6081f4735246a2353c0afaa2ec6",
+        "editorial": "sha256:cd0cdb45f177df66c6f21989cdb901e4ff9cbb843dfc3d554e3c709acec2c0e2",
+        "midnight": "sha256:cdcbf7d82f73ff13f2e5b06e6aee69a4a25c43d1dd9c661a500442d7d5bcd0c7",
+        "neutral": "sha256:042efed44232e3b7a7abf7eda241eef8bceb92a998f4bda0b8af28252ace4938",
+        "technical": "sha256:7e4019b927fbc862f5a627e05ebf247bbf8c3d599d0c4008f6380e2965e40573"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks appear in the ranking."
+          }
+        },
+        "editorial": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No difference or deviation bars are drawn."
+          }
+        },
+        "neutral": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks are present."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:64e39a6d7bb26011b2ea01a6b32a341a1ceb5becbac8b9921f9ef5235bceb05a",
+      "checklist": "sha256:7005e33b195549f056360f664194fb7442efd38a93914b40f2a95432955114a7",
+      "images": {
+        "clinical": "sha256:96f1151282a9684994010eea08ee8726cc6d9b733dd1b2f3e297525cc17fe7d8",
+        "consulting": "sha256:8e1f5acf236aa840f2581a44621ffa66f16dc6081f4735246a2353c0afaa2ec6",
+        "editorial": "sha256:cd0cdb45f177df66c6f21989cdb901e4ff9cbb843dfc3d554e3c709acec2c0e2",
+        "midnight": "sha256:cdcbf7d82f73ff13f2e5b06e6aee69a4a25c43d1dd9c661a500442d7d5bcd0c7",
+        "neutral": "sha256:042efed44232e3b7a7abf7eda241eef8bceb92a998f4bda0b8af28252ace4938",
+        "technical": "sha256:7e4019b927fbc862f5a627e05ebf247bbf8c3d599d0c4008f6380e2965e40573"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "technical": {
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "There are no vertical column marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart is drawn."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "technical",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:64e39a6d7bb26011b2ea01a6b32a341a1ceb5becbac8b9921f9ef5235bceb05a",
+      "checklist": "sha256:7005e33b195549f056360f664194fb7442efd38a93914b40f2a95432955114a7",
+      "images": {
+        "clinical": "sha256:96f1151282a9684994010eea08ee8726cc6d9b733dd1b2f3e297525cc17fe7d8",
+        "consulting": "sha256:8e1f5acf236aa840f2581a44621ffa66f16dc6081f4735246a2353c0afaa2ec6",
+        "editorial": "sha256:cd0cdb45f177df66c6f21989cdb901e4ff9cbb843dfc3d554e3c709acec2c0e2",
+        "midnight": "sha256:cdcbf7d82f73ff13f2e5b06e6aee69a4a25c43d1dd9c661a500442d7d5bcd0c7",
+        "neutral": "sha256:042efed44232e3b7a7abf7eda241eef8bceb92a998f4bda0b8af28252ace4938",
+        "technical": "sha256:7e4019b927fbc862f5a627e05ebf247bbf8c3d599d0c4008f6380e2965e40573"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "neutral": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "This ranked city comparison does not use an IBCS reporting scenario."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "neutral",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    }
+  ]
 }

@@ -49,10 +49,6 @@
         "answer": "yes",
         "evidence": "The labels Net fee revenue and Refunds issued use the same terms as the heading and closing note."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The terms are arranged as definitions and no bars appear."
-      },
       "label-new-abbreviations": {
         "answer": "yes",
         "evidence": "USD already appears in the equation's currency note before it recurs in the definitions, and the quantity symbols are defined."
@@ -102,10 +98,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The term names use fee revenue, fee, permits and refunds, all familiar from the title, subtitle or note."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The labels belong to an equation key and no bars are drawn."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -157,10 +149,6 @@
         "answer": "yes",
         "evidence": "The definition terms fee revenue, permit and refunds retain the wording of the heading, subtitle and closing note."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no bars beside the two columns of term labels."
-      },
       "label-new-abbreviations": {
         "answer": "yes",
         "evidence": "The standard currency code USD is introduced on the formula line and retained in the labels, while the variables are defined by name."
@@ -210,10 +198,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The definition names repeat the title and note's vocabulary for fee revenue, refunds and permits."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The text is a two-column symbol key and there are no bars."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -265,10 +249,6 @@
         "answer": "yes",
         "evidence": "Refunds issued, Net fee revenue and Fee per permit use the same words for those ideas as the title and note."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The two columns contain only text definitions, with no horizontal bars."
-      },
       "label-new-abbreviations": {
         "answer": "yes",
         "evidence": "The equation establishes USD as the currency code used in the key, and the key names each single-letter symbol."
@@ -318,10 +298,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Net fee revenue and Refunds issued use the same fee revenue and refunds wording as the title."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The exhibit includes only an equation and its text key, with no horizontal bars."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -644,6 +620,95 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:960cc3bbe8e9d06107fc118fb473d33e12fa137f8cdd3298f2d244f62cb7dc02",
+      "checklist": "sha256:393e1b6a0b7fa7f0f4118e3fcadcd09dc7818546c6f768587253d8ec4e43d37e",
+      "images": {
+        "clinical": "sha256:1369c29ebca453a039e9beebbdd7b5840b9ee59bc05f9a69ba35290650fda47e",
+        "consulting": "sha256:03925131f629404e9013cfd3d3732ef3471e361bde68a2e244d0bf1b550262d7",
+        "editorial": "sha256:025d30cd8f48a251167e488e95d34f775964f8792198b928dc73f3fe7ac6979b",
+        "midnight": "sha256:0494967f31ad3c23bdbf2aa9efa5ffb23157575bec311602753b798186a3b14a",
+        "neutral": "sha256:378e439ea0b62b0a95963df9524a200fc81e08c605d829b902ba22d0adaf9a40",
+        "technical": "sha256:6ad547879e9844de78279a69a0c718089ff1d626a4eb8968b772c8498d9aa72b"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The terms are arranged as definitions and no bars appear."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The labels belong to an equation key and no bars are drawn."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no bars beside the two columns of term labels."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The text is a two-column symbol key and there are no bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The two columns contain only text definitions, with no horizontal bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The exhibit includes only an equation and its text key, with no horizontal bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

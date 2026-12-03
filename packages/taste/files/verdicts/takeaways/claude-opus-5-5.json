@@ -1,0 +1,48 @@
+{
+  "block": "takeaways",
+  "definition": "sha256:9e0e29ad0bf84701d30003232115408e946d32b65141bb13bba3fd20320a1df8",
+  "checklist": "sha256:ff30bfefff71fb28a519f1ed0a105e8a49c7808575f408d67506629bbacb0901",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "editorial": "sha256:3074ca258d2148064ec984b3dbc73245a9df37377d0636a878928353e7940aeb",
+    "midnight": "sha256:56080839421b52f18aea360c9b8a7bf5fb0ae99e2659af0a798e1ffcb343dc78",
+    "technical": "sha256:55814cd744500a997058be7435c5324ba8f008f005b6b5d836e14504067f3633"
+  },
+  "answers": {
+    "editorial": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered: four parallel findings on cream led by black round bullets, each with a grey support line, e.g. 'Together they account for 61% of the market'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: each of the four findings starts with the same plain black dot bullet, with grey rules between rows."
+      }
+    },
+    "midnight": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered: white bullets on navy lead four co-equal findings; nothing in the headline or items implies sequence or rank."
+      }
+    },
+    "technical": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered: small dot bullets lead four parallel findings in geometric sans on a pale blue-white ground, separated by grey rules."
+      }
+    }
+  },
+  "imageDiffs": {
+    "technical": {
+      "judgedHash": "sha256:0be44ef7471d7b565d5cbb3f5d63ea3895a14b513548ff08a9a335890b2efa3b",
+      "freshHash": "sha256:55814cd744500a997058be7435c5324ba8f008f005b6b5d836e14504067f3633",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    }
+  }
+}

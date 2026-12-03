@@ -6,7 +6,15 @@
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:d6e2ed3c3a6f3a6e7f12b38ac9d2b6aa90563376e4608dee1eee1e4591016ee4",
+    "consulting": "sha256:f86cf855b336d3997fc1f2d1fb7112648e82038fd3f1c0b910da345f632ddfc6",
+    "editorial": "sha256:8a47921916c8596ea96889c26dad6f85ef592e99192476d97d3ea3c54bb813e2",
+    "midnight": "sha256:844c058abeee0449309684609ff7b44a656d80e169396ea537c0cbb49ba985c0",
+    "neutral": "sha256:f20ac75788d9f09f0c5683eda241b7822c7e553d0bdb65ce534b00abf728a3c2",
+    "technical": "sha256:b172791f894f60db94ef434a6b3b27a6ecd944b4561a799b9597ee5b86d103ec"
+  },
   "answers": {
     "clinical": {
       "nnl-horizons": {
@@ -57,10 +65,6 @@
         "answer": "yes",
         "evidence": "The outcome rows end with words such as shift or Benelux without dangling punctuation or conjunctions."
       },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "The entries use simple number prefixes and no changing icons."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark list text and numbers stand out against the near-white card bodies."
@@ -73,10 +77,6 @@
         "answer": "yes",
         "evidence": "Every team chip renders on a single line."
       },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "Stores, Commercial, People and Digital label teams, and the roadmap displays no status chips."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Store and commercial ownership can be read directly from the chip text independently of their common gray fill."
@@ -88,6 +88,10 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "Dark chip names are readily legible against the pale gray fill."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The pale slate-headed cards count 1–3 under Now, 4–5 under Next and 6 under Later. Workstreams appear in word tags such as 'People'."
       }
     },
     "consulting": {
@@ -139,10 +143,6 @@
         "answer": "yes",
         "evidence": "No row ends in a semicolon, comma or conjunction."
       },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "The roadmap uses numerals and text with no icons."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "The navy text stands out against the white cards."
@@ -155,10 +155,6 @@
         "answer": "yes",
         "evidence": "Even the longest Commercial chip fits on one line."
       },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "The tags label owners such as Digital and People, and there are no status labels."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The text differentiates teams such as Commercial and Digital even though both fills are gray."
@@ -170,6 +166,10 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "Dark navy tag text is clear against the light-gray chips."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The gray-headed white cards carry the numbering forward from the last Now outcome, 3, to the first Next outcome, 4. The matching gray tag below 4 names its workstream in words."
       }
     },
     "editorial": {
@@ -221,10 +221,6 @@
         "answer": "yes",
         "evidence": "Each entry stops at the last word of its outcome phrase, such as margins."
       },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "Plain numerals mark the list and no icons appear."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-black numbers and outcomes are visible against the off-white card bodies."
@@ -237,10 +233,6 @@
         "answer": "yes",
         "evidence": "The square tags each hold a single line of text."
       },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "The tags show team names and no progress status."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The text on the identical beige fills spells out the team on every item."
@@ -252,6 +244,10 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "The near-black owner text contrasts strongly with the light beige tag fill."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The cream cards mark the margin outcome with 2 and the staffing outcome with 3. Their beige tags use the words 'Commercial' and 'People' for the category change."
       }
     },
     "midnight": {
@@ -303,10 +299,6 @@
         "answer": "yes",
         "evidence": "The final words, such as plan or margins, have no trailing commas, semicolons or conjunctions."
       },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "There are no decorative or semantic icons in the numbered lists."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "White numerals and outcome text stand out against the dark card backgrounds."
@@ -319,10 +311,6 @@
         "answer": "yes",
         "evidence": "All pill labels appear on one line without wrap."
       },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "The pills identify teams and show no progress status."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The white text spells out the owners even though all pills use the same dark-slate fill."
@@ -334,6 +322,10 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "White tag lettering has strong contrast against the dark-slate pill fill."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The navy panels continue the white ordinals from the online orders outcome at 5 to the Germany outcome at 6. Rounded tags spell out 'Digital' and 'Stores'."
       }
     },
     "neutral": {
@@ -385,10 +377,6 @@
         "answer": "yes",
         "evidence": "The list lines end with the last word of each result, such as started or margins."
       },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "Only numerals mark the rows, with no icons present."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "The numbers and outcomes are nearly black on the white cards."
@@ -401,10 +389,6 @@
         "answer": "yes",
         "evidence": "The longest tag, Commercial, and all shorter tags each fit one line."
       },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "Every pill contains an owner name and none displays a status."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The text names each owning team directly on the pale gray pill."
@@ -416,6 +400,10 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "Near-black text stands out on the light gray pills."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The rounded white panels use a single numeric marker format for all six outcomes. The same pale 'Stores' pill appears below items 1 and 6."
       }
     },
     "technical": {
@@ -467,10 +455,6 @@
         "answer": "yes",
         "evidence": "The last line in Later ends at margins, and no other result ends with a comma, semicolon or conjunction."
       },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "Every list marker is a numeral and there are no icons."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "The dark navy text and numerals stand out on the pale card bodies."
@@ -483,10 +467,6 @@
         "answer": "yes",
         "evidence": "Stores remains on one line even below the wrapped Later result, and the other tags also fit one line."
       },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "The chips name teams such as Stores and Commercial, with no status chips visible."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Each blue-gray chip spells out its team name, so ownership is readable from text alone."
@@ -498,59 +478,11 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "Navy owner names are clearly legible on the blue-gray tag fills."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The blue-gray Later card uses the same numbered marker, 6, even though its Germany item wraps onto two lines. Its workstream is shown by the 'Stores' tag."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:d6e2ed3c3a6f3a6e7f12b38ac9d2b6aa90563376e4608dee1eee1e4591016ee4",
-    "consulting": "sha256:f86cf855b336d3997fc1f2d1fb7112648e82038fd3f1c0b910da345f632ddfc6",
-    "editorial": "sha256:8a47921916c8596ea96889c26dad6f85ef592e99192476d97d3ea3c54bb813e2",
-    "midnight": "sha256:844c058abeee0449309684609ff7b44a656d80e169396ea537c0cbb49ba985c0",
-    "neutral": "sha256:f20ac75788d9f09f0c5683eda241b7822c7e553d0bdb65ce534b00abf728a3c2",
-    "technical": "sha256:b172791f894f60db94ef434a6b3b27a6ecd944b4561a799b9597ee5b86d103ec"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:d6e2ed3c3a6f3a6e7f12b38ac9d2b6aa90563376e4608dee1eee1e4591016ee4",
-      "freshHash": "sha256:d6e2ed3c3a6f3a6e7f12b38ac9d2b6aa90563376e4608dee1eee1e4591016ee4",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:f86cf855b336d3997fc1f2d1fb7112648e82038fd3f1c0b910da345f632ddfc6",
-      "freshHash": "sha256:f86cf855b336d3997fc1f2d1fb7112648e82038fd3f1c0b910da345f632ddfc6",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:8a47921916c8596ea96889c26dad6f85ef592e99192476d97d3ea3c54bb813e2",
-      "freshHash": "sha256:8a47921916c8596ea96889c26dad6f85ef592e99192476d97d3ea3c54bb813e2",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:844c058abeee0449309684609ff7b44a656d80e169396ea537c0cbb49ba985c0",
-      "freshHash": "sha256:844c058abeee0449309684609ff7b44a656d80e169396ea537c0cbb49ba985c0",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:f20ac75788d9f09f0c5683eda241b7822c7e553d0bdb65ce534b00abf728a3c2",
-      "freshHash": "sha256:f20ac75788d9f09f0c5683eda241b7822c7e553d0bdb65ce534b00abf728a3c2",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:b172791f894f60db94ef434a6b3b27a6ecd944b4561a799b9597ee5b86d103ec",
-      "freshHash": "sha256:b172791f894f60db94ef434a6b3b27a6ecd944b4561a799b9597ee5b86d103ec",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -644,6 +576,190 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:9294412bf112c471c8ef21f6f53169a49d7ddaef1c81b234d06fa3bffc3a6f63",
+      "checklist": "sha256:540d608d8291f6efd4c4790ea5aeeb20f24632b5326118d39b6823a43b888e20",
+      "images": {
+        "clinical": "sha256:d6e2ed3c3a6f3a6e7f12b38ac9d2b6aa90563376e4608dee1eee1e4591016ee4",
+        "consulting": "sha256:f86cf855b336d3997fc1f2d1fb7112648e82038fd3f1c0b910da345f632ddfc6",
+        "editorial": "sha256:8a47921916c8596ea96889c26dad6f85ef592e99192476d97d3ea3c54bb813e2",
+        "midnight": "sha256:844c058abeee0449309684609ff7b44a656d80e169396ea537c0cbb49ba985c0",
+        "neutral": "sha256:f20ac75788d9f09f0c5683eda241b7822c7e553d0bdb65ce534b00abf728a3c2",
+        "technical": "sha256:b172791f894f60db94ef434a6b3b27a6ecd944b4561a799b9597ee5b86d103ec"
+      },
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "The entries use simple number prefixes and no changing icons."
+          }
+        },
+        "consulting": {
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "The roadmap uses numerals and text with no icons."
+          }
+        },
+        "editorial": {
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "Plain numerals mark the list and no icons appear."
+          }
+        },
+        "midnight": {
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "There are no decorative or semantic icons in the numbered lists."
+          }
+        },
+        "neutral": {
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "Only numerals mark the rows, with no icons present."
+          }
+        },
+        "technical": {
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "Every list marker is a numeral and there are no icons."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:9294412bf112c471c8ef21f6f53169a49d7ddaef1c81b234d06fa3bffc3a6f63",
+      "checklist": "sha256:540d608d8291f6efd4c4790ea5aeeb20f24632b5326118d39b6823a43b888e20",
+      "images": {
+        "clinical": "sha256:d6e2ed3c3a6f3a6e7f12b38ac9d2b6aa90563376e4608dee1eee1e4591016ee4",
+        "consulting": "sha256:f86cf855b336d3997fc1f2d1fb7112648e82038fd3f1c0b910da345f632ddfc6",
+        "editorial": "sha256:8a47921916c8596ea96889c26dad6f85ef592e99192476d97d3ea3c54bb813e2",
+        "midnight": "sha256:844c058abeee0449309684609ff7b44a656d80e169396ea537c0cbb49ba985c0",
+        "neutral": "sha256:f20ac75788d9f09f0c5683eda241b7822c7e553d0bdb65ce534b00abf728a3c2",
+        "technical": "sha256:b172791f894f60db94ef434a6b3b27a6ecd944b4561a799b9597ee5b86d103ec"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "tag-status-phrase": {
+            "answer": "yes",
+            "evidence": "Stores, Commercial, People and Digital label teams, and the roadmap displays no status chips."
+          }
+        },
+        "consulting": {
+          "tag-status-phrase": {
+            "answer": "yes",
+            "evidence": "The tags label owners such as Digital and People, and there are no status labels."
+          }
+        },
+        "editorial": {
+          "tag-status-phrase": {
+            "answer": "yes",
+            "evidence": "The tags show team names and no progress status."
+          }
+        },
+        "midnight": {
+          "tag-status-phrase": {
+            "answer": "yes",
+            "evidence": "The pills identify teams and show no progress status."
+          }
+        },
+        "neutral": {
+          "tag-status-phrase": {
+            "answer": "yes",
+            "evidence": "Every pill contains an owner name and none displays a status."
+          }
+        },
+        "technical": {
+          "tag-status-phrase": {
+            "answer": "yes",
+            "evidence": "The chips name teams such as Stores and Commercial, with no status chips visible."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "tag-status-phrase",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-status-phrase",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-status-phrase",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-status-phrase",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-status-phrase",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "tag-status-phrase",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:d6e2ed3c3a6f3a6e7f12b38ac9d2b6aa90563376e4608dee1eee1e4591016ee4",
+      "freshHash": "sha256:d6e2ed3c3a6f3a6e7f12b38ac9d2b6aa90563376e4608dee1eee1e4591016ee4",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:f86cf855b336d3997fc1f2d1fb7112648e82038fd3f1c0b910da345f632ddfc6",
+      "freshHash": "sha256:f86cf855b336d3997fc1f2d1fb7112648e82038fd3f1c0b910da345f632ddfc6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:8a47921916c8596ea96889c26dad6f85ef592e99192476d97d3ea3c54bb813e2",
+      "freshHash": "sha256:8a47921916c8596ea96889c26dad6f85ef592e99192476d97d3ea3c54bb813e2",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:844c058abeee0449309684609ff7b44a656d80e169396ea537c0cbb49ba985c0",
+      "freshHash": "sha256:844c058abeee0449309684609ff7b44a656d80e169396ea537c0cbb49ba985c0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:f20ac75788d9f09f0c5683eda241b7822c7e553d0bdb65ce534b00abf728a3c2",
+      "freshHash": "sha256:f20ac75788d9f09f0c5683eda241b7822c7e553d0bdb65ce534b00abf728a3c2",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:b172791f894f60db94ef434a6b3b27a6ecd944b4561a799b9597ee5b86d103ec",
+      "freshHash": "sha256:b172791f894f60db94ef434a6b3b27a6ecd944b4561a799b9597ee5b86d103ec",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

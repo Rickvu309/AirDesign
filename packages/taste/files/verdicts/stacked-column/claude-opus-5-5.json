@@ -1,0 +1,97 @@
+{
+  "block": "stacked-column",
+  "variant": "absolute",
+  "definition": "sha256:5d5770130e1e6444e5f6d82d1c5b81470264e8d2753600b0cdad2810a347ae26",
+  "checklist": "sha256:458bfab0d5c6cd6e295697027a8500ae29e7b58d53a86d514acbfdbfb1a1da82",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "consulting": "sha256:4052a91ca877ea9099409765a458a9198882c149c891fb2773b1d19993834f28",
+    "editorial": "sha256:8d13ae1fc5b55364cd0565df0764860a879c88ae754df8b5f3329095f651945a",
+    "midnight": "sha256:f74244ccf0a0f4a1dc5440740329d5f29ece8e90891f34fa5abad1b4851d0a94",
+    "neutral": "sha256:572570dbd3c494a9b505e4bd5ce7c34fc313f032b150770ff00672c16674586b",
+    "technical": "sha256:c7bdd5fcfb7e75bda05d927e319b14186b2539838da57b1b234e0641a34c6f3a",
+    "clinical": "sha256:56275248e20609a0affa3712e62238111348b655c2f76a18620d9a0cec358203"
+  },
+  "answers": {
+    "clinical": {
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: five stacked columns 1956-1960 with blue Jul-Sep bases and three grey quarter segments, each labelled, totals 3.94 to 5.71 above."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: all labels are positive passenger millions, from 0.878 (1956 Jan-Mar) up to the 5.71 total for 1960."
+      }
+    },
+    "consulting": {
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: five vertical stacked columns for 1956-1960 with totals such as 4.42 and 5.14 above the column tops."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: plain stacked quarter segments (blue Jul-Sep, grey others) with inside values like 1.34 and 0.972, no delta bars or arrows."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line series: the exhibit is a stacked column chart with bright-blue Jul-Sep segments (1.17 to 1.74) under grey Jan-Mar, Apr-Jun and Oct-Dec segments."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: smallest label is 0.878 and largest 5.71; nothing carries a minus sign or parentheses because every quarter count is above zero."
+      }
+    },
+    "editorial": {
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "No negative segments: four positive quarter segments per year from 1956 (3.94 total) to 1960 (5.71), rust Jul-Sep at the base."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: rust Jul-Sep column bases with warm-grey upper segments for 1956-1960, labelled direct legend Oct-Dec/Apr-Jun/Jan-Mar/Jul-Sep at right."
+      }
+    },
+    "midnight": {
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: stacked columns on navy with light-blue Jul-Sep base and slate grey quarters; only segment values and totals (3.94 to 5.71)."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: categories are years 1956-1960 centred under vertical columns; series names Oct-Dec to Jul-Sep sit at the right of the 1960 column."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: on the dark slide, five stacked columns with light-blue Jul-Sep bases and slate-grey upper quarters, totals 3.94-5.71 printed in white above."
+      }
+    },
+    "neutral": {
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "'Source: Box, Jenkins and Reinsel, AirPassengers series (R datasets)' starts at the same left edge as the title and the axis line, flush left under the chart."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: stacked columns per year 1956-1960, medium-blue Jul-Sep segments (1.17, 1.34, 1.4, 1.57, 1.74) under light-grey quarter segments."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: all segment labels are positive decimals such as 0.883, 1.13, 1.02, and column totals rise from 3.94 to 5.71."
+      }
+    },
+    "technical": {
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: dark-blue Jul-Sep segments under three grey shades, labels such as 1.57 and 1.11 inside segments, no change markers."
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "No negative segments: every quarter segment is positive (0.878 to 1.74) and stacks upward from the baseline to totals 3.94, 4.42, 4.57, 5.14, 5.71."
+      }
+    }
+  }
+}

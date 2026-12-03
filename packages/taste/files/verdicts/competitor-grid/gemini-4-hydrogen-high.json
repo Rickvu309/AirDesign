@@ -1,0 +1,65 @@
+{
+  "block": "competitor-grid",
+  "definition": "sha256:d696a35165fc17aacbbf53def4aa9ba22ab8d05db3155036205bef8d7353bd03",
+  "checklist": "sha256:eeb09c245a593acd9253c44d11431bf3669b5b74eb88c184273fcc69c0a2c2d0",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:01b1024e2fb9bd39b02c8f1ae08f69dfca311a6c8ae2a20d17f9d775671f4a58",
+    "editorial": "sha256:b00d715a30afc0e47fe5cb4c55f70a1585f4326c506486b673027f099e48a2c5",
+    "midnight": "sha256:525cac58fee79b1967dac09b6be8c2a3220a82b6b2976a4d47dd962903593296",
+    "neutral": "sha256:008e1404943feab6aaf68584676775fd7e8374f897dad9649529e9348b0b1735",
+    "technical": "sha256:4b48aea093ccf27eab1d9c021da0c98bb28226f9afaa76e590c8e02cdbcdf9cf"
+  },
+  "answers": {
+    "clinical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the slide shows a five-row competitor table with numeric customer counts, pricing text, Harvey-ball icons, and region lists."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key; the top legend maps 'Yes', 'Partly', 'No', and 'Not known' to standalone Harvey-ball icons in the 'Self-serve' column rather than segments of a stack."
+      }
+    },
+    "editorial": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the editorial cream slide presents a five-company comparison table with terracotta Harvey-ball circles and text columns."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key; the legend above the table defines standalone terracotta circle icons ('Yes', 'Partly', 'No', 'Not known') for the 'Self-serve' column, not stacked segments."
+      }
+    },
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the dark navy slide displays a five-row competitor table with rounded highlight on 'Ours' and circular icons."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key; the key above the dark table defines individual periwinkle Harvey-ball icons ('Yes', 'Partly', 'No', 'Not known') rather than segments of a stacked bar."
+      }
+    },
+    "neutral": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the neutral slide shows a five-row competitor grid with text cells and cobalt Harvey-ball indicators."
+      }
+    },
+    "technical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the technical slide renders a five-row competitor table with tabular customer figures and blue Harvey-ball icons."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key; the four-item key at top left labels standalone Harvey-ball states ('Yes', 'Partly', 'No', 'Not known') with no stacked bar chart."
+      }
+    }
+  }
+}

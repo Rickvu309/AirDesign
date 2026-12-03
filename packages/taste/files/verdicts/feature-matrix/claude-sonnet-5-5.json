@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:189b8523c938de4ab1522339114dc1978a48a74af351a35a0dc57ab2b81a6a96",
+    "consulting": "sha256:20bddccbd909d60e8e8efd4ead5bbd4088b0cdc40bf1595d34ec60bc747450af",
+    "editorial": "sha256:65eead932ae417cdc928155da2d27346f9038291d2bcdeee6bc86db94432b2c8",
+    "midnight": "sha256:7da80414eac48674faad504dc8bcae3c0f131e9d4d297e25c6cd8504bbc65245",
+    "neutral": "sha256:1f28e3b0ae2b7825f62d4ab0cb5968e97d15b32490558e85fccb82c42ac3c4c1",
+    "technical": "sha256:7cef1ef87f545ae947444b097a46734a2d68c48552a853be07941f058df08d6d"
+  },
   "answers": {
     "clinical": {
       "fm-products-as-columns": {
@@ -33,10 +41,6 @@
         "answer": "yes",
         "evidence": "Thin rules separate each feature row"
       },
-      "fm-feature-groups": {
-        "answer": "n/a",
-        "evidence": "Only eight features, under the ten threshold"
-      },
       "fm-one-focus-column": {
         "answer": "yes",
         "evidence": "Only the Ledger column has a grey band"
@@ -49,10 +53,6 @@
         "answer": "yes",
         "evidence": "Plain terms such as Single sign-on, Audit trail"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black feature names and dark heads on white"
@@ -60,10 +60,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "Symbols cannot be labelled directly, so one compact key is needed"
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacks"
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -84,6 +80,18 @@
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Blue marks and dark text on white or pale grey pass"
+      },
+      "fm-feature-groups": {
+        "answer": "n/a",
+        "evidence": "The matrix lists only eight features (Offline editing through Public API) against five products, so the more-than-ten condition is absent."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Feature names sit in a left column with Harvey-ball circles to the right; there are no horizontal bars."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the slide is a dot-matrix of five products by eight features, and its top legend only explains Has, Partly, Lacks and Not known symbols."
       }
     },
     "consulting": {
@@ -111,10 +119,6 @@
         "answer": "yes",
         "evidence": "Hairline rules between rows"
       },
-      "fm-feature-groups": {
-        "answer": "n/a",
-        "evidence": "Eight features only"
-      },
       "fm-one-focus-column": {
         "answer": "yes",
         "evidence": "Only Ledger column is shaded"
@@ -127,10 +131,6 @@
         "answer": "yes",
         "evidence": "Plain terms"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black on white"
@@ -138,10 +138,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "Key needed for symbols"
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacks"
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -162,6 +158,18 @@
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Bright blue marks and black text on white or grey"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Feature labels at left of blue circle cells in a table grid; no horizontal bars."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The key describes bright-blue circle fills in a feature grid; there is no stack."
+      },
+      "fm-feature-groups": {
+        "answer": "n/a",
+        "evidence": "Not more than ten features: only eight feature rows appear, from Offline editing down to Public API, with bright blue circles and a grey Ledger band."
       }
     },
     "editorial": {
@@ -189,10 +197,6 @@
         "answer": "yes",
         "evidence": "Rules between rows"
       },
-      "fm-feature-groups": {
-        "answer": "n/a",
-        "evidence": "Eight features only"
-      },
       "fm-one-focus-column": {
         "answer": "yes",
         "evidence": "Only Ledger has a beige band"
@@ -205,10 +209,6 @@
         "answer": "yes",
         "evidence": "Plain terms"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on cream"
@@ -216,10 +216,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "Symbols need a key"
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacks"
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -240,6 +236,18 @@
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Rust marks and dark text on cream"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Terracotta circle matrix with feature names in the first column; no bars to align labels to."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The key above the grid is a symbol legend for circles, not for stacked segments."
+      },
+      "fm-feature-groups": {
+        "answer": "n/a",
+        "evidence": "Terracotta circle grid with only eight features listed, under ten."
       }
     },
     "midnight": {
@@ -267,10 +275,6 @@
         "answer": "yes",
         "evidence": "Hairlines between rows"
       },
-      "fm-feature-groups": {
-        "answer": "n/a",
-        "evidence": "Eight features only"
-      },
       "fm-one-focus-column": {
         "answer": "yes",
         "evidence": "Ledger column alone has a lighter navy band"
@@ -283,10 +287,6 @@
         "answer": "yes",
         "evidence": "Plain terms"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White text on near-black navy"
@@ -294,10 +294,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "Symbols need a key"
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacks"
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -318,6 +314,18 @@
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Light blue marks on dark navy"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Rows are text labels with light-blue circles; no horizontal bars are drawn."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "Dark grid with a symbol key (filled, half, empty, dash) and no stacked segments."
+      },
+      "fm-feature-groups": {
+        "answer": "n/a",
+        "evidence": "Not more than ten features: the matrix has eight rows from Offline editing to Public API across five product columns, with the Ledger column highlighted."
       }
     },
     "neutral": {
@@ -345,10 +353,6 @@
         "answer": "yes",
         "evidence": "Rules between rows"
       },
-      "fm-feature-groups": {
-        "answer": "n/a",
-        "evidence": "Eight features only"
-      },
       "fm-one-focus-column": {
         "answer": "yes",
         "evidence": "Only Ledger shaded"
@@ -361,10 +365,6 @@
         "answer": "yes",
         "evidence": "Plain terms"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black on white"
@@ -372,10 +372,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "Symbols need a key"
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacks"
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -396,6 +392,18 @@
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Blue marks on white or pale grey"
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The Has/Partly/Lacks/Not known key describes circle symbols in a matrix; there is no stack."
+      },
+      "fm-feature-groups": {
+        "answer": "n/a",
+        "evidence": "The plain blue matrix lists eight features (Offline editing through Public API) against five products, so the more-than-ten condition is absent."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Feature names left of blue circles in a table; no horizontal bars."
       }
     },
     "technical": {
@@ -423,10 +431,6 @@
         "answer": "yes",
         "evidence": "Rules between rows"
       },
-      "fm-feature-groups": {
-        "answer": "n/a",
-        "evidence": "Eight features only"
-      },
       "fm-one-focus-column": {
         "answer": "yes",
         "evidence": "Only Ledger shaded"
@@ -439,10 +443,6 @@
         "answer": "yes",
         "evidence": "Plain terms"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black on near-white"
@@ -450,10 +450,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "Symbols need a key"
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacks"
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -474,59 +470,19 @@
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Dark blue marks on near-white"
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The Has/Partly/Lacks/Not known key explains circle marks in a grid; no stacked bar exists."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Navy circle matrix with feature names in a left column; no bars are drawn."
+      },
+      "fm-feature-groups": {
+        "answer": "n/a",
+        "evidence": "Not more than ten features: eight rows from Offline editing to Public API are listed against Ledger, Atlas, Beacon, Corvus and Meridian in navy circles."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:189b8523c938de4ab1522339114dc1978a48a74af351a35a0dc57ab2b81a6a96",
-    "consulting": "sha256:20bddccbd909d60e8e8efd4ead5bbd4088b0cdc40bf1595d34ec60bc747450af",
-    "editorial": "sha256:65eead932ae417cdc928155da2d27346f9038291d2bcdeee6bc86db94432b2c8",
-    "midnight": "sha256:7da80414eac48674faad504dc8bcae3c0f131e9d4d297e25c6cd8504bbc65245",
-    "neutral": "sha256:1f28e3b0ae2b7825f62d4ab0cb5968e97d15b32490558e85fccb82c42ac3c4c1",
-    "technical": "sha256:7cef1ef87f545ae947444b097a46734a2d68c48552a853be07941f058df08d6d"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:189b8523c938de4ab1522339114dc1978a48a74af351a35a0dc57ab2b81a6a96",
-      "freshHash": "sha256:189b8523c938de4ab1522339114dc1978a48a74af351a35a0dc57ab2b81a6a96",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:20bddccbd909d60e8e8efd4ead5bbd4088b0cdc40bf1595d34ec60bc747450af",
-      "freshHash": "sha256:20bddccbd909d60e8e8efd4ead5bbd4088b0cdc40bf1595d34ec60bc747450af",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:65eead932ae417cdc928155da2d27346f9038291d2bcdeee6bc86db94432b2c8",
-      "freshHash": "sha256:65eead932ae417cdc928155da2d27346f9038291d2bcdeee6bc86db94432b2c8",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:180d0d074e37416b61ffd2fedab5da8a8a963ce1d50fd2b13b21cdb78333ac53",
-      "freshHash": "sha256:7da80414eac48674faad504dc8bcae3c0f131e9d4d297e25c6cd8504bbc65245",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 6
-    },
-    "neutral": {
-      "judgedHash": "sha256:1f28e3b0ae2b7825f62d4ab0cb5968e97d15b32490558e85fccb82c42ac3c4c1",
-      "freshHash": "sha256:1f28e3b0ae2b7825f62d4ab0cb5968e97d15b32490558e85fccb82c42ac3c4c1",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:7cef1ef87f545ae947444b097a46734a2d68c48552a853be07941f058df08d6d",
-      "freshHash": "sha256:7cef1ef87f545ae947444b097a46734a2d68c48552a853be07941f058df08d6d",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -812,6 +768,212 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:f22f5a8b2e6be707b9878d54d6f795c88a670739de9e678aa205737195ff0b5a",
+      "checklist": "sha256:77450be4ca64bfdaa00f91831ed927f840e976abe2423d6bf2302831ab720a46",
+      "images": {
+        "clinical": "sha256:189b8523c938de4ab1522339114dc1978a48a74af351a35a0dc57ab2b81a6a96",
+        "consulting": "sha256:20bddccbd909d60e8e8efd4ead5bbd4088b0cdc40bf1595d34ec60bc747450af",
+        "editorial": "sha256:65eead932ae417cdc928155da2d27346f9038291d2bcdeee6bc86db94432b2c8",
+        "midnight": "sha256:7da80414eac48674faad504dc8bcae3c0f131e9d4d297e25c6cd8504bbc65245",
+        "neutral": "sha256:1f28e3b0ae2b7825f62d4ab0cb5968e97d15b32490558e85fccb82c42ac3c4c1",
+        "technical": "sha256:7cef1ef87f545ae947444b097a46734a2d68c48552a853be07941f058df08d6d"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "fm-feature-groups": {
+            "answer": "n/a",
+            "evidence": "Only eight features, under the ten threshold"
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacks"
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          }
+        },
+        "neutral": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacks"
+          }
+        },
+        "technical": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacks"
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:f22f5a8b2e6be707b9878d54d6f795c88a670739de9e678aa205737195ff0b5a",
+      "checklist": "sha256:77450be4ca64bfdaa00f91831ed927f840e976abe2423d6bf2302831ab720a46",
+      "images": {
+        "clinical": "sha256:189b8523c938de4ab1522339114dc1978a48a74af351a35a0dc57ab2b81a6a96",
+        "consulting": "sha256:20bddccbd909d60e8e8efd4ead5bbd4088b0cdc40bf1595d34ec60bc747450af",
+        "editorial": "sha256:65eead932ae417cdc928155da2d27346f9038291d2bcdeee6bc86db94432b2c8",
+        "midnight": "sha256:7da80414eac48674faad504dc8bcae3c0f131e9d4d297e25c6cd8504bbc65245",
+        "neutral": "sha256:1f28e3b0ae2b7825f62d4ab0cb5968e97d15b32490558e85fccb82c42ac3c4c1",
+        "technical": "sha256:7cef1ef87f545ae947444b097a46734a2d68c48552a853be07941f058df08d6d"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacks"
+          }
+        },
+        "editorial": {
+          "fm-feature-groups": {
+            "answer": "n/a",
+            "evidence": "Eight features only"
+          }
+        },
+        "midnight": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacks"
+          }
+        },
+        "neutral": {
+          "fm-feature-groups": {
+            "answer": "n/a",
+            "evidence": "Eight features only"
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:f22f5a8b2e6be707b9878d54d6f795c88a670739de9e678aa205737195ff0b5a",
+      "checklist": "sha256:77450be4ca64bfdaa00f91831ed927f840e976abe2423d6bf2302831ab720a46",
+      "images": {
+        "clinical": "sha256:189b8523c938de4ab1522339114dc1978a48a74af351a35a0dc57ab2b81a6a96",
+        "consulting": "sha256:20bddccbd909d60e8e8efd4ead5bbd4088b0cdc40bf1595d34ec60bc747450af",
+        "editorial": "sha256:65eead932ae417cdc928155da2d27346f9038291d2bcdeee6bc86db94432b2c8",
+        "midnight": "sha256:7da80414eac48674faad504dc8bcae3c0f131e9d4d297e25c6cd8504bbc65245",
+        "neutral": "sha256:1f28e3b0ae2b7825f62d4ab0cb5968e97d15b32490558e85fccb82c42ac3c4c1",
+        "technical": "sha256:7cef1ef87f545ae947444b097a46734a2d68c48552a853be07941f058df08d6d"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "fm-feature-groups": {
+            "answer": "n/a",
+            "evidence": "Eight features only"
+          }
+        },
+        "midnight": {
+          "fm-feature-groups": {
+            "answer": "n/a",
+            "evidence": "Eight features only"
+          }
+        },
+        "technical": {
+          "fm-feature-groups": {
+            "answer": "n/a",
+            "evidence": "Eight features only"
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:f22f5a8b2e6be707b9878d54d6f795c88a670739de9e678aa205737195ff0b5a",
+      "checklist": "sha256:77450be4ca64bfdaa00f91831ed927f840e976abe2423d6bf2302831ab720a46",
+      "images": {
+        "clinical": "sha256:189b8523c938de4ab1522339114dc1978a48a74af351a35a0dc57ab2b81a6a96",
+        "consulting": "sha256:20bddccbd909d60e8e8efd4ead5bbd4088b0cdc40bf1595d34ec60bc747450af",
+        "editorial": "sha256:65eead932ae417cdc928155da2d27346f9038291d2bcdeee6bc86db94432b2c8",
+        "midnight": "sha256:7da80414eac48674faad504dc8bcae3c0f131e9d4d297e25c6cd8504bbc65245",
+        "neutral": "sha256:1f28e3b0ae2b7825f62d4ab0cb5968e97d15b32490558e85fccb82c42ac3c4c1",
+        "technical": "sha256:7cef1ef87f545ae947444b097a46734a2d68c48552a853be07941f058df08d6d"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacks"
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:189b8523c938de4ab1522339114dc1978a48a74af351a35a0dc57ab2b81a6a96",
+      "freshHash": "sha256:189b8523c938de4ab1522339114dc1978a48a74af351a35a0dc57ab2b81a6a96",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:20bddccbd909d60e8e8efd4ead5bbd4088b0cdc40bf1595d34ec60bc747450af",
+      "freshHash": "sha256:20bddccbd909d60e8e8efd4ead5bbd4088b0cdc40bf1595d34ec60bc747450af",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:65eead932ae417cdc928155da2d27346f9038291d2bcdeee6bc86db94432b2c8",
+      "freshHash": "sha256:65eead932ae417cdc928155da2d27346f9038291d2bcdeee6bc86db94432b2c8",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:180d0d074e37416b61ffd2fedab5da8a8a963ce1d50fd2b13b21cdb78333ac53",
+      "freshHash": "sha256:7da80414eac48674faad504dc8bcae3c0f131e9d4d297e25c6cd8504bbc65245",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    },
+    "neutral": {
+      "judgedHash": "sha256:1f28e3b0ae2b7825f62d4ab0cb5968e97d15b32490558e85fccb82c42ac3c4c1",
+      "freshHash": "sha256:1f28e3b0ae2b7825f62d4ab0cb5968e97d15b32490558e85fccb82c42ac3c4c1",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:7cef1ef87f545ae947444b097a46734a2d68c48552a853be07941f058df08d6d",
+      "freshHash": "sha256:7cef1ef87f545ae947444b097a46734a2d68c48552a853be07941f058df08d6d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

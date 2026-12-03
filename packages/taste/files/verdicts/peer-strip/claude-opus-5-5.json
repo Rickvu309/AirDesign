@@ -1,0 +1,35 @@
+{
+  "block": "peer-strip",
+  "definition": "sha256:9a27f027f9c5f57ea84e0b9c223904a05e1e0296037b5351bfc94f0bc3f020ee",
+  "checklist": "sha256:608b873249582482279c0a68b39c99df94c619def0c6fd546d28b9c2a7be19dd",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "consulting": "sha256:37cf7761702a0f4dc766729cf7ff30ac39dba849230d1b04765be269bdefb56d",
+    "midnight": "sha256:c1bd4f0883d1265e5de915366a9b1c41fa9d438b4af3b3f31004e7b59877b53d",
+    "editorial": "sha256:c438a04cba7e5eaf6ae0f7ade42853174a6c43503b072f3e81cdbddaf56a992c"
+  },
+  "answers": {
+    "consulting": {
+      "peer-strip-04": {
+        "answer": "n/a",
+        "evidence": "No tied values: the four hubs have distinct values, West 81, South 87, East 90 and North 96 (large blue dot), with a 'Service target · 92' tick between East and North."
+      }
+    },
+    "editorial": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a single dot strip on cream with small grey peer dots and a rust North hub · 96 dot. Labels are staggered above and below the line, not set beside bars."
+      }
+    },
+    "midnight": {
+      "peer-strip-04": {
+        "answer": "n/a",
+        "evidence": "No tied values: grey dots for West 81, South 87 and East 90 and a periwinkle North 96 dot sit at separate points on the dark track. Labels alternate above and below."
+      }
+    }
+  }
+}

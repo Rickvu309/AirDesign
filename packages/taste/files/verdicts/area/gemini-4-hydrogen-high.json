@@ -1,0 +1,68 @@
+{
+  "block": "area",
+  "definition": "sha256:4ea471f3c4769f53b83381093d8c42a7bd29943bbf4ed73883479b1900d01194",
+  "checklist": "sha256:81feb858b1e85f9e029df7ca998812f1b226cd62d727ac34ee8005bce557c08a",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:814d50812166cb390d71366dc4a4f9d1561bfed58441e978540e842b5aa62911",
+    "consulting": "sha256:a8c7384593f082e48f9fde8dcc47fd6c3deb87a48dd13b24db92841489d46dbf",
+    "editorial": "sha256:fa2d327c8a9b873d7320647c985170e35c53e2d1695422324f7a464fe27a07d4",
+    "midnight": "sha256:b872acece2501babe4a0fd547c649f0debe21145f98fbb213e3124112bdfeb94",
+    "neutral": "sha256:b40e7ee824d4d73a66673da86098f97d6a331b551a43ff0bb3f2d02613004265",
+    "technical": "sha256:7b514d93866e866b7ad06f397e69f30037dcdd70d9f798265dd854f92f113c9c"
+  },
+  "answers": {
+    "clinical": {
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "On the white clinical canvas, the stacked area series names Phone, Stores, and Online sit unclipped to the right of the blue-and-gray layers alongside horizontal years 2016–2025."
+      }
+    },
+    "consulting": {
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The consulting slide places short direct labels Phone, Stores, and Online beside the electric-blue and cool-gray area bands with crisp single-line year labels 2016–2025."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: this consulting stacked-area chart plots Phone, Stores, and Online from 2016 to 2025 with series names stacked along the right edge."
+      }
+    },
+    "editorial": {
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Against the warm cream editorial background, short series names Phone, Stores, and Online align cleanly beside the terracotta and taupe stacked areas above 2016–2025."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: the cream editorial stacked-area chart labels Phone, Stores, and Online vertically to the right of the 2025 area edge."
+      }
+    },
+    "midnight": {
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "On the dark navy midnight background, bright white labels Phone, Stores, and Online sit cleanly outside the periwinkle and slate-gray stacked areas without truncation."
+      }
+    },
+    "neutral": {
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The neutral white chart renders concise labels Phone, Stores, and Online to the right of the cobalt-blue and neutral-gray area fills with full 2016–2025 x-axis labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: the neutral stacked-area chart places direct labels next to the right boundary of the stacked cobalt and grey regions."
+      }
+    },
+    "technical": {
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "On the cool off-white technical canvas, Phone, Stores, and Online sit unshortened and readable beside the deep-navy and slate stacked areas above 2016–2025."
+      }
+    }
+  }
+}

@@ -65,10 +65,6 @@
         "answer": "n/a",
         "evidence": "The longest displayed region name, South East, is just two short words."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The dark region names and blue-grey ticks are on white."
@@ -151,14 +147,6 @@
         "answer": "yes",
         "evidence": "The region names, years and percentages are all level."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The region names are short."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars are present."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark blue region names and grey ticks contrast against white."
@@ -240,10 +228,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "Regional titles, dates and shares read horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The regional titles are all compact."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -331,10 +315,6 @@
         "answer": "yes",
         "evidence": "The names and both kinds of values are set horizontally."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The chart uses short region names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "Each panel is a line chart."
@@ -421,14 +401,6 @@
         "answer": "yes",
         "evidence": "All labels read left to right on level baselines."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All six regional names are compact."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The data marks are lines."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Region labels and axis ticks are dark on white."
@@ -514,10 +486,6 @@
       "label-long-category": {
         "answer": "n/a",
         "evidence": "All panel category names are brief."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -860,6 +828,136 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:1c2afe503f490d5643f0d857ecf443189b6d2ca01cb28165627e5572a0422eb2",
+      "checklist": "sha256:1dc10a14192989a55411e3e8aaab34bec2524439d084fc427e39931e3379c26b",
+      "images": {
+        "clinical": "sha256:538487cb715e915cb9e0ada083c9e716366be1ae159b1f5ba88fff4d8ca8eaa5",
+        "consulting": "sha256:7dae7f4de928646867cc796ed0c97fa7c3c31312a3633cdc25740efbac2fa4a3",
+        "editorial": "sha256:1c735c4f4ef9ba3b15e03143574b565a13c88bcccbffcb6eff68c5f87d15029d",
+        "midnight": "sha256:939aec48d0402fe6216ed6533d6b7e18903d601c7bd04fccb2eaf24ff81434d7",
+        "neutral": "sha256:fa572bd8ee72a67b268313350c2c857b86107cfe56fed8eca9068413f8a0894d",
+        "technical": "sha256:62eb8d1bcf6aa029f8b881524b6ab348996c3afa4d1274dba0ee0e634e57e447"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The region names are short."
+          }
+        },
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The regional titles are all compact."
+          }
+        },
+        "midnight": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The chart uses short region names."
+          }
+        },
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All six regional names are compact."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:1c2afe503f490d5643f0d857ecf443189b6d2ca01cb28165627e5572a0422eb2",
+      "checklist": "sha256:1dc10a14192989a55411e3e8aaab34bec2524439d084fc427e39931e3379c26b",
+      "images": {
+        "clinical": "sha256:538487cb715e915cb9e0ada083c9e716366be1ae159b1f5ba88fff4d8ca8eaa5",
+        "consulting": "sha256:7dae7f4de928646867cc796ed0c97fa7c3c31312a3633cdc25740efbac2fa4a3",
+        "editorial": "sha256:1c735c4f4ef9ba3b15e03143574b565a13c88bcccbffcb6eff68c5f87d15029d",
+        "midnight": "sha256:939aec48d0402fe6216ed6533d6b7e18903d601c7bd04fccb2eaf24ff81434d7",
+        "neutral": "sha256:fa572bd8ee72a67b268313350c2c857b86107cfe56fed8eca9068413f8a0894d",
+        "technical": "sha256:62eb8d1bcf6aa029f8b881524b6ab348996c3afa4d1274dba0ee0e634e57e447"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars are present."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The data marks are lines."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

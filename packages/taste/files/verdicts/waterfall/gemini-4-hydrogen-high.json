@@ -1,0 +1,272 @@
+{
+  "block": "waterfall",
+  "definition": "sha256:0df3805ce69beeb9cdc5285236e744c468e124bd85715500ccc5a52a7054facb",
+  "checklist": "sha256:fc0b4520f0bfd8f16b8a0a8c081d5d17b022bef9724c7bc2e0f457997bffc0f0",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:0910c2c4263776402b31093eddf1eec62183f38f888d1aed40cd37b58e7a0503",
+    "consulting": "sha256:571814d4b64d4203036b1898dc52f65c90bbb6aa491945d917255eaf733ae282",
+    "editorial": "sha256:c60b214fb5d36c587bcd41379aab9ff50b1e4cbd8a60b9415d3c17fcd000bdde",
+    "midnight": "sha256:03741351b7c1d7f03ab528321ab2521294c468041d30c3ffe68250494dc10ba4",
+    "neutral": "sha256:d7ed17089060335d31178ecbc3a83baebd97470442cfe200848b4cd7be12ad1f",
+    "technical": "sha256:01e0f0e37a8e57a135d5696fd0a25d24b5b1415e212629b5387afed5919ae632"
+  },
+  "answers": {
+    "clinical": {
+      "wf-direction": {
+        "answer": "yes",
+        "evidence": "Even without colour, increases step upward with explicit '+' signs (+12 to +87) and decreases step downward with '−' signs (−26, −16, −98), joined by horizontal connector lines."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The base (405), total (508), and all six positive step bars place labels above their top edges, while negative bars (−26, −16, −98) place labels below their bottom edges."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "Every monthly change bar places its signed value outside the bar in the direction of change (above upward green bars, below downward red bars)."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All three monthly decreases (−26, −16, −98) consistently use a leading minus sign."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Only with numbers longer than three digits: all bar value labels are scaled to thousands and use 2–3 digits (11 to 508)."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The subtitle specifies reporting scope ('International airline'), measure with unit ('passengers ... thousands'), and period ('December 1959 to September 1960')."
+      },
+      "wf-variance-colour": {
+        "answer": "yes",
+        "evidence": "Monthly increases (+12 to +87) are dark green, decreases (−26, −16, −98) are red, and the Dec 1959 base and Sep 1960 total bars are neutral charcoal grey."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Only with outside labels on horizontal bars: the clinical waterfall steps vertically across Dec 1959 to Sep 1960 with no horizontal bars."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Only with a line chart: the clinical waterfall uses vertical columns and steps, not a line chart."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Only with a very long category name: x-axis labels are brief (Dec 1959, Jan–Sep, Sep 1960)."
+      }
+    },
+    "consulting": {
+      "wf-direction": {
+        "answer": "yes",
+        "evidence": "Step direction, thin connector lines, and explicit '+'/'−' signs (+12, −26, +28, +42, +11, +63, +87, −16, −98) distinguish gains from drops without relying on colour."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Anchor bars (405, 508) and positive steps (+12 to +87) carry labels above their tops; negative steps (−26, −16, −98) carry labels below their bottoms."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "Each monthly step places its signed change value outside the bar in the direction of movement (above increases, below decreases)."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "The negative changes in Feb (−26), Aug (−16), and Sep (−98) all use a leading minus sign."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Only with numbers longer than three digits: every bar label on the chart is 2 or 3 digits (11 to 508, in thousands)."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies scope ('International airline'), measure and unit ('passengers ... thousands'), and period ('December 1959 to September 1960')."
+      },
+      "wf-variance-colour": {
+        "answer": "yes",
+        "evidence": "Increases are forest green, decreases are crimson red, and the Dec 1959 base (405) and Sep 1960 total (508) are neutral dark grey."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Only with outside labels on horizontal bars: the consulting waterfall renders vertical base, total, and step columns rather than horizontal bars."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Only with a line chart: the consulting waterfall contains vertical bridge columns with thin connectors, no line series."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Only with a very long category name: month ticks Jan–Sep and endpoints Dec 1959 / Sep 1960 are short."
+      }
+    },
+    "editorial": {
+      "wf-direction": {
+        "answer": "yes",
+        "evidence": "On the cream canvas, upward vs downward steps, horizontal connector lines, and explicit '+' and '−' prefixes make every increase and decrease readable without colour."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "All positive bars and totals (405, +12 to +87, 508) have labels above their top edges, and all negative bars (−26, −16, −98) have labels below their bottom edges."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "Each bridge bar prints its signed delta outside the bar end in the direction of the step."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All negative steps (−26, −16, −98) consistently format with a leading minus sign."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Only with numbers longer than three digits: all bar value labels on the editorial waterfall use two or three digits (max 508)."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The subtitle states scope ('International airline'), measure with unit ('passengers ... thousands'), and timeframe ('December 1959 to September 1960')."
+      },
+      "wf-variance-colour": {
+        "answer": "yes",
+        "evidence": "Positive steps are olive green, negative steps are crimson, and the Dec 1959 base and Sep 1960 total bars are neutral taupe-grey."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Only with outside labels on horizontal bars: on cream, the waterfall bars stand vertically rather than horizontally."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Only with a line chart: the editorial waterfall displays vertical olive, crimson, and taupe columns with no line."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Only with a very long category name: all eleven x-axis period labels on the cream waterfall are compact."
+      }
+    },
+    "midnight": {
+      "wf-direction": {
+        "answer": "yes",
+        "evidence": "On dark navy, upward and downward step positions, connector lines, and '+'/'−' prefixes clearly separate increases from decreases independent of colour."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "White labels sit above the top edge for 405, 508, and all positive steps (+12 to +87), and below the bottom edge for −26, −16, and −98."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "Every monthly change bar places its signed label outside the mark in the direction of the change."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All three negative bars (−26, −16, −98) consistently use a leading minus sign."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Only with numbers longer than three digits: all bar labels (11 to 508, thousands) are 2–3 digits."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The subtitle specifies 'International airline passengers, December 1959 to September 1960, thousands', giving scope, measure with unit, and period."
+      },
+      "wf-variance-colour": {
+        "answer": "yes",
+        "evidence": "Gains are mint green, drops are coral red, and the Dec 1959 and Sep 1960 anchor columns are neutral light grey."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Only with outside labels on horizontal bars: on dark navy, the waterfall bars are vertical columns with white labels above/below."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Only with a line chart: the midnight waterfall plots vertical step bars without a line series."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Only with a very long category name: Dec 1959, Jan–Sep, and Sep 1960 sit cleanly below the midnight waterfall."
+      }
+    },
+    "neutral": {
+      "wf-direction": {
+        "answer": "yes",
+        "evidence": "Step direction, linking lines, and explicit '+' and '−' signs (+12 to +87; −26, −16, −98) distinguish increases from decreases without colour."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Positive columns and totals (405, +12 to +87, 508) place labels above their tops; negative columns (−26, −16, −98) place labels below their bottoms."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "Every change step places its signed delta outside the bar end in the direction of change."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "Negative monthly changes (−26, −16, −98) all use a leading minus sign consistently."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Only with numbers longer than three digits: all plotted values (11 to 508, thousands) have two or three digits."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies 'International airline', measure with unit ('passengers ... thousands'), and period ('December 1959 to September 1960')."
+      },
+      "wf-variance-colour": {
+        "answer": "yes",
+        "evidence": "Increases are dark green, decreases are red, and the Dec 1959 base and Sep 1960 total bars are neutral slate grey."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Only with outside labels on horizontal bars: the neutral waterfall plots vertical bars and floating steps with no horizontal bars."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Only with a line chart: the neutral exhibit is a vertical waterfall chart, not a line chart."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Only with a very long category name: all month and endpoint labels under the neutral waterfall are short."
+      }
+    },
+    "technical": {
+      "wf-direction": {
+        "answer": "yes",
+        "evidence": "On cool grey, upward/downward steps, horizontal connectors, and explicit '+'/'−' signs identify every increase and decrease without colour."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Labels for 405, 508, and all positive steps sit directly above their bar tops, while −26, −16, and −98 sit directly below their bar bottoms."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "Each monthly variance bar positions its signed value outside the bar in the direction of movement."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All negative labels (−26, −16, −98) consistently begin with a leading minus sign."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Only with numbers longer than three digits: all bar value labels on the technical waterfall are 2–3 digits (11 to 508)."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The subtitle names 'International airline', 'passengers ... thousands', and 'December 1959 to September 1960'."
+      },
+      "wf-variance-colour": {
+        "answer": "yes",
+        "evidence": "Upward steps are deep green, downward steps are red, and the Dec 1959 starting and Sep 1960 ending bars are neutral slate grey."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Only with outside labels on horizontal bars: on cool grey, the technical waterfall uses vertical columns rather than horizontal bars."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Only with a line chart: the technical waterfall contains vertical bars and steps with no line."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Only with a very long category name: Dec 1959 through Sep 1960 are concise x-axis labels."
+      }
+    }
+  }
+}

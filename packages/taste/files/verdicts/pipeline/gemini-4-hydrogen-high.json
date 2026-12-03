@@ -1,0 +1,56 @@
+{
+  "block": "pipeline",
+  "definition": "sha256:fdb5bc5ad454393f9830e9a75532467be6659f771da4e786bd4859830965ef54",
+  "checklist": "sha256:e720bcc2d8c0b5f1bc0ddf48deef1efc4421c64b6f3558ea849d60db55a0d0b9",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:cb95ea5eb600e7ba3b93dd8a4cc1f85e48e39aaa4771bc0983fa67a7109f8c73",
+    "consulting": "sha256:f4b61003577d7e14205a3d582de7d03d0995578b988a52de0cc0615dbcdd49c0",
+    "editorial": "sha256:b173c7af894885fc519d49828572a65c3b483ca05f1fcc311c1a7b578c70e24f",
+    "midnight": "sha256:6e9bb1d5743426a0f134221c037a08103436e690fc147ddc59e373fd1ecd1b93",
+    "neutral": "sha256:9270f25f90fc7a4fddedf0a95b88e82c2feeabdcd6158c7b49261781cb3ba7fb",
+    "technical": "sha256:535b075bcbf1b2330d760c2e807d9154b015db5067658ba0dbe8623cf3b1bf68"
+  },
+  "answers": {
+    "clinical": {
+      "pipeline-parallel": {
+        "answer": "yes",
+        "evidence": "On white with a sky-blue Check receipts box and pale cool-grey peers, the shared input (Claims portal -> Sort claims) splits into Routine claims and Flagged claims and clearly converges into Post decisions -> Claims ledger."
+      }
+    },
+    "consulting": {
+      "pipeline-parallel": {
+        "answer": "yes",
+        "evidence": "With a serif title and periwinkle Check receipts node, the shared Sort claims input feeds both Routine claims and Flagged claims lanes and visibly rejoins at Post decisions -> Claims ledger."
+      }
+    },
+    "editorial": {
+      "pipeline-parallel": {
+        "answer": "yes",
+        "evidence": "On the cream canvas with a dusty-terracotta Check receipts box and beige peers, the shared Claims portal -> Sort claims input branches cleanly into two lanes and merges into Post decisions -> Claims ledger."
+      }
+    },
+    "midnight": {
+      "pipeline-parallel": {
+        "answer": "yes",
+        "evidence": "On the midnight-navy canvas with a brighter blue Check receipts box, the shared input (Claims portal -> Sort claims) splits into parallel Routine and Flagged lanes that converge at Post decisions -> Claims ledger."
+      }
+    },
+    "neutral": {
+      "pipeline-parallel": {
+        "answer": "yes",
+        "evidence": "With rounded-corner styling on white and a soft-periwinkle Check receipts box, the shared Claims portal -> Sort claims input splits into two labelled branches that both route into Post decisions -> Claims ledger."
+      }
+    },
+    "technical": {
+      "pipeline-parallel": {
+        "answer": "yes",
+        "evidence": "On the icy off-white canvas with a muted steel-blue Check receipts box, the shared Sort claims input branches to Routine claims and Flagged claims and converges cleanly at Post decisions -> Claims ledger."
+      }
+    }
+  }
+}

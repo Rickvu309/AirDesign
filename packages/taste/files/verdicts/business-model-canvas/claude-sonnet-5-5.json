@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:b26835a5cbab75f07432c6118042d8c441b7d19566e2cd4efefe8c8e53e827b4",
+    "consulting": "sha256:acb8aa73ba50e898240672adea5017802dd39cde210b2fb4507e6f5e20daf8a0",
+    "editorial": "sha256:01f19c361a4c5c31d529d19b9d2716f7433cd1494459e5a0e37c197867f417de",
+    "midnight": "sha256:bfd346e290971b55af79fe6cf54f111c494e88557ab530db612523f05e0e8604",
+    "neutral": "sha256:968048ef17034f55d9160dabcd0fba53787fe2a6990faad06911de302313852f",
+    "technical": "sha256:3fc2004321f7fda44d5eda918bc77e896870430ce21a73c55935700e3d853ea2"
+  },
   "answers": {
     "clinical": {
       "business-model-canvas-structure": {
@@ -41,10 +49,6 @@
         "answer": "yes",
         "evidence": "Within each cell the items are parallel noun phrases, e.g. 'Repairs at work' / 'Less downtime', 'Wages' / 'Van leases' / 'Spare parts'."
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Items in each cell are not sequential or ranked."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "Order is immaterial and every cell uses round bullets."
@@ -53,17 +57,21 @@
         "answer": "yes",
         "evidence": "Each bullet list sits under a bold cell heading such as 'Key Partners' or 'Channels'."
       },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No bullet ends in a semicolon, comma or conjunction."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Lists use plain bullets, no icons."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark slate bullet text on pale grey-blue cells, comfortably above 4.5:1."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Bullets such as 'Parts dealers', 'Bike shops', 'Wages', 'Van leases' and 'Spare parts' end with no comma, semicolon or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Bullets in all nine cells use the same small round dot; no icons lead any list item."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered items: the nine pale grey-blue canvas boxes hold plain dot bullets such as Parts dealers and Bike shops, with a blue outline on Value Propositions only."
       }
     },
     "consulting": {
@@ -99,10 +107,6 @@
         "answer": "yes",
         "evidence": "Items are parallel noun phrases in every cell, e.g. 'Direct sales' / 'HR referrals'."
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Items are not sequential or ranked."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "Bullets are used in every cell."
@@ -115,13 +119,17 @@
         "answer": "yes",
         "evidence": "No trailing semicolons, commas or conjunctions on any bullet."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Plain bullets, no icons."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on light grey (#f0f0f0-like) cells, well above 4.5:1."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Grey canvas cells list items with plain dot bullets only ('Direct sales', 'HR referrals'); no icons."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Nothing is sequential or ranked: neutral grey boxes list Wages, Van leases and Spare parts as dot bullets, and the blue outlined Value Propositions box is emphasis rather than order."
       }
     },
     "editorial": {
@@ -157,10 +165,6 @@
         "answer": "yes",
         "evidence": "Noun-phrase items in every cell, e.g. 'Wages' / 'Van leases' / 'Spare parts'."
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Items are not sequential or ranked."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "Bullets in every cell."
@@ -169,17 +173,17 @@
         "answer": "yes",
         "evidence": "Bold cell headings introduce each list."
       },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No bullet has trailing punctuation or conjunction."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Plain bullets, no icons."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark brown-black text on beige cells, well above 4.5:1."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Beige canvas bullets such as 'Parts dealers', 'Repairs', 'Wages' and 'Annual contracts' are bare phrases with no trailing comma, semicolon or conjunction."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Items are not ordered: warm beige boxes list Annual contracts and Parts sales with round bullets, and only Value Propositions gets a rust outline."
       }
     },
     "midnight": {
@@ -231,13 +235,13 @@
         "answer": "yes",
         "evidence": "No trailing semicolons, commas or conjunctions."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Plain bullets, no icons."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Off-white text on dark navy cells (#1b2538-like), well above 4.5:1."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "On dark navy rounded boxes every list item has the same white round bullet; the blue-outlined Value Propositions box uses the same bullet too."
       }
     },
     "neutral": {
@@ -273,10 +277,6 @@
         "answer": "yes",
         "evidence": "Noun-phrase items in every cell."
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Items are not sequential or ranked."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "Bullets in every cell."
@@ -285,17 +285,21 @@
         "answer": "yes",
         "evidence": "Bold cell headings introduce each list."
       },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No bullet has trailing punctuation or conjunction."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Plain bullets, no icons."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on very light grey cells, well above 4.5:1."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Every bullet in the nine canvas cells ('Repairs', 'Inspections', 'Direct sales', 'HR referrals') is a bare phrase with no trailing punctuation or 'and'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Rounded cells list items behind simple bullets such as 'Mechanics' and 'Vans'; there are no icons on list items."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordering exists in the content: light grey rounded boxes give Office employers and Campus operators as bullets, and the blue outline marks one box, not a rank."
       }
     },
     "technical": {
@@ -347,66 +351,10 @@
         "answer": "yes",
         "evidence": "No trailing punctuation or conjunctions."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Plain bullets, no icons."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark navy text on pale blue-grey cells, above 4.5:1."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:b26835a5cbab75f07432c6118042d8c441b7d19566e2cd4efefe8c8e53e827b4",
-    "consulting": "sha256:acb8aa73ba50e898240672adea5017802dd39cde210b2fb4507e6f5e20daf8a0",
-    "editorial": "sha256:01f19c361a4c5c31d529d19b9d2716f7433cd1494459e5a0e37c197867f417de",
-    "midnight": "sha256:bfd346e290971b55af79fe6cf54f111c494e88557ab530db612523f05e0e8604",
-    "neutral": "sha256:968048ef17034f55d9160dabcd0fba53787fe2a6990faad06911de302313852f",
-    "technical": "sha256:3fc2004321f7fda44d5eda918bc77e896870430ce21a73c55935700e3d853ea2"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:b26835a5cbab75f07432c6118042d8c441b7d19566e2cd4efefe8c8e53e827b4",
-      "freshHash": "sha256:b26835a5cbab75f07432c6118042d8c441b7d19566e2cd4efefe8c8e53e827b4",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:acb8aa73ba50e898240672adea5017802dd39cde210b2fb4507e6f5e20daf8a0",
-      "freshHash": "sha256:acb8aa73ba50e898240672adea5017802dd39cde210b2fb4507e6f5e20daf8a0",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:01f19c361a4c5c31d529d19b9d2716f7433cd1494459e5a0e37c197867f417de",
-      "freshHash": "sha256:01f19c361a4c5c31d529d19b9d2716f7433cd1494459e5a0e37c197867f417de",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:bfd346e290971b55af79fe6cf54f111c494e88557ab530db612523f05e0e8604",
-      "freshHash": "sha256:bfd346e290971b55af79fe6cf54f111c494e88557ab530db612523f05e0e8604",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:968048ef17034f55d9160dabcd0fba53787fe2a6990faad06911de302313852f",
-      "freshHash": "sha256:968048ef17034f55d9160dabcd0fba53787fe2a6990faad06911de302313852f",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:3fc2004321f7fda44d5eda918bc77e896870430ce21a73c55935700e3d853ea2",
-      "freshHash": "sha256:3fc2004321f7fda44d5eda918bc77e896870430ce21a73c55935700e3d853ea2",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -620,6 +568,217 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:040670ecf2a54a446f1efd68d326e0cf653a91ffc3a6ee7efd8436fd7eddebb5",
+      "checklist": "sha256:71ff2e011fd0854ffc6a9026b79f8dc287f26b5e7b0b0a3d4f818dd9c6506eb6",
+      "images": {
+        "clinical": "sha256:b26835a5cbab75f07432c6118042d8c441b7d19566e2cd4efefe8c8e53e827b4",
+        "consulting": "sha256:acb8aa73ba50e898240672adea5017802dd39cde210b2fb4507e6f5e20daf8a0",
+        "editorial": "sha256:01f19c361a4c5c31d529d19b9d2716f7433cd1494459e5a0e37c197867f417de",
+        "midnight": "sha256:bfd346e290971b55af79fe6cf54f111c494e88557ab530db612523f05e0e8604",
+        "neutral": "sha256:968048ef17034f55d9160dabcd0fba53787fe2a6990faad06911de302313852f",
+        "technical": "sha256:3fc2004321f7fda44d5eda918bc77e896870430ce21a73c55935700e3d853ea2"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Plain bullets, no icons."
+          }
+        },
+        "technical": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Plain bullets, no icons."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:040670ecf2a54a446f1efd68d326e0cf653a91ffc3a6ee7efd8436fd7eddebb5",
+      "checklist": "sha256:71ff2e011fd0854ffc6a9026b79f8dc287f26b5e7b0b0a3d4f818dd9c6506eb6",
+      "images": {
+        "clinical": "sha256:b26835a5cbab75f07432c6118042d8c441b7d19566e2cd4efefe8c8e53e827b4",
+        "consulting": "sha256:acb8aa73ba50e898240672adea5017802dd39cde210b2fb4507e6f5e20daf8a0",
+        "editorial": "sha256:01f19c361a4c5c31d529d19b9d2716f7433cd1494459e5a0e37c197867f417de",
+        "midnight": "sha256:bfd346e290971b55af79fe6cf54f111c494e88557ab530db612523f05e0e8604",
+        "neutral": "sha256:968048ef17034f55d9160dabcd0fba53787fe2a6990faad06911de302313852f",
+        "technical": "sha256:3fc2004321f7fda44d5eda918bc77e896870430ce21a73c55935700e3d853ea2"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "midnight": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Plain bullets, no icons."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:040670ecf2a54a446f1efd68d326e0cf653a91ffc3a6ee7efd8436fd7eddebb5",
+      "checklist": "sha256:71ff2e011fd0854ffc6a9026b79f8dc287f26b5e7b0b0a3d4f818dd9c6506eb6",
+      "images": {
+        "clinical": "sha256:b26835a5cbab75f07432c6118042d8c441b7d19566e2cd4efefe8c8e53e827b4",
+        "consulting": "sha256:acb8aa73ba50e898240672adea5017802dd39cde210b2fb4507e6f5e20daf8a0",
+        "editorial": "sha256:01f19c361a4c5c31d529d19b9d2716f7433cd1494459e5a0e37c197867f417de",
+        "midnight": "sha256:bfd346e290971b55af79fe6cf54f111c494e88557ab530db612523f05e0e8604",
+        "neutral": "sha256:968048ef17034f55d9160dabcd0fba53787fe2a6990faad06911de302313852f",
+        "technical": "sha256:3fc2004321f7fda44d5eda918bc77e896870430ce21a73c55935700e3d853ea2"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No bullet ends in a semicolon, comma or conjunction."
+          }
+        },
+        "neutral": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No bullet has trailing punctuation or conjunction."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:040670ecf2a54a446f1efd68d326e0cf653a91ffc3a6ee7efd8436fd7eddebb5",
+      "checklist": "sha256:71ff2e011fd0854ffc6a9026b79f8dc287f26b5e7b0b0a3d4f818dd9c6506eb6",
+      "images": {
+        "clinical": "sha256:b26835a5cbab75f07432c6118042d8c441b7d19566e2cd4efefe8c8e53e827b4",
+        "consulting": "sha256:acb8aa73ba50e898240672adea5017802dd39cde210b2fb4507e6f5e20daf8a0",
+        "editorial": "sha256:01f19c361a4c5c31d529d19b9d2716f7433cd1494459e5a0e37c197867f417de",
+        "midnight": "sha256:bfd346e290971b55af79fe6cf54f111c494e88557ab530db612523f05e0e8604",
+        "neutral": "sha256:968048ef17034f55d9160dabcd0fba53787fe2a6990faad06911de302313852f",
+        "technical": "sha256:3fc2004321f7fda44d5eda918bc77e896870430ce21a73c55935700e3d853ea2"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Lists use plain bullets, no icons."
+          }
+        },
+        "consulting": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Plain bullets, no icons."
+          }
+        },
+        "editorial": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No bullet has trailing punctuation or conjunction."
+          }
+        },
+        "neutral": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Plain bullets, no icons."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:040670ecf2a54a446f1efd68d326e0cf653a91ffc3a6ee7efd8436fd7eddebb5",
+      "checklist": "sha256:71ff2e011fd0854ffc6a9026b79f8dc287f26b5e7b0b0a3d4f818dd9c6506eb6",
+      "images": {
+        "clinical": "sha256:b26835a5cbab75f07432c6118042d8c441b7d19566e2cd4efefe8c8e53e827b4",
+        "consulting": "sha256:acb8aa73ba50e898240672adea5017802dd39cde210b2fb4507e6f5e20daf8a0",
+        "editorial": "sha256:01f19c361a4c5c31d529d19b9d2716f7433cd1494459e5a0e37c197867f417de",
+        "midnight": "sha256:bfd346e290971b55af79fe6cf54f111c494e88557ab530db612523f05e0e8604",
+        "neutral": "sha256:968048ef17034f55d9160dabcd0fba53787fe2a6990faad06911de302313852f",
+        "technical": "sha256:3fc2004321f7fda44d5eda918bc77e896870430ce21a73c55935700e3d853ea2"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Items in each cell are not sequential or ranked."
+          }
+        },
+        "consulting": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Items are not sequential or ranked."
+          }
+        },
+        "editorial": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Items are not sequential or ranked."
+          }
+        },
+        "neutral": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Items are not sequential or ranked."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:b26835a5cbab75f07432c6118042d8c441b7d19566e2cd4efefe8c8e53e827b4",
+      "freshHash": "sha256:b26835a5cbab75f07432c6118042d8c441b7d19566e2cd4efefe8c8e53e827b4",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:acb8aa73ba50e898240672adea5017802dd39cde210b2fb4507e6f5e20daf8a0",
+      "freshHash": "sha256:acb8aa73ba50e898240672adea5017802dd39cde210b2fb4507e6f5e20daf8a0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:01f19c361a4c5c31d529d19b9d2716f7433cd1494459e5a0e37c197867f417de",
+      "freshHash": "sha256:01f19c361a4c5c31d529d19b9d2716f7433cd1494459e5a0e37c197867f417de",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:bfd346e290971b55af79fe6cf54f111c494e88557ab530db612523f05e0e8604",
+      "freshHash": "sha256:bfd346e290971b55af79fe6cf54f111c494e88557ab530db612523f05e0e8604",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:968048ef17034f55d9160dabcd0fba53787fe2a6990faad06911de302313852f",
+      "freshHash": "sha256:968048ef17034f55d9160dabcd0fba53787fe2a6990faad06911de302313852f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:3fc2004321f7fda44d5eda918bc77e896870430ce21a73c55935700e3d853ea2",
+      "freshHash": "sha256:3fc2004321f7fda44d5eda918bc77e896870430ce21a73c55935700e3d853ea2",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

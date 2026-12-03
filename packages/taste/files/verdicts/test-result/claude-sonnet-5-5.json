@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:e0d324cf72f6a29e72276f711c65d39910ee2a0ae570698bc8c323329e1b6d47",
+    "consulting": "sha256:59bf423ae413018975209a86178f8896bad893f574b8af1942c5c95f7c8ed9b5",
+    "editorial": "sha256:15e433cd12e8d879400b02ad23aba2bebe4040aae24bebd7a5cc33ff06ca3c6a",
+    "midnight": "sha256:57d3317dc05cb87978e10c5a0dfe2106022c0ecd90883c97b3c010425a0b8138",
+    "neutral": "sha256:8a170ab2a13febcd7a49a677209a41ba79f076656b6799cf154495f429604044",
+    "technical": "sha256:e24f07835cbed9024e94f26bfc56fa33195fd35b89c72daf5b216cababa7cdda"
+  },
   "answers": {
     "clinical": {
       "test-result-01": {
@@ -16,10 +24,6 @@
       "test-result-02": {
         "answer": "yes",
         "evidence": "Subtitle gives '4–17 May 2026' and the note 'Ended at the planned sample size' says it did not stop early."
-      },
-      "test-result-03": {
-        "answer": "yes",
-        "evidence": "No invalid-test flag appears, so naming a lifted result is not contradicted."
       },
       "test-result-04": {
         "answer": "yes",
@@ -37,10 +41,6 @@
         "answer": "yes",
         "evidence": "Uses 'completion', 'Control', 'Treatment', consistent with headline and subtitle."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars, only an interval whisker."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate and black labels on white or pale grey are legible; small grey labels are about 6:1."
@@ -52,6 +52,14 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Large dark numbers on pale grey cards and dark green delta on white."
+      },
+      "test-result-03": {
+        "answer": "n/a",
+        "evidence": "The slide reports 61.2% vs 63.8% with a +2.6 point interval and the note 'Ended at the planned sample size'; no invalid-test or sample ratio mismatch flag appears."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Two stat cards plus a one-line confidence-interval whisker with a dot; no category labels beside horizontal bars."
       }
     },
     "consulting": {
@@ -62,10 +70,6 @@
       "test-result-02": {
         "answer": "yes",
         "evidence": "'4–17 May 2026' in the subtitle and 'Ended at the planned sample size' below the interval."
-      },
-      "test-result-03": {
-        "answer": "yes",
-        "evidence": "No invalid-test flag on the slide."
       },
       "test-result-04": {
         "answer": "yes",
@@ -83,10 +87,6 @@
         "answer": "yes",
         "evidence": "Plain terms completion, control and treatment repeat across headline, subtitle and cards."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Mid-grey labels on white or light grey are around 5:1, dark labels higher."
@@ -98,6 +98,14 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Large dark serif numbers on light grey, dark green delta on white."
+      },
+      "test-result-03": {
+        "answer": "n/a",
+        "evidence": "Serif figures 61.2% and 63.8% with a +1.2 to +4.0 interval; the footer says it ended at the planned sample size, with no invalidity flag."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The only line graphic is a single interval whisker; there are no horizontal bars with labels."
       }
     },
     "editorial": {
@@ -108,10 +116,6 @@
       "test-result-02": {
         "answer": "yes",
         "evidence": "Subtitle '4–17 May 2026' plus 'Ended at the planned sample size' at the bottom."
-      },
-      "test-result-03": {
-        "answer": "yes",
-        "evidence": "No invalid-test flag shown."
       },
       "test-result-04": {
         "answer": "yes",
@@ -129,10 +133,6 @@
         "answer": "yes",
         "evidence": "Control, Treatment, completion reused consistently."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Brown-grey labels on beige are about 4.5:1 or bold and large; dark labels higher."
@@ -144,6 +144,14 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Dark serif values on beige and dark green delta on cream are clear."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Beige cards and a single terracotta-dot interval whisker; no horizontal bars with side labels."
+      },
+      "test-result-03": {
+        "answer": "n/a",
+        "evidence": "Beige cards show 61.2% and 63.8% with a +1.2 to +4.0 interval and 'Ended at the planned sample size'; no invalid-test or sample ratio flag appears."
       }
     },
     "midnight": {
@@ -154,10 +162,6 @@
       "test-result-02": {
         "answer": "yes",
         "evidence": "'4–17 May 2026' in the subtitle and 'Ended at the planned sample size' below."
-      },
-      "test-result-03": {
-        "answer": "yes",
-        "evidence": "No invalid-test flag on the slide."
       },
       "test-result-04": {
         "answer": "yes",
@@ -175,10 +179,6 @@
         "answer": "yes",
         "evidence": "Consistent plain terms control, treatment and completion."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light grey-blue and white text on dark navy cards and background."
@@ -190,6 +190,14 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "White values and bright teal delta on dark navy."
+      },
+      "test-result-03": {
+        "answer": "n/a",
+        "evidence": "Dark slide reports a +2.6 point lift with a valid interval and a planned-sample-size note; nothing flags the test as invalid."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the dark slide shows two metric cards and one confidence-interval whisker with a blue dot, labelled by +1.2 and +4.0 above it."
       }
     },
     "neutral": {
@@ -200,10 +208,6 @@
       "test-result-02": {
         "answer": "yes",
         "evidence": "Period '4–17 May 2026' in subtitle and 'Ended at the planned sample size' at the bottom."
-      },
-      "test-result-03": {
-        "answer": "yes",
-        "evidence": "No invalid-test flag appears."
       },
       "test-result-04": {
         "answer": "yes",
@@ -221,10 +225,6 @@
         "answer": "yes",
         "evidence": "Plain terms control, treatment, completion used consistently."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey labels on white and pale card about 5:1; dark labels higher."
@@ -236,6 +236,14 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Black values on pale grey and dark green delta on white."
+      },
+      "test-result-03": {
+        "answer": "n/a",
+        "evidence": "Control and Treatment cards plus a +2.6 point interval and 'Ended at the planned sample size'; no sample ratio mismatch or invalid flag is shown."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Light-grey Control and Treatment cards plus an interval whisker with a dot; no horizontal bars."
       }
     },
     "technical": {
@@ -246,10 +254,6 @@
       "test-result-02": {
         "answer": "yes",
         "evidence": "Subtitle '4–17 May 2026' and 'Ended at the planned sample size' beneath the interval."
-      },
-      "test-result-03": {
-        "answer": "yes",
-        "evidence": "No invalid-test flag shown."
       },
       "test-result-04": {
         "answer": "yes",
@@ -267,10 +271,6 @@
         "answer": "yes",
         "evidence": "Plain terms control, treatment, completion repeat consistently."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate and dark navy text on off-white or pale blue-grey cards, about 7:1."
@@ -282,59 +282,15 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy values on pale card and dark green delta on off-white."
+      },
+      "test-result-03": {
+        "answer": "n/a",
+        "evidence": "Navy-accent slide with 61.2% and 63.8% cards and a valid interval; nothing marks the test invalid."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only an interval whisker with a dot is drawn, no horizontal bars with category labels."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:e0d324cf72f6a29e72276f711c65d39910ee2a0ae570698bc8c323329e1b6d47",
-    "consulting": "sha256:59bf423ae413018975209a86178f8896bad893f574b8af1942c5c95f7c8ed9b5",
-    "editorial": "sha256:15e433cd12e8d879400b02ad23aba2bebe4040aae24bebd7a5cc33ff06ca3c6a",
-    "midnight": "sha256:57d3317dc05cb87978e10c5a0dfe2106022c0ecd90883c97b3c010425a0b8138",
-    "neutral": "sha256:8a170ab2a13febcd7a49a677209a41ba79f076656b6799cf154495f429604044",
-    "technical": "sha256:e24f07835cbed9024e94f26bfc56fa33195fd35b89c72daf5b216cababa7cdda"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:e0d324cf72f6a29e72276f711c65d39910ee2a0ae570698bc8c323329e1b6d47",
-      "freshHash": "sha256:e0d324cf72f6a29e72276f711c65d39910ee2a0ae570698bc8c323329e1b6d47",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:59bf423ae413018975209a86178f8896bad893f574b8af1942c5c95f7c8ed9b5",
-      "freshHash": "sha256:59bf423ae413018975209a86178f8896bad893f574b8af1942c5c95f7c8ed9b5",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:15e433cd12e8d879400b02ad23aba2bebe4040aae24bebd7a5cc33ff06ca3c6a",
-      "freshHash": "sha256:15e433cd12e8d879400b02ad23aba2bebe4040aae24bebd7a5cc33ff06ca3c6a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:57d3317dc05cb87978e10c5a0dfe2106022c0ecd90883c97b3c010425a0b8138",
-      "freshHash": "sha256:57d3317dc05cb87978e10c5a0dfe2106022c0ecd90883c97b3c010425a0b8138",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:8a170ab2a13febcd7a49a677209a41ba79f076656b6799cf154495f429604044",
-      "freshHash": "sha256:8a170ab2a13febcd7a49a677209a41ba79f076656b6799cf154495f429604044",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:e24f07835cbed9024e94f26bfc56fa33195fd35b89c72daf5b216cababa7cdda",
-      "freshHash": "sha256:e24f07835cbed9024e94f26bfc56fa33195fd35b89c72daf5b216cababa7cdda",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -764,6 +720,161 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:79ce04b8019bfa42b96b68367cd14c47e1b1b064090b1e2f2cf127d098016d96",
+      "checklist": "sha256:ce6381a09b2e2d36c30b2e883dc31478ca07b4ba807dbaa3a2cbac6377980ab6",
+      "images": {
+        "clinical": "sha256:e0d324cf72f6a29e72276f711c65d39910ee2a0ae570698bc8c323329e1b6d47",
+        "consulting": "sha256:59bf423ae413018975209a86178f8896bad893f574b8af1942c5c95f7c8ed9b5",
+        "editorial": "sha256:15e433cd12e8d879400b02ad23aba2bebe4040aae24bebd7a5cc33ff06ca3c6a",
+        "midnight": "sha256:57d3317dc05cb87978e10c5a0dfe2106022c0ecd90883c97b3c010425a0b8138",
+        "neutral": "sha256:8a170ab2a13febcd7a49a677209a41ba79f076656b6799cf154495f429604044",
+        "technical": "sha256:e24f07835cbed9024e94f26bfc56fa33195fd35b89c72daf5b216cababa7cdda"
+      },
+      "date": "2026-12-01",
+      "answers": {
+        "clinical": {
+          "test-result-03": {
+            "answer": "yes",
+            "evidence": "No invalid-test flag appears, so naming a lifted result is not contradicted."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars, only an interval whisker."
+          }
+        },
+        "consulting": {
+          "test-result-03": {
+            "answer": "yes",
+            "evidence": "No invalid-test flag on the slide."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "neutral": {
+          "test-result-03": {
+            "answer": "yes",
+            "evidence": "No invalid-test flag appears."
+          }
+        },
+        "technical": {
+          "test-result-03": {
+            "answer": "yes",
+            "evidence": "No invalid-test flag shown."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:79ce04b8019bfa42b96b68367cd14c47e1b1b064090b1e2f2cf127d098016d96",
+      "checklist": "sha256:ce6381a09b2e2d36c30b2e883dc31478ca07b4ba807dbaa3a2cbac6377980ab6",
+      "images": {
+        "clinical": "sha256:e0d324cf72f6a29e72276f711c65d39910ee2a0ae570698bc8c323329e1b6d47",
+        "consulting": "sha256:59bf423ae413018975209a86178f8896bad893f574b8af1942c5c95f7c8ed9b5",
+        "editorial": "sha256:15e433cd12e8d879400b02ad23aba2bebe4040aae24bebd7a5cc33ff06ca3c6a",
+        "midnight": "sha256:57d3317dc05cb87978e10c5a0dfe2106022c0ecd90883c97b3c010425a0b8138",
+        "neutral": "sha256:8a170ab2a13febcd7a49a677209a41ba79f076656b6799cf154495f429604044",
+        "technical": "sha256:e24f07835cbed9024e94f26bfc56fa33195fd35b89c72daf5b216cababa7cdda"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "test-result-03": {
+            "answer": "yes",
+            "evidence": "No invalid-test flag shown."
+          }
+        },
+        "midnight": {
+          "test-result-03": {
+            "answer": "yes",
+            "evidence": "No invalid-test flag on the slide."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:79ce04b8019bfa42b96b68367cd14c47e1b1b064090b1e2f2cf127d098016d96",
+      "checklist": "sha256:ce6381a09b2e2d36c30b2e883dc31478ca07b4ba807dbaa3a2cbac6377980ab6",
+      "images": {
+        "clinical": "sha256:e0d324cf72f6a29e72276f711c65d39910ee2a0ae570698bc8c323329e1b6d47",
+        "consulting": "sha256:59bf423ae413018975209a86178f8896bad893f574b8af1942c5c95f7c8ed9b5",
+        "editorial": "sha256:15e433cd12e8d879400b02ad23aba2bebe4040aae24bebd7a5cc33ff06ca3c6a",
+        "midnight": "sha256:57d3317dc05cb87978e10c5a0dfe2106022c0ecd90883c97b3c010425a0b8138",
+        "neutral": "sha256:8a170ab2a13febcd7a49a677209a41ba79f076656b6799cf154495f429604044",
+        "technical": "sha256:e24f07835cbed9024e94f26bfc56fa33195fd35b89c72daf5b216cababa7cdda"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:e0d324cf72f6a29e72276f711c65d39910ee2a0ae570698bc8c323329e1b6d47",
+      "freshHash": "sha256:e0d324cf72f6a29e72276f711c65d39910ee2a0ae570698bc8c323329e1b6d47",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:59bf423ae413018975209a86178f8896bad893f574b8af1942c5c95f7c8ed9b5",
+      "freshHash": "sha256:59bf423ae413018975209a86178f8896bad893f574b8af1942c5c95f7c8ed9b5",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:15e433cd12e8d879400b02ad23aba2bebe4040aae24bebd7a5cc33ff06ca3c6a",
+      "freshHash": "sha256:15e433cd12e8d879400b02ad23aba2bebe4040aae24bebd7a5cc33ff06ca3c6a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:57d3317dc05cb87978e10c5a0dfe2106022c0ecd90883c97b3c010425a0b8138",
+      "freshHash": "sha256:57d3317dc05cb87978e10c5a0dfe2106022c0ecd90883c97b3c010425a0b8138",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:8a170ab2a13febcd7a49a677209a41ba79f076656b6799cf154495f429604044",
+      "freshHash": "sha256:8a170ab2a13febcd7a49a677209a41ba79f076656b6799cf154495f429604044",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:e24f07835cbed9024e94f26bfc56fa33195fd35b89c72daf5b216cababa7cdda",
+      "freshHash": "sha256:e24f07835cbed9024e94f26bfc56fa33195fd35b89c72daf5b216cababa7cdda",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

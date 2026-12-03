@@ -1,0 +1,72 @@
+{
+  "block": "bubble-map",
+  "definition": "sha256:6e8e37b53e43ec5315260f8bb4865178989e2fd63dd0bc4b2847a766ff759365",
+  "checklist": "sha256:cd7ea448541ef8063315485690c5b4c10d80f47d7a46723fe06bcc624d8e2df8",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "consulting": "sha256:5917d6e9d0b98a2deff5f13f164f7542a5910154c75748601b7818b46c26f6e8",
+    "editorial": "sha256:e32854fb19ef40ff3078b9d069462344196acdc2b3fbeefb6c37137ce9c025bb",
+    "midnight": "sha256:9902e47909a3d53bac6df2ecc6d6b2f2baa3f1649dc36e35734d023572ea6f55",
+    "clinical": "sha256:6bec4fd894c42e2caff4c373fc0969e1518d1c2adf663dab34cd9097cf024e26",
+    "neutral": "sha256:b989edcd7183a5b978cda5f490c17d04d2d59575b03201cd3a4a1dff5a77ef25",
+    "technical": "sha256:f468e82d15a7649bb97fc9472778e5db8d953e1d0e061b04a94833e0ad04e255"
+  },
+  "answers": {
+    "clinical": {
+      "bubble-map-overlap": {
+        "answer": "n/a",
+        "evidence": "No overlapping circles: the five hubs, largest Hull on the east coast, sit apart; each blue circle touches only map outlines, not another circle."
+      }
+    },
+    "consulting": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: hub labels are single short city names, Glasgow, Belfast, Hull, Bristol, London."
+      },
+      "bubble-map-secondary": {
+        "answer": "n/a",
+        "evidence": "Colour encodes no second measure: all five hub circles share one periwinkle fill; only size varies, keyed 80/20/5 under 'Parcels, millions'."
+      }
+    },
+    "editorial": {
+      "bubble-map-secondary": {
+        "answer": "n/a",
+        "evidence": "Colour encodes no second measure: every circle on the grey map is the same tan-brown, and the key shows size only (80, 20, 5)."
+      }
+    },
+    "midnight": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: white labels on the dark slide are short city names such as Hull and Bristol."
+      },
+      "bubble-map-secondary": {
+        "answer": "n/a",
+        "evidence": "Colour encodes no second measure: all hubs are one slate-blue with white outlines; the 'Parcels, millions' key gives sizes only."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: this is a UK map with circles and leader-line city labels, plus a size key at right."
+      }
+    },
+    "neutral": {
+      "bubble-map-secondary": {
+        "answer": "n/a",
+        "evidence": "Colour encodes no second measure: Glasgow, Belfast, Hull, Bristol and London all use the same lavender-blue; size alone carries parcels."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a key: the only key is a nested-size legend of 80, 20 and 5 million circles beside the map."
+      }
+    },
+    "technical": {
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a key: the map has grey-blue hub circles and a 'Parcels, millions' size key (80/20/5), no stacked segments."
+      }
+    }
+  }
+}

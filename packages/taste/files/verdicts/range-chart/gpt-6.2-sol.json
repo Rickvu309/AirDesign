@@ -45,10 +45,6 @@
         "answer": "yes",
         "evidence": "The method, group, benchmark and tick text are all horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The four method names fit comfortably in full."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The four individual method names share a right edge before the plot."
@@ -118,10 +114,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "Both axis and method labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All method labels fit without shortening."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
@@ -193,10 +185,6 @@
         "answer": "yes",
         "evidence": "All labels and numbers read left to right."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Method names fit in short phrases."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The four method names share a right edge."
@@ -266,10 +254,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "Method, group, benchmark and axis text are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The methods are short enough to fit as written."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
@@ -341,10 +325,6 @@
         "answer": "yes",
         "evidence": "All row names, ticks and callouts are horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The longest method label fits in a short phrase."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The individual method names all share an aligned right edge."
@@ -414,10 +394,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "The row labels, guide label and scale text are all horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All four method labels fit in full."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
@@ -908,6 +884,95 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:8a84aa28c17c879e6c9f0d08ed1835ae454b1a3173917c0ee87f63f4f19a6e26",
+      "checklist": "sha256:6f3185ed95af4e3164411eac5fe4069ec85fcdcdf8409fb395b1ba0deff00e88",
+      "images": {
+        "clinical": "sha256:354ded959ea30699eddb2fa8ebd7c97444b2a5819b0472c9a6e4e59327670126",
+        "consulting": "sha256:088bc211ebdfcb245e26ffa62e5c11c921f24bcefe08ebb2916ae589f3983612",
+        "editorial": "sha256:52b7c61e6a3f3d9d447f8a7cf992d042a7b657d262ad4d39b4d7f3d8991afec6",
+        "midnight": "sha256:f56ce9206bfdd89d577a1c35b6eff1b1a2c9b496bc758bb955fae5e562f4bc12",
+        "neutral": "sha256:57502dc497ebd3ea1bb531168d217a6d6a452bcb137bea9660f744bce361cab6",
+        "technical": "sha256:4f5f328c272acc21987271f2535d50cdf74df636a104fb48b481a492cce8dc76"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The four method names fit comfortably in full."
+          }
+        },
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All method labels fit without shortening."
+          }
+        },
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Method names fit in short phrases."
+          }
+        },
+        "midnight": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The methods are short enough to fit as written."
+          }
+        },
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The longest method label fits in a short phrase."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All four method labels fit in full."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

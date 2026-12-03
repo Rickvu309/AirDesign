@@ -6,7 +6,15 @@
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:9e8a8b5bc8d6716e4dff2c7cffa9324d5697b4520f07c3c8de0abe3cd03e99de",
+    "consulting": "sha256:2b6f89f0d3d27e69c84cb077caaf27f9900301dc696c175d6d80161a7ca213c3",
+    "editorial": "sha256:a076a4f1845882cd28b8bf71fadb4d8bf90b57ebf96339c37d7117ee92022266",
+    "midnight": "sha256:5f96b5a18d1c26e90a61c78fc829d4ca1efb450db62957c9f30596486b247a38",
+    "neutral": "sha256:97456b7b6b30bbc86f25d6bccd1e0b2706f14746af2bf34892c10cae8a9e5d87",
+    "technical": "sha256:7901951cfb752297393a51d671e71d76214f5414799ac8632521e317f942a170"
+  },
   "answers": {
     "clinical": {
       "five-forces-five": {
@@ -57,10 +65,6 @@
         "answer": "yes",
         "evidence": "The bullets end on words such as slots and routes without trailing separators."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "The evidence lines use dots and no item icons."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Evidence text is dark navy on very pale gray-blue."
@@ -68,6 +72,10 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "The node names and driver text are dark against pale fills."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The small round bullet before the bold rating inside the blue-framed Buyer power box matches the one before Strong in Industry rivalry."
       }
     },
     "consulting": {
@@ -119,10 +127,6 @@
         "answer": "yes",
         "evidence": "Every bullet ends on its driver phrase, without a delimiter or conjunction."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Ordinary dots are the only item markers used."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-black evidence text sits on light gray cards."
@@ -130,6 +134,10 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Each gray card carries near-black headings and evidence."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The upper Weak entry about airport slots and lower Weak entry about rail routes both start with the same small navy dot on gray."
       }
     },
     "editorial": {
@@ -181,10 +189,6 @@
         "answer": "yes",
         "evidence": "The driver phrases stop without trailing separators or conjunctions."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "The evidence bullets use dots and there are no lead icons."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-black text stands out against the cream fill."
@@ -192,6 +196,10 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark card headings and ratings read clearly on pale cream."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The beige Supplier power and Industry rivalry cards use matching black dots before Two aircraft makers and Overlapping routes."
       }
     },
     "midnight": {
@@ -243,10 +251,6 @@
         "answer": "yes",
         "evidence": "The bullets stop on their last words, such as routes or costs."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "The items use white bullet dots and no icons."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "The light evidence text is on dark navy cards."
@@ -254,6 +258,10 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Headings and evidence use near-white text over navy card fills."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Each navy card has a white dot for its single entry, including the blue-outlined Buyer power card's Strong (highest) line."
       }
     },
     "neutral": {
@@ -301,14 +309,6 @@
         "answer": "yes",
         "evidence": "The evidence for each force is directly beneath its bold heading."
       },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "There is no trailing separator or conjunction on any bullet."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No icon leads any evidence item."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "The bullets are dark text over very light gray."
@@ -316,6 +316,10 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark card text has high contrast on light gray fills."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The two rounded Threat cards and three other gray cards all use the same dark circular marker, whether the line is rated Weak or Strong."
       }
     },
     "technical": {
@@ -363,14 +367,6 @@
         "answer": "yes",
         "evidence": "Every evidence item follows the bold heading of its force."
       },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "The last words of the bullets have no trailing punctuation or conjunction."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "The small round markers are bullets with no icons."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "The evidence is dark navy on pale blue-gray cards."
@@ -378,59 +374,11 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark navy card text is legible on the very light card fills."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The pale blue cards give the same tiny dark bullet to the Strong supplier assessment and Weak substitutes assessment."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:9e8a8b5bc8d6716e4dff2c7cffa9324d5697b4520f07c3c8de0abe3cd03e99de",
-    "consulting": "sha256:2b6f89f0d3d27e69c84cb077caaf27f9900301dc696c175d6d80161a7ca213c3",
-    "editorial": "sha256:a076a4f1845882cd28b8bf71fadb4d8bf90b57ebf96339c37d7117ee92022266",
-    "midnight": "sha256:5f96b5a18d1c26e90a61c78fc829d4ca1efb450db62957c9f30596486b247a38",
-    "neutral": "sha256:97456b7b6b30bbc86f25d6bccd1e0b2706f14746af2bf34892c10cae8a9e5d87",
-    "technical": "sha256:7901951cfb752297393a51d671e71d76214f5414799ac8632521e317f942a170"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:9e8a8b5bc8d6716e4dff2c7cffa9324d5697b4520f07c3c8de0abe3cd03e99de",
-      "freshHash": "sha256:9e8a8b5bc8d6716e4dff2c7cffa9324d5697b4520f07c3c8de0abe3cd03e99de",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:2b6f89f0d3d27e69c84cb077caaf27f9900301dc696c175d6d80161a7ca213c3",
-      "freshHash": "sha256:2b6f89f0d3d27e69c84cb077caaf27f9900301dc696c175d6d80161a7ca213c3",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:a076a4f1845882cd28b8bf71fadb4d8bf90b57ebf96339c37d7117ee92022266",
-      "freshHash": "sha256:a076a4f1845882cd28b8bf71fadb4d8bf90b57ebf96339c37d7117ee92022266",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:5f96b5a18d1c26e90a61c78fc829d4ca1efb450db62957c9f30596486b247a38",
-      "freshHash": "sha256:5f96b5a18d1c26e90a61c78fc829d4ca1efb450db62957c9f30596486b247a38",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:97456b7b6b30bbc86f25d6bccd1e0b2706f14746af2bf34892c10cae8a9e5d87",
-      "freshHash": "sha256:97456b7b6b30bbc86f25d6bccd1e0b2706f14746af2bf34892c10cae8a9e5d87",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:7901951cfb752297393a51d671e71d76214f5414799ac8632521e317f942a170",
-      "freshHash": "sha256:7901951cfb752297393a51d671e71d76214f5414799ac8632521e317f942a170",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -1004,6 +952,159 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:74ff17f0ba52a29740111b80c9202360bda69f82b29b9212e36364b6a8e14570",
+      "checklist": "sha256:7764b41b7bbd65b27dd8535b16b177b57a9c4982be808c01a73c212ea5467fdb",
+      "images": {
+        "clinical": "sha256:9e8a8b5bc8d6716e4dff2c7cffa9324d5697b4520f07c3c8de0abe3cd03e99de",
+        "consulting": "sha256:2b6f89f0d3d27e69c84cb077caaf27f9900301dc696c175d6d80161a7ca213c3",
+        "editorial": "sha256:a076a4f1845882cd28b8bf71fadb4d8bf90b57ebf96339c37d7117ee92022266",
+        "midnight": "sha256:5f96b5a18d1c26e90a61c78fc829d4ca1efb450db62957c9f30596486b247a38",
+        "neutral": "sha256:97456b7b6b30bbc86f25d6bccd1e0b2706f14746af2bf34892c10cae8a9e5d87",
+        "technical": "sha256:7901951cfb752297393a51d671e71d76214f5414799ac8632521e317f942a170"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "The evidence lines use dots and no item icons."
+          }
+        },
+        "consulting": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Ordinary dots are the only item markers used."
+          }
+        },
+        "editorial": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "The evidence bullets use dots and there are no lead icons."
+          }
+        },
+        "midnight": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "The items use white bullet dots and no icons."
+          }
+        },
+        "neutral": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icon leads any evidence item."
+          }
+        },
+        "technical": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "The small round markers are bullets with no icons."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:74ff17f0ba52a29740111b80c9202360bda69f82b29b9212e36364b6a8e14570",
+      "checklist": "sha256:7764b41b7bbd65b27dd8535b16b177b57a9c4982be808c01a73c212ea5467fdb",
+      "images": {
+        "clinical": "sha256:9e8a8b5bc8d6716e4dff2c7cffa9324d5697b4520f07c3c8de0abe3cd03e99de",
+        "consulting": "sha256:2b6f89f0d3d27e69c84cb077caaf27f9900301dc696c175d6d80161a7ca213c3",
+        "editorial": "sha256:a076a4f1845882cd28b8bf71fadb4d8bf90b57ebf96339c37d7117ee92022266",
+        "midnight": "sha256:5f96b5a18d1c26e90a61c78fc829d4ca1efb450db62957c9f30596486b247a38",
+        "neutral": "sha256:97456b7b6b30bbc86f25d6bccd1e0b2706f14746af2bf34892c10cae8a9e5d87",
+        "technical": "sha256:7901951cfb752297393a51d671e71d76214f5414799ac8632521e317f942a170"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "neutral": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "There is no trailing separator or conjunction on any bullet."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "neutral",
+          "rule": "list-item-terminators",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:74ff17f0ba52a29740111b80c9202360bda69f82b29b9212e36364b6a8e14570",
+      "checklist": "sha256:7764b41b7bbd65b27dd8535b16b177b57a9c4982be808c01a73c212ea5467fdb",
+      "images": {
+        "clinical": "sha256:9e8a8b5bc8d6716e4dff2c7cffa9324d5697b4520f07c3c8de0abe3cd03e99de",
+        "consulting": "sha256:2b6f89f0d3d27e69c84cb077caaf27f9900301dc696c175d6d80161a7ca213c3",
+        "editorial": "sha256:a076a4f1845882cd28b8bf71fadb4d8bf90b57ebf96339c37d7117ee92022266",
+        "midnight": "sha256:5f96b5a18d1c26e90a61c78fc829d4ca1efb450db62957c9f30596486b247a38",
+        "neutral": "sha256:97456b7b6b30bbc86f25d6bccd1e0b2706f14746af2bf34892c10cae8a9e5d87",
+        "technical": "sha256:7901951cfb752297393a51d671e71d76214f5414799ac8632521e317f942a170"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "technical": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "The last words of the bullets have no trailing punctuation or conjunction."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "technical",
+          "rule": "list-item-terminators",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:9e8a8b5bc8d6716e4dff2c7cffa9324d5697b4520f07c3c8de0abe3cd03e99de",
+      "freshHash": "sha256:9e8a8b5bc8d6716e4dff2c7cffa9324d5697b4520f07c3c8de0abe3cd03e99de",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:2b6f89f0d3d27e69c84cb077caaf27f9900301dc696c175d6d80161a7ca213c3",
+      "freshHash": "sha256:2b6f89f0d3d27e69c84cb077caaf27f9900301dc696c175d6d80161a7ca213c3",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:a076a4f1845882cd28b8bf71fadb4d8bf90b57ebf96339c37d7117ee92022266",
+      "freshHash": "sha256:a076a4f1845882cd28b8bf71fadb4d8bf90b57ebf96339c37d7117ee92022266",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:5f96b5a18d1c26e90a61c78fc829d4ca1efb450db62957c9f30596486b247a38",
+      "freshHash": "sha256:5f96b5a18d1c26e90a61c78fc829d4ca1efb450db62957c9f30596486b247a38",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:97456b7b6b30bbc86f25d6bccd1e0b2706f14746af2bf34892c10cae8a9e5d87",
+      "freshHash": "sha256:97456b7b6b30bbc86f25d6bccd1e0b2706f14746af2bf34892c10cae8a9e5d87",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:7901951cfb752297393a51d671e71d76214f5414799ac8632521e317f942a170",
+      "freshHash": "sha256:7901951cfb752297393a51d671e71d76214f5414799ac8632521e317f942a170",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

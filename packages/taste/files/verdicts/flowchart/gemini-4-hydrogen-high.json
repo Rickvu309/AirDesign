@@ -1,0 +1,49 @@
+{
+  "block": "flowchart",
+  "definition": "sha256:eb90789e89a40f9a7ce5df6faaf86799d085f426c64922184f17320ead2ba358",
+  "checklist": "sha256:0dc75dbaca36f213256dd3b7d9fc86f2ab94fd7ebc3cdc16830d5eb7b1fb82fa",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:89a004d85202f0c778349737816d2ed64e3ee9ad456133d042359605532159bc",
+    "editorial": "sha256:3ff2fad78a456cc4ec177e5cc254cedf5d76d08c6152997002aac048e33b56c0",
+    "midnight": "sha256:eac356bcab31c02fa3133f305219cf721e1fa1edb682449049d6b484f4bf21c7",
+    "neutral": "sha256:521634404c066efc4b74a0aaaf7952ed2711c3314766dd0d1f55a1ca0e781bbf",
+    "technical": "sha256:30bcc9bb18a96d37a59916bff8cf0116d6f0dab09869aa0a796f7656cb5687a4"
+  },
+  "answers": {
+    "clinical": {
+      "flowchart-link-key": {
+        "answer": "yes",
+        "evidence": "With pale cool-grey step rectangles and dark slate-blue connectors on white, all five flow links use the same solid line thickness, colour, and triangular arrowhead."
+      }
+    },
+    "editorial": {
+      "flowchart-link-key": {
+        "answer": "yes",
+        "evidence": "On the cream canvas with beige step boxes and dark brown strokes, all arrows share one uniform solid line weight, colour, and arrowhead."
+      }
+    },
+    "midnight": {
+      "flowchart-link-key": {
+        "answer": "yes",
+        "evidence": "On the midnight-navy slide with dark slate shapes and light grey-blue strokes, every connector uses the exact same solid line and arrowhead style."
+      }
+    },
+    "neutral": {
+      "flowchart-link-key": {
+        "answer": "yes",
+        "evidence": "With soft cool-grey rectangles and dark grey connectors on white, all links between nodes share one consistent solid stroke and triangular arrowhead."
+      }
+    },
+    "technical": {
+      "flowchart-link-key": {
+        "answer": "yes",
+        "evidence": "On the faint icy-white canvas with pale slate boxes and navy-grey strokes, every flow arrow shares a single solid line style and arrowhead."
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "block": "tiers",
+  "definition": "sha256:99bcd71d92bdf15e4eb47ed98d62eba664a7670936fd4ee19792f842a14f3390",
+  "checklist": "sha256:c9c108ad6c7ee099f7bf8f84f304d6147943d2a6154a9d02619d7ed59267e59a",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "technical": "sha256:5d7d06262986ef41fcd60af58a47c3f79d0b232c98a95409567e3bbc0c1c1c9d",
+    "midnight": "sha256:e34b2559720ca9595b8c53b8e2c05a2f3784a12f7bf927bc2ca99b7106b0092b",
+    "neutral": "sha256:022612c92f0c228bbdfb79e6e9041864462aa590ad845794e20be3ad0673d0fe"
+  },
+  "answers": {
+    "midnight": {
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Across the three dark-navy tier cards (Starter $0, periwinkle-outlined Recommended Team $8, Enterprise $16), all nine bullet items ('Boards and lists', 'Mobile apps', 'Community support', 'Timeline view', 'Guest access', 'Email support on working days', 'Single sign-on', 'Audit log', 'Phone support around the clock') end without trailing semicolons, commas, or conjunctions."
+      }
+    },
+    "neutral": {
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "On the white-canvas light-gray tier cards with the royal-blue pill Recommended badge on Team, all nine bulleted features under Starter, Team, and Enterprise finish cleanly without trailing semicolons, commas, or conjunctions."
+      }
+    },
+    "technical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: three side-by-side pricing tier cards (Starter at $0, Recommended Team at $8, Enterprise at $16) list bulleted features on cool-gray panels."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "In the pale-blue-gray technical tier comparison with the steel-navy framed Team card, every one of the nine bullet items from 'Boards and lists' to 'Phone support around the clock' avoids trailing semicolons, commas, and conjunctions."
+      }
+    }
+  }
+}

@@ -37,10 +37,6 @@
         "answer": "yes",
         "evidence": "The selection names shared dispatch in plain words and the caption concretely describes one team setting the schedule."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are five dots on one line and no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark slate endpoints and caption and the deep blue selection name contrast with the white field."
@@ -74,10 +70,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The selected label describes dispatch in everyday words that fit the explanation about one team setting the schedule."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The exhibit shows positions along a line, with no bar categories to align."
       },
       "label-contrast": {
         "answer": "yes",
@@ -113,10 +105,6 @@
         "answer": "yes",
         "evidence": "The heading uses shared dispatch and local exceptions in ordinary language, with the caption describing the dispatch arrangement consistently."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The thin scale connects round dots and contains no horizontal data bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black-brown endpoint text and a deep rust selection label stand out against the cream canvas."
@@ -151,10 +139,6 @@
         "answer": "yes",
         "evidence": "The plain selected phrase and the caption both describe dispatch authority in terms of shared scheduling and local control."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The figure contains one dark line of circular markers and no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The white endpoint words and light blue selection label stand out against dark navy."
@@ -172,10 +156,6 @@
       "trade-off-scale-03": {
         "answer": "yes",
         "evidence": "A single oversized blue dot highlights the second position and the blue heading names the choice Shared dispatch with local exceptions."
-      },
-      "trade-off-scale-04": {
-        "answer": "yes",
-        "evidence": "The track orders qualitative positions without assigning numbers or claiming a measured spacing."
       },
       "trade-off-scale-05": {
         "answer": "yes",
@@ -226,10 +206,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The selected phrase uses ordinary dispatch terms, with the caption explaining the same arrangement through the team and hubs."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The horizontal line serves as a dot track and the image contains no bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -404,6 +380,129 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:0c17253d79ea2774786dc0f4b51d0ac5cf02aff2dcc50f344ac10c6b21534f6e",
+      "checklist": "sha256:03496dfcecd373c4c09979e5cb6038c7b269685c5105563bdaa8744f4329f941",
+      "images": {
+        "clinical": "sha256:711e710f638625c6be97e49bd93714bd984520bc6ecb8e590c384e5e5204ef79",
+        "consulting": "sha256:f76cf48aefe3c658a1dd9a0f03435c5f1af62c69b703340c4d4e67e627bfc1a1",
+        "editorial": "sha256:4ef1736d9356dfff89d9e4d3aab700ae07d9080f068cde749ed25c17c0f4178d",
+        "midnight": "sha256:df9880ce0a664dac4c70de5dd28548cb131576b08e4c382bf85a5762259505b9",
+        "neutral": "sha256:2044c53e06831f4403a470ed61b1971b8d06491936679c6413a8a6180510a1d7",
+        "technical": "sha256:29ce5eb881a75082c8b5904f595d869df7ebcb97dc933b425e5898333acb63b7"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are five dots on one line and no horizontal bars."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The exhibit shows positions along a line, with no bar categories to align."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The thin scale connects round dots and contains no horizontal data bars."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The figure contains one dark line of circular markers and no horizontal bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:0c17253d79ea2774786dc0f4b51d0ac5cf02aff2dcc50f344ac10c6b21534f6e",
+      "checklist": "sha256:03496dfcecd373c4c09979e5cb6038c7b269685c5105563bdaa8744f4329f941",
+      "images": {
+        "clinical": "sha256:711e710f638625c6be97e49bd93714bd984520bc6ecb8e590c384e5e5204ef79",
+        "consulting": "sha256:f76cf48aefe3c658a1dd9a0f03435c5f1af62c69b703340c4d4e67e627bfc1a1",
+        "editorial": "sha256:4ef1736d9356dfff89d9e4d3aab700ae07d9080f068cde749ed25c17c0f4178d",
+        "midnight": "sha256:df9880ce0a664dac4c70de5dd28548cb131576b08e4c382bf85a5762259505b9",
+        "neutral": "sha256:2044c53e06831f4403a470ed61b1971b8d06491936679c6413a8a6180510a1d7",
+        "technical": "sha256:29ce5eb881a75082c8b5904f595d869df7ebcb97dc933b425e5898333acb63b7"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "neutral": {
+          "trade-off-scale-04": {
+            "answer": "yes",
+            "evidence": "The track orders qualitative positions without assigning numbers or claiming a measured spacing."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "neutral",
+          "rule": "trade-off-scale-04",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:0c17253d79ea2774786dc0f4b51d0ac5cf02aff2dcc50f344ac10c6b21534f6e",
+      "checklist": "sha256:03496dfcecd373c4c09979e5cb6038c7b269685c5105563bdaa8744f4329f941",
+      "images": {
+        "clinical": "sha256:711e710f638625c6be97e49bd93714bd984520bc6ecb8e590c384e5e5204ef79",
+        "consulting": "sha256:f76cf48aefe3c658a1dd9a0f03435c5f1af62c69b703340c4d4e67e627bfc1a1",
+        "editorial": "sha256:4ef1736d9356dfff89d9e4d3aab700ae07d9080f068cde749ed25c17c0f4178d",
+        "midnight": "sha256:df9880ce0a664dac4c70de5dd28548cb131576b08e4c382bf85a5762259505b9",
+        "neutral": "sha256:2044c53e06831f4403a470ed61b1971b8d06491936679c6413a8a6180510a1d7",
+        "technical": "sha256:29ce5eb881a75082c8b5904f595d869df7ebcb97dc933b425e5898333acb63b7"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The horizontal line serves as a dot track and the image contains no bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
     }
   ]
 }

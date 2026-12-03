@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:1f1c2eb75154899ab25a016f2ac127a885a78f507257cf39596d0bf5e43dacc7",
+    "consulting": "sha256:acc6af8863038a86cf11d7379583e7cf2157aa01c87ba249864249eec95ecf8f",
+    "editorial": "sha256:7247a0c3e9523a11c366b1e986c9e4480ad9337343471e18a14118287e9b81c9",
+    "midnight": "sha256:f91661e3c401363989078758869d7bcf33bcd21547444736d772eef7ebaf13d9",
+    "neutral": "sha256:6fd035541bcfd0a5f6e1ccd05a1455185b8b4329cd94e8870184920f99656b34",
+    "technical": "sha256:2f435ec9d566c66cb431d21542b01f1be8314f016811e3d75a23ad683c99bb3b"
+  },
   "answers": {
     "clinical": {
       "process-step-count": {
@@ -67,10 +75,6 @@
         "answer": "yes",
         "evidence": "Pick and pack has a blue outline, Take the order is filled as done, the rest grey yet legible."
       },
-      "process-link-key": {
-        "answer": "n/a",
-        "evidence": "One arrow style only."
-      },
       "process-shared-row": {
         "answer": "yes",
         "evidence": "Four same-height boxes on one row, arrows between."
@@ -82,6 +86,10 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on periwinkle and light grey."
+      },
+      "process-link-key": {
+        "answer": "n/a",
+        "evidence": "Take the order to Deliver (grey and periwinkle boxes with bold titles) are joined only by identical solid arrows; there is a single link style, so no key is needed."
       }
     },
     "editorial": {
@@ -105,10 +113,6 @@
         "answer": "yes",
         "evidence": "Pick and pack is outlined rust, Take the order filled as done, later steps beige and readable."
       },
-      "process-link-key": {
-        "answer": "n/a",
-        "evidence": "One arrow style."
-      },
       "process-shared-row": {
         "answer": "yes",
         "evidence": "Four equal boxes on one row with arrows."
@@ -120,6 +124,10 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark text on salmon and beige."
+      },
+      "process-link-key": {
+        "answer": "n/a",
+        "evidence": "Only one link style: all three connectors between the four blocks are identical thin solid brown arrows with small heads, so no key is needed."
       }
     },
     "midnight": {
@@ -143,10 +151,6 @@
         "answer": "yes",
         "evidence": "Pick and pack has a light-blue outline, Take the order is filled blue, pending steps are darker but white text stays legible."
       },
-      "process-link-key": {
-        "answer": "n/a",
-        "evidence": "One arrow style."
-      },
       "process-shared-row": {
         "answer": "yes",
         "evidence": "Equal-height boxes on one row with arrows."
@@ -158,6 +162,10 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "White text on navy and mid-blue fills."
+      },
+      "process-link-key": {
+        "answer": "n/a",
+        "evidence": "Take the order to Deliver (navy boxes on a dark slide) are joined only by identical solid arrows; there is a single link style, so no key is needed."
       }
     },
     "neutral": {
@@ -181,10 +189,6 @@
         "answer": "yes",
         "evidence": "Pick and pack outlined blue, first step filled as done, later steps pale yet legible."
       },
-      "process-link-key": {
-        "answer": "n/a",
-        "evidence": "One arrow style."
-      },
       "process-shared-row": {
         "answer": "yes",
         "evidence": "One row of equal boxes with arrows."
@@ -196,6 +200,10 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Black text on lavender and pale grey."
+      },
+      "process-link-key": {
+        "answer": "n/a",
+        "evidence": "No second link style: the three arrows joining the periwinkle and pale grey blocks are all the same thin solid grey line with a filled head."
       }
     },
     "technical": {
@@ -219,10 +227,6 @@
         "answer": "yes",
         "evidence": "Pick and pack outlined navy, Take the order filled steel blue, others pale and legible."
       },
-      "process-link-key": {
-        "answer": "n/a",
-        "evidence": "One arrow style."
-      },
       "process-shared-row": {
         "answer": "yes",
         "evidence": "Four equal boxes on one row with arrows."
@@ -234,59 +238,11 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark navy text on steel blue and pale fills."
+      },
+      "process-link-key": {
+        "answer": "n/a",
+        "evidence": "Single link style only: three identical thin solid slate arrows connect the steel-blue and pale blocks, with no dashed or alternate line anywhere."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:1f1c2eb75154899ab25a016f2ac127a885a78f507257cf39596d0bf5e43dacc7",
-    "consulting": "sha256:acc6af8863038a86cf11d7379583e7cf2157aa01c87ba249864249eec95ecf8f",
-    "editorial": "sha256:7247a0c3e9523a11c366b1e986c9e4480ad9337343471e18a14118287e9b81c9",
-    "midnight": "sha256:f91661e3c401363989078758869d7bcf33bcd21547444736d772eef7ebaf13d9",
-    "neutral": "sha256:6fd035541bcfd0a5f6e1ccd05a1455185b8b4329cd94e8870184920f99656b34",
-    "technical": "sha256:2f435ec9d566c66cb431d21542b01f1be8314f016811e3d75a23ad683c99bb3b"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:1f1c2eb75154899ab25a016f2ac127a885a78f507257cf39596d0bf5e43dacc7",
-      "freshHash": "sha256:1f1c2eb75154899ab25a016f2ac127a885a78f507257cf39596d0bf5e43dacc7",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:acc6af8863038a86cf11d7379583e7cf2157aa01c87ba249864249eec95ecf8f",
-      "freshHash": "sha256:acc6af8863038a86cf11d7379583e7cf2157aa01c87ba249864249eec95ecf8f",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:1b97cb57add74270da5a5e35cc9128e3bb1fcb154ec9d53f7bc10050f4c71952",
-      "freshHash": "sha256:7247a0c3e9523a11c366b1e986c9e4480ad9337343471e18a14118287e9b81c9",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 34
-    },
-    "midnight": {
-      "judgedHash": "sha256:a8ecc719700593444538ac56ae837496b1071d5c5d6971bbe7b285e0d944d59d",
-      "freshHash": "sha256:f91661e3c401363989078758869d7bcf33bcd21547444736d772eef7ebaf13d9",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 39
-    },
-    "neutral": {
-      "judgedHash": "sha256:b0599957a35543ef53ba83e9a588f50b51bbd53ea2a82f761f06bd265de8e39e",
-      "freshHash": "sha256:6fd035541bcfd0a5f6e1ccd05a1455185b8b4329cd94e8870184920f99656b34",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 36
-    },
-    "technical": {
-      "judgedHash": "sha256:22c76d0db808a2a3bf52fcfa7d47a21314f1f52f907627cd120b4db941708b1b",
-      "freshHash": "sha256:2f435ec9d566c66cb431d21542b01f1be8314f016811e3d75a23ad683c99bb3b",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00014467592592592592,
-      "maxChannelDelta": 23
     }
   },
   "history": [
@@ -668,6 +624,110 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:027e360ec1ead4ab33c68b41274819db9a9e8d7c01adae6b025746fe2005e906",
+      "checklist": "sha256:8bbaca0624c9769ee7fbd4c27e37f3ed6b7a9ef5f53db1bbfc3c203ee0f806e1",
+      "images": {
+        "clinical": "sha256:1f1c2eb75154899ab25a016f2ac127a885a78f507257cf39596d0bf5e43dacc7",
+        "consulting": "sha256:acc6af8863038a86cf11d7379583e7cf2157aa01c87ba249864249eec95ecf8f",
+        "editorial": "sha256:7247a0c3e9523a11c366b1e986c9e4480ad9337343471e18a14118287e9b81c9",
+        "midnight": "sha256:f91661e3c401363989078758869d7bcf33bcd21547444736d772eef7ebaf13d9",
+        "neutral": "sha256:6fd035541bcfd0a5f6e1ccd05a1455185b8b4329cd94e8870184920f99656b34",
+        "technical": "sha256:2f435ec9d566c66cb431d21542b01f1be8314f016811e3d75a23ad683c99bb3b"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "consulting": {
+          "process-link-key": {
+            "answer": "n/a",
+            "evidence": "One arrow style only."
+          }
+        },
+        "midnight": {
+          "process-link-key": {
+            "answer": "n/a",
+            "evidence": "One arrow style."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:027e360ec1ead4ab33c68b41274819db9a9e8d7c01adae6b025746fe2005e906",
+      "checklist": "sha256:8bbaca0624c9769ee7fbd4c27e37f3ed6b7a9ef5f53db1bbfc3c203ee0f806e1",
+      "images": {
+        "clinical": "sha256:1f1c2eb75154899ab25a016f2ac127a885a78f507257cf39596d0bf5e43dacc7",
+        "consulting": "sha256:acc6af8863038a86cf11d7379583e7cf2157aa01c87ba249864249eec95ecf8f",
+        "editorial": "sha256:7247a0c3e9523a11c366b1e986c9e4480ad9337343471e18a14118287e9b81c9",
+        "midnight": "sha256:f91661e3c401363989078758869d7bcf33bcd21547444736d772eef7ebaf13d9",
+        "neutral": "sha256:6fd035541bcfd0a5f6e1ccd05a1455185b8b4329cd94e8870184920f99656b34",
+        "technical": "sha256:2f435ec9d566c66cb431d21542b01f1be8314f016811e3d75a23ad683c99bb3b"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "process-link-key": {
+            "answer": "n/a",
+            "evidence": "One arrow style."
+          }
+        },
+        "neutral": {
+          "process-link-key": {
+            "answer": "n/a",
+            "evidence": "One arrow style."
+          }
+        },
+        "technical": {
+          "process-link-key": {
+            "answer": "n/a",
+            "evidence": "One arrow style."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:1f1c2eb75154899ab25a016f2ac127a885a78f507257cf39596d0bf5e43dacc7",
+      "freshHash": "sha256:1f1c2eb75154899ab25a016f2ac127a885a78f507257cf39596d0bf5e43dacc7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:acc6af8863038a86cf11d7379583e7cf2157aa01c87ba249864249eec95ecf8f",
+      "freshHash": "sha256:acc6af8863038a86cf11d7379583e7cf2157aa01c87ba249864249eec95ecf8f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:1b97cb57add74270da5a5e35cc9128e3bb1fcb154ec9d53f7bc10050f4c71952",
+      "freshHash": "sha256:7247a0c3e9523a11c366b1e986c9e4480ad9337343471e18a14118287e9b81c9",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 34
+    },
+    "midnight": {
+      "judgedHash": "sha256:a8ecc719700593444538ac56ae837496b1071d5c5d6971bbe7b285e0d944d59d",
+      "freshHash": "sha256:f91661e3c401363989078758869d7bcf33bcd21547444736d772eef7ebaf13d9",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 39
+    },
+    "neutral": {
+      "judgedHash": "sha256:b0599957a35543ef53ba83e9a588f50b51bbd53ea2a82f761f06bd265de8e39e",
+      "freshHash": "sha256:6fd035541bcfd0a5f6e1ccd05a1455185b8b4329cd94e8870184920f99656b34",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 36
+    },
+    "technical": {
+      "judgedHash": "sha256:22c76d0db808a2a3bf52fcfa7d47a21314f1f52f907627cd120b4db941708b1b",
+      "freshHash": "sha256:2f435ec9d566c66cb431d21542b01f1be8314f016811e3d75a23ad683c99bb3b",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00014467592592592592,
+      "maxChannelDelta": 23
+    }
+  }
 }

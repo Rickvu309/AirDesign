@@ -45,10 +45,6 @@
         "answer": "yes",
         "evidence": "The Confidence heading and badge words recur in the confidence key."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars are drawn."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The three slate column headings stand out on white."
@@ -200,10 +196,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The column called Confidence has the same level words as the Confidence key."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars beside the labels."
       },
       "label-contrast": {
         "answer": "yes",
@@ -434,10 +426,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The Confidence key repeats the heading and the same three words as in the badges."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars appear in the table."
       },
       "label-contrast": {
         "answer": "yes",
@@ -788,6 +776,59 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:7bbb6afe912af2f035e87b2a3b4e1b2a211f4593c774757474c45180c312ebdf",
+      "checklist": "sha256:bef4d9a5d514f2d0b2d2962ef556f92915bafce1908fffdc483f7c251e8deb97",
+      "images": {
+        "clinical": "sha256:9781b52cf57744b82ab199ad55c3c1f9225449c1b77690edea5a4bcd481764b9",
+        "consulting": "sha256:10e71d4d3fbc2a6ef0881f48526b1b430af876c9a8f2ad874db14b600b9abd89",
+        "editorial": "sha256:56452b9ecceb47097fe1e2b0717d6d3d89fca8563c080db0d0c7f1f82a3a3c03",
+        "midnight": "sha256:e483e57a122e6e2dc8cfee2b51e9f07dad8de705c020175b82f3c49ab0fffad6",
+        "neutral": "sha256:2a5b575c53e4021b0e2e576bcb01419ed1646bc0051cf258fc4cc96929800af1",
+        "technical": "sha256:64cc14f1b84e3bae4dbfdee842199d0ae2920bceaded6cac3e64c5e9c562f4f8"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars are drawn."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars beside the labels."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars appear in the table."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

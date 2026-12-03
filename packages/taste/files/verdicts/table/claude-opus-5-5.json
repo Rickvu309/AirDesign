@@ -1,0 +1,35 @@
+{
+  "block": "table",
+  "definition": "sha256:140405ad4a11bb88e1d53d793bd9ef84096025d8099412026b153c10b66e7134",
+  "checklist": "sha256:484d81f7589801ba7813ac2ad99db2b9b29af6ae26fe40f40dd6ec827a134c05",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:27be5598b14f1aa6365a6533c614e90341bc72993857125dca253962906fd058",
+    "editorial": "sha256:5eeb2252145a75b18724ee20b35e2469d123d56be114e9378655df6a5fe05e58",
+    "technical": "sha256:dc51a2cf0a384359f061b61d935a5cdcbd8f07d76fa438255c5a8dc85de380d1"
+  },
+  "answers": {
+    "clinical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a numeric table of six segments with FY26 revenue, Share and Growth columns and a bold Total row; values only, no in-cell bars."
+      }
+    },
+    "editorial": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: a plain table on cream, bold segment names (Enterprise to Online) left and right-aligned numbers such as 18.6, 37, 18."
+      }
+    },
+    "technical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: table rows separated by hairlines, Partners growth shown as -6 text; no data bars in any column."
+      }
+    }
+  }
+}

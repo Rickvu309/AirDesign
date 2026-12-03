@@ -1,0 +1,50 @@
+{
+  "block": "gauge",
+  "definition": "sha256:4b0dafea04e82c3fa151285faaea7dc0b05fa59efb5d6ff813c5f3588b620646",
+  "checklist": "sha256:16124244e85ed21beff1d8000c9ff2354287ec2be7a9ce40abbf0c5a30811d6e",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "consulting": "sha256:690a6270f1455d0ab6211f411e6428b4d44f3912fe49b55ef453a787bdbd534f",
+    "editorial": "sha256:063232409b709a893083b7ebf82a8de85f121119d064389d2af81a7ad4a2fa24",
+    "midnight": "sha256:d09bb6af523f6ffb1858a9e44eedbfc585c072031a6822e27f3f8cfdd5b2a801",
+    "technical": "sha256:4fc3151e3df0bece28cf82626e246cfba5948c46e13591903009031caacd79b3"
+  },
+  "answers": {
+    "consulting": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category name: the gauge has no categories, only a bright blue arc to 48.2%, a black target tick, the caption Target 50.9% and end labels 0.0% and 100.0%."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a single semicircular arc with a serif 48.2% at its centre and a grey unfilled remainder to the right of the target tick."
+      }
+    },
+    "editorial": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a rust-coloured half-ring filled to 48.2% on a cream slide, a dark target needle just past the fill, and 0.0%/100.0% labels under the arc ends."
+      }
+    },
+    "midnight": {
+      "gauge-bands": {
+        "answer": "n/a",
+        "evidence": "No poor/fair/good bands: the dark-slide arc has only two parts, a light blue fill to 48.2% and a dark slate remainder, with a white target tick at 50.9%."
+      }
+    },
+    "technical": {
+      "gauge-bands": {
+        "answer": "n/a",
+        "evidence": "No qualitative bands: the arc is one navy filled segment plus one light grey track; no named or shaded poor/fair/good zones appear, only the target marker."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a navy half-ring gauge on a pale blue-grey slide, bold sans 48.2% inside, target tick crossing the arc near its top."
+      }
+    }
+  }
+}

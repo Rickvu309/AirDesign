@@ -59,10 +59,6 @@
         "answer": "yes",
         "evidence": "Ship-to-shore crane, Straddle carrier, Reach stacker and Yard tractor are parallel noun phrases at each tile's lower left."
       },
-      "picture-grid-name-people": {
-        "answer": "n/a",
-        "evidence": "The photographs feature cargo-handling equipment, without a portrait tile."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The large near-black heading and darker captions are clear on the white base."
@@ -149,10 +145,6 @@
         "answer": "yes",
         "evidence": "A left-aligned equipment name in noun-phrase form appears below each photo."
       },
-      "picture-grid-name-people": {
-        "answer": "n/a",
-        "evidence": "The subjects are the four machines and no person is the focus of a tile."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The heavy near-black heading and the machine captions are clearly visible against white."
@@ -178,10 +170,6 @@
       "picture-grid-captions-parallel": {
         "answer": "yes",
         "evidence": "All four caption baselines align beneath their photos, and each caption is a machine noun phrase."
-      },
-      "picture-grid-name-people": {
-        "answer": "n/a",
-        "evidence": "Machines are the tile subjects and no tile presents a person to name."
       },
       "header-contrast": {
         "answer": "yes",
@@ -428,6 +416,59 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:a039b50901397b132cbc851850c6e4e989676d938e6685f4e9bef6767bad7a0d",
+      "checklist": "sha256:b198dc383e8ecd5aae3ad285aa8aade7d6a2f2a6b688579d76b883a19a27441f",
+      "images": {
+        "clinical": "sha256:6789292f443847d588cc46f386bd30665572d6d2a4b051df18d21bf829664e28",
+        "consulting": "sha256:e82e48f1f575164c5387bb297363a42271ea197db9758a1f8f91639f43acf15e",
+        "editorial": "sha256:42dda85aae798c43078433b12a76a59a738e2170d8ab5cf383af4673a7c9f3b2",
+        "midnight": "sha256:21f5cf23777b0aba1517df668859c1f4490b6bb61c7b3419baffcc0de8c34ad6",
+        "neutral": "sha256:d0db54bc656af7a0db47d9c4f96ba7de4bf08b85ea6240f45785b3602266ebad",
+        "technical": "sha256:4a31fe224ab999e915eec2b1b3324a10f1d2950f77e69f374b8e11987277c5cc"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "picture-grid-name-people": {
+            "answer": "n/a",
+            "evidence": "The photographs feature cargo-handling equipment, without a portrait tile."
+          }
+        },
+        "neutral": {
+          "picture-grid-name-people": {
+            "answer": "n/a",
+            "evidence": "The subjects are the four machines and no person is the focus of a tile."
+          }
+        },
+        "technical": {
+          "picture-grid-name-people": {
+            "answer": "n/a",
+            "evidence": "Machines are the tile subjects and no tile presents a person to name."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "picture-grid-name-people",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "picture-grid-name-people",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "picture-grid-name-people",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

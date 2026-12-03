@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:ca6e3d65bd5c42c2be96a0f653b799daf3c73187d837b07063cd4b71d7b21355",
+    "consulting": "sha256:d152edcb90ee1f098a312fc93306bf90042ac40ae11627130e17a8d8967a0619",
+    "editorial": "sha256:283dbe7a4ab6570b90f0891c0449a480ec4ec6db006229448d14f201145a3ffe",
+    "midnight": "sha256:d1ce573b38f1847bbb2e1762bececda4cf962921ff5ed3407fb97b142ba52604",
+    "neutral": "sha256:4eaaff5533dfcbb8a9663ad95d0ba6f96766ca9d2dfb946d6784b8aa0ed4c547",
+    "technical": "sha256:c2a2d012c2324da6270aee4befdc968b8f3bf03fe594c399ac48a5ac7aa6be35"
+  },
   "answers": {
     "clinical": {
       "financial-table-order": {
@@ -49,22 +57,6 @@
         "answer": "yes",
         "evidence": "Dark slate row labels on white are far above 4.5:1; grey-blue header labels still read clearly."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No IBCS bars drawn."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns drawn."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
       "value-label-negative-format": {
         "answer": "yes",
         "evidence": "All negatives use parentheses consistently."
@@ -104,6 +96,22 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate-grey source line on white reads comfortably above 4.5:1."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns exist; the numbers sit in table cells."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: the figures are absolute amounts with negatives in parentheses, and no variance graphic."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: a white income statement table with bold subtotal rows and parenthesised costs in three year columns."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the slide has only table rows from Net sales to Net income with rules between them."
       }
     },
     "consulting": {
@@ -139,29 +147,9 @@
         "answer": "yes",
         "evidence": "'Operating profit' in the title matches the row label."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Navy-black labels and mid-grey header labels on white pass 4.5:1."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
       },
       "value-label-negative-format": {
         "answer": "yes",
@@ -202,6 +190,26 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Mid-grey source text on white is about 5.7:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Income statement table of Net sales to Net income by FY23-FY25; text rows, no horizontal bars."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The table holds numbers like 51.5 and (24.6) in columns; there are no bars with outside labels."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart; the slide is a three-year table only."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: a text table in a dark-blue sans with rows Net sales through Net income and three FY columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: the cells hold absolute values like 3.9, 5.4, 7.6 on the Operating profit row, with no variance graphics."
       }
     },
     "editorial": {
@@ -237,29 +245,9 @@
         "answer": "yes",
         "evidence": "Title's 'Operating profit' equals the row label."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black labels and warm grey headers on cream pass 4.5:1."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
       },
       "value-label-negative-format": {
         "answer": "yes",
@@ -300,6 +288,26 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Warm grey source text on cream is above 4.5:1."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "Table shows actual FY23-FY25 values only; no variance marks or variance columns."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a plain income statement table with row labels (Net sales to Net income) and figures in FY23-FY25 columns."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars at all: only text rows with numbers such as 51.5 and (24.6) and hairline row rules."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: the slide is a text table with bold subtotal rows (Gross profit, Operating profit, Net income)."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: a cream-background table of figures, with no plotted line or point labels."
       }
     },
     "midnight": {
@@ -335,29 +343,9 @@
         "answer": "yes",
         "evidence": "'Operating profit' consistent between title and row."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White labels and light blue-grey headers on dark navy are well above 4.5:1."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
       },
       "value-label-negative-format": {
         "answer": "yes",
@@ -398,6 +386,26 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Light grey-blue source line on dark navy is above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a dark-background table with indented rows such as Cost of sales and right-aligned FY columns, no bars."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars: only numeric cells like 26.9, 30.3, 34.4 in bold on the Gross profit row."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: white text on navy forms a table; nothing is plotted."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: a dark income statement table with FY23 to FY25 actuals and no delta columns or variance bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: the slide is a numeric table whose negatives such as (24.6) sit in right-aligned cells."
       }
     },
     "neutral": {
@@ -433,29 +441,9 @@
         "answer": "yes",
         "evidence": "Title and row both say 'Operating profit'."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black labels and grey headers on white pass 4.5:1."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
       },
       "value-label-negative-format": {
         "answer": "yes",
@@ -496,6 +484,26 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Mid-grey source on white is about 5.7:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Plain financial table with indented line items; no horizontal bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns are drawn, only table numerals in FY23/FY24/FY25 columns."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars: a white-background income statement table of text and numbers, with a rule above Net income."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: values are plain absolute numbers per fiscal year, with no variance bars or change labels."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: rows run from Net sales (51.5) to Net income (2.9) as figures only, no plotted points."
       }
     },
     "technical": {
@@ -531,29 +539,9 @@
         "answer": "yes",
         "evidence": "'Operating profit' in title and row."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy labels and slate headers on off-white pass 4.5:1."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
       },
       "value-label-negative-format": {
         "answer": "yes",
@@ -594,17 +582,218 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate source line on off-white is above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Table with Northwind Tools P&L rows; no bars."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Only tabular numbers with parentheses for negatives; no bars with outside labels."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: the pale-background slide is a table whose columns hold text figures, not drawn columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: there are no variance bars or pins, just FY23-FY25 values per line item."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: only rows of numbers, e.g. (17.0) for Selling and administration, with a bold Net income row."
       }
     }
   },
-  "images": {
-    "clinical": "sha256:ca6e3d65bd5c42c2be96a0f653b799daf3c73187d837b07063cd4b71d7b21355",
-    "consulting": "sha256:d152edcb90ee1f098a312fc93306bf90042ac40ae11627130e17a8d8967a0619",
-    "editorial": "sha256:283dbe7a4ab6570b90f0891c0449a480ec4ec6db006229448d14f201145a3ffe",
-    "midnight": "sha256:d1ce573b38f1847bbb2e1762bececda4cf962921ff5ed3407fb97b142ba52604",
-    "neutral": "sha256:4eaaff5533dfcbb8a9663ad95d0ba6f96766ca9d2dfb946d6784b8aa0ed4c547",
-    "technical": "sha256:c2a2d012c2324da6270aee4befdc968b8f3bf03fe594c399ac48a5ac7aa6be35"
-  },
+  "history": [
+    {
+      "definition": "sha256:1c23c6cf7822672c4f1d5f6d730dba3f99fe2393fcfa5a44d6fd37bf02dc8293",
+      "checklist": "sha256:254483082a3b1d14243dc3738d9d7b7fa6357903cb3b7bf203dbbdb59132f512",
+      "images": {
+        "clinical": "sha256:ca6e3d65bd5c42c2be96a0f653b799daf3c73187d837b07063cd4b71d7b21355",
+        "consulting": "sha256:d152edcb90ee1f098a312fc93306bf90042ac40ae11627130e17a8d8967a0619",
+        "editorial": "sha256:283dbe7a4ab6570b90f0891c0449a480ec4ec6db006229448d14f201145a3ffe",
+        "midnight": "sha256:d1ce573b38f1847bbb2e1762bececda4cf962921ff5ed3407fb97b142ba52604",
+        "neutral": "sha256:4eaaff5533dfcbb8a9663ad95d0ba6f96766ca9d2dfb946d6784b8aa0ed4c547",
+        "technical": "sha256:c2a2d012c2324da6270aee4befdc968b8f3bf03fe594c399ac48a5ac7aa6be35"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns drawn."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          }
+        },
+        "editorial": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:1c23c6cf7822672c4f1d5f6d730dba3f99fe2393fcfa5a44d6fd37bf02dc8293",
+      "checklist": "sha256:254483082a3b1d14243dc3738d9d7b7fa6357903cb3b7bf203dbbdb59132f512",
+      "images": {
+        "clinical": "sha256:ca6e3d65bd5c42c2be96a0f653b799daf3c73187d837b07063cd4b71d7b21355",
+        "consulting": "sha256:d152edcb90ee1f098a312fc93306bf90042ac40ae11627130e17a8d8967a0619",
+        "editorial": "sha256:283dbe7a4ab6570b90f0891c0449a480ec4ec6db006229448d14f201145a3ffe",
+        "midnight": "sha256:d1ce573b38f1847bbb2e1762bececda4cf962921ff5ed3407fb97b142ba52604",
+        "neutral": "sha256:4eaaff5533dfcbb8a9663ad95d0ba6f96766ca9d2dfb946d6784b8aa0ed4c547",
+        "technical": "sha256:c2a2d012c2324da6270aee4befdc968b8f3bf03fe594c399ac48a5ac7aa6be35"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          }
+        },
+        "consulting": {
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          }
+        },
+        "neutral": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          }
+        },
+        "technical": {
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:1c23c6cf7822672c4f1d5f6d730dba3f99fe2393fcfa5a44d6fd37bf02dc8293",
+      "checklist": "sha256:254483082a3b1d14243dc3738d9d7b7fa6357903cb3b7bf203dbbdb59132f512",
+      "images": {
+        "clinical": "sha256:ca6e3d65bd5c42c2be96a0f653b799daf3c73187d837b07063cd4b71d7b21355",
+        "consulting": "sha256:d152edcb90ee1f098a312fc93306bf90042ac40ae11627130e17a8d8967a0619",
+        "editorial": "sha256:283dbe7a4ab6570b90f0891c0449a480ec4ec6db006229448d14f201145a3ffe",
+        "midnight": "sha256:d1ce573b38f1847bbb2e1762bececda4cf962921ff5ed3407fb97b142ba52604",
+        "neutral": "sha256:4eaaff5533dfcbb8a9663ad95d0ba6f96766ca9d2dfb946d6784b8aa0ed4c547",
+        "technical": "sha256:c2a2d012c2324da6270aee4befdc968b8f3bf03fe594c399ac48a5ac7aa6be35"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No IBCS bars drawn."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          }
+        },
+        "midnight": {
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          }
+        }
+      }
+    }
+  ],
   "imageDiffs": {
     "clinical": {
       "judgedHash": "sha256:ca6e3d65bd5c42c2be96a0f653b799daf3c73187d837b07063cd4b71d7b21355",

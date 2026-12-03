@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:776a0adfcdbb50638d517d2e1318c8c13fdf6f1a07ea00a2dc2239e592b841a5",
+    "consulting": "sha256:4140daf83f92418ccb27c8ad84de6005a335b968cccd410f335150a7f5d0b498",
+    "editorial": "sha256:dcd9d485eb2240b93d96184fb4309b994d9d7caf8aaf6f07af7e1e77663de0ea",
+    "midnight": "sha256:cc06dd522672237bc884474af5369a2f53c6b529082f60ffa169bf05b11e425d",
+    "neutral": "sha256:bab6fb1c982878994dfedfccbe9f0cbe0f8e26b8c3920551e9c5b253720d4f86",
+    "technical": "sha256:002b6d2f2acbd0c4dce080b1b5fb558b7569c581a51b931177240b6e6659ad6f"
+  },
   "answers": {
     "clinical": {
       "cycle-closed-loop": {
@@ -25,10 +33,6 @@
         "answer": "yes",
         "evidence": "Each step is a short subject-plus-verb clause: 'More sellers join', 'Choice widens', 'More buyers come', 'Sales per seller rise'."
       },
-      "cycle-colour-key": {
-        "answer": "n/a",
-        "evidence": "The four steps share one grey fill and arcs one colour; only the labelled hub is tinted, so no key is needed."
-      },
       "cycle-one-direction": {
         "answer": "yes",
         "evidence": "All four arrowheads run clockwise (top, right, bottom, left)."
@@ -44,6 +48,10 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark text on pale grey steps and on the light blue hub, well above 4.5:1."
+      },
+      "cycle-colour-key": {
+        "answer": "no",
+        "evidence": "Centre box Growth flywheel is filled strong light blue with a blue border while the four step boxes are pale grey, and there is no key on the slide saying what the highlight means."
       }
     },
     "consulting": {
@@ -63,10 +71,6 @@
         "answer": "yes",
         "evidence": "All four are subject-plus-verb clauses."
       },
-      "cycle-colour-key": {
-        "answer": "n/a",
-        "evidence": "Steps share one fill; only the labelled hub is tinted."
-      },
       "cycle-one-direction": {
         "answer": "yes",
         "evidence": "All arrowheads run clockwise."
@@ -82,6 +86,10 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark navy text on light grey and periwinkle fills."
+      },
+      "cycle-colour-key": {
+        "answer": "no",
+        "evidence": "Growth flywheel centre box is a saturated periwinkle fill with bright blue outline against four light grey step boxes; no key or note explains the colour difference."
       }
     },
     "editorial": {
@@ -101,10 +109,6 @@
         "answer": "yes",
         "evidence": "All four are subject-plus-verb clauses."
       },
-      "cycle-colour-key": {
-        "answer": "n/a",
-        "evidence": "Steps share one beige fill; only the labelled hub is tinted terracotta."
-      },
       "cycle-one-direction": {
         "answer": "yes",
         "evidence": "All arrowheads run clockwise."
@@ -120,6 +124,10 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on beige and terracotta fills."
+      },
+      "cycle-colour-key": {
+        "answer": "no",
+        "evidence": "Centre Growth flywheel box is a terracotta fill with rust border while the four steps are beige; the slide carries no key for that difference."
       }
     },
     "midnight": {
@@ -139,10 +147,6 @@
         "answer": "yes",
         "evidence": "All four are subject-plus-verb clauses."
       },
-      "cycle-colour-key": {
-        "answer": "n/a",
-        "evidence": "Steps share one dark fill; only the labelled hub is brighter."
-      },
       "cycle-one-direction": {
         "answer": "yes",
         "evidence": "All arrowheads run clockwise."
@@ -158,6 +162,10 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "White text on dark navy and on mid-blue hub, well above 4.5:1."
+      },
+      "cycle-colour-key": {
+        "answer": "no",
+        "evidence": "Centre Growth flywheel box is a brighter mid-blue with a light blue outline against four dark navy step boxes, and nothing on the slide explains the distinction."
       }
     },
     "neutral": {
@@ -177,10 +185,6 @@
         "answer": "yes",
         "evidence": "All four are subject-plus-verb clauses."
       },
-      "cycle-colour-key": {
-        "answer": "n/a",
-        "evidence": "Steps share one fill; only the labelled hub is tinted."
-      },
       "cycle-one-direction": {
         "answer": "yes",
         "evidence": "All arrowheads run clockwise."
@@ -196,6 +200,10 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on pale grey and periwinkle fills."
+      },
+      "cycle-colour-key": {
+        "answer": "no",
+        "evidence": "Growth flywheel centre is filled periwinkle with a blue border while the other four steps are pale grey; no legend or note explains why."
       }
     },
     "technical": {
@@ -215,10 +223,6 @@
         "answer": "yes",
         "evidence": "All four are subject-plus-verb clauses; 'Sales per seller rise' wraps to two lines but keeps the same form."
       },
-      "cycle-colour-key": {
-        "answer": "n/a",
-        "evidence": "Steps share one fill; only the labelled hub is tinted."
-      },
       "cycle-one-direction": {
         "answer": "yes",
         "evidence": "All arrowheads run clockwise."
@@ -234,59 +238,11 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark navy text on pale and mid-blue fills."
+      },
+      "cycle-colour-key": {
+        "answer": "no",
+        "evidence": "Centre Growth flywheel box is a darker steel-blue fill with navy border against four pale blue-grey step boxes; there is no key stating what the centre fill means."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:776a0adfcdbb50638d517d2e1318c8c13fdf6f1a07ea00a2dc2239e592b841a5",
-    "consulting": "sha256:4140daf83f92418ccb27c8ad84de6005a335b968cccd410f335150a7f5d0b498",
-    "editorial": "sha256:dcd9d485eb2240b93d96184fb4309b994d9d7caf8aaf6f07af7e1e77663de0ea",
-    "midnight": "sha256:cc06dd522672237bc884474af5369a2f53c6b529082f60ffa169bf05b11e425d",
-    "neutral": "sha256:bab6fb1c982878994dfedfccbe9f0cbe0f8e26b8c3920551e9c5b253720d4f86",
-    "technical": "sha256:002b6d2f2acbd0c4dce080b1b5fb558b7569c581a51b931177240b6e6659ad6f"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:776a0adfcdbb50638d517d2e1318c8c13fdf6f1a07ea00a2dc2239e592b841a5",
-      "freshHash": "sha256:776a0adfcdbb50638d517d2e1318c8c13fdf6f1a07ea00a2dc2239e592b841a5",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:4140daf83f92418ccb27c8ad84de6005a335b968cccd410f335150a7f5d0b498",
-      "freshHash": "sha256:4140daf83f92418ccb27c8ad84de6005a335b968cccd410f335150a7f5d0b498",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:dcd9d485eb2240b93d96184fb4309b994d9d7caf8aaf6f07af7e1e77663de0ea",
-      "freshHash": "sha256:dcd9d485eb2240b93d96184fb4309b994d9d7caf8aaf6f07af7e1e77663de0ea",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:cc06dd522672237bc884474af5369a2f53c6b529082f60ffa169bf05b11e425d",
-      "freshHash": "sha256:cc06dd522672237bc884474af5369a2f53c6b529082f60ffa169bf05b11e425d",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:bab6fb1c982878994dfedfccbe9f0cbe0f8e26b8c3920551e9c5b253720d4f86",
-      "freshHash": "sha256:bab6fb1c982878994dfedfccbe9f0cbe0f8e26b8c3920551e9c5b253720d4f86",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:002b6d2f2acbd0c4dce080b1b5fb558b7569c581a51b931177240b6e6659ad6f",
-      "freshHash": "sha256:002b6d2f2acbd0c4dce080b1b5fb558b7569c581a51b931177240b6e6659ad6f",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -668,6 +624,139 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:df552b91604f9405f3f357b034c36546673c4f59e3bf15fc4ba526f3417fa3c0",
+      "checklist": "sha256:0c13e9f0f8bec7957b7ded0b5fe479c4fa9c9bcb02409b7eaef7feb2725c5656",
+      "images": {
+        "clinical": "sha256:776a0adfcdbb50638d517d2e1318c8c13fdf6f1a07ea00a2dc2239e592b841a5",
+        "consulting": "sha256:4140daf83f92418ccb27c8ad84de6005a335b968cccd410f335150a7f5d0b498",
+        "editorial": "sha256:dcd9d485eb2240b93d96184fb4309b994d9d7caf8aaf6f07af7e1e77663de0ea",
+        "midnight": "sha256:cc06dd522672237bc884474af5369a2f53c6b529082f60ffa169bf05b11e425d",
+        "neutral": "sha256:bab6fb1c982878994dfedfccbe9f0cbe0f8e26b8c3920551e9c5b253720d4f86",
+        "technical": "sha256:002b6d2f2acbd0c4dce080b1b5fb558b7569c581a51b931177240b6e6659ad6f"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "cycle-colour-key": {
+            "answer": "n/a",
+            "evidence": "The four steps share one grey fill and arcs one colour; only the labelled hub is tinted, so no key is needed."
+          }
+        },
+        "consulting": {
+          "cycle-colour-key": {
+            "answer": "n/a",
+            "evidence": "Steps share one fill; only the labelled hub is tinted."
+          }
+        },
+        "editorial": {
+          "cycle-colour-key": {
+            "answer": "n/a",
+            "evidence": "Steps share one beige fill; only the labelled hub is tinted terracotta."
+          }
+        },
+        "midnight": {
+          "cycle-colour-key": {
+            "answer": "n/a",
+            "evidence": "Steps share one dark fill; only the labelled hub is brighter."
+          }
+        },
+        "neutral": {
+          "cycle-colour-key": {
+            "answer": "n/a",
+            "evidence": "Steps share one fill; only the labelled hub is tinted."
+          }
+        },
+        "technical": {
+          "cycle-colour-key": {
+            "answer": "n/a",
+            "evidence": "Steps share one fill; only the labelled hub is tinted."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "cycle-colour-key",
+          "reasons": ["applicable-na"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        },
+        {
+          "style": "consulting",
+          "rule": "cycle-colour-key",
+          "reasons": ["applicable-na"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        },
+        {
+          "style": "editorial",
+          "rule": "cycle-colour-key",
+          "reasons": ["applicable-na"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        },
+        {
+          "style": "midnight",
+          "rule": "cycle-colour-key",
+          "reasons": ["applicable-na"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        },
+        {
+          "style": "neutral",
+          "rule": "cycle-colour-key",
+          "reasons": ["applicable-na"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        },
+        {
+          "style": "technical",
+          "rule": "cycle-colour-key",
+          "reasons": ["applicable-na"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        }
+      ]
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:776a0adfcdbb50638d517d2e1318c8c13fdf6f1a07ea00a2dc2239e592b841a5",
+      "freshHash": "sha256:776a0adfcdbb50638d517d2e1318c8c13fdf6f1a07ea00a2dc2239e592b841a5",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:4140daf83f92418ccb27c8ad84de6005a335b968cccd410f335150a7f5d0b498",
+      "freshHash": "sha256:4140daf83f92418ccb27c8ad84de6005a335b968cccd410f335150a7f5d0b498",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:dcd9d485eb2240b93d96184fb4309b994d9d7caf8aaf6f07af7e1e77663de0ea",
+      "freshHash": "sha256:dcd9d485eb2240b93d96184fb4309b994d9d7caf8aaf6f07af7e1e77663de0ea",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:cc06dd522672237bc884474af5369a2f53c6b529082f60ffa169bf05b11e425d",
+      "freshHash": "sha256:cc06dd522672237bc884474af5369a2f53c6b529082f60ffa169bf05b11e425d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:bab6fb1c982878994dfedfccbe9f0cbe0f8e26b8c3920551e9c5b253720d4f86",
+      "freshHash": "sha256:bab6fb1c982878994dfedfccbe9f0cbe0f8e26b8c3920551e9c5b253720d4f86",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:002b6d2f2acbd0c4dce080b1b5fb558b7569c581a51b931177240b6e6659ad6f",
+      "freshHash": "sha256:002b6d2f2acbd0c4dce080b1b5fb558b7569c581a51b931177240b6e6659ad6f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

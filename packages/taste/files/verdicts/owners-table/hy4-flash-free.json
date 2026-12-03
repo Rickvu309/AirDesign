@@ -57,10 +57,6 @@
         "answer": "yes",
         "evidence": "Heads like People and Technology use the same plain wording as the key's role names."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars or beside-bar labels on this slide."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Key, headers and cell letters are dark on white with measured ratios above 6:1."
@@ -114,10 +110,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The heads use everyday function names that match the plain wording of the key."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars appear, so there are no bar-side label boxes to align."
       },
       "label-contrast": {
         "answer": "yes",
@@ -173,10 +165,6 @@
         "answer": "yes",
         "evidence": "The heads and key use ordinary words such as Finance and People without jargon."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars or adjacent category labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Key, heads and cell letters read dark on cream or cream on rust at ratios above 5:1."
@@ -230,10 +218,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Heads and key entries use plain terms like People and Technology."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no bars and therefore no bar-category labels to align."
       },
       "label-contrast": {
         "answer": "yes",
@@ -289,10 +273,6 @@
         "answer": "yes",
         "evidence": "Plain-language heads such as Operations and Finance match the plain key wording."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars are drawn, so no beside-bar labels are present."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Headers, key and letters are dark on white with ratios near or above 6:1."
@@ -346,10 +326,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The heads and key use plain words such as People and Technology with no invented jargon."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars or label boxes appear on the slide."
       },
       "label-contrast": {
         "answer": "yes",
@@ -620,6 +596,95 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:2a64e96cb3636b4e34285164f0a589837b5907a903f680937fdc8aa82ae9545c",
+      "checklist": "sha256:1b018d906e582c2a21649660d06b30496cd363133335ec80322995698c15690f",
+      "images": {
+        "clinical": "sha256:326b8abddd47a412f3a41149306565a57589d91e038e99a61816900863d34a49",
+        "consulting": "sha256:ed13425502a4a846128986f139892396f63c6bdda91f746b2545d680993ed97c",
+        "editorial": "sha256:1f8c8ca0f52ceea17bcac6c6a73357037e895b666b4004343a4cc2d55671626a",
+        "midnight": "sha256:d0cce5f69559efbef6bf8872fb81af2c74c99f913fcdcde8319c18303eaa542d",
+        "neutral": "sha256:96c4d8a9fdf774b746576a119856a7870efa0ed1b1980e38f2a8d5ec49324d14",
+        "technical": "sha256:32775645184ed9c1af8aa178e56495e49dc79459a9a7f39ab6ead3ae2a8f02bd"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars or beside-bar labels on this slide."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars appear, so there are no bar-side label boxes to align."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars or adjacent category labels."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no bars and therefore no bar-category labels to align."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars are drawn, so no beside-bar labels are present."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars or label boxes appear on the slide."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

@@ -6,7 +6,15 @@
     "vendor": "tencent",
     "model": "hy4-flash-free"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:2a66d8ce75357e6e7c3e5780ec91fc8e68a60ef652dd85b072238d8cec00d572",
+    "consulting": "sha256:fbd15d4e6cea3a03128c9028c179cc58df895c42419003bb5c312ab7e1310eac",
+    "editorial": "sha256:3b3a7f0158ca388797a59578fe9d78002ca8f7238fe5bbf73c4d305aa5d9af58",
+    "midnight": "sha256:e3df4ad6266283ba62c99be7569e47dce811b7e7f1c0e47a7513bec5fac2c798",
+    "neutral": "sha256:a9dda53fa8163d18448620c4024180b4e5a12366ef0d0810ee0d95dcbab65862",
+    "technical": "sha256:b1b73af3c0785fba298c440333c916ac01d81134b147374e28502cf074c3cd67"
+  },
   "answers": {
     "clinical": {
       "contact-reachable": {
@@ -20,10 +28,6 @@
       "contact-phone-style": {
         "answer": "yes",
         "evidence": "Every number uses '+44 20 7946 XXXX', and no address is given."
-      },
-      "contact-real-portrait": {
-        "answer": "yes",
-        "evidence": "The avatars are initials in circles, not photos, so there is no stock or missing portrait to judge."
       },
       "contact-name-first": {
         "answer": "yes",
@@ -45,13 +49,13 @@
         "answer": "yes",
         "evidence": "Plain terms such as Engagement partner and Operations lead match the card text with no jargon conflict."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars exist on the slide."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Names, phones and emails are near-black on white, and the muted roles still exceed 4.5:1."
+      },
+      "contact-real-portrait": {
+        "answer": "n/a",
+        "evidence": "No photos are shown: the three listed people (Maya Chen, Sam Okafor, Lena Berg) each have a pale circular badge with initials MC, SO and LB instead of a portrait."
       }
     },
     "consulting": {
@@ -90,10 +94,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Roles such as Operations lead and Finance lead are plain and consistent across cards."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no bars and therefore no bar labels to align."
       },
       "label-contrast": {
         "answer": "yes",
@@ -137,10 +137,6 @@
         "answer": "yes",
         "evidence": "The role labels use everyday words aligned with the rest of the card."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bar chart is shown, so this alignment rule does not apply."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black text and muted brown-grey roles both clear AA on cream."
@@ -158,10 +154,6 @@
       "contact-phone-style": {
         "answer": "yes",
         "evidence": "The numbers all follow +44 20 7946 with four digits, and no address is listed."
-      },
-      "contact-real-portrait": {
-        "answer": "yes",
-        "evidence": "The circles contain initials only, so there are no photos to be stock or missing."
       },
       "contact-name-first": {
         "answer": "yes",
@@ -183,10 +175,6 @@
         "answer": "yes",
         "evidence": "Role words such as Finance lead are plain and agree with the card they accompany."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars, so no bar-label alignment applies."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White text on navy is well above AA, and the dimmer role text remains above 4.5:1."
@@ -204,10 +192,6 @@
       "contact-phone-style": {
         "answer": "yes",
         "evidence": "All numbers are in the same +44 20 7946 XXXX style, and no address is supplied."
-      },
-      "contact-real-portrait": {
-        "answer": "yes",
-        "evidence": "Only initials appear in the circles, so the conditional photo rule does not apply."
       },
       "contact-name-first": {
         "answer": "yes",
@@ -229,10 +213,6 @@
         "answer": "yes",
         "evidence": "The role labels use the same plain vocabulary as the rest of the card."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars are shown, so there are no bar-side labels to align."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Text is dark on white with muted role lines still above AA contrast."
@@ -250,10 +230,6 @@
       "contact-phone-style": {
         "answer": "yes",
         "evidence": "Every number is formatted +44 20 7946 followed by four digits, with no address."
-      },
-      "contact-real-portrait": {
-        "answer": "yes",
-        "evidence": "The avatars are initials in circles, not photos, so no portrait test applies."
       },
       "contact-name-first": {
         "answer": "yes",
@@ -275,66 +251,14 @@
         "answer": "yes",
         "evidence": "Plain role labels like Engagement partner match the wording on the cards."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no bars with categories to align."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Names and contact lines are near-black on white, with roles still above 4.5:1."
+      },
+      "contact-real-portrait": {
+        "answer": "n/a",
+        "evidence": "No images of people appear: three contact columns show Maya Chen, Sam Okafor and Lena Berg with circular MC, SO and LB tokens rather than real or stock photos."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:2a66d8ce75357e6e7c3e5780ec91fc8e68a60ef652dd85b072238d8cec00d572",
-    "consulting": "sha256:fbd15d4e6cea3a03128c9028c179cc58df895c42419003bb5c312ab7e1310eac",
-    "editorial": "sha256:3b3a7f0158ca388797a59578fe9d78002ca8f7238fe5bbf73c4d305aa5d9af58",
-    "midnight": "sha256:e3df4ad6266283ba62c99be7569e47dce811b7e7f1c0e47a7513bec5fac2c798",
-    "neutral": "sha256:a9dda53fa8163d18448620c4024180b4e5a12366ef0d0810ee0d95dcbab65862",
-    "technical": "sha256:b1b73af3c0785fba298c440333c916ac01d81134b147374e28502cf074c3cd67"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:2a66d8ce75357e6e7c3e5780ec91fc8e68a60ef652dd85b072238d8cec00d572",
-      "freshHash": "sha256:2a66d8ce75357e6e7c3e5780ec91fc8e68a60ef652dd85b072238d8cec00d572",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:fbd15d4e6cea3a03128c9028c179cc58df895c42419003bb5c312ab7e1310eac",
-      "freshHash": "sha256:fbd15d4e6cea3a03128c9028c179cc58df895c42419003bb5c312ab7e1310eac",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:3b3a7f0158ca388797a59578fe9d78002ca8f7238fe5bbf73c4d305aa5d9af58",
-      "freshHash": "sha256:3b3a7f0158ca388797a59578fe9d78002ca8f7238fe5bbf73c4d305aa5d9af58",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:e3df4ad6266283ba62c99be7569e47dce811b7e7f1c0e47a7513bec5fac2c798",
-      "freshHash": "sha256:e3df4ad6266283ba62c99be7569e47dce811b7e7f1c0e47a7513bec5fac2c798",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:a9dda53fa8163d18448620c4024180b4e5a12366ef0d0810ee0d95dcbab65862",
-      "freshHash": "sha256:a9dda53fa8163d18448620c4024180b4e5a12366ef0d0810ee0d95dcbab65862",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:b1b73af3c0785fba298c440333c916ac01d81134b147374e28502cf074c3cd67",
-      "freshHash": "sha256:b1b73af3c0785fba298c440333c916ac01d81134b147374e28502cf074c3cd67",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -620,6 +544,205 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:327492fc01b34127f10971be54b0fbf2d303ac782d005b700a21811384e06e6b",
+      "checklist": "sha256:29ef8706dadec379656bc5ce49883188240db349898b0ad53dee8ae10c293772",
+      "images": {
+        "clinical": "sha256:2a66d8ce75357e6e7c3e5780ec91fc8e68a60ef652dd85b072238d8cec00d572",
+        "consulting": "sha256:fbd15d4e6cea3a03128c9028c179cc58df895c42419003bb5c312ab7e1310eac",
+        "editorial": "sha256:3b3a7f0158ca388797a59578fe9d78002ca8f7238fe5bbf73c4d305aa5d9af58",
+        "midnight": "sha256:e3df4ad6266283ba62c99be7569e47dce811b7e7f1c0e47a7513bec5fac2c798",
+        "neutral": "sha256:a9dda53fa8163d18448620c4024180b4e5a12366ef0d0810ee0d95dcbab65862",
+        "technical": "sha256:b1b73af3c0785fba298c440333c916ac01d81134b147374e28502cf074c3cd67"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "neutral": {
+          "contact-real-portrait": {
+            "answer": "yes",
+            "evidence": "Only initials appear in the circles, so the conditional photo rule does not apply."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "neutral",
+          "rule": "contact-real-portrait",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gpt-6.2-sol"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:327492fc01b34127f10971be54b0fbf2d303ac782d005b700a21811384e06e6b",
+      "checklist": "sha256:29ef8706dadec379656bc5ce49883188240db349898b0ad53dee8ae10c293772",
+      "images": {
+        "clinical": "sha256:2a66d8ce75357e6e7c3e5780ec91fc8e68a60ef652dd85b072238d8cec00d572",
+        "consulting": "sha256:fbd15d4e6cea3a03128c9028c179cc58df895c42419003bb5c312ab7e1310eac",
+        "editorial": "sha256:3b3a7f0158ca388797a59578fe9d78002ca8f7238fe5bbf73c4d305aa5d9af58",
+        "midnight": "sha256:e3df4ad6266283ba62c99be7569e47dce811b7e7f1c0e47a7513bec5fac2c798",
+        "neutral": "sha256:a9dda53fa8163d18448620c4024180b4e5a12366ef0d0810ee0d95dcbab65862",
+        "technical": "sha256:b1b73af3c0785fba298c440333c916ac01d81134b147374e28502cf074c3cd67"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "contact-real-portrait": {
+            "answer": "yes",
+            "evidence": "The circles contain initials only, so there are no photos to be stock or missing."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars, so no bar-label alignment applies."
+          }
+        },
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars exist on the slide."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no bars and therefore no bar labels to align."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bar chart is shown, so this alignment rule does not apply."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars are shown, so there are no bar-side labels to align."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no bars with categories to align."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
+          "rule": "contact-real-portrait",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:327492fc01b34127f10971be54b0fbf2d303ac782d005b700a21811384e06e6b",
+      "checklist": "sha256:29ef8706dadec379656bc5ce49883188240db349898b0ad53dee8ae10c293772",
+      "images": {
+        "clinical": "sha256:2a66d8ce75357e6e7c3e5780ec91fc8e68a60ef652dd85b072238d8cec00d572",
+        "consulting": "sha256:fbd15d4e6cea3a03128c9028c179cc58df895c42419003bb5c312ab7e1310eac",
+        "editorial": "sha256:3b3a7f0158ca388797a59578fe9d78002ca8f7238fe5bbf73c4d305aa5d9af58",
+        "midnight": "sha256:e3df4ad6266283ba62c99be7569e47dce811b7e7f1c0e47a7513bec5fac2c798",
+        "neutral": "sha256:a9dda53fa8163d18448620c4024180b4e5a12366ef0d0810ee0d95dcbab65862",
+        "technical": "sha256:b1b73af3c0785fba298c440333c916ac01d81134b147374e28502cf074c3cd67"
+      },
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "contact-real-portrait": {
+            "answer": "yes",
+            "evidence": "The avatars are initials in circles, not photos, so there is no stock or missing portrait to judge."
+          }
+        },
+        "technical": {
+          "contact-real-portrait": {
+            "answer": "yes",
+            "evidence": "The avatars are initials in circles, not photos, so no portrait test applies."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:2a66d8ce75357e6e7c3e5780ec91fc8e68a60ef652dd85b072238d8cec00d572",
+      "freshHash": "sha256:2a66d8ce75357e6e7c3e5780ec91fc8e68a60ef652dd85b072238d8cec00d572",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:fbd15d4e6cea3a03128c9028c179cc58df895c42419003bb5c312ab7e1310eac",
+      "freshHash": "sha256:fbd15d4e6cea3a03128c9028c179cc58df895c42419003bb5c312ab7e1310eac",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:3b3a7f0158ca388797a59578fe9d78002ca8f7238fe5bbf73c4d305aa5d9af58",
+      "freshHash": "sha256:3b3a7f0158ca388797a59578fe9d78002ca8f7238fe5bbf73c4d305aa5d9af58",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:e3df4ad6266283ba62c99be7569e47dce811b7e7f1c0e47a7513bec5fac2c798",
+      "freshHash": "sha256:e3df4ad6266283ba62c99be7569e47dce811b7e7f1c0e47a7513bec5fac2c798",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:a9dda53fa8163d18448620c4024180b4e5a12366ef0d0810ee0d95dcbab65862",
+      "freshHash": "sha256:a9dda53fa8163d18448620c4024180b4e5a12366ef0d0810ee0d95dcbab65862",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:b1b73af3c0785fba298c440333c916ac01d81134b147374e28502cf074c3cd67",
+      "freshHash": "sha256:b1b73af3c0785fba298c440333c916ac01d81134b147374e28502cf074c3cd67",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

@@ -55,10 +55,6 @@
         "answer": "yes",
         "evidence": "Do is printed over the left column and Don’t over the right."
       },
-      "do-and-dont-mark-pair": {
-        "answer": "n/a",
-        "evidence": "The words Do and Don’t carry the distinction, with no paired symbols."
-      },
       "do-and-dont-not-colour-alone": {
         "answer": "yes",
         "evidence": "Both headings are readable words and use matching ink."
@@ -92,10 +88,6 @@
       "do-and-dont-sides-named": {
         "answer": "yes",
         "evidence": "The cream table has the bold headings Do and Don’t."
-      },
-      "do-and-dont-mark-pair": {
-        "answer": "n/a",
-        "evidence": "Headings identify the two sides without any marks."
       },
       "do-and-dont-not-colour-alone": {
         "answer": "yes",
@@ -207,10 +199,6 @@
         "answer": "yes",
         "evidence": "Do and Don’t are explicit bold headings above the two text columns."
       },
-      "do-and-dont-mark-pair": {
-        "answer": "n/a",
-        "evidence": "No signs or pictograms distinguish the sides because the headings do so."
-      },
       "do-and-dont-not-colour-alone": {
         "answer": "yes",
         "evidence": "The same dark ink is used on both sides and the heading words tell them apart."
@@ -288,5 +276,60 @@
       "percentOverDelta": 0,
       "maxChannelDelta": 0
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:37789aeb75e119f6e933099ffc4b5e82feb5f87dd98c258c750898b9daa34789",
+      "checklist": "sha256:985a8a411a76f81095fa0863cbd0fc9d3d7d36dc889553ff2c53d6e762fa9a33",
+      "images": {
+        "clinical": "sha256:185d5841f0f293c82cdcb44117539bb587dc686817afacc4d434732f10e5bd5f",
+        "consulting": "sha256:69ac2ae82b28ce28e877ad02cf04642e0f25c0ade59cdde214f1adcbc82062e6",
+        "editorial": "sha256:5d75513d631fe813045334a497c7c8b1b3c97472d3ba67dd4eaa2b49d78e66e4",
+        "midnight": "sha256:21d3c655b2b3470cce172650515f7a27174e57474d8bb1d59b1af7099ef550aa",
+        "neutral": "sha256:e3e5ba5a086c233bf6af37cfcef919551b00d8f87b1956ec1da226f7f5fda868",
+        "technical": "sha256:c905659dadf82c2e7915e76e51df3c402ccd895fcdd3d373f0c5ac2fc29026ce"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "do-and-dont-mark-pair": {
+            "answer": "n/a",
+            "evidence": "The words Do and Don’t carry the distinction, with no paired symbols."
+          }
+        },
+        "editorial": {
+          "do-and-dont-mark-pair": {
+            "answer": "n/a",
+            "evidence": "Headings identify the two sides without any marks."
+          }
+        },
+        "technical": {
+          "do-and-dont-mark-pair": {
+            "answer": "n/a",
+            "evidence": "No signs or pictograms distinguish the sides because the headings do so."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "do-and-dont-mark-pair",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "do-and-dont-mark-pair",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "do-and-dont-mark-pair",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    }
+  ]
 }

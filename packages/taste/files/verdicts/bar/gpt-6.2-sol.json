@@ -14,14 +14,6 @@
         "answer": "yes",
         "evidence": "The displayed rates descend 337, 335, 300, 294, 285, 279."
       },
-      "bar-flat-marks": {
-        "answer": "yes",
-        "evidence": "The six rectangles are horizontal and square-ended with all right tips visible."
-      },
-      "bar-focus": {
-        "answer": "yes",
-        "evidence": "Only North Carolina, the first state named and the leading rate, receives an accent."
-      },
       "bar-grouped-comparison": {
         "answer": "n/a",
         "evidence": "One bar appears per state."
@@ -54,10 +46,6 @@
         "answer": "yes",
         "evidence": "State names and value labels are horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The Carolina names fit unobstructed in full."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "All six state names terminate at the same edge beside the baseline."
@@ -74,21 +62,9 @@
         "answer": "n/a",
         "evidence": "The states' rates appear as horizontal bars."
       },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The labels give absolute arrest rates without reference differences."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There are no line points in the assault-rate plot."
-      },
       "value-label-negative-format": {
         "answer": "n/a",
         "evidence": "All the assault rates are positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The public arrest-rate exhibit has no IBCS quantities."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -114,10 +90,6 @@
         "answer": "yes",
         "evidence": "The two-line subtitle names assault arrests per 100,000 residents, the United States and 1973."
       },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title describes a crime statistic rather than a financial reporting unit or scenario."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark heading and blue-grey subtitle use white as the background."
@@ -130,10 +102,6 @@
         "answer": "yes",
         "evidence": "The attribution sits immediately below the last state bar."
       },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The start of the source aligns with the heading and subtitle's left edge."
-      },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "The blue-grey credit is on white."
@@ -143,14 +111,6 @@
       "bar-category-order": {
         "answer": "yes",
         "evidence": "The displayed rates descend 337, 335, 300, 294, 285, 279."
-      },
-      "bar-flat-marks": {
-        "answer": "yes",
-        "evidence": "The six rectangles are horizontal and square-ended with all right tips visible."
-      },
-      "bar-focus": {
-        "answer": "yes",
-        "evidence": "Only North Carolina, the first state named and the leading rate, receives an accent."
       },
       "bar-grouped-comparison": {
         "answer": "n/a",
@@ -184,10 +144,6 @@
         "answer": "yes",
         "evidence": "State names and value labels are horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The Carolina names fit unobstructed in full."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "All six state names terminate at the same edge beside the baseline."
@@ -199,18 +155,6 @@
       "value-label-exterior-bar": {
         "answer": "n/a",
         "evidence": "Although all positive values sit past the right tips, this is a crime statistics chart with no IBCS context."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The states' rates appear as horizontal bars."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The labels give absolute arrest rates without reference differences."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There are no line points in the assault-rate plot."
       },
       "value-label-negative-format": {
         "answer": "n/a",
@@ -244,10 +188,6 @@
         "answer": "yes",
         "evidence": "The two-line subtitle names assault arrests per 100,000 residents, the United States and 1973."
       },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title describes a crime statistic rather than a financial reporting unit or scenario."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy headline and charcoal subtitle appear on white."
@@ -260,10 +200,6 @@
         "answer": "yes",
         "evidence": "The attribution sits immediately below the last state bar."
       },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The start of the source aligns with the heading and subtitle's left edge."
-      },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "The dataset line sits in dark grey on white."
@@ -273,14 +209,6 @@
       "bar-category-order": {
         "answer": "yes",
         "evidence": "The displayed rates descend 337, 335, 300, 294, 285, 279."
-      },
-      "bar-flat-marks": {
-        "answer": "yes",
-        "evidence": "The six rectangles are horizontal and square-ended with all right tips visible."
-      },
-      "bar-focus": {
-        "answer": "yes",
-        "evidence": "Only North Carolina, the first state named and the leading rate, receives an accent."
       },
       "bar-grouped-comparison": {
         "answer": "n/a",
@@ -314,10 +242,6 @@
         "answer": "yes",
         "evidence": "State names and value labels are horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The Carolina names fit unobstructed in full."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "All six state names terminate at the same edge beside the baseline."
@@ -333,22 +257,6 @@
       "value-label-exterior-column": {
         "answer": "n/a",
         "evidence": "The states' rates appear as horizontal bars."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The labels give absolute arrest rates without reference differences."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There are no line points in the assault-rate plot."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All the assault rates are positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The public arrest-rate exhibit has no IBCS quantities."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -374,10 +282,6 @@
         "answer": "yes",
         "evidence": "The two-line subtitle names assault arrests per 100,000 residents, the United States and 1973."
       },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title describes a crime statistic rather than a financial reporting unit or scenario."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The bold black header and brown-grey context sit on cream."
@@ -390,10 +294,6 @@
         "answer": "yes",
         "evidence": "The attribution sits immediately below the last state bar."
       },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The start of the source aligns with the heading and subtitle's left edge."
-      },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Brown-grey attribution sits against cream."
@@ -403,14 +303,6 @@
       "bar-category-order": {
         "answer": "yes",
         "evidence": "The displayed rates descend 337, 335, 300, 294, 285, 279."
-      },
-      "bar-flat-marks": {
-        "answer": "yes",
-        "evidence": "The six rectangles are horizontal and square-ended with all right tips visible."
-      },
-      "bar-focus": {
-        "answer": "yes",
-        "evidence": "Only North Carolina, the first state named and the leading rate, receives an accent."
       },
       "bar-grouped-comparison": {
         "answer": "n/a",
@@ -444,10 +336,6 @@
         "answer": "yes",
         "evidence": "State names and value labels are horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The Carolina names fit unobstructed in full."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "All six state names terminate at the same edge beside the baseline."
@@ -460,25 +348,9 @@
         "answer": "n/a",
         "evidence": "Although all positive values sit past the right tips, this is a crime statistics chart with no IBCS context."
       },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The states' rates appear as horizontal bars."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The labels give absolute arrest rates without reference differences."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There are no line points in the assault-rate plot."
-      },
       "value-label-negative-format": {
         "answer": "n/a",
         "evidence": "All the assault rates are positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The public arrest-rate exhibit has no IBCS quantities."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -504,10 +376,6 @@
         "answer": "yes",
         "evidence": "The two-line subtitle names assault arrests per 100,000 residents, the United States and 1973."
       },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title describes a crime statistic rather than a financial reporting unit or scenario."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White title and pale blue-grey subtitle sit on dark navy."
@@ -520,10 +388,6 @@
         "answer": "yes",
         "evidence": "The attribution sits immediately below the last state bar."
       },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The start of the source aligns with the heading and subtitle's left edge."
-      },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "The pale blue-grey USArrests attribution is on dark navy."
@@ -533,14 +397,6 @@
       "bar-category-order": {
         "answer": "yes",
         "evidence": "The displayed rates descend 337, 335, 300, 294, 285, 279."
-      },
-      "bar-flat-marks": {
-        "answer": "yes",
-        "evidence": "The six rectangles are horizontal and square-ended with all right tips visible."
-      },
-      "bar-focus": {
-        "answer": "yes",
-        "evidence": "Only North Carolina, the first state named and the leading rate, receives an accent."
       },
       "bar-grouped-comparison": {
         "answer": "n/a",
@@ -574,10 +430,6 @@
         "answer": "yes",
         "evidence": "State names and value labels are horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The Carolina names fit unobstructed in full."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "All six state names terminate at the same edge beside the baseline."
@@ -590,14 +442,6 @@
         "answer": "n/a",
         "evidence": "Although all positive values sit past the right tips, this is a crime statistics chart with no IBCS context."
       },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The states' rates appear as horizontal bars."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The labels give absolute arrest rates without reference differences."
-      },
       "value-label-selective-line": {
         "answer": "n/a",
         "evidence": "There are no line points in the assault-rate plot."
@@ -605,10 +449,6 @@
       "value-label-negative-format": {
         "answer": "n/a",
         "evidence": "All the assault rates are positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The public arrest-rate exhibit has no IBCS quantities."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -634,10 +474,6 @@
         "answer": "yes",
         "evidence": "The two-line subtitle names assault arrests per 100,000 residents, the United States and 1973."
       },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title describes a crime statistic rather than a financial reporting unit or scenario."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Black headline and slate subtitle stand against white."
@@ -650,10 +486,6 @@
         "answer": "yes",
         "evidence": "The attribution sits immediately below the last state bar."
       },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The start of the source aligns with the heading and subtitle's left edge."
-      },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate source lettering sits on white."
@@ -663,14 +495,6 @@
       "bar-category-order": {
         "answer": "yes",
         "evidence": "The displayed rates descend 337, 335, 300, 294, 285, 279."
-      },
-      "bar-flat-marks": {
-        "answer": "yes",
-        "evidence": "The six rectangles are horizontal and square-ended with all right tips visible."
-      },
-      "bar-focus": {
-        "answer": "yes",
-        "evidence": "Only North Carolina, the first state named and the leading rate, receives an accent."
       },
       "bar-grouped-comparison": {
         "answer": "n/a",
@@ -704,10 +528,6 @@
         "answer": "yes",
         "evidence": "State names and value labels are horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The Carolina names fit unobstructed in full."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "All six state names terminate at the same edge beside the baseline."
@@ -719,26 +539,6 @@
       "value-label-exterior-bar": {
         "answer": "n/a",
         "evidence": "Although all positive values sit past the right tips, this is a crime statistics chart with no IBCS context."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The states' rates appear as horizontal bars."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The labels give absolute arrest rates without reference differences."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There are no line points in the assault-rate plot."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All the assault rates are positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The public arrest-rate exhibit has no IBCS quantities."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -764,10 +564,6 @@
         "answer": "yes",
         "evidence": "The two-line subtitle names assault arrests per 100,000 residents, the United States and 1973."
       },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title describes a crime statistic rather than a financial reporting unit or scenario."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The strong navy headline and slate subtitle sit on pale blue-grey."
@@ -779,10 +575,6 @@
       "source-line-below": {
         "answer": "yes",
         "evidence": "The attribution sits immediately below the last state bar."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The start of the source aligns with the heading and subtitle's left edge."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -981,6 +773,653 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:4c056ef4468c2ed4a77135e7dbac3fa5912ca5509b174f24aca279f540c85d1a",
+      "checklist": "sha256:3aa07f7d92d16c07f86f3ee25576329b9253c98e62a7380423b8b7b8287f4722",
+      "images": {
+        "clinical": "sha256:9fef37b97cad9d3382767020139c48ea3626ad96acc9b1836b597a136f2f259a",
+        "consulting": "sha256:acea7dce6739abccb4a36d84ac6d3d131cb6f48592079926bd44b30acaf13cb4",
+        "editorial": "sha256:78dedcbd41f94c973f0a4576a180d9a373d2675816bbf4bfd5732017755bb556",
+        "midnight": "sha256:3d1ac2b8b6a6eb243cca971133b6f5b635b480ca1268770abe7df58afc8f6ab0",
+        "neutral": "sha256:16c47f565df01c6f4e0eb6c2d75324d0207b38119ba6544d9ec8eb5d8a89a418",
+        "technical": "sha256:b4e184462c607dc19a7092a93717d639a9eab1920d4fc7e37bbd0f0a94c4a7bc"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "bar-flat-marks": {
+            "answer": "yes",
+            "evidence": "The six rectangles are horizontal and square-ended with all right tips visible."
+          },
+          "bar-focus": {
+            "answer": "yes",
+            "evidence": "Only North Carolina, the first state named and the leading rate, receives an accent."
+          }
+        },
+        "consulting": {
+          "bar-flat-marks": {
+            "answer": "yes",
+            "evidence": "The six rectangles are horizontal and square-ended with all right tips visible."
+          },
+          "bar-focus": {
+            "answer": "yes",
+            "evidence": "Only North Carolina, the first state named and the leading rate, receives an accent."
+          }
+        },
+        "editorial": {
+          "bar-flat-marks": {
+            "answer": "yes",
+            "evidence": "The six rectangles are horizontal and square-ended with all right tips visible."
+          },
+          "bar-focus": {
+            "answer": "yes",
+            "evidence": "Only North Carolina, the first state named and the leading rate, receives an accent."
+          }
+        },
+        "midnight": {
+          "bar-flat-marks": {
+            "answer": "yes",
+            "evidence": "The six rectangles are horizontal and square-ended with all right tips visible."
+          },
+          "bar-focus": {
+            "answer": "yes",
+            "evidence": "Only North Carolina, the first state named and the leading rate, receives an accent."
+          }
+        },
+        "neutral": {
+          "bar-flat-marks": {
+            "answer": "yes",
+            "evidence": "The six rectangles are horizontal and square-ended with all right tips visible."
+          },
+          "bar-focus": {
+            "answer": "yes",
+            "evidence": "Only North Carolina, the first state named and the leading rate, receives an accent."
+          }
+        },
+        "technical": {
+          "bar-flat-marks": {
+            "answer": "yes",
+            "evidence": "The six rectangles are horizontal and square-ended with all right tips visible."
+          },
+          "bar-focus": {
+            "answer": "yes",
+            "evidence": "Only North Carolina, the first state named and the leading rate, receives an accent."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "bar-flat-marks",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "bar-flat-marks",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "bar-flat-marks",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "bar-flat-marks",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "bar-flat-marks",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "bar-flat-marks",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "bar-focus",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "bar-focus",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "bar-focus",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "bar-focus",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "bar-focus",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "bar-focus",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:4c056ef4468c2ed4a77135e7dbac3fa5912ca5509b174f24aca279f540c85d1a",
+      "checklist": "sha256:3aa07f7d92d16c07f86f3ee25576329b9253c98e62a7380423b8b7b8287f4722",
+      "images": {
+        "clinical": "sha256:9fef37b97cad9d3382767020139c48ea3626ad96acc9b1836b597a136f2f259a",
+        "consulting": "sha256:acea7dce6739abccb4a36d84ac6d3d131cb6f48592079926bd44b30acaf13cb4",
+        "editorial": "sha256:78dedcbd41f94c973f0a4576a180d9a373d2675816bbf4bfd5732017755bb556",
+        "midnight": "sha256:3d1ac2b8b6a6eb243cca971133b6f5b635b480ca1268770abe7df58afc8f6ab0",
+        "neutral": "sha256:16c47f565df01c6f4e0eb6c2d75324d0207b38119ba6544d9ec8eb5d8a89a418",
+        "technical": "sha256:b4e184462c607dc19a7092a93717d639a9eab1920d4fc7e37bbd0f0a94c4a7bc"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The Carolina names fit unobstructed in full."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The public arrest-rate exhibit has no IBCS quantities."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title describes a crime statistic rather than a financial reporting unit or scenario."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The start of the source aligns with the heading and subtitle's left edge."
+          }
+        },
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The Carolina names fit unobstructed in full."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The states' rates appear as horizontal bars."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title describes a crime statistic rather than a financial reporting unit or scenario."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The start of the source aligns with the heading and subtitle's left edge."
+          }
+        },
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The Carolina names fit unobstructed in full."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All the assault rates are positive."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The public arrest-rate exhibit has no IBCS quantities."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title describes a crime statistic rather than a financial reporting unit or scenario."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The start of the source aligns with the heading and subtitle's left edge."
+          }
+        },
+        "midnight": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The Carolina names fit unobstructed in full."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The states' rates appear as horizontal bars."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There are no line points in the assault-rate plot."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The public arrest-rate exhibit has no IBCS quantities."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title describes a crime statistic rather than a financial reporting unit or scenario."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The start of the source aligns with the heading and subtitle's left edge."
+          }
+        },
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The Carolina names fit unobstructed in full."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The states' rates appear as horizontal bars."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The public arrest-rate exhibit has no IBCS quantities."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title describes a crime statistic rather than a financial reporting unit or scenario."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The start of the source aligns with the heading and subtitle's left edge."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The Carolina names fit unobstructed in full."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The states' rates appear as horizontal bars."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The public arrest-rate exhibit has no IBCS quantities."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title describes a crime statistic rather than a financial reporting unit or scenario."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The start of the source aligns with the heading and subtitle's left edge."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-left-aligned",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-left-aligned",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-left-aligned",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-left-aligned",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-left-aligned",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-left-aligned",
+          "reasons": ["repeated-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:4c056ef4468c2ed4a77135e7dbac3fa5912ca5509b174f24aca279f540c85d1a",
+      "checklist": "sha256:3aa07f7d92d16c07f86f3ee25576329b9253c98e62a7380423b8b7b8287f4722",
+      "images": {
+        "clinical": "sha256:9fef37b97cad9d3382767020139c48ea3626ad96acc9b1836b597a136f2f259a",
+        "consulting": "sha256:acea7dce6739abccb4a36d84ac6d3d131cb6f48592079926bd44b30acaf13cb4",
+        "editorial": "sha256:78dedcbd41f94c973f0a4576a180d9a373d2675816bbf4bfd5732017755bb556",
+        "midnight": "sha256:3d1ac2b8b6a6eb243cca971133b6f5b635b480ca1268770abe7df58afc8f6ab0",
+        "neutral": "sha256:16c47f565df01c6f4e0eb6c2d75324d0207b38119ba6544d9ec8eb5d8a89a418",
+        "technical": "sha256:b4e184462c607dc19a7092a93717d639a9eab1920d4fc7e37bbd0f0a94c4a7bc"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The labels give absolute arrest rates without reference differences."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There are no line points in the assault-rate plot."
+          }
+        },
+        "technical": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The labels give absolute arrest rates without reference differences."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There are no line points in the assault-rate plot."
+          }
+        },
+        "clinical": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There are no line points in the assault-rate plot."
+          }
+        },
+        "consulting": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There are no line points in the assault-rate plot."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-selective-line",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:4c056ef4468c2ed4a77135e7dbac3fa5912ca5509b174f24aca279f540c85d1a",
+      "checklist": "sha256:3aa07f7d92d16c07f86f3ee25576329b9253c98e62a7380423b8b7b8287f4722",
+      "images": {
+        "clinical": "sha256:9fef37b97cad9d3382767020139c48ea3626ad96acc9b1836b597a136f2f259a",
+        "consulting": "sha256:acea7dce6739abccb4a36d84ac6d3d131cb6f48592079926bd44b30acaf13cb4",
+        "editorial": "sha256:78dedcbd41f94c973f0a4576a180d9a373d2675816bbf4bfd5732017755bb556",
+        "midnight": "sha256:3d1ac2b8b6a6eb243cca971133b6f5b635b480ca1268770abe7df58afc8f6ab0",
+        "neutral": "sha256:16c47f565df01c6f4e0eb6c2d75324d0207b38119ba6544d9ec8eb5d8a89a418",
+        "technical": "sha256:b4e184462c607dc19a7092a93717d639a9eab1920d4fc7e37bbd0f0a94c4a7bc"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The labels give absolute arrest rates without reference differences."
+          }
+        },
+        "consulting": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The labels give absolute arrest rates without reference differences."
+          }
+        },
+        "midnight": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The labels give absolute arrest rates without reference differences."
+          }
+        },
+        "neutral": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The labels give absolute arrest rates without reference differences."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-variance",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:4c056ef4468c2ed4a77135e7dbac3fa5912ca5509b174f24aca279f540c85d1a",
+      "checklist": "sha256:3aa07f7d92d16c07f86f3ee25576329b9253c98e62a7380423b8b7b8287f4722",
+      "images": {
+        "clinical": "sha256:9fef37b97cad9d3382767020139c48ea3626ad96acc9b1836b597a136f2f259a",
+        "consulting": "sha256:acea7dce6739abccb4a36d84ac6d3d131cb6f48592079926bd44b30acaf13cb4",
+        "editorial": "sha256:78dedcbd41f94c973f0a4576a180d9a373d2675816bbf4bfd5732017755bb556",
+        "midnight": "sha256:3d1ac2b8b6a6eb243cca971133b6f5b635b480ca1268770abe7df58afc8f6ab0",
+        "neutral": "sha256:16c47f565df01c6f4e0eb6c2d75324d0207b38119ba6544d9ec8eb5d8a89a418",
+        "technical": "sha256:b4e184462c607dc19a7092a93717d639a9eab1920d4fc7e37bbd0f0a94c4a7bc"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "technical": {
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All the assault rates are positive."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "technical",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:c4b59889fac8f9ba57954963e29a1f1f0d1914dee1af0f0343130a69a53ae369",
+    "consulting": "sha256:c08c0d60e398c0e46f84c9be2fc332807ed0d4e1143200bb3f10709a8172ea08",
+    "editorial": "sha256:979e59c3c32b830b4741b5d2d27940cc34fb70e15e1f5372417d6a7234c9ade5",
+    "midnight": "sha256:0ffd4b8c85afaf127cf59a0ac44a138036dc8a77bef79b44db1a3a8b145ffff5",
+    "neutral": "sha256:b1622914af3e25cd244d8ddc5695d74f0d2c2bebbabd7a5798aeb4d171a5a13e",
+    "technical": "sha256:38d3ac926ce617a76c8c212dc439c0ee8f773e599af9be68cc30a2e2ea70d47a"
+  },
   "answers": {
     "clinical": {
       "bench-reference-drawn": {
@@ -37,10 +45,6 @@
         "answer": "yes",
         "evidence": "Only North East (the title subject) is blue and bold; every other bar is the same light grey."
       },
-      "bench-reference-row-apart": {
-        "answer": "n/a",
-        "evidence": "The standard is drawn as a line, not as its own row."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Region names (North East, Yorkshire, London) and column headers 'GP visits per person, 2025' and 'Cost per visit, £' name what each label refers to."
@@ -68,6 +72,10 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Figures are dark or mid grey on white, readable."
+      },
+      "bench-reference-row-apart": {
+        "answer": "yes",
+        "evidence": "The England average is not a row among the seven regions: it is a thin grey vertical rule through both bar columns plus an 'England average 4.6 / 34' note in the header, so it is set apart and never ranked; the single North East bar is the only blue one."
       }
     },
     "consulting": {
@@ -99,10 +107,6 @@
         "answer": "yes",
         "evidence": "Only North East is bright blue and bold; the other six bars are one neutral grey."
       },
-      "bench-reference-row-apart": {
-        "answer": "n/a",
-        "evidence": "The standard is a line, not a row."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Region names and the measure headers clearly name what each column and row shows."
@@ -130,6 +134,10 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Value figures are dark or mid grey on white."
+      },
+      "bench-reference-row-apart": {
+        "answer": "yes",
+        "evidence": "The standard appears only as a dark-grey vertical line crossing the bars at 4.6 and 34 and a header note 'England average', outside the North East to London rows; no ranked reference row, and the highlighted North East bar is bright blue."
       }
     },
     "editorial": {
@@ -161,10 +169,6 @@
         "answer": "yes",
         "evidence": "Only North East is rust-coloured and bold; all others are one warm grey."
       },
-      "bench-reference-row-apart": {
-        "answer": "n/a",
-        "evidence": "Standard is drawn as a line, not a row."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Region names and column headers name each row and measure."
@@ -192,6 +196,10 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Grey-brown figures read on cream background."
+      },
+      "bench-reference-row-apart": {
+        "answer": "yes",
+        "evidence": "On the cream slide the England average is a vertical hairline over the beige-grey bars with a header label, not a body row, so it cannot be ranked with the regions; the North East bar is rust orange."
       }
     },
     "midnight": {
@@ -223,10 +231,6 @@
         "answer": "yes",
         "evidence": "Only North East has a light-blue bar and bold name; all other bars are one dark grey."
       },
-      "bench-reference-row-apart": {
-        "answer": "n/a",
-        "evidence": "Standard is a line, not a row."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Region names and measure headers identify each row and column."
@@ -254,6 +258,10 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Light grey figures on dark navy."
+      },
+      "bench-reference-row-apart": {
+        "answer": "yes",
+        "evidence": "On the navy slide the England average is a pale vertical line across the dark-grey bars and a header note, kept out of the region rows, so it sits apart rather than ranked; North East is the light-blue bar."
       }
     },
     "neutral": {
@@ -285,10 +293,6 @@
         "answer": "yes",
         "evidence": "Only North East is blue and bold; other bars all light grey."
       },
-      "bench-reference-row-apart": {
-        "answer": "n/a",
-        "evidence": "Standard is a line, not a row."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Region names and measure headers are clear."
@@ -316,6 +320,10 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Grey figures readable on white."
+      },
+      "bench-reference-row-apart": {
+        "answer": "yes",
+        "evidence": "The benchmark is a vertical rule at the England-average position in each bar column with the 'England average 4.6 / 34' header note, not a row in the list of seven regions; the North East bar is mid-blue against light-grey bars."
       }
     },
     "technical": {
@@ -347,10 +355,6 @@
         "answer": "yes",
         "evidence": "Only North East is dark blue and bold; the rest are one grey."
       },
-      "bench-reference-row-apart": {
-        "answer": "n/a",
-        "evidence": "Standard is a line, not a row."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Region names and measure headers are clear."
@@ -378,59 +382,11 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Slate figures readable on near-white."
+      },
+      "bench-reference-row-apart": {
+        "answer": "yes",
+        "evidence": "England average is drawn as a thin vertical line through the bar columns and in the column header, not as a table row, so it is not ranked among North East to London; North East is the dark-blue bar on a pale blue-white slide."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:c4b59889fac8f9ba57954963e29a1f1f0d1914dee1af0f0343130a69a53ae369",
-    "consulting": "sha256:c08c0d60e398c0e46f84c9be2fc332807ed0d4e1143200bb3f10709a8172ea08",
-    "editorial": "sha256:979e59c3c32b830b4741b5d2d27940cc34fb70e15e1f5372417d6a7234c9ade5",
-    "midnight": "sha256:0ffd4b8c85afaf127cf59a0ac44a138036dc8a77bef79b44db1a3a8b145ffff5",
-    "neutral": "sha256:b1622914af3e25cd244d8ddc5695d74f0d2c2bebbabd7a5798aeb4d171a5a13e",
-    "technical": "sha256:38d3ac926ce617a76c8c212dc439c0ee8f773e599af9be68cc30a2e2ea70d47a"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:c4b59889fac8f9ba57954963e29a1f1f0d1914dee1af0f0343130a69a53ae369",
-      "freshHash": "sha256:c4b59889fac8f9ba57954963e29a1f1f0d1914dee1af0f0343130a69a53ae369",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:c08c0d60e398c0e46f84c9be2fc332807ed0d4e1143200bb3f10709a8172ea08",
-      "freshHash": "sha256:c08c0d60e398c0e46f84c9be2fc332807ed0d4e1143200bb3f10709a8172ea08",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:979e59c3c32b830b4741b5d2d27940cc34fb70e15e1f5372417d6a7234c9ade5",
-      "freshHash": "sha256:979e59c3c32b830b4741b5d2d27940cc34fb70e15e1f5372417d6a7234c9ade5",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:0ffd4b8c85afaf127cf59a0ac44a138036dc8a77bef79b44db1a3a8b145ffff5",
-      "freshHash": "sha256:0ffd4b8c85afaf127cf59a0ac44a138036dc8a77bef79b44db1a3a8b145ffff5",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:b1622914af3e25cd244d8ddc5695d74f0d2c2bebbabd7a5798aeb4d171a5a13e",
-      "freshHash": "sha256:b1622914af3e25cd244d8ddc5695d74f0d2c2bebbabd7a5798aeb4d171a5a13e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:38d3ac926ce617a76c8c212dc439c0ee8f773e599af9be68cc30a2e2ea70d47a",
-      "freshHash": "sha256:38d3ac926ce617a76c8c212dc439c0ee8f773e599af9be68cc30a2e2ea70d47a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -980,6 +936,101 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:03315fd7eaeda7f11beb78cb641cddb8b3a6d94dd88eea3f416836cfe03dd420",
+      "checklist": "sha256:2cf5ea89ea08c4b1195149627e2aeacf075491e08b15c8da2df27e6fc5685d7f",
+      "images": {
+        "clinical": "sha256:c4b59889fac8f9ba57954963e29a1f1f0d1914dee1af0f0343130a69a53ae369",
+        "consulting": "sha256:c08c0d60e398c0e46f84c9be2fc332807ed0d4e1143200bb3f10709a8172ea08",
+        "editorial": "sha256:979e59c3c32b830b4741b5d2d27940cc34fb70e15e1f5372417d6a7234c9ade5",
+        "midnight": "sha256:0ffd4b8c85afaf127cf59a0ac44a138036dc8a77bef79b44db1a3a8b145ffff5",
+        "neutral": "sha256:b1622914af3e25cd244d8ddc5695d74f0d2c2bebbabd7a5798aeb4d171a5a13e",
+        "technical": "sha256:38d3ac926ce617a76c8c212dc439c0ee8f773e599af9be68cc30a2e2ea70d47a"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "bench-reference-row-apart": {
+            "answer": "n/a",
+            "evidence": "The standard is drawn as a line, not as its own row."
+          }
+        },
+        "consulting": {
+          "bench-reference-row-apart": {
+            "answer": "n/a",
+            "evidence": "The standard is a line, not a row."
+          }
+        },
+        "editorial": {
+          "bench-reference-row-apart": {
+            "answer": "n/a",
+            "evidence": "Standard is drawn as a line, not a row."
+          }
+        },
+        "midnight": {
+          "bench-reference-row-apart": {
+            "answer": "n/a",
+            "evidence": "Standard is a line, not a row."
+          }
+        },
+        "neutral": {
+          "bench-reference-row-apart": {
+            "answer": "n/a",
+            "evidence": "Standard is a line, not a row."
+          }
+        },
+        "technical": {
+          "bench-reference-row-apart": {
+            "answer": "n/a",
+            "evidence": "Standard is a line, not a row."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:c4b59889fac8f9ba57954963e29a1f1f0d1914dee1af0f0343130a69a53ae369",
+      "freshHash": "sha256:c4b59889fac8f9ba57954963e29a1f1f0d1914dee1af0f0343130a69a53ae369",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:c08c0d60e398c0e46f84c9be2fc332807ed0d4e1143200bb3f10709a8172ea08",
+      "freshHash": "sha256:c08c0d60e398c0e46f84c9be2fc332807ed0d4e1143200bb3f10709a8172ea08",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:979e59c3c32b830b4741b5d2d27940cc34fb70e15e1f5372417d6a7234c9ade5",
+      "freshHash": "sha256:979e59c3c32b830b4741b5d2d27940cc34fb70e15e1f5372417d6a7234c9ade5",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:0ffd4b8c85afaf127cf59a0ac44a138036dc8a77bef79b44db1a3a8b145ffff5",
+      "freshHash": "sha256:0ffd4b8c85afaf127cf59a0ac44a138036dc8a77bef79b44db1a3a8b145ffff5",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:b1622914af3e25cd244d8ddc5695d74f0d2c2bebbabd7a5798aeb4d171a5a13e",
+      "freshHash": "sha256:b1622914af3e25cd244d8ddc5695d74f0d2c2bebbabd7a5798aeb4d171a5a13e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:38d3ac926ce617a76c8c212dc439c0ee8f773e599af9be68cc30a2e2ea70d47a",
+      "freshHash": "sha256:38d3ac926ce617a76c8c212dc439c0ee8f773e599af9be68cc30a2e2ea70d47a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

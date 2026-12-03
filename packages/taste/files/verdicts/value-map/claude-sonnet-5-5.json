@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:c7e0180dee6a368d067fc814ef4495ddba8ed9481252aa84c9a4724a5f9914c8",
+    "consulting": "sha256:d87202e078f65f7acbe5248f0dfbb8b2c09bf817b6ec0578c53fd8d0904e39cc",
+    "editorial": "sha256:06fc892e978fc5f57e5af023889e3933cb6cb0caf4efd79ed9c9e634b022a1a2",
+    "midnight": "sha256:d246d8ef0444cda778550fc469777090ee370050978e8c3f1c3ede393751c065",
+    "neutral": "sha256:8a33083a5ad55dc459d3055ed5c8f69dafc0a69be3d4e608b11964625ac53e06",
+    "technical": "sha256:b3acaa0fa05a9770cbaff52cc90d29ce82619fe80035e8b03d0bbe24f3e56f5f"
+  },
   "answers": {
     "clinical": {
       "value-map-place": {
@@ -24,10 +32,6 @@
       "value-map-midpoint": {
         "answer": "n/a",
         "evidence": "Single-hue sequential ramp; colours do not diverge from a middle."
-      },
-      "value-map-one-period-change": {
-        "answer": "n/a",
-        "evidence": "Map shows one year (2025), not a comparison of two periods."
       },
       "header-present": {
         "answer": "yes",
@@ -53,10 +57,6 @@
         "answer": "yes",
         "evidence": "Near-black title and slate subtitle on white."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Key title 'Employees, %' and band labels plus 'No data' name what each colour means."
-      },
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Key says 'Employees, %' matching the subtitle's 'Employees mainly working from home'."
@@ -64,14 +64,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All key and title text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names; band labels are short."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -92,6 +84,22 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate grey on white, about 6:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Blue UK choropleth with a swatch legend; no horizontal bars."
+      },
+      "value-map-one-period-change": {
+        "answer": "n/a",
+        "evidence": "Only one period is mapped: the subtitle says employees working from home by region, 2025, % and the blue legend shows a single level measure, not a comparison of two periods."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the only text labels are the legend ranges such as 15.0 to 19.9% and No data beside the blue UK region map."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Legend labels like '35.0 to 40.0%' each sit beside their own swatch under the heading 'Employees, %', and 'No data' sits by a dashed swatch matching the outlined Northern Ireland."
       }
     },
     "consulting": {
@@ -106,14 +114,6 @@
       "value-map-bands": {
         "answer": "yes",
         "evidence": "Five ordered bands plus No data in the key."
-      },
-      "value-map-midpoint": {
-        "answer": "n/a",
-        "evidence": "Sequential ramp, no divergence."
-      },
-      "value-map-one-period-change": {
-        "answer": "n/a",
-        "evidence": "One year only."
       },
       "header-present": {
         "answer": "yes",
@@ -151,14 +151,6 @@
         "answer": "yes",
         "evidence": "All text horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark key labels on white."
@@ -178,6 +170,22 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Mid-grey on white about 5.5:1."
+      },
+      "value-map-midpoint": {
+        "answer": "n/a",
+        "evidence": "Five-bin sequential blue key from 15.0-19.9% to 35.0-40.0% plus No data; the colours do not diverge from a middle."
+      },
+      "value-map-one-period-change": {
+        "answer": "n/a",
+        "evidence": "UK region map shows a single period, 2025, with no two-period comparison or change rate."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: only short legend range labels and a No data entry appear next to the map; regions are unlabeled."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a periwinkle-to-navy UK choropleth with a legend column of swatches and percentage ranges, no category labels beside bars."
       }
     },
     "editorial": {
@@ -192,14 +200,6 @@
       "value-map-bands": {
         "answer": "yes",
         "evidence": "Five ordered bands plus No data."
-      },
-      "value-map-midpoint": {
-        "answer": "n/a",
-        "evidence": "Sequential ramp, no divergence."
-      },
-      "value-map-one-period-change": {
-        "answer": "n/a",
-        "evidence": "One year only."
       },
       "header-present": {
         "answer": "yes",
@@ -237,14 +237,6 @@
         "answer": "yes",
         "evidence": "All text horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark key labels on cream."
@@ -264,6 +256,22 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Warm grey on cream about 5:1."
+      },
+      "value-map-one-period-change": {
+        "answer": "n/a",
+        "evidence": "Rust-ramp UK map shows one year, 2025, with no earlier period or change rate in the key."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Legend entries are numeric ranges and 'No data'; no long category name."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a brown UK regional choropleth with a five-step legend of swatches and range labels at right, no bars or category labels beside bars."
+      },
+      "value-map-midpoint": {
+        "answer": "n/a",
+        "evidence": "No diverging colour scale: the legend runs as a sequential brown ramp from pale tan at 15.0 to 19.9% to dark brown at 35.0 to 40.0%."
       }
     },
     "midnight": {
@@ -278,14 +286,6 @@
       "value-map-bands": {
         "answer": "yes",
         "evidence": "Five ordered bands plus No data; ramp runs dark to light."
-      },
-      "value-map-midpoint": {
-        "answer": "n/a",
-        "evidence": "Sequential ramp, no divergence."
-      },
-      "value-map-one-period-change": {
-        "answer": "n/a",
-        "evidence": "One year only."
       },
       "header-present": {
         "answer": "yes",
@@ -323,14 +323,6 @@
         "answer": "yes",
         "evidence": "All text horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White key labels on dark navy."
@@ -350,6 +342,22 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Light grey-blue on dark navy, about 7:1."
+      },
+      "value-map-midpoint": {
+        "answer": "n/a",
+        "evidence": "Dark sequential scale from navy for 15% to pale blue for 40% in five bins; not a diverging scale."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "UK choropleth with a legend of colour swatches; no horizontal bars."
+      },
+      "value-map-one-period-change": {
+        "answer": "n/a",
+        "evidence": "Only one period is mapped: the dark-navy UK map is titled for 2025 alone with a single-measure legend of five blue steps, no change between two periods."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: labels are short legend ranges (15.0 to 19.9% through 35.0 to 40.0%) and No data, with no region names printed on the map."
       }
     },
     "neutral": {
@@ -364,14 +372,6 @@
       "value-map-bands": {
         "answer": "yes",
         "evidence": "Five ordered bands plus No data."
-      },
-      "value-map-midpoint": {
-        "answer": "n/a",
-        "evidence": "Sequential ramp, no divergence."
-      },
-      "value-map-one-period-change": {
-        "answer": "n/a",
-        "evidence": "One year only."
       },
       "header-present": {
         "answer": "yes",
@@ -409,14 +409,6 @@
         "answer": "yes",
         "evidence": "All text horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark key labels on white."
@@ -436,6 +428,22 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Mid-grey on white about 5.5:1."
+      },
+      "value-map-midpoint": {
+        "answer": "n/a",
+        "evidence": "Light-to-dark blue sequential key with five bins; no neutral middle or diverging colours."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Legend labels are numeric ranges such as '15.0 to 19.9%' and 'No data'; no long category name."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Choropleth map with a swatch legend; no horizontal bars."
+      },
+      "value-map-one-period-change": {
+        "answer": "n/a",
+        "evidence": "No two periods compared: the map shows a single year, 2025, of share working from home in a blue sequential ramp."
       }
     },
     "technical": {
@@ -450,14 +458,6 @@
       "value-map-bands": {
         "answer": "yes",
         "evidence": "Five ordered bands plus No data."
-      },
-      "value-map-midpoint": {
-        "answer": "n/a",
-        "evidence": "Sequential ramp, no divergence."
-      },
-      "value-map-one-period-change": {
-        "answer": "n/a",
-        "evidence": "One year only."
       },
       "header-present": {
         "answer": "yes",
@@ -495,14 +495,6 @@
         "answer": "yes",
         "evidence": "All text horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark key labels on near-white."
@@ -522,17 +514,213 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate grey on near-white about 6:1."
+      },
+      "value-map-midpoint": {
+        "answer": "n/a",
+        "evidence": "Navy sequential ramp from pale to dark across five bins; the scale is not diverging."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: text is limited to the legend ranges (e.g. 25.0 to 29.9%) and No data; the map regions carry no labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: slate-blue UK choropleth with a swatch legend on the right and source lines below, no bar rows with category labels."
+      },
+      "value-map-one-period-change": {
+        "answer": "n/a",
+        "evidence": "No two periods compared: one 2025 snapshot of working from home by region, in navy classes from 15.0% to 40.0%, with a dashed no-data Northern Ireland."
       }
     }
   },
-  "images": {
-    "clinical": "sha256:c7e0180dee6a368d067fc814ef4495ddba8ed9481252aa84c9a4724a5f9914c8",
-    "consulting": "sha256:d87202e078f65f7acbe5248f0dfbb8b2c09bf817b6ec0578c53fd8d0904e39cc",
-    "editorial": "sha256:06fc892e978fc5f57e5af023889e3933cb6cb0caf4efd79ed9c9e634b022a1a2",
-    "midnight": "sha256:d246d8ef0444cda778550fc469777090ee370050978e8c3f1c3ede393751c065",
-    "neutral": "sha256:8a33083a5ad55dc459d3055ed5c8f69dafc0a69be3d4e608b11964625ac53e06",
-    "technical": "sha256:b3acaa0fa05a9770cbaff52cc90d29ce82619fe80035e8b03d0bbe24f3e56f5f"
-  },
+  "history": [
+    {
+      "definition": "sha256:361a47d6ace266db7572c8522650d9c549ffa239da52e0670bbd3af6b9b3c9fa",
+      "checklist": "sha256:3c5621aafa6577eac606739cc93e273d201a837ba8e08e493cc59c89c8fccab4",
+      "images": {
+        "clinical": "sha256:c7e0180dee6a368d067fc814ef4495ddba8ed9481252aa84c9a4724a5f9914c8",
+        "consulting": "sha256:d87202e078f65f7acbe5248f0dfbb8b2c09bf817b6ec0578c53fd8d0904e39cc",
+        "editorial": "sha256:06fc892e978fc5f57e5af023889e3933cb6cb0caf4efd79ed9c9e634b022a1a2",
+        "midnight": "sha256:d246d8ef0444cda778550fc469777090ee370050978e8c3f1c3ede393751c065",
+        "neutral": "sha256:8a33083a5ad55dc459d3055ed5c8f69dafc0a69be3d4e608b11964625ac53e06",
+        "technical": "sha256:b3acaa0fa05a9770cbaff52cc90d29ce82619fe80035e8b03d0bbe24f3e56f5f"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "consulting": {
+          "value-map-midpoint": {
+            "answer": "n/a",
+            "evidence": "Sequential ramp, no divergence."
+          },
+          "value-map-one-period-change": {
+            "answer": "n/a",
+            "evidence": "One year only."
+          }
+        },
+        "editorial": {
+          "value-map-one-period-change": {
+            "answer": "n/a",
+            "evidence": "One year only."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names."
+          }
+        },
+        "midnight": {
+          "value-map-midpoint": {
+            "answer": "n/a",
+            "evidence": "Sequential ramp, no divergence."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "neutral": {
+          "value-map-midpoint": {
+            "answer": "n/a",
+            "evidence": "Sequential ramp, no divergence."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "technical": {
+          "value-map-midpoint": {
+            "answer": "n/a",
+            "evidence": "Sequential ramp, no divergence."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:361a47d6ace266db7572c8522650d9c549ffa239da52e0670bbd3af6b9b3c9fa",
+      "checklist": "sha256:3c5621aafa6577eac606739cc93e273d201a837ba8e08e493cc59c89c8fccab4",
+      "images": {
+        "clinical": "sha256:c7e0180dee6a368d067fc814ef4495ddba8ed9481252aa84c9a4724a5f9914c8",
+        "consulting": "sha256:d87202e078f65f7acbe5248f0dfbb8b2c09bf817b6ec0578c53fd8d0904e39cc",
+        "editorial": "sha256:06fc892e978fc5f57e5af023889e3933cb6cb0caf4efd79ed9c9e634b022a1a2",
+        "midnight": "sha256:d246d8ef0444cda778550fc469777090ee370050978e8c3f1c3ede393751c065",
+        "neutral": "sha256:8a33083a5ad55dc459d3055ed5c8f69dafc0a69be3d4e608b11964625ac53e06",
+        "technical": "sha256:b3acaa0fa05a9770cbaff52cc90d29ce82619fe80035e8b03d0bbe24f3e56f5f"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-map-one-period-change": {
+            "answer": "n/a",
+            "evidence": "Map shows one year (2025), not a comparison of two periods."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names; band labels are short."
+          }
+        },
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "midnight": {
+          "value-map-one-period-change": {
+            "answer": "n/a",
+            "evidence": "One year only."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:361a47d6ace266db7572c8522650d9c549ffa239da52e0670bbd3af6b9b3c9fa",
+      "checklist": "sha256:3c5621aafa6577eac606739cc93e273d201a837ba8e08e493cc59c89c8fccab4",
+      "images": {
+        "clinical": "sha256:c7e0180dee6a368d067fc814ef4495ddba8ed9481252aa84c9a4724a5f9914c8",
+        "consulting": "sha256:d87202e078f65f7acbe5248f0dfbb8b2c09bf817b6ec0578c53fd8d0904e39cc",
+        "editorial": "sha256:06fc892e978fc5f57e5af023889e3933cb6cb0caf4efd79ed9c9e634b022a1a2",
+        "midnight": "sha256:d246d8ef0444cda778550fc469777090ee370050978e8c3f1c3ede393751c065",
+        "neutral": "sha256:8a33083a5ad55dc459d3055ed5c8f69dafc0a69be3d4e608b11964625ac53e06",
+        "technical": "sha256:b3acaa0fa05a9770cbaff52cc90d29ce82619fe80035e8b03d0bbe24f3e56f5f"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "value-map-midpoint": {
+            "answer": "n/a",
+            "evidence": "Sequential ramp, no divergence."
+          }
+        },
+        "neutral": {
+          "value-map-one-period-change": {
+            "answer": "n/a",
+            "evidence": "One year only."
+          }
+        },
+        "technical": {
+          "value-map-one-period-change": {
+            "answer": "n/a",
+            "evidence": "One year only."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:361a47d6ace266db7572c8522650d9c549ffa239da52e0670bbd3af6b9b3c9fa",
+      "checklist": "sha256:3c5621aafa6577eac606739cc93e273d201a837ba8e08e493cc59c89c8fccab4",
+      "images": {
+        "clinical": "sha256:c7e0180dee6a368d067fc814ef4495ddba8ed9481252aa84c9a4724a5f9914c8",
+        "consulting": "sha256:d87202e078f65f7acbe5248f0dfbb8b2c09bf817b6ec0578c53fd8d0904e39cc",
+        "editorial": "sha256:06fc892e978fc5f57e5af023889e3933cb6cb0caf4efd79ed9c9e634b022a1a2",
+        "midnight": "sha256:d246d8ef0444cda778550fc469777090ee370050978e8c3f1c3ede393751c065",
+        "neutral": "sha256:8a33083a5ad55dc459d3055ed5c8f69dafc0a69be3d4e608b11964625ac53e06",
+        "technical": "sha256:b3acaa0fa05a9770cbaff52cc90d29ce82619fe80035e8b03d0bbe24f3e56f5f"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Key title 'Employees, %' and band labels plus 'No data' name what each colour means."
+          }
+        }
+      }
+    }
+  ],
   "imageDiffs": {
     "clinical": {
       "judgedHash": "sha256:c39f0a8507dd6888b9f5ae882382a0e4cbec4ba2303766e8ab1dc52aebc07c68",

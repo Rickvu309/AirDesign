@@ -1,0 +1,35 @@
+{
+  "block": "picture-and-text",
+  "definition": "sha256:3e081302617ee4779c9ec52aed5a8723f4bd5783fd012c81d093d709b6a74849",
+  "checklist": "sha256:c6537fefca2bd2e38c667e9203086bb4d7f9eeb38075552ba7222bb4f714876e",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "consulting": "sha256:a030cf9e72ae92e892b8b656cf00c45146b02de1a717a1164fe54722def0ac5d",
+    "midnight": "sha256:98c5f3022e78ed3da15d72415f5dc894bef1406941686a3d084bc5927f2140e5",
+    "clinical": "sha256:2eff568f66802b38d813e891c1ef3e977f2b95921ceb1b6c8c34e7c8f5eff619"
+  },
+  "answers": {
+    "clinical": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "On white, three round bullets beside the container-ship photograph state unordered scene observations rather than a sequence or rank order."
+      }
+    },
+    "consulting": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "On white with a serif title, three round bullets beside the container-ship photograph describe static observations in no sequential or rank order."
+      }
+    },
+    "midnight": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "On dark navy, the three white bullet statements next to the ship photo are unordered scene details rather than a sequence or rank order."
+      }
+    }
+  }
+}

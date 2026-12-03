@@ -6,7 +6,15 @@
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:adc63e364ad00b6fb4867d620f642adb7a3560026b8745579cca227160456697",
+    "consulting": "sha256:72bc317bfeec1ea8a746dc90d7cefded09650da50a2495445cf2623d9030ea25",
+    "editorial": "sha256:f612c35862805a755690ee8ab939db5d60ee54bdfade1d4b20882453b7cc03dc",
+    "midnight": "sha256:953fbbc393e90f16b1386a68d49d656760133178b3d2c3864c8bdb4e554005e2",
+    "neutral": "sha256:9ce29801b595a2514723a683ad85289fd31dc87c1abff17959948934d8d0985d",
+    "technical": "sha256:10cf41ee69f405dd2e0ccd85cffcfa6da5ce422359b2ce72acf0eccd5747e2ed"
+  },
   "answers": {
     "clinical": {
       "de-single-result": {
@@ -33,10 +41,6 @@
         "answer": "yes",
         "evidence": "Stores names 120, Visits names 40K per store and Spend names $20 per visit."
       },
-      "de-rounding-stated": {
-        "answer": "n/a",
-        "evidence": "The printed factors multiply exactly to $96M."
-      },
       "de-computes": {
         "answer": "yes",
         "evidence": "120 × 40,000 × $20 yields $96 million."
@@ -60,6 +64,10 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "The names and values inside the three pale cards are dark."
+      },
+      "de-rounding-stated": {
+        "answer": "yes",
+        "evidence": "The blue-framed Visits factor is 40K per store, and the flanking 120 stores and $20 per visit give the displayed $96M exactly."
       }
     },
     "consulting": {
@@ -87,10 +95,6 @@
         "answer": "yes",
         "evidence": "The three factor names accompany 120, 40K per store per year and $20 per visit."
       },
-      "de-rounding-stated": {
-        "answer": "n/a",
-        "evidence": "The face values give precisely the printed $96M."
-      },
       "de-computes": {
         "answer": "yes",
         "evidence": "120 multiplied by 40K and then by $20 is $96M."
@@ -114,6 +118,10 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "The type inside each light-gray factor card is dark."
+      },
+      "de-rounding-stated": {
+        "answer": "yes",
+        "evidence": "Across the serif labels, Stores (120) times Visits (40K) makes 4.8 million visits, which at $20 gives the displayed $96M."
       }
     },
     "editorial": {
@@ -141,10 +149,6 @@
         "answer": "yes",
         "evidence": "Stores, Visits and Spend are placed above their corresponding inputs."
       },
-      "de-rounding-stated": {
-        "answer": "n/a",
-        "evidence": "The displayed factors match the displayed total exactly."
-      },
       "de-computes": {
         "answer": "yes",
         "evidence": "120 × 40K × $20 gives the $96M listed under Revenue."
@@ -157,10 +161,6 @@
         "answer": "yes",
         "evidence": "The stores and visits named in the headings are also the units named in the details."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are cards and symbols rather than bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black names and dark brown figures stand out on beige and cream."
@@ -168,6 +168,10 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark names and brown detail text are distinct on each pale beige term card."
+      },
+      "de-rounding-stated": {
+        "answer": "yes",
+        "evidence": "The rust border frames 40K visits, which at the $20 shown in the beige Spend box is $800,000 per store. Across 120 stores that is the stated $96M."
       }
     },
     "midnight": {
@@ -195,10 +199,6 @@
         "answer": "yes",
         "evidence": "The Stores, Visits and Spend headings directly identify their numbers."
       },
-      "de-rounding-stated": {
-        "answer": "n/a",
-        "evidence": "The rendered inputs produce exactly $96M."
-      },
       "de-computes": {
         "answer": "yes",
         "evidence": "120 stores times 40K visits per store times $20 a visit equals $96M."
@@ -222,6 +222,10 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "White names and light blue-gray values stand on dark navy cards."
+      },
+      "de-rounding-stated": {
+        "answer": "yes",
+        "evidence": "The small slate figures under the white driver headings are 120, 40K and $20. Their product matches the $96M at far right."
       }
     },
     "neutral": {
@@ -249,10 +253,6 @@
         "answer": "yes",
         "evidence": "Each factor is labeled Stores, Visits or Spend immediately above its value."
       },
-      "de-rounding-stated": {
-        "answer": "n/a",
-        "evidence": "There is no gap between the computed and printed dollar total."
-      },
       "de-computes": {
         "answer": "yes",
         "evidence": "120 × 40,000 × 20 = 96,000,000 dollars."
@@ -276,6 +276,10 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark terms and supporting figures are clear inside the light gray boxes."
+      },
+      "de-rounding-stated": {
+        "answer": "yes",
+        "evidence": "The numeral below the plain Revenue heading is $96M, the exact product of the three light-gray driver boxes' 120, 40K and $20."
       }
     },
     "technical": {
@@ -303,10 +307,6 @@
         "answer": "yes",
         "evidence": "120, 40K and $20 are each placed beneath their driver names."
       },
-      "de-rounding-stated": {
-        "answer": "n/a",
-        "evidence": "The precise product of the visible values matches the stated total."
-      },
       "de-computes": {
         "answer": "yes",
         "evidence": "The two multiplications give 96 million dollars, as shown."
@@ -330,59 +330,11 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark blue headings and slate numbers stand on the pale blue cards."
+      },
+      "de-rounding-stated": {
+        "answer": "yes",
+        "evidence": "On the pale blue slide, the displayed $20 spend times 40K annual visits and 120 stores lands exactly on the amount under Revenue, $96M."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:adc63e364ad00b6fb4867d620f642adb7a3560026b8745579cca227160456697",
-    "consulting": "sha256:72bc317bfeec1ea8a746dc90d7cefded09650da50a2495445cf2623d9030ea25",
-    "editorial": "sha256:f612c35862805a755690ee8ab939db5d60ee54bdfade1d4b20882453b7cc03dc",
-    "midnight": "sha256:953fbbc393e90f16b1386a68d49d656760133178b3d2c3864c8bdb4e554005e2",
-    "neutral": "sha256:9ce29801b595a2514723a683ad85289fd31dc87c1abff17959948934d8d0985d",
-    "technical": "sha256:10cf41ee69f405dd2e0ccd85cffcfa6da5ce422359b2ce72acf0eccd5747e2ed"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:adc63e364ad00b6fb4867d620f642adb7a3560026b8745579cca227160456697",
-      "freshHash": "sha256:adc63e364ad00b6fb4867d620f642adb7a3560026b8745579cca227160456697",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:72bc317bfeec1ea8a746dc90d7cefded09650da50a2495445cf2623d9030ea25",
-      "freshHash": "sha256:72bc317bfeec1ea8a746dc90d7cefded09650da50a2495445cf2623d9030ea25",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:f612c35862805a755690ee8ab939db5d60ee54bdfade1d4b20882453b7cc03dc",
-      "freshHash": "sha256:f612c35862805a755690ee8ab939db5d60ee54bdfade1d4b20882453b7cc03dc",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:953fbbc393e90f16b1386a68d49d656760133178b3d2c3864c8bdb4e554005e2",
-      "freshHash": "sha256:953fbbc393e90f16b1386a68d49d656760133178b3d2c3864c8bdb4e554005e2",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:9ce29801b595a2514723a683ad85289fd31dc87c1abff17959948934d8d0985d",
-      "freshHash": "sha256:9ce29801b595a2514723a683ad85289fd31dc87c1abff17959948934d8d0985d",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:10cf41ee69f405dd2e0ccd85cffcfa6da5ce422359b2ce72acf0eccd5747e2ed",
-      "freshHash": "sha256:10cf41ee69f405dd2e0ccd85cffcfa6da5ce422359b2ce72acf0eccd5747e2ed",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -668,6 +620,130 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:87cda10a886f46c294a8dc3d24d1d6ef7983c8edaca27942341cc268e547cdce",
+      "checklist": "sha256:05b6d1bc6125ceb6d3e29fb1863a32fd7ff4bb41151453ecd28c022d80b3d09d",
+      "images": {
+        "clinical": "sha256:adc63e364ad00b6fb4867d620f642adb7a3560026b8745579cca227160456697",
+        "consulting": "sha256:72bc317bfeec1ea8a746dc90d7cefded09650da50a2495445cf2623d9030ea25",
+        "editorial": "sha256:f612c35862805a755690ee8ab939db5d60ee54bdfade1d4b20882453b7cc03dc",
+        "midnight": "sha256:953fbbc393e90f16b1386a68d49d656760133178b3d2c3864c8bdb4e554005e2",
+        "neutral": "sha256:9ce29801b595a2514723a683ad85289fd31dc87c1abff17959948934d8d0985d",
+        "technical": "sha256:10cf41ee69f405dd2e0ccd85cffcfa6da5ce422359b2ce72acf0eccd5747e2ed"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "de-rounding-stated": {
+            "answer": "n/a",
+            "evidence": "The printed factors multiply exactly to $96M."
+          }
+        },
+        "consulting": {
+          "de-rounding-stated": {
+            "answer": "n/a",
+            "evidence": "The face values give precisely the printed $96M."
+          }
+        },
+        "editorial": {
+          "de-rounding-stated": {
+            "answer": "n/a",
+            "evidence": "The displayed factors match the displayed total exactly."
+          }
+        },
+        "midnight": {
+          "de-rounding-stated": {
+            "answer": "n/a",
+            "evidence": "The rendered inputs produce exactly $96M."
+          }
+        },
+        "neutral": {
+          "de-rounding-stated": {
+            "answer": "n/a",
+            "evidence": "There is no gap between the computed and printed dollar total."
+          }
+        },
+        "technical": {
+          "de-rounding-stated": {
+            "answer": "n/a",
+            "evidence": "The precise product of the visible values matches the stated total."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:87cda10a886f46c294a8dc3d24d1d6ef7983c8edaca27942341cc268e547cdce",
+      "checklist": "sha256:05b6d1bc6125ceb6d3e29fb1863a32fd7ff4bb41151453ecd28c022d80b3d09d",
+      "images": {
+        "clinical": "sha256:adc63e364ad00b6fb4867d620f642adb7a3560026b8745579cca227160456697",
+        "consulting": "sha256:72bc317bfeec1ea8a746dc90d7cefded09650da50a2495445cf2623d9030ea25",
+        "editorial": "sha256:f612c35862805a755690ee8ab939db5d60ee54bdfade1d4b20882453b7cc03dc",
+        "midnight": "sha256:953fbbc393e90f16b1386a68d49d656760133178b3d2c3864c8bdb4e554005e2",
+        "neutral": "sha256:9ce29801b595a2514723a683ad85289fd31dc87c1abff17959948934d8d0985d",
+        "technical": "sha256:10cf41ee69f405dd2e0ccd85cffcfa6da5ce422359b2ce72acf0eccd5747e2ed"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are cards and symbols rather than bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:adc63e364ad00b6fb4867d620f642adb7a3560026b8745579cca227160456697",
+      "freshHash": "sha256:adc63e364ad00b6fb4867d620f642adb7a3560026b8745579cca227160456697",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:72bc317bfeec1ea8a746dc90d7cefded09650da50a2495445cf2623d9030ea25",
+      "freshHash": "sha256:72bc317bfeec1ea8a746dc90d7cefded09650da50a2495445cf2623d9030ea25",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:f612c35862805a755690ee8ab939db5d60ee54bdfade1d4b20882453b7cc03dc",
+      "freshHash": "sha256:f612c35862805a755690ee8ab939db5d60ee54bdfade1d4b20882453b7cc03dc",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:953fbbc393e90f16b1386a68d49d656760133178b3d2c3864c8bdb4e554005e2",
+      "freshHash": "sha256:953fbbc393e90f16b1386a68d49d656760133178b3d2c3864c8bdb4e554005e2",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:9ce29801b595a2514723a683ad85289fd31dc87c1abff17959948934d8d0985d",
+      "freshHash": "sha256:9ce29801b595a2514723a683ad85289fd31dc87c1abff17959948934d8d0985d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:10cf41ee69f405dd2e0ccd85cffcfa6da5ce422359b2ce72acf0eccd5747e2ed",
+      "freshHash": "sha256:10cf41ee69f405dd2e0ccd85cffcfa6da5ce422359b2ce72acf0eccd5747e2ed",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

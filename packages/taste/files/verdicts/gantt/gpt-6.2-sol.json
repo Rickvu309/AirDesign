@@ -1,0 +1,42 @@
+{
+  "block": "gantt",
+  "definition": "sha256:0d2458c575f4e611e9112d8a170e52696f294ee155e6ef98a8d67426e26cc8e8",
+  "checklist": "sha256:52593acabbcdfdec703babe4f3d6e9d5ab616c4552d87fc3b0a195a40d5d5e14",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "consulting": "sha256:259e36d0089d36f0110b759f9dd2195ad8ee52ef92dfa8fa25a83ee830ddc696",
+    "editorial": "sha256:f9923bf7517cad255ba7744c3345187ae1a506e227f56407f29876ff316b3ffd",
+    "midnight": "sha256:ff53bc68cd3e9662339fc9f3c7ae0896610a601efcc3720602eaa381c08c415b",
+    "technical": "sha256:f7d235d849ea0528d33d5f7bec2a9d03463e4766e9af1cb468146113a36db815"
+  },
+  "answers": {
+    "consulting": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The label 'Pilot plan approved' uses the same word 'pilot' as the 'Prepare the pilot' group, and its diamond is captioned with the plain date '15 Mar'."
+      }
+    },
+    "editorial": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The rust 'Today, 14 Apr' line uses 'Apr' as the heading directly above its month on the cream timeline."
+      }
+    },
+    "midnight": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Prepare the pilot' and 'Run the pilot' keep the same word for the work across both sections of the dark exhibit. 'Pilot plan approved' uses that term for the March diamond."
+      }
+    },
+    "technical": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The blue-gray timeline dates the decision diamond '30 Jun', matching the 'Jun' month heading above it, and names the decision in its row label."
+      }
+    }
+  }
+}

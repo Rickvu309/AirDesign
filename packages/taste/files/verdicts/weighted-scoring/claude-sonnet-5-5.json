@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:10f6e415ec4e30653d318334bd12508f9177fa804e9711b6b51965d1f819cdb2",
+    "consulting": "sha256:7beb50dd933276c63c73faed7cafc92204a0cfdd5d1b8964f61e17b1451e89be",
+    "editorial": "sha256:3229dccafc82388945624e08e32d6f9a303dc132fe84ccc2cefb657725cbd581",
+    "midnight": "sha256:95527a1a46792e165b099ebcbfcb02b8e95a849880a3488a047f7be51a509386",
+    "neutral": "sha256:b3a1922456621ddc9d5163e5906472f67e4f0e7764ccb3ac51f166a979eb0689",
+    "technical": "sha256:bc33fb4f4e96df6a0650e59d93c96bb199332e3960882623578b3cf1c4dbf359"
+  },
   "answers": {
     "clinical": {
       "ws-weights-shown": {
@@ -29,14 +37,6 @@
         "answer": "yes",
         "evidence": "Shared service is tagged 'Chosen' and has the highest total (74), so no further reason needed"
       },
-      "ws-cost-apart": {
-        "answer": "yes",
-        "evidence": "No cost criterion among the four weighted columns"
-      },
-      "ws-criteria-grouped": {
-        "answer": "n/a",
-        "evidence": "Only four criteria, under the grouping threshold"
-      },
       "ws-baseline-scored": {
         "answer": "yes",
         "evidence": "Keep in-house carries the 'Current' tag and is scored 50/30/90/85 = 60 like the others"
@@ -48,10 +48,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Caption 'Scored' and headings 'Weighted total' use the same plain terms"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars"
       },
       "label-contrast": {
         "answer": "yes",
@@ -81,10 +77,6 @@
         "answer": "yes",
         "evidence": "The words themselves state the status, not the fill"
       },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "Each status appears once"
-      },
       "tag-contrast": {
         "answer": "yes",
         "evidence": "Measured: white on blue 'Chosen' 6.4:1, dark on grey 'Current' 13:1"
@@ -92,6 +84,22 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Numbers 13-14:1 against their backgrounds"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Option names beside numbers in a grid; no bars."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "Chosen (blue) and Current (grey) are each used once on different rows, so no status tag repeats."
+      },
+      "ws-cost-apart": {
+        "answer": "yes",
+        "evidence": "The four weighted criteria are Service quality 35%, Room to grow 25%, Ease of delivery 20% and Staff support 20%; cost is neither scored nor shown."
+      },
+      "ws-criteria-grouped": {
+        "answer": "n/a",
+        "evidence": "Only four criteria are weighted, not more than seven, so no objective grouping is needed."
       }
     },
     "consulting": {
@@ -115,14 +123,6 @@
         "answer": "yes",
         "evidence": "'Chosen' tag on Shared service, which has the top total"
       },
-      "ws-cost-apart": {
-        "answer": "yes",
-        "evidence": "No cost among the criteria"
-      },
-      "ws-criteria-grouped": {
-        "answer": "n/a",
-        "evidence": "Only four criteria"
-      },
       "ws-baseline-scored": {
         "answer": "yes",
         "evidence": "Keep in-house tagged 'Current' and scored like the rest (60)"
@@ -134,10 +134,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "'Scored' and 'Weighted total' consistent"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars"
       },
       "label-contrast": {
         "answer": "yes",
@@ -167,10 +163,6 @@
         "answer": "yes",
         "evidence": "Words carry the status"
       },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "Each status appears once"
-      },
       "tag-contrast": {
         "answer": "yes",
         "evidence": "Measured: white on bright blue 5.7:1; Current 15:1"
@@ -178,6 +170,22 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Numbers 15-17:1"
+      },
+      "ws-cost-apart": {
+        "answer": "yes",
+        "evidence": "The four weighted criteria are Service quality 35%, Room to grow 25%, Ease of delivery 20% and Staff support 20%; cost is not scored as a criterion and does not appear."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "A scored table with options in the first column and numeric cells; no horizontal bars."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "Only two different tags appear, a blue Chosen on Shared service and a grey Current on Keep in-house; neither tag repeats."
+      },
+      "ws-criteria-grouped": {
+        "answer": "n/a",
+        "evidence": "The table has four weighted criteria (35, 25, 20, 20 percent), under the seven-criteria threshold."
       }
     },
     "editorial": {
@@ -201,14 +209,6 @@
         "answer": "yes",
         "evidence": "'Chosen' on the top-total option"
       },
-      "ws-cost-apart": {
-        "answer": "yes",
-        "evidence": "No cost criterion"
-      },
-      "ws-criteria-grouped": {
-        "answer": "n/a",
-        "evidence": "Four criteria only"
-      },
       "ws-baseline-scored": {
         "answer": "yes",
         "evidence": "'Current' Keep in-house scored 60"
@@ -220,10 +220,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Consistent plain terms"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars"
       },
       "label-contrast": {
         "answer": "yes",
@@ -253,10 +249,6 @@
         "answer": "yes",
         "evidence": "Words carry the status"
       },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "Each status appears once"
-      },
       "tag-contrast": {
         "answer": "yes",
         "evidence": "Measured: cream on rust 'Chosen' 5.3:1; Current 13.4:1"
@@ -264,6 +256,22 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Numbers 13-15:1"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Cream scoring table with numbers only; no bars."
+      },
+      "ws-cost-apart": {
+        "answer": "yes",
+        "evidence": "Cream table weights Service quality, Room to grow, Ease of delivery and Staff support; cost is not among the criteria."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "A terracotta Chosen tag and a beige Current tag each appear once; no tag repeats."
+      },
+      "ws-criteria-grouped": {
+        "answer": "n/a",
+        "evidence": "Not more than seven criteria: the table has only four weighted columns (Service quality 35%, Room to grow 25%, Ease of delivery 20%, Staff support 20%) scoring four options."
       }
     },
     "midnight": {
@@ -287,14 +295,6 @@
         "answer": "yes",
         "evidence": "'Chosen' on the top-total option"
       },
-      "ws-cost-apart": {
-        "answer": "yes",
-        "evidence": "No cost criterion"
-      },
-      "ws-criteria-grouped": {
-        "answer": "n/a",
-        "evidence": "Four criteria only"
-      },
       "ws-baseline-scored": {
         "answer": "yes",
         "evidence": "'Current' Keep in-house scored 60"
@@ -306,10 +306,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Consistent plain terms"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars"
       },
       "label-contrast": {
         "answer": "yes",
@@ -339,10 +335,6 @@
         "answer": "yes",
         "evidence": "Words carry the status"
       },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "Each status appears once"
-      },
       "tag-contrast": {
         "answer": "yes",
         "evidence": "Measured: dark on light-blue 'Chosen' 6.7:1; Current 14:1"
@@ -350,6 +342,22 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Numbers 14-17:1"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Option names and numeric scores in a table, no horizontal bars."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "A light-blue Chosen pill and a dark Current pill each appear once; no tag is repeated."
+      },
+      "ws-cost-apart": {
+        "answer": "yes",
+        "evidence": "The dark table's weighted columns are Service quality, Room to grow, Ease of delivery and Staff support; cost is not a criterion."
+      },
+      "ws-criteria-grouped": {
+        "answer": "n/a",
+        "evidence": "Only four weighted criteria are shown."
       }
     },
     "neutral": {
@@ -373,14 +381,6 @@
         "answer": "yes",
         "evidence": "'Chosen' on the top-total option"
       },
-      "ws-cost-apart": {
-        "answer": "yes",
-        "evidence": "No cost criterion"
-      },
-      "ws-criteria-grouped": {
-        "answer": "n/a",
-        "evidence": "Four criteria only"
-      },
       "ws-baseline-scored": {
         "answer": "yes",
         "evidence": "'Current' Keep in-house scored 60"
@@ -392,10 +392,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Consistent plain terms"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars"
       },
       "label-contrast": {
         "answer": "yes",
@@ -425,10 +421,6 @@
         "answer": "yes",
         "evidence": "Words carry the status"
       },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "Each status appears once"
-      },
       "tag-contrast": {
         "answer": "yes",
         "evidence": "Measured: white on blue 'Chosen' 5.9:1; Current 16:1"
@@ -436,6 +428,22 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Numbers 16-18:1"
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "Chosen (blue pill) and Current (pale pill) appear once each on different rows; no repeated tag."
+      },
+      "ws-cost-apart": {
+        "answer": "yes",
+        "evidence": "Weights of 35, 25, 20 and 20 percent go to quality, growth, delivery and staff support only; no cost criterion exists."
+      },
+      "ws-criteria-grouped": {
+        "answer": "n/a",
+        "evidence": "Four criteria, below the seven-criteria threshold."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "A numeric scoring table with option names and rounded Chosen and Current pills; no horizontal bars."
       }
     },
     "technical": {
@@ -459,14 +467,6 @@
         "answer": "yes",
         "evidence": "'Chosen' on the top-total option"
       },
-      "ws-cost-apart": {
-        "answer": "yes",
-        "evidence": "No cost criterion"
-      },
-      "ws-criteria-grouped": {
-        "answer": "n/a",
-        "evidence": "Four criteria only"
-      },
       "ws-baseline-scored": {
         "answer": "yes",
         "evidence": "'Current' Keep in-house scored 60"
@@ -478,10 +478,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Consistent plain terms"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars"
       },
       "label-contrast": {
         "answer": "yes",
@@ -511,10 +507,6 @@
         "answer": "yes",
         "evidence": "Words carry the status"
       },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "Each status appears once"
-      },
       "tag-contrast": {
         "answer": "yes",
         "evidence": "Measured: white on navy 'Chosen' 7.5:1; Current 14.8:1"
@@ -522,59 +514,23 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Numbers 15-16:1"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Table of numeric scores with a navy Chosen tag; no bars."
+      },
+      "ws-cost-apart": {
+        "answer": "yes",
+        "evidence": "The navy-accent table scores four criteria (35, 25, 20, 20 percent) and none is cost."
+      },
+      "ws-criteria-grouped": {
+        "answer": "n/a",
+        "evidence": "Only four criteria are listed."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "A navy Chosen tag and a pale Current tag appear once each on different rows; none repeats."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:10f6e415ec4e30653d318334bd12508f9177fa804e9711b6b51965d1f819cdb2",
-    "consulting": "sha256:7beb50dd933276c63c73faed7cafc92204a0cfdd5d1b8964f61e17b1451e89be",
-    "editorial": "sha256:3229dccafc82388945624e08e32d6f9a303dc132fe84ccc2cefb657725cbd581",
-    "midnight": "sha256:95527a1a46792e165b099ebcbfcb02b8e95a849880a3488a047f7be51a509386",
-    "neutral": "sha256:b3a1922456621ddc9d5163e5906472f67e4f0e7764ccb3ac51f166a979eb0689",
-    "technical": "sha256:bc33fb4f4e96df6a0650e59d93c96bb199332e3960882623578b3cf1c4dbf359"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:15031156950ecd159ed095606265cf66aa119ade47bf501b28e383a06284bff2",
-      "freshHash": "sha256:10f6e415ec4e30653d318334bd12508f9177fa804e9711b6b51965d1f819cdb2",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
-    },
-    "consulting": {
-      "judgedHash": "sha256:edf0f66b4c280bd90de30222cbb14a02d7c6553b9bd2fe2bed5c851df13c097c",
-      "freshHash": "sha256:7beb50dd933276c63c73faed7cafc92204a0cfdd5d1b8964f61e17b1451e89be",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
-    },
-    "editorial": {
-      "judgedHash": "sha256:3229dccafc82388945624e08e32d6f9a303dc132fe84ccc2cefb657725cbd581",
-      "freshHash": "sha256:3229dccafc82388945624e08e32d6f9a303dc132fe84ccc2cefb657725cbd581",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:a7f04d5b833afa1b54508c6fddd70c371495f099e04686dd1c3d8d99bb7890ad",
-      "freshHash": "sha256:95527a1a46792e165b099ebcbfcb02b8e95a849880a3488a047f7be51a509386",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 6
-    },
-    "neutral": {
-      "judgedHash": "sha256:b3a1922456621ddc9d5163e5906472f67e4f0e7764ccb3ac51f166a979eb0689",
-      "freshHash": "sha256:b3a1922456621ddc9d5163e5906472f67e4f0e7764ccb3ac51f166a979eb0689",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:bc33fb4f4e96df6a0650e59d93c96bb199332e3960882623578b3cf1c4dbf359",
-      "freshHash": "sha256:bc33fb4f4e96df6a0650e59d93c96bb199332e3960882623578b3cf1c4dbf359",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -1004,6 +960,217 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:b31edd813585729bffe1f330031171091f973d946aafc9a8a1708e6e60624c32",
+      "checklist": "sha256:6b944ddff7e3b3147becde2346085c4455d369b728ff75c355bf8e21c77d0b00",
+      "images": {
+        "clinical": "sha256:10f6e415ec4e30653d318334bd12508f9177fa804e9711b6b51965d1f819cdb2",
+        "consulting": "sha256:7beb50dd933276c63c73faed7cafc92204a0cfdd5d1b8964f61e17b1451e89be",
+        "editorial": "sha256:3229dccafc82388945624e08e32d6f9a303dc132fe84ccc2cefb657725cbd581",
+        "midnight": "sha256:95527a1a46792e165b099ebcbfcb02b8e95a849880a3488a047f7be51a509386",
+        "neutral": "sha256:b3a1922456621ddc9d5163e5906472f67e4f0e7764ccb3ac51f166a979eb0689",
+        "technical": "sha256:bc33fb4f4e96df6a0650e59d93c96bb199332e3960882623578b3cf1c4dbf359"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars"
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "Each status appears once"
+          }
+        },
+        "consulting": {
+          "ws-cost-apart": {
+            "answer": "yes",
+            "evidence": "No cost among the criteria"
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars"
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "Each status appears once"
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars"
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars"
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "Each status appears once"
+          }
+        },
+        "neutral": {
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "Each status appears once"
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars"
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:b31edd813585729bffe1f330031171091f973d946aafc9a8a1708e6e60624c32",
+      "checklist": "sha256:6b944ddff7e3b3147becde2346085c4455d369b728ff75c355bf8e21c77d0b00",
+      "images": {
+        "clinical": "sha256:10f6e415ec4e30653d318334bd12508f9177fa804e9711b6b51965d1f819cdb2",
+        "consulting": "sha256:7beb50dd933276c63c73faed7cafc92204a0cfdd5d1b8964f61e17b1451e89be",
+        "editorial": "sha256:3229dccafc82388945624e08e32d6f9a303dc132fe84ccc2cefb657725cbd581",
+        "midnight": "sha256:95527a1a46792e165b099ebcbfcb02b8e95a849880a3488a047f7be51a509386",
+        "neutral": "sha256:b3a1922456621ddc9d5163e5906472f67e4f0e7764ccb3ac51f166a979eb0689",
+        "technical": "sha256:bc33fb4f4e96df6a0650e59d93c96bb199332e3960882623578b3cf1c4dbf359"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "ws-cost-apart": {
+            "answer": "yes",
+            "evidence": "No cost criterion among the four weighted columns"
+          },
+          "ws-criteria-grouped": {
+            "answer": "n/a",
+            "evidence": "Only four criteria, under the grouping threshold"
+          }
+        },
+        "consulting": {
+          "ws-criteria-grouped": {
+            "answer": "n/a",
+            "evidence": "Only four criteria"
+          }
+        },
+        "editorial": {
+          "ws-cost-apart": {
+            "answer": "yes",
+            "evidence": "No cost criterion"
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "Each status appears once"
+          }
+        },
+        "midnight": {
+          "ws-cost-apart": {
+            "answer": "yes",
+            "evidence": "No cost criterion"
+          },
+          "ws-criteria-grouped": {
+            "answer": "n/a",
+            "evidence": "Four criteria only"
+          }
+        },
+        "neutral": {
+          "ws-cost-apart": {
+            "answer": "yes",
+            "evidence": "No cost criterion"
+          },
+          "ws-criteria-grouped": {
+            "answer": "n/a",
+            "evidence": "Four criteria only"
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars"
+          }
+        },
+        "technical": {
+          "ws-cost-apart": {
+            "answer": "yes",
+            "evidence": "No cost criterion"
+          },
+          "ws-criteria-grouped": {
+            "answer": "n/a",
+            "evidence": "Four criteria only"
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "Each status appears once"
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:b31edd813585729bffe1f330031171091f973d946aafc9a8a1708e6e60624c32",
+      "checklist": "sha256:6b944ddff7e3b3147becde2346085c4455d369b728ff75c355bf8e21c77d0b00",
+      "images": {
+        "clinical": "sha256:10f6e415ec4e30653d318334bd12508f9177fa804e9711b6b51965d1f819cdb2",
+        "consulting": "sha256:7beb50dd933276c63c73faed7cafc92204a0cfdd5d1b8964f61e17b1451e89be",
+        "editorial": "sha256:3229dccafc82388945624e08e32d6f9a303dc132fe84ccc2cefb657725cbd581",
+        "midnight": "sha256:95527a1a46792e165b099ebcbfcb02b8e95a849880a3488a047f7be51a509386",
+        "neutral": "sha256:b3a1922456621ddc9d5163e5906472f67e4f0e7764ccb3ac51f166a979eb0689",
+        "technical": "sha256:bc33fb4f4e96df6a0650e59d93c96bb199332e3960882623578b3cf1c4dbf359"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "ws-criteria-grouped": {
+            "answer": "n/a",
+            "evidence": "Four criteria only"
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:15031156950ecd159ed095606265cf66aa119ade47bf501b28e383a06284bff2",
+      "freshHash": "sha256:10f6e415ec4e30653d318334bd12508f9177fa804e9711b6b51965d1f819cdb2",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "consulting": {
+      "judgedHash": "sha256:edf0f66b4c280bd90de30222cbb14a02d7c6553b9bd2fe2bed5c851df13c097c",
+      "freshHash": "sha256:7beb50dd933276c63c73faed7cafc92204a0cfdd5d1b8964f61e17b1451e89be",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "editorial": {
+      "judgedHash": "sha256:3229dccafc82388945624e08e32d6f9a303dc132fe84ccc2cefb657725cbd581",
+      "freshHash": "sha256:3229dccafc82388945624e08e32d6f9a303dc132fe84ccc2cefb657725cbd581",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:a7f04d5b833afa1b54508c6fddd70c371495f099e04686dd1c3d8d99bb7890ad",
+      "freshHash": "sha256:95527a1a46792e165b099ebcbfcb02b8e95a849880a3488a047f7be51a509386",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    },
+    "neutral": {
+      "judgedHash": "sha256:b3a1922456621ddc9d5163e5906472f67e4f0e7764ccb3ac51f166a979eb0689",
+      "freshHash": "sha256:b3a1922456621ddc9d5163e5906472f67e4f0e7764ccb3ac51f166a979eb0689",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:bc33fb4f4e96df6a0650e59d93c96bb199332e3960882623578b3cf1c4dbf359",
+      "freshHash": "sha256:bc33fb4f4e96df6a0650e59d93c96bb199332e3960882623578b3cf1c4dbf359",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

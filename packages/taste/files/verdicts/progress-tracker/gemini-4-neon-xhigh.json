@@ -1,0 +1,21 @@
+{
+  "block": "progress-tracker",
+  "definition": "sha256:c9c587e6f112d32cc943e7d9b6711501accbe9ae80cd326848aaa14daa6b0bac",
+  "checklist": "sha256:c7872cf286206647702dbafb76c9272614747cd9be8d3241df937ad1da01646a",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "technical": "sha256:27383b97240b7e182c815059e1e0a548f9284ff620ff03ad040a5d308944cce4"
+  },
+  "answers": {
+    "technical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: a four-step horizontal node stepper (Diagnose, Design, Build, Roll out) places circular badges and connecting lines above stacked step titles and statuses."
+      }
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "block": "weighted-scoring",
+  "definition": "sha256:b31edd813585729bffe1f330031171091f973d946aafc9a8a1708e6e60624c32",
+  "checklist": "sha256:6b944ddff7e3b3147becde2346085c4455d369b728ff75c355bf8e21c77d0b00",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:10f6e415ec4e30653d318334bd12508f9177fa804e9711b6b51965d1f819cdb2",
+    "consulting": "sha256:7beb50dd933276c63c73faed7cafc92204a0cfdd5d1b8964f61e17b1451e89be",
+    "editorial": "sha256:3229dccafc82388945624e08e32d6f9a303dc132fe84ccc2cefb657725cbd581",
+    "midnight": "sha256:95527a1a46792e165b099ebcbfcb02b8e95a849880a3488a047f7be51a509386",
+    "neutral": "sha256:b3a1922456621ddc9d5163e5906472f67e4f0e7764ccb3ac51f166a979eb0689",
+    "technical": "sha256:bc33fb4f4e96df6a0650e59d93c96bb199332e3960882623578b3cf1c4dbf359"
+  },
+  "answers": {
+    "clinical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the clinical slide displays a four-row weighted scoring table with numeric columns and no bars."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag; 'Chosen' appears once in blue on 'Shared service' and 'Current' appears once in grey on 'Keep in-house'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "In the clinical weighted scoring table, headers ('Option', 'Service quality 35%', 'Room to grow 25%', 'Ease of delivery 20%', 'Staff support 20%', 'Weighted total') and scale note ('Scored from 0, worst, to 100, best') use consistent plain language."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate/navy scores and labels on white/pale-grey cells, white 'Chosen' text on deep blue, and dark 'Current' text on light grey all meet WCAG AA contrast cleanly."
+      }
+    },
+    "consulting": {
+      "ws-cost-apart": {
+        "answer": "yes",
+        "evidence": "Cost is absent from the four weighted criteria ('Service quality 35%', 'Room to grow 25%', 'Ease of delivery 20%', 'Staff support 20%'), with no cost criterion scored."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the consulting slide shows a four-row weighted scoring table with numeric cells and no horizontal bars."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag; 'Chosen' (blue) appears once on 'Shared service' and 'Current' (grey) appears once on 'Keep in-house'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "In the consulting table, plain-language criterion headers, 'Weighted total', 'Scored from 0, worst, to 100, best', and row tags ('Chosen', 'Current') match consistently."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark charcoal figures and option labels on white/pale-grey surfaces, white text in the cobalt 'Chosen' tag, and dark text in the light grey 'Current' tag all read at high contrast."
+      }
+    },
+    "editorial": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the editorial cream slide displays a four-row weighted scoring table with warm row highlight and terracotta 'Chosen' tag."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "On the editorial cream table, the scoring note, criterion weights, 'Weighted total' column, and 'Chosen'/'Current' tags use clear, consistent plain terms."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark ink numbers and labels on cream/sand backgrounds, crisp white text on the terracotta 'Chosen' tag, and dark text on the beige 'Current' tag all pass WCAG AA contrast."
+      }
+    },
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the dark navy midnight slide shows a four-row weighted scoring table with numeric scores and no horizontal bars."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag; on the dark navy slide, 'Chosen' (periwinkle pill) appears once on 'Shared service' and 'Current' (dark pill) appears once on 'Keep in-house'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "On the dark navy table, all column headers, scale description ('Scored from 0, worst, to 100, best'), option rows, and tags use consistent plain-language terms."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Crisp white scores and light slate headers on dark navy, dark navy text on the bright periwinkle 'Chosen' pill, and white text on the dark 'Current' pill all meet WCAG AA contrast."
+      }
+    },
+    "neutral": {
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag; on the neutral slide, 'Chosen' (cobalt pill) and 'Current' (light grey pill) each appear only once."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "In the neutral weighted scoring table, the 0–100 scale note, criterion columns, 'Weighted total', and 'Chosen'/'Current' pills use consistent plain language."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Black/dark-grey text on white and pale-grey row backgrounds, white text on the cobalt 'Chosen' pill, and black text on the light grey 'Current' pill all maintain high contrast."
+      }
+    },
+    "technical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the technical slide renders a four-row weighted scoring table with tabular numbers and no bar charts."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "In the technical table, plain-language headers ('Option', 'Service quality', 'Room to grow', 'Ease of delivery', 'Staff support', 'Weighted total') align with the 0–100 scale note and option rows."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Both status tags ('Chosen' on 'Shared service' and 'Current' on 'Keep in-house') render cleanly on a single line inside their pills."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on the cool white table and pale slate highlight row, white text inside the dark-blue 'Chosen' pill, and dark navy text inside the light-slate 'Current' pill all meet WCAG AA contrast."
+      }
+    }
+  }
+}

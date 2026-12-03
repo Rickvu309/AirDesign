@@ -45,10 +45,6 @@
         "answer": "yes",
         "evidence": "Truck time per visit and boxes per crane hour use the truck and box terms introduced in the headline."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The measures are displayed as standalone percentages with no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The result labels use dark navy on pale cards, and the large blue figures and darker notes remain distinct."
@@ -90,10 +86,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The labels use the headline's plain truck and box terminology."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The adjacent gray shapes are case cards with no bar series."
       },
       "label-contrast": {
         "answer": "yes",
@@ -137,10 +129,6 @@
         "answer": "yes",
         "evidence": "The labels keep the same truck and box wording used in the title."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are only text figures in cards, with no horizontal bars to align against."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The dark measure labels, brown-gray notes and large rust figures are distinct from the light beige cards."
@@ -182,10 +170,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Truck and boxes recur in the measure lines as they appear in the title."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The two metric figures are numerals inside cards and no horizontal bars are present."
       },
       "label-contrast": {
         "answer": "yes",
@@ -229,10 +213,6 @@
         "answer": "yes",
         "evidence": "The results use the same familiar truck and box words that identify the outcomes in the headline."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Standalone percentages are shown without any horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels and slate notes read cleanly on gray, and the blue figures are clearly visible."
@@ -274,10 +254,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The result labels name truck time and boxes in plain words consistent with the headline."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are two result numerals and no labeled bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -620,6 +596,95 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:7f0237acf32b2d5f7b7a3f49b9899a929628e0c3f40659853e81c62f94053dd3",
+      "checklist": "sha256:5bccc1a0ecc81e32cd8dbc25c2b26a3daa97492f30ef37ad83a64f57a7b1c12c",
+      "images": {
+        "clinical": "sha256:1c3faff16679a2503a64a68cd55ee36e823bdaa73f65d231bc02e37d9cd487e1",
+        "consulting": "sha256:e91ab9105c7201b13ef2e66d5bb706b8d31926fc3472e8af28c00f577e341f6f",
+        "editorial": "sha256:22de0bd6b22e8e216bd729f964e538ca9e95d93695fa0b1642c23de120b7c1a2",
+        "midnight": "sha256:0b8adcd1d37a2fa4051afa81e106854a298f657c46c5827bf1f7f444d0d47d11",
+        "neutral": "sha256:eba97a4ad89df0e61ba7bbeed39ef673ab535fcaf674d65353769db636b82c9e",
+        "technical": "sha256:d1ee8307f11b06543761919632eb6b37127118a51e906d15ae2479f81d4ec961"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The measures are displayed as standalone percentages with no horizontal bars."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The adjacent gray shapes are case cards with no bar series."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are only text figures in cards, with no horizontal bars to align against."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The two metric figures are numerals inside cards and no horizontal bars are present."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "Standalone percentages are shown without any horizontal bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are two result numerals and no labeled bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

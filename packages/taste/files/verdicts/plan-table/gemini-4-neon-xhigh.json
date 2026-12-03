@@ -1,0 +1,21 @@
+{
+  "block": "plan-table",
+  "definition": "sha256:e10ddb71cc074cf7d994baaab6c4ee96587355867687ae1589c37f71716bcd59",
+  "checklist": "sha256:0e2fdba011e27108f467b9a965ac3a685a33ba5820eaee6e141c902a9a91c277",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "editorial": "sha256:cfca782a33ea6e695fd3c6e333b7a087bed8ea19415207dbaa2485cfee57e47d"
+  },
+  "answers": {
+    "editorial": {
+      "plan-status-defined": {
+        "answer": "n/a",
+        "evidence": "No status column: the cream editorial table contains only three columns (Action, Owner, and Due, 2027) for four Benelux launch tasks."
+      }
+    }
+  }
+}

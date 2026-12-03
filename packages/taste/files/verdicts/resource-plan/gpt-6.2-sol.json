@@ -41,10 +41,6 @@
         "answer": "yes",
         "evidence": "Staff hours appears in the headline and unit header."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate headings and footnote text are dark on white."
@@ -56,10 +52,6 @@
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Dark values and the blue 216 stand out against white."
-      },
-      "value-label-contrast": {
-        "answer": "n/a",
-        "evidence": "The demand figures are table cells."
       }
     },
     "consulting": {
@@ -95,10 +87,6 @@
         "answer": "yes",
         "evidence": "The headline and left header use the same unit words, staff hours."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bar category labels appear."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark gray headers and key wording stand out on white."
@@ -110,10 +98,6 @@
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Navy entries and blue over-capacity text contrast with white."
-      },
-      "value-label-contrast": {
-        "answer": "n/a",
-        "evidence": "Values are printed as table cells."
       }
     },
     "editorial": {
@@ -149,10 +133,6 @@
         "answer": "yes",
         "evidence": "Staff hours is used in both the title and unit header."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark brown-gray headings and key text contrast with cream."
@@ -164,10 +144,6 @@
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Dark cells and the rust June total contrast with cream."
-      },
-      "value-label-contrast": {
-        "answer": "n/a",
-        "evidence": "Values are presented inside table cells."
       }
     },
     "midnight": {
@@ -218,10 +194,6 @@
       "cell-contrast": {
         "answer": "yes",
         "evidence": "White cell values and bright blue June total contrast on navy."
-      },
-      "value-label-contrast": {
-        "answer": "n/a",
-        "evidence": "Figures are table-cell entries."
       }
     },
     "neutral": {
@@ -257,10 +229,6 @@
         "answer": "yes",
         "evidence": "Staff hours appears in the title and header."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark date and unit labels contrast with white."
@@ -272,10 +240,6 @@
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Black entries and bold blue June cell text contrast on white."
-      },
-      "value-label-contrast": {
-        "answer": "n/a",
-        "evidence": "Numeric values belong to table cells."
       }
     },
     "technical": {
@@ -311,10 +275,6 @@
         "answer": "yes",
         "evidence": "The unit wording staff hours matches between headline and header."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark slate labels contrast on pale gray."
@@ -326,10 +286,6 @@
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Navy digits and the blue June callout have strong contrast on pale gray."
-      },
-      "value-label-contrast": {
-        "answer": "n/a",
-        "evidence": "The numeric text belongs to cells."
       }
     }
   },
@@ -764,6 +720,172 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:49a00376ad1f4a40a6ccb8bdc226bb729b554ca969828e9bf57a94629f879f00",
+      "checklist": "sha256:fb9721fc3b7262156c9801a6c601c9dad19819a9f0c197f933d8d5f1258e600b",
+      "images": {
+        "clinical": "sha256:b24331b5a2cd46948a90a6de16e002b8688438981006f7d4ac0981d9e56ac35b",
+        "consulting": "sha256:b0ea28ab05b7649898f41da5edf4430beb3d9a154404422b60c361edf6642dcd",
+        "editorial": "sha256:195912492214ddb0b0aa9e0b51a25ea9a980a3a7e755bab265dfdceec43b36d1",
+        "midnight": "sha256:b936fe9e78f7e7a5f288078fcc974c0c236bf9ef334dd0fdb81393993817d9d2",
+        "neutral": "sha256:6c7ec6fa2c9e185dc6a1095b13e548849f91f35e41d558aa20771b20acbb4f18",
+        "technical": "sha256:b17194737c5eeb1f6068d6ab37e131de1f254afe4a29a5670b74e6b4794444f9"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-contrast": {
+            "answer": "n/a",
+            "evidence": "The demand figures are table cells."
+          }
+        },
+        "consulting": {
+          "value-label-contrast": {
+            "answer": "n/a",
+            "evidence": "Values are printed as table cells."
+          }
+        },
+        "editorial": {
+          "value-label-contrast": {
+            "answer": "n/a",
+            "evidence": "Values are presented inside table cells."
+          }
+        },
+        "midnight": {
+          "value-label-contrast": {
+            "answer": "n/a",
+            "evidence": "Figures are table-cell entries."
+          }
+        },
+        "neutral": {
+          "value-label-contrast": {
+            "answer": "n/a",
+            "evidence": "Numeric values belong to table cells."
+          }
+        },
+        "technical": {
+          "value-label-contrast": {
+            "answer": "n/a",
+            "evidence": "The numeric text belongs to cells."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "value-label-contrast",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-contrast",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-contrast",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-contrast",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-contrast",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-contrast",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:49a00376ad1f4a40a6ccb8bdc226bb729b554ca969828e9bf57a94629f879f00",
+      "checklist": "sha256:fb9721fc3b7262156c9801a6c601c9dad19819a9f0c197f933d8d5f1258e600b",
+      "images": {
+        "clinical": "sha256:b24331b5a2cd46948a90a6de16e002b8688438981006f7d4ac0981d9e56ac35b",
+        "consulting": "sha256:b0ea28ab05b7649898f41da5edf4430beb3d9a154404422b60c361edf6642dcd",
+        "editorial": "sha256:195912492214ddb0b0aa9e0b51a25ea9a980a3a7e755bab265dfdceec43b36d1",
+        "midnight": "sha256:b936fe9e78f7e7a5f288078fcc974c0c236bf9ef334dd0fdb81393993817d9d2",
+        "neutral": "sha256:6c7ec6fa2c9e185dc6a1095b13e548849f91f35e41d558aa20771b20acbb4f18",
+        "technical": "sha256:b17194737c5eeb1f6068d6ab37e131de1f254afe4a29a5670b74e6b4794444f9"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no bars."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bar category labels appear."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

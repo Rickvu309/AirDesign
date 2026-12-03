@@ -1,0 +1,80 @@
+{
+  "block": "definition",
+  "definition": "sha256:e71bf9f9749e577dea7c2b01031d5f7315b97ca9758f6cbf2ef8e99eaa6ca603",
+  "checklist": "sha256:f9e30ca184a7b8ef2f47ce12747093408e8877859f5578714afa628f55e98991",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:c947f4a8eeef16dd815be34c2446bcb65d696693ca4eeb5f320eac569aa3a75e",
+    "consulting": "sha256:0a157377ba16faee0dd370195380eeb97cab1f06af58755d7aab1710e323f9be",
+    "editorial": "sha256:298893659dd81b1af553f27ee71d55a9498bf74086d8a0c7da3cde962fe0c21e",
+    "midnight": "sha256:f9f856386e43ba3faf8ccbeaa2253a5accdd36ca2607f4fd826740664b46e4c5",
+    "neutral": "sha256:c0c370efff6bcb5367c2c136c08d8e0d873965fa1f3d8d6a01a4977339440d2e",
+    "technical": "sha256:ae784dce6b814d83210ffe1494bae0d93e9f8808e40dc956024038938209b028"
+  },
+  "answers": {
+    "clinical": {
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "The exhibit shows no labels to identify targets; on a white canvas, it presents only the bold dark sans-serif term \"NRR\", the slate-blue expansion \"Net revenue retention\", a three-line prose definition, and the small slate-blue footer note \"Our working definition\"."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The exhibit shows no labels to compare against accompanying text; it is a pure clinical-style typography block on white containing the bold sans-serif headword \"NRR\", its slate-blue spelled-out subtitle, a two-sentence definition paragraph, and a muted bottom note."
+      }
+    },
+    "consulting": {
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "The exhibit shows no labels pointing to targets; instead it displays a serif bold navy \"NRR\" headword on white above a warm-grey sans-serif \"Net revenue retention\" line, a three-line humanist sans definition wrapping after \"same\" and \"and\", and a grey footer note."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The exhibit shows no labels whose phrasing could be checked against exhibit text; it consists solely of the navy serif term \"NRR\", its grey sans expansion \"Net revenue retention\", two prose sentences explaining retention, and the muted caption \"Our working definition\"."
+      }
+    },
+    "editorial": {
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "The exhibit shows no labels naming visual elements; on a warm cream background, it renders only the bold charcoal serif heading \"NRR\", the warm-taupe subtitle \"Net revenue retention\", a three-line grotesque prose definition, and the taupe note \"Our working definition\"."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The exhibit shows no labels to check for plain-language match; the cream editorial slide contains only stacked prose elements—serif \"NRR\", muted taupe \"Net revenue retention\", a three-line definition paragraph, and a small bottom attribution line."
+      }
+    },
+    "midnight": {
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "The exhibit shows no labels targeting any component; on a deep midnight-navy canvas, it shows only the bold white sans-serif \"NRR\", steel-blue \"Net revenue retention\", three lines of white definition text, and the muted slate-blue note \"Our working definition\"."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The exhibit shows no labels to compare with accompanying text; the dark navy slide presents only the white headword \"NRR\", cool slate expansion text, a two-sentence white prose explanation, and a muted bottom qualifier with no badges, headers, or callouts."
+      }
+    },
+    "neutral": {
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "The exhibit shows no labels identifying targets; on pure white, it stacks only the bold black grotesque heading \"NRR\", mid-grey \"Net revenue retention\", a three-line black definition paragraph, and a small mid-grey \"Our working definition\" footer."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The exhibit shows no labels to evaluate against exhibit copy; this neutral black-on-white slide holds only a glossary-style text block made of a term, its expansion, a two-sentence explanation, and a muted closing note."
+      }
+    },
+    "technical": {
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "The exhibit shows no labels naming parts of a visual; on a pale cool ice-blue canvas, it contains only the deep-navy geometric sans \"NRR\", slate-blue \"Net revenue retention\", a three-line definition breaking at \"same\" and \"and\", and a small slate footer note."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The exhibit shows no labels to match against accompanying prose; the pale ice-blue technical layout presents only geometric sans typography for the term \"NRR\", its spelled-out name, its two-sentence definition, and \"Our working definition\"."
+      }
+    }
+  }
+}

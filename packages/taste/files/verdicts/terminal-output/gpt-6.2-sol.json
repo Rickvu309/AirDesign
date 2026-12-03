@@ -99,10 +99,6 @@
         "answer": "yes",
         "evidence": "The note repeats Use% verbatim to point to the column the reader should check."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Percentages are printed numerically and no bar marks appear."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark column headings remain clear on the light gray output block."
@@ -112,10 +108,6 @@
       "terminal-output-input-output": {
         "answer": "yes",
         "evidence": "Two separate beige blocks hold the command and output with explanatory lines between them."
-      },
-      "terminal-output-prompt": {
-        "answer": "n/a",
-        "evidence": "Only one typed command appears in its own block, led by a dollar prompt."
       },
       "terminal-output-order": {
         "answer": "yes",
@@ -149,10 +141,6 @@
         "answer": "yes",
         "evidence": "Use% is named exactly the same way in the output header and the instruction below it."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars accompany the numeric Use% values."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark monospace headers stand out against the pale beige panel."
@@ -178,10 +166,6 @@
       "terminal-output-omission": {
         "answer": "yes",
         "evidence": "The gap is marked by three separated white periods on a line of their own."
-      },
-      "terminal-output-continuations": {
-        "answer": "n/a",
-        "evidence": "No command text wraps past the single line."
       },
       "terminal-output-placeholders": {
         "answer": "yes",
@@ -249,10 +233,6 @@
         "answer": "yes",
         "evidence": "The prose below the rounded panel uses the same Use% wording as the output header."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no bar marks beside the filesystem rows."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark output headers contrast clearly with the very light gray panel."
@@ -262,10 +242,6 @@
       "terminal-output-input-output": {
         "answer": "yes",
         "evidence": "The blue-gray command strip and output block are distinct, with an output lead-in between them."
-      },
-      "terminal-output-prompt": {
-        "answer": "n/a",
-        "evidence": "The one command sits alone and already begins with the dollar prompt."
       },
       "terminal-output-order": {
         "answer": "yes",
@@ -644,6 +620,129 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:0de23691052431019af62bafa32edb3b9977b7bed29c7d95d37a7e1f195c0512",
+      "checklist": "sha256:b0c74acbd5befde1b2e31ab31b5d11dcff209becbc1fab70512b1f529751dbfa",
+      "images": {
+        "clinical": "sha256:fa01ab77d3c3e03bedb47a28b715ea2dda4771f3e115db58d6b1bba0efb26ede",
+        "consulting": "sha256:78e2a652e4ed27242435af39a7a0ae0d2196f7565efa241cd9a9cfafa2cc9f8a",
+        "editorial": "sha256:4962da484c44c702344bd74f8ca9b1ffc3e13dd207a2f88cd740ff46401eec24",
+        "midnight": "sha256:38efcb16c93a6f41bfd5ecc394ae18537c13001fc0c419ae6a6a59ee00f17864",
+        "neutral": "sha256:b3a49922347ccb7bcd732e91e7670994f05395fd6d98c9dad3cdf6a65f3a3766",
+        "technical": "sha256:0b1ea9e33dd5bca9a9d589e6bfa53d5f899df04f6644dc2806fd215820ce9243"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Percentages are printed numerically and no bar marks appear."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars accompany the numeric Use% values."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no bar marks beside the filesystem rows."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:0de23691052431019af62bafa32edb3b9977b7bed29c7d95d37a7e1f195c0512",
+      "checklist": "sha256:b0c74acbd5befde1b2e31ab31b5d11dcff209becbc1fab70512b1f529751dbfa",
+      "images": {
+        "clinical": "sha256:fa01ab77d3c3e03bedb47a28b715ea2dda4771f3e115db58d6b1bba0efb26ede",
+        "consulting": "sha256:78e2a652e4ed27242435af39a7a0ae0d2196f7565efa241cd9a9cfafa2cc9f8a",
+        "editorial": "sha256:4962da484c44c702344bd74f8ca9b1ffc3e13dd207a2f88cd740ff46401eec24",
+        "midnight": "sha256:38efcb16c93a6f41bfd5ecc394ae18537c13001fc0c419ae6a6a59ee00f17864",
+        "neutral": "sha256:b3a49922347ccb7bcd732e91e7670994f05395fd6d98c9dad3cdf6a65f3a3766",
+        "technical": "sha256:0b1ea9e33dd5bca9a9d589e6bfa53d5f899df04f6644dc2806fd215820ce9243"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "terminal-output-continuations": {
+            "answer": "n/a",
+            "evidence": "No command text wraps past the single line."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
+          "rule": "terminal-output-continuations",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:0de23691052431019af62bafa32edb3b9977b7bed29c7d95d37a7e1f195c0512",
+      "checklist": "sha256:b0c74acbd5befde1b2e31ab31b5d11dcff209becbc1fab70512b1f529751dbfa",
+      "images": {
+        "clinical": "sha256:fa01ab77d3c3e03bedb47a28b715ea2dda4771f3e115db58d6b1bba0efb26ede",
+        "consulting": "sha256:78e2a652e4ed27242435af39a7a0ae0d2196f7565efa241cd9a9cfafa2cc9f8a",
+        "editorial": "sha256:4962da484c44c702344bd74f8ca9b1ffc3e13dd207a2f88cd740ff46401eec24",
+        "midnight": "sha256:38efcb16c93a6f41bfd5ecc394ae18537c13001fc0c419ae6a6a59ee00f17864",
+        "neutral": "sha256:b3a49922347ccb7bcd732e91e7670994f05395fd6d98c9dad3cdf6a65f3a3766",
+        "technical": "sha256:0b1ea9e33dd5bca9a9d589e6bfa53d5f899df04f6644dc2806fd215820ce9243"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "terminal-output-prompt": {
+            "answer": "n/a",
+            "evidence": "Only one typed command appears in its own block, led by a dollar prompt."
+          }
+        },
+        "technical": {
+          "terminal-output-prompt": {
+            "answer": "n/a",
+            "evidence": "The one command sits alone and already begins with the dollar prompt."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "terminal-output-prompt",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high", "hy4-flash-free"]
+        },
+        {
+          "style": "technical",
+          "rule": "terminal-output-prompt",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high", "hy4-flash-free"]
+        }
+      ]
     }
   ]
 }

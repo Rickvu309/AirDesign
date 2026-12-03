@@ -1,0 +1,69 @@
+{
+  "block": "scenario-comparison",
+  "definition": "sha256:b7d397b4f46187ff2571a5486c5a0a0d70052b7b9d466428fa1430b25cc62202",
+  "checklist": "sha256:6bc69b92461b9a597307d7701dfe0938935309f52f4ebf3c890551a5e0962f0a",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "consulting": "sha256:542de1dc525cb7f0048aafd5785851621c547187a4b24c4d67c089a4a90cb676",
+    "editorial": "sha256:49213f082a1cb2ed3401a3cc4abafcf6f03302ff272b11501423c9dd1c130ff7",
+    "technical": "sha256:fd0cf978558fb0b8f2c5864db8b360b7dd2fc73bd51d4f8a7e699d1cd60d7d98",
+    "midnight": "sha256:5b375b5d937b6adc0bd1c93ffc996ecc62edf5f92229048681641d9150525b66",
+    "neutral": "sha256:1c9963b6ceb77c03a2023c007eb225776df3307ec8c4ccbc9b2bfc5b92fb6c08"
+  },
+  "answers": {
+    "consulting": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: each grey card's 'Assumes' list holds three parallel drivers (volume, prices, steel costs) with plain dot bullets and no sequence or rank."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: the nine assumption items use the same small black dots, under serif headline figures $31m, $48m and $62m."
+      }
+    },
+    "editorial": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: the beige cards list 'Volume falls 3% a year', 'Prices stay flat' and 'Steel costs rise 5% a year' as unordered parallel assumptions."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: three equal beige cards with a heading, a '% likely' line, a large serif profit figure and bullets."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: round black bullets precede every assumption in all three beige cards."
+      }
+    },
+    "midnight": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: white dot bullets on dark-navy cards list three parallel assumptions per scenario, none ranked or in steps."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: every assumption line starts with the same white round dot, e.g. '• Volume grows 2% a year'."
+      }
+    },
+    "neutral": {
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: light-grey cards on white use plain black dots for all nine assumption bullets."
+      }
+    },
+    "technical": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: the 'Assumes' bullets in the pale-blue-grey cards are independent drivers, e.g. 'Prices rise 3% a year', 'Steel costs stay flat', with no sequence."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the slide is three tinted cards with bold sans figures $31m, $48m and $62m and text lists; there is no bar chart."
+      }
+    }
+  }
+}

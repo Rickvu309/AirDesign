@@ -65,10 +65,6 @@
         "answer": "yes",
         "evidence": "Card titles identify trends directly. The small separate key explains the alert, and the note identifies the target."
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "The dashboard uses unstacked sparklines and target rules."
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The status key sits directly on the white slide below the grid."
@@ -138,10 +134,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "No separate series list duplicates tile headings. The alert symbol and target reference are explained below."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No tile contains a stack."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -275,10 +267,6 @@
         "answer": "yes",
         "evidence": "The tile comparison, alert text and target-line note all use ‘target’."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The graphic uses line histories and reference rules."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White names and light-slate comparisons stand out on dark tiles. Misses use bold bright red."
@@ -286,10 +274,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "Trends are named in their cards and the footer explains the two shared symbols or styles."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "Nothing is drawn as stacked segments."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -361,10 +345,6 @@
         "answer": "yes",
         "evidence": "The cards identify their own trends. The only shared key explains the alert and the note describes the target rule."
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "There are no stack segments."
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The exclamation symbol and words have no surrounding box."
@@ -422,10 +402,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "‘Vs target’ and ‘Misses its target’ use the same term as the reference note."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars appear in these tiles."
       },
       "label-contrast": {
         "answer": "yes",
@@ -504,5 +480,94 @@
       "percentOverDelta": 0,
       "maxChannelDelta": 0
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:ece0567d044da4336e930c519fd8e2215c0d5c060785b5a6ec72969166f3fbb3",
+      "checklist": "sha256:15bac3786ac60528b7a3f14e0e31c549c5cc697bdb032939e957fd49305c4e67",
+      "images": {
+        "clinical": "sha256:085bdd8a995893a9c38fb18bba2b37784ea0109effb6386b85e928a80ca082fe",
+        "consulting": "sha256:901e2d5753e1f4c9097ee866d29a144762b065742cb45e78f8aa013b18a658ce",
+        "editorial": "sha256:0b7a8c08bc6d68dcb69dbdf62460115234d583f4854440bf99b68c95323cebbe",
+        "midnight": "sha256:77d13c7516875d15c8e92b242241d81322b29c3e8ee64ecea2dca35830e18612",
+        "neutral": "sha256:9c38f88778556531a487679ce73c18acca4a52146d330b73e7573d04bbaffa07",
+        "technical": "sha256:2bd62793a78d725198110e991984fd03111147d05cfdcad75ac9b356a0c2052a"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The graphic uses line histories and reference rules."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "Nothing is drawn as stacked segments."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars appear in these tiles."
+          }
+        },
+        "clinical": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "The dashboard uses unstacked sparklines and target rules."
+          }
+        },
+        "consulting": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No tile contains a stack."
+          }
+        },
+        "neutral": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "There are no stack segments."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    }
+  ]
 }

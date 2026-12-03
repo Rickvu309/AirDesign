@@ -61,14 +61,6 @@
         "answer": "yes",
         "evidence": "The dark bar and marker labels appear against pale gray or white, with dark row labels on white."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "This is a statistical staff-representation exhibit with simple benchmark ticks and no visible IBCS scenario notation."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The mark positions are horizontal staff-share bars with no IBCS columns."
-      },
       "value-label-variance": {
         "answer": "n/a",
         "evidence": "The right column gives staff shares and the ticks show benchmarks, with no labeled IBCS variance marks."
@@ -80,10 +72,6 @@
       "value-label-negative-format": {
         "answer": "n/a",
         "evidence": "The chart has only positive staff shares and no visible IBCS scenario notation."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The numbers are percentage shares of staff in a general-audience statistical exhibit."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -100,10 +88,6 @@
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle states the Central West Catchment Management Authority scope, share of staff in percent and 2011."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The finding is about staff representation and the slide shows no visible IBCS reporting notation."
       },
       "header-contrast": {
         "answer": "yes",
@@ -171,10 +155,6 @@
         "answer": "yes",
         "evidence": "Navy row and marker text contrast with white, and the same navy is legible on the gray bar."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The slide shows staff percentages against generic benchmark ticks and does not identify an IBCS exhibit."
-      },
       "value-label-exterior-column": {
         "answer": "n/a",
         "evidence": "The visual marks are horizontal bars, with no IBCS columns."
@@ -186,10 +166,6 @@
       "value-label-selective-line": {
         "answer": "n/a",
         "evidence": "This is a bar-and-tick chart with no line series."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The three displayed staff shares are positive and the exhibit has no visible IBCS scenario notation."
       },
       "value-label-number-precision": {
         "answer": "n/a",
@@ -210,10 +186,6 @@
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Central West Catchment Management Authority, percentage share of staff and 2011 appear in the subtitle."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The headline presents a workforce representation statistic and uses no visible IBCS reporting notation."
       },
       "header-contrast": {
         "answer": "yes",
@@ -297,14 +269,6 @@
         "answer": "n/a",
         "evidence": "There are no line series or labeled line points."
       },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All displayed staff shares are positive and no IBCS notation appears."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The numbers are staff shares in a general-audience benchmark exhibit with no visible IBCS reporting notation."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "The three values appear in near-black against cream."
@@ -320,10 +284,6 @@
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle identifies the authority, the proportion measured in percent and the year 2011."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title covers staff representation and the figure shows general statistical benchmark notation."
       },
       "header-contrast": {
         "answer": "yes",
@@ -391,10 +351,6 @@
         "answer": "yes",
         "evidence": "The near-white labels contrast with the dark navy field and with the charcoal bar under Actual."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "This is a finding-led workforce statistic with benchmark ticks and no visible IBCS scenario notation."
-      },
       "value-label-exterior-column": {
         "answer": "n/a",
         "evidence": "The plotted staff shares are horizontal bars and there are no IBCS columns."
@@ -411,10 +367,6 @@
         "answer": "n/a",
         "evidence": "The shown workforce shares are all positive and the exhibit has no IBCS scenario notation."
       },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The values are workforce percentages in a general-audience benchmark chart without visible IBCS notation."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "All three value labels are near-white on dark navy."
@@ -430,10 +382,6 @@
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle gives the reporting authority, the share of staff in percent and 2011."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title is a statistical workforce finding and there is no visible IBCS reporting notation."
       },
       "header-contrast": {
         "answer": "yes",
@@ -489,10 +437,6 @@
         "answer": "yes",
         "evidence": "The category and mark labels and the numbers read horizontally."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The longest label is a compact five-word description and fits across two short lines."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Each category label is right-aligned immediately before the common bar origin."
@@ -501,14 +445,6 @@
         "answer": "yes",
         "evidence": "Near-black category and benchmark labels contrast with white, and Actual is dark on light gray."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The bars show staff shares against benchmarks in a general-audience statistical exhibit without visible IBCS notation."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "There are no vertical columns in this horizontal staff-shares chart."
-      },
       "value-label-variance": {
         "answer": "n/a",
         "evidence": "Actual staff shares are labeled, and the benchmark gaps have no IBCS variance marks."
@@ -516,14 +452,6 @@
       "value-label-selective-line": {
         "answer": "n/a",
         "evidence": "The chart contains horizontal bars and individual reference ticks with no line series."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The exhibit uses positive shares and has no IBCS scenario notation."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a workforce statistic and has no visible IBCS scenario or reporting notation."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -540,10 +468,6 @@
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle states the authority's workforce, the percentage share measure and the year 2011."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The exhibit reports a workforce statistic and shows no IBCS reporting notation."
       },
       "header-contrast": {
         "answer": "yes",
@@ -579,10 +503,6 @@
         "answer": "yes",
         "evidence": "The dark blue bottom bar falls substantially short of its own navy tick, so position encodes the miss."
       },
-      "target-bands": {
-        "answer": "n/a",
-        "evidence": "No shaded bands sit behind the bars on the pale plotting field."
-      },
       "target-order": {
         "answer": "yes",
         "evidence": "The signed benchmark gaps descend from the large top-row surplus through the small middle-row surplus to the last row's shortfall."
@@ -611,10 +531,6 @@
         "answer": "yes",
         "evidence": "Dark navy text contrasts with the pale blue-gray field and the top bar's light fill."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The bars are a statistical staff benchmark display with no visible IBCS notation."
-      },
       "value-label-exterior-column": {
         "answer": "n/a",
         "evidence": "No vertical IBCS columns are present in the horizontal exhibit."
@@ -626,10 +542,6 @@
       "value-label-selective-line": {
         "answer": "n/a",
         "evidence": "There is no IBCS line series or point-value labeling."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All displayed shares are positive and the slide shows no visible IBCS notation."
       },
       "value-label-number-precision": {
         "answer": "n/a",
@@ -650,10 +562,6 @@
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle gives Central West Catchment Management Authority, share of staff in percent and 2011."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The exhibit reports a staff representation statistic and shows no visible IBCS reporting notation."
       },
       "header-contrast": {
         "answer": "yes",
@@ -720,5 +628,314 @@
       "percentOverDelta": 0,
       "maxChannelDelta": 0
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:95fb4900f430b950ccc877029cafa40de24822e053c752756a9949c253c92f79",
+      "checklist": "sha256:9148848fdf27ef59f0b4f0e62ef13f3e3b8d71c7da52dc9d9f344e2084f908bf",
+      "images": {
+        "clinical": "sha256:c354525375e4edda50dc3eebd51fa22f2523cf372c3e6c7ebbb722436e306de6",
+        "consulting": "sha256:c9e14887f2fd29d39929dfb909bd90b368a5b847ec212954290fe25eb38021ab",
+        "editorial": "sha256:6b2f0da82fc883b093fd7051dd14c152fe1f6d30934827560d2c7ae19f868c52",
+        "midnight": "sha256:f61117a0f27c09ca3469382da6a08d530ad9828e9f930625d035f6936da69e9c",
+        "neutral": "sha256:e94da8952d6d91e50159c4ea47b558b9c747e05f1f69c5a26c96bceea8fe1ccd",
+        "technical": "sha256:fd5b5456b5c87ab41a36948c0fa03a5249e7392675f60ee4c5aeb38d9865f4bc"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The numbers are percentage shares of staff in a general-audience statistical exhibit."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The finding is about staff representation and the slide shows no visible IBCS reporting notation."
+          }
+        },
+        "editorial": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The numbers are staff shares in a general-audience benchmark exhibit with no visible IBCS reporting notation."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title covers staff representation and the figure shows general statistical benchmark notation."
+          }
+        },
+        "midnight": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The values are workforce percentages in a general-audience benchmark chart without visible IBCS notation."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title is a statistical workforce finding and there is no visible IBCS reporting notation."
+          }
+        },
+        "neutral": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a workforce statistic and has no visible IBCS scenario or reporting notation."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The exhibit reports a workforce statistic and shows no IBCS reporting notation."
+          }
+        },
+        "consulting": {
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The headline presents a workforce representation statistic and uses no visible IBCS reporting notation."
+          }
+        },
+        "technical": {
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The exhibit reports a staff representation statistic and shows no visible IBCS reporting notation."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-number-precision",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "header-financial-subject",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:95fb4900f430b950ccc877029cafa40de24822e053c752756a9949c253c92f79",
+      "checklist": "sha256:9148848fdf27ef59f0b4f0e62ef13f3e3b8d71c7da52dc9d9f344e2084f908bf",
+      "images": {
+        "clinical": "sha256:c354525375e4edda50dc3eebd51fa22f2523cf372c3e6c7ebbb722436e306de6",
+        "consulting": "sha256:c9e14887f2fd29d39929dfb909bd90b368a5b847ec212954290fe25eb38021ab",
+        "editorial": "sha256:6b2f0da82fc883b093fd7051dd14c152fe1f6d30934827560d2c7ae19f868c52",
+        "midnight": "sha256:f61117a0f27c09ca3469382da6a08d530ad9828e9f930625d035f6936da69e9c",
+        "neutral": "sha256:e94da8952d6d91e50159c4ea47b558b9c747e05f1f69c5a26c96bceea8fe1ccd",
+        "technical": "sha256:fd5b5456b5c87ab41a36948c0fa03a5249e7392675f60ee4c5aeb38d9865f4bc"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The longest label is a compact five-word description and fits across two short lines."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The bars show staff shares against benchmarks in a general-audience statistical exhibit without visible IBCS notation."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "There are no vertical columns in this horizontal staff-shares chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The exhibit uses positive shares and has no IBCS scenario notation."
+          }
+        },
+        "clinical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "This is a statistical staff-representation exhibit with simple benchmark ticks and no visible IBCS scenario notation."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The mark positions are horizontal staff-share bars with no IBCS columns."
+          }
+        },
+        "consulting": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The slide shows staff percentages against generic benchmark ticks and does not identify an IBCS exhibit."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The three displayed staff shares are positive and the exhibit has no visible IBCS scenario notation."
+          }
+        },
+        "midnight": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "This is a finding-led workforce statistic with benchmark ticks and no visible IBCS scenario notation."
+          }
+        },
+        "technical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The bars are a statistical staff benchmark display with no visible IBCS notation."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All displayed shares are positive and the slide shows no visible IBCS notation."
+          }
+        },
+        "editorial": {
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All displayed staff shares are positive and no IBCS notation appears."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-exterior-column",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:95fb4900f430b950ccc877029cafa40de24822e053c752756a9949c253c92f79",
+      "checklist": "sha256:9148848fdf27ef59f0b4f0e62ef13f3e3b8d71c7da52dc9d9f344e2084f908bf",
+      "images": {
+        "clinical": "sha256:c354525375e4edda50dc3eebd51fa22f2523cf372c3e6c7ebbb722436e306de6",
+        "consulting": "sha256:c9e14887f2fd29d39929dfb909bd90b368a5b847ec212954290fe25eb38021ab",
+        "editorial": "sha256:6b2f0da82fc883b093fd7051dd14c152fe1f6d30934827560d2c7ae19f868c52",
+        "midnight": "sha256:f61117a0f27c09ca3469382da6a08d530ad9828e9f930625d035f6936da69e9c",
+        "neutral": "sha256:e94da8952d6d91e50159c4ea47b558b9c747e05f1f69c5a26c96bceea8fe1ccd",
+        "technical": "sha256:fd5b5456b5c87ab41a36948c0fa03a5249e7392675f60ee4c5aeb38d9865f4bc"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "technical": {
+          "target-bands": {
+            "answer": "n/a",
+            "evidence": "No shaded bands sit behind the bars on the pale plotting field."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "technical",
+          "rule": "target-bands",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    }
+  ]
 }

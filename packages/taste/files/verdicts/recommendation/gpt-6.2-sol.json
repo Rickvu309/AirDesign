@@ -215,10 +215,6 @@
         "answer": "yes",
         "evidence": "Saves, Pays and Keeps share the same implied subject and present-tense construction."
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "These are unranked benefits rather than successive actions."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "Three white dots introduce the three reasons."
@@ -272,10 +268,6 @@
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "The three items begin with the parallel verbs Saves, Pays and Keeps."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "The cost and service reasons have no indicated sequence or rank."
       },
       "list-item-unordered": {
         "answer": "yes",
@@ -408,5 +400,65 @@
       "percentOverDelta": 0,
       "maxChannelDelta": 0
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:1b5d26094480f869965dc163123d0f3fde7add8f3c6ba01d788d34579ee726f6",
+      "checklist": "sha256:08b8041d05c256f04f5ee3b56797c8730a52018b99c9d2db2dc27ef160b82888",
+      "images": {
+        "clinical": "sha256:21de74bdc9509aa3109bbd4ce6e87b4960bc514495ecb428c7620152623ee478",
+        "consulting": "sha256:51198f2c16ef98508891589b734c3d5ecf7d0fab76e77bd6c4ebea6534380da1",
+        "editorial": "sha256:6f69ddf7e825b27199eb9179fa9e5596c644bf51af6c007b372932fe7ac761a7",
+        "midnight": "sha256:3ae7340cbf05628d8725270dad81a07270cbdc06f0022119d6187b8fae100399",
+        "neutral": "sha256:d5905f454479e8165e5350f037d0c4bbcb8539917bcfebaee6745abbb4ae9bbb",
+        "technical": "sha256:4ae23e1d668cb124f84a948536c93ef0ef351c1592d6915bbee9d781f1ea3b02"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "neutral": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "The cost and service reasons have no indicated sequence or rank."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "neutral",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:1b5d26094480f869965dc163123d0f3fde7add8f3c6ba01d788d34579ee726f6",
+      "checklist": "sha256:08b8041d05c256f04f5ee3b56797c8730a52018b99c9d2db2dc27ef160b82888",
+      "images": {
+        "clinical": "sha256:21de74bdc9509aa3109bbd4ce6e87b4960bc514495ecb428c7620152623ee478",
+        "consulting": "sha256:51198f2c16ef98508891589b734c3d5ecf7d0fab76e77bd6c4ebea6534380da1",
+        "editorial": "sha256:6f69ddf7e825b27199eb9179fa9e5596c644bf51af6c007b372932fe7ac761a7",
+        "midnight": "sha256:3ae7340cbf05628d8725270dad81a07270cbdc06f0022119d6187b8fae100399",
+        "neutral": "sha256:d5905f454479e8165e5350f037d0c4bbcb8539917bcfebaee6745abbb4ae9bbb",
+        "technical": "sha256:4ae23e1d668cb124f84a948536c93ef0ef351c1592d6915bbee9d781f1ea3b02"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "These are unranked benefits rather than successive actions."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    }
+  ]
 }

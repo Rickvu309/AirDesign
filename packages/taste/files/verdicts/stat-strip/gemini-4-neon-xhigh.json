@@ -1,0 +1,32 @@
+{
+  "block": "stat-strip",
+  "definition": "sha256:52d1ab16a99990df7da62831c4f682a3f21fc7d6eae7cb9e55d37080100eb1e5",
+  "checklist": "sha256:a7d4af2a5e3ad346c1fa20a6b694f9abb433b02bea53dcd9384f7e0c9cfe91a6",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "editorial": "sha256:9278dd5ea7bdaa767a12a11fefdd25623ad96d5ce09a0e0cdbdf8cda517594a9",
+    "clinical": "sha256:21a9470d7b0a16ff5b07d3699ce2b1e4878274b750109450357b526196158cb8"
+  },
+  "answers": {
+    "clinical": {
+      "strip-icons-labelled": {
+        "answer": "n/a",
+        "evidence": "No icons: pure white clinical strip displays three bold dark sans-serif numbers ($96M, 1.9M, 4.6) over plain text labels and blue-gray source captions under light rules."
+      }
+    },
+    "editorial": {
+      "strip-icons-one-set": {
+        "answer": "n/a",
+        "evidence": "No icons: three typographic columns on warm cream show serif numerals ($96M, 1.9M, 4.6) under thin top rules with labels and source notes."
+      },
+      "strip-icons-labelled": {
+        "answer": "n/a",
+        "evidence": "No icons: each stat pairs a large dark serif figure with a plain text label (Online sales in FY26, Loyalty members in the Nordics, Average delivery rating out of 5) and source line."
+      }
+    }
+  }
+}

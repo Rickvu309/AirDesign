@@ -53,10 +53,6 @@
         "answer": "yes",
         "evidence": "Risk, Rating, Owner and Response each sit directly above the corresponding column."
       },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "There is no separate exhibit text renaming any of the table fields."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The layout has no horizontal bars."
@@ -134,14 +130,6 @@
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Each heading is directly above the column it identifies."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "There is no accompanying prose using alternate names for the four fields."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No labels appear beside bar marks."
       },
       "label-contrast": {
         "answer": "yes",
@@ -299,14 +287,6 @@
         "answer": "yes",
         "evidence": "The aligned column headings identify the four kinds of information beneath them."
       },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "There is no narrative outside the register referring to the same fields."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bar labels are shown."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light slate heading text is visibly distinct from the near-black page."
@@ -381,14 +361,6 @@
         "answer": "yes",
         "evidence": "Each header lines up over the relevant field, including Rating over the four severity pills."
       },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "There is no separate text that gives another name to the table fields."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars are shown."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Gray headers and black row labels are distinct on white."
@@ -462,14 +434,6 @@
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "The four headings sit over their corresponding table fields."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No text outside the table refers to the same fields using different names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bar marks."
       },
       "label-contrast": {
         "answer": "yes",
@@ -836,6 +800,148 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:8953d500267c41f6d84df7cf2f311b41960c6f015f90ed710af10f0080deb59e",
+      "checklist": "sha256:9ae8198a570f9f941c08b9dde78b2719fa34077338e772e3556112318a92881b",
+      "images": {
+        "clinical": "sha256:15e37c88f55ae7896b1d635ccb4e1a6069507debcbb61dd7b92629d178249dd0",
+        "consulting": "sha256:90caba119680337775deab1d778319d1d4ef933b2f3325a475b04f1e6d6cc1c7",
+        "editorial": "sha256:cb4cb10bdb1b69aad492471d7121dd0d1c3213d7d2693407a6293d7ef0fb5dbe",
+        "midnight": "sha256:823ed2c787ebeb40b85d15cf2bda7347c56a55ddbba602f377da8851698e7051",
+        "neutral": "sha256:9c552853c5b17040a31f47e13b85134dd1516e5dea1d631f17504c64eda6c6ed",
+        "technical": "sha256:f34ce79f236e5289e3a4a62c7315ae02f80cd66f91e6f9b4455c905a6bca275b"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "There is no separate exhibit text renaming any of the table fields."
+          }
+        },
+        "consulting": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "There is no accompanying prose using alternate names for the four fields."
+          }
+        },
+        "midnight": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "There is no narrative outside the register referring to the same fields."
+          }
+        },
+        "neutral": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "There is no separate text that gives another name to the table fields."
+          }
+        },
+        "technical": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No text outside the table refers to the same fields using different names."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:8953d500267c41f6d84df7cf2f311b41960c6f015f90ed710af10f0080deb59e",
+      "checklist": "sha256:9ae8198a570f9f941c08b9dde78b2719fa34077338e772e3556112318a92881b",
+      "images": {
+        "clinical": "sha256:15e37c88f55ae7896b1d635ccb4e1a6069507debcbb61dd7b92629d178249dd0",
+        "consulting": "sha256:90caba119680337775deab1d778319d1d4ef933b2f3325a475b04f1e6d6cc1c7",
+        "editorial": "sha256:cb4cb10bdb1b69aad492471d7121dd0d1c3213d7d2693407a6293d7ef0fb5dbe",
+        "midnight": "sha256:823ed2c787ebeb40b85d15cf2bda7347c56a55ddbba602f377da8851698e7051",
+        "neutral": "sha256:9c552853c5b17040a31f47e13b85134dd1516e5dea1d631f17504c64eda6c6ed",
+        "technical": "sha256:f34ce79f236e5289e3a4a62c7315ae02f80cd66f91e6f9b4455c905a6bca275b"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No labels appear beside bar marks."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bar labels are shown."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars are shown."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bar marks."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

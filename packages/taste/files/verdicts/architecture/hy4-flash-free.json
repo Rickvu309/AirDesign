@@ -53,10 +53,6 @@
         "answer": "yes",
         "evidence": "This is an annotated architecture diagram with no chart series, so there is no series key to omit."
       },
-      "legend-stack-order": {
-        "answer": "yes",
-        "evidence": "No stacked chart or stack key is present; the rule does not apply here."
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The three key entries sit free on the white slide with no decorative enclosing box."
@@ -114,10 +110,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "No chart series exist here, so nothing needs direct labelling instead of a key."
-      },
-      "legend-stack-order": {
-        "answer": "yes",
-        "evidence": "No stack key is present to compare against segments."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -177,10 +169,6 @@
         "answer": "yes",
         "evidence": "No data series are charted here, so a separate series key is not a concern."
       },
-      "legend-stack-order": {
-        "answer": "yes",
-        "evidence": "No stacked segments or stack key are present."
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The warm-toned key entries sit directly on the cream background without a box."
@@ -238,10 +226,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "No chart series are present, so there is no series key that should be omitted."
-      },
-      "legend-stack-order": {
-        "answer": "yes",
-        "evidence": "No stacked chart key exists on this slide."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -301,10 +285,6 @@
         "answer": "yes",
         "evidence": "This is not a chart with series, so there is no series key that direct labelling should replace."
       },
-      "legend-stack-order": {
-        "answer": "yes",
-        "evidence": "There are no stacked segments or associated key."
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The key entries float on the slide with no decorative container."
@@ -362,10 +342,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "No data series are plotted, so a series key is not needed or omitted here."
-      },
-      "legend-stack-order": {
-        "answer": "yes",
-        "evidence": "There is no stacked chart and no stack key to put in segment order."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -644,6 +620,95 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:bbfd5f562305dcc2d4e4a0c24cd96372380b91bd107fd4d4e59e091aaced4444",
+      "checklist": "sha256:daff839be70baa6f72b1891d0ab59d03c018ee43fb8bfeee3f5c8763937b7f09",
+      "images": {
+        "clinical": "sha256:d8e9863a9b201390ab106bfb2caf9620bf4acabde1700593dc14fff104c91369",
+        "consulting": "sha256:2bceb91009d636c5a6a2d7cc9effb50d1f0cec4d808290e936ece06ba8b946ec",
+        "editorial": "sha256:54214a216295202f5b3771cc3636e1b8a124473dbf69dbecf79a1a039c010c67",
+        "midnight": "sha256:d48a8dcb490d65f854068bbbedff41f77e397565da59bfa07987e2c7920e2051",
+        "neutral": "sha256:cf2b4eadd159f86d942a91fef568ea500ac1747ec543dffce120d44b33cedffa",
+        "technical": "sha256:71776f04b6f1d5f9cb889cd27941214e59d91d5f677a5d03bc28acae6f4371ed"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "legend-stack-order": {
+            "answer": "yes",
+            "evidence": "No stacked chart or stack key is present; the rule does not apply here."
+          }
+        },
+        "consulting": {
+          "legend-stack-order": {
+            "answer": "yes",
+            "evidence": "No stack key is present to compare against segments."
+          }
+        },
+        "editorial": {
+          "legend-stack-order": {
+            "answer": "yes",
+            "evidence": "No stacked segments or stack key are present."
+          }
+        },
+        "midnight": {
+          "legend-stack-order": {
+            "answer": "yes",
+            "evidence": "No stacked chart key exists on this slide."
+          }
+        },
+        "neutral": {
+          "legend-stack-order": {
+            "answer": "yes",
+            "evidence": "There are no stacked segments or associated key."
+          }
+        },
+        "technical": {
+          "legend-stack-order": {
+            "answer": "yes",
+            "evidence": "There is no stacked chart and no stack key to put in segment order."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

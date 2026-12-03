@@ -1,0 +1,104 @@
+{
+  "block": "budget-table",
+  "definition": "sha256:b946e546b9d98d44c75f303086149c799309bedf87c5c174c755e5b624e69252",
+  "checklist": "sha256:20bafd73f56309d5bd5c209875227611b2fe723c3d3a23c7c874b5170397f40f",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:b0246a04d529ed55d81e5b9a9241257c78541279f8d64a77ab1cb52f23976269",
+    "consulting": "sha256:637f62675be64bd22a1ef1a0435d86eb1df2247d57fda28c44987dd8da4b8ab7",
+    "editorial": "sha256:ec3dfb7c823e6e816947d57fb8e4c3930a17f006bf7442309bfd2238ab94d2d9",
+    "midnight": "sha256:4632ae44a049c7a7c4cd8e2afc3991e6cef2edc9c990332f5b97224c60e54f5f",
+    "neutral": "sha256:b42a25ae0510b0c4129b1d62e6f7c41e9b4aaa8edeab9a57bc7c3425a13817ae",
+    "technical": "sha256:efb204d818dfe61422d5e85a4543583fcf7070568a60a4993cc06e901fea9758"
+  },
+  "answers": {
+    "clinical": {
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: a plain four-line cost table ($ thousand, 2027-2029 plus Total) with hairline row rules and a bold Total row; no deltas or variance bars."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Values are scaled to '$ thousand' in the header, and four-digit figures like 1,210, 2,370 and 4,130e carry at most three significant digits ending in 0."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: every figure is a positive cost (120 to 4,130e), and the empty 2029 store fit-out cell shows an em dash, not a minus value."
+      }
+    },
+    "consulting": {
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: the slide is a white-ground table in a narrow sans font with dark header rule, four cost rows and a bold Total, with no column chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: every figure in the $ thousand table is positive (1,200, 450, 600, 120 for 2027), Store fit-out 2029 shows an em dash for nil, and 160e/420e/740e/4,130e carry an 'e' estimate suffix explained in the grey footnote."
+      }
+    },
+    "editorial": {
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Header states '$ thousand' on the cream page; the largest values 1,500, 1,020 and 4,130e round to three significant digits with a trailing zero."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: row labels like 'Crew hiring and training' are left-aligned table text next to numeric columns, not beside bars."
+      },
+      "budget-table-group-subtotals": {
+        "answer": "n/a",
+        "evidence": "No grouped cost lines: four peer rows divided by light rules lead directly to one bold Total row; no group headings exist."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: all cells are positive spend amounts in warm dark grey, with an em dash for the missing 2029 Store fit-out entry."
+      }
+    },
+    "midnight": {
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: white figures on navy in a table whose only emphasis is a white rule above the bold Total row (2,370 / 1,020 / 740e / 4,130e)."
+      },
+      "budget-table-group-subtotals": {
+        "answer": "n/a",
+        "evidence": "No grouped rows: the four cost lines Store fit-out, Crew hiring and training, Delivery vans, Software licences sit in one flat run straight into the single Total row."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: on the navy table all cells are positive costs, the bold white Total row reads 2,370 / 1,020 / 740e / 4,130e, and the only non-number is the dash in the Store fit-out 2029 cell."
+      }
+    },
+    "neutral": {
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: black-on-white grid of yearly costs with a dark rule under the header and above Total, plus the note 'Figures marked e are estimates.'"
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: the exhibit is a right-aligned number table with no points or lines, only rows such as Delivery vans 600 / 200 / 200 / 1,000."
+      }
+    },
+    "technical": {
+      "budget-table-group-subtotals": {
+        "answer": "n/a",
+        "evidence": "No grouped rows: the table has one tier of four cost lines and a single bold Total, with no category groups needing subtotals."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: the pale blue-grey slide shows a compact table with tighter rows and an estimate footnote, with no delta bars or plus/minus labels."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: only tabular figures across 2027, 2028, 2029 and Total columns, with no plotted line or point labels."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: the smallest entry is 120 for Software licences in 2027, and the absent value shows as a dash, not a negative."
+      }
+    }
+  }
+}

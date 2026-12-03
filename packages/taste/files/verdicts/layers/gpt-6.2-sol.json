@@ -231,10 +231,6 @@
         "answer": "yes",
         "evidence": "The cross-layer captions use the same channel, product and data terms as the headings."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No data bars appear in the stack."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White labels and light slate details have clear contrast on dark navy."
@@ -288,10 +284,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The caption about serving every channel matches the Channels heading."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No quantitative bar marks appear."
       },
       "label-contrast": {
         "answer": "yes",
@@ -692,6 +684,47 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:a1c5ca33b7117a66836fb9a87270d3a0a8bd923240407fab0159744d12c2b4c8",
+      "checklist": "sha256:59230d9aea915952996a08d1d98f26173fd4a4342bacc61f95cb544cfdf61b64",
+      "images": {
+        "clinical": "sha256:591d5151939565bd2e5e31e8707845a4621f8ae163b5a87dcc7a30a07311096a",
+        "consulting": "sha256:04863421c92a82d9aaef506c5c3d42a4fe999756d1f737d64d48f0a7ca29956d",
+        "editorial": "sha256:100f624b6a03fdbaf96b7503decd2841b7aeca731b17b8b49818d2fbf04c75d1",
+        "midnight": "sha256:158ea2db434026039602bbe3b308809250ec5d669b1c641483ef726acfb1d0ff",
+        "neutral": "sha256:25405afd0fe8d0b2710f67b50869315c6ab6a7caefd4fa29015afe4bc7daaab8",
+        "technical": "sha256:eda95b672aa3e18bf93acb998e601681cc824b3c555478f1f147d7951decf6e2"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No data bars appear in the stack."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No quantitative bar marks appear."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

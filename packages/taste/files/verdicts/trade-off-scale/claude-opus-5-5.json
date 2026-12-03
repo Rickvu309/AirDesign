@@ -1,0 +1,21 @@
+{
+  "block": "trade-off-scale",
+  "definition": "sha256:0c17253d79ea2774786dc0f4b51d0ac5cf02aff2dcc50f344ac10c6b21534f6e",
+  "checklist": "sha256:03496dfcecd373c4c09979e5cb6038c7b269685c5105563bdaa8744f4329f941",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "neutral": "sha256:2044c53e06831f4403a470ed61b1971b8d06491936679c6413a8a6180510a1d7"
+  },
+  "answers": {
+    "neutral": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels. The exhibit is one grey slider track with five stops and a large blue dot at the second stop. 'Centralized' and 'Decentralized' sit as end labels under the track ends."
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "block": "scorecard",
+  "definition": "sha256:41df5601d6b53c51e26b985e29fe31632e568a32b364e9ffd3eb81e79b500699",
+  "checklist": "sha256:baea1ef035363bc39fa9644b78cbfbdb75391c9a5aee459ae2eb8a7e3c44d0e5",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:f426efe69ab1893d754835af5406364dd15cdddefa446b54e486c30bb7b5438e",
+    "consulting": "sha256:bb1031165f86a5c889d839ede18f886f601e28ddffe18fcbefb08726442cdeec",
+    "editorial": "sha256:ad4cc63a1d184356b3a8475e6c4ae3eff818dcc3aa0b160156fe2fc3951a000f"
+  },
+  "answers": {
+    "clinical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: seven initiative rows from Dynamic pricing to Store format trial display blue five-step Harvey balls and one Not assessed cell across three criteria columns."
+      }
+    },
+    "consulting": {
+      "scorecard-grouped-items": {
+        "answer": "n/a",
+        "evidence": "Not more than ten items: the scorecard contains seven initiative rows from Dynamic pricing down to Store format trial, rated with blue Harvey balls across Value, Ease of delivery and Strategic fit (where the last row reads Not assessed)."
+      }
+    },
+    "editorial": {
+      "scorecard-grouped-items": {
+        "answer": "n/a",
+        "evidence": "Not more than ten items: only seven initiatives appear in a single flat list (Dynamic pricing, Supplier consolidation, Warehouse automation, Route optimisation, Packaging redesign, Shared service centre, Store format trial) divided by thin rules under three rating columns."
+      }
+    }
+  }
+}

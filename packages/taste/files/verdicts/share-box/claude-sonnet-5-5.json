@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:de8a1e67ed90ace5914f712dd2b2355409a6284168d99500706e8fe7b87abe75",
+    "consulting": "sha256:4b91d45f3dae22daeda7aa1f8981ee418ab9480eca1d29e10a22735add8ff9b8",
+    "editorial": "sha256:e97b5a67f223c4ecda8e5409de53ea7e90b435d7d8ca9bb7b7f786d82df5b97a",
+    "midnight": "sha256:92804bc48027212088bbb1ca3bd3b71cd5a7fb0dfb28e90768fe9e6adc2ef8ce",
+    "neutral": "sha256:6eacb6901dfbc98928c8c46e24c6b1dbf3591e615b3c2552974d3d56c6ffc7b4",
+    "technical": "sha256:dfee0d5086e012883f0dd334e506cd022bb947dca335928f783ac3b95b11219e"
+  },
   "answers": {
     "clinical": {
       "share-part-of-total": {
@@ -45,10 +53,6 @@
         "answer": "yes",
         "evidence": "'We serve a quarter of the $20M addressable market' matches the 25% fill."
       },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle is used."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title on white."
@@ -69,10 +73,6 @@
         "answer": "yes",
         "evidence": "Horizontal labels."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "Labels sit below the bar, not beside bars."
@@ -80,6 +80,14 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark and slate labels on white."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "Only the headline 'We serve a quarter of the $20M addressable market' appears above the bar; there is no subtitle."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the white slide labels the single bar only 'Our share: 25%, $5M' and 'Addressable market: $20M'."
       }
     },
     "consulting": {
@@ -119,10 +127,6 @@
         "answer": "yes",
         "evidence": "Title states the quarter share that the bar shows."
       },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy title on white."
@@ -143,17 +147,21 @@
         "answer": "yes",
         "evidence": "Horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "None."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Labels under the bar, not beside bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black and mid-grey (about 5.7:1) on white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Serif headline above one blue share bar with a caption at each end; no multiple horizontal bars with category labels."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle: only the serif title 'We serve a quarter of the $20M addressable market' sits above a single blue and grey share bar."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the only labels are 'Our share: 25%, $5M' and 'Addressable market: $20M' under the bar."
       }
     },
     "editorial": {
@@ -193,10 +201,6 @@
         "answer": "yes",
         "evidence": "Title matches the 25% bar."
       },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title on cream."
@@ -217,17 +221,21 @@
         "answer": "yes",
         "evidence": "Horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "None."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Labels below, not beside bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark and warm grey on cream, above 4.5:1."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "Serif headline then the rust share bar directly; no subtitle line exists."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the cream slide has one rust and beige share bar with its two captions placed below it, left and right, not beside it."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the two captions are 'Our share: 25%, $5M' and 'Addressable market: $20M' under a single rust and cream bar."
       }
     },
     "midnight": {
@@ -267,10 +275,6 @@
         "answer": "yes",
         "evidence": "Title states the quarter share."
       },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White on dark navy."
@@ -291,17 +295,21 @@
         "answer": "yes",
         "evidence": "Horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "None."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Labels below, not beside bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White and grey-blue on dark navy above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark slide with one light-blue share bar and two captions beneath; no horizontal bar set."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle: the dark slide has only the white title 'We serve a quarter of the $20M addressable market' over a light blue share bar on a navy track."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: only 'Our share: 25%, $5M' and 'Addressable market: $20M' appear under the bar."
       }
     },
     "neutral": {
@@ -341,10 +349,6 @@
         "answer": "yes",
         "evidence": "Title matches the bar."
       },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Black on white."
@@ -365,17 +369,21 @@
         "answer": "yes",
         "evidence": "Horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "None."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Labels under the bar."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black and grey on white."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "The headline is followed immediately by a blue share bar; there is no subtitle."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Captions below the bar are brief value statements, not long category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "A single horizontal share bar with captions beneath at left and right; not a set of bars with category labels beside them."
       }
     },
     "technical": {
@@ -415,10 +423,6 @@
         "answer": "yes",
         "evidence": "Title states the quarter share."
       },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy on off-white."
@@ -439,28 +443,180 @@
         "answer": "yes",
         "evidence": "Horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "None."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Labels under the bar, not beside."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark and slate on off-white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "One bar with captions below its ends; no category labels beside multiple horizontal bars."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the off-white slide has a navy share segment with just the two short captions 'Our share: 25%, $5M' and 'Addressable market: $20M'."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle: only the headline We serve a quarter of the $20M addressable market sits above a single 25% navy share bar."
       }
     }
   },
-  "images": {
-    "clinical": "sha256:de8a1e67ed90ace5914f712dd2b2355409a6284168d99500706e8fe7b87abe75",
-    "consulting": "sha256:4b91d45f3dae22daeda7aa1f8981ee418ab9480eca1d29e10a22735add8ff9b8",
-    "editorial": "sha256:e97b5a67f223c4ecda8e5409de53ea7e90b435d7d8ca9bb7b7f786d82df5b97a",
-    "midnight": "sha256:92804bc48027212088bbb1ca3bd3b71cd5a7fb0dfb28e90768fe9e6adc2ef8ce",
-    "neutral": "sha256:6eacb6901dfbc98928c8c46e24c6b1dbf3591e615b3c2552974d3d56c6ffc7b4",
-    "technical": "sha256:dfee0d5086e012883f0dd334e506cd022bb947dca335928f783ac3b95b11219e"
-  },
+  "history": [
+    {
+      "definition": "sha256:8f55ae55a33140125ea5690ccfa8e315cf4de27f4aea4e3394f0cee0a2e94b38",
+      "checklist": "sha256:06423548cab91639a0e2b6a18144a4e8401c8a86460a9a0167f218ef69fa1e1c",
+      "images": {
+        "clinical": "sha256:de8a1e67ed90ace5914f712dd2b2355409a6284168d99500706e8fe7b87abe75",
+        "consulting": "sha256:4b91d45f3dae22daeda7aa1f8981ee418ab9480eca1d29e10a22735add8ff9b8",
+        "editorial": "sha256:e97b5a67f223c4ecda8e5409de53ea7e90b435d7d8ca9bb7b7f786d82df5b97a",
+        "midnight": "sha256:92804bc48027212088bbb1ca3bd3b71cd5a7fb0dfb28e90768fe9e6adc2ef8ce",
+        "neutral": "sha256:6eacb6901dfbc98928c8c46e24c6b1dbf3591e615b3c2552974d3d56c6ffc7b4",
+        "technical": "sha256:dfee0d5086e012883f0dd334e506cd022bb947dca335928f783ac3b95b11219e"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle is used."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Labels under the bar, not beside bars."
+          }
+        },
+        "editorial": {
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Labels below, not beside bars."
+          }
+        },
+        "neutral": {
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "None."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Labels under the bar."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Labels under the bar, not beside."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:8f55ae55a33140125ea5690ccfa8e315cf4de27f4aea4e3394f0cee0a2e94b38",
+      "checklist": "sha256:06423548cab91639a0e2b6a18144a4e8401c8a86460a9a0167f218ef69fa1e1c",
+      "images": {
+        "clinical": "sha256:de8a1e67ed90ace5914f712dd2b2355409a6284168d99500706e8fe7b87abe75",
+        "consulting": "sha256:4b91d45f3dae22daeda7aa1f8981ee418ab9480eca1d29e10a22735add8ff9b8",
+        "editorial": "sha256:e97b5a67f223c4ecda8e5409de53ea7e90b435d7d8ca9bb7b7f786d82df5b97a",
+        "midnight": "sha256:92804bc48027212088bbb1ca3bd3b71cd5a7fb0dfb28e90768fe9e6adc2ef8ce",
+        "neutral": "sha256:6eacb6901dfbc98928c8c46e24c6b1dbf3591e615b3c2552974d3d56c6ffc7b4",
+        "technical": "sha256:dfee0d5086e012883f0dd334e506cd022bb947dca335928f783ac3b95b11219e"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names."
+          }
+        },
+        "consulting": {
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "None."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Labels below, not beside bars."
+          }
+        },
+        "midnight": {
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "None."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "None."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:8f55ae55a33140125ea5690ccfa8e315cf4de27f4aea4e3394f0cee0a2e94b38",
+      "checklist": "sha256:06423548cab91639a0e2b6a18144a4e8401c8a86460a9a0167f218ef69fa1e1c",
+      "images": {
+        "clinical": "sha256:de8a1e67ed90ace5914f712dd2b2355409a6284168d99500706e8fe7b87abe75",
+        "consulting": "sha256:4b91d45f3dae22daeda7aa1f8981ee418ab9480eca1d29e10a22735add8ff9b8",
+        "editorial": "sha256:e97b5a67f223c4ecda8e5409de53ea7e90b435d7d8ca9bb7b7f786d82df5b97a",
+        "midnight": "sha256:92804bc48027212088bbb1ca3bd3b71cd5a7fb0dfb28e90768fe9e6adc2ef8ce",
+        "neutral": "sha256:6eacb6901dfbc98928c8c46e24c6b1dbf3591e615b3c2552974d3d56c6ffc7b4",
+        "technical": "sha256:dfee0d5086e012883f0dd334e506cd022bb947dca335928f783ac3b95b11219e"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "technical": {
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:8f55ae55a33140125ea5690ccfa8e315cf4de27f4aea4e3394f0cee0a2e94b38",
+      "checklist": "sha256:06423548cab91639a0e2b6a18144a4e8401c8a86460a9a0167f218ef69fa1e1c",
+      "images": {
+        "clinical": "sha256:de8a1e67ed90ace5914f712dd2b2355409a6284168d99500706e8fe7b87abe75",
+        "consulting": "sha256:4b91d45f3dae22daeda7aa1f8981ee418ab9480eca1d29e10a22735add8ff9b8",
+        "editorial": "sha256:e97b5a67f223c4ecda8e5409de53ea7e90b435d7d8ca9bb7b7f786d82df5b97a",
+        "midnight": "sha256:92804bc48027212088bbb1ca3bd3b71cd5a7fb0dfb28e90768fe9e6adc2ef8ce",
+        "neutral": "sha256:6eacb6901dfbc98928c8c46e24c6b1dbf3591e615b3c2552974d3d56c6ffc7b4",
+        "technical": "sha256:dfee0d5086e012883f0dd334e506cd022bb947dca335928f783ac3b95b11219e"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "None."
+          }
+        }
+      }
+    }
+  ],
   "imageDiffs": {
     "clinical": {
       "judgedHash": "sha256:de8a1e67ed90ace5914f712dd2b2355409a6284168d99500706e8fe7b87abe75",

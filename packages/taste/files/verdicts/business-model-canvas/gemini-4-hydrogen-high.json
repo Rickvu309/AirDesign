@@ -1,0 +1,47 @@
+{
+  "block": "business-model-canvas",
+  "definition": "sha256:040670ecf2a54a446f1efd68d326e0cf653a91ffc3a6ee7efd8436fd7eddebb5",
+  "checklist": "sha256:71ff2e011fd0854ffc6a9026b79f8dc287f26b5e7b0b0a3d4f818dd9c6506eb6",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "editorial": "sha256:01f19c361a4c5c31d529d19b9d2716f7433cd1494459e5a0e37c197867f417de",
+    "neutral": "sha256:968048ef17034f55d9160dabcd0fba53787fe2a6990faad06911de302313852f",
+    "technical": "sha256:3fc2004321f7fda44d5eda918bc77e896870430ce21a73c55935700e3d853ea2"
+  },
+  "answers": {
+    "editorial": {
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "On the warm cream canvas with beige cards and a rust-brown border on Value Propositions, every list item across all nine sections is led by the same plain charcoal dot rather than varying icons."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No items are in a sequence or rank order; the nine warm-tan canvas panels on a cream background hold unordered circular bullet items (`Parts dealers`, `Bike shops`, `Repairs`, `Inspections`, etc.)."
+      }
+    },
+    "neutral": {
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Across the nine rounded cool-gray panels on white (`Value Propositions` framed in bright blue), all 19 circular bullet items omit trailing semicolons, commas, and conjunctions."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No items are in a sequence or rank order; the nine rounded light-gray panels on a white background (with `Value Propositions` framed in blue) contain unordered circular bullet points."
+      }
+    },
+    "technical": {
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "On the faint icy-white canvas with cool slate-tinted cards and a deep navy outline around Value Propositions, all list entries across the nine blocks share the same plain bullet dot."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Across the nine cool-gray cards on an icy off-white canvas with a thin dark-blue border on `Value Propositions`, all 19 bullet items omit trailing semicolons, commas, and conjunctions."
+      }
+    }
+  }
+}

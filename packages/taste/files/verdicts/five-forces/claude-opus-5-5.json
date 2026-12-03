@@ -1,0 +1,53 @@
+{
+  "block": "five-forces",
+  "definition": "sha256:74ff17f0ba52a29740111b80c9202360bda69f82b29b9212e36364b6a8e14570",
+  "checklist": "sha256:7764b41b7bbd65b27dd8535b16b177b57a9c4982be808c01a73c212ea5467fdb",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "consulting": "sha256:2b6f89f0d3d27e69c84cb077caaf27f9900301dc696c175d6d80161a7ca213c3",
+    "midnight": "sha256:5f96b5a18d1c26e90a61c78fc829d4ca1efb450db62957c9f30596486b247a38",
+    "neutral": "sha256:97456b7b6b30bbc86f25d6bccd1e0b2706f14746af2bf34892c10cae8a9e5d87",
+    "technical": "sha256:7901951cfb752297393a51d671e71d76214f5414799ac8632521e317f942a170",
+    "clinical": "sha256:9e8a8b5bc8d6716e4dff2c7cffa9324d5697b4520f07c3c8de0abe3cd03e99de"
+  },
+  "answers": {
+    "clinical": {
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: each box has a small dot bullet before text like 'Strong: Overlapping routes'; the only accent is the dark blue outline on Buyer power."
+      }
+    },
+    "consulting": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: five grey square-cornered force boxes sit in a cross around Industry rivalry, each with one bullet rating such as 'Weak: Scarce airport slots'; Buyer power is singled out by a blue outline and bold 'Strong (highest)', not by a sequence."
+      }
+    },
+    "midnight": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not an ordered list: rounded navy force boxes on a dark ground, each holding one dot bullet with a Weak/Strong rating; order is spatial around the central rivalry box and the light-blue outlined Buyer power box marks the strongest force."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on items: each force's single line is led by a plain white round bullet dot, e.g. '• Strong: Two aircraft makers', and headings carry no pictograms."
+      }
+    },
+    "neutral": {
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icon-led list: every box uses one black dot bullet before its rating text, such as '• Weak: Few direct rail routes' under Threat of substitutes; no icons appear anywhere."
+      }
+    },
+    "technical": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No sequence: pale blue-grey square boxes with small dot bullets, laid out around Industry rivalry with dark slate arrows; Buyer power's navy outline and bold '(highest)' are the only ranking cue, and no list order exists."
+      }
+    }
+  }
+}

@@ -45,10 +45,6 @@
         "answer": "yes",
         "evidence": "Takes, Costs, Keeps and Shares are parallel present-tense verb openings."
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Duration, cost and control are unranked attributes."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "Both subjects use dot bullets for the unranked attributes."
@@ -56,10 +52,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Build and Buy identify the subject of each list."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "Every bullet stops at its final word with no conjunction, comma or semicolon."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
@@ -103,10 +95,6 @@
         "answer": "yes",
         "evidence": "The highlighted Build side has the sole saturated blue rule."
       },
-      "comparison-versus-order": {
-        "answer": "n/a",
-        "evidence": "The heads name alternative sourcing choices instead of baseline and future states."
-      },
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "All items open with third-person verbs such as Takes, Costs and Shares."
@@ -126,10 +114,6 @@
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "List lines end in months, years, house or vendor without extra punctuation."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "The marks are plain circular bullets."
       },
       "list-item-contrast": {
         "answer": "yes",
@@ -243,10 +227,6 @@
         "answer": "yes",
         "evidence": "All list entries start with present-tense verbs and have an implied option as subject."
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "The three features are not stated as a priority or process."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "The white dot bullets mark each of the three independent attributes per side."
@@ -301,17 +281,9 @@
         "answer": "yes",
         "evidence": "The blue accent goes only to Build, the option singled out in the title."
       },
-      "comparison-versus-order": {
-        "answer": "n/a",
-        "evidence": "The comparison is framed as a choice between Build and Buy."
-      },
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "The items consistently start with present-tense verbs Takes, Costs, Keeps or Shares."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "There is no ordered sequence or priority ranking among the attributes."
       },
       "list-item-unordered": {
         "answer": "yes",
@@ -324,10 +296,6 @@
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "Every list line stops at a content word without trailing punctuation."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "The columns have bullets and no pictorial markers."
       },
       "list-item-contrast": {
         "answer": "yes",
@@ -374,10 +342,6 @@
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "Takes, Costs, Keeps and Shares each begin an implied-subject verb phrase."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Time, cost and roadmap management are peer attributes."
       },
       "list-item-unordered": {
         "answer": "yes",
@@ -668,6 +632,180 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:c5fae97ab65021f70f210800f5f6609953b5da17cd4da0ca103534e1f1e3e07e",
+      "checklist": "sha256:f4f0af4c89b36c5f5310b0a4f4addf2ac53a62d5ea898474e8df6c3044a614f8",
+      "images": {
+        "clinical": "sha256:3be570b80c743da3bc4d378565cd1a063beb0e0b6ea27e664343a53a100a3a03",
+        "consulting": "sha256:c9c7bdee8144e5145fb16c0924ad1796cf173903251bdd64134e1c4f0d78f6aa",
+        "editorial": "sha256:71b0f39d346fde7a60cd018354ad426eccfa2b60281649896e0ab5bca3d74c14",
+        "midnight": "sha256:af62019f26ada08251cad2caf60cefcfeda347a4ec784149188b346fa4c380cb",
+        "neutral": "sha256:76c93fa24ef2088ed4056089422131b37a093cbf2843432736f2428a25ce5b27",
+        "technical": "sha256:fda10b5633ad95e31bafd6b90d3549b5d0165d533f84fc957586178970b4a990"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "comparison-versus-order": {
+            "answer": "n/a",
+            "evidence": "The heads name alternative sourcing choices instead of baseline and future states."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "The marks are plain circular bullets."
+          }
+        },
+        "technical": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Time, cost and roadmap management are peer attributes."
+          }
+        },
+        "neutral": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "The columns have bullets and no pictorial markers."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "comparison-versus-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:c5fae97ab65021f70f210800f5f6609953b5da17cd4da0ca103534e1f1e3e07e",
+      "checklist": "sha256:f4f0af4c89b36c5f5310b0a4f4addf2ac53a62d5ea898474e8df6c3044a614f8",
+      "images": {
+        "clinical": "sha256:3be570b80c743da3bc4d378565cd1a063beb0e0b6ea27e664343a53a100a3a03",
+        "consulting": "sha256:c9c7bdee8144e5145fb16c0924ad1796cf173903251bdd64134e1c4f0d78f6aa",
+        "editorial": "sha256:71b0f39d346fde7a60cd018354ad426eccfa2b60281649896e0ab5bca3d74c14",
+        "midnight": "sha256:af62019f26ada08251cad2caf60cefcfeda347a4ec784149188b346fa4c380cb",
+        "neutral": "sha256:76c93fa24ef2088ed4056089422131b37a093cbf2843432736f2428a25ce5b27",
+        "technical": "sha256:fda10b5633ad95e31bafd6b90d3549b5d0165d533f84fc957586178970b4a990"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Every bullet stops at its final word with no conjunction, comma or semicolon."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "list-item-terminators",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:c5fae97ab65021f70f210800f5f6609953b5da17cd4da0ca103534e1f1e3e07e",
+      "checklist": "sha256:f4f0af4c89b36c5f5310b0a4f4addf2ac53a62d5ea898474e8df6c3044a614f8",
+      "images": {
+        "clinical": "sha256:3be570b80c743da3bc4d378565cd1a063beb0e0b6ea27e664343a53a100a3a03",
+        "consulting": "sha256:c9c7bdee8144e5145fb16c0924ad1796cf173903251bdd64134e1c4f0d78f6aa",
+        "editorial": "sha256:71b0f39d346fde7a60cd018354ad426eccfa2b60281649896e0ab5bca3d74c14",
+        "midnight": "sha256:af62019f26ada08251cad2caf60cefcfeda347a4ec784149188b346fa4c380cb",
+        "neutral": "sha256:76c93fa24ef2088ed4056089422131b37a093cbf2843432736f2428a25ce5b27",
+        "technical": "sha256:fda10b5633ad95e31bafd6b90d3549b5d0165d533f84fc957586178970b4a990"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "neutral": {
+          "comparison-versus-order": {
+            "answer": "n/a",
+            "evidence": "The comparison is framed as a choice between Build and Buy."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "neutral",
+          "rule": "comparison-versus-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:c5fae97ab65021f70f210800f5f6609953b5da17cd4da0ca103534e1f1e3e07e",
+      "checklist": "sha256:f4f0af4c89b36c5f5310b0a4f4addf2ac53a62d5ea898474e8df6c3044a614f8",
+      "images": {
+        "clinical": "sha256:3be570b80c743da3bc4d378565cd1a063beb0e0b6ea27e664343a53a100a3a03",
+        "consulting": "sha256:c9c7bdee8144e5145fb16c0924ad1796cf173903251bdd64134e1c4f0d78f6aa",
+        "editorial": "sha256:71b0f39d346fde7a60cd018354ad426eccfa2b60281649896e0ab5bca3d74c14",
+        "midnight": "sha256:af62019f26ada08251cad2caf60cefcfeda347a4ec784149188b346fa4c380cb",
+        "neutral": "sha256:76c93fa24ef2088ed4056089422131b37a093cbf2843432736f2428a25ce5b27",
+        "technical": "sha256:fda10b5633ad95e31bafd6b90d3549b5d0165d533f84fc957586178970b4a990"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Duration, cost and control are unranked attributes."
+          }
+        },
+        "midnight": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "The three features are not stated as a priority or process."
+          }
+        },
+        "neutral": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "There is no ordered sequence or priority ranking among the attributes."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

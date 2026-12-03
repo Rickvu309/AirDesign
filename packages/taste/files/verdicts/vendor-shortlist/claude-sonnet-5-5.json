@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:e6b7c124dcefa5b8f8443ac516ab9f450e9eb3b12f195400c6bb2c75f798f6fa",
+    "consulting": "sha256:8b18fe8e524e302be8e6c3280de60c83e02c46ac4463f3f05367325aa574abfc",
+    "editorial": "sha256:b6f0bc7083a1bbdfc2822ae7c8f8d7aea1b42dd8cd92a232c1c9d184e0c132f6",
+    "midnight": "sha256:3bf639db7720be5e75bdde9666be368603bc5fa07878d48b50273a90da69f778",
+    "neutral": "sha256:344ec5d13195801034e264af3f7ec1fc6519787bd0e07b1dd788fb445b05c162",
+    "technical": "sha256:0ad3f044580bb2cda01a608db244f855d9ba286d23cb178266df3f5e11c8d3a4"
+  },
   "answers": {
     "clinical": {
       "vendor-shortlist-01": {
@@ -45,10 +53,6 @@
         "answer": "yes",
         "evidence": "Plain words, vendor names match the title"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on pale grey card"
@@ -56,10 +60,6 @@
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "Bullets are short noun phrases of the same kind"
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Strengths and concerns are not sequential"
       },
       "list-item-unordered": {
         "answer": "yes",
@@ -104,6 +104,14 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "Near-black on pale grey"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Two grey vendor cards (Fenwick Payroll, Marsh Payroll) with blue score dots and bullet lists; no horizontal bars."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not an ordered list: the two vendor cards use bullet dots for strengths and concerns, and rank is carried by the 4/4 and 2/4 scores plus the Preferred for pilot and Reserve finalist labels."
       }
     },
     "consulting": {
@@ -143,10 +151,6 @@
         "answer": "yes",
         "evidence": "Plain terms consistent with title"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on #f0f0f0"
@@ -154,10 +158,6 @@
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "Parallel short noun phrases"
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Not sequential"
       },
       "list-item-unordered": {
         "answer": "yes",
@@ -202,6 +202,14 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "Near-black on light grey"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Grey vendor cards with bright blue score dots; no bars."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not an ordered list: two grey cards for Fenwick and Marsh each carry bulleted Strengths and Concerns, and the preference is given by '4 / 4' versus '2 / 4' scores and the closing 'Preferred for pilot' line."
       }
     },
     "editorial": {
@@ -241,10 +249,6 @@
         "answer": "yes",
         "evidence": "Plain terms"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on beige"
@@ -252,10 +256,6 @@
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "Parallel noun phrases"
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Not sequential"
       },
       "list-item-unordered": {
         "answer": "yes",
@@ -300,6 +300,14 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "Dark on beige"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Two beige vendor cards (Fenwick Payroll, Marsh Payroll) with score dots and bullets; no horizontal bars."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not an ordered list: the beige cards on the cream slide list bulleted evidence like 'Two overtime discrepancies', with rust-coloured score discs and spaced-out 'Reserve finalist' text, and no numbered items."
       }
     },
     "midnight": {
@@ -339,10 +347,6 @@
         "answer": "yes",
         "evidence": "Plain terms"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White on dark navy card"
@@ -350,10 +354,6 @@
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "Parallel noun phrases"
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Not sequential"
       },
       "list-item-unordered": {
         "answer": "yes",
@@ -398,6 +398,14 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "White on navy"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark vendor cards with a blue score dot and plus and exclamation icons; no horizontal bars."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not an ordered list: on the dark navy slide the Fenwick and Marsh cards hold bulleted facts such as 'Recovery in 51 minutes', and standing is shown by teal plus and amber alert icons, not numbers."
       }
     },
     "neutral": {
@@ -437,10 +445,6 @@
         "answer": "yes",
         "evidence": "Plain terms"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark on light grey"
@@ -448,10 +452,6 @@
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "Parallel noun phrases"
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Not sequential"
       },
       "list-item-unordered": {
         "answer": "yes",
@@ -496,6 +496,14 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "Dark on light grey"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Pale cards with a blue score dot and icon headings; no horizontal bars."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not an ordered list: the pale-grey sans-serif vendor cards use round bullets under dark-green Strengths and amber Concerns headings, with a half-filled blue circle marking Marsh's 2 / 4."
       }
     },
     "technical": {
@@ -535,10 +543,6 @@
         "answer": "yes",
         "evidence": "Plain terms"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark on pale blue-grey"
@@ -546,10 +550,6 @@
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "Parallel noun phrases"
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Not sequential"
       },
       "list-item-unordered": {
         "answer": "yes",
@@ -594,59 +594,15 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "Dark on pale blue-grey"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Navy-accent vendor cards with plus and exclamation icons; no bars."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Bullets such as 'Recovery in 18 minutes' and 'Two recovery regions' are parallel facts with no order."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:e6b7c124dcefa5b8f8443ac516ab9f450e9eb3b12f195400c6bb2c75f798f6fa",
-    "consulting": "sha256:8b18fe8e524e302be8e6c3280de60c83e02c46ac4463f3f05367325aa574abfc",
-    "editorial": "sha256:b6f0bc7083a1bbdfc2822ae7c8f8d7aea1b42dd8cd92a232c1c9d184e0c132f6",
-    "midnight": "sha256:3bf639db7720be5e75bdde9666be368603bc5fa07878d48b50273a90da69f778",
-    "neutral": "sha256:344ec5d13195801034e264af3f7ec1fc6519787bd0e07b1dd788fb445b05c162",
-    "technical": "sha256:0ad3f044580bb2cda01a608db244f855d9ba286d23cb178266df3f5e11c8d3a4"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:a65757c8eac8d50acbaa09973da5ee9f8e01a73a69232b5906c63fe0d00b2000",
-      "freshHash": "sha256:e6b7c124dcefa5b8f8443ac516ab9f450e9eb3b12f195400c6bb2c75f798f6fa",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00009645061728395061,
-      "maxChannelDelta": 9
-    },
-    "consulting": {
-      "judgedHash": "sha256:cd68ab44166e6a34e8ac4dbddc392f23999874f90096f57613dfd8b49060174b",
-      "freshHash": "sha256:8b18fe8e524e302be8e6c3280de60c83e02c46ac4463f3f05367325aa574abfc",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00009645061728395061,
-      "maxChannelDelta": 10
-    },
-    "editorial": {
-      "judgedHash": "sha256:b6f0bc7083a1bbdfc2822ae7c8f8d7aea1b42dd8cd92a232c1c9d184e0c132f6",
-      "freshHash": "sha256:b6f0bc7083a1bbdfc2822ae7c8f8d7aea1b42dd8cd92a232c1c9d184e0c132f6",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:3bf639db7720be5e75bdde9666be368603bc5fa07878d48b50273a90da69f778",
-      "freshHash": "sha256:3bf639db7720be5e75bdde9666be368603bc5fa07878d48b50273a90da69f778",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:344ec5d13195801034e264af3f7ec1fc6519787bd0e07b1dd788fb445b05c162",
-      "freshHash": "sha256:344ec5d13195801034e264af3f7ec1fc6519787bd0e07b1dd788fb445b05c162",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:0ad3f044580bb2cda01a608db244f855d9ba286d23cb178266df3f5e11c8d3a4",
-      "freshHash": "sha256:0ad3f044580bb2cda01a608db244f855d9ba286d23cb178266df3f5e11c8d3a4",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -1004,6 +960,180 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:9b127fc70d8cfdeffd49a901b49ac14292fd31537e4134eca59f6d703e6ef916",
+      "checklist": "sha256:c8667eeb684d990fcfd5dc5cfdcd53aaa5fa1e25cdb1f69927083529eab5d268",
+      "images": {
+        "clinical": "sha256:e6b7c124dcefa5b8f8443ac516ab9f450e9eb3b12f195400c6bb2c75f798f6fa",
+        "consulting": "sha256:8b18fe8e524e302be8e6c3280de60c83e02c46ac4463f3f05367325aa574abfc",
+        "editorial": "sha256:b6f0bc7083a1bbdfc2822ae7c8f8d7aea1b42dd8cd92a232c1c9d184e0c132f6",
+        "midnight": "sha256:3bf639db7720be5e75bdde9666be368603bc5fa07878d48b50273a90da69f778",
+        "neutral": "sha256:344ec5d13195801034e264af3f7ec1fc6519787bd0e07b1dd788fb445b05c162",
+        "technical": "sha256:0ad3f044580bb2cda01a608db244f855d9ba286d23cb178266df3f5e11c8d3a4"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:9b127fc70d8cfdeffd49a901b49ac14292fd31537e4134eca59f6d703e6ef916",
+      "checklist": "sha256:c8667eeb684d990fcfd5dc5cfdcd53aaa5fa1e25cdb1f69927083529eab5d268",
+      "images": {
+        "clinical": "sha256:e6b7c124dcefa5b8f8443ac516ab9f450e9eb3b12f195400c6bb2c75f798f6fa",
+        "consulting": "sha256:8b18fe8e524e302be8e6c3280de60c83e02c46ac4463f3f05367325aa574abfc",
+        "editorial": "sha256:b6f0bc7083a1bbdfc2822ae7c8f8d7aea1b42dd8cd92a232c1c9d184e0c132f6",
+        "midnight": "sha256:3bf639db7720be5e75bdde9666be368603bc5fa07878d48b50273a90da69f778",
+        "neutral": "sha256:344ec5d13195801034e264af3f7ec1fc6519787bd0e07b1dd788fb445b05c162",
+        "technical": "sha256:0ad3f044580bb2cda01a608db244f855d9ba286d23cb178266df3f5e11c8d3a4"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Not sequential"
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:9b127fc70d8cfdeffd49a901b49ac14292fd31537e4134eca59f6d703e6ef916",
+      "checklist": "sha256:c8667eeb684d990fcfd5dc5cfdcd53aaa5fa1e25cdb1f69927083529eab5d268",
+      "images": {
+        "clinical": "sha256:e6b7c124dcefa5b8f8443ac516ab9f450e9eb3b12f195400c6bb2c75f798f6fa",
+        "consulting": "sha256:8b18fe8e524e302be8e6c3280de60c83e02c46ac4463f3f05367325aa574abfc",
+        "editorial": "sha256:b6f0bc7083a1bbdfc2822ae7c8f8d7aea1b42dd8cd92a232c1c9d184e0c132f6",
+        "midnight": "sha256:3bf639db7720be5e75bdde9666be368603bc5fa07878d48b50273a90da69f778",
+        "neutral": "sha256:344ec5d13195801034e264af3f7ec1fc6519787bd0e07b1dd788fb445b05c162",
+        "technical": "sha256:0ad3f044580bb2cda01a608db244f855d9ba286d23cb178266df3f5e11c8d3a4"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Strengths and concerns are not sequential"
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:9b127fc70d8cfdeffd49a901b49ac14292fd31537e4134eca59f6d703e6ef916",
+      "checklist": "sha256:c8667eeb684d990fcfd5dc5cfdcd53aaa5fa1e25cdb1f69927083529eab5d268",
+      "images": {
+        "clinical": "sha256:e6b7c124dcefa5b8f8443ac516ab9f450e9eb3b12f195400c6bb2c75f798f6fa",
+        "consulting": "sha256:8b18fe8e524e302be8e6c3280de60c83e02c46ac4463f3f05367325aa574abfc",
+        "editorial": "sha256:b6f0bc7083a1bbdfc2822ae7c8f8d7aea1b42dd8cd92a232c1c9d184e0c132f6",
+        "midnight": "sha256:3bf639db7720be5e75bdde9666be368603bc5fa07878d48b50273a90da69f778",
+        "neutral": "sha256:344ec5d13195801034e264af3f7ec1fc6519787bd0e07b1dd788fb445b05c162",
+        "technical": "sha256:0ad3f044580bb2cda01a608db244f855d9ba286d23cb178266df3f5e11c8d3a4"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Not sequential"
+          }
+        },
+        "editorial": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Not sequential"
+          }
+        },
+        "midnight": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Not sequential"
+          }
+        },
+        "neutral": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Not sequential"
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:a65757c8eac8d50acbaa09973da5ee9f8e01a73a69232b5906c63fe0d00b2000",
+      "freshHash": "sha256:e6b7c124dcefa5b8f8443ac516ab9f450e9eb3b12f195400c6bb2c75f798f6fa",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 9
+    },
+    "consulting": {
+      "judgedHash": "sha256:cd68ab44166e6a34e8ac4dbddc392f23999874f90096f57613dfd8b49060174b",
+      "freshHash": "sha256:8b18fe8e524e302be8e6c3280de60c83e02c46ac4463f3f05367325aa574abfc",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 10
+    },
+    "editorial": {
+      "judgedHash": "sha256:b6f0bc7083a1bbdfc2822ae7c8f8d7aea1b42dd8cd92a232c1c9d184e0c132f6",
+      "freshHash": "sha256:b6f0bc7083a1bbdfc2822ae7c8f8d7aea1b42dd8cd92a232c1c9d184e0c132f6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:3bf639db7720be5e75bdde9666be368603bc5fa07878d48b50273a90da69f778",
+      "freshHash": "sha256:3bf639db7720be5e75bdde9666be368603bc5fa07878d48b50273a90da69f778",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:344ec5d13195801034e264af3f7ec1fc6519787bd0e07b1dd788fb445b05c162",
+      "freshHash": "sha256:344ec5d13195801034e264af3f7ec1fc6519787bd0e07b1dd788fb445b05c162",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:0ad3f044580bb2cda01a608db244f855d9ba286d23cb178266df3f5e11c8d3a4",
+      "freshHash": "sha256:0ad3f044580bb2cda01a608db244f855d9ba286d23cb178266df3f5e11c8d3a4",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

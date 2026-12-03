@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:4c2813f7826aa075a7257425505412bd06cab0fbc6988ba3420f798e4ef47866",
+    "consulting": "sha256:55a0130a81e8312a6088c9db96437d0c4efd727f4c701f1d5033b4c1c870f107",
+    "editorial": "sha256:2ce8b9783b29f10e55f53fec2c5634df20588343acc7ff799b29a94de228591a",
+    "midnight": "sha256:cb83a16a771198f270e8d364815ab38117bf257bceca8ab983b8fbdb87fa67df",
+    "neutral": "sha256:1cd187a1af9cdc0ba74b5a8a418c481fd76bb7fbfe3980b6e6f85443b928b321",
+    "technical": "sha256:6c28b6d91bdcbca7cf90fd9a0f7cffecc08fe4d59b32c1432a30b5cfd1963ada"
+  },
   "answers": {
     "clinical": {
       "30-60-90-windows": {
@@ -53,14 +61,6 @@
         "answer": "yes",
         "evidence": "Each list sits under its 'Days x–y: Verb' header."
       },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No bullet ends with a semicolon, comma or conjunction."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "Only plain dot bullets and numerals; no icons that change."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark slate item text on white, high contrast."
@@ -73,13 +73,21 @@
         "answer": "yes",
         "evidence": "The plain word 'Result' is used in all three cards for the outcome line."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars on this slide."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "'Result' labels are a mid-dark slate on white, comfortably above 4.5:1."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Bullets such as Meet all store managers and Name the store leads carry no trailing semicolon, comma or and/or; the numbered third card is not bulleted."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Items use plain bullet dots and numerals; there are no icons on list items, only the card headers Days 1-30, 31-60, 61-90."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Three grey-headed cards with lists and a Result line; no horizontal bars with category labels."
       }
     },
     "consulting": {
@@ -127,14 +135,6 @@
         "answer": "yes",
         "evidence": "Each list is introduced by its window header."
       },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No trailing punctuation or conjunctions on any item."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "No icons, only identical dot bullets or numerals."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark navy-black text on white."
@@ -147,13 +147,21 @@
         "answer": "yes",
         "evidence": "'Result' used identically across the three windows."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars shown."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "'Result' labels are mid grey (about #666) on white, above 4.5:1."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Plain dot bullets in Days 1-30 and 31-60 are all the same; Days 61-90 alone uses numerals 1-4, a marker change that signals a sequence of delivery steps, not decoration."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Bulleted lines in the first two cards (Set team priorities, Choose three pilot stores...) end without any punctuation."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Light-grey card headers over lists; no horizontal bars."
       }
     },
     "editorial": {
@@ -205,10 +213,6 @@
         "answer": "yes",
         "evidence": "No semicolons, commas or trailing conjunctions."
       },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "Only uniform bullets and numerals; no icons."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark brown-black text on white card."
@@ -221,13 +225,17 @@
         "answer": "yes",
         "evidence": "'Result' is the same plain term in all three cards."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "'Result' labels in a darker warm grey on white, readable above 4.5:1."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Cream slide with uniform dot bullets in the first two cards and a numbered 1-4 list in the third; no pictograms, and the numerals mark order in the Deliver steps."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Three bordered cards (Days 1-30, 31-60, 61-90) hold bullet and numbered lists with Result lines; there are no horizontal bars or category labels beside bars."
       }
     },
     "midnight": {
@@ -279,10 +287,6 @@
         "answer": "yes",
         "evidence": "No trailing semicolons, commas or conjunctions."
       },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "No icons; bullets and numerals are uniform."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-white item text on dark navy."
@@ -295,13 +299,17 @@
         "answer": "yes",
         "evidence": "'Result' is used the same way in all three windows."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars on this slide."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "'Result' labels are light grey-blue on dark navy, well above 4.5:1."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Dark cards use bullet dots and 1-4 numerals only; no icons on the list items."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark rounded cards with lists and a Result line; no horizontal bars."
       }
     },
     "neutral": {
@@ -349,14 +357,6 @@
         "answer": "yes",
         "evidence": "Each list is introduced by its window header."
       },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No item ends in a semicolon, comma or conjunction."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "Only plain bullets and numerals, no varying icons."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark charcoal text on white."
@@ -369,13 +369,21 @@
         "answer": "yes",
         "evidence": "'Result' is the consistent plain term in all three cards."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "'Result' labels in mid-dark grey on white, above 4.5:1."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Every bullet in the first two cards is the same small dot; the third card's numerals 1-4 are the single deliberate change and track the sequence of Train, Launch, Track, Report."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Rounded-card bullets (Review store costs, Join delivery runs...) are bare phrases with no trailing semicolons, commas or conjunctions."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Rounded neutral cards with lists; no bars beside labels."
       }
     },
     "technical": {
@@ -427,10 +435,6 @@
         "answer": "yes",
         "evidence": "No trailing semicolons, commas or conjunctions."
       },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "No icons; plain bullets and numerals."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark navy text on white card."
@@ -443,24 +447,145 @@
         "answer": "yes",
         "evidence": "'Result' is used consistently across all three windows."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars on this slide."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "'Result' labels in slate blue on white, above 4.5:1."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Technical cards use small bullet dots and numerals; no icons are attached to items."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Pale cards with lists; the third Result wraps to two lines but there are no horizontal bars."
       }
     }
   },
-  "images": {
-    "clinical": "sha256:4c2813f7826aa075a7257425505412bd06cab0fbc6988ba3420f798e4ef47866",
-    "consulting": "sha256:55a0130a81e8312a6088c9db96437d0c4efd727f4c701f1d5033b4c1c870f107",
-    "editorial": "sha256:2ce8b9783b29f10e55f53fec2c5634df20588343acc7ff799b29a94de228591a",
-    "midnight": "sha256:cb83a16a771198f270e8d364815ab38117bf257bceca8ab983b8fbdb87fa67df",
-    "neutral": "sha256:1cd187a1af9cdc0ba74b5a8a418c481fd76bb7fbfe3980b6e6f85443b928b321",
-    "technical": "sha256:6c28b6d91bdcbca7cf90fd9a0f7cffecc08fe4d59b32c1432a30b5cfd1963ada"
-  },
+  "history": [
+    {
+      "definition": "sha256:29780f8298726b3b8687a02e114cd32efcd965f2d85f74a8ce014edf8095d351",
+      "checklist": "sha256:3d1c329323d0e5316147388c316f41deae89d8e77db397d9aefd25061325a8a0",
+      "images": {
+        "clinical": "sha256:4c2813f7826aa075a7257425505412bd06cab0fbc6988ba3420f798e4ef47866",
+        "consulting": "sha256:55a0130a81e8312a6088c9db96437d0c4efd727f4c701f1d5033b4c1c870f107",
+        "editorial": "sha256:2ce8b9783b29f10e55f53fec2c5634df20588343acc7ff799b29a94de228591a",
+        "midnight": "sha256:cb83a16a771198f270e8d364815ab38117bf257bceca8ab983b8fbdb87fa67df",
+        "neutral": "sha256:1cd187a1af9cdc0ba74b5a8a418c481fd76bb7fbfe3980b6e6f85443b928b321",
+        "technical": "sha256:6c28b6d91bdcbca7cf90fd9a0f7cffecc08fe4d59b32c1432a30b5cfd1963ada"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "consulting": {
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "No icons, only identical dot bullets or numerals."
+          }
+        },
+        "editorial": {
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "Only uniform bullets and numerals; no icons."
+          }
+        },
+        "neutral": {
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "Only plain bullets and numerals, no varying icons."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:29780f8298726b3b8687a02e114cd32efcd965f2d85f74a8ce014edf8095d351",
+      "checklist": "sha256:3d1c329323d0e5316147388c316f41deae89d8e77db397d9aefd25061325a8a0",
+      "images": {
+        "clinical": "sha256:4c2813f7826aa075a7257425505412bd06cab0fbc6988ba3420f798e4ef47866",
+        "consulting": "sha256:55a0130a81e8312a6088c9db96437d0c4efd727f4c701f1d5033b4c1c870f107",
+        "editorial": "sha256:2ce8b9783b29f10e55f53fec2c5634df20588343acc7ff799b29a94de228591a",
+        "midnight": "sha256:cb83a16a771198f270e8d364815ab38117bf257bceca8ab983b8fbdb87fa67df",
+        "neutral": "sha256:1cd187a1af9cdc0ba74b5a8a418c481fd76bb7fbfe3980b6e6f85443b928b321",
+        "technical": "sha256:6c28b6d91bdcbca7cf90fd9a0f7cffecc08fe4d59b32c1432a30b5cfd1963ada"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:29780f8298726b3b8687a02e114cd32efcd965f2d85f74a8ce014edf8095d351",
+      "checklist": "sha256:3d1c329323d0e5316147388c316f41deae89d8e77db397d9aefd25061325a8a0",
+      "images": {
+        "clinical": "sha256:4c2813f7826aa075a7257425505412bd06cab0fbc6988ba3420f798e4ef47866",
+        "consulting": "sha256:55a0130a81e8312a6088c9db96437d0c4efd727f4c701f1d5033b4c1c870f107",
+        "editorial": "sha256:2ce8b9783b29f10e55f53fec2c5634df20588343acc7ff799b29a94de228591a",
+        "midnight": "sha256:cb83a16a771198f270e8d364815ab38117bf257bceca8ab983b8fbdb87fa67df",
+        "neutral": "sha256:1cd187a1af9cdc0ba74b5a8a418c481fd76bb7fbfe3980b6e6f85443b928b321",
+        "technical": "sha256:6c28b6d91bdcbca7cf90fd9a0f7cffecc08fe4d59b32c1432a30b5cfd1963ada"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No bullet ends with a semicolon, comma or conjunction."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "Only plain dot bullets and numerals; no icons that change."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars on this slide."
+          }
+        },
+        "consulting": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No trailing punctuation or conjunctions on any item."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars shown."
+          }
+        },
+        "midnight": {
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "No icons; bullets and numerals are uniform."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars on this slide."
+          }
+        },
+        "neutral": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No item ends in a semicolon, comma or conjunction."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "technical": {
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "No icons; plain bullets and numerals."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars on this slide."
+          }
+        }
+      }
+    }
+  ],
   "imageDiffs": {
     "clinical": {
       "judgedHash": "sha256:4c2813f7826aa075a7257425505412bd06cab0fbc6988ba3420f798e4ef47866",

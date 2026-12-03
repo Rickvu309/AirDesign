@@ -1,0 +1,100 @@
+{
+  "block": "fishbone",
+  "definition": "sha256:24ed150562337f19e00d8535c61e50e3c131f39bcc6b08291aa58c0f79531c22",
+  "checklist": "sha256:fbcf132fcdab11eb2ba8e75b36d5b87235ab511d5fe1b0eb671455e6d5dfc601",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "consulting": "sha256:7bb48e8264a9805cc47dc734de671f663a801083c0eea28378bcc59aaa2db46b",
+    "editorial": "sha256:4ba12b4a345a47b141425844d2f72c1e3ebb0f2bd99b88f3d06a7332229c49b7",
+    "technical": "sha256:900698beb44b24f3eb6c687014a08ceae9a4a125c57c2aad6261918264a51487",
+    "clinical": "sha256:643313ea6325f5ec031bd7b94e9986e1d9f8bf5485b3b9cc35918d670e07cf5b",
+    "midnight": "sha256:75f6f610448e9fda4a27a5a12acf2df094e2a05e246dc474a4bb24cdd252bce7",
+    "neutral": "sha256:c123795716c29315772490343adc5facc659535ddbafa62141afbb6eb335b8bc"
+  },
+  "answers": {
+    "clinical": {
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "On the white clinical slide with pale-blue-gray category headers and a clinical-blue effect border, all 8 bullet items avoid trailing semicolons, commas, and conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons appear on list items; the 8 cause items on the white clinical fishbone use plain circular dot bullets."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels beside them are present; the clinical fishbone shows a central horizontal arrow pointing to the effect box with four diagonal ribs."
+      }
+    },
+    "consulting": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No items are in a sequence or rank order; each of the four category branches (`People`, `Process`, `Systems`, `Carriers`) lists two unordered parallel causes with circular bullets."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons are used on list items; all 8 cause items across the four branches use standard circular dot bullets."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels beside them appear; the consulting fishbone uses a horizontal spine arrow feeding the right-hand blue-bordered effect box and four diagonal category ribs."
+      }
+    },
+    "editorial": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No items are in a sequence or rank order; on the warm-cream fishbone, the four tan category headers (`People`, `Process`, `Systems`, `Carriers`) list unordered circular bullet causes."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels beside them exist; the cream fishbone draws a brown horizontal spine to a terracotta-bordered effect box with four diagonal branches."
+      }
+    },
+    "midnight": {
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons are used on list items; all 8 white cause bullets on the deep-navy fishbone use plain circular dots."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels exist; the dark-navy fishbone renders a light-gray spine arrow and four diagonal ribs."
+      }
+    },
+    "neutral": {
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "On the crisp white slide with cool-gray category headers and a bright-blue-bordered effect box, all 8 bullet items omit trailing semicolons, commas, and conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons are on list items; the 8 cause items on the neutral white fishbone use plain circular bullets."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels beside them appear; the neutral white fishbone arranges four diagonal branches along one horizontal spine arrow."
+      }
+    },
+    "technical": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No items are in a sequence or rank order; on the pale cool-gray fishbone, the two cause bullets under each of the four categories are parallel unordered causes."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "On the pale cool-gray slide with a deep-navy-bordered effect box, all 8 circular bullet items (`Too few night-shift pickers` through `Full rural routes`) omit trailing semicolons, commas, and conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons are placed on list items; all 8 causes under `People`, `Process`, `Systems`, and `Carriers` use uniform circular dot bullets."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels appear; the technical cool-gray fishbone shows four diagonal category ribs meeting one central spine arrow."
+      }
+    }
+  }
+}

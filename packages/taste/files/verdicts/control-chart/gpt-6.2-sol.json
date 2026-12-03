@@ -41,14 +41,6 @@
         "answer": "yes",
         "evidence": "The weeks, callout and limit labels are horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The time categories use compact week numbers."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The data marks are connected dots."
-      },
       "label-new-abbreviations": {
         "answer": "yes",
         "evidence": "The subtitle establishes weekly intervals and min before their use in W4 and 45 min."
@@ -95,10 +87,6 @@
         "answer": "yes",
         "evidence": "The right-end text names the centre line and upper and lower control limits."
       },
-      "control-chart-limits": {
-        "answer": "n/a",
-        "evidence": "No separate warning limits are drawn."
-      },
       "control-chart-signal": {
         "answer": "yes",
         "evidence": "A larger red point and 45 min above-limit callout identify W4 by the rule in the note."
@@ -118,14 +106,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "The value ticks, weeks and right-side labels are level."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The samples have short week labels."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "This chart plots points and lines."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -197,14 +177,6 @@
         "answer": "yes",
         "evidence": "All ticks, line names and annotation text are horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The categories are short week identifiers."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars are shown."
-      },
       "label-new-abbreviations": {
         "answer": "yes",
         "evidence": "The subtitle gives weekly timing and min, reflected in W4 and 45 min."
@@ -251,10 +223,6 @@
         "answer": "yes",
         "evidence": "Upper control limit, centre line and lower control limit are printed at the right."
       },
-      "control-chart-limits": {
-        "answer": "n/a",
-        "evidence": "There are no separate warning limits."
-      },
       "control-chart-signal": {
         "answer": "yes",
         "evidence": "The 45 min W4 point is the larger red mark and the footnote defines the large-dot outside-limit rule."
@@ -274,14 +242,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "The week ticks, 45 min callout and line names read horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All sample categories are short week codes."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars are shown."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -329,10 +289,6 @@
         "answer": "yes",
         "evidence": "The three right-hand labels identify both solid control limits and the dotted centre."
       },
-      "control-chart-limits": {
-        "answer": "n/a",
-        "evidence": "No warning lines supplement the control lines."
-      },
       "control-chart-signal": {
         "answer": "yes",
         "evidence": "The note says large dots are outside limits and W4 is marked by an oversized red dot."
@@ -352,14 +308,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "The annotation, value ticks and week names keep a level orientation."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The categories are week numbers."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The plot consists of lines and points."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -407,10 +355,6 @@
         "answer": "yes",
         "evidence": "The right side identifies Upper control limit, Centre line and Lower control limit."
       },
-      "control-chart-limits": {
-        "answer": "n/a",
-        "evidence": "Only the control limits and centre line are identified."
-      },
       "control-chart-signal": {
         "answer": "yes",
         "evidence": "A large red W4 dot at 45 min is called out as above limit, matching the rule in the footnote."
@@ -430,10 +374,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "Both tick axes, the annotation and the three right-side names are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The categories are W1 through W12."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -908,6 +848,214 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:2237028abdeaef11f96a89dc3d8abbf7578ebe7122418556ee2c6df02911f819",
+      "checklist": "sha256:f8ffd2ba8e64d61b8ca3e73409fcb298cadae4b2f47221394f6e34e35df9764a",
+      "images": {
+        "clinical": "sha256:a8bc0216312c39610bcc5c2aef190bdca10819f6af45b63fc2ac76a026f4b1a8",
+        "consulting": "sha256:779c31e3d099aa42bcd33f99f5bc420179cc2e90a6b89929b563e33174f0b5a6",
+        "editorial": "sha256:0235c9aa014d6bad9c25d71664b1f268069ddfee2db9ab79e5a56b1fe536cb93",
+        "midnight": "sha256:6d039ecb78d32675cc6f05efc77f66471730b64414adea3cd90f42ecd82d7807",
+        "neutral": "sha256:3bf6219162968e6bfe0dc96393d4e342d9188bd4c5d662440dfea56bb4186c3e",
+        "technical": "sha256:e45babc9d5c0149ac66f63fd0dec09e9bb85aae494d7bdea2a9cb378cad7d58c"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The time categories use compact week numbers."
+          }
+        },
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The samples have short week labels."
+          }
+        },
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The categories are short week identifiers."
+          }
+        },
+        "midnight": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All sample categories are short week codes."
+          }
+        },
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The categories are week numbers."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The categories are W1 through W12."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:2237028abdeaef11f96a89dc3d8abbf7578ebe7122418556ee2c6df02911f819",
+      "checklist": "sha256:f8ffd2ba8e64d61b8ca3e73409fcb298cadae4b2f47221394f6e34e35df9764a",
+      "images": {
+        "clinical": "sha256:a8bc0216312c39610bcc5c2aef190bdca10819f6af45b63fc2ac76a026f4b1a8",
+        "consulting": "sha256:779c31e3d099aa42bcd33f99f5bc420179cc2e90a6b89929b563e33174f0b5a6",
+        "editorial": "sha256:0235c9aa014d6bad9c25d71664b1f268069ddfee2db9ab79e5a56b1fe536cb93",
+        "midnight": "sha256:6d039ecb78d32675cc6f05efc77f66471730b64414adea3cd90f42ecd82d7807",
+        "neutral": "sha256:3bf6219162968e6bfe0dc96393d4e342d9188bd4c5d662440dfea56bb4186c3e",
+        "technical": "sha256:e45babc9d5c0149ac66f63fd0dec09e9bb85aae494d7bdea2a9cb378cad7d58c"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "control-chart-limits": {
+            "answer": "n/a",
+            "evidence": "No separate warning limits are drawn."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "This chart plots points and lines."
+          }
+        },
+        "midnight": {
+          "control-chart-limits": {
+            "answer": "n/a",
+            "evidence": "There are no separate warning limits."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars are shown."
+          }
+        },
+        "neutral": {
+          "control-chart-limits": {
+            "answer": "n/a",
+            "evidence": "No warning lines supplement the control lines."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The plot consists of lines and points."
+          }
+        },
+        "technical": {
+          "control-chart-limits": {
+            "answer": "n/a",
+            "evidence": "Only the control limits and centre line are identified."
+          }
+        },
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The data marks are connected dots."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars are shown."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "control-chart-limits",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "control-chart-limits",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "control-chart-limits",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "control-chart-limits",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

@@ -45,10 +45,6 @@
         "answer": "yes",
         "evidence": "Review the pilot refers back to the pilot, and Board vote explains Decide on Germany in ordinary terms."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The timeline has circular markers and no horizontal data bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The dark event text and slate quarter labels and details are distinct against white."
@@ -94,10 +90,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The pilot is called a pilot both when it occurs and when it is reviewed."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The only horizontal line is the time axis and there are no bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -145,10 +137,6 @@
         "answer": "yes",
         "evidence": "The timeline consistently uses terms such as pilot and stores, with the Germany decision explained by Board vote."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "A point axis is present and there are no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black event names and darker brown-gray details are clear on cream."
@@ -194,10 +182,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Board vote clarifies the Germany decision, and the store openings are described consistently in stores."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The line carries date markers and there are no data bars with side labels."
       },
       "label-contrast": {
         "answer": "yes",
@@ -245,10 +229,6 @@
         "answer": "yes",
         "evidence": "Review the pilot uses the same term as the earlier pilot milestone, and the opening details use stores consistently."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The only line carries dots and there are no horizontal bars beside labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black event labels and dark gray dates and details stand out on white."
@@ -294,10 +274,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The labels use ordinary action words like review, open, decide and hire, and the detail text supports those same actions."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal data bars are paired with text."
       },
       "label-contrast": {
         "answer": "yes",
@@ -644,6 +620,95 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:f42198e4a052c6db9162b131288fc9c315715360601a6a7caa896aeeac022166",
+      "checklist": "sha256:16512de130ab8da5829ca365e07fd8c598fda3378d9ee6a7f635caadfce74d7f",
+      "images": {
+        "clinical": "sha256:63bfde6fca5d65c8357b8404d4f79bbb4ad823fea61764d982a1c8033ac3264f",
+        "consulting": "sha256:fb5a8b8369e8fe527fbea86ebbce5fc499fa73aed5862ea093b4ce3211e3a3c0",
+        "editorial": "sha256:0243bc94312dd1b18f5638c9a8bd268b8de2b3aae8bbe21944bc4ec36febd647",
+        "midnight": "sha256:e4be65b41f8c7169cdca3357be8af6952ed7f27187b70b5e9850515ed2f0b34a",
+        "neutral": "sha256:cd0cf71f6db14c68ff0a7d1ba0cf396eeec8fe11257c766cc00c1ed5343f5251",
+        "technical": "sha256:673d2490b77b7ddc9ac0d917000b6063b7e23372a8766ec06b276891c7ef2d7b"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The timeline has circular markers and no horizontal data bars."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The only horizontal line is the time axis and there are no bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "A point axis is present and there are no horizontal bars."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The line carries date markers and there are no data bars with side labels."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The only line carries dots and there are no horizontal bars beside labels."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal data bars are paired with text."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

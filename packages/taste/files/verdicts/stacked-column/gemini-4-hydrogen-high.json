@@ -1,0 +1,345 @@
+{
+  "block": "stacked-column",
+  "variant": "absolute",
+  "definition": "sha256:5d5770130e1e6444e5f6d82d1c5b81470264e8d2753600b0cdad2810a347ae26",
+  "checklist": "sha256:458bfab0d5c6cd6e295697027a8500ae29e7b58d53a86d514acbfdbfb1a1da82",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:56275248e20609a0affa3712e62238111348b655c2f76a18620d9a0cec358203",
+    "consulting": "sha256:4052a91ca877ea9099409765a458a9198882c149c891fb2773b1d19993834f28",
+    "editorial": "sha256:8d13ae1fc5b55364cd0565df0764860a879c88ae754df8b5f3329095f651945a",
+    "midnight": "sha256:f74244ccf0a0f4a1dc5440740329d5f29ece8e90891f34fa5abad1b4851d0a94",
+    "neutral": "sha256:572570dbd3c494a9b505e4bd5ce7c34fc313f032b150770ff00672c16674586b",
+    "technical": "sha256:c7bdd5fcfb7e75bda05d927e319b14186b2539838da57b1b234e0641a34c6f3a"
+  },
+  "answers": {
+    "clinical": {
+      "stack-negative": {
+        "answer": "yes",
+        "evidence": "Clinical stacked columns contain only positive quarterly passenger counts (0.878 to 1.74 million) stacked upward from zero."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Clinical column totals 3.94, 4.42, 4.57, 5.14, and 5.71 are positive and sit centered above their column tops."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Clinical slide uses stacked vertical columns rather than an IBCS line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All 25 clinical values (segment labels 0.878–1.74 and totals 3.94–5.71) are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Clinical figures are scaled to millions and printed with at most three significant digits (e.g., 0.883, 1.17, 3.94, 5.71)."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Clinical x-axis years 1956–1960 and right-side quarter labels Oct–Dec through Jul–Sep are concise and unclipped."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Clinical headline 'July to September was the busiest quarter every year' is 9 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Clinical title immediately identifies July–September as the busiest quarter."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Clinical header specifies international airline passengers by quarter, 1956–1960, in millions."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Clinical attribution 'Source: Box, Jenkins and Reinsel, AirPassengers series (R datasets)' sits directly below the x-axis."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Clinical stacked-column source text aligns flush left under the 1956–1960 baseline and header."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Only with outside labels on horizontal bars: the clinical exhibit consists of vertical stacked columns, not horizontal bars."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: the clinical stacked column chart places 1956–1960 beneath vertical columns and quarters to the right."
+      }
+    },
+    "consulting": {
+      "stack-negative": {
+        "answer": "yes",
+        "evidence": "Consulting stacked columns hold strictly positive quarterly values stacked upward from the baseline."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Consulting positive totals 3.94–5.71 sit directly above their respective stacked column tops."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Consulting exhibit renders stacked vertical columns rather than a line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All consulting segment and total figures (0.878 to 5.71) are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Consulting values are scaled in millions and rounded to at most three digits (such as 0.972, 1.4, and 5.14)."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Consulting labels 1956–1960 and quarter names Oct–Dec to Jul–Sep fit cleanly without truncation."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Consulting headline counts 9 words ('July to September was the busiest quarter every year')."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Consulting headline front-loads the peak-quarter finding."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Consulting subtitle names international airline passengers by quarter, 1956–1960, and unit millions."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Consulting source line appears directly beneath the 1956–1960 baseline."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Consulting source attribution aligns left with the headline and subtitle."
+      },
+      "stack-hundred": {
+        "answer": "n/a",
+        "evidence": "Only with a 100% stacked chart: the five annual columns rise to varying absolute totals (3.94, 4.42, 4.57, 5.14, 5.71 million passengers)."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: royal-blue and grey stacked columns stand vertically over years 1956–1960."
+      }
+    },
+    "editorial": {
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Editorial positive column totals (3.94 to 5.71) sit cleanly above each column top."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Editorial exhibit uses stacked columns rather than a line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "Every editorial value inside segments and above columns is positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Editorial labels are scaled to millions with at most three significant digits (e.g., 0.878, 1.34, 4.42)."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Editorial year labels 1956–1960 and right-side quarter names stay concise and unclipped."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Editorial headline is 9 words long, within the 15-word cap."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Editorial title opens directly with 'July to September was the busiest quarter every year'."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Editorial header identifies international airline passengers by quarter, 1956–1960, millions."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Editorial attribution sits directly below the year labels on the cream background."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Editorial stacked-column source line aligns flush left beneath the 1956 column and title block."
+      },
+      "stack-hundred": {
+        "answer": "n/a",
+        "evidence": "Only with a 100% stacked chart: on cream, the terracotta-and-grey stacked columns grow to varying million totals (3.94 to 5.71)."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: year labels sit beneath vertical stacked columns while quarter names sit to the right of 1960."
+      }
+    },
+    "midnight": {
+      "stack-negative": {
+        "answer": "yes",
+        "evidence": "Midnight dark-navy stacked columns contain only positive quarterly values stacked upward from the baseline."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Midnight white totals 3.94, 4.42, 4.57, 5.14, and 5.71 sit above the top edges of their columns."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Midnight slide uses vertical stacked columns rather than an IBCS line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All midnight passenger counts (0.878–5.71) are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Midnight numbers are scaled in millions and formatted to at most three significant digits (0.988, 1.57, 5.71)."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Midnight year ticks 1956–1960 and right-side quarter labels Oct–Dec to Jul–Sep are crisp and unclipped."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Midnight white headline contains 9 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Midnight headline puts the seasonal peak finding first."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Midnight subtitle names international airline passengers by quarter, 1956–1960, millions."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Midnight source line sits directly below the 1956–1960 labels."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Midnight stacked-column source text is left-aligned with the headline and 1956 column edge."
+      },
+      "stack-hundred": {
+        "answer": "n/a",
+        "evidence": "Only with a 100% stacked chart: on dark navy, columns show absolute passenger millions (3.94 through 5.71) rather than 100% shares."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Only with outside labels on horizontal bars: the midnight chart uses vertical stacked columns with totals above column tops."
+      }
+    },
+    "neutral": {
+      "stack-negative": {
+        "answer": "yes",
+        "evidence": "Neutral white stacked columns hold only positive passenger segments above the zero baseline."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Neutral positive column totals 3.94–5.71 appear above each column's top edge."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Neutral exhibit is a stacked column chart rather than a line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All neutral figures (0.878 to 5.71) are positive values."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Neutral values are scaled to millions and capped at three significant digits (0.883, 1.29, 4.57)."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Neutral labels 1956–1960 and Oct–Dec through Jul–Sep fit comfortably without truncation."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Neutral headline 'July to September was the busiest quarter every year' is 9 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Neutral title places the July–September takeaway first."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Neutral subtitle specifies international airline passengers by quarter, 1956–1960, millions."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Neutral source attribution sits directly underneath the x-axis."
+      },
+      "stack-hundred": {
+        "answer": "n/a",
+        "evidence": "Only with a 100% stacked chart: the neutral columns rise to absolute annual sums from 3.94M to 5.71M."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Only with outside labels on horizontal bars: the neutral stacked chart has vertical columns, not horizontal bars."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: vertical cobalt-and-grey stacks place year labels beneath the baseline."
+      }
+    },
+    "technical": {
+      "stack-negative": {
+        "answer": "yes",
+        "evidence": "Technical pale-slate stacked columns contain strictly positive quarterly counts stacked above zero."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Technical totals 3.94, 4.42, 4.57, 5.14, and 5.71 sit above their respective stacked column tops."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Technical exhibit uses stacked columns rather than an IBCS line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All technical segment and total counts (0.878–5.71) are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Technical numbers are scaled to millions and kept to at most three significant digits (0.972, 1.47, 5.71)."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Technical labels 1956–1960 and Oct–Dec through Jul–Sep remain short and readable."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Technical bold headline has 9 words, within the 15-word maximum."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Technical title leads with the main finding on the July–September peak."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Technical header identifies international airline passengers by quarter, 1956–1960, millions."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Technical source line sits directly below the 1956–1960 labels."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Technical source text aligns left with the headline and subtitle."
+      },
+      "stack-hundred": {
+        "answer": "n/a",
+        "evidence": "Only with a 100% stacked chart: on cool grey, columns encode absolute passenger millions (3.94 to 5.71) instead of 100% columns."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Only with outside labels on horizontal bars: the technical chart displays vertical stacked columns with no horizontal bars."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: years 1956–1960 sit under vertical navy-and-grey stacked columns."
+      }
+    }
+  }
+}

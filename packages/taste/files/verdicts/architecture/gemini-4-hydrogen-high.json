@@ -1,0 +1,56 @@
+{
+  "block": "architecture",
+  "definition": "sha256:bbfd5f562305dcc2d4e4a0c24cd96372380b91bd107fd4d4e59e091aaced4444",
+  "checklist": "sha256:daff839be70baa6f72b1891d0ab59d03c018ee43fb8bfeee3f5c8763937b7f09",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:d8e9863a9b201390ab106bfb2caf9620bf4acabde1700593dc14fff104c91369",
+    "consulting": "sha256:2bceb91009d636c5a6a2d7cc9effb50d1f0cec4d808290e936ece06ba8b946ec",
+    "editorial": "sha256:54214a216295202f5b3771cc3636e1b8a124473dbf69dbecf79a1a039c010c67",
+    "midnight": "sha256:d48a8dcb490d65f854068bbbedff41f77e397565da59bfa07987e2c7920e2051",
+    "neutral": "sha256:cf2b4eadd159f86d942a91fef568ea500ac1747ec543dffce120d44b33cedffa",
+    "technical": "sha256:71776f04b6f1d5f9cb889cd27941214e59d91d5f677a5d03bc28acae6f4371ed"
+  },
+  "answers": {
+    "clinical": {
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack or stacked bar with a separate key is present; the white slide draws three dashed horizontal layer boxes (`Clients`, `Services`, `Data`) containing clinical-blue bordered path boxes (`Mobile app`, `Orders API`, `Ledger`) and a symbol legend below."
+      }
+    },
+    "consulting": {
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key exists; the consulting-style white slide displays three dashed layer frames with vivid-blue borders on `Mobile app`, `Orders API`, and `Ledger` and a three-item diagram key at bottom left."
+      }
+    },
+    "editorial": {
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key is drawn; the warm-cream slide presents three dashed layer rows containing tan component boxes (with terracotta borders on `Mobile app`, `Orders API`, `Ledger`) above a three-item legend."
+      }
+    },
+    "midnight": {
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key appears; the deep-navy slide arranges dark-slate component boxes inside three light-dashed layer rectangles with periwinkle outlines on the highlighted path and a symbol key below."
+      }
+    },
+    "neutral": {
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key is shown; the clean white slide groups cool-gray component boxes inside three dashed layer rows with blue borders on `Mobile app`, `Orders API`, and `Ledger` and a three-symbol key."
+      }
+    },
+    "technical": {
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key is present; the pale cool-gray slide renders three dashed layer frames containing icy-gray nodes with deep-navy borders along the highlighted order path and a symbol key below."
+      }
+    }
+  }
+}

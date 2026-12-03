@@ -1,0 +1,72 @@
+{
+  "block": "pyramid",
+  "definition": "sha256:6abbba1867fc8fc7014606ea8f3a8d4c057fa447e31272c3dcc7300488311127",
+  "checklist": "sha256:cb23b201a22246ab9fe61f1653559326157d352bcb1a970b9d7dbf25778b593e",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:7e4566088bfd5019a17cbe413ed392880f4cc5776bdbc5ba2b0a84f304e23aad",
+    "consulting": "sha256:134f3e5b8a582b195e9de5a0e429a08efce4b0443a66b594fe37e753cf5e57a2",
+    "midnight": "sha256:4129581be8ee6038b40da08ea16a88d490c244144ea05d69483dc8080f7bb858",
+    "technical": "sha256:acd099f2bfcf5d86d56aebc8b19cb158dd50954a88b2eab5e9c7577498e73275",
+    "editorial": "sha256:25958eaf740312d1ef179b98cd4fa77d72d2672a0658a51baceb886345beff0f",
+    "neutral": "sha256:3ec81ec09c65ba94526917e1f42f7fecea043b953a0374f4879310f1c6053747"
+  },
+  "answers": {
+    "clinical": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Tier labels 'Private/Premier/Affluent/Everyday clients' use the same word 'clients' as the side notes ('2,100 clients', '1.4M clients'), and the arrow caption also says 'per client'."
+      }
+    },
+    "consulting": {
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "No time axis: the only axis is a vertical arrow for assets per client beside four bright-blue tiers; nothing is dated or sequenced in time."
+      }
+    },
+    "editorial": {
+      "axis-same-scale": {
+        "answer": "n/a",
+        "evidence": "No comparable panels: one rust pyramid of four client tiers, with a single unscaled arrow captioned 'Assets per client rise to the top' and text values such as '$1M or more invested · 2,100 clients'."
+      }
+    },
+    "midnight": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Dark text inside the light-blue bands ('Affluent clients', 'Premier clients') matches the grey notes on the right that count 'clients' and say 'invested', with no jargon swap."
+      },
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "No linear numeric scale on the dark slide: the grey arrow at left only has the caption, and the light-blue tiers are described by range text such as '$25k to $100k invested'."
+      },
+      "axis-same-scale": {
+        "answer": "n/a",
+        "evidence": "No comparable panels: a single light blue pyramid on navy, with a bare up-arrow on the left that has no ticks or bounds, and grey value notes on the right."
+      }
+    },
+    "neutral": {
+      "axis-same-scale": {
+        "answer": "n/a",
+        "evidence": "No comparable panels: one medium blue four-layer pyramid from 'Everyday clients' up to 'Private clients', with the only axis being a tickless direction arrow."
+      }
+    },
+    "technical": {
+      "axis-horizontal": {
+        "answer": "n/a",
+        "evidence": "No tick labels: the left vertical arrow carries only the caption 'Assets per client rise to the top'; tier values ($1M or more invested, etc.) sit as notes to the right of the pyramid."
+      },
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "No linear numeric scale: the arrow is unscaled and the four tiers carry banded ranges (Under $25k, $25k to $100k, $100k to $1M, $1M or more) as text, not ticks."
+      },
+      "axis-same-scale": {
+        "answer": "n/a",
+        "evidence": "No comparable panels: a single navy pyramid with one set of right-side figures, from 'Under $25k invested · 1.4M clients' up to '$1M or more invested · 2,100 clients', and no second chart to compare."
+      }
+    }
+  }
+}

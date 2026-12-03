@@ -41,10 +41,6 @@
         "answer": "yes",
         "evidence": "In progress sits directly beneath Build and its numbered mark."
       },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No prose gives a second name for any step."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The line connects steps without bars."
@@ -86,10 +82,6 @@
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "The words under each circle align to that stage."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "There is no separate narration restating the step labels."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -133,10 +125,6 @@
         "answer": "yes",
         "evidence": "Not started aligns directly under Roll out."
       },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "There is no separate exhibit text rephrasing any named stage."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are connecting lines without bars."
@@ -179,14 +167,6 @@
         "answer": "yes",
         "evidence": "Build and In progress sit underneath the blue 3."
       },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No separate text restates an individual stage name."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bar appears."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White names and light slate statuses contrast with navy, and the dark 3 contrasts on bright blue."
@@ -224,10 +204,6 @@
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Status labels stack directly below the associated step names."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "The caption states position without repeating any stage name."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -270,14 +246,6 @@
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Each stage's status aligns beneath the name and circle."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No prose uses alternate names for the tracker steps."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars appear."
       },
       "label-contrast": {
         "answer": "yes",
@@ -452,6 +420,153 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:c9c587e6f112d32cc943e7d9b6711501accbe9ae80cd326848aaa14daa6b0bac",
+      "checklist": "sha256:c7872cf286206647702dbafb76c9272614747cd9be8d3241df937ad1da01646a",
+      "images": {
+        "clinical": "sha256:ece2b62b562532e91476973e9f1ac76a847aba20c9d94662aa01032b09876d4e",
+        "consulting": "sha256:610f2c52ba507026aa0b02f11df6139f76a3afaa893554504cac1ac37aed714d",
+        "editorial": "sha256:6f9ea7c7072f287cd9e993bc6ba6e9b7405cfc0d7dc2122890985c4b8cadceb3",
+        "midnight": "sha256:4ca1dfd101bed6a514ddde5f4484010bda852d0523fbccef8e574bc510d197a4",
+        "neutral": "sha256:b9766005da548d65e64ef84bf5f449be9b64516760120370f8ce41d60a6aa716",
+        "technical": "sha256:27383b97240b7e182c815059e1e0a548f9284ff620ff03ad040a5d308944cce4"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No prose gives a second name for any step."
+          }
+        },
+        "consulting": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "There is no separate narration restating the step labels."
+          }
+        },
+        "editorial": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "There is no separate exhibit text rephrasing any named stage."
+          }
+        },
+        "midnight": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No separate text restates an individual stage name."
+          }
+        },
+        "neutral": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "The caption states position without repeating any stage name."
+          }
+        },
+        "technical": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No prose uses alternate names for the tracker steps."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:c9c587e6f112d32cc943e7d9b6711501accbe9ae80cd326848aaa14daa6b0bac",
+      "checklist": "sha256:c7872cf286206647702dbafb76c9272614747cd9be8d3241df937ad1da01646a",
+      "images": {
+        "clinical": "sha256:ece2b62b562532e91476973e9f1ac76a847aba20c9d94662aa01032b09876d4e",
+        "consulting": "sha256:610f2c52ba507026aa0b02f11df6139f76a3afaa893554504cac1ac37aed714d",
+        "editorial": "sha256:6f9ea7c7072f287cd9e993bc6ba6e9b7405cfc0d7dc2122890985c4b8cadceb3",
+        "midnight": "sha256:4ca1dfd101bed6a514ddde5f4484010bda852d0523fbccef8e574bc510d197a4",
+        "neutral": "sha256:b9766005da548d65e64ef84bf5f449be9b64516760120370f8ce41d60a6aa716",
+        "technical": "sha256:27383b97240b7e182c815059e1e0a548f9284ff620ff03ad040a5d308944cce4"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bar appears."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:c9c587e6f112d32cc943e7d9b6711501accbe9ae80cd326848aaa14daa6b0bac",
+      "checklist": "sha256:c7872cf286206647702dbafb76c9272614747cd9be8d3241df937ad1da01646a",
+      "images": {
+        "clinical": "sha256:ece2b62b562532e91476973e9f1ac76a847aba20c9d94662aa01032b09876d4e",
+        "consulting": "sha256:610f2c52ba507026aa0b02f11df6139f76a3afaa893554504cac1ac37aed714d",
+        "editorial": "sha256:6f9ea7c7072f287cd9e993bc6ba6e9b7405cfc0d7dc2122890985c4b8cadceb3",
+        "midnight": "sha256:4ca1dfd101bed6a514ddde5f4484010bda852d0523fbccef8e574bc510d197a4",
+        "neutral": "sha256:b9766005da548d65e64ef84bf5f449be9b64516760120370f8ce41d60a6aa716",
+        "technical": "sha256:27383b97240b7e182c815059e1e0a548f9284ff620ff03ad040a5d308944cce4"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars appear."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
     }
   ]
 }

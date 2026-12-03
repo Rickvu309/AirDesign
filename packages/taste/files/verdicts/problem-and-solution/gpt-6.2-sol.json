@@ -41,10 +41,6 @@
         "answer": "yes",
         "evidence": "The role labels use plain words, and peak hours and three systems carry through to the corresponding remedies."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The connecting lines are arrows between cards and there are no bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy card text is clear on the pale blue-grey fills."
@@ -82,10 +78,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The middle row refers to a bill on both sides, using the same everyday word."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal data bars appear between or inside the cards."
       },
       "label-contrast": {
         "answer": "yes",
@@ -125,10 +117,6 @@
         "answer": "yes",
         "evidence": "The bottom pair uses case and three systems in both the issue and its remedy."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The connectors are arrows between cards, with no horizontal bar series."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black body copy has strong contrast on the light tan card surfaces."
@@ -166,10 +154,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The wait and call-back rows use the same phrase peak hours."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The slide contains arrows and text cards without horizontal data bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -209,10 +193,6 @@
         "answer": "yes",
         "evidence": "The bill wording and the case wording carry from each issue to the matched fix."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars appear in the paired-card illustration."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark type has strong contrast on the pale grey cards."
@@ -250,10 +230,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The two lower cards both use case and three systems to describe the workflow."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The horizontal marks are three arrows, with no bar categories."
       },
       "label-contrast": {
         "answer": "yes",
@@ -596,6 +572,95 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:316423a675bfcf0c06707ad9ce3e3df2ba5b959c3a1d92f7e6ca23f160dc2ea4",
+      "checklist": "sha256:aa9279062669ed5f9dfb066f4bd610a283cd23377347a8d0ce536791b767bc62",
+      "images": {
+        "clinical": "sha256:bf135d63e504840af4f704a267cd1ba11a35de6cbd6b5b6447d67774cff46103",
+        "consulting": "sha256:d3ced59942ed657d056c42d6664e2e6753e207215e2e84074c5dc5c258f92555",
+        "editorial": "sha256:1e6ea61a2dcf9057c9a98e9754084c337651d87807a95b862d3e56a445c9c618",
+        "midnight": "sha256:528010af7fe3573b8729b0d9455468908322be15d9b7d79118173ffb1dce87c1",
+        "neutral": "sha256:59af72922862439aa30d6853c92a8a055b270dc7bd8991acf629c081c138a13f",
+        "technical": "sha256:8ac93708fe9ca023edc76e29b709d88f18eed7d43ff98d951028b8c001d08db3"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The connecting lines are arrows between cards and there are no bars."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal data bars appear between or inside the cards."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The connectors are arrows between cards, with no horizontal bar series."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The slide contains arrows and text cards without horizontal data bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars appear in the paired-card illustration."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The horizontal marks are three arrows, with no bar categories."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

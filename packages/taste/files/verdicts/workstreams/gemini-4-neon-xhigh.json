@@ -1,0 +1,56 @@
+{
+  "block": "workstreams",
+  "definition": "sha256:5272bb03a66090796d7ef4ecd82c5a8e60e6d9b2879b24ad3b4942060f4544f9",
+  "checklist": "sha256:3962bc02306e3334eb59b6f885513644de96e1603a84c49f449d3c149a1e299c",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:59cee01c78be50530c2223116135906aab599757a369938a14c51a13ff7a4d55",
+    "consulting": "sha256:786d2cc805f4479496f1695cad93323e141b35540a5ae024e79b6eaccbacd987",
+    "editorial": "sha256:39c98d3b3d142fee2f401b4da7f0a4f10fe5c8a993b3d3e3df278c06369c84ab",
+    "midnight": "sha256:e3419aa4e567756090c3d73e96172fad3242649b38f6cc48cb1531f31df6b274",
+    "neutral": "sha256:4b4b6a76f44d5c4e7e7ba888bb8276f7ab67dee49de0dcc475d3c6199fa016c0",
+    "technical": "sha256:742ee6d9968324d598e3315f09ac7f55a10c03a03fcf1c77ef3b517f6d52c572"
+  },
+  "answers": {
+    "clinical": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The black diamond milestone under Store team at the Q2/Q3 boundary reads 'Order app ready', reusing the exact plain term from Tech team's Q1 2027-Q2 sky-blue bar 'Build order app', while the preceding Store team bars keep 'crews' consistent across 'Hire crews' and 'Train crews'."
+      }
+    },
+    "consulting": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "All four bold lane labels ('Store team', 'Logistics team', 'Tech team', 'Finance team') align with plain operational phrasing inside the periwinkle bars—'Store team' owns 'Run pilot stores', 'Finance team' reuses 'pilot' in 'Track pilot costs' across Q2-Q4, and the dark navy diamond marker uses 'Order app ready' to match 'Build order app'."
+      }
+    },
+    "editorial": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "On the cream canvas with warm clay-tan bars, related deliverables repeat identical plain-English nouns instead of shorthand: Logistics links 'Lease vans' (Q1 2027) and 'Plan routes' (Q2) to 'Run van fleet' (Q3-Q4), Finance pairs 'Set budget' with 'Track pilot costs' matching 'Run pilot stores', and the Q2/Q3 milestone reads 'Order app ready' matching 'Build order app'."
+      }
+    },
+    "midnight": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Across the dark navy surface, the crisp white diamond marker labeled 'Order app ready' directly echoes the white-on-slate bar 'Build order app' in Tech team (above 'Set up help desk'), and recurring subjects keep uniform plain wording—'crews' in 'Hire crews'/'Train crews', 'van' in 'Lease vans'/'Run van fleet', and 'pilot' in 'Run pilot stores'/'Track pilot costs'."
+      }
+    },
+    "neutral": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Every label tier on the white grid—four left-column team headers, 'Q1 2027' through 'Q4' column headings, ten pastel-blue task bars, and the black diamond milestone—stays in consistent plain language with no acronyms or internal codes, matching 'Order app ready' to 'Build order app', 'Track pilot costs' to 'Run pilot stores', and 'Train crews' to 'Hire crews'."
+      }
+    },
+    "technical": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Despite the technical palette of pale slate lanes and muted steel-blue bars on an off-white ground, no engineering jargon or codes appear: Tech team pairs plain bars 'Build order app' and 'Set up help desk', the Q2/Q3 diamond repeats 'order app' verbatim as 'Order app ready', Finance matches 'pilot' via 'Track pilot costs' and 'Run pilot stores', and Logistics keeps 'van' across 'Lease vans' and 'Run van fleet'."
+      }
+    }
+  }
+}

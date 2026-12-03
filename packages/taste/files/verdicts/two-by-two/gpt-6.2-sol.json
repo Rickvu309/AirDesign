@@ -6,24 +6,24 @@
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:9ee6c4221fc6db8d9882fc8104d5d001f9bf8a9da931ccde59f358341c81bc00",
+    "consulting": "sha256:c05c21ec0b1674e07d75517348428a522e3aa064a04e72cd03323a0345f349e1",
+    "editorial": "sha256:0ed5fc2429da03ebe109142e8832e5d7f2de77607189439656a80e2c571c5909",
+    "midnight": "sha256:08d2e771b071a468a4ff21625a49f09134bd8263629473d178122d25979ea5da",
+    "neutral": "sha256:8cb98d6ca642aad1908a1e17d74b187a22f18e5de3877f054153bd69aa054811",
+    "technical": "sha256:7d6d31a094796b7570243db5e2627b1db5ed135b2a89d0303a1923c440a21a37"
+  },
   "answers": {
     "clinical": {
       "two-by-two-two-criteria": {
         "answer": "yes",
         "evidence": "Markets are sorted by Market growth on the vertical axis and Our share today on the horizontal axis."
       },
-      "two-by-two-split-extra-criteria": {
-        "answer": "n/a",
-        "evidence": "Only growth and share are shown. The blue outline highlights the Invest outcome without encoding an additional criterion."
-      },
       "two-by-two-action-corner": {
         "answer": "yes",
         "evidence": "The blue-outlined top-right Invest quadrant contains the Nordics and Benelux, the markets named for investment in the headline."
-      },
-      "two-by-two-same-orientation": {
-        "answer": "n/a",
-        "evidence": "The slide shows one standalone matrix, with no second matrix for an orientation comparison."
       },
       "two-by-two-axis-direction": {
         "answer": "yes",
@@ -32,10 +32,6 @@
       "two-by-two-equal-cells": {
         "answer": "yes",
         "evidence": "The four cool-gray rectangles have matching widths and heights, with the blue border inside the same footprint."
-      },
-      "two-by-two-empty-quadrant": {
-        "answer": "n/a",
-        "evidence": "Partner has Poland, Invest has Nordics and Benelux, Exit has Baltics, and Harvest has Germany."
       },
       "label-identifies-target": {
         "answer": "yes",
@@ -57,33 +53,45 @@
         "answer": "yes",
         "evidence": "The large near-black investment headline sits on an almost white background."
       },
-      "axis-same-scale": {
-        "answer": "n/a",
-        "evidence": "There is one matrix with two different criteria and no comparable axis panels."
-      },
       "axis-round-ticks": {
         "answer": "n/a",
         "evidence": "The axis arrows have no numerical scale or ticks."
-      },
-      "axis-time-direction": {
-        "answer": "n/a",
-        "evidence": "Our share today describes share at one point in time. Neither axis encodes a time sequence."
-      },
-      "axis-horizontal": {
-        "answer": "n/a",
-        "evidence": "Market growth and Our share today are axis names, and neither axis has tick labels."
       },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "Both axis names are dark blue-gray on the nearly white slide background."
       },
-      "cell-spacers": {
-        "answer": "n/a",
-        "evidence": "The pale gaps separate four matrix quadrants. No table is displayed."
-      },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "The dark action headings and slate market names stand out on the pale cool-gray cell fills."
+      },
+      "two-by-two-split-extra-criteria": {
+        "answer": "yes",
+        "evidence": "Market growth and Our share today are the only two axes around the pale gray grid, and the cobalt outline highlights the headline's Invest choice."
+      },
+      "two-by-two-same-orientation": {
+        "answer": "yes",
+        "evidence": "The single grid places the blue-outlined Invest quadrant at the top right, where the upward Market growth and rightward Our share today directions meet."
+      },
+      "two-by-two-empty-quadrant": {
+        "answer": "yes",
+        "evidence": "All four pale panels are drawn, with Poland in Partner, Nordics and Benelux in Invest, Baltics in Exit and Germany in Harvest."
+      },
+      "axis-same-scale": {
+        "answer": "yes",
+        "evidence": "The four light gray quadrants share one L-shaped axis frame, with a single Market growth arrow and one share arrow along the bottom."
+      },
+      "axis-time-direction": {
+        "answer": "no",
+        "evidence": "The right-pointing arrow is Our share today and the upward arrow is Market growth. The slide has no time axis."
+      },
+      "axis-horizontal": {
+        "answer": "no",
+        "evidence": "Market growth and Our share today are set horizontally at the two arrow ends, but the pale gray matrix has no tick labels."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "One slim white vertical gap and one slim horizontal gap divide four pale gray cells, with the blue border confined to Invest."
       }
     },
     "consulting": {
@@ -91,17 +99,9 @@
         "answer": "yes",
         "evidence": "The only placement criteria shown are Market growth up the left side and Our share today along the bottom."
       },
-      "two-by-two-split-extra-criteria": {
-        "answer": "n/a",
-        "evidence": "The matrix shows two criteria. The bright blue outline singles out the Invest cell already defined by its position."
-      },
       "two-by-two-action-corner": {
         "answer": "yes",
         "evidence": "Nordics and Benelux appear under Invest in the upper-right blue frame, matching the recommended action in the headline."
-      },
-      "two-by-two-same-orientation": {
-        "answer": "n/a",
-        "evidence": "This slide has a single 2-by-2 exhibit, so there is no second matrix on which to compare direction."
       },
       "two-by-two-axis-direction": {
         "answer": "yes",
@@ -110,10 +110,6 @@
       "two-by-two-equal-cells": {
         "answer": "yes",
         "evidence": "The gray quadrants line up in two equally wide columns and two equally tall rows."
-      },
-      "two-by-two-empty-quadrant": {
-        "answer": "n/a",
-        "evidence": "All four quadrants contain market names, including Baltics in the lower-left Exit cell."
       },
       "label-identifies-target": {
         "answer": "yes",
@@ -139,29 +135,37 @@
         "answer": "n/a",
         "evidence": "The single matrix has separate growth and share criteria, with no comparable same-unit panels."
       },
-      "axis-round-ticks": {
-        "answer": "n/a",
-        "evidence": "The gray axes end in arrowheads and display no numerical ticks."
-      },
-      "axis-time-direction": {
-        "answer": "n/a",
-        "evidence": "The horizontal criterion is current share. Neither axis shows successive dates."
-      },
-      "axis-horizontal": {
-        "answer": "n/a",
-        "evidence": "The arrows have criterion names but no labelled ticks."
-      },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "The gray text at both arrow tips contrasts strongly with the near-white canvas."
       },
-      "cell-spacers": {
-        "answer": "n/a",
-        "evidence": "White gutters divide the four equal rectangles of a matrix. There is no table."
-      },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Dark serif action text and darker gray market labels contrast against the light gray rectangles."
+      },
+      "two-by-two-split-extra-criteria": {
+        "answer": "yes",
+        "evidence": "The equal gray quadrants sit between the two named arrows, and the vivid blue outline picks out the serif Invest heading without adding any metric."
+      },
+      "two-by-two-same-orientation": {
+        "answer": "yes",
+        "evidence": "The sole matrix puts Nordics and Benelux in the top-right Invest cell, with the gray arrowheads facing up and right."
+      },
+      "two-by-two-empty-quadrant": {
+        "answer": "yes",
+        "evidence": "Each of the four gray cells has a serif action heading and at least one market beneath it, including Baltics under Exit."
+      },
+      "axis-time-direction": {
+        "answer": "no",
+        "evidence": "The gray horizontal arrow below the serif Harvest quadrant measures current share. Neither arrow tracks changes over time."
+      },
+      "axis-horizontal": {
+        "answer": "no",
+        "evidence": "The only text outside the gray grid under the title names the axes. The arrows carry no ticks or tick labels."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Narrow white gutters separate the equally sized blocks headed Partner, Invest, Exit and Harvest, with no blank blocks between them."
       }
     },
     "editorial": {
@@ -169,17 +173,9 @@
         "answer": "yes",
         "evidence": "The axes name Market growth and Our share today, which together determine the market quadrants."
       },
-      "two-by-two-split-extra-criteria": {
-        "answer": "n/a",
-        "evidence": "Growth and share are the only criteria shown. The rust-colored border highlights the selected quadrant."
-      },
       "two-by-two-action-corner": {
         "answer": "yes",
         "evidence": "The rust-outlined Invest box sits at top right and contains both regions named in the headline."
-      },
-      "two-by-two-same-orientation": {
-        "answer": "n/a",
-        "evidence": "Only one growth-and-share matrix appears on the slide."
       },
       "two-by-two-axis-direction": {
         "answer": "yes",
@@ -188,10 +184,6 @@
       "two-by-two-equal-cells": {
         "answer": "yes",
         "evidence": "The four beige rectangles share a common width and height, including the outlined Invest cell."
-      },
-      "two-by-two-empty-quadrant": {
-        "answer": "n/a",
-        "evidence": "The four quadrants all contain entries. Germany fills Harvest at lower right and Baltics fills Exit at lower left."
       },
       "label-identifies-target": {
         "answer": "yes",
@@ -213,33 +205,45 @@
         "answer": "yes",
         "evidence": "The headline is large and nearly black on the warm off-white slide."
       },
-      "axis-same-scale": {
-        "answer": "n/a",
-        "evidence": "One matrix has two distinct axes. There are no comparable panels with the same unit."
-      },
       "axis-round-ticks": {
         "answer": "n/a",
         "evidence": "The two directional arrows show no labelled numeric increments."
-      },
-      "axis-time-direction": {
-        "answer": "n/a",
-        "evidence": "Today qualifies market share as current, and the exhibit has no time axis."
-      },
-      "axis-horizontal": {
-        "answer": "n/a",
-        "evidence": "The axes are named at the ends and have no tick labels."
       },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "The two brown-gray axis names appear directly on the lighter cream slide background."
       },
-      "cell-spacers": {
-        "answer": "n/a",
-        "evidence": "The cream gutters frame quadrants of a prioritisation matrix. No table is displayed."
-      },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "The action headings and smaller market text are both visibly dark against the pale beige cell fill."
+      },
+      "two-by-two-split-extra-criteria": {
+        "answer": "yes",
+        "evidence": "The matrix names Market growth and Our share today as its two dimensions, with a rust outline around the same Invest box named in the headline."
+      },
+      "two-by-two-same-orientation": {
+        "answer": "yes",
+        "evidence": "The only matrix on the cream slide puts rust-framed Invest in the upper right, with the brown growth arrow pointing up and the share arrow pointing right."
+      },
+      "two-by-two-empty-quadrant": {
+        "answer": "yes",
+        "evidence": "Every beige quadrant holds market text. The top right lists Nordics and Benelux and the other three list one market each."
+      },
+      "axis-same-scale": {
+        "answer": "yes",
+        "evidence": "The beige cells share the same brown axis frame along their left and bottom edges, with no independent axes drawn inside them."
+      },
+      "axis-time-direction": {
+        "answer": "no",
+        "evidence": "The bottom brown arrow is labeled Our share today and the left arrow names market growth. The cream matrix shows no progression through time."
+      },
+      "axis-horizontal": {
+        "answer": "no",
+        "evidence": "The two horizontal brown captions label whole axes around the beige grid. There are no tick labels along either arrow."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "A fine cream cross separates four beige rectangles, with the rust outline following the perimeter of the upper-right rectangle."
       }
     },
     "midnight": {
@@ -247,17 +251,9 @@
         "answer": "yes",
         "evidence": "The market groups are positioned by Market growth vertically and Our share today horizontally."
       },
-      "two-by-two-split-extra-criteria": {
-        "answer": "n/a",
-        "evidence": "No third criterion is shown. The light-blue outline emphasises the Invest outcome of the two axes."
-      },
       "two-by-two-action-corner": {
         "answer": "yes",
         "evidence": "The light-blue top-right frame encloses Invest, Nordics and Benelux, which match the action named in the headline."
-      },
-      "two-by-two-same-orientation": {
-        "answer": "n/a",
-        "evidence": "The dark slide has only one matrix, with no second exhibit for an orientation comparison."
       },
       "two-by-two-axis-direction": {
         "answer": "yes",
@@ -266,10 +262,6 @@
       "two-by-two-equal-cells": {
         "answer": "yes",
         "evidence": "The four navy boxes align to equal rows and columns, and the outline fits the upper-right box."
-      },
-      "two-by-two-empty-quadrant": {
-        "answer": "n/a",
-        "evidence": "Each action box has a place name, with two place names in Invest."
       },
       "label-identifies-target": {
         "answer": "yes",
@@ -291,33 +283,45 @@
         "answer": "yes",
         "evidence": "The large almost-white headline is on the very dark navy slide canvas."
       },
-      "axis-same-scale": {
-        "answer": "n/a",
-        "evidence": "There is only one exhibit, and its two directional axes represent different criteria."
-      },
       "axis-round-ticks": {
         "answer": "n/a",
         "evidence": "The pale axis arrows have no numeric ticks or labelled increments."
-      },
-      "axis-time-direction": {
-        "answer": "n/a",
-        "evidence": "The axes represent growth and current share. No axis shows a progression in time."
-      },
-      "axis-horizontal": {
-        "answer": "n/a",
-        "evidence": "The matrix shows names at the arrows without tick labels."
       },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "The lighter blue-gray names Market growth and Our share today sit against the nearly black navy canvas."
       },
-      "cell-spacers": {
-        "answer": "n/a",
-        "evidence": "Dark gutters break up the four quadrant boxes. There are no table rows or columns."
-      },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "The pale market entries and near-white headers have strong contrast on the dark blue cell backgrounds."
+      },
+      "two-by-two-split-extra-criteria": {
+        "answer": "yes",
+        "evidence": "Position on the growth and current-share axes sorts the markets, and the single light-blue border accents Invest while all four slate cells have the same size and fill."
+      },
+      "two-by-two-same-orientation": {
+        "answer": "yes",
+        "evidence": "The one slate matrix places the highlighted Invest cell in the upper right. Its light gray arrowheads point upward for growth and rightward for share."
+      },
+      "two-by-two-empty-quadrant": {
+        "answer": "yes",
+        "evidence": "Each dark slate quadrant pairs a white action heading with muted market text, including Germany in the lower-right Harvest box."
+      },
+      "axis-same-scale": {
+        "answer": "yes",
+        "evidence": "A shared light gray pair of arrows surrounds the slate grid, and the highlighted quadrant is drawn against that same frame."
+      },
+      "axis-time-direction": {
+        "answer": "no",
+        "evidence": "Under the dark Harvest box, the light gray rightward arrow is Our share today. Neither axis shows dates or elapsed time."
+      },
+      "axis-horizontal": {
+        "answer": "no",
+        "evidence": "The dark slide has horizontal slate axis captions, but no labeled ticks along the light gray shafts."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "A dark cross-shaped gutter divides the four slate panels, and the light-blue frame traces just the upper-right panel."
       }
     },
     "neutral": {
@@ -325,17 +329,9 @@
         "answer": "yes",
         "evidence": "The single grid sorts markets by Market growth and Our share today, one per arrow."
       },
-      "two-by-two-split-extra-criteria": {
-        "answer": "n/a",
-        "evidence": "No additional criterion is displayed. The blue border draws attention to the Invest quadrant derived from growth and share."
-      },
       "two-by-two-action-corner": {
         "answer": "yes",
         "evidence": "The top-right box holds Invest with Nordics and Benelux, the action and markets recommended in the headline."
-      },
-      "two-by-two-same-orientation": {
-        "answer": "n/a",
-        "evidence": "Only one matrix is visible, so there is no other matrix orientation to compare."
       },
       "two-by-two-axis-direction": {
         "answer": "yes",
@@ -344,10 +340,6 @@
       "two-by-two-equal-cells": {
         "answer": "yes",
         "evidence": "Two equal-width columns and two equal-height rows define the four light gray quadrants."
-      },
-      "two-by-two-empty-quadrant": {
-        "answer": "n/a",
-        "evidence": "Each box has at least one market beneath its action label, including Poland in Partner."
       },
       "label-identifies-target": {
         "answer": "yes",
@@ -373,29 +365,37 @@
         "answer": "n/a",
         "evidence": "One matrix shows two distinct criteria and there are no comparable same-unit panels."
       },
-      "axis-round-ticks": {
-        "answer": "n/a",
-        "evidence": "The arrows are ungraduated, with no labelled numerical increments."
-      },
-      "axis-time-direction": {
-        "answer": "n/a",
-        "evidence": "Our share today is a current-share criterion. The matrix does not encode a series in time."
-      },
-      "axis-horizontal": {
-        "answer": "n/a",
-        "evidence": "There are axis names at the arrowheads but no tick labels."
-      },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "Both gray axis labels sit in high contrast on the near-white slide field."
       },
-      "cell-spacers": {
-        "answer": "n/a",
-        "evidence": "White gaps separate the matrix quadrants. The slide has no table."
-      },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "The bold action names and smaller gray place names stand out against the light gray cell fills."
+      },
+      "two-by-two-split-extra-criteria": {
+        "answer": "yes",
+        "evidence": "Upward Market growth and rightward Our share today determine the positions. The royal-blue Invest border echoes the headline's recommendation."
+      },
+      "two-by-two-same-orientation": {
+        "answer": "yes",
+        "evidence": "In the only grid, the thick black Invest heading sits in the blue-outlined upper-right cell, aligned with the growth-up and share-right orientation."
+      },
+      "two-by-two-empty-quadrant": {
+        "answer": "yes",
+        "evidence": "All four light gray rectangles contain market names, including Poland in the upper-left cell and Baltics directly below."
+      },
+      "axis-time-direction": {
+        "answer": "no",
+        "evidence": "The horizontal shaft under the light gray cells points along a current-share criterion, and no axis represents time."
+      },
+      "axis-horizontal": {
+        "answer": "no",
+        "evidence": "The upright text above the left arrow and below the right arrow gives axis names only. The gray shafts have no tick labels."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The narrow white row and column gaps create the cross between the four populated light gray quadrants."
       }
     },
     "technical": {
@@ -403,17 +403,9 @@
         "answer": "yes",
         "evidence": "The two axes name Market growth and Our share today, the only sorting criteria visible for the markets."
       },
-      "two-by-two-split-extra-criteria": {
-        "answer": "n/a",
-        "evidence": "Growth and share are the only criteria present. The dark blue border highlights an existing outcome."
-      },
       "two-by-two-action-corner": {
         "answer": "yes",
         "evidence": "Invest occupies the upper-right blue outline, with the headline's Nordics and Benelux listed underneath."
-      },
-      "two-by-two-same-orientation": {
-        "answer": "n/a",
-        "evidence": "The slide contains just one market matrix, so no other axes are available for comparison."
       },
       "two-by-two-axis-direction": {
         "answer": "yes",
@@ -422,10 +414,6 @@
       "two-by-two-equal-cells": {
         "answer": "yes",
         "evidence": "The four pale-blue boxes have matching widths and heights across the two rows and columns."
-      },
-      "two-by-two-empty-quadrant": {
-        "answer": "n/a",
-        "evidence": "Every quadrant has a market entry, including Germany below Harvest in the bottom-right box."
       },
       "label-identifies-target": {
         "answer": "yes",
@@ -447,86 +435,46 @@
         "answer": "yes",
         "evidence": "The large dark navy headline has strong contrast against the very pale blue-gray canvas."
       },
-      "axis-same-scale": {
-        "answer": "n/a",
-        "evidence": "The only panel uses one axis per distinct criterion, with no matching scale across panels to check."
-      },
       "axis-round-ticks": {
         "answer": "n/a",
         "evidence": "Both criterion arrows are ungraduated and have no numeric tick labels."
-      },
-      "axis-time-direction": {
-        "answer": "n/a",
-        "evidence": "Today describes the share criterion. Neither axis runs through dates or periods."
-      },
-      "axis-horizontal": {
-        "answer": "n/a",
-        "evidence": "The horizontal and vertical arrows have names but no tick labels."
       },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "The dark slate criterion names sit on the very light slide background at the arrow tips."
       },
-      "cell-spacers": {
-        "answer": "n/a",
-        "evidence": "Narrow background gutters separate the four quadrants, and no table is shown."
-      },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "The dark headings and blue-gray market names contrast clearly with the pale cell backgrounds."
+      },
+      "two-by-two-split-extra-criteria": {
+        "answer": "yes",
+        "evidence": "The blue-gray grid shows two dimensions through its navy arrows, and recurring cell fills plus a single Invest border carry no third metric."
+      },
+      "two-by-two-same-orientation": {
+        "answer": "yes",
+        "evidence": "The slide contains one matrix with the navy-framed Invest at the top right, in the direction indicated by both navy arrowheads."
+      },
+      "two-by-two-empty-quadrant": {
+        "answer": "yes",
+        "evidence": "All four blue-gray quadrants are visible and populated, from the Partner cell with Poland to the Harvest cell with Germany."
+      },
+      "axis-same-scale": {
+        "answer": "yes",
+        "evidence": "The blue-gray quadrants use a common navy axis pair, with the Our share today arrow extending beneath both Exit and Harvest."
+      },
+      "axis-time-direction": {
+        "answer": "no",
+        "evidence": "The navy x-axis says Our share today and the y-axis says Market growth. The diagram supplies no time axis."
+      },
+      "axis-horizontal": {
+        "answer": "no",
+        "evidence": "The unrotated captions sit at the navy arrowheads, and the axes display no tick labels."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The light blue-gray background shows through a small cross between the four slightly darker cells, with no additional spacer cells."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:9ee6c4221fc6db8d9882fc8104d5d001f9bf8a9da931ccde59f358341c81bc00",
-    "consulting": "sha256:c05c21ec0b1674e07d75517348428a522e3aa064a04e72cd03323a0345f349e1",
-    "editorial": "sha256:0ed5fc2429da03ebe109142e8832e5d7f2de77607189439656a80e2c571c5909",
-    "midnight": "sha256:08d2e771b071a468a4ff21625a49f09134bd8263629473d178122d25979ea5da",
-    "neutral": "sha256:8cb98d6ca642aad1908a1e17d74b187a22f18e5de3877f054153bd69aa054811",
-    "technical": "sha256:7d6d31a094796b7570243db5e2627b1db5ed135b2a89d0303a1923c440a21a37"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:9ee6c4221fc6db8d9882fc8104d5d001f9bf8a9da931ccde59f358341c81bc00",
-      "freshHash": "sha256:9ee6c4221fc6db8d9882fc8104d5d001f9bf8a9da931ccde59f358341c81bc00",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:c05c21ec0b1674e07d75517348428a522e3aa064a04e72cd03323a0345f349e1",
-      "freshHash": "sha256:c05c21ec0b1674e07d75517348428a522e3aa064a04e72cd03323a0345f349e1",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:0ed5fc2429da03ebe109142e8832e5d7f2de77607189439656a80e2c571c5909",
-      "freshHash": "sha256:0ed5fc2429da03ebe109142e8832e5d7f2de77607189439656a80e2c571c5909",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:08d2e771b071a468a4ff21625a49f09134bd8263629473d178122d25979ea5da",
-      "freshHash": "sha256:08d2e771b071a468a4ff21625a49f09134bd8263629473d178122d25979ea5da",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:8cb98d6ca642aad1908a1e17d74b187a22f18e5de3877f054153bd69aa054811",
-      "freshHash": "sha256:8cb98d6ca642aad1908a1e17d74b187a22f18e5de3877f054153bd69aa054811",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:7d6d31a094796b7570243db5e2627b1db5ed135b2a89d0303a1923c440a21a37",
-      "freshHash": "sha256:7d6d31a094796b7570243db5e2627b1db5ed135b2a89d0303a1923c440a21a37",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -980,6 +928,295 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:a83b044d87c484cb1f4841d27f51c689fc3c5d35b02e1124e7051f3b6701d138",
+      "checklist": "sha256:ce475063078737906538079107f2c6d5949855e374f169ff506a264b02cfa497",
+      "images": {
+        "clinical": "sha256:9ee6c4221fc6db8d9882fc8104d5d001f9bf8a9da931ccde59f358341c81bc00",
+        "consulting": "sha256:c05c21ec0b1674e07d75517348428a522e3aa064a04e72cd03323a0345f349e1",
+        "editorial": "sha256:0ed5fc2429da03ebe109142e8832e5d7f2de77607189439656a80e2c571c5909",
+        "midnight": "sha256:08d2e771b071a468a4ff21625a49f09134bd8263629473d178122d25979ea5da",
+        "neutral": "sha256:8cb98d6ca642aad1908a1e17d74b187a22f18e5de3877f054153bd69aa054811",
+        "technical": "sha256:7d6d31a094796b7570243db5e2627b1db5ed135b2a89d0303a1923c440a21a37"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "two-by-two-split-extra-criteria": {
+            "answer": "n/a",
+            "evidence": "Only growth and share are shown. The blue outline highlights the Invest outcome without encoding an additional criterion."
+          },
+          "two-by-two-same-orientation": {
+            "answer": "n/a",
+            "evidence": "The slide shows one standalone matrix, with no second matrix for an orientation comparison."
+          },
+          "two-by-two-empty-quadrant": {
+            "answer": "n/a",
+            "evidence": "Partner has Poland, Invest has Nordics and Benelux, Exit has Baltics, and Harvest has Germany."
+          },
+          "axis-same-scale": {
+            "answer": "n/a",
+            "evidence": "There is one matrix with two different criteria and no comparable axis panels."
+          },
+          "axis-time-direction": {
+            "answer": "n/a",
+            "evidence": "Our share today describes share at one point in time. Neither axis encodes a time sequence."
+          },
+          "axis-horizontal": {
+            "answer": "n/a",
+            "evidence": "Market growth and Our share today are axis names, and neither axis has tick labels."
+          },
+          "cell-spacers": {
+            "answer": "n/a",
+            "evidence": "The pale gaps separate four matrix quadrants. No table is displayed."
+          }
+        },
+        "consulting": {
+          "two-by-two-split-extra-criteria": {
+            "answer": "n/a",
+            "evidence": "The matrix shows two criteria. The bright blue outline singles out the Invest cell already defined by its position."
+          },
+          "two-by-two-same-orientation": {
+            "answer": "n/a",
+            "evidence": "This slide has a single 2-by-2 exhibit, so there is no second matrix on which to compare direction."
+          },
+          "two-by-two-empty-quadrant": {
+            "answer": "n/a",
+            "evidence": "All four quadrants contain market names, including Baltics in the lower-left Exit cell."
+          },
+          "axis-time-direction": {
+            "answer": "n/a",
+            "evidence": "The horizontal criterion is current share. Neither axis shows successive dates."
+          },
+          "axis-horizontal": {
+            "answer": "n/a",
+            "evidence": "The arrows have criterion names but no labelled ticks."
+          },
+          "cell-spacers": {
+            "answer": "n/a",
+            "evidence": "White gutters divide the four equal rectangles of a matrix. There is no table."
+          }
+        },
+        "editorial": {
+          "two-by-two-split-extra-criteria": {
+            "answer": "n/a",
+            "evidence": "Growth and share are the only criteria shown. The rust-colored border highlights the selected quadrant."
+          },
+          "two-by-two-same-orientation": {
+            "answer": "n/a",
+            "evidence": "Only one growth-and-share matrix appears on the slide."
+          },
+          "two-by-two-empty-quadrant": {
+            "answer": "n/a",
+            "evidence": "The four quadrants all contain entries. Germany fills Harvest at lower right and Baltics fills Exit at lower left."
+          },
+          "axis-same-scale": {
+            "answer": "n/a",
+            "evidence": "One matrix has two distinct axes. There are no comparable panels with the same unit."
+          },
+          "axis-time-direction": {
+            "answer": "n/a",
+            "evidence": "Today qualifies market share as current, and the exhibit has no time axis."
+          },
+          "axis-horizontal": {
+            "answer": "n/a",
+            "evidence": "The axes are named at the ends and have no tick labels."
+          },
+          "cell-spacers": {
+            "answer": "n/a",
+            "evidence": "The cream gutters frame quadrants of a prioritisation matrix. No table is displayed."
+          }
+        },
+        "midnight": {
+          "two-by-two-split-extra-criteria": {
+            "answer": "n/a",
+            "evidence": "No third criterion is shown. The light-blue outline emphasises the Invest outcome of the two axes."
+          },
+          "two-by-two-same-orientation": {
+            "answer": "n/a",
+            "evidence": "The dark slide has only one matrix, with no second exhibit for an orientation comparison."
+          },
+          "two-by-two-empty-quadrant": {
+            "answer": "n/a",
+            "evidence": "Each action box has a place name, with two place names in Invest."
+          },
+          "axis-same-scale": {
+            "answer": "n/a",
+            "evidence": "There is only one exhibit, and its two directional axes represent different criteria."
+          },
+          "axis-time-direction": {
+            "answer": "n/a",
+            "evidence": "The axes represent growth and current share. No axis shows a progression in time."
+          },
+          "axis-horizontal": {
+            "answer": "n/a",
+            "evidence": "The matrix shows names at the arrows without tick labels."
+          },
+          "cell-spacers": {
+            "answer": "n/a",
+            "evidence": "Dark gutters break up the four quadrant boxes. There are no table rows or columns."
+          }
+        },
+        "neutral": {
+          "two-by-two-split-extra-criteria": {
+            "answer": "n/a",
+            "evidence": "No additional criterion is displayed. The blue border draws attention to the Invest quadrant derived from growth and share."
+          },
+          "two-by-two-same-orientation": {
+            "answer": "n/a",
+            "evidence": "Only one matrix is visible, so there is no other matrix orientation to compare."
+          },
+          "two-by-two-empty-quadrant": {
+            "answer": "n/a",
+            "evidence": "Each box has at least one market beneath its action label, including Poland in Partner."
+          },
+          "axis-time-direction": {
+            "answer": "n/a",
+            "evidence": "Our share today is a current-share criterion. The matrix does not encode a series in time."
+          },
+          "axis-horizontal": {
+            "answer": "n/a",
+            "evidence": "There are axis names at the arrowheads but no tick labels."
+          },
+          "cell-spacers": {
+            "answer": "n/a",
+            "evidence": "White gaps separate the matrix quadrants. The slide has no table."
+          }
+        },
+        "technical": {
+          "two-by-two-split-extra-criteria": {
+            "answer": "n/a",
+            "evidence": "Growth and share are the only criteria present. The dark blue border highlights an existing outcome."
+          },
+          "two-by-two-same-orientation": {
+            "answer": "n/a",
+            "evidence": "The slide contains just one market matrix, so no other axes are available for comparison."
+          },
+          "two-by-two-empty-quadrant": {
+            "answer": "n/a",
+            "evidence": "Every quadrant has a market entry, including Germany below Harvest in the bottom-right box."
+          },
+          "axis-same-scale": {
+            "answer": "n/a",
+            "evidence": "The only panel uses one axis per distinct criterion, with no matching scale across panels to check."
+          },
+          "axis-time-direction": {
+            "answer": "n/a",
+            "evidence": "Today describes the share criterion. Neither axis runs through dates or periods."
+          },
+          "axis-horizontal": {
+            "answer": "n/a",
+            "evidence": "The horizontal and vertical arrows have names but no tick labels."
+          },
+          "cell-spacers": {
+            "answer": "n/a",
+            "evidence": "Narrow background gutters separate the four quadrants, and no table is shown."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:a83b044d87c484cb1f4841d27f51c689fc3c5d35b02e1124e7051f3b6701d138",
+      "checklist": "sha256:ce475063078737906538079107f2c6d5949855e374f169ff506a264b02cfa497",
+      "images": {
+        "clinical": "sha256:9ee6c4221fc6db8d9882fc8104d5d001f9bf8a9da931ccde59f358341c81bc00",
+        "consulting": "sha256:c05c21ec0b1674e07d75517348428a522e3aa064a04e72cd03323a0345f349e1",
+        "editorial": "sha256:0ed5fc2429da03ebe109142e8832e5d7f2de77607189439656a80e2c571c5909",
+        "midnight": "sha256:08d2e771b071a468a4ff21625a49f09134bd8263629473d178122d25979ea5da",
+        "neutral": "sha256:8cb98d6ca642aad1908a1e17d74b187a22f18e5de3877f054153bd69aa054811",
+        "technical": "sha256:7d6d31a094796b7570243db5e2627b1db5ed135b2a89d0303a1923c440a21a37"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "axis-round-ticks": {
+            "answer": "n/a",
+            "evidence": "The gray axes end in arrowheads and display no numerical ticks."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "axis-round-ticks",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:a83b044d87c484cb1f4841d27f51c689fc3c5d35b02e1124e7051f3b6701d138",
+      "checklist": "sha256:ce475063078737906538079107f2c6d5949855e374f169ff506a264b02cfa497",
+      "images": {
+        "clinical": "sha256:9ee6c4221fc6db8d9882fc8104d5d001f9bf8a9da931ccde59f358341c81bc00",
+        "consulting": "sha256:c05c21ec0b1674e07d75517348428a522e3aa064a04e72cd03323a0345f349e1",
+        "editorial": "sha256:0ed5fc2429da03ebe109142e8832e5d7f2de77607189439656a80e2c571c5909",
+        "midnight": "sha256:08d2e771b071a468a4ff21625a49f09134bd8263629473d178122d25979ea5da",
+        "neutral": "sha256:8cb98d6ca642aad1908a1e17d74b187a22f18e5de3877f054153bd69aa054811",
+        "technical": "sha256:7d6d31a094796b7570243db5e2627b1db5ed135b2a89d0303a1923c440a21a37"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "neutral": {
+          "axis-round-ticks": {
+            "answer": "n/a",
+            "evidence": "The arrows are ungraduated, with no labelled numerical increments."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "neutral",
+          "rule": "axis-round-ticks",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:9ee6c4221fc6db8d9882fc8104d5d001f9bf8a9da931ccde59f358341c81bc00",
+      "freshHash": "sha256:9ee6c4221fc6db8d9882fc8104d5d001f9bf8a9da931ccde59f358341c81bc00",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:c05c21ec0b1674e07d75517348428a522e3aa064a04e72cd03323a0345f349e1",
+      "freshHash": "sha256:c05c21ec0b1674e07d75517348428a522e3aa064a04e72cd03323a0345f349e1",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:0ed5fc2429da03ebe109142e8832e5d7f2de77607189439656a80e2c571c5909",
+      "freshHash": "sha256:0ed5fc2429da03ebe109142e8832e5d7f2de77607189439656a80e2c571c5909",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:08d2e771b071a468a4ff21625a49f09134bd8263629473d178122d25979ea5da",
+      "freshHash": "sha256:08d2e771b071a468a4ff21625a49f09134bd8263629473d178122d25979ea5da",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:8cb98d6ca642aad1908a1e17d74b187a22f18e5de3877f054153bd69aa054811",
+      "freshHash": "sha256:8cb98d6ca642aad1908a1e17d74b187a22f18e5de3877f054153bd69aa054811",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:7d6d31a094796b7570243db5e2627b1db5ed135b2a89d0303a1923c440a21a37",
+      "freshHash": "sha256:7d6d31a094796b7570243db5e2627b1db5ed135b2a89d0303a1923c440a21a37",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

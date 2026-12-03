@@ -1,0 +1,84 @@
+{
+  "block": "variance-chart",
+  "definition": "sha256:40a60b79537ec6709926d649cf2153dfafcb4116c4751d0963af17687e18fc8e",
+  "checklist": "sha256:d7a5f020f620f0bccc168d4b8485b7d34e26d8fa2c902ce288489cd3a4dfc304",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:19c04b2debdacc610a65bab012cb0f2e4ee9f8014abb8c153df450b7893d57b3",
+    "consulting": "sha256:84aeab3670d6af42164b3ce5a6816c55f247ca4afd89615b844baf476a0242b9",
+    "midnight": "sha256:bff076add3fa1d43d431460c20577f1d3b4ecc667b087a67961ef3a7e7bb928b",
+    "technical": "sha256:bd5fdb4d43185b5b0d95445f4b4d3c8b7dffcad4b682bedb1b46ac1c12995635",
+    "editorial": "sha256:c3ebd77c622d0a6e967f26306b4270c7bde39e9d015b3e3cbd46433dd2711478",
+    "neutral": "sha256:98f1bbcd8b2a0f6dd86103954d10c408b0131a59ed5203899af21c05b851a3a6"
+  },
+  "answers": {
+    "clinical": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: state labels run from 'North Carolina' down to 'Ohio', all short enough to show unabridged left of the bars."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: seven horizontal variance bars, four red above the median and three dark green below, each carrying a signed end label."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No label longer than three digits: red bars read +178, +176, +141, +117 and dark-green bars -103, -44, -39; the only long number, 100,000, is in the subtitle unit, not a value label."
+      }
+    },
+    "consulting": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: seven US state names, the widest 'North Carolina', each printed whole in a right-aligned column beside crimson and forest-green bars."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: a horizontal diverging bar chart against a thin grey median line, with values +178, +176, +141, +117, -103, -44, -39 at bar ends."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No four-digit labels: crimson positive deviations top out at +178 (North Carolina) and forest-green negatives reach -103 (Iowa); Kansas -44 and Ohio -39 are two digits."
+      }
+    },
+    "editorial": {
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No long values on the cream slide: raspberry bars +178/+176/+141/+117 and olive-green bars -103/-44/-39 all have three digits or fewer."
+      }
+    },
+    "midnight": {
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: on a dark background, coral bars extend right for North Carolina to California and mint bars extend left for Iowa, Kansas and Ohio, all with value labels."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No label above three digits: coral bars for four states (+117 to +178) and mint bars for Iowa -103, Kansas -44, Ohio -39 on a dark navy slide."
+      }
+    },
+    "neutral": {
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No four-digit label: the largest magnitudes are +178 and -103; the red and teal-green bars end at labels of two or three digits, e.g. Maryland +141, Kansas -44."
+      }
+    },
+    "technical": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the longest of seven state labels is 'North Carolina', shown in full and right-aligned, with short names like 'Iowa' and 'Ohio' below."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: horizontal bars diverge from a central median axis, red positives labelled at their right ends (+178 to +117) and dark green negatives labelled at their left ends (-103, -44, -39)."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No long numbers: on the pale-blue slide, red bars are labelled +178, +176, +141, +117 and dark-teal bars -103, -44, -39, all three digits at most."
+      }
+    }
+  }
+}

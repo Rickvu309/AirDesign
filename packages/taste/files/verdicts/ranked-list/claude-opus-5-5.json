@@ -1,0 +1,84 @@
+{
+  "block": "ranked-list",
+  "definition": "sha256:64e39a6d7bb26011b2ea01a6b32a341a1ceb5becbac8b9921f9ef5235bceb05a",
+  "checklist": "sha256:7005e33b195549f056360f664194fb7442efd38a93914b40f2a95432955114a7",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "consulting": "sha256:8e1f5acf236aa840f2581a44621ffa66f16dc6081f4735246a2353c0afaa2ec6",
+    "midnight": "sha256:cdcbf7d82f73ff13f2e5b06e6aee69a4a25c43d1dd9c661a500442d7d5bcd0c7",
+    "technical": "sha256:7e4019b927fbc862f5a627e05ebf247bbf8c3d599d0c4008f6380e2965e40573",
+    "neutral": "sha256:042efed44232e3b7a7abf7eda241eef8bceb92a998f4bda0b8af28252ace4938",
+    "editorial": "sha256:cd0cdb45f177df66c6f21989cdb901e4ff9cbb843dfc3d554e3c709acec2c0e2",
+    "clinical": "sha256:96f1151282a9684994010eea08ee8726cc6d9b733dd1b2f3e297525cc17fe7d8"
+  },
+  "answers": {
+    "clinical": {
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Values sit outside the bar ends on the right, consistent with all-positive data: 412 after the blue London bar, 121 after Milan, 76 after Stockholm."
+      }
+    },
+    "consulting": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the ten city names run from 'Paris' to 'Copenhagen', all short and shown in full right-aligned before the bars."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All values are positive and each sits just right of its bar end: bold 412 after the bright blue London bar, 196 after Paris, down to 47 after Copenhagen."
+      }
+    },
+    "editorial": {
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Each positive value is placed just past the right end of its bar: 412 beside the rust London bar, 174 beside Berlin's warm grey bar, 63 beside Warsaw."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: the exhibit uses horizontal rust and warm-grey bars with numbered rank circles on the left."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: the smallest value is 47 (Copenhagen) and the largest 412 (London); all labels are positive integers."
+      }
+    },
+    "midnight": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: city labels in white such as 'Amsterdam', 'Stockholm' and 'Copenhagen' are single short words shown untruncated."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Positive values sit outside to the right of each bar: white 412 right of the light blue London bar, 94 right of the dark slate Amsterdam bar, 54 right of Brussels."
+      }
+    },
+    "neutral": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: labels such as 'Madrid', 'Milan' and 'Warsaw' are brief city names, right-aligned against the bar start."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: the ten values are horizontal bars ranked top to bottom, with numbers to the right of bar ends (e.g. 138 after Madrid)."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: every label is a positive sales figure in $M, from 412 for London to 47 for Copenhagen."
+      }
+    },
+    "technical": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: longest label is 'Copenhagen' at rank 10, set in full beside its 47 bar."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: the chart shows absolute FY26 sales bars, one navy (London 412) and nine light grey, with no delta or change marks."
+      }
+    }
+  }
+}

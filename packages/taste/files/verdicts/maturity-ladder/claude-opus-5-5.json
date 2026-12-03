@@ -1,0 +1,32 @@
+{
+  "block": "maturity-ladder",
+  "definition": "sha256:eea910f9f07375eb74152b57291a3832e8679db8b38e195d3513b48e73fa8479",
+  "checklist": "sha256:3a5178756f55e57e5ae71972678ac1d043ee2d05cac3321c6805787d0ddafb20",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:d26df2f167e78f3b790d545cb65512dbda638957c412f82bdb1c25dc29c0e54b",
+    "editorial": "sha256:f01e36503c9bb671fbcb138acebef5b003bcde87bc8df89af6c7dafc13c28018"
+  },
+  "answers": {
+    "clinical": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Stage names match the 'To move up' notes beside them: 'agree one definition per measure' leads to 'Defined' (body 'same definitions'), 'automate the data quality checks' leads to 'Automated'; the 'Current' and 'Target' tags are plain words."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: there are two different tags, each used once, 'Current' on step 2 Repeatable and 'Target' on step 3 Defined, both white text on solid blue."
+      }
+    },
+    "editorial": {
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: the rust 'Current' chip appears only under Repeatable, whose box has a rust outline, and the rust 'Target' chip only under Defined."
+      }
+    }
+  }
+}

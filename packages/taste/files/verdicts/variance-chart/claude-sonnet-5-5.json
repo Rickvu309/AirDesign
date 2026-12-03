@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:19c04b2debdacc610a65bab012cb0f2e4ee9f8014abb8c153df450b7893d57b3",
+    "consulting": "sha256:84aeab3670d6af42164b3ce5a6816c55f247ca4afd89615b844baf476a0242b9",
+    "editorial": "sha256:c3ebd77c622d0a6e967f26306b4270c7bde39e9d015b3e3cbd46433dd2711478",
+    "midnight": "sha256:bff076add3fa1d43d431460c20577f1d3b4ecc667b087a67961ef3a7e7bb928b",
+    "neutral": "sha256:98f1bbcd8b2a0f6dd86103954d10c408b0131a59ed5203899af21c05b851a3a6",
+    "technical": "sha256:bd5fdb4d43185b5b0d95445f4b4d3c8b7dffcad4b682bedb1b46ac1c12995635"
+  },
   "answers": {
     "clinical": {
       "variance-reference-named": {
@@ -49,10 +57,6 @@
         "answer": "yes",
         "evidence": "All labels horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Longest is 'North Carolina', not very long."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "All seven state labels end at the same right edge, x about 393."
@@ -65,17 +69,9 @@
         "answer": "yes",
         "evidence": "Positive values right of bar ends, negative values left of bar ends."
       },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Horizontal bars, no columns."
-      },
       "value-label-variance": {
         "answer": "yes",
         "evidence": "Each value label sits outside its bar in the direction of the change."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
       },
       "value-label-negative-format": {
         "answer": "yes",
@@ -116,6 +112,18 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate source on white."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Longest state label is 'North Carolina'; none are long."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: seven horizontal bars (four red positive, three dark green negative) with +178 labels right of bar ends and -103 labels left of bar ends."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: seven horizontal bars, red for North Carolina through California and dark green for Iowa, Kansas and Ohio, each carrying its own value label."
       }
     },
     "consulting": {
@@ -139,10 +147,6 @@
         "answer": "yes",
         "evidence": "Red for above the median (worse), dark green for below (better)."
       },
-      "variance-percent-pins": {
-        "answer": "n/a",
-        "evidence": "Absolute values, not percentages."
-      },
       "variance-order": {
         "answer": "yes",
         "evidence": "Sorted by gap from +178 to -39."
@@ -159,10 +163,6 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "State labels share a right edge at x about 393."
@@ -175,17 +175,9 @@
         "answer": "yes",
         "evidence": "Positives right of bar ends, negatives left."
       },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
       "value-label-variance": {
         "answer": "yes",
         "evidence": "Labels outside the mark in the direction of change."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
       },
       "value-label-negative-format": {
         "answer": "yes",
@@ -226,6 +218,22 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey source on white, about 5.7:1."
+      },
+      "variance-percent-pins": {
+        "answer": "n/a",
+        "evidence": "Bars show absolute variances (+178, -103 per 100,000) as full bars, not variances as percentages of a reference."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: crimson and deep green bars extend horizontally from a central axis, labels sit beside the bar tips, not above or below columns."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the seven row labels are short state names such as North Carolina, Florida and Iowa, all fitting on one line left of the axis."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: this is a horizontal diverging bar chart with red positive bars right of the zero axis and dark green negative bars to its left."
       }
     },
     "editorial": {
@@ -249,10 +257,6 @@
         "answer": "yes",
         "evidence": "Crimson for above the median (worse), dark olive-green for below (better)."
       },
-      "variance-percent-pins": {
-        "answer": "n/a",
-        "evidence": "Absolute values, not percentages."
-      },
       "variance-order": {
         "answer": "yes",
         "evidence": "Sorted by gap from +178 to -39."
@@ -269,10 +273,6 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "State labels share a right edge at x about 393."
@@ -285,17 +285,9 @@
         "answer": "yes",
         "evidence": "Positives right of bar ends, negatives left."
       },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
       "value-label-variance": {
         "answer": "yes",
         "evidence": "Labels outside in the direction of change."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
       },
       "value-label-negative-format": {
         "answer": "yes",
@@ -336,6 +328,22 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Brown-grey source on cream, about 5:1."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Red and green diverging bars on cream; no line chart."
+      },
+      "variance-percent-pins": {
+        "answer": "n/a",
+        "evidence": "Variances are absolute differences, not percentages of a reference: red and dark green full-width bars labelled +178, +176 and -103, -44 arrests per 100,000 against the median."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: row labels are short state names (North Carolina, Florida, Maryland, California, Iowa, Kansas, Ohio), none truncated."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: the chart is horizontal bars from a central zero axis, with +178 style labels to the right of red bars and -103 style labels to the left of green bars."
       }
     },
     "midnight": {
@@ -359,10 +367,6 @@
         "answer": "yes",
         "evidence": "Coral red for above the median (worse), mint green for below (better)."
       },
-      "variance-percent-pins": {
-        "answer": "n/a",
-        "evidence": "Absolute values, not percentages."
-      },
       "variance-order": {
         "answer": "yes",
         "evidence": "Sorted by gap from +178 to -39."
@@ -379,10 +383,6 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "State labels share a right edge at x about 393."
@@ -395,17 +395,9 @@
         "answer": "yes",
         "evidence": "Positives right of bar ends, negatives left."
       },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
       "value-label-variance": {
         "answer": "yes",
         "evidence": "Labels outside in the direction of change."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
       },
       "value-label-negative-format": {
         "answer": "yes",
@@ -446,6 +438,22 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Light grey-blue source on dark navy, about 8:1."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Coral and mint diverging bars on a dark slide; no line chart."
+      },
+      "variance-percent-pins": {
+        "answer": "n/a",
+        "evidence": "Variances are absolute values in arrests per 100,000, not percentages: coral and mint horizontal bars labelled +178 down to -39 on a dark navy slide, drawn as full bars."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the seven row labels are one or two short words, such as North Carolina and Ohio, shown in full."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: bars run horizontally off a central axis, with positive labels right of coral bars and negative labels left of mint bars."
       }
     },
     "neutral": {
@@ -469,10 +477,6 @@
         "answer": "yes",
         "evidence": "Red for above the median (worse), dark green for below (better)."
       },
-      "variance-percent-pins": {
-        "answer": "n/a",
-        "evidence": "Absolute values, not percentages."
-      },
       "variance-order": {
         "answer": "yes",
         "evidence": "Sorted by gap from +178 to -39."
@@ -489,10 +493,6 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "State labels share a right edge at x about 393."
@@ -505,17 +505,9 @@
         "answer": "yes",
         "evidence": "Positives right of bar ends, negatives left."
       },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
       "value-label-variance": {
         "answer": "yes",
         "evidence": "Labels outside in the direction of change."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
       },
       "value-label-negative-format": {
         "answer": "yes",
@@ -556,6 +548,22 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey source on white, about 5.7:1."
+      },
+      "variance-percent-pins": {
+        "answer": "n/a",
+        "evidence": "Variances are absolute differences, not percentages of the reference: thick red and dark teal horizontal bars labelled +178 to -39 per 100,000 residents, no n.a. entries."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: state names like North Carolina and Kansas are short and fully visible in the left label column."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: the bars are horizontal from a zero line, with +178 style labels at the right ends and -103 style labels at the left ends."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: the slide shows only horizontal variance bars in red and teal with no plotted line or point markers."
       }
     },
     "technical": {
@@ -579,10 +587,6 @@
         "answer": "yes",
         "evidence": "Red for above the median (worse), dark teal-green for below (better)."
       },
-      "variance-percent-pins": {
-        "answer": "n/a",
-        "evidence": "Absolute values, not percentages."
-      },
       "variance-order": {
         "answer": "yes",
         "evidence": "Sorted by gap from +178 to -39."
@@ -599,10 +603,6 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "State labels share a right edge at x about 393."
@@ -615,17 +615,9 @@
         "answer": "yes",
         "evidence": "Positives right of bar ends, negatives left."
       },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
       "value-label-variance": {
         "answer": "yes",
         "evidence": "Labels outside in the direction of change."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
       },
       "value-label-negative-format": {
         "answer": "yes",
@@ -666,59 +658,23 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate source on near-white, about 7:1."
+      },
+      "variance-percent-pins": {
+        "answer": "n/a",
+        "evidence": "Absolute variances (+178, +176, -103...) drawn as full bars; none are percent-of-reference pins."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: only horizontal red and dark teal variance bars with value labels at their ends; no line or point series is drawn."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No outside labels on vertical columns: the bars are horizontal, with +178 to +117 labels right of the red bars and -103 to -39 labels left of the green bars."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the state labels run from 'Ohio' to 'North Carolina', all on one line and right-aligned at x 394 beside red and green bars."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:19c04b2debdacc610a65bab012cb0f2e4ee9f8014abb8c153df450b7893d57b3",
-    "consulting": "sha256:84aeab3670d6af42164b3ce5a6816c55f247ca4afd89615b844baf476a0242b9",
-    "editorial": "sha256:c3ebd77c622d0a6e967f26306b4270c7bde39e9d015b3e3cbd46433dd2711478",
-    "midnight": "sha256:bff076add3fa1d43d431460c20577f1d3b4ecc667b087a67961ef3a7e7bb928b",
-    "neutral": "sha256:98f1bbcd8b2a0f6dd86103954d10c408b0131a59ed5203899af21c05b851a3a6",
-    "technical": "sha256:bd5fdb4d43185b5b0d95445f4b4d3c8b7dffcad4b682bedb1b46ac1c12995635"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:270c00bf802729cb59da3a8c27ad066d810c86ee07881d53fdfeb5562810c7c1",
-      "freshHash": "sha256:19c04b2debdacc610a65bab012cb0f2e4ee9f8014abb8c153df450b7893d57b3",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 5
-    },
-    "consulting": {
-      "judgedHash": "sha256:b1d73815f2180bdd9969f9c1c83ca322e066b6ba2b09d544d6931a152c644fc7",
-      "freshHash": "sha256:84aeab3670d6af42164b3ce5a6816c55f247ca4afd89615b844baf476a0242b9",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 5
-    },
-    "editorial": {
-      "judgedHash": "sha256:1d1959f4d4517c0c1052470012291c8895cafbb7a5e5d2efe58fa38ce5c57873",
-      "freshHash": "sha256:c3ebd77c622d0a6e967f26306b4270c7bde39e9d015b3e3cbd46433dd2711478",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 27
-    },
-    "midnight": {
-      "judgedHash": "sha256:36f71b4417644b4b5f2e629d8b5996b46621eba0666bf9f9b68b5154dba5e6eb",
-      "freshHash": "sha256:bff076add3fa1d43d431460c20577f1d3b4ecc667b087a67961ef3a7e7bb928b",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 39
-    },
-    "neutral": {
-      "judgedHash": "sha256:20da97dbceade5a3bc4b36b5fcc63a02092d0471623546bc65b6a728f2e93d07",
-      "freshHash": "sha256:98f1bbcd8b2a0f6dd86103954d10c408b0131a59ed5203899af21c05b851a3a6",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00009645061728395061,
-      "maxChannelDelta": 29
-    },
-    "technical": {
-      "judgedHash": "sha256:31b08e476020b0b34f4d53a9c5be678cf9e26ce6e150cb8462cec33da1ff088c",
-      "freshHash": "sha256:bd5fdb4d43185b5b0d95445f4b4d3c8b7dffcad4b682bedb1b46ac1c12995635",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00009645061728395061,
-      "maxChannelDelta": 23
     }
   },
   "history": [
@@ -956,6 +912,232 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:40a60b79537ec6709926d649cf2153dfafcb4116c4751d0963af17687e18fc8e",
+      "checklist": "sha256:d7a5f020f620f0bccc168d4b8485b7d34e26d8fa2c902ce288489cd3a4dfc304",
+      "images": {
+        "clinical": "sha256:19c04b2debdacc610a65bab012cb0f2e4ee9f8014abb8c153df450b7893d57b3",
+        "consulting": "sha256:84aeab3670d6af42164b3ce5a6816c55f247ca4afd89615b844baf476a0242b9",
+        "editorial": "sha256:c3ebd77c622d0a6e967f26306b4270c7bde39e9d015b3e3cbd46433dd2711478",
+        "midnight": "sha256:bff076add3fa1d43d431460c20577f1d3b4ecc667b087a67961ef3a7e7bb928b",
+        "neutral": "sha256:98f1bbcd8b2a0f6dd86103954d10c408b0131a59ed5203899af21c05b851a3a6",
+        "technical": "sha256:bd5fdb4d43185b5b0d95445f4b4d3c8b7dffcad4b682bedb1b46ac1c12995635"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Longest is 'North Carolina', not very long."
+          }
+        },
+        "consulting": {
+          "variance-percent-pins": {
+            "answer": "n/a",
+            "evidence": "Absolute values, not percentages."
+          }
+        },
+        "editorial": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          }
+        },
+        "midnight": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          }
+        },
+        "technical": {
+          "variance-percent-pins": {
+            "answer": "n/a",
+            "evidence": "Absolute values, not percentages."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:40a60b79537ec6709926d649cf2153dfafcb4116c4751d0963af17687e18fc8e",
+      "checklist": "sha256:d7a5f020f620f0bccc168d4b8485b7d34e26d8fa2c902ce288489cd3a4dfc304",
+      "images": {
+        "clinical": "sha256:19c04b2debdacc610a65bab012cb0f2e4ee9f8014abb8c153df450b7893d57b3",
+        "consulting": "sha256:84aeab3670d6af42164b3ce5a6816c55f247ca4afd89615b844baf476a0242b9",
+        "editorial": "sha256:c3ebd77c622d0a6e967f26306b4270c7bde39e9d015b3e3cbd46433dd2711478",
+        "midnight": "sha256:bff076add3fa1d43d431460c20577f1d3b4ecc667b087a67961ef3a7e7bb928b",
+        "neutral": "sha256:98f1bbcd8b2a0f6dd86103954d10c408b0131a59ed5203899af21c05b851a3a6",
+        "technical": "sha256:bd5fdb4d43185b5b0d95445f4b4d3c8b7dffcad4b682bedb1b46ac1c12995635"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Horizontal bars, no columns."
+          }
+        },
+        "consulting": {
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          }
+        },
+        "editorial": {
+          "variance-percent-pins": {
+            "answer": "n/a",
+            "evidence": "Absolute values, not percentages."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long names."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          }
+        },
+        "midnight": {
+          "variance-percent-pins": {
+            "answer": "n/a",
+            "evidence": "Absolute values, not percentages."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long names."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          }
+        },
+        "neutral": {
+          "variance-percent-pins": {
+            "answer": "n/a",
+            "evidence": "Absolute values, not percentages."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long names."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          }
+        },
+        "technical": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:40a60b79537ec6709926d649cf2153dfafcb4116c4751d0963af17687e18fc8e",
+      "checklist": "sha256:d7a5f020f620f0bccc168d4b8485b7d34e26d8fa2c902ce288489cd3a4dfc304",
+      "images": {
+        "clinical": "sha256:19c04b2debdacc610a65bab012cb0f2e4ee9f8014abb8c153df450b7893d57b3",
+        "consulting": "sha256:84aeab3670d6af42164b3ce5a6816c55f247ca4afd89615b844baf476a0242b9",
+        "editorial": "sha256:c3ebd77c622d0a6e967f26306b4270c7bde39e9d015b3e3cbd46433dd2711478",
+        "midnight": "sha256:bff076add3fa1d43d431460c20577f1d3b4ecc667b087a67961ef3a7e7bb928b",
+        "neutral": "sha256:98f1bbcd8b2a0f6dd86103954d10c408b0131a59ed5203899af21c05b851a3a6",
+        "technical": "sha256:bd5fdb4d43185b5b0d95445f4b4d3c8b7dffcad4b682bedb1b46ac1c12995635"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          }
+        },
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long names."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          }
+        },
+        "technical": {
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:40a60b79537ec6709926d649cf2153dfafcb4116c4751d0963af17687e18fc8e",
+      "checklist": "sha256:d7a5f020f620f0bccc168d4b8485b7d34e26d8fa2c902ce288489cd3a4dfc304",
+      "images": {
+        "clinical": "sha256:19c04b2debdacc610a65bab012cb0f2e4ee9f8014abb8c153df450b7893d57b3",
+        "consulting": "sha256:84aeab3670d6af42164b3ce5a6816c55f247ca4afd89615b844baf476a0242b9",
+        "editorial": "sha256:c3ebd77c622d0a6e967f26306b4270c7bde39e9d015b3e3cbd46433dd2711478",
+        "midnight": "sha256:bff076add3fa1d43d431460c20577f1d3b4ecc667b087a67961ef3a7e7bb928b",
+        "neutral": "sha256:98f1bbcd8b2a0f6dd86103954d10c408b0131a59ed5203899af21c05b851a3a6",
+        "technical": "sha256:bd5fdb4d43185b5b0d95445f4b4d3c8b7dffcad4b682bedb1b46ac1c12995635"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long names."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:270c00bf802729cb59da3a8c27ad066d810c86ee07881d53fdfeb5562810c7c1",
+      "freshHash": "sha256:19c04b2debdacc610a65bab012cb0f2e4ee9f8014abb8c153df450b7893d57b3",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    },
+    "consulting": {
+      "judgedHash": "sha256:b1d73815f2180bdd9969f9c1c83ca322e066b6ba2b09d544d6931a152c644fc7",
+      "freshHash": "sha256:84aeab3670d6af42164b3ce5a6816c55f247ca4afd89615b844baf476a0242b9",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    },
+    "editorial": {
+      "judgedHash": "sha256:1d1959f4d4517c0c1052470012291c8895cafbb7a5e5d2efe58fa38ce5c57873",
+      "freshHash": "sha256:c3ebd77c622d0a6e967f26306b4270c7bde39e9d015b3e3cbd46433dd2711478",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 27
+    },
+    "midnight": {
+      "judgedHash": "sha256:36f71b4417644b4b5f2e629d8b5996b46621eba0666bf9f9b68b5154dba5e6eb",
+      "freshHash": "sha256:bff076add3fa1d43d431460c20577f1d3b4ecc667b087a67961ef3a7e7bb928b",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 39
+    },
+    "neutral": {
+      "judgedHash": "sha256:20da97dbceade5a3bc4b36b5fcc63a02092d0471623546bc65b6a728f2e93d07",
+      "freshHash": "sha256:98f1bbcd8b2a0f6dd86103954d10c408b0131a59ed5203899af21c05b851a3a6",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 29
+    },
+    "technical": {
+      "judgedHash": "sha256:31b08e476020b0b34f4d53a9c5be678cf9e26ce6e150cb8462cec33da1ff088c",
+      "freshHash": "sha256:bd5fdb4d43185b5b0d95445f4b4d3c8b7dffcad4b682bedb1b46ac1c12995635",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 23
+    }
+  }
 }

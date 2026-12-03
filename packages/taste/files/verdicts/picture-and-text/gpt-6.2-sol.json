@@ -91,10 +91,6 @@
         "answer": "yes",
         "evidence": "Each bullet is a declarative sentence with a subject and a predicate."
       },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "The tug, stacked deck and empty water are observations of the same photograph, with no necessary order."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "Three round bullets mark the three unranked scene details."
@@ -596,6 +592,35 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:3e081302617ee4779c9ec52aed5a8723f4bd5783fd012c81d093d709b6a74849",
+      "checklist": "sha256:c6537fefca2bd2e38c667e9203086bb4d7f9eeb38075552ba7222bb4f714876e",
+      "images": {
+        "clinical": "sha256:2eff568f66802b38d813e891c1ef3e977f2b95921ceb1b6c8c34e7c8f5eff619",
+        "consulting": "sha256:a030cf9e72ae92e892b8b656cf00c45146b02de1a717a1164fe54722def0ac5d",
+        "editorial": "sha256:2ef220bb812881e4f37a6b976d8dc8e7af25719282e26303b65980295b876612",
+        "midnight": "sha256:98c5f3022e78ed3da15d72415f5dc894bef1406941686a3d084bc5927f2140e5",
+        "neutral": "sha256:9be600e65fd2b6900dd2b1f62403e2fd5e138438681a9353386a36da8c996271",
+        "technical": "sha256:5bd279c423f606f6251a505244467f0f448bd76e8bf3365038445ae33f1cb274"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "The tug, stacked deck and empty water are observations of the same photograph, with no necessary order."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high", "hy4-flash-free"]
+        }
+      ]
     }
   ]
 }

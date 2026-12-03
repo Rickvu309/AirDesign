@@ -1,0 +1,21 @@
+{
+  "block": "value-chain",
+  "definition": "sha256:57df29d10a22d32780a740de761a547bfe8684f0154f885722cd91510fdf7e93",
+  "checklist": "sha256:46d5e91be46ab1c557e1be59d479e0b3c2a8eb1ef2ee7c36d3f3b5df6d8276da",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "neutral": "sha256:cd3bb745c09e525fd7102d950849ec80b60af96be16e2b008532708173f84866"
+  },
+  "answers": {
+    "neutral": {
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Beneath the three periwinkle and one royal-blue stage chevrons on the white neutral slide, all eight bullet items ('Smallholders grow on family farms', 'Estates grow on larger farms', 'Traders sell via brokers', 'Co-ops sell direct to roasters', 'Specialists roast single origins', 'Commercial roasters blend at scale', 'Cafés brew and serve each cup', 'Shops sell bags to households') omit trailing semicolons, commas, and conjunctions."
+      }
+    }
+  }
+}

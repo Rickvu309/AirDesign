@@ -83,10 +83,6 @@
         "answer": "yes",
         "evidence": "Shipping and Returns in the headings use the same class words as the headline."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bar categories appear."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black labels and dark key text are distinct against white."
@@ -221,10 +217,6 @@
         "answer": "yes",
         "evidence": "The prose and axes both use Shipping and Returns as the class names."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars sit beside the class labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black labels stand out against white across both axes and the key."
@@ -336,5 +328,48 @@
       "percentOverDelta": 0,
       "maxChannelDelta": 0
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:2b210571c0e2191c4a80da0b0f00fd57bd9a5041aca2b448c4897b26e821b530",
+      "checklist": "sha256:ffadec9671ccf97be4ca338407c04d0a81ff04ef9a0548b980d49749c799fb16",
+      "images": {
+        "clinical": "sha256:517799e479506805e2b35cba437b378388b6e2bafe3a8d88c2afdbf7da440d08",
+        "consulting": "sha256:082943de5a7da59ebec69ab4de5977523778344e40f6cf5be35babcfb7cd4007",
+        "editorial": "sha256:03867926c8ec8bc8a03bbbe5c219b0c8e3f4b1b4e3f574595f41179ec65d80e3",
+        "midnight": "sha256:07632a6e901a09832597ccff1aa80250c12583300b8c68541f75a493899f0d52",
+        "neutral": "sha256:fe323c7f30ee2a1b7176bc0046567010b34fd192c99d4a745fb4a4bd605b2342",
+        "technical": "sha256:a705e529552300f8c7ad3e87036492464bb050233fffdccead0440a163cd3272"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bar categories appear."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars sit beside the class labels."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    }
+  ]
 }

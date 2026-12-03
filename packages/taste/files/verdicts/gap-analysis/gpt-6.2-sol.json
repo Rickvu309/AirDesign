@@ -41,10 +41,6 @@
         "answer": "yes",
         "evidence": "Depot and bar labels are horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The four depot names fit in full."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "All four names end at the same edge before zero."
@@ -126,10 +122,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All plotted labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No depot label needs shortening."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
@@ -299,10 +291,6 @@
         "answer": "yes",
         "evidence": "All text alongside the bars is horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The depot names fit in full."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The four labels line up on their right edge."
@@ -385,10 +373,6 @@
         "answer": "yes",
         "evidence": "All depot and value labels run left to right."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No depot name needs shortening."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "All four categories right-align just before zero."
@@ -404,10 +388,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "One key names the two repeated series whose bar tips show only values."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacked bars appear."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -932,6 +912,100 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:cff9f86000d496a9d4af31a15fd1eeff0cee77fa94240142041588907ac8a379",
+      "checklist": "sha256:16335a6fa73366e29b86f72b92f5d5b1910d3edcbac5e2e577d18655f8f76dea",
+      "images": {
+        "clinical": "sha256:2278eb5f488abd188222c2752da5e64ec5415ad24cceaba737fab5103b237891",
+        "consulting": "sha256:d92254bf60af57f11394d7c37082f4fa5f73c8273881cc4eb6c5104474b37e6e",
+        "editorial": "sha256:b86fbaa93e1e5fe8ffb6a75913c7995bacfe942dea1c944ddad5fff223bed318",
+        "midnight": "sha256:d5fad49d1b31b49b52b03e8730e59e433e724515bee93c9a074b04738d938e8b",
+        "neutral": "sha256:5dcb3f954d9d521bb4389b840296c4f02d50a3feae4e7d997d0ce1824d829095",
+        "technical": "sha256:148ad240580f4eb500f90c81c0f61aa3a66906736c9bc6064a5a90b3e359c851"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No depot label needs shortening."
+          }
+        },
+        "midnight": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The depot names fit in full."
+          }
+        },
+        "neutral": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked bars appear."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:cff9f86000d496a9d4af31a15fd1eeff0cee77fa94240142041588907ac8a379",
+      "checklist": "sha256:16335a6fa73366e29b86f72b92f5d5b1910d3edcbac5e2e577d18655f8f76dea",
+      "images": {
+        "clinical": "sha256:2278eb5f488abd188222c2752da5e64ec5415ad24cceaba737fab5103b237891",
+        "consulting": "sha256:d92254bf60af57f11394d7c37082f4fa5f73c8273881cc4eb6c5104474b37e6e",
+        "editorial": "sha256:b86fbaa93e1e5fe8ffb6a75913c7995bacfe942dea1c944ddad5fff223bed318",
+        "midnight": "sha256:d5fad49d1b31b49b52b03e8730e59e433e724515bee93c9a074b04738d938e8b",
+        "neutral": "sha256:5dcb3f954d9d521bb4389b840296c4f02d50a3feae4e7d997d0ce1824d829095",
+        "technical": "sha256:148ad240580f4eb500f90c81c0f61aa3a66906736c9bc6064a5a90b3e359c851"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The four depot names fit in full."
+          }
+        },
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No depot name needs shortening."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
     }
   ]
 }

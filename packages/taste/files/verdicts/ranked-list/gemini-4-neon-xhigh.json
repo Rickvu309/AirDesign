@@ -1,0 +1,46 @@
+{
+  "block": "ranked-list",
+  "definition": "sha256:64e39a6d7bb26011b2ea01a6b32a341a1ceb5becbac8b9921f9ef5235bceb05a",
+  "checklist": "sha256:7005e33b195549f056360f664194fb7442efd38a93914b40f2a95432955114a7",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:96f1151282a9684994010eea08ee8726cc6d9b733dd1b2f3e297525cc17fe7d8",
+    "editorial": "sha256:cd0cdb45f177df66c6f21989cdb901e4ff9cbb843dfc3d554e3c709acec2c0e2",
+    "neutral": "sha256:042efed44232e3b7a7abf7eda241eef8bceb92a998f4bda0b8af28252ace4938",
+    "technical": "sha256:7e4019b927fbc862f5a627e05ebf247bbf8c3d599d0c4008f6380e2965e40573"
+  },
+  "answers": {
+    "clinical": {
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: clinical ranked list on white shows numbered circular badges 1–10 and horizontal FY26 sales bars from blue London (412) to gray Copenhagen (47)."
+      }
+    },
+    "editorial": {
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: editorial ranked list on warm cream pairs a rust-brown London bar (412) and rank-1 circle with nine warm light-gray European city sales bars."
+      }
+    },
+    "neutral": {
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: neutral ranked list on white displays a cobalt-blue London bar (412) above nine neutral gray horizontal bars for Paris (196) through Copenhagen (47)."
+      }
+    },
+    "technical": {
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns with outside labels: the ranked list draws ten horizontal bars extending left to right beside circular rank badges 1–10 (London at 412 down to Copenhagen at 47), placing every numeric value to the right of its bar end."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart: this figure is a top-10 ranked horizontal bar list of FY26 European city store sales ($M) highlighting London's 412 bar in blue above nine light-grey peer bars from Paris (196) to Copenhagen (47)."
+      }
+    }
+  }
+}

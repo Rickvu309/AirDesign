@@ -1,0 +1,77 @@
+{
+  "block": "persona",
+  "definition": "sha256:8e2c2e975c25c09e4e5c1a1f5c94660e967c19d1d8be73b39dc2a44be434a40c",
+  "checklist": "sha256:f26fdfcd7b6217ab46aa0168df3e52ba8a02a34f21a26e54bea7e25240102959",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "consulting": "sha256:a6e8de144dece5110a5bc3160ddff417affa6901ac4ca28b54461ce6ff7cd8ca",
+    "editorial": "sha256:f86b011b61b45d89edd9edc3bd2d814c4bc86a2fcf8e86c1850af958f1739551",
+    "neutral": "sha256:3f98ebca00e27187163d0fea769f42153dfb0d057c8222ae6753fa8c7e676766",
+    "clinical": "sha256:2d8dab0550e1d5dd966557a3b1b068c19f8040357e1658fd7b725c3da1b0c26d",
+    "midnight": "sha256:0a758b70b84be5bee094a67d413c657924e478217e0e8997563abe3087fa1e18"
+  },
+  "answers": {
+    "clinical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a blue-grey card with a circular photo, the role \"Warehouse dispatcher\" and short bullet lists."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: small dark bullet dots lead all four items under Goals and Frustrations."
+      }
+    },
+    "consulting": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a grey persona card with a round photo of Mara Ortiz, a serif name, and Goals and Frustrations text lists."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered: the two Goals (see free bays, send a new bay) and two Frustrations are parallel points marked with plain bullets."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "No tags: \"Illustrative persona\" is small grey eyebrow text with no fill, and \"Warehouse dispatcher\" is a bold role line."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: each Goals and Frustrations item starts with a small black bullet dot."
+      }
+    },
+    "editorial": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered: \"Finding a free bay by radio\" and \"Relaying the same change to two teams\" are unranked frustrations with round bullets."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a beige card with a portrait, the name in a serif face, a one-line summary and two bullet lists."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: the only label-like text is the unfilled grey \"Illustrative persona\" eyebrow, which appears once."
+      }
+    },
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a dark navy rounded card with white text, a photo at top left and two bulleted sections."
+      }
+    },
+    "neutral": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered: the light grey rounded card lists two Goals and two Frustrations as peer bullets with no sequence or rank."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "No tags: the card shows the eyebrow \"Illustrative persona\" as plain grey text above a sans-serif \"Mara Ortiz\", with no filled pills."
+      }
+    }
+  }
+}

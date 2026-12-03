@@ -45,10 +45,6 @@
         "answer": "yes",
         "evidence": "The outlet names are used directly and match the names quoted in the exhibit."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars in this exhibit."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Names and quoted lines are dark against white with strong contrast."
@@ -90,10 +86,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The labels use the plain publication names also present in the quotes' context."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars need category alignment here."
       },
       "label-contrast": {
         "answer": "yes",
@@ -137,10 +129,6 @@
         "answer": "yes",
         "evidence": "The labels are the outlets' plain names with no substitute terminology."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars are present."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels and quotes on cream are comfortably above the contrast threshold."
@@ -182,10 +170,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Labels use the plain outlet names consistent with the exhibit."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no bars in this layout."
       },
       "label-contrast": {
         "answer": "yes",
@@ -229,10 +213,6 @@
         "answer": "yes",
         "evidence": "Labels use the outlets' plain names, matching the surrounding text."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars are shown."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels and quotes on white have strong contrast."
@@ -274,10 +254,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The labels are the plain publication names used in the exhibit."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars appear in this slide."
       },
       "label-contrast": {
         "answer": "yes",
@@ -620,6 +596,95 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:06a0431a5a2e177879cd4d4b433b93c8069be36867522a9f16f28feebd785be9",
+      "checklist": "sha256:6f2f4f1d97159b56f5f8a906642d92e4097fa83a7e4884a70e5791b7a67808dd",
+      "images": {
+        "clinical": "sha256:e8119ed800204542cecfc1d6f94480e6591d117e26f805542784a2435bd7002b",
+        "consulting": "sha256:a74a7533903de845c1e1028d54d5efdd21bb5171a72c9237c932531c4ef7cba6",
+        "editorial": "sha256:3e581946c04b6d74578f929afc87af7dcaad93a01af446b4b9c3e617f796f7ad",
+        "midnight": "sha256:25d63d9d143750482c21c83513e8798e1996e957fde892419a4a6a237b4c146e",
+        "neutral": "sha256:7f572c2a03daeb0bae6d8b307ec196ff1818f31f4fac93f369c5e27de4d10bfe",
+        "technical": "sha256:fefc036f3df90c004eb9b1060c72a28fbacc1399bc175d7b538d821dd69f22ee"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars in this exhibit."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars need category alignment here."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars are present."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no bars in this layout."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars are shown."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars appear in this slide."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

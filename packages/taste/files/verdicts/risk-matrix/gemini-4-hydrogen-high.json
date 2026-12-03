@@ -1,0 +1,100 @@
+{
+  "block": "risk-matrix",
+  "definition": "sha256:1b1b6df465f2a76fb1e078f2478aa83314b5e3a7d6f6c9ac02fc8e127331a7bc",
+  "checklist": "sha256:de90ddb1d1e0607e2451299b882f92b0a3ad04a625c771044da9165ff8ec0b87",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:85fefae13d06be9945bc5f72f287eaca3646cfdfe74b1fe38e7d929673625e5b",
+    "consulting": "sha256:c8ce09cbf9227b1841343f268c187630c448df364f4bb8dac269819b48bddd81",
+    "editorial": "sha256:ca6ad9fe1978fa1b9ea489988b6e66f2acf315c249a49be89653aa4d1f4e2cd1",
+    "midnight": "sha256:4c5745ed641679a5e27421857cec7ab278c3ad25239b1c62ce481b44c2b1cee9",
+    "neutral": "sha256:d35d533c24c4088c96e2bc75b5cc533407d2dfae4b69e8cf6b25239cba59004d",
+    "technical": "sha256:ba87cb2dbf30ab312edd568bf17fadd797938a18609adb2a08e29252bff038fc"
+  },
+  "answers": {
+    "clinical": {
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "No time axis; the clinical risk matrix uses 'Likelihood (1 lowest, 5 highest)' on the x-axis and 'Impact (1 lowest, 5 highest)' on the y-axis."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the clinical slide shows a 5×5 likelihood-by-impact risk matrix with blue cells and a right-hand risks/priority legend."
+      },
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "No linear numeric scale; the 5×5 clinical risk matrix uses discrete ordinal 1–5 rating cells ('Minor 1' to 'Catastrophic 5' for Impact and '1' to '5' for Likelihood) without a continuous numeric axis or tick marks."
+      }
+    },
+    "consulting": {
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "No time axis; the consulting risk matrix charts 'Likelihood (1 lowest, 5 highest)' against 'Impact (1 lowest, 5 highest)'."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key; the three swatches under 'Priority by likelihood × impact' key the 5×5 risk matrix cells rather than a stacked bar."
+      },
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "No linear numeric scale; the consulting 5×5 matrix maps discrete ordinal categories ('Minor 1'–'Catastrophic 5' vs. Likelihood '1'–'5') with no continuous numeric tick axis."
+      }
+    },
+    "editorial": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the editorial slide displays a 5×5 likelihood-by-impact risk matrix with warm brown heatmap cells and a right-hand risks/priority key."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key; the 'Priority by likelihood × impact' key defines three heatmap cell colour tiers ('Monitor <8', 'Review 8–14', 'Act ≥15'), not stacked bar segments."
+      },
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "No linear numeric scale; the editorial brown 5×5 risk matrix labels discrete ordinal severity/likelihood grid cells ('Minor 1'–'Catastrophic 5' and '1'–'5') without numeric ticks."
+      }
+    },
+    "midnight": {
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "No time axis; the dark navy risk matrix has 'Likelihood (1 lowest, 5 highest)' along the bottom axis and 'Impact (1 lowest, 5 highest)' along the vertical axis."
+      },
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "No linear numeric scale; the dark navy 5×5 matrix uses discrete ordinal rating rows ('Minor 1'–'Catastrophic 5') and columns ('1'–'5') rather than a linear numeric tick axis."
+      }
+    },
+    "neutral": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the neutral slide shows a 5×5 risk heatmap grid with periwinkle/indigo cells and no horizontal bars."
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "No time axis; the matrix plots 'Likelihood (1 lowest, 5 highest)' horizontally and 'Impact (1 lowest, 5 highest)' vertically."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key; the priority key pairs three blue shades with 5×5 matrix cell score thresholds rather than segments of a stack."
+      },
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "No linear numeric scale; the neutral 5×5 matrix labels discrete ordinal Impact levels ('Minor 1'–'Catastrophic 5') and Likelihood columns ('1'–'5') without tick marks."
+      }
+    },
+    "technical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the technical slide renders a 5×5 slate-blue risk matrix with risk codes R1–R6 inside cells."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key; the legend lists three colour swatches for individual matrix cell priority bands ('Monitor <8', 'Review 8–14', 'Act ≥15')."
+      }
+    }
+  }
+}

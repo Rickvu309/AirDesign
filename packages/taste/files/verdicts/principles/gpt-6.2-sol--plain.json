@@ -104,10 +104,6 @@
         "answer": "yes",
         "evidence": "There are four unnumbered left-column headings and four aligned explanations."
       },
-      "pr-one-idea": {
-        "answer": "yes",
-        "evidence": "No row bundles independent policies, and the delivery row alone determines the investment priority."
-      },
       "pr-name-short": {
         "answer": "yes",
         "evidence": "Each name has six words and visibly heavier white type than the supporting copy."
@@ -241,5 +237,36 @@
       "percentOverDelta": 0,
       "maxChannelDelta": 5
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:b6878ada46f3efa001b8d69aa85e5d9d6e0600f143d2529c6059bb22ec2657bf",
+      "checklist": "sha256:9dadf5e83685b5b33f55f591bf6804aa2122364bd4adf80eecf623dd62a89cac",
+      "images": {
+        "clinical": "sha256:ecb3e8cc5c00d684b0d07365ac52d36835da03aea6fecee6f151e4c9d26309a9",
+        "consulting": "sha256:26a44766295069827aec398ffbdaf8d0a55397092e0b187de0cfc93b8706cfdd",
+        "editorial": "sha256:d82299c0853bfccde26d8b19488260e1317bb5ca5d456ebe125902d3965e13b8",
+        "midnight": "sha256:6251e03776f5a0f28b885273aa3cfa261f0c1727dc8ba55f17d106b230d5bfed",
+        "neutral": "sha256:6175e024803b244e10981bff54c92cda6e65a09a0aa13a619a8b06ab94b37d36",
+        "technical": "sha256:81b645a8f256b5d63ec38ef5491eb071565fc1b86b787b97a9fddf02eb2076e7"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "pr-one-idea": {
+            "answer": "yes",
+            "evidence": "No row bundles independent policies, and the delivery row alone determines the investment priority."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
+          "rule": "pr-one-idea",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    }
+  ]
 }

@@ -49,10 +49,6 @@
         "answer": "yes",
         "evidence": "The title and root box both use flood risk, and the example repeats runoff."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Labels accompany boxes or arrows in a map with no bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Charcoal linking words and the blue-grey example are legible against white."
@@ -102,10 +98,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Flood risk matches the title, and runoff appears both in the concept and in its example."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The diagram uses concept boxes and connectors without bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -157,10 +149,6 @@
         "answer": "yes",
         "evidence": "The root repeats flood risk from the question and the example repeats runoff from Storm runoff."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars on the concept map."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark link text and the brown example are visible against cream."
@@ -210,10 +198,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Flood risk is written the same way in the title and in the root box."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The slide contains concept boxes and lines with no bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -265,10 +249,6 @@
         "answer": "yes",
         "evidence": "The title matches the Flood risk root and the example uses the same word runoff as the box above."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The slide has no bars alongside categories."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark relation labels and slate example text stand out on white."
@@ -318,10 +298,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The focus question and top box share flood risk, and the example shares runoff with its concept."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are concept rectangles and connectors without bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -836,6 +812,95 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:a883dd5d64157f9019808e94941af3cbc379df91618dfebc253076db87818c74",
+      "checklist": "sha256:17a305acd13e474ebce65231174a8636d43316958b8b5256268c3e0185037098",
+      "images": {
+        "clinical": "sha256:b641d72a1dbf1835a1eb5b604841d1bee83bbfa878316d43f04efd4e73a5e579",
+        "consulting": "sha256:180bf330a7aef129abcdb016adeae38de9052323a7f9c81174afa2441ff5f515",
+        "editorial": "sha256:a3e0bd5fd2e4a2f7f33c355c0a3002706f44786d306e76bd35a58afe776dabdc",
+        "midnight": "sha256:d21e9a340564eece2b1807a13493284744b73e712e3dd4ab62cf587afb1e003a",
+        "neutral": "sha256:7723d117e8dc070599b549fb3daec8e0815e4466a90d84c0cc982dd3065a90e1",
+        "technical": "sha256:63ed2ee1282b35138437201e1d9b4ca824ffd4b92eb10dcafccf0874c629ac8b"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "Labels accompany boxes or arrows in a map with no bars."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The diagram uses concept boxes and connectors without bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars on the concept map."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The slide contains concept boxes and lines with no bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The slide has no bars alongside categories."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are concept rectangles and connectors without bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:354ded959ea30699eddb2fa8ebd7c97444b2a5819b0472c9a6e4e59327670126",
+    "consulting": "sha256:088bc211ebdfcb245e26ffa62e5c11c921f24bcefe08ebb2916ae589f3983612",
+    "editorial": "sha256:52b7c61e6a3f3d9d447f8a7cf992d042a7b657d262ad4d39b4d7f3d8991afec6",
+    "midnight": "sha256:f56ce9206bfdd89d577a1c35b6eff1b1a2c9b496bc758bb955fae5e562f4bc12",
+    "neutral": "sha256:57502dc497ebd3ea1bb531168d217a6d6a452bcb137bea9660f744bce361cab6",
+    "technical": "sha256:4f5f328c272acc21987271f2535d50cdf74df636a104fb48b481a492cce8dc76"
+  },
   "answers": {
     "clinical": {
       "range-chart-same-outcome": {
@@ -45,10 +53,6 @@
         "answer": "yes",
         "evidence": "All labels horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Longest name 'Buyout, 20% return' is short."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Method labels share one right edge at x about 591."
@@ -80,6 +84,10 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate on white passes."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Row labels 2026 peer multiple, 2027 cash flow, Software deals and 'Buyout, 20% return' are short phrases right-aligned in full beside the cobalt range bars; the group names Standalone and Takeover are intact."
       }
     },
     "consulting": {
@@ -119,10 +127,6 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Method labels right-aligned at x about 591."
@@ -154,6 +158,10 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey on white passes."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The method labels such as 'Buyout, 20% return' and 2026 peer multiple appear in full in bold beside bright-blue range bars; none is cut."
       }
     },
     "editorial": {
@@ -193,10 +201,6 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Method labels right-aligned at x about 591."
@@ -228,6 +232,10 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Warm grey on cream about 5:1."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "On cream with rust bars, labels like 2026 peer multiple and Buyout, 20% return are short enough to show whole, with Standalone and Takeover as group headings."
       }
     },
     "midnight": {
@@ -267,10 +275,6 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Method labels right-aligned at x about 591."
@@ -302,6 +306,10 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Light grey on navy passes."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "On navy, white bold labels (2027 cash flow, Software deals, Buyout, 20% return) are fully written beside the light-blue range bars."
       }
     },
     "neutral": {
@@ -341,10 +349,6 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Method labels right-aligned at x about 591."
@@ -376,6 +380,10 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey on white passes."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Row names including 'Buyout, 20% return' are complete and right-aligned next to blue bars; no ellipsis anywhere."
       }
     },
     "technical": {
@@ -415,10 +423,6 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Method labels right-aligned at x about 591."
@@ -450,59 +454,11 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate on near-white passes."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "On pale lavender with navy bars, 2026 peer multiple and Buyout, 20% return are written in full and fit before the bars start."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:354ded959ea30699eddb2fa8ebd7c97444b2a5819b0472c9a6e4e59327670126",
-    "consulting": "sha256:088bc211ebdfcb245e26ffa62e5c11c921f24bcefe08ebb2916ae589f3983612",
-    "editorial": "sha256:52b7c61e6a3f3d9d447f8a7cf992d042a7b657d262ad4d39b4d7f3d8991afec6",
-    "midnight": "sha256:f56ce9206bfdd89d577a1c35b6eff1b1a2c9b496bc758bb955fae5e562f4bc12",
-    "neutral": "sha256:57502dc497ebd3ea1bb531168d217a6d6a452bcb137bea9660f744bce361cab6",
-    "technical": "sha256:4f5f328c272acc21987271f2535d50cdf74df636a104fb48b481a492cce8dc76"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:354ded959ea30699eddb2fa8ebd7c97444b2a5819b0472c9a6e4e59327670126",
-      "freshHash": "sha256:354ded959ea30699eddb2fa8ebd7c97444b2a5819b0472c9a6e4e59327670126",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:088bc211ebdfcb245e26ffa62e5c11c921f24bcefe08ebb2916ae589f3983612",
-      "freshHash": "sha256:088bc211ebdfcb245e26ffa62e5c11c921f24bcefe08ebb2916ae589f3983612",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:52b7c61e6a3f3d9d447f8a7cf992d042a7b657d262ad4d39b4d7f3d8991afec6",
-      "freshHash": "sha256:52b7c61e6a3f3d9d447f8a7cf992d042a7b657d262ad4d39b4d7f3d8991afec6",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:f56ce9206bfdd89d577a1c35b6eff1b1a2c9b496bc758bb955fae5e562f4bc12",
-      "freshHash": "sha256:f56ce9206bfdd89d577a1c35b6eff1b1a2c9b496bc758bb955fae5e562f4bc12",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:57502dc497ebd3ea1bb531168d217a6d6a452bcb137bea9660f744bce361cab6",
-      "freshHash": "sha256:57502dc497ebd3ea1bb531168d217a6d6a452bcb137bea9660f744bce361cab6",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:4f5f328c272acc21987271f2535d50cdf74df636a104fb48b481a492cce8dc76",
-      "freshHash": "sha256:4f5f328c272acc21987271f2535d50cdf74df636a104fb48b481a492cce8dc76",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -908,6 +864,101 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:8a84aa28c17c879e6c9f0d08ed1835ae454b1a3173917c0ee87f63f4f19a6e26",
+      "checklist": "sha256:6f3185ed95af4e3164411eac5fe4069ec85fcdcdf8409fb395b1ba0deff00e88",
+      "images": {
+        "clinical": "sha256:354ded959ea30699eddb2fa8ebd7c97444b2a5819b0472c9a6e4e59327670126",
+        "consulting": "sha256:088bc211ebdfcb245e26ffa62e5c11c921f24bcefe08ebb2916ae589f3983612",
+        "editorial": "sha256:52b7c61e6a3f3d9d447f8a7cf992d042a7b657d262ad4d39b4d7f3d8991afec6",
+        "midnight": "sha256:f56ce9206bfdd89d577a1c35b6eff1b1a2c9b496bc758bb955fae5e562f4bc12",
+        "neutral": "sha256:57502dc497ebd3ea1bb531168d217a6d6a452bcb137bea9660f744bce361cab6",
+        "technical": "sha256:4f5f328c272acc21987271f2535d50cdf74df636a104fb48b481a492cce8dc76"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Longest name 'Buyout, 20% return' is short."
+          }
+        },
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          }
+        },
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          }
+        },
+        "midnight": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          }
+        },
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:354ded959ea30699eddb2fa8ebd7c97444b2a5819b0472c9a6e4e59327670126",
+      "freshHash": "sha256:354ded959ea30699eddb2fa8ebd7c97444b2a5819b0472c9a6e4e59327670126",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:088bc211ebdfcb245e26ffa62e5c11c921f24bcefe08ebb2916ae589f3983612",
+      "freshHash": "sha256:088bc211ebdfcb245e26ffa62e5c11c921f24bcefe08ebb2916ae589f3983612",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:52b7c61e6a3f3d9d447f8a7cf992d042a7b657d262ad4d39b4d7f3d8991afec6",
+      "freshHash": "sha256:52b7c61e6a3f3d9d447f8a7cf992d042a7b657d262ad4d39b4d7f3d8991afec6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:f56ce9206bfdd89d577a1c35b6eff1b1a2c9b496bc758bb955fae5e562f4bc12",
+      "freshHash": "sha256:f56ce9206bfdd89d577a1c35b6eff1b1a2c9b496bc758bb955fae5e562f4bc12",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:57502dc497ebd3ea1bb531168d217a6d6a452bcb137bea9660f744bce361cab6",
+      "freshHash": "sha256:57502dc497ebd3ea1bb531168d217a6d6a452bcb137bea9660f744bce361cab6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:4f5f328c272acc21987271f2535d50cdf74df636a104fb48b481a492cce8dc76",
+      "freshHash": "sha256:4f5f328c272acc21987271f2535d50cdf74df636a104fb48b481a492cce8dc76",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

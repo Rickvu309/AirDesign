@@ -1,0 +1,80 @@
+{
+  "block": "survival-curve",
+  "definition": "sha256:57c8c056d0f48fd12679a499fe820d740a0e8e4c9de79353231e41571d1128ea",
+  "checklist": "sha256:a2f94b902415946f4b7c289f2d99dd0ba9bd06a137201df7a8097d55abddba79",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:e1f0a544b9826954e272cbf6e1832d22fb77d638958d2e7dee7cc9d610dcbe8b",
+    "consulting": "sha256:9154050f9129c26d73fe377030d27adde898b00e964b9fc0f82c0927b6d17ca1",
+    "editorial": "sha256:ba67e659fff7b4b499bd74aa4e24e43f8ed2a0fd4d7f003ddf7ad27c8f3f5a58",
+    "midnight": "sha256:595c44e3c2fb478d4e97de16bb69ccdf91548ca5e5b18b5bfa8e62d8105f1831",
+    "neutral": "sha256:692e2cd5d88c020834a2b5a018950864e025a6d3d98e1eb544f1c2c7e4447ba4",
+    "technical": "sha256:1f9f3fa1d097418fa2d9b50fa4163638f824adc8503d19bb383b8227521c0423"
+  },
+  "answers": {
+    "clinical": {
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Clinical curve and risk-table labels Standard therapy and Test therapy sit cleanly on single horizontal lines without truncation."
+      }
+    },
+    "consulting": {
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Consulting labels Standard therapy and Test therapy fit comfortably beside the 90-day curves and inside the risk table."
+      },
+      "survival-curve-uncertainty": {
+        "answer": "n/a",
+        "evidence": "Only with uncertainty bands or bars: the consulting Kaplan–Meier curves show censoring ticks only, with no confidence bands or error bars."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: stepped survival lines span 0–90 days above a Number at risk table, with no horizontal bars."
+      }
+    },
+    "editorial": {
+      "survival-curve-uncertainty": {
+        "answer": "yes",
+        "evidence": "Editorial terracotta and dashed curves on cream omit shaded uncertainty bands or error bars, presenting only censoring ticks and the number-at-risk table."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Editorial labels Standard therapy and Test therapy appear in full on single lines without clipping."
+      }
+    },
+    "midnight": {
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Midnight white labels Standard therapy and Test therapy remain crisp and unshortened beside the curves and below the axis."
+      },
+      "survival-curve-uncertainty": {
+        "answer": "n/a",
+        "evidence": "Only with uncertainty bands or bars: on dark navy, the cornflower-blue and dashed white curves mark censoring ticks without uncertainty bands."
+      }
+    },
+    "neutral": {
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Neutral labels Standard therapy and Test therapy sit cleanly at the right curve ends and in the number-at-risk rows."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: the neutral Kaplan–Meier slide plots two stepped survival curves with no horizontal bars."
+      }
+    },
+    "technical": {
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Technical labels Standard therapy and Test therapy read cleanly on single lines in both the curve legend and risk table."
+      },
+      "survival-curve-uncertainty": {
+        "answer": "n/a",
+        "evidence": "Only with uncertainty bands or bars: on cool grey, the Standard and Test therapy curves display censoring tick marks only, with no shaded bands."
+      }
+    }
+  }
+}

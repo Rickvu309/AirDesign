@@ -21,10 +21,6 @@
         "answer": "yes",
         "evidence": "The note defines area as revenue in $M and points to Cloud at 420."
       },
-      "bubble-overlap-visible": {
-        "answer": "n/a",
-        "evidence": "The nine circles are separated."
-      },
       "bubble-labels": {
         "answer": "yes",
         "evidence": "Cloud 420 and Devices 380 sit above their respective circles."
@@ -44,10 +40,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "Both focal products are named directly and the remaining note explains the size encoding."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No data series is stacked."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -72,14 +64,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "Operating margin, both product names, and the tick labels read horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Cloud and Devices are short names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Product names label bubbles."
       },
       "label-contrast": {
         "answer": "yes",
@@ -179,10 +163,6 @@
         "answer": "n/a",
         "evidence": "The focal names are one word each."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are circles only."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels and mid-dark ticks are drawn on white."
@@ -249,10 +229,6 @@
         "answer": "yes",
         "evidence": "The two focal products are directly named, and the area note explains the third measure."
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "There is no stack of marks."
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The area key is plain text without a frame."
@@ -276,10 +252,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "The left axis title is horizontal, as are the direct labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Cloud and Devices are compact."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -327,17 +299,9 @@
         "answer": "yes",
         "evidence": "The slate note specifies revenue in $M and names Cloud’s 420."
       },
-      "bubble-overlap-visible": {
-        "answer": "n/a",
-        "evidence": "The blue and grey circles stand apart."
-      },
       "bubble-labels": {
         "answer": "yes",
         "evidence": "The two bright marks have Cloud 420 and Devices 380 above them."
-      },
-      "bubble-colour-groups": {
-        "answer": "n/a",
-        "evidence": "Blue marks the two named products for comparison."
       },
       "bubble-positive-size": {
         "answer": "yes",
@@ -350,10 +314,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "The subjects are labelled directly, while the note defines the size measure."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "The bubbles are unstacked."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -378,10 +338,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "The white product labels and slate axes are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Cloud and Devices are short."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -429,17 +385,9 @@
         "answer": "yes",
         "evidence": "The top note identifies bubble area as revenue in $M with Cloud at 420."
       },
-      "bubble-overlap-visible": {
-        "answer": "n/a",
-        "evidence": "The circles do not touch."
-      },
       "bubble-labels": {
         "answer": "yes",
         "evidence": "Cloud 420 and Devices 380 sit at the two blue focal marks."
-      },
-      "bubble-colour-groups": {
-        "answer": "n/a",
-        "evidence": "Blue highlights the ranked revenue pair without mapping another variable."
       },
       "bubble-positive-size": {
         "answer": "yes",
@@ -452,10 +400,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "The product names are direct and the size annotation explains area in dollars."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "There are no segments in a stack."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -480,14 +424,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "The two axis titles, values, and annotations are level."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The two product names are concise."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The plot uses circles."
       },
       "label-contrast": {
         "answer": "yes",
@@ -531,10 +467,6 @@
         "answer": "yes",
         "evidence": "The note gives the area unit $M and a reference value of 420 for Cloud."
       },
-      "bubble-overlap-visible": {
-        "answer": "n/a",
-        "evidence": "The nine circles have gaps between them."
-      },
       "bubble-labels": {
         "answer": "yes",
         "evidence": "Devices 380 and Cloud 420 are printed above their dark blue circles."
@@ -554,10 +486,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "The product names sit by the bubbles and the open note adds the area unit."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack appears in the plot."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -582,10 +510,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "Axis labels and product annotations stay horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Both shown product names are short."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -1124,6 +1048,286 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:231cdaa9710c00374542cd4af092930fe258fc1c0dc5e8f7bc83c9cdccd836c6",
+      "checklist": "sha256:6ac385b5c5d9e3a48e6ec0b3de215ca85056e202c0c5870f6ea9af6a1f654196",
+      "images": {
+        "clinical": "sha256:b338963d10dc3a4a1d5843f60eb29c5afc272cd312bf0de4472653661bb41c09",
+        "consulting": "sha256:e9eedc34e86de0149c96c9897259b5c7b4d463fca8cf5fb94698167e7bd8ab30",
+        "editorial": "sha256:0fd516f5c67f6996d3106ca3260dbe654497937b0d7387f5c2b25747d96ecf82",
+        "midnight": "sha256:529657839d258862750b5724a9408cc5e4114681f894845855f3ceaa49253b11",
+        "neutral": "sha256:9927cbea6aa7746919ac823ec9fa5ee313eb3563406ac84c4ff5caf0c6f578dd",
+        "technical": "sha256:5250f0754b2499275b241492389468abbbe54a79680167191b09fedae314f1af"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "bubble-overlap-visible": {
+            "answer": "n/a",
+            "evidence": "The nine circles are separated."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No data series is stacked."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Cloud and Devices are short names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Product names label bubbles."
+          }
+        },
+        "neutral": {
+          "bubble-overlap-visible": {
+            "answer": "n/a",
+            "evidence": "The circles do not touch."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "There are no segments in a stack."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The two product names are concise."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The plot uses circles."
+          }
+        },
+        "editorial": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "There is no stack of marks."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Cloud and Devices are compact."
+          }
+        },
+        "midnight": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "The bubbles are unstacked."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Cloud and Devices are short."
+          }
+        },
+        "technical": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack appears in the plot."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are circles only."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "bubble-overlap-visible",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "bubble-overlap-visible",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:231cdaa9710c00374542cd4af092930fe258fc1c0dc5e8f7bc83c9cdccd836c6",
+      "checklist": "sha256:6ac385b5c5d9e3a48e6ec0b3de215ca85056e202c0c5870f6ea9af6a1f654196",
+      "images": {
+        "clinical": "sha256:b338963d10dc3a4a1d5843f60eb29c5afc272cd312bf0de4472653661bb41c09",
+        "consulting": "sha256:e9eedc34e86de0149c96c9897259b5c7b4d463fca8cf5fb94698167e7bd8ab30",
+        "editorial": "sha256:0fd516f5c67f6996d3106ca3260dbe654497937b0d7387f5c2b25747d96ecf82",
+        "midnight": "sha256:529657839d258862750b5724a9408cc5e4114681f894845855f3ceaa49253b11",
+        "neutral": "sha256:9927cbea6aa7746919ac823ec9fa5ee313eb3563406ac84c4ff5caf0c6f578dd",
+        "technical": "sha256:5250f0754b2499275b241492389468abbbe54a79680167191b09fedae314f1af"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Both shown product names are short."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:231cdaa9710c00374542cd4af092930fe258fc1c0dc5e8f7bc83c9cdccd836c6",
+      "checklist": "sha256:6ac385b5c5d9e3a48e6ec0b3de215ca85056e202c0c5870f6ea9af6a1f654196",
+      "images": {
+        "clinical": "sha256:b338963d10dc3a4a1d5843f60eb29c5afc272cd312bf0de4472653661bb41c09",
+        "consulting": "sha256:e9eedc34e86de0149c96c9897259b5c7b4d463fca8cf5fb94698167e7bd8ab30",
+        "editorial": "sha256:0fd516f5c67f6996d3106ca3260dbe654497937b0d7387f5c2b25747d96ecf82",
+        "midnight": "sha256:529657839d258862750b5724a9408cc5e4114681f894845855f3ceaa49253b11",
+        "neutral": "sha256:9927cbea6aa7746919ac823ec9fa5ee313eb3563406ac84c4ff5caf0c6f578dd",
+        "technical": "sha256:5250f0754b2499275b241492389468abbbe54a79680167191b09fedae314f1af"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "bubble-overlap-visible": {
+            "answer": "n/a",
+            "evidence": "The blue and grey circles stand apart."
+          }
+        },
+        "technical": {
+          "bubble-overlap-visible": {
+            "answer": "n/a",
+            "evidence": "The nine circles have gaps between them."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
+          "rule": "bubble-overlap-visible",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "bubble-overlap-visible",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:231cdaa9710c00374542cd4af092930fe258fc1c0dc5e8f7bc83c9cdccd836c6",
+      "checklist": "sha256:6ac385b5c5d9e3a48e6ec0b3de215ca85056e202c0c5870f6ea9af6a1f654196",
+      "images": {
+        "clinical": "sha256:b338963d10dc3a4a1d5843f60eb29c5afc272cd312bf0de4472653661bb41c09",
+        "consulting": "sha256:e9eedc34e86de0149c96c9897259b5c7b4d463fca8cf5fb94698167e7bd8ab30",
+        "editorial": "sha256:0fd516f5c67f6996d3106ca3260dbe654497937b0d7387f5c2b25747d96ecf82",
+        "midnight": "sha256:529657839d258862750b5724a9408cc5e4114681f894845855f3ceaa49253b11",
+        "neutral": "sha256:9927cbea6aa7746919ac823ec9fa5ee313eb3563406ac84c4ff5caf0c6f578dd",
+        "technical": "sha256:5250f0754b2499275b241492389468abbbe54a79680167191b09fedae314f1af"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "bubble-colour-groups": {
+            "answer": "n/a",
+            "evidence": "Blue marks the two named products for comparison."
+          }
+        },
+        "neutral": {
+          "bubble-colour-groups": {
+            "answer": "n/a",
+            "evidence": "Blue highlights the ranked revenue pair without mapping another variable."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
+          "rule": "bubble-colour-groups",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "bubble-colour-groups",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:9f39bbb2ed062c0773cf5d277ef407dfe40114cf7f2ec52ecc50464959e956f0",
+    "consulting": "sha256:30a4565a72717ae681efdd15c3af95896008092b76a7a1499e6e910f41a2e4de",
+    "editorial": "sha256:ccaea888c9bba451439f0ffc3db3a79d333452efff77b5306de9b6eb475045ab",
+    "midnight": "sha256:40a6b3a5d72eac1b150d55489c2147b87877a5f47eb5eb4c5925708416317123",
+    "neutral": "sha256:2a72294e1305f07e7fa37b9f1a63e61e855da8dff6870f20ea6af08d1be1c631",
+    "technical": "sha256:c01e4a6e2ad44f2e87d5b5e03c980c6315abeece7bc33e3615f75ffc4357eae5"
+  },
   "answers": {
     "clinical": {
       "line-enough-points": {
@@ -25,17 +33,9 @@
         "answer": "n/a",
         "evidence": "No missing values; both lines are continuous across all eight weeks."
       },
-      "line-markers": {
-        "answer": "yes",
-        "evidence": "No point markers on either line; eight regular weekly points."
-      },
       "line-dashes": {
         "answer": "n/a",
         "evidence": "No dashed or dotted lines; 'Pilot starts' marker is a solid thin rule."
-      },
-      "line-stepped": {
-        "answer": "n/a",
-        "evidence": "Weekly measured conversion rates, not a value that changes at set moments."
       },
       "label-identifies-target": {
         "answer": "yes",
@@ -49,25 +49,9 @@
         "answer": "yes",
         "evidence": "All labels and axis text are horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels and slate-grey axis text on white pass 4.5:1."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
       },
       "value-label-variance": {
         "answer": "n/a",
@@ -76,10 +60,6 @@
       "value-label-selective-line": {
         "answer": "yes",
         "evidence": "Only the end values 4.5 and 3.3 and the +1.2 gap are labelled, not every point."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values shown."
       },
       "value-label-number-precision": {
         "answer": "yes",
@@ -116,6 +96,34 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate text on white passes."
+      },
+      "line-markers": {
+        "answer": "yes",
+        "evidence": "Blue pilot and gray control lines carry no dots on the eight weekly points."
+      },
+      "line-stepped": {
+        "answer": "n/a",
+        "evidence": "Weekly conversion rates drift continuously and are drawn as sloped segments; no rate or cap changing at set moments."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Direct line-end labels on a line chart; no horizontal bars."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars; values are labelled at line ends."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: two lines (blue pilot, grey control) with end labels 4.5 and 3.3 at the right of W8."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: the end labels 4.5 and 3.3 and the gap +1.2 pts are all positive on a 0 to 6 axis."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the x labels are W1 to W8 and the end labels are 'Pilot stores' and 'Control stores' in a blue and grey line chart."
       }
     },
     "consulting": {
@@ -131,22 +139,6 @@
         "answer": "yes",
         "evidence": "'4.5 Pilot stores' and '3.3 Control stores' at right ends."
       },
-      "line-gaps": {
-        "answer": "n/a",
-        "evidence": "No missing values."
-      },
-      "line-markers": {
-        "answer": "yes",
-        "evidence": "No markers on lines."
-      },
-      "line-dashes": {
-        "answer": "n/a",
-        "evidence": "No dashed lines."
-      },
-      "line-stepped": {
-        "answer": "n/a",
-        "evidence": "Weekly measured rates, not a set-moment value."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Lines and 'Pilot starts' rule are named."
@@ -159,37 +151,13 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels and grey axis text on white pass."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance mark."
-      },
       "value-label-selective-line": {
         "answer": "yes",
         "evidence": "Only end values and the gap are labelled."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values."
       },
       "value-label-number-precision": {
         "answer": "yes",
@@ -226,6 +194,46 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey on white passes."
+      },
+      "line-markers": {
+        "answer": "yes",
+        "evidence": "Bright-blue pilot line and gray control line have no point markers across W1-W8."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Line chart with end-of-line labels; no horizontal bars."
+      },
+      "line-gaps": {
+        "answer": "n/a",
+        "evidence": "No missing value: the bright-blue pilot line and grey control line both have a point at every week W1 to W8 and run unbroken."
+      },
+      "line-stepped": {
+        "answer": "n/a",
+        "evidence": "No value that changes at set moments: weekly conversion rate is a measured series drawn with sloping segments, such as the rise from W3 to W4."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the categories are W1 to W8 and the end labels 'Pilot stores' and 'Control stores', all short."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the slide is a two-line chart with a vertical 'Pilot starts' marker at W4."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: only two lines, with end labels 4.5 and 3.3 at the right of W8."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The blue bracket between 4.5 and 3.3 at W8 carries '+1.2 pts' in blue, placed to the right of the bracket, outside the mark, with an explicit plus sign for the upward gap."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: every point is positive (3.0 to 4.5) and the only signed label is +1.2 pts."
+      },
+      "line-dashes": {
+        "answer": "n/a",
+        "evidence": "No dashed or dotted lines: the blue pilot line, gray control line and the vertical Pilot starts marker at W4 are all solid."
       }
     },
     "editorial": {
@@ -241,22 +249,6 @@
         "answer": "yes",
         "evidence": "'4.5 Pilot stores' and '3.3 Control stores' at right ends."
       },
-      "line-gaps": {
-        "answer": "n/a",
-        "evidence": "No missing values."
-      },
-      "line-markers": {
-        "answer": "yes",
-        "evidence": "No markers."
-      },
-      "line-dashes": {
-        "answer": "n/a",
-        "evidence": "No dashed lines."
-      },
-      "line-stepped": {
-        "answer": "n/a",
-        "evidence": "Weekly measured rates."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Lines and rule are named."
@@ -269,37 +261,13 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels, warm grey axis text on cream pass about 5:1."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance mark."
-      },
       "value-label-selective-line": {
         "answer": "yes",
         "evidence": "Only end values and gap labelled."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values."
       },
       "value-label-number-precision": {
         "answer": "yes",
@@ -336,6 +304,46 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Warm grey on cream passes about 5:1."
+      },
+      "line-markers": {
+        "answer": "yes",
+        "evidence": "Rust pilot line and gray control line are drawn without markers at weekly points."
+      },
+      "line-dashes": {
+        "answer": "n/a",
+        "evidence": "No dashed lines; lines and the W4 divider are solid."
+      },
+      "line-gaps": {
+        "answer": "n/a",
+        "evidence": "No missing value: the rust pilot line and grey control line are continuous across all eight weeks."
+      },
+      "line-stepped": {
+        "answer": "n/a",
+        "evidence": "No value that changes at set moments: the weekly conversion lines slope between points, e.g. the rise from W3 to W4."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: two lines on a cream background with a vertical rule at W4."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: the chart is two lines, with 4.5 Pilot stores and 3.3 Control stores labelled at the line ends."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The rust bracket between the two W8 values carries '+1.2 pts' in rust to its right, outside the bracket, signed plus for the pilot lead."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: a rust-colored pilot line and gray control line with right-hand end labels."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: conversion labels 4.5, 3.3 and +1.2 pts are positive and the axis runs from 0 to 6."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the rust and grey lines are tagged only 'Pilot stores' and 'Control stores' beside the W8 end, with short W1 to W8 ticks on the cream slide."
       }
     },
     "midnight": {
@@ -351,22 +359,6 @@
         "answer": "yes",
         "evidence": "'4.5 Pilot stores' and '3.3 Control stores' at right ends."
       },
-      "line-gaps": {
-        "answer": "n/a",
-        "evidence": "No missing values."
-      },
-      "line-markers": {
-        "answer": "yes",
-        "evidence": "No markers."
-      },
-      "line-dashes": {
-        "answer": "n/a",
-        "evidence": "No dashed lines."
-      },
-      "line-stepped": {
-        "answer": "n/a",
-        "evidence": "Weekly measured rates."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Lines and rule are named."
@@ -379,37 +371,13 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light labels and grey-blue axis text on navy pass."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance mark."
-      },
       "value-label-selective-line": {
         "answer": "yes",
         "evidence": "Only end values and gap labelled."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values."
       },
       "value-label-number-precision": {
         "answer": "yes",
@@ -446,6 +414,46 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Light grey text on navy passes."
+      },
+      "line-markers": {
+        "answer": "yes",
+        "evidence": "On the dark slide the light-blue pilot and slate control lines have no markers on the weekly points."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Direct line-end labels (4.5 Pilot stores, 3.3 Control stores); no horizontal bars."
+      },
+      "line-gaps": {
+        "answer": "n/a",
+        "evidence": "No missing value: the light-blue pilot line and grey control line have a point at each week W1 to W8 and are never broken."
+      },
+      "line-stepped": {
+        "answer": "n/a",
+        "evidence": "No value that changes at set moments: weekly rates drawn as sloping lines, no plateaus or jumps like a price cap."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: W1 to W8 on the axis and 'Pilot stores' / 'Control stores' at the line ends."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: dark navy slide with two lines only."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: only two lines, with white end labels 4.5 and 3.3."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The light-blue bracket joining 4.5 and 3.3 at W8 has '+1.2 pts' in light blue to its right, outside the bracket, with an explicit plus sign."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: all points sit between 3.0 and 4.5 on a 0 to 6 axis and the only delta is +1.2 pts."
+      },
+      "line-dashes": {
+        "answer": "n/a",
+        "evidence": "No dashed or dotted lines: the light-blue pilot series, gray control series and the W4 marker are drawn solid on the navy slide."
       }
     },
     "neutral": {
@@ -461,22 +469,6 @@
         "answer": "yes",
         "evidence": "'4.5 Pilot stores' and '3.3 Control stores' at right ends."
       },
-      "line-gaps": {
-        "answer": "n/a",
-        "evidence": "No missing values."
-      },
-      "line-markers": {
-        "answer": "yes",
-        "evidence": "No markers."
-      },
-      "line-dashes": {
-        "answer": "n/a",
-        "evidence": "No dashed lines."
-      },
-      "line-stepped": {
-        "answer": "n/a",
-        "evidence": "Weekly measured rates."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Lines and rule are named."
@@ -489,37 +481,13 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels and grey axis text on white pass."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance mark."
-      },
       "value-label-selective-line": {
         "answer": "yes",
         "evidence": "Only end values and gap labelled."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values."
       },
       "value-label-number-precision": {
         "answer": "yes",
@@ -556,6 +524,46 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey on white passes."
+      },
+      "line-gaps": {
+        "answer": "n/a",
+        "evidence": "Pilot (blue) and control (gray) lines run unbroken across W1-W8; no value is missing."
+      },
+      "line-markers": {
+        "answer": "yes",
+        "evidence": "Eight weekly points per line are joined by plain strokes with no point markers; only the series end is labelled."
+      },
+      "line-dashes": {
+        "answer": "n/a",
+        "evidence": "Both series and the vertical 'Pilot starts' rule are solid; no dashed or dotted lines."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "Line chart; the 4.5 and 3.3 labels sit at line ends to the right, not on columns."
+      },
+      "line-stepped": {
+        "answer": "n/a",
+        "evidence": "No value that changes at set moments: the blue and grey lines are weekly conversion measurements with sloped segments."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: W1 to W8 and the two short series names 'Pilot stores' and 'Control stores'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the labels at right name line ends, and W1 to W8 are along the bottom axis."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a white slide with two lines and a vertical rule at W4."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The blue bracket from 3.3 to 4.5 at W8 carries '+1.2 pts' in blue to its right, outside the bracket, with an explicit plus sign."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: the blue pilot line ends at 4.5, control at 3.3, and the gap reads +1.2 pts with a plus sign only."
       }
     },
     "technical": {
@@ -571,22 +579,6 @@
         "answer": "yes",
         "evidence": "'4.5 Pilot stores' and '3.3 Control stores' at right ends."
       },
-      "line-gaps": {
-        "answer": "n/a",
-        "evidence": "No missing values."
-      },
-      "line-markers": {
-        "answer": "yes",
-        "evidence": "No markers."
-      },
-      "line-dashes": {
-        "answer": "n/a",
-        "evidence": "No dashed lines."
-      },
-      "line-stepped": {
-        "answer": "n/a",
-        "evidence": "Weekly measured rates."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Lines and rule are named."
@@ -599,37 +591,13 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels and slate axis text on near-white pass."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance mark."
-      },
       "value-label-selective-line": {
         "answer": "yes",
         "evidence": "Only end values and gap labelled."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values."
       },
       "value-label-number-precision": {
         "answer": "yes",
@@ -666,59 +634,47 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate text on near-white passes."
+      },
+      "line-markers": {
+        "answer": "yes",
+        "evidence": "Navy pilot line and gray control line are drawn without dots at W1-W8."
+      },
+      "line-dashes": {
+        "answer": "n/a",
+        "evidence": "No dashed or dotted strokes; the W4 divider is solid."
+      },
+      "line-gaps": {
+        "answer": "n/a",
+        "evidence": "No missing value: the navy pilot line and grey control line are continuous from W1 to W8."
+      },
+      "line-stepped": {
+        "answer": "n/a",
+        "evidence": "No value that changes at set moments: the navy line climbs smoothly between W3 and W5 and then slopes gently, not in steps."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the right-hand 'Pilot stores' and 'Control stores' labels belong to line ends, and the axis categories W1 to W8 run along the bottom."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: two lines and a vertical W4 marker 'Pilot starts'."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: the chart is two lines with end labels 4.5 Pilot stores and 3.3 Control stores."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The navy bracket between the W8 end values has '+1.2 pts' in navy to its right, outside the bracket and signed plus."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: navy pilot line labelled 4.5, gray control labelled 3.3, difference +1.2 pts, and a zero-based axis."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the navy and grey lines end in the two-word tags '4.5 Pilot stores' and '3.3 Control stores', and the axis only has W1 to W8."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:9f39bbb2ed062c0773cf5d277ef407dfe40114cf7f2ec52ecc50464959e956f0",
-    "consulting": "sha256:30a4565a72717ae681efdd15c3af95896008092b76a7a1499e6e910f41a2e4de",
-    "editorial": "sha256:ccaea888c9bba451439f0ffc3db3a79d333452efff77b5306de9b6eb475045ab",
-    "midnight": "sha256:40a6b3a5d72eac1b150d55489c2147b87877a5f47eb5eb4c5925708416317123",
-    "neutral": "sha256:2a72294e1305f07e7fa37b9f1a63e61e855da8dff6870f20ea6af08d1be1c631",
-    "technical": "sha256:c01e4a6e2ad44f2e87d5b5e03c980c6315abeece7bc33e3615f75ffc4357eae5"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:f3092c3af8f2abdec8dab0482519dec12d75e68277a83306b334fb6a2498444e",
-      "freshHash": "sha256:9f39bbb2ed062c0773cf5d277ef407dfe40114cf7f2ec52ecc50464959e956f0",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 27
-    },
-    "consulting": {
-      "judgedHash": "sha256:0abdb395f050cc960f346df5dd41da11f6eb247b043f55c3284d198836efbe93",
-      "freshHash": "sha256:30a4565a72717ae681efdd15c3af95896008092b76a7a1499e6e910f41a2e4de",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 29
-    },
-    "editorial": {
-      "judgedHash": "sha256:cbe30d16af7966d1374ea36627bf355970da72efafcdf09dd5ef7fd06ae860ae",
-      "freshHash": "sha256:ccaea888c9bba451439f0ffc3db3a79d333452efff77b5306de9b6eb475045ab",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00009645061728395061,
-      "maxChannelDelta": 11
-    },
-    "midnight": {
-      "judgedHash": "sha256:eb4724339cf7029b587f35b2fe1b483854ed9c184d87e43b2e4fa95600c55898",
-      "freshHash": "sha256:40a6b3a5d72eac1b150d55489c2147b87877a5f47eb5eb4c5925708416317123",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00009645061728395061,
-      "maxChannelDelta": 9
-    },
-    "neutral": {
-      "judgedHash": "sha256:6499974902997d39de6f600facc3b75488043c53580993bcaf891f4da23b2b03",
-      "freshHash": "sha256:2a72294e1305f07e7fa37b9f1a63e61e855da8dff6870f20ea6af08d1be1c631",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00009645061728395061,
-      "maxChannelDelta": 10
-    },
-    "technical": {
-      "judgedHash": "sha256:c01e4a6e2ad44f2e87d5b5e03c980c6315abeece7bc33e3615f75ffc4357eae5",
-      "freshHash": "sha256:c01e4a6e2ad44f2e87d5b5e03c980c6315abeece7bc33e3615f75ffc4357eae5",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -956,6 +912,380 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:ba07df0a51e0a1787afdfc69cf6774725988f01d81d1d69d9e1bf6f5ce167fb3",
+      "checklist": "sha256:1760833484860d04357133c6bd95a583011c3556fd9dd903a509692c9ab7e032",
+      "images": {
+        "clinical": "sha256:9f39bbb2ed062c0773cf5d277ef407dfe40114cf7f2ec52ecc50464959e956f0",
+        "consulting": "sha256:30a4565a72717ae681efdd15c3af95896008092b76a7a1499e6e910f41a2e4de",
+        "editorial": "sha256:ccaea888c9bba451439f0ffc3db3a79d333452efff77b5306de9b6eb475045ab",
+        "midnight": "sha256:40a6b3a5d72eac1b150d55489c2147b87877a5f47eb5eb4c5925708416317123",
+        "neutral": "sha256:2a72294e1305f07e7fa37b9f1a63e61e855da8dff6870f20ea6af08d1be1c631",
+        "technical": "sha256:c01e4a6e2ad44f2e87d5b5e03c980c6315abeece7bc33e3615f75ffc4357eae5"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "line-markers": {
+            "answer": "yes",
+            "evidence": "No point markers on either line; eight regular weekly points."
+          },
+          "line-stepped": {
+            "answer": "n/a",
+            "evidence": "Weekly measured conversion rates, not a value that changes at set moments."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "consulting": {
+          "line-markers": {
+            "answer": "yes",
+            "evidence": "No markers on lines."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "editorial": {
+          "line-markers": {
+            "answer": "yes",
+            "evidence": "No markers."
+          },
+          "line-dashes": {
+            "answer": "n/a",
+            "evidence": "No dashed lines."
+          }
+        },
+        "midnight": {
+          "line-markers": {
+            "answer": "yes",
+            "evidence": "No markers."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "neutral": {
+          "line-gaps": {
+            "answer": "n/a",
+            "evidence": "No missing values."
+          },
+          "line-markers": {
+            "answer": "yes",
+            "evidence": "No markers."
+          },
+          "line-dashes": {
+            "answer": "n/a",
+            "evidence": "No dashed lines."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          }
+        },
+        "technical": {
+          "line-markers": {
+            "answer": "yes",
+            "evidence": "No markers."
+          },
+          "line-dashes": {
+            "answer": "n/a",
+            "evidence": "No dashed lines."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:ba07df0a51e0a1787afdfc69cf6774725988f01d81d1d69d9e1bf6f5ce167fb3",
+      "checklist": "sha256:1760833484860d04357133c6bd95a583011c3556fd9dd903a509692c9ab7e032",
+      "images": {
+        "clinical": "sha256:9f39bbb2ed062c0773cf5d277ef407dfe40114cf7f2ec52ecc50464959e956f0",
+        "consulting": "sha256:30a4565a72717ae681efdd15c3af95896008092b76a7a1499e6e910f41a2e4de",
+        "editorial": "sha256:ccaea888c9bba451439f0ffc3db3a79d333452efff77b5306de9b6eb475045ab",
+        "midnight": "sha256:40a6b3a5d72eac1b150d55489c2147b87877a5f47eb5eb4c5925708416317123",
+        "neutral": "sha256:2a72294e1305f07e7fa37b9f1a63e61e855da8dff6870f20ea6af08d1be1c631",
+        "technical": "sha256:c01e4a6e2ad44f2e87d5b5e03c980c6315abeece7bc33e3615f75ffc4357eae5"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          }
+        },
+        "consulting": {
+          "line-gaps": {
+            "answer": "n/a",
+            "evidence": "No missing values."
+          },
+          "line-stepped": {
+            "answer": "n/a",
+            "evidence": "Weekly measured rates, not a set-moment value."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance mark."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values."
+          }
+        },
+        "editorial": {
+          "line-gaps": {
+            "answer": "n/a",
+            "evidence": "No missing values."
+          },
+          "line-stepped": {
+            "answer": "n/a",
+            "evidence": "Weekly measured rates."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance mark."
+          }
+        },
+        "midnight": {
+          "line-gaps": {
+            "answer": "n/a",
+            "evidence": "No missing values."
+          },
+          "line-stepped": {
+            "answer": "n/a",
+            "evidence": "Weekly measured rates."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance mark."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values."
+          }
+        },
+        "neutral": {
+          "line-stepped": {
+            "answer": "n/a",
+            "evidence": "Weekly measured rates."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance mark."
+          }
+        },
+        "technical": {
+          "line-gaps": {
+            "answer": "n/a",
+            "evidence": "No missing values."
+          },
+          "line-stepped": {
+            "answer": "n/a",
+            "evidence": "Weekly measured rates."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance mark."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:ba07df0a51e0a1787afdfc69cf6774725988f01d81d1d69d9e1bf6f5ce167fb3",
+      "checklist": "sha256:1760833484860d04357133c6bd95a583011c3556fd9dd903a509692c9ab7e032",
+      "images": {
+        "clinical": "sha256:9f39bbb2ed062c0773cf5d277ef407dfe40114cf7f2ec52ecc50464959e956f0",
+        "consulting": "sha256:30a4565a72717ae681efdd15c3af95896008092b76a7a1499e6e910f41a2e4de",
+        "editorial": "sha256:ccaea888c9bba451439f0ffc3db3a79d333452efff77b5306de9b6eb475045ab",
+        "midnight": "sha256:40a6b3a5d72eac1b150d55489c2147b87877a5f47eb5eb4c5925708416317123",
+        "neutral": "sha256:2a72294e1305f07e7fa37b9f1a63e61e855da8dff6870f20ea6af08d1be1c631",
+        "technical": "sha256:c01e4a6e2ad44f2e87d5b5e03c980c6315abeece7bc33e3615f75ffc4357eae5"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values shown."
+          }
+        },
+        "consulting": {
+          "line-dashes": {
+            "answer": "n/a",
+            "evidence": "No dashed lines."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values."
+          }
+        },
+        "midnight": {
+          "line-dashes": {
+            "answer": "n/a",
+            "evidence": "No dashed lines."
+          }
+        },
+        "neutral": {
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values."
+          }
+        },
+        "technical": {
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:ba07df0a51e0a1787afdfc69cf6774725988f01d81d1d69d9e1bf6f5ce167fb3",
+      "checklist": "sha256:1760833484860d04357133c6bd95a583011c3556fd9dd903a509692c9ab7e032",
+      "images": {
+        "clinical": "sha256:9f39bbb2ed062c0773cf5d277ef407dfe40114cf7f2ec52ecc50464959e956f0",
+        "consulting": "sha256:30a4565a72717ae681efdd15c3af95896008092b76a7a1499e6e910f41a2e4de",
+        "editorial": "sha256:ccaea888c9bba451439f0ffc3db3a79d333452efff77b5306de9b6eb475045ab",
+        "midnight": "sha256:40a6b3a5d72eac1b150d55489c2147b87877a5f47eb5eb4c5925708416317123",
+        "neutral": "sha256:2a72294e1305f07e7fa37b9f1a63e61e855da8dff6870f20ea6af08d1be1c631",
+        "technical": "sha256:c01e4a6e2ad44f2e87d5b5e03c980c6315abeece7bc33e3615f75ffc4357eae5"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names."
+          }
+        },
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:f3092c3af8f2abdec8dab0482519dec12d75e68277a83306b334fb6a2498444e",
+      "freshHash": "sha256:9f39bbb2ed062c0773cf5d277ef407dfe40114cf7f2ec52ecc50464959e956f0",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 27
+    },
+    "consulting": {
+      "judgedHash": "sha256:0abdb395f050cc960f346df5dd41da11f6eb247b043f55c3284d198836efbe93",
+      "freshHash": "sha256:30a4565a72717ae681efdd15c3af95896008092b76a7a1499e6e910f41a2e4de",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 29
+    },
+    "editorial": {
+      "judgedHash": "sha256:cbe30d16af7966d1374ea36627bf355970da72efafcdf09dd5ef7fd06ae860ae",
+      "freshHash": "sha256:ccaea888c9bba451439f0ffc3db3a79d333452efff77b5306de9b6eb475045ab",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 11
+    },
+    "midnight": {
+      "judgedHash": "sha256:eb4724339cf7029b587f35b2fe1b483854ed9c184d87e43b2e4fa95600c55898",
+      "freshHash": "sha256:40a6b3a5d72eac1b150d55489c2147b87877a5f47eb5eb4c5925708416317123",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 9
+    },
+    "neutral": {
+      "judgedHash": "sha256:6499974902997d39de6f600facc3b75488043c53580993bcaf891f4da23b2b03",
+      "freshHash": "sha256:2a72294e1305f07e7fa37b9f1a63e61e855da8dff6870f20ea6af08d1be1c631",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 10
+    },
+    "technical": {
+      "judgedHash": "sha256:c01e4a6e2ad44f2e87d5b5e03c980c6315abeece7bc33e3615f75ffc4357eae5",
+      "freshHash": "sha256:c01e4a6e2ad44f2e87d5b5e03c980c6315abeece7bc33e3615f75ffc4357eae5",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

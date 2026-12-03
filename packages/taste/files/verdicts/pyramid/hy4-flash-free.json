@@ -37,22 +37,6 @@
         "answer": "yes",
         "evidence": "Every name is an adjective plus 'clients': Everyday, Affluent, Premier and Private clients."
       },
-      "axis-same-scale": {
-        "answer": "yes",
-        "evidence": "Only one pyramid is shown, so there are no comparable panels with axes to match."
-      },
-      "axis-round-ticks": {
-        "answer": "yes",
-        "evidence": "No numeric ticks or tick labels are drawn anywhere on the block."
-      },
-      "axis-time-direction": {
-        "answer": "yes",
-        "evidence": "No time axis appears in this pyramid."
-      },
-      "axis-horizontal": {
-        "answer": "yes",
-        "evidence": "There are no tick labels, and all visible text including the arrow caption is horizontal."
-      },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "White tier names on the solid blue and the dark grey labels on white are both clearly readable."
@@ -64,10 +48,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The labels use plain words like 'clients' and 'invested' with no separate exhibit text renaming the tiers."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars exist; the tier labels are placed consistently to the right of each tier."
       },
       "label-contrast": {
         "answer": "yes",
@@ -103,21 +83,9 @@
         "answer": "yes",
         "evidence": "The names share the pattern adjective plus 'clients'."
       },
-      "axis-same-scale": {
-        "answer": "yes",
-        "evidence": "There is a single pyramid and no side-by-side panels to compare."
-      },
-      "axis-round-ticks": {
-        "answer": "yes",
-        "evidence": "No labelled tick increments appear on any scale."
-      },
       "axis-time-direction": {
         "answer": "yes",
         "evidence": "Nothing in the image is a time axis."
-      },
-      "axis-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal and there are no tick labels to tilt."
       },
       "axis-contrast": {
         "answer": "yes",
@@ -130,10 +98,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Plain terms 'clients' and 'invested' are used consistently with the tier names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars are present in this block."
       },
       "label-contrast": {
         "answer": "yes",
@@ -169,22 +133,6 @@
         "answer": "yes",
         "evidence": "Each tier name is an adjective followed by 'clients'."
       },
-      "axis-same-scale": {
-        "answer": "yes",
-        "evidence": "Only one pyramid is present, with no comparable panels."
-      },
-      "axis-round-ticks": {
-        "answer": "yes",
-        "evidence": "There are no numeric ticks or tick labels on the figure."
-      },
-      "axis-time-direction": {
-        "answer": "yes",
-        "evidence": "No time axis is shown."
-      },
-      "axis-horizontal": {
-        "answer": "yes",
-        "evidence": "All text, including the arrow caption, sits horizontally and there are no tick labels."
-      },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "White tier text on the brown fill and dark text on the cream background are comfortably legible."
@@ -196,10 +144,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The labels use the same plain client and investment language as the tiers."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars to which a right-edge rule could apply."
       },
       "label-contrast": {
         "answer": "yes",
@@ -235,21 +179,9 @@
         "answer": "yes",
         "evidence": "All names follow the same adjective-plus-clients form."
       },
-      "axis-same-scale": {
-        "answer": "yes",
-        "evidence": "A single pyramid means no comparable panels with different bounds."
-      },
       "axis-round-ticks": {
         "answer": "yes",
         "evidence": "No tick marks or labelled increments are shown."
-      },
-      "axis-time-direction": {
-        "answer": "yes",
-        "evidence": "The figure has no time axis."
-      },
-      "axis-horizontal": {
-        "answer": "yes",
-        "evidence": "There are no tick labels and all text is set horizontally."
       },
       "axis-contrast": {
         "answer": "yes",
@@ -262,10 +194,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Plain client and invested wording is used with no separate exhibit terminology."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The block has no horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -301,22 +229,6 @@
         "answer": "yes",
         "evidence": "The names are all adjective-plus-clients phrases."
       },
-      "axis-same-scale": {
-        "answer": "yes",
-        "evidence": "Only one block is drawn, so no panel axes need to be compared."
-      },
-      "axis-round-ticks": {
-        "answer": "yes",
-        "evidence": "No numeric tick labels are present."
-      },
-      "axis-time-direction": {
-        "answer": "yes",
-        "evidence": "No time axis is visible."
-      },
-      "axis-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal and there are no tick labels."
-      },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "White names on blue and grey labels on white read clearly."
@@ -328,10 +240,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The labels use the same plain terms as the tier names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars in this pyramid."
       },
       "label-contrast": {
         "answer": "yes",
@@ -367,17 +275,9 @@
         "answer": "yes",
         "evidence": "Every tier name is an adjective followed by 'clients'."
       },
-      "axis-same-scale": {
-        "answer": "yes",
-        "evidence": "There is only one pyramid, so no comparable panels exist."
-      },
       "axis-round-ticks": {
         "answer": "yes",
         "evidence": "No labelled tick increments are drawn."
-      },
-      "axis-time-direction": {
-        "answer": "yes",
-        "evidence": "No time axis appears."
       },
       "axis-horizontal": {
         "answer": "yes",
@@ -394,10 +294,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Plain client and investment terms are used throughout."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The block has no horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -620,6 +516,341 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:6abbba1867fc8fc7014606ea8f3a8d4c057fa447e31272c3dcc7300488311127",
+      "checklist": "sha256:cb23b201a22246ab9fe61f1653559326157d352bcb1a970b9d7dbf25778b593e",
+      "images": {
+        "clinical": "sha256:7e4566088bfd5019a17cbe413ed392880f4cc5776bdbc5ba2b0a84f304e23aad",
+        "consulting": "sha256:134f3e5b8a582b195e9de5a0e429a08efce4b0443a66b594fe37e753cf5e57a2",
+        "editorial": "sha256:25958eaf740312d1ef179b98cd4fa77d72d2672a0658a51baceb886345beff0f",
+        "midnight": "sha256:4129581be8ee6038b40da08ea16a88d490c244144ea05d69483dc8080f7bb858",
+        "neutral": "sha256:3ec81ec09c65ba94526917e1f42f7fecea043b953a0374f4879310f1c6053747",
+        "technical": "sha256:acd099f2bfcf5d86d56aebc8b19cb158dd50954a88b2eab5e9c7577498e73275"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "axis-same-scale": {
+            "answer": "yes",
+            "evidence": "Only one pyramid is shown, so there are no comparable panels with axes to match."
+          },
+          "axis-round-ticks": {
+            "answer": "yes",
+            "evidence": "No numeric ticks or tick labels are drawn anywhere on the block."
+          },
+          "axis-time-direction": {
+            "answer": "yes",
+            "evidence": "No time axis appears in this pyramid."
+          },
+          "axis-horizontal": {
+            "answer": "yes",
+            "evidence": "There are no tick labels, and all visible text including the arrow caption is horizontal."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars exist; the tier labels are placed consistently to the right of each tier."
+          }
+        },
+        "consulting": {
+          "axis-same-scale": {
+            "answer": "yes",
+            "evidence": "There is a single pyramid and no side-by-side panels to compare."
+          },
+          "axis-round-ticks": {
+            "answer": "yes",
+            "evidence": "No labelled tick increments appear on any scale."
+          },
+          "axis-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal and there are no tick labels to tilt."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars are present in this block."
+          }
+        },
+        "editorial": {
+          "axis-round-ticks": {
+            "answer": "yes",
+            "evidence": "There are no numeric ticks or tick labels on the figure."
+          },
+          "axis-time-direction": {
+            "answer": "yes",
+            "evidence": "No time axis is shown."
+          },
+          "axis-horizontal": {
+            "answer": "yes",
+            "evidence": "All text, including the arrow caption, sits horizontally and there are no tick labels."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars to which a right-edge rule could apply."
+          }
+        },
+        "neutral": {
+          "axis-round-ticks": {
+            "answer": "yes",
+            "evidence": "No numeric tick labels are present."
+          },
+          "axis-time-direction": {
+            "answer": "yes",
+            "evidence": "No time axis is visible."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars in this pyramid."
+          }
+        },
+        "midnight": {
+          "axis-time-direction": {
+            "answer": "yes",
+            "evidence": "The figure has no time axis."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The block has no horizontal bars."
+          }
+        },
+        "technical": {
+          "axis-time-direction": {
+            "answer": "yes",
+            "evidence": "No time axis appears."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The block has no horizontal bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "axis-same-scale",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "axis-same-scale",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "axis-round-ticks",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "axis-round-ticks",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "axis-round-ticks",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "axis-round-ticks",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "axis-time-direction",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "axis-time-direction",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "axis-time-direction",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "axis-time-direction",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "axis-time-direction",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "axis-horizontal",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "axis-horizontal",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "axis-horizontal",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:6abbba1867fc8fc7014606ea8f3a8d4c057fa447e31272c3dcc7300488311127",
+      "checklist": "sha256:cb23b201a22246ab9fe61f1653559326157d352bcb1a970b9d7dbf25778b593e",
+      "images": {
+        "clinical": "sha256:7e4566088bfd5019a17cbe413ed392880f4cc5776bdbc5ba2b0a84f304e23aad",
+        "consulting": "sha256:134f3e5b8a582b195e9de5a0e429a08efce4b0443a66b594fe37e753cf5e57a2",
+        "editorial": "sha256:25958eaf740312d1ef179b98cd4fa77d72d2672a0658a51baceb886345beff0f",
+        "midnight": "sha256:4129581be8ee6038b40da08ea16a88d490c244144ea05d69483dc8080f7bb858",
+        "neutral": "sha256:3ec81ec09c65ba94526917e1f42f7fecea043b953a0374f4879310f1c6053747",
+        "technical": "sha256:acd099f2bfcf5d86d56aebc8b19cb158dd50954a88b2eab5e9c7577498e73275"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "axis-horizontal": {
+            "answer": "yes",
+            "evidence": "There are no tick labels and all text is set horizontally."
+          }
+        },
+        "neutral": {
+          "axis-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal and there are no tick labels."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
+          "rule": "axis-horizontal",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "axis-horizontal",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:6abbba1867fc8fc7014606ea8f3a8d4c057fa447e31272c3dcc7300488311127",
+      "checklist": "sha256:cb23b201a22246ab9fe61f1653559326157d352bcb1a970b9d7dbf25778b593e",
+      "images": {
+        "clinical": "sha256:7e4566088bfd5019a17cbe413ed392880f4cc5776bdbc5ba2b0a84f304e23aad",
+        "consulting": "sha256:134f3e5b8a582b195e9de5a0e429a08efce4b0443a66b594fe37e753cf5e57a2",
+        "editorial": "sha256:25958eaf740312d1ef179b98cd4fa77d72d2672a0658a51baceb886345beff0f",
+        "midnight": "sha256:4129581be8ee6038b40da08ea16a88d490c244144ea05d69483dc8080f7bb858",
+        "neutral": "sha256:3ec81ec09c65ba94526917e1f42f7fecea043b953a0374f4879310f1c6053747",
+        "technical": "sha256:acd099f2bfcf5d86d56aebc8b19cb158dd50954a88b2eab5e9c7577498e73275"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "axis-same-scale": {
+            "answer": "yes",
+            "evidence": "Only one pyramid is present, with no comparable panels."
+          }
+        },
+        "midnight": {
+          "axis-same-scale": {
+            "answer": "yes",
+            "evidence": "A single pyramid means no comparable panels with different bounds."
+          }
+        },
+        "neutral": {
+          "axis-same-scale": {
+            "answer": "yes",
+            "evidence": "Only one block is drawn, so no panel axes need to be compared."
+          }
+        },
+        "technical": {
+          "axis-same-scale": {
+            "answer": "yes",
+            "evidence": "There is only one pyramid, so no comparable panels exist."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "axis-same-scale",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "axis-same-scale",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "axis-same-scale",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "axis-same-scale",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

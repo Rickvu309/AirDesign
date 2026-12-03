@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:5d2346c2791ce5c705102cfe0339ff535d0a31a47bddf25bbb494825ce6e5fc9",
+    "consulting": "sha256:b3e43536d0cc64a368836d40a77a64942825f5fd8acbc74541e4727557dab8a5",
+    "editorial": "sha256:31c666d0651a99229270aedb5bd48dac010129e38b66261732ac5dcdf6ea04ad",
+    "midnight": "sha256:65d551630ee948f15eb84ff0626985770fd441f057fe17ee6c87de902fc19883",
+    "neutral": "sha256:b03d959b3498e364364798ed646d0d54d528d87cccfaf8bf47a946633f0de3be",
+    "technical": "sha256:ec9bb13f9cf35f690c3bbd7f9f9a97830a002e19be0367eb2396dec3eba02b39"
+  },
   "answers": {
     "clinical": {
       "code-block-01": {
@@ -83,7 +91,7 @@
       },
       "code-block-line-length": {
         "answer": "yes",
-        "evidence": "No code line exceeds roughly 36 characters and none wraps."
+        "evidence": "Longest code line is 'return a.priority - b.priority;' at about 31 characters in the cream-panel listing with rust-orange highlighted lines 3 and 8; no line wraps or runs past the panel."
       }
     },
     "midnight": {
@@ -109,7 +117,7 @@
       },
       "code-block-line-length": {
         "answer": "yes",
-        "evidence": "Longest line is about 36 characters; no wrapping or clipping at the panel edge."
+        "evidence": "On the dark navy panel every one of the 10 lines is under about 31 characters, the longest being 'return a.priority - b.priority;' inside the light-blue highlight bar; nothing soft-wraps or overflows."
       }
     },
     "neutral": {
@@ -161,18 +169,45 @@
       },
       "code-block-line-length": {
         "answer": "yes",
-        "evidence": "No line is longer than about 36 characters and none wraps."
+        "evidence": "Ten short lines in the pale blue-grey panel, longest about 31 characters ('return a.priority - b.priority;' in the dark blue highlight); each line sits whole on one row with no mid-token wrap."
       }
     }
   },
-  "images": {
-    "clinical": "sha256:5d2346c2791ce5c705102cfe0339ff535d0a31a47bddf25bbb494825ce6e5fc9",
-    "consulting": "sha256:b3e43536d0cc64a368836d40a77a64942825f5fd8acbc74541e4727557dab8a5",
-    "editorial": "sha256:31c666d0651a99229270aedb5bd48dac010129e38b66261732ac5dcdf6ea04ad",
-    "midnight": "sha256:65d551630ee948f15eb84ff0626985770fd441f057fe17ee6c87de902fc19883",
-    "neutral": "sha256:b03d959b3498e364364798ed646d0d54d528d87cccfaf8bf47a946633f0de3be",
-    "technical": "sha256:ec9bb13f9cf35f690c3bbd7f9f9a97830a002e19be0367eb2396dec3eba02b39"
-  },
+  "history": [
+    {
+      "definition": "sha256:daa306017d6f73291c24ce9b4631ea8bb4ebae6cb134e4ff8f387207696ffa98",
+      "checklist": "sha256:4f201df206fe383ca4fdbd91c8cabdcc3b8f8e7a459a69f08ff3e923b8c8689e",
+      "images": {
+        "clinical": "sha256:5d2346c2791ce5c705102cfe0339ff535d0a31a47bddf25bbb494825ce6e5fc9",
+        "consulting": "sha256:b3e43536d0cc64a368836d40a77a64942825f5fd8acbc74541e4727557dab8a5",
+        "editorial": "sha256:31c666d0651a99229270aedb5bd48dac010129e38b66261732ac5dcdf6ea04ad",
+        "midnight": "sha256:65d551630ee948f15eb84ff0626985770fd441f057fe17ee6c87de902fc19883",
+        "neutral": "sha256:b03d959b3498e364364798ed646d0d54d528d87cccfaf8bf47a946633f0de3be",
+        "technical": "sha256:ec9bb13f9cf35f690c3bbd7f9f9a97830a002e19be0367eb2396dec3eba02b39"
+      },
+      "date": "2026-12-01",
+      "answers": {
+        "editorial": {
+          "code-block-line-length": {
+            "answer": "yes",
+            "evidence": "No code line exceeds roughly 36 characters and none wraps."
+          }
+        },
+        "midnight": {
+          "code-block-line-length": {
+            "answer": "yes",
+            "evidence": "Longest line is about 36 characters; no wrapping or clipping at the panel edge."
+          }
+        },
+        "technical": {
+          "code-block-line-length": {
+            "answer": "yes",
+            "evidence": "No line is longer than about 36 characters and none wraps."
+          }
+        }
+      }
+    }
+  ],
   "imageDiffs": {
     "clinical": {
       "judgedHash": "sha256:5d2346c2791ce5c705102cfe0339ff535d0a31a47bddf25bbb494825ce6e5fc9",

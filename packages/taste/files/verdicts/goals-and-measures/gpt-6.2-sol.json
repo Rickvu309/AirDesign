@@ -53,10 +53,6 @@
         "answer": "yes",
         "evidence": "Progress to target uses the same term as Target 2027 for the endpoint."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The measure names are separated from the tracks by baseline and target columns."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The headings and labels are dark ink on white."
@@ -788,6 +784,35 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:91fe418e79c52d8b4b57228ee8dcafce8332be38d486813205aca503c11b8903",
+      "checklist": "sha256:832069c40ff19354302168d964718e017d837a40f0ddf2d4e9d77329c8875e0c",
+      "images": {
+        "clinical": "sha256:4770374e5db48510a503190d41ba6e3e80449b4b280c6bad707e5e8c851b3dfe",
+        "consulting": "sha256:6d41258dcf9c5b64bd31a90adb43315db06ad1e783eddae2aa0e7a7cb84e9f63",
+        "editorial": "sha256:8fb819d60f3a7d000e25b8337e76fc8213480597a49bce0e4afa42d1391dae1a",
+        "midnight": "sha256:f884f5e71f0c5ad0ac45c2cecc4cbbf3c79e70f0a63c6945f93805f68afacf0a",
+        "neutral": "sha256:ad1593d02372f54344214624dc466a0822547197596cabdfa2e313159a51460d",
+        "technical": "sha256:09d0a37e15b1b2892cd584661bfe733ecb96155deb9ac5918ee5a9677c8e1cbf"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The measure names are separated from the tracks by baseline and target columns."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

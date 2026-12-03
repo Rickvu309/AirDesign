@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:9c0242193efc514e9ca86314e816dbc7dbf8bc3476f0e415402f1e9e35faa8ff",
+    "consulting": "sha256:74d8e3cf0ec32c04c2220afd7351a3355ac04af8143c3747f4d7913bf836089d",
+    "editorial": "sha256:6ec163ca7ea3d2074d911436e5b582566ab7ca0831ab0e94c37b1ccbc602fd43",
+    "midnight": "sha256:f594d303e9220b9ef6b9f6e102f305c75f9aebda8bcbfcd0c6331839e7477559",
+    "neutral": "sha256:6321618827ff8ebf4d6e43bfd155136f107fc56d644f6600c959433ad9f5f2fd",
+    "technical": "sha256:e353d81bcc14297e65009dc9a90116b6985aa12c6dc36b2210ea8f02279e2864"
+  },
   "answers": {
     "clinical": {
       "lesson-plan-sequence": {
@@ -24,10 +32,6 @@
       "lesson-plan-checks": {
         "answer": "yes",
         "evidence": "'Submit an exit ticket with feedback for a new case' names what learners do to show understanding."
-      },
-      "lesson-plan-time-scales": {
-        "answer": "n/a",
-        "evidence": "Only activity lengths appear; no clock or elapsed times to distinguish."
       },
       "lesson-plan-session": {
         "answer": "n/a",
@@ -53,10 +57,6 @@
         "answer": "yes",
         "evidence": "'Duration', 'min' and 'total' are used consistently with the title's workshop wording."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Header labels slate on white pass 4.5:1."
@@ -64,6 +64,14 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Duration values dark on white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Two-column table of five learning activities and minute durations (5, 5, 25, 5, 5) with a 45 min total; no bars, durations are plain text."
+      },
+      "lesson-plan-time-scales": {
+        "answer": "n/a",
+        "evidence": "Table shows only durations (5, 5, 25, 5, 5 min) and a 45 min total; no clock times or elapsed times appear beside them."
       }
     },
     "consulting": {
@@ -82,10 +90,6 @@
       "lesson-plan-checks": {
         "answer": "yes",
         "evidence": "'Submit an exit ticket with feedback for a new case' is a named learner check."
-      },
-      "lesson-plan-time-scales": {
-        "answer": "n/a",
-        "evidence": "No clock or elapsed times shown."
       },
       "lesson-plan-session": {
         "answer": "n/a",
@@ -111,10 +115,6 @@
         "answer": "yes",
         "evidence": "Plain, consistent terms ('min', 'total')."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey header labels on white above 4.5:1."
@@ -122,6 +122,14 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Black duration text on white."
+      },
+      "lesson-plan-time-scales": {
+        "answer": "n/a",
+        "evidence": "Only activity lengths in minutes and a 45 min total are shown; there are no clock or elapsed-time readings."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Activity names and minute values are plain table text; no horizontal bars."
       }
     },
     "editorial": {
@@ -140,14 +148,6 @@
       "lesson-plan-checks": {
         "answer": "yes",
         "evidence": "Exit ticket row says what learners submit."
-      },
-      "lesson-plan-time-scales": {
-        "answer": "n/a",
-        "evidence": "No clock times."
-      },
-      "lesson-plan-session": {
-        "answer": "n/a",
-        "evidence": "No session length; only the sum 45 min."
       },
       "header-contrast": {
         "answer": "yes",
@@ -169,10 +169,6 @@
         "answer": "yes",
         "evidence": "Consistent plain terms."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Header labels brown-grey on cream above 4.5:1."
@@ -180,6 +176,18 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Dark durations on cream."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Cream table of activities with right-aligned durations and a 45 min total; no drawn bars."
+      },
+      "lesson-plan-time-scales": {
+        "answer": "n/a",
+        "evidence": "Cream table lists durations only; no clock or elapsed times accompany them."
+      },
+      "lesson-plan-session": {
+        "answer": "yes",
+        "evidence": "The slide states 45 min total and the five activities (5 + 5 + 25 + 5 + 5) add up to exactly 45 minutes, so they fit inside it."
       }
     },
     "midnight": {
@@ -198,14 +206,6 @@
       "lesson-plan-checks": {
         "answer": "yes",
         "evidence": "'Submit an exit ticket with feedback for a new case'."
-      },
-      "lesson-plan-time-scales": {
-        "answer": "n/a",
-        "evidence": "No clock times."
-      },
-      "lesson-plan-session": {
-        "answer": "n/a",
-        "evidence": "No session length shown."
       },
       "header-contrast": {
         "answer": "yes",
@@ -227,10 +227,6 @@
         "answer": "yes",
         "evidence": "Consistent plain terms."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light grey-blue headings on dark navy above 4.5:1."
@@ -238,6 +234,18 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "White durations on dark navy."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark table of five activities with minute durations; no horizontal bars next to the labels."
+      },
+      "lesson-plan-session": {
+        "answer": "yes",
+        "evidence": "45 min total at the foot matches the sum of the five durations (5, 5, 25, 5, 5), so nothing overruns the session."
+      },
+      "lesson-plan-time-scales": {
+        "answer": "n/a",
+        "evidence": "No clock or elapsed times beside activity lengths: the dark table shows only a Duration column of 5 min and 25 min entries ending in a '45 min total' line."
       }
     },
     "neutral": {
@@ -256,14 +264,6 @@
       "lesson-plan-checks": {
         "answer": "yes",
         "evidence": "Exit-ticket row names what learners submit."
-      },
-      "lesson-plan-time-scales": {
-        "answer": "n/a",
-        "evidence": "No clock times."
-      },
-      "lesson-plan-session": {
-        "answer": "n/a",
-        "evidence": "No session length shown."
       },
       "header-contrast": {
         "answer": "yes",
@@ -285,10 +285,6 @@
         "answer": "yes",
         "evidence": "Consistent plain terms."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey headers on white above 4.5:1."
@@ -296,6 +292,18 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Dark durations on white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "White table listing activity names and durations with a bold total; no horizontal bars."
+      },
+      "lesson-plan-time-scales": {
+        "answer": "n/a",
+        "evidence": "Neutral table has only a Duration column in minutes; no clock or elapsed times."
+      },
+      "lesson-plan-session": {
+        "answer": "yes",
+        "evidence": "Durations 5, 5, 25, 5 and 5 sum to the stated 45 min total, so the activities fit within it."
       }
     },
     "technical": {
@@ -314,14 +322,6 @@
       "lesson-plan-checks": {
         "answer": "yes",
         "evidence": "'Submit an exit ticket with feedback for a new case' is the check."
-      },
-      "lesson-plan-time-scales": {
-        "answer": "n/a",
-        "evidence": "No clock times."
-      },
-      "lesson-plan-session": {
-        "answer": "n/a",
-        "evidence": "No session length; only sum of rows."
       },
       "header-contrast": {
         "answer": "yes",
@@ -343,10 +343,6 @@
         "answer": "yes",
         "evidence": "Consistent plain terms."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate headers on near-white above 4.5:1."
@@ -354,59 +350,19 @@
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Dark durations on near-white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Pale table of five activities with right-aligned minutes and a 45 min total; no bars."
+      },
+      "lesson-plan-time-scales": {
+        "answer": "n/a",
+        "evidence": "Technical table shows only minute durations and a 45 min total; no clock or elapsed readings."
+      },
+      "lesson-plan-session": {
+        "answer": "yes",
+        "evidence": "The 45 min total equals the sum of the five listed durations (5 + 5 + 25 + 5 + 5)."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:9c0242193efc514e9ca86314e816dbc7dbf8bc3476f0e415402f1e9e35faa8ff",
-    "consulting": "sha256:74d8e3cf0ec32c04c2220afd7351a3355ac04af8143c3747f4d7913bf836089d",
-    "editorial": "sha256:6ec163ca7ea3d2074d911436e5b582566ab7ca0831ab0e94c37b1ccbc602fd43",
-    "midnight": "sha256:f594d303e9220b9ef6b9f6e102f305c75f9aebda8bcbfcd0c6331839e7477559",
-    "neutral": "sha256:6321618827ff8ebf4d6e43bfd155136f107fc56d644f6600c959433ad9f5f2fd",
-    "technical": "sha256:e353d81bcc14297e65009dc9a90116b6985aa12c6dc36b2210ea8f02279e2864"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:9001dc9472bfda03c1433bce2197deec0cfb86301d4e38edce03304570af87f9",
-      "freshHash": "sha256:9c0242193efc514e9ca86314e816dbc7dbf8bc3476f0e415402f1e9e35faa8ff",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 21
-    },
-    "consulting": {
-      "judgedHash": "sha256:284dfc08543aa70b81861287a670074eccaf9d36b7aa22cfaf71340647a74f66",
-      "freshHash": "sha256:74d8e3cf0ec32c04c2220afd7351a3355ac04af8143c3747f4d7913bf836089d",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 16
-    },
-    "editorial": {
-      "judgedHash": "sha256:6ec163ca7ea3d2074d911436e5b582566ab7ca0831ab0e94c37b1ccbc602fd43",
-      "freshHash": "sha256:6ec163ca7ea3d2074d911436e5b582566ab7ca0831ab0e94c37b1ccbc602fd43",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:f594d303e9220b9ef6b9f6e102f305c75f9aebda8bcbfcd0c6331839e7477559",
-      "freshHash": "sha256:f594d303e9220b9ef6b9f6e102f305c75f9aebda8bcbfcd0c6331839e7477559",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:6321618827ff8ebf4d6e43bfd155136f107fc56d644f6600c959433ad9f5f2fd",
-      "freshHash": "sha256:6321618827ff8ebf4d6e43bfd155136f107fc56d644f6600c959433ad9f5f2fd",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:e353d81bcc14297e65009dc9a90116b6985aa12c6dc36b2210ea8f02279e2864",
-      "freshHash": "sha256:e353d81bcc14297e65009dc9a90116b6985aa12c6dc36b2210ea8f02279e2864",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -956,6 +912,183 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:d077321e567e9a51430f75c141a8abe3366213ff8b508da4909cfd2a2a7232e3",
+      "checklist": "sha256:35520e5468aee64b9c664cd5b618cf9cf1c608cde7696bd0089dedbfd254e0ce",
+      "images": {
+        "clinical": "sha256:9c0242193efc514e9ca86314e816dbc7dbf8bc3476f0e415402f1e9e35faa8ff",
+        "consulting": "sha256:74d8e3cf0ec32c04c2220afd7351a3355ac04af8143c3747f4d7913bf836089d",
+        "editorial": "sha256:6ec163ca7ea3d2074d911436e5b582566ab7ca0831ab0e94c37b1ccbc602fd43",
+        "midnight": "sha256:f594d303e9220b9ef6b9f6e102f305c75f9aebda8bcbfcd0c6331839e7477559",
+        "neutral": "sha256:6321618827ff8ebf4d6e43bfd155136f107fc56d644f6600c959433ad9f5f2fd",
+        "technical": "sha256:e353d81bcc14297e65009dc9a90116b6985aa12c6dc36b2210ea8f02279e2864"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:d077321e567e9a51430f75c141a8abe3366213ff8b508da4909cfd2a2a7232e3",
+      "checklist": "sha256:35520e5468aee64b9c664cd5b618cf9cf1c608cde7696bd0089dedbfd254e0ce",
+      "images": {
+        "clinical": "sha256:9c0242193efc514e9ca86314e816dbc7dbf8bc3476f0e415402f1e9e35faa8ff",
+        "consulting": "sha256:74d8e3cf0ec32c04c2220afd7351a3355ac04af8143c3747f4d7913bf836089d",
+        "editorial": "sha256:6ec163ca7ea3d2074d911436e5b582566ab7ca0831ab0e94c37b1ccbc602fd43",
+        "midnight": "sha256:f594d303e9220b9ef6b9f6e102f305c75f9aebda8bcbfcd0c6331839e7477559",
+        "neutral": "sha256:6321618827ff8ebf4d6e43bfd155136f107fc56d644f6600c959433ad9f5f2fd",
+        "technical": "sha256:e353d81bcc14297e65009dc9a90116b6985aa12c6dc36b2210ea8f02279e2864"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "lesson-plan-time-scales": {
+            "answer": "n/a",
+            "evidence": "Only activity lengths appear; no clock or elapsed times to distinguish."
+          }
+        },
+        "consulting": {
+          "lesson-plan-time-scales": {
+            "answer": "n/a",
+            "evidence": "No clock or elapsed times shown."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "editorial": {
+          "lesson-plan-time-scales": {
+            "answer": "n/a",
+            "evidence": "No clock times."
+          },
+          "lesson-plan-session": {
+            "answer": "n/a",
+            "evidence": "No session length; only the sum 45 min."
+          }
+        },
+        "midnight": {
+          "lesson-plan-session": {
+            "answer": "n/a",
+            "evidence": "No session length shown."
+          }
+        },
+        "neutral": {
+          "lesson-plan-time-scales": {
+            "answer": "n/a",
+            "evidence": "No clock times."
+          },
+          "lesson-plan-session": {
+            "answer": "n/a",
+            "evidence": "No session length shown."
+          }
+        },
+        "technical": {
+          "lesson-plan-time-scales": {
+            "answer": "n/a",
+            "evidence": "No clock times."
+          },
+          "lesson-plan-session": {
+            "answer": "n/a",
+            "evidence": "No session length; only sum of rows."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:d077321e567e9a51430f75c141a8abe3366213ff8b508da4909cfd2a2a7232e3",
+      "checklist": "sha256:35520e5468aee64b9c664cd5b618cf9cf1c608cde7696bd0089dedbfd254e0ce",
+      "images": {
+        "clinical": "sha256:9c0242193efc514e9ca86314e816dbc7dbf8bc3476f0e415402f1e9e35faa8ff",
+        "consulting": "sha256:74d8e3cf0ec32c04c2220afd7351a3355ac04af8143c3747f4d7913bf836089d",
+        "editorial": "sha256:6ec163ca7ea3d2074d911436e5b582566ab7ca0831ab0e94c37b1ccbc602fd43",
+        "midnight": "sha256:f594d303e9220b9ef6b9f6e102f305c75f9aebda8bcbfcd0c6331839e7477559",
+        "neutral": "sha256:6321618827ff8ebf4d6e43bfd155136f107fc56d644f6600c959433ad9f5f2fd",
+        "technical": "sha256:e353d81bcc14297e65009dc9a90116b6985aa12c6dc36b2210ea8f02279e2864"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "lesson-plan-time-scales": {
+            "answer": "n/a",
+            "evidence": "No clock times."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:9001dc9472bfda03c1433bce2197deec0cfb86301d4e38edce03304570af87f9",
+      "freshHash": "sha256:9c0242193efc514e9ca86314e816dbc7dbf8bc3476f0e415402f1e9e35faa8ff",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 21
+    },
+    "consulting": {
+      "judgedHash": "sha256:284dfc08543aa70b81861287a670074eccaf9d36b7aa22cfaf71340647a74f66",
+      "freshHash": "sha256:74d8e3cf0ec32c04c2220afd7351a3355ac04af8143c3747f4d7913bf836089d",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 16
+    },
+    "editorial": {
+      "judgedHash": "sha256:6ec163ca7ea3d2074d911436e5b582566ab7ca0831ab0e94c37b1ccbc602fd43",
+      "freshHash": "sha256:6ec163ca7ea3d2074d911436e5b582566ab7ca0831ab0e94c37b1ccbc602fd43",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:f594d303e9220b9ef6b9f6e102f305c75f9aebda8bcbfcd0c6331839e7477559",
+      "freshHash": "sha256:f594d303e9220b9ef6b9f6e102f305c75f9aebda8bcbfcd0c6331839e7477559",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:6321618827ff8ebf4d6e43bfd155136f107fc56d644f6600c959433ad9f5f2fd",
+      "freshHash": "sha256:6321618827ff8ebf4d6e43bfd155136f107fc56d644f6600c959433ad9f5f2fd",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:e353d81bcc14297e65009dc9a90116b6985aa12c6dc36b2210ea8f02279e2864",
+      "freshHash": "sha256:e353d81bcc14297e65009dc9a90116b6985aa12c6dc36b2210ea8f02279e2864",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

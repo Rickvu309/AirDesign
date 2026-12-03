@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:f426efe69ab1893d754835af5406364dd15cdddefa446b54e486c30bb7b5438e",
+    "consulting": "sha256:bb1031165f86a5c889d839ede18f886f601e28ddffe18fcbefb08726442cdeec",
+    "editorial": "sha256:ad4cc63a1d184356b3a8475e6c4ae3eff818dcc3aa0b160156fe2fc3951a000f",
+    "midnight": "sha256:a1e8bbcc200819c1542a959aac28a702e8e76ab23cc8c0412d7351b753fce94d",
+    "neutral": "sha256:7512d65a4936b6eb58de3f2b87eb09c868a0a99929bfd8d6ecb4ec9e71e877aa",
+    "technical": "sha256:9a22ca5cb252aaf962d44033155e556287362272c3c7ef55c3d8477fe107b7a2"
+  },
   "answers": {
     "clinical": {
       "scorecard-complete-ratings": {
@@ -37,10 +45,6 @@
         "answer": "yes",
         "evidence": "Balls are the same size and centred at x 820, 1020 and 1220 in their columns"
       },
-      "scorecard-grouped-items": {
-        "answer": "n/a",
-        "evidence": "Only seven items, under the grouping threshold"
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Initiative names and Value, Ease of delivery, Strategic fit headings name rows and columns"
@@ -49,10 +53,6 @@
         "answer": "yes",
         "evidence": "Key words Very high to Very low are used plainly and consistently"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Measured: names 14.4:1, grey headings 6.4:1"
@@ -60,10 +60,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "The balls cannot name their own levels, so a key is needed"
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacks"
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -84,6 +80,18 @@
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Measured: balls 6.4:1, 'Not assessed' 6.4:1"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Initiative text beside circle ratings in a table; no bars."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The five-step circle key (Very high to Very low) describes rating glyphs, not a stack."
+      },
+      "scorecard-grouped-items": {
+        "answer": "n/a",
+        "evidence": "Not more than about ten items: seven initiatives run from Dynamic pricing to Store format trial in a single ungrouped table with dark blue Harvey balls."
       }
     },
     "consulting": {
@@ -103,10 +111,6 @@
         "answer": "yes",
         "evidence": "Rows fall from Dynamic pricing to Store format trial"
       },
-      "scorecard-shading-not-the-message": {
-        "answer": "n/a",
-        "evidence": "No shading, rules only"
-      },
       "scorecard-rating-key": {
         "answer": "yes",
         "evidence": "Key above the table names the five levels"
@@ -114,10 +118,6 @@
       "scorecard-marks-on-one-centre": {
         "answer": "yes",
         "evidence": "Equal-size balls centred on x 820, 1020, 1220"
-      },
-      "scorecard-grouped-items": {
-        "answer": "n/a",
-        "evidence": "Seven items only"
       },
       "label-identifies-target": {
         "answer": "yes",
@@ -127,10 +127,6 @@
         "answer": "yes",
         "evidence": "Consistent rating words"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Measured: names 17.4:1, headings 5.8:1"
@@ -138,10 +134,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "Balls need a key to name the levels"
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacks"
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -162,6 +154,22 @@
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Measured: balls 5.7:1, 'Not assessed' 5.8:1"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Initiative names in the first column with Harvey-ball ratings in columns; no horizontal bars."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The Very high to Very low key explains rating circles, not segments of a stack."
+      },
+      "scorecard-shading-not-the-message": {
+        "answer": "n/a",
+        "evidence": "No shaded rows or cells: the seven initiative rows sit on plain white, separated only by thin grey rules, with Harvey-ball circles carrying all meaning."
+      },
+      "scorecard-grouped-items": {
+        "answer": "n/a",
+        "evidence": "Not more than ten items: the table has only seven initiatives from Dynamic pricing to Store format trial, listed as one ungrouped set under Value, Ease of delivery and Strategic fit columns."
       }
     },
     "editorial": {
@@ -181,10 +189,6 @@
         "answer": "yes",
         "evidence": "Rows fall from Dynamic pricing to Store format trial"
       },
-      "scorecard-shading-not-the-message": {
-        "answer": "n/a",
-        "evidence": "No shading, rules only"
-      },
       "scorecard-rating-key": {
         "answer": "yes",
         "evidence": "Key above the table names the five levels"
@@ -192,10 +196,6 @@
       "scorecard-marks-on-one-centre": {
         "answer": "yes",
         "evidence": "Equal-size balls centred on x 820, 1020, 1220"
-      },
-      "scorecard-grouped-items": {
-        "answer": "n/a",
-        "evidence": "Seven items only"
       },
       "label-identifies-target": {
         "answer": "yes",
@@ -205,10 +205,6 @@
         "answer": "yes",
         "evidence": "Consistent rating words"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Measured: names 15.4:1, headings 6.0:1 on cream"
@@ -216,10 +212,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "Balls need a key to name the levels"
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacks"
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -240,6 +232,22 @@
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Measured: rust balls 5.3:1, 'Not assessed' 6.0:1"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Initiative labels at left of terracotta rating circles; no horizontal bars."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The circle-fill key above the table is a symbol key, not a stack key."
+      },
+      "scorecard-shading-not-the-message": {
+        "answer": "n/a",
+        "evidence": "Seven initiative rows on a cream page are separated only by hairlines; no rows or cells are shaded."
+      },
+      "scorecard-grouped-items": {
+        "answer": "n/a",
+        "evidence": "Not more than about ten items: only seven initiative rows appear, scored with rust-coloured Harvey balls, and no group headings are needed."
       }
     },
     "midnight": {
@@ -259,10 +267,6 @@
         "answer": "yes",
         "evidence": "Rows fall from Dynamic pricing to Store format trial"
       },
-      "scorecard-shading-not-the-message": {
-        "answer": "n/a",
-        "evidence": "No shading, rules only"
-      },
       "scorecard-rating-key": {
         "answer": "yes",
         "evidence": "Key above the table names the five levels"
@@ -270,10 +274,6 @@
       "scorecard-marks-on-one-centre": {
         "answer": "yes",
         "evidence": "Equal-size balls centred on x 820, 1020, 1220"
-      },
-      "scorecard-grouped-items": {
-        "answer": "n/a",
-        "evidence": "Seven items only"
       },
       "label-identifies-target": {
         "answer": "yes",
@@ -283,10 +283,6 @@
         "answer": "yes",
         "evidence": "Consistent rating words"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Measured: names 16.7:1, headings 7.4:1 on navy"
@@ -294,10 +290,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "Balls need a key to name the levels"
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacks"
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -318,6 +310,22 @@
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Measured: balls 6.7:1, 'Not assessed' 7.4:1"
+      },
+      "scorecard-shading-not-the-message": {
+        "answer": "n/a",
+        "evidence": "Dark rows divided only by thin rules; no row bands or shaded cells are present."
+      },
+      "scorecard-grouped-items": {
+        "answer": "n/a",
+        "evidence": "The seven initiatives are well under ten items."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark table with initiative names beside light-blue circle ratings; no horizontal bars."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The Very high to Very low key describes circle glyphs, not segments of a stack."
       }
     },
     "neutral": {
@@ -337,10 +345,6 @@
         "answer": "yes",
         "evidence": "Rows fall from Dynamic pricing to Store format trial"
       },
-      "scorecard-shading-not-the-message": {
-        "answer": "n/a",
-        "evidence": "No shading, rules only"
-      },
       "scorecard-rating-key": {
         "answer": "yes",
         "evidence": "Key above the table names the five levels"
@@ -348,10 +352,6 @@
       "scorecard-marks-on-one-centre": {
         "answer": "yes",
         "evidence": "Equal-size balls centred on x 820, 1020, 1220"
-      },
-      "scorecard-grouped-items": {
-        "answer": "n/a",
-        "evidence": "Seven items only"
       },
       "label-identifies-target": {
         "answer": "yes",
@@ -361,10 +361,6 @@
         "answer": "yes",
         "evidence": "Consistent rating words"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Measured: names 17.6:1, headings 6.0:1"
@@ -372,10 +368,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "Balls need a key to name the levels"
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacks"
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -396,6 +388,22 @@
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Measured: balls 5.9:1, 'Not assessed' 6.0:1"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Row labels sit beside rating circles, not bars."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "Key of five circle fills maps to glyphs in a table, with no stack."
+      },
+      "scorecard-shading-not-the-message": {
+        "answer": "n/a",
+        "evidence": "White table with royal-blue circles, rows divided by thin rules only; no shaded rows or cells."
+      },
+      "scorecard-grouped-items": {
+        "answer": "n/a",
+        "evidence": "Not more than about ten items: the table has seven rows from Dynamic pricing to Store format trial with royal blue balls and no group bands."
       }
     },
     "technical": {
@@ -415,10 +423,6 @@
         "answer": "yes",
         "evidence": "Rows fall from Dynamic pricing to Store format trial"
       },
-      "scorecard-shading-not-the-message": {
-        "answer": "n/a",
-        "evidence": "No shading, rules only"
-      },
       "scorecard-rating-key": {
         "answer": "yes",
         "evidence": "Key above the table names the five levels"
@@ -426,10 +430,6 @@
       "scorecard-marks-on-one-centre": {
         "answer": "yes",
         "evidence": "Equal-size balls centred on x 820, 1020, 1220"
-      },
-      "scorecard-grouped-items": {
-        "answer": "n/a",
-        "evidence": "Seven items only"
       },
       "label-identifies-target": {
         "answer": "yes",
@@ -439,10 +439,6 @@
         "answer": "yes",
         "evidence": "Consistent rating words"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Measured: names 15.9:1, headings 7.2:1"
@@ -450,10 +446,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "Balls need a key to name the levels"
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacks"
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -474,59 +466,23 @@
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Measured: balls 7.5:1, 'Not assessed' 7.2:1"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Initiatives listed in a column beside circles; no bars."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The Very high to Very low key refers to circle glyphs, not to stacked segments."
+      },
+      "scorecard-shading-not-the-message": {
+        "answer": "n/a",
+        "evidence": "Pale page with navy circles and ruled rows; no row bands or shaded cells appear."
+      },
+      "scorecard-grouped-items": {
+        "answer": "n/a",
+        "evidence": "Not more than about ten items: seven initiatives are scored in navy Harvey balls across Value, Ease of delivery and Strategic fit, with no groups."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:f426efe69ab1893d754835af5406364dd15cdddefa446b54e486c30bb7b5438e",
-    "consulting": "sha256:bb1031165f86a5c889d839ede18f886f601e28ddffe18fcbefb08726442cdeec",
-    "editorial": "sha256:ad4cc63a1d184356b3a8475e6c4ae3eff818dcc3aa0b160156fe2fc3951a000f",
-    "midnight": "sha256:a1e8bbcc200819c1542a959aac28a702e8e76ab23cc8c0412d7351b753fce94d",
-    "neutral": "sha256:7512d65a4936b6eb58de3f2b87eb09c868a0a99929bfd8d6ecb4ec9e71e877aa",
-    "technical": "sha256:9a22ca5cb252aaf962d44033155e556287362272c3c7ef55c3d8477fe107b7a2"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:4948c0cb9a87067a32951cb47a718e6814f43726b86d0e7aaeae3e21764162df",
-      "freshHash": "sha256:f426efe69ab1893d754835af5406364dd15cdddefa446b54e486c30bb7b5438e",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00009645061728395061,
-      "maxChannelDelta": 9
-    },
-    "consulting": {
-      "judgedHash": "sha256:d8e76273529bd140a3d073bf0cac19c58c30ef6bd01da08501c3332efd603d59",
-      "freshHash": "sha256:bb1031165f86a5c889d839ede18f886f601e28ddffe18fcbefb08726442cdeec",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00009645061728395061,
-      "maxChannelDelta": 10
-    },
-    "editorial": {
-      "judgedHash": "sha256:ad4cc63a1d184356b3a8475e6c4ae3eff818dcc3aa0b160156fe2fc3951a000f",
-      "freshHash": "sha256:ad4cc63a1d184356b3a8475e6c4ae3eff818dcc3aa0b160156fe2fc3951a000f",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:a1e8bbcc200819c1542a959aac28a702e8e76ab23cc8c0412d7351b753fce94d",
-      "freshHash": "sha256:a1e8bbcc200819c1542a959aac28a702e8e76ab23cc8c0412d7351b753fce94d",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:7512d65a4936b6eb58de3f2b87eb09c868a0a99929bfd8d6ecb4ec9e71e877aa",
-      "freshHash": "sha256:7512d65a4936b6eb58de3f2b87eb09c868a0a99929bfd8d6ecb4ec9e71e877aa",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:9a22ca5cb252aaf962d44033155e556287362272c3c7ef55c3d8477fe107b7a2",
-      "freshHash": "sha256:9a22ca5cb252aaf962d44033155e556287362272c3c7ef55c3d8477fe107b7a2",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -788,6 +744,234 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:41df5601d6b53c51e26b985e29fe31632e568a32b364e9ffd3eb81e79b500699",
+      "checklist": "sha256:baea1ef035363bc39fa9644b78cbfbdb75391c9a5aee459ae2eb8a7e3c44d0e5",
+      "images": {
+        "clinical": "sha256:f426efe69ab1893d754835af5406364dd15cdddefa446b54e486c30bb7b5438e",
+        "consulting": "sha256:bb1031165f86a5c889d839ede18f886f601e28ddffe18fcbefb08726442cdeec",
+        "editorial": "sha256:ad4cc63a1d184356b3a8475e6c4ae3eff818dcc3aa0b160156fe2fc3951a000f",
+        "midnight": "sha256:a1e8bbcc200819c1542a959aac28a702e8e76ab23cc8c0412d7351b753fce94d",
+        "neutral": "sha256:7512d65a4936b6eb58de3f2b87eb09c868a0a99929bfd8d6ecb4ec9e71e877aa",
+        "technical": "sha256:9a22ca5cb252aaf962d44033155e556287362272c3c7ef55c3d8477fe107b7a2"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars"
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacks"
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars"
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacks"
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars"
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacks"
+          }
+        },
+        "midnight": {
+          "scorecard-shading-not-the-message": {
+            "answer": "n/a",
+            "evidence": "No shading, rules only"
+          },
+          "scorecard-grouped-items": {
+            "answer": "n/a",
+            "evidence": "Seven items only"
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars"
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacks"
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars"
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacks"
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:41df5601d6b53c51e26b985e29fe31632e568a32b364e9ffd3eb81e79b500699",
+      "checklist": "sha256:baea1ef035363bc39fa9644b78cbfbdb75391c9a5aee459ae2eb8a7e3c44d0e5",
+      "images": {
+        "clinical": "sha256:f426efe69ab1893d754835af5406364dd15cdddefa446b54e486c30bb7b5438e",
+        "consulting": "sha256:bb1031165f86a5c889d839ede18f886f601e28ddffe18fcbefb08726442cdeec",
+        "editorial": "sha256:ad4cc63a1d184356b3a8475e6c4ae3eff818dcc3aa0b160156fe2fc3951a000f",
+        "midnight": "sha256:a1e8bbcc200819c1542a959aac28a702e8e76ab23cc8c0412d7351b753fce94d",
+        "neutral": "sha256:7512d65a4936b6eb58de3f2b87eb09c868a0a99929bfd8d6ecb4ec9e71e877aa",
+        "technical": "sha256:9a22ca5cb252aaf962d44033155e556287362272c3c7ef55c3d8477fe107b7a2"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "scorecard-shading-not-the-message": {
+            "answer": "n/a",
+            "evidence": "No shading, rules only"
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars"
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacks"
+          }
+        },
+        "neutral": {
+          "scorecard-shading-not-the-message": {
+            "answer": "n/a",
+            "evidence": "No shading, rules only"
+          }
+        },
+        "technical": {
+          "scorecard-shading-not-the-message": {
+            "answer": "n/a",
+            "evidence": "No shading, rules only"
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:41df5601d6b53c51e26b985e29fe31632e568a32b364e9ffd3eb81e79b500699",
+      "checklist": "sha256:baea1ef035363bc39fa9644b78cbfbdb75391c9a5aee459ae2eb8a7e3c44d0e5",
+      "images": {
+        "clinical": "sha256:f426efe69ab1893d754835af5406364dd15cdddefa446b54e486c30bb7b5438e",
+        "consulting": "sha256:bb1031165f86a5c889d839ede18f886f601e28ddffe18fcbefb08726442cdeec",
+        "editorial": "sha256:ad4cc63a1d184356b3a8475e6c4ae3eff818dcc3aa0b160156fe2fc3951a000f",
+        "midnight": "sha256:a1e8bbcc200819c1542a959aac28a702e8e76ab23cc8c0412d7351b753fce94d",
+        "neutral": "sha256:7512d65a4936b6eb58de3f2b87eb09c868a0a99929bfd8d6ecb4ec9e71e877aa",
+        "technical": "sha256:9a22ca5cb252aaf962d44033155e556287362272c3c7ef55c3d8477fe107b7a2"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "scorecard-grouped-items": {
+            "answer": "n/a",
+            "evidence": "Only seven items, under the grouping threshold"
+          }
+        },
+        "consulting": {
+          "scorecard-shading-not-the-message": {
+            "answer": "n/a",
+            "evidence": "No shading, rules only"
+          }
+        },
+        "editorial": {
+          "scorecard-grouped-items": {
+            "answer": "n/a",
+            "evidence": "Seven items only"
+          }
+        },
+        "neutral": {
+          "scorecard-grouped-items": {
+            "answer": "n/a",
+            "evidence": "Seven items only"
+          }
+        },
+        "technical": {
+          "scorecard-grouped-items": {
+            "answer": "n/a",
+            "evidence": "Seven items only"
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:41df5601d6b53c51e26b985e29fe31632e568a32b364e9ffd3eb81e79b500699",
+      "checklist": "sha256:baea1ef035363bc39fa9644b78cbfbdb75391c9a5aee459ae2eb8a7e3c44d0e5",
+      "images": {
+        "clinical": "sha256:f426efe69ab1893d754835af5406364dd15cdddefa446b54e486c30bb7b5438e",
+        "consulting": "sha256:bb1031165f86a5c889d839ede18f886f601e28ddffe18fcbefb08726442cdeec",
+        "editorial": "sha256:ad4cc63a1d184356b3a8475e6c4ae3eff818dcc3aa0b160156fe2fc3951a000f",
+        "midnight": "sha256:a1e8bbcc200819c1542a959aac28a702e8e76ab23cc8c0412d7351b753fce94d",
+        "neutral": "sha256:7512d65a4936b6eb58de3f2b87eb09c868a0a99929bfd8d6ecb4ec9e71e877aa",
+        "technical": "sha256:9a22ca5cb252aaf962d44033155e556287362272c3c7ef55c3d8477fe107b7a2"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "scorecard-grouped-items": {
+            "answer": "n/a",
+            "evidence": "Seven items only"
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:4948c0cb9a87067a32951cb47a718e6814f43726b86d0e7aaeae3e21764162df",
+      "freshHash": "sha256:f426efe69ab1893d754835af5406364dd15cdddefa446b54e486c30bb7b5438e",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 9
+    },
+    "consulting": {
+      "judgedHash": "sha256:d8e76273529bd140a3d073bf0cac19c58c30ef6bd01da08501c3332efd603d59",
+      "freshHash": "sha256:bb1031165f86a5c889d839ede18f886f601e28ddffe18fcbefb08726442cdeec",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 10
+    },
+    "editorial": {
+      "judgedHash": "sha256:ad4cc63a1d184356b3a8475e6c4ae3eff818dcc3aa0b160156fe2fc3951a000f",
+      "freshHash": "sha256:ad4cc63a1d184356b3a8475e6c4ae3eff818dcc3aa0b160156fe2fc3951a000f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:a1e8bbcc200819c1542a959aac28a702e8e76ab23cc8c0412d7351b753fce94d",
+      "freshHash": "sha256:a1e8bbcc200819c1542a959aac28a702e8e76ab23cc8c0412d7351b753fce94d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:7512d65a4936b6eb58de3f2b87eb09c868a0a99929bfd8d6ecb4ec9e71e877aa",
+      "freshHash": "sha256:7512d65a4936b6eb58de3f2b87eb09c868a0a99929bfd8d6ecb4ec9e71e877aa",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:9a22ca5cb252aaf962d44033155e556287362272c3c7ef55c3d8477fe107b7a2",
+      "freshHash": "sha256:9a22ca5cb252aaf962d44033155e556287362272c3c7ef55c3d8477fe107b7a2",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

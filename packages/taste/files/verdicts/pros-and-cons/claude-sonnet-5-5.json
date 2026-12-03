@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:3b57d9fc7739a7e056bd40fe4d82019cc60d163efcac9f3cffc01b407487aed7",
+    "consulting": "sha256:0507e75fc77adc3bc04329cdb928f5d21d65ad02119d1aa459c894e285629f97",
+    "editorial": "sha256:f1d3c9ea38f11f4c108223eb9f71a77e13da16f56f55007c570af33985955059",
+    "midnight": "sha256:6fcbe8762ae84ea09652da447088bc86e0eed6ffddb8240bec493fc398662d63",
+    "neutral": "sha256:588418750542ddc3b124ea266889a826bce7e1e8c99aa2813a58878a2814472b",
+    "technical": "sha256:499328ee5bedf721245ca5fe471b68894e2168e7c2850eabca895870d4da2729"
+  },
   "answers": {
     "clinical": {
       "pros-and-cons-one-subject": {
@@ -24,10 +32,6 @@
       "pros-and-cons-sides-named": {
         "answer": "yes",
         "evidence": "Grey header bars read 'Advantages' and 'Disadvantages' above each list."
-      },
-      "pros-and-cons-mark-pair": {
-        "answer": "yes",
-        "evidence": "Sides are carried by headings, not marks; both lists use the same plain bullet, so the rule does not apply."
       },
       "pros-and-cons-not-colour-alone": {
         "answer": "yes",
@@ -65,17 +69,21 @@
         "answer": "yes",
         "evidence": "Each list sits under its Advantages or Disadvantages heading."
       },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No bullet ends in a semicolon, comma or conjunction."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "Every bullet uses the same round dot, with no change of icon."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark grey bullet text on white, comfortably above 4.5:1."
+      },
+      "pros-and-cons-mark-pair": {
+        "answer": "n/a",
+        "evidence": "The two sides are carried by the text headings Advantages and Disadvantages in grey header bars; no marks or icons stand for them."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Items like 'A $1.4M cut in yearly hosting cost' and 'Two legacy systems to rework first' end plainly; the only comma sits mid-line in 'One security model to audit, not three'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Every item in both cards leads with the same small bullet dot; there are no icons."
       }
     },
     "consulting": {
@@ -94,10 +102,6 @@
       "pros-and-cons-sides-named": {
         "answer": "yes",
         "evidence": "Grey bars carry the headings 'Advantages' and 'Disadvantages'."
-      },
-      "pros-and-cons-mark-pair": {
-        "answer": "yes",
-        "evidence": "Headings carry the sides; the identical bullets are not used as side marks, so the rule does not apply."
       },
       "pros-and-cons-not-colour-alone": {
         "answer": "yes",
@@ -146,6 +150,10 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark text on white, far above 4.5:1."
+      },
+      "pros-and-cons-mark-pair": {
+        "answer": "n/a",
+        "evidence": "Advantages and Disadvantages are named in bold headings over each card; no marks carry the sides."
       }
     },
     "editorial": {
@@ -164,10 +172,6 @@
       "pros-and-cons-sides-named": {
         "answer": "yes",
         "evidence": "Beige header bars read 'Advantages' and 'Disadvantages'."
-      },
-      "pros-and-cons-mark-pair": {
-        "answer": "yes",
-        "evidence": "Sides are named by headings, and the bullets are identical, so the rule does not apply."
       },
       "pros-and-cons-not-colour-alone": {
         "answer": "yes",
@@ -205,10 +209,6 @@
         "answer": "yes",
         "evidence": "Each list sits under a named heading."
       },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No bullet ends in punctuation or a conjunction."
-      },
       "list-item-icon-consistency": {
         "answer": "yes",
         "evidence": "One dot style throughout."
@@ -216,6 +216,14 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark text on a cream-white box, well above 4.5:1."
+      },
+      "pros-and-cons-mark-pair": {
+        "answer": "n/a",
+        "evidence": "Beige card headers say Advantages and Disadvantages in words; there are no marks."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Seven bullets, for example 'Fewer platform skills to hire' and 'No rival bid to hold prices down', finish without a semicolon, comma or conjunction."
       }
     },
     "midnight": {
@@ -234,10 +242,6 @@
       "pros-and-cons-sides-named": {
         "answer": "yes",
         "evidence": "Dark slate header bars carry 'Advantages' and 'Disadvantages'."
-      },
-      "pros-and-cons-mark-pair": {
-        "answer": "yes",
-        "evidence": "Headings name the sides; bullets are identical, so the rule does not apply."
       },
       "pros-and-cons-not-colour-alone": {
         "answer": "yes",
@@ -286,6 +290,10 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-white text on dark navy, far above 4.5:1."
+      },
+      "pros-and-cons-mark-pair": {
+        "answer": "n/a",
+        "evidence": "Dark rounded cards titled Advantages and Disadvantages; the sides are carried by headings rather than marks."
       }
     },
     "neutral": {
@@ -304,10 +312,6 @@
       "pros-and-cons-sides-named": {
         "answer": "yes",
         "evidence": "Light grey header bars say 'Advantages' and 'Disadvantages'."
-      },
-      "pros-and-cons-mark-pair": {
-        "answer": "yes",
-        "evidence": "Headings carry the sides and bullets are identical, so the rule does not apply."
       },
       "pros-and-cons-not-colour-alone": {
         "answer": "yes",
@@ -333,10 +337,6 @@
         "answer": "yes",
         "evidence": "All bullets are noun phrases."
       },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "No ranking or sequence, so no numbers needed."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "Bullets used for unordered points."
@@ -356,6 +356,14 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark text on white, above 4.5:1."
+      },
+      "pros-and-cons-mark-pair": {
+        "answer": "n/a",
+        "evidence": "Two light cards with text headings Advantages and Disadvantages; no plus or minus marks are used."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered items: Advantages and Disadvantages are boxed bullet lists of independent points like An 18% volume discount from year two, with no sequence or ranking."
       }
     },
     "technical": {
@@ -427,58 +435,6 @@
         "answer": "yes",
         "evidence": "Dark text on near-white, well above 4.5:1."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:3b57d9fc7739a7e056bd40fe4d82019cc60d163efcac9f3cffc01b407487aed7",
-    "consulting": "sha256:0507e75fc77adc3bc04329cdb928f5d21d65ad02119d1aa459c894e285629f97",
-    "editorial": "sha256:f1d3c9ea38f11f4c108223eb9f71a77e13da16f56f55007c570af33985955059",
-    "midnight": "sha256:6fcbe8762ae84ea09652da447088bc86e0eed6ffddb8240bec493fc398662d63",
-    "neutral": "sha256:588418750542ddc3b124ea266889a826bce7e1e8c99aa2813a58878a2814472b",
-    "technical": "sha256:499328ee5bedf721245ca5fe471b68894e2168e7c2850eabca895870d4da2729"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:3b57d9fc7739a7e056bd40fe4d82019cc60d163efcac9f3cffc01b407487aed7",
-      "freshHash": "sha256:3b57d9fc7739a7e056bd40fe4d82019cc60d163efcac9f3cffc01b407487aed7",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:0507e75fc77adc3bc04329cdb928f5d21d65ad02119d1aa459c894e285629f97",
-      "freshHash": "sha256:0507e75fc77adc3bc04329cdb928f5d21d65ad02119d1aa459c894e285629f97",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:f1d3c9ea38f11f4c108223eb9f71a77e13da16f56f55007c570af33985955059",
-      "freshHash": "sha256:f1d3c9ea38f11f4c108223eb9f71a77e13da16f56f55007c570af33985955059",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:6fcbe8762ae84ea09652da447088bc86e0eed6ffddb8240bec493fc398662d63",
-      "freshHash": "sha256:6fcbe8762ae84ea09652da447088bc86e0eed6ffddb8240bec493fc398662d63",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:588418750542ddc3b124ea266889a826bce7e1e8c99aa2813a58878a2814472b",
-      "freshHash": "sha256:588418750542ddc3b124ea266889a826bce7e1e8c99aa2813a58878a2814472b",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:499328ee5bedf721245ca5fe471b68894e2168e7c2850eabca895870d4da2729",
-      "freshHash": "sha256:499328ee5bedf721245ca5fe471b68894e2168e7c2850eabca895870d4da2729",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -692,6 +648,128 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:5a41ce1f8d04619885c69b2dbe4ba391e2180a7d87a1b3d49a858e4d2b0af067",
+      "checklist": "sha256:a2028b7c615f3905c24fc158c339ccd64603b502f56d5ff52c7b997e2487c575",
+      "images": {
+        "clinical": "sha256:3b57d9fc7739a7e056bd40fe4d82019cc60d163efcac9f3cffc01b407487aed7",
+        "consulting": "sha256:0507e75fc77adc3bc04329cdb928f5d21d65ad02119d1aa459c894e285629f97",
+        "editorial": "sha256:f1d3c9ea38f11f4c108223eb9f71a77e13da16f56f55007c570af33985955059",
+        "midnight": "sha256:6fcbe8762ae84ea09652da447088bc86e0eed6ffddb8240bec493fc398662d63",
+        "neutral": "sha256:588418750542ddc3b124ea266889a826bce7e1e8c99aa2813a58878a2814472b",
+        "technical": "sha256:499328ee5bedf721245ca5fe471b68894e2168e7c2850eabca895870d4da2729"
+      },
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "pros-and-cons-mark-pair": {
+            "answer": "yes",
+            "evidence": "Sides are carried by headings, not marks; both lists use the same plain bullet, so the rule does not apply."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No bullet ends in a semicolon, comma or conjunction."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "Every bullet uses the same round dot, with no change of icon."
+          }
+        },
+        "consulting": {
+          "pros-and-cons-mark-pair": {
+            "answer": "yes",
+            "evidence": "Headings carry the sides; the identical bullets are not used as side marks, so the rule does not apply."
+          }
+        },
+        "editorial": {
+          "pros-and-cons-mark-pair": {
+            "answer": "yes",
+            "evidence": "Sides are named by headings, and the bullets are identical, so the rule does not apply."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No bullet ends in punctuation or a conjunction."
+          }
+        },
+        "midnight": {
+          "pros-and-cons-mark-pair": {
+            "answer": "yes",
+            "evidence": "Headings name the sides; bullets are identical, so the rule does not apply."
+          }
+        },
+        "neutral": {
+          "pros-and-cons-mark-pair": {
+            "answer": "yes",
+            "evidence": "Headings carry the sides and bullets are identical, so the rule does not apply."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:5a41ce1f8d04619885c69b2dbe4ba391e2180a7d87a1b3d49a858e4d2b0af067",
+      "checklist": "sha256:a2028b7c615f3905c24fc158c339ccd64603b502f56d5ff52c7b997e2487c575",
+      "images": {
+        "clinical": "sha256:3b57d9fc7739a7e056bd40fe4d82019cc60d163efcac9f3cffc01b407487aed7",
+        "consulting": "sha256:0507e75fc77adc3bc04329cdb928f5d21d65ad02119d1aa459c894e285629f97",
+        "editorial": "sha256:f1d3c9ea38f11f4c108223eb9f71a77e13da16f56f55007c570af33985955059",
+        "midnight": "sha256:6fcbe8762ae84ea09652da447088bc86e0eed6ffddb8240bec493fc398662d63",
+        "neutral": "sha256:588418750542ddc3b124ea266889a826bce7e1e8c99aa2813a58878a2814472b",
+        "technical": "sha256:499328ee5bedf721245ca5fe471b68894e2168e7c2850eabca895870d4da2729"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "neutral": {
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "No ranking or sequence, so no numbers needed."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:3b57d9fc7739a7e056bd40fe4d82019cc60d163efcac9f3cffc01b407487aed7",
+      "freshHash": "sha256:3b57d9fc7739a7e056bd40fe4d82019cc60d163efcac9f3cffc01b407487aed7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:0507e75fc77adc3bc04329cdb928f5d21d65ad02119d1aa459c894e285629f97",
+      "freshHash": "sha256:0507e75fc77adc3bc04329cdb928f5d21d65ad02119d1aa459c894e285629f97",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:f1d3c9ea38f11f4c108223eb9f71a77e13da16f56f55007c570af33985955059",
+      "freshHash": "sha256:f1d3c9ea38f11f4c108223eb9f71a77e13da16f56f55007c570af33985955059",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:6fcbe8762ae84ea09652da447088bc86e0eed6ffddb8240bec493fc398662d63",
+      "freshHash": "sha256:6fcbe8762ae84ea09652da447088bc86e0eed6ffddb8240bec493fc398662d63",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:588418750542ddc3b124ea266889a826bce7e1e8c99aa2813a58878a2814472b",
+      "freshHash": "sha256:588418750542ddc3b124ea266889a826bce7e1e8c99aa2813a58878a2814472b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:499328ee5bedf721245ca5fe471b68894e2168e7c2850eabca895870d4da2729",
+      "freshHash": "sha256:499328ee5bedf721245ca5fe471b68894e2168e7c2850eabca895870d4da2729",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

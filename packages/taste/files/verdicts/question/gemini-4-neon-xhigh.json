@@ -1,0 +1,80 @@
+{
+  "block": "question",
+  "definition": "sha256:827e88d58e1b430c34f6cce46325013917d85453e03dee4b9c0acb5517feda2a",
+  "checklist": "sha256:0eb6d90e38d13942738a09369325e417235fcb4f69b1845d674a424e5b633c9b",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:ca20838810a8230b2ee3f11e3e6e8052f54546655b62bf966c5986b828d04d2f",
+    "consulting": "sha256:f2565077face138f35934ff76253b8e4c5394f77dde1f2aabcb9606bdd589203",
+    "editorial": "sha256:036a6d8f0b29eaaf75a6e0bfaf280e7706194eec4fdd6252c4a7a2a2a863c527",
+    "midnight": "sha256:89440113e38bcd7dda8b29559e24c1cd8337a158857326d185c58c367e879021",
+    "neutral": "sha256:6fef002a4ff523bd02ad3bd45ecab4c934fe5a6be7116b1d184d87a7a7b0ac18",
+    "technical": "sha256:424930c158a93b165bbb79ae4ac9ffd483adb1eb78723ca6ffeabc47f66a8bd7"
+  },
+  "answers": {
+    "clinical": {
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "The exhibit shows no labels to associate with a target; the white clinical slide displays only a large bold dark slate-navy sans-serif two-line question (\"What would double our exports by 2030?\") and a muted slate-blue subtitle (\"We asked 40 exporters what stands in their way\")."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The exhibit shows no labels to check for plain-language consistency; it consists solely of the bold dark sans display question and its single-line slate-blue context sentence on an otherwise empty white canvas."
+      }
+    },
+    "consulting": {
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "The exhibit shows no labels naming any object; on a white canvas, it renders only the bold navy serif headline \"What would double our exports by 2030?\" above the muted grey sans-serif subtitle \"We asked 40 exporters what stands in their way\"."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The exhibit shows no labels to compare with accompanying text; the white consulting slide holds only two typographic lines—a serif display question and a grey sans explanatory subtitle—with no badges, callouts, or diagram labels."
+      }
+    },
+    "editorial": {
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "The exhibit shows no labels identifying a target; set on warm cream paper, the slide presents only a large charcoal serif two-line question (\"What would double our exports by 2030?\") and a muted warm-taupe grotesque subtitle below it."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The exhibit shows no labels to test against exhibit copy; the cream editorial slide contains only the bold charcoal serif question and the single warm-taupe subtitle sentence, with no tags, headers, or labeled graphics."
+      }
+    },
+    "midnight": {
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "The exhibit shows no labels pointing to targets; on a deep midnight-navy background, it shows only the bold white sans-serif question \"What would double our exports by 2030?\" paired with a muted cool-slate subtitle underneath."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The exhibit shows no labels to evaluate for plain-language terminology; the dark navy slide displays only the large white sans question and its single steel-blue subline with open space around them."
+      }
+    },
+    "neutral": {
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "The exhibit shows no labels naming any visual target; on a pure white slide, it shows only the bold black grotesque two-line question \"What would double our exports by 2030?\" above a mid-grey grotesque subtitle sentence."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The exhibit shows no labels whose wording can be compared to exhibit prose; this neutral white slide features only a black grotesque display question and one grey subtitle line."
+      }
+    },
+    "technical": {
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "The exhibit shows no labels targeting any element; on a pale cool ice-blue canvas, it contains only the bold deep-navy geometric sans question \"What would double our exports by 2030?\" and a slate-blue single-line subtitle below."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The exhibit shows no labels to check against accompanying text; the pale ice-blue technical slide holds only the geometric sans headline question and the muted slate context sentence."
+      }
+    }
+  }
+}

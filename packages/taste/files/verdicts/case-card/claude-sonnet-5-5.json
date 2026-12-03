@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:1c3faff16679a2503a64a68cd55ee36e823bdaa73f65d231bc02e37d9cd487e1",
+    "consulting": "sha256:e91ab9105c7201b13ef2e66d5bb706b8d31926fc3472e8af28c00f577e341f6f",
+    "editorial": "sha256:22de0bd6b22e8e216bd729f964e538ca9e95d93695fa0b1642c23de120b7c1a2",
+    "midnight": "sha256:0b8adcd1d37a2fa4051afa81e106854a298f657c46c5827bf1f7f444d0d47d11",
+    "neutral": "sha256:eba97a4ad89df0e61ba7bbeed39ef673ab535fcaf674d65353769db636b82c9e",
+    "technical": "sha256:d1ee8307f11b06543761919632eb6b37127118a51e906d15ae2479f81d4ec961"
+  },
   "answers": {
     "clinical": {
       "case-card-order": {
@@ -45,13 +53,13 @@
         "answer": "yes",
         "evidence": "Labels use plain words (trucks, boxes, crane) that match the description text."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars on the slide; the rule does not apply."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark bold labels and slate-grey notes on pale grey cards are legible."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Two grey case cards (North Sea terminal and Baltic port) with large -38% and +24% figures in blue; no horizontal bars."
       }
     },
     "consulting": {
@@ -91,13 +99,13 @@
         "answer": "yes",
         "evidence": "Labels use the same plain words as the description lines."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars on the slide; the rule does not apply."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy labels and mid-grey notes on light grey cards are readable."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Two light-grey cards with serif blue -38% and +24% numbers; no horizontal bars with labels."
       }
     },
     "editorial": {
@@ -137,13 +145,13 @@
         "answer": "yes",
         "evidence": "Labels use the plain words from the description text."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars; the rule does not apply."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark bold labels and brown-grey notes on beige cards are legible; the rust figures are large text."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Beige cards with terracotta serif numerals -38% and +24%; the figures are text, not bars."
       }
     },
     "midnight": {
@@ -183,13 +191,13 @@
         "answer": "yes",
         "evidence": "Labels use the plain words found in the description text."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars; the rule does not apply."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White labels and grey-blue notes on dark navy cards are readable."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark rounded cards with light-blue -38% and +24% headline numbers; no bars."
       }
     },
     "neutral": {
@@ -229,13 +237,13 @@
         "answer": "yes",
         "evidence": "Labels use plain words that match the description text."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars; the rule does not apply."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels and grey notes on pale cards are legible."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Soft grey rounded cards with blue large numerals; no horizontal bars beside labels."
       }
     },
     "technical": {
@@ -275,66 +283,14 @@
         "answer": "yes",
         "evidence": "Labels use plain words that match the description text."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars on the slide; the rule does not apply."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels and slate notes on pale blue-grey cards are clearly legible."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Pale cards with navy -38% and +24% figures and metric captions; no bars."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:1c3faff16679a2503a64a68cd55ee36e823bdaa73f65d231bc02e37d9cd487e1",
-    "consulting": "sha256:e91ab9105c7201b13ef2e66d5bb706b8d31926fc3472e8af28c00f577e341f6f",
-    "editorial": "sha256:22de0bd6b22e8e216bd729f964e538ca9e95d93695fa0b1642c23de120b7c1a2",
-    "midnight": "sha256:0b8adcd1d37a2fa4051afa81e106854a298f657c46c5827bf1f7f444d0d47d11",
-    "neutral": "sha256:eba97a4ad89df0e61ba7bbeed39ef673ab535fcaf674d65353769db636b82c9e",
-    "technical": "sha256:d1ee8307f11b06543761919632eb6b37127118a51e906d15ae2479f81d4ec961"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:1c3faff16679a2503a64a68cd55ee36e823bdaa73f65d231bc02e37d9cd487e1",
-      "freshHash": "sha256:1c3faff16679a2503a64a68cd55ee36e823bdaa73f65d231bc02e37d9cd487e1",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:e91ab9105c7201b13ef2e66d5bb706b8d31926fc3472e8af28c00f577e341f6f",
-      "freshHash": "sha256:e91ab9105c7201b13ef2e66d5bb706b8d31926fc3472e8af28c00f577e341f6f",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:8d191279c785a0d73f1336a576344089ac8df7b93b94a353aeca561c73526942",
-      "freshHash": "sha256:22de0bd6b22e8e216bd729f964e538ca9e95d93695fa0b1642c23de120b7c1a2",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 6
-    },
-    "midnight": {
-      "judgedHash": "sha256:efd42d13d7b3653535eda8c53975221996d087055e74e45706e09486fb8c59e9",
-      "freshHash": "sha256:0b8adcd1d37a2fa4051afa81e106854a298f657c46c5827bf1f7f444d0d47d11",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 4
-    },
-    "neutral": {
-      "judgedHash": "sha256:157499bfa05e938244f5833b2c7df384c1551613ca9d1433c6a16ab3db27715f",
-      "freshHash": "sha256:eba97a4ad89df0e61ba7bbeed39ef673ab535fcaf674d65353769db636b82c9e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 5
-    },
-    "technical": {
-      "judgedHash": "sha256:d1ee8307f11b06543761919632eb6b37127118a51e906d15ae2479f81d4ec961",
-      "freshHash": "sha256:d1ee8307f11b06543761919632eb6b37127118a51e906d15ae2479f81d4ec961",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -620,6 +576,101 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:7f0237acf32b2d5f7b7a3f49b9899a929628e0c3f40659853e81c62f94053dd3",
+      "checklist": "sha256:5bccc1a0ecc81e32cd8dbc25c2b26a3daa97492f30ef37ad83a64f57a7b1c12c",
+      "images": {
+        "clinical": "sha256:1c3faff16679a2503a64a68cd55ee36e823bdaa73f65d231bc02e37d9cd487e1",
+        "consulting": "sha256:e91ab9105c7201b13ef2e66d5bb706b8d31926fc3472e8af28c00f577e341f6f",
+        "editorial": "sha256:22de0bd6b22e8e216bd729f964e538ca9e95d93695fa0b1642c23de120b7c1a2",
+        "midnight": "sha256:0b8adcd1d37a2fa4051afa81e106854a298f657c46c5827bf1f7f444d0d47d11",
+        "neutral": "sha256:eba97a4ad89df0e61ba7bbeed39ef673ab535fcaf674d65353769db636b82c9e",
+        "technical": "sha256:d1ee8307f11b06543761919632eb6b37127118a51e906d15ae2479f81d4ec961"
+      },
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars on the slide; the rule does not apply."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars on the slide; the rule does not apply."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars; the rule does not apply."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars; the rule does not apply."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars; the rule does not apply."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars on the slide; the rule does not apply."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:1c3faff16679a2503a64a68cd55ee36e823bdaa73f65d231bc02e37d9cd487e1",
+      "freshHash": "sha256:1c3faff16679a2503a64a68cd55ee36e823bdaa73f65d231bc02e37d9cd487e1",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:e91ab9105c7201b13ef2e66d5bb706b8d31926fc3472e8af28c00f577e341f6f",
+      "freshHash": "sha256:e91ab9105c7201b13ef2e66d5bb706b8d31926fc3472e8af28c00f577e341f6f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:8d191279c785a0d73f1336a576344089ac8df7b93b94a353aeca561c73526942",
+      "freshHash": "sha256:22de0bd6b22e8e216bd729f964e538ca9e95d93695fa0b1642c23de120b7c1a2",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    },
+    "midnight": {
+      "judgedHash": "sha256:efd42d13d7b3653535eda8c53975221996d087055e74e45706e09486fb8c59e9",
+      "freshHash": "sha256:0b8adcd1d37a2fa4051afa81e106854a298f657c46c5827bf1f7f444d0d47d11",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 4
+    },
+    "neutral": {
+      "judgedHash": "sha256:157499bfa05e938244f5833b2c7df384c1551613ca9d1433c6a16ab3db27715f",
+      "freshHash": "sha256:eba97a4ad89df0e61ba7bbeed39ef673ab535fcaf674d65353769db636b82c9e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    },
+    "technical": {
+      "judgedHash": "sha256:d1ee8307f11b06543761919632eb6b37127118a51e906d15ae2479f81d4ec961",
+      "freshHash": "sha256:d1ee8307f11b06543761919632eb6b37127118a51e906d15ae2479f81d4ec961",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

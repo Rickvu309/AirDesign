@@ -1,0 +1,112 @@
+{
+  "block": "disclaimer",
+  "definition": "sha256:da6521eaff59c018d30b969bb4968ea83623d3f75cef767816dbe3323145ee4a",
+  "checklist": "sha256:8b7225de1d73454a908864c75832e869fa74f8a330a270d30bd3c7ab53943e50",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:14ca9d845ff99ca2cf3f8a92eca6c98a77714bbd1c38c9afa76ad61cd86cd1df",
+    "consulting": "sha256:7114ec90020a7e1540b2fe4df79ed92d9d4c47e6edc391cb724583fb55d75842",
+    "editorial": "sha256:a6878f5c9c77e6a3110ec5481b582093ed0b4295eea9d15bea704db419dcd93c",
+    "midnight": "sha256:b1a97a2ebecc4c39b3825077c0f62bc9b9b6e65835fd03b395dbdf3a0c244019",
+    "neutral": "sha256:1c30e6cb101d986baa5701f02234c8e8a347c822514779b0e77f95b451fc8908",
+    "technical": "sha256:60fe297bb415b2b34d82feb94dd1a0f3d131f7c76a04d2332ab24bb38af4cc5d"
+  },
+  "answers": {
+    "clinical": {
+      "disclaimer-prominence": {
+        "answer": "yes",
+        "evidence": "On the white slide, both disclaimer sections use full-sized dark navy-charcoal body text and bold headings under blue rules rather than shrunk or faint fine print."
+      },
+      "disclaimer-04": {
+        "answer": "yes",
+        "evidence": "The 'Forward-looking statements' notice explicitly names the referenced part of the document: 'See the Risk Factors appendix to this presentation for additional factors.'"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Condition absent (category labels beside horizontal bars): the white slide displays two text disclaimer blocks beneath medium-blue divider lines, with no horizontal bars."
+      }
+    },
+    "consulting": {
+      "disclaimer-prominence": {
+        "answer": "yes",
+        "evidence": "Both disclaimer blocks on the white slide use full-sized, high-contrast dark text with bold headings under bright blue divider rules, with no shrunk or low-contrast fine print."
+      },
+      "disclaimer-04": {
+        "answer": "yes",
+        "evidence": "The first disclaimer explicitly names the external risk-factor location: 'See the Risk Factors appendix to this presentation for additional factors.'"
+      },
+      "disclaimer-proximity": {
+        "answer": "n/a",
+        "evidence": "Condition absent (a notice qualifying one claim): the slide shows only two standalone general notices ('Forward-looking statements' and 'Scope of operating-cost estimates') under bright blue rules, with no separate claim on the slide."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Condition absent (category labels beside horizontal bars): the slide consists of two stacked text disclaimer blocks under bright blue horizontal rules on white, with no horizontal bars."
+      }
+    },
+    "editorial": {
+      "disclaimer-prominence": {
+        "answer": "yes",
+        "evidence": "On the warm cream slide, both notices appear in full-sized, dark charcoal-brown body type with bold headings under rust-brown rules, clearly readable without fine-print shrinking."
+      },
+      "disclaimer-04": {
+        "answer": "yes",
+        "evidence": "The 'Forward-looking statements' paragraph names the exact section for additional risk factors: 'See the Risk Factors appendix to this presentation for additional factors.'"
+      },
+      "disclaimer-proximity": {
+        "answer": "n/a",
+        "evidence": "Condition absent (a notice qualifying one claim): the cream slide presents only two standalone notices ('Forward-looking statements' and 'Scope of operating-cost estimates') under rust-brown rules, with no claim on the slide being qualified."
+      }
+    },
+    "midnight": {
+      "disclaimer-prominence": {
+        "answer": "yes",
+        "evidence": "Against the deep navy background, both disclaimer sections render in full-sized crisp white text with bold white headings under periwinkle rules, avoiding dim or tiny print."
+      },
+      "disclaimer-04": {
+        "answer": "yes",
+        "evidence": "The first notice on the dark navy slide specifies the document section by name: 'See the Risk Factors appendix to this presentation for additional factors.'"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Condition absent (category labels beside horizontal bars): the dark navy slide displays two white-text disclaimer sections under periwinkle horizontal lines, with no horizontal bars."
+      }
+    },
+    "neutral": {
+      "disclaimer-prominence": {
+        "answer": "yes",
+        "evidence": "On the neutral white slide, both notices are set at standard body size in near-black type with bold headings under royal-blue rules, not shrunk or muted."
+      },
+      "disclaimer-04": {
+        "answer": "yes",
+        "evidence": "The 'Forward-looking statements' text explicitly names 'the Risk Factors appendix to this presentation' as the source for additional factors."
+      },
+      "disclaimer-proximity": {
+        "answer": "n/a",
+        "evidence": "Condition absent (a notice qualifying one claim): the white slide holds only two standalone notice sections under royal-blue horizontal lines, with no accompanying claim or exhibit on the slide."
+      }
+    },
+    "technical": {
+      "disclaimer-prominence": {
+        "answer": "yes",
+        "evidence": "On the cool off-white slide, both disclaimer blocks use normal-sized dark navy-charcoal text and bold titles beneath deep-blue horizontal lines, with high legibility."
+      },
+      "disclaimer-04": {
+        "answer": "yes",
+        "evidence": "The first notice on the cool off-white slide names the specific section for risk factors: 'See the Risk Factors appendix to this presentation for additional factors.'"
+      },
+      "disclaimer-proximity": {
+        "answer": "n/a",
+        "evidence": "Condition absent (a notice qualifying one claim): the cool off-white slide holds only the two general notice blocks under deep-blue rules, with no separate claim on the slide."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Condition absent (category labels beside horizontal bars): the off-white slide contains only two disclaimer paragraphs below dark-blue horizontal lines, with no horizontal bars."
+      }
+    }
+  }
+}

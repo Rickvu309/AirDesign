@@ -111,10 +111,6 @@
         "answer": "yes",
         "evidence": "The six criteria and both profile names are set on level baselines."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The criterion names are short phrases, and even Appointment access fits on a single line with room to spare."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "This chart uses radial axes and has no horizontal bars to align labels against."
@@ -177,10 +173,6 @@
         "answer": "yes",
         "evidence": "All profile names and criterion labels remain horizontal, including Assessment and Intake at the bottom."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The criteria use compact terms, with Appointment access fitting fully beside its spoke."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The plot uses six spokes and contains no horizontal bars."
@@ -242,10 +234,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "The blue and white profile names and all six criteria are written horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Even Appointment access and Referral closure are short enough to fit easily at their spokes."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -313,10 +301,6 @@
         "answer": "n/a",
         "evidence": "There is room for every criterion name in full, including the longest, Appointment access."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars appear in the six-spoke exhibit."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The rich blue North label and the near-black South and criterion labels stand out on white."
@@ -374,10 +358,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "Profile names and all six criteria use horizontal baselines, including the labels below the diagonal spokes."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All categories are short enough to fit comfortably in full, including Appointment access at right."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -456,5 +436,101 @@
       "percentOverDelta": 0,
       "maxChannelDelta": 0
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:4ed534840e859e675eb083200a49a13eb48d0866e614199fc0a84f4073d8cb91",
+      "checklist": "sha256:b8cef8206d9dc68182d5332f8e90b4c2d3c394035381a159228f1b5c863dae9d",
+      "images": {
+        "clinical": "sha256:62fe880358987e4e511c29f11c46160484ff7a352bc3dbca818ecca0461d8981",
+        "consulting": "sha256:0a3d721be2daa615e60ad79f939d3407ce4758945e45c10f3b6353c6c06d1898",
+        "editorial": "sha256:cca12895d0d57da6e245f0fcf9aa4ab4d35d695b9794b622cfea52d6caad2284",
+        "midnight": "sha256:f896bde1335fd76741e71a0497539daa6f068c73717749237d81058479921ff1",
+        "neutral": "sha256:80388c09037f60d6a8688b8bfee7420e0f12758578688760fd58b633de67e96f",
+        "technical": "sha256:70f0a71d9c2673f0fb2ff1269dc663bf7ec532fff42e115b4ea9d0f3f23482fd"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The criterion names are short phrases, and even Appointment access fits on a single line with room to spare."
+          }
+        },
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The criteria use compact terms, with Appointment access fitting fully beside its spoke."
+          }
+        },
+        "midnight": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Even Appointment access and Referral closure are short enough to fit easily at their spokes."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All categories are short enough to fit comfortably in full, including Appointment access at right."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:4ed534840e859e675eb083200a49a13eb48d0866e614199fc0a84f4073d8cb91",
+      "checklist": "sha256:b8cef8206d9dc68182d5332f8e90b4c2d3c394035381a159228f1b5c863dae9d",
+      "images": {
+        "clinical": "sha256:62fe880358987e4e511c29f11c46160484ff7a352bc3dbca818ecca0461d8981",
+        "consulting": "sha256:0a3d721be2daa615e60ad79f939d3407ce4758945e45c10f3b6353c6c06d1898",
+        "editorial": "sha256:cca12895d0d57da6e245f0fcf9aa4ab4d35d695b9794b622cfea52d6caad2284",
+        "midnight": "sha256:f896bde1335fd76741e71a0497539daa6f068c73717749237d81058479921ff1",
+        "neutral": "sha256:80388c09037f60d6a8688b8bfee7420e0f12758578688760fd58b633de67e96f",
+        "technical": "sha256:70f0a71d9c2673f0fb2ff1269dc663bf7ec532fff42e115b4ea9d0f3f23482fd"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars appear in the six-spoke exhibit."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    }
+  ]
 }

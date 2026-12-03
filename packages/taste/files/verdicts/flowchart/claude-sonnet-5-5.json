@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:89a004d85202f0c778349737816d2ed64e3ee9ad456133d042359605532159bc",
+    "consulting": "sha256:9b5718f915dc85994f33046bcfb1e08485eba5e32387745ba5584c9fb29674a6",
+    "editorial": "sha256:3ff2fad78a456cc4ec177e5cc254cedf5d76d08c6152997002aac048e33b56c0",
+    "midnight": "sha256:eac356bcab31c02fa3133f305219cf721e1fa1edb682449049d6b484f4bf21c7",
+    "neutral": "sha256:521634404c066efc4b74a0aaaf7952ed2711c3314766dd0d1f55a1ca0e781bbf",
+    "technical": "sha256:30bcc9bb18a96d37a59916bff8cf0116d6f0dab09869aa0a796f7656cb5687a4"
+  },
   "answers": {
     "clinical": {
       "flowchart-decision-splits": {
@@ -33,10 +41,6 @@
         "answer": "yes",
         "evidence": "All steps are rectangles, the one decision is a diamond, start and end are ovals"
       },
-      "flowchart-link-key": {
-        "answer": "n/a",
-        "evidence": "All links use one solid arrow style, so no key is needed"
-      },
       "flowchart-routing": {
         "answer": "yes",
         "evidence": "Links run through gaps between nodes; the return link goes round beneath without crossing a node; labels do not collide"
@@ -48,6 +52,10 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark slate bold text on pale grey fill"
+      },
+      "flowchart-link-key": {
+        "answer": "yes",
+        "evidence": "Every connector is a solid slate line with the same triangular arrowhead, including the No loop back to Check the receipts, so only one link style exists and no key is needed."
       }
     },
     "consulting": {
@@ -75,10 +83,6 @@
         "answer": "yes",
         "evidence": "Rectangles for steps, diamond for the decision, ovals for terminals"
       },
-      "flowchart-link-key": {
-        "answer": "n/a",
-        "evidence": "One solid arrow style only"
-      },
       "flowchart-routing": {
         "answer": "yes",
         "evidence": "Links pass between nodes; the return link loops under without crossing a node"
@@ -90,6 +94,10 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black navy text on light grey fill"
+      },
+      "flowchart-link-key": {
+        "answer": "yes",
+        "evidence": "All arrows are the same solid mid-grey with identical heads; Yes and No are labelled text, not alternate line styles, so no key is required."
       }
     },
     "editorial": {
@@ -116,10 +124,6 @@
       "flowchart-consistent-symbols": {
         "answer": "yes",
         "evidence": "Rectangles for steps, one diamond, ovals for terminals"
-      },
-      "flowchart-link-key": {
-        "answer": "n/a",
-        "evidence": "One arrow style only"
       },
       "flowchart-routing": {
         "answer": "yes",
@@ -159,10 +163,6 @@
         "answer": "yes",
         "evidence": "Rectangles for steps, diamond for decision, ovals for terminals"
       },
-      "flowchart-link-key": {
-        "answer": "n/a",
-        "evidence": "One arrow style only"
-      },
       "flowchart-routing": {
         "answer": "yes",
         "evidence": "Links stay in gaps; return link loops under the decision without crossing nodes"
@@ -174,6 +174,10 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "White text on dark navy nodes"
+      },
+      "flowchart-link-key": {
+        "answer": "yes",
+        "evidence": "All links are the same light blue-grey solid line with matching arrowheads on the dark slide; nothing varies in colour or dash."
       }
     },
     "neutral": {
@@ -200,10 +204,6 @@
       "flowchart-consistent-symbols": {
         "answer": "yes",
         "evidence": "Rectangles for steps, diamond for the decision, ovals for terminals"
-      },
-      "flowchart-link-key": {
-        "answer": "n/a",
-        "evidence": "One arrow style only"
       },
       "flowchart-routing": {
         "answer": "yes",
@@ -243,10 +243,6 @@
         "answer": "yes",
         "evidence": "Rectangles for steps, diamond for decision, ovals for terminals"
       },
-      "flowchart-link-key": {
-        "answer": "n/a",
-        "evidence": "One arrow style only"
-      },
       "flowchart-routing": {
         "answer": "yes",
         "evidence": "Links stay in gaps; return link loops under without crossing nodes"
@@ -258,59 +254,11 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark navy text on pale blue-grey fill"
+      },
+      "flowchart-link-key": {
+        "answer": "yes",
+        "evidence": "Navy connectors are all one solid style with identical arrowheads, including the return loop; no dashed or coloured variants appear."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:89a004d85202f0c778349737816d2ed64e3ee9ad456133d042359605532159bc",
-    "consulting": "sha256:9b5718f915dc85994f33046bcfb1e08485eba5e32387745ba5584c9fb29674a6",
-    "editorial": "sha256:3ff2fad78a456cc4ec177e5cc254cedf5d76d08c6152997002aac048e33b56c0",
-    "midnight": "sha256:eac356bcab31c02fa3133f305219cf721e1fa1edb682449049d6b484f4bf21c7",
-    "neutral": "sha256:521634404c066efc4b74a0aaaf7952ed2711c3314766dd0d1f55a1ca0e781bbf",
-    "technical": "sha256:30bcc9bb18a96d37a59916bff8cf0116d6f0dab09869aa0a796f7656cb5687a4"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:89a004d85202f0c778349737816d2ed64e3ee9ad456133d042359605532159bc",
-      "freshHash": "sha256:89a004d85202f0c778349737816d2ed64e3ee9ad456133d042359605532159bc",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:9b5718f915dc85994f33046bcfb1e08485eba5e32387745ba5584c9fb29674a6",
-      "freshHash": "sha256:9b5718f915dc85994f33046bcfb1e08485eba5e32387745ba5584c9fb29674a6",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:3ff2fad78a456cc4ec177e5cc254cedf5d76d08c6152997002aac048e33b56c0",
-      "freshHash": "sha256:3ff2fad78a456cc4ec177e5cc254cedf5d76d08c6152997002aac048e33b56c0",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:eac356bcab31c02fa3133f305219cf721e1fa1edb682449049d6b484f4bf21c7",
-      "freshHash": "sha256:eac356bcab31c02fa3133f305219cf721e1fa1edb682449049d6b484f4bf21c7",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:521634404c066efc4b74a0aaaf7952ed2711c3314766dd0d1f55a1ca0e781bbf",
-      "freshHash": "sha256:521634404c066efc4b74a0aaaf7952ed2711c3314766dd0d1f55a1ca0e781bbf",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:30bcc9bb18a96d37a59916bff8cf0116d6f0dab09869aa0a796f7656cb5687a4",
-      "freshHash": "sha256:30bcc9bb18a96d37a59916bff8cf0116d6f0dab09869aa0a796f7656cb5687a4",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -692,6 +640,142 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:eb90789e89a40f9a7ce5df6faaf86799d085f426c64922184f17320ead2ba358",
+      "checklist": "sha256:0dc75dbaca36f213256dd3b7d9fc86f2ab94fd7ebc3cdc16830d5eb7b1fb82fa",
+      "images": {
+        "clinical": "sha256:89a004d85202f0c778349737816d2ed64e3ee9ad456133d042359605532159bc",
+        "consulting": "sha256:9b5718f915dc85994f33046bcfb1e08485eba5e32387745ba5584c9fb29674a6",
+        "editorial": "sha256:3ff2fad78a456cc4ec177e5cc254cedf5d76d08c6152997002aac048e33b56c0",
+        "midnight": "sha256:eac356bcab31c02fa3133f305219cf721e1fa1edb682449049d6b484f4bf21c7",
+        "neutral": "sha256:521634404c066efc4b74a0aaaf7952ed2711c3314766dd0d1f55a1ca0e781bbf",
+        "technical": "sha256:30bcc9bb18a96d37a59916bff8cf0116d6f0dab09869aa0a796f7656cb5687a4"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "flowchart-link-key": {
+            "answer": "n/a",
+            "evidence": "One arrow style only"
+          }
+        },
+        "midnight": {
+          "flowchart-link-key": {
+            "answer": "n/a",
+            "evidence": "One arrow style only"
+          }
+        },
+        "neutral": {
+          "flowchart-link-key": {
+            "answer": "n/a",
+            "evidence": "One arrow style only"
+          }
+        },
+        "technical": {
+          "flowchart-link-key": {
+            "answer": "n/a",
+            "evidence": "One arrow style only"
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "flowchart-link-key",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        },
+        {
+          "style": "midnight",
+          "rule": "flowchart-link-key",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        },
+        {
+          "style": "neutral",
+          "rule": "flowchart-link-key",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        },
+        {
+          "style": "technical",
+          "rule": "flowchart-link-key",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:eb90789e89a40f9a7ce5df6faaf86799d085f426c64922184f17320ead2ba358",
+      "checklist": "sha256:0dc75dbaca36f213256dd3b7d9fc86f2ab94fd7ebc3cdc16830d5eb7b1fb82fa",
+      "images": {
+        "clinical": "sha256:89a004d85202f0c778349737816d2ed64e3ee9ad456133d042359605532159bc",
+        "consulting": "sha256:9b5718f915dc85994f33046bcfb1e08485eba5e32387745ba5584c9fb29674a6",
+        "editorial": "sha256:3ff2fad78a456cc4ec177e5cc254cedf5d76d08c6152997002aac048e33b56c0",
+        "midnight": "sha256:eac356bcab31c02fa3133f305219cf721e1fa1edb682449049d6b484f4bf21c7",
+        "neutral": "sha256:521634404c066efc4b74a0aaaf7952ed2711c3314766dd0d1f55a1ca0e781bbf",
+        "technical": "sha256:30bcc9bb18a96d37a59916bff8cf0116d6f0dab09869aa0a796f7656cb5687a4"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "flowchart-link-key": {
+            "answer": "n/a",
+            "evidence": "All links use one solid arrow style, so no key is needed"
+          }
+        },
+        "consulting": {
+          "flowchart-link-key": {
+            "answer": "n/a",
+            "evidence": "One solid arrow style only"
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:89a004d85202f0c778349737816d2ed64e3ee9ad456133d042359605532159bc",
+      "freshHash": "sha256:89a004d85202f0c778349737816d2ed64e3ee9ad456133d042359605532159bc",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:9b5718f915dc85994f33046bcfb1e08485eba5e32387745ba5584c9fb29674a6",
+      "freshHash": "sha256:9b5718f915dc85994f33046bcfb1e08485eba5e32387745ba5584c9fb29674a6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:3ff2fad78a456cc4ec177e5cc254cedf5d76d08c6152997002aac048e33b56c0",
+      "freshHash": "sha256:3ff2fad78a456cc4ec177e5cc254cedf5d76d08c6152997002aac048e33b56c0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:eac356bcab31c02fa3133f305219cf721e1fa1edb682449049d6b484f4bf21c7",
+      "freshHash": "sha256:eac356bcab31c02fa3133f305219cf721e1fa1edb682449049d6b484f4bf21c7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:521634404c066efc4b74a0aaaf7952ed2711c3314766dd0d1f55a1ca0e781bbf",
+      "freshHash": "sha256:521634404c066efc4b74a0aaaf7952ed2711c3314766dd0d1f55a1ca0e781bbf",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:30bcc9bb18a96d37a59916bff8cf0116d6f0dab09869aa0a796f7656cb5687a4",
+      "freshHash": "sha256:30bcc9bb18a96d37a59916bff8cf0116d6f0dab09869aa0a796f7656cb5687a4",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

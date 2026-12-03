@@ -1,0 +1,21 @@
+{
+  "block": "progress-bars",
+  "definition": "sha256:9a1f79dad720dbe853188d3e9bb7a6db245dde28724a0dea47c5a9e0fca3d12b",
+  "checklist": "sha256:10e82a71ac74b9f479130bb5813d823822676c85f1ae0d5dcd567b6e0b0deccb",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "neutral": "sha256:4d85ebf017191fe0ebe203906cd3f22334d5d28974d1a559a0db933f1d96ced8"
+  },
+  "answers": {
+    "neutral": {
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All four metric names on the left (such as 'Sustainable materials in net merchandise value') and all percentage/target labels on the right are horizontal."
+      }
+    }
+  }
+}

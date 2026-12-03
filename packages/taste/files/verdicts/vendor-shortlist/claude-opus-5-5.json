@@ -1,0 +1,76 @@
+{
+  "block": "vendor-shortlist",
+  "definition": "sha256:9b127fc70d8cfdeffd49a901b49ac14292fd31537e4134eca59f6d703e6ef916",
+  "checklist": "sha256:c8667eeb684d990fcfd5dc5cfdcd53aaa5fa1e25cdb1f69927083529eab5d268",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "consulting": "sha256:8b18fe8e524e302be8e6c3280de60c83e02c46ac4463f3f05367325aa574abfc",
+    "midnight": "sha256:3bf639db7720be5e75bdde9666be368603bc5fa07878d48b50273a90da69f778",
+    "neutral": "sha256:344ec5d13195801034e264af3f7ec1fc6519787bd0e07b1dd788fb445b05c162",
+    "technical": "sha256:0ad3f044580bb2cda01a608db244f855d9ba286d23cb178266df3f5e11c8d3a4",
+    "clinical": "sha256:e6b7c124dcefa5b8f8443ac516ab9f450e9eb3b12f195400c6bb2c75f798f6fa",
+    "editorial": "sha256:b6f0bc7083a1bbdfc2822ae7c8f8d7aea1b42dd8cd92a232c1c9d184e0c132f6"
+  },
+  "answers": {
+    "clinical": {
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: the verdicts 'Preferred for pilot' and 'Reserve finalist' are distinct plain bold text lines with no fill; the green plus and amber '!' marks are section-heading icons, not tags."
+      }
+    },
+    "consulting": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "The bulleted items are not sequential or ranked. They are unordered strengths and concerns, such as '500 matches in 500 payslips' and 'Manual backup verification'. The vendor order shows in the score dots (4/4 against 2/4) and the closing labels 'Preferred for pilot' and 'Reserve finalist'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars. Two grey cards each show a vendor name, a filled or half-filled blue score dot with 4/4 or 2/4, and green-plus and amber-exclamation bullet sections."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: each grey card ends in a different unfilled verdict line ('Preferred for pilot', 'Reserve finalist'); scores show as a full and a half bright-blue circle beside '4 / 4' and '2 / 4'."
+      }
+    },
+    "editorial": {
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: the beige cards close with letter-spaced bold verdicts 'Preferred for pilot' and 'Reserve finalist', each unique and unfilled; ratings use rust full and half circles."
+      }
+    },
+    "midnight": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "The bulleted items are not ordered. Under mint-green Strengths and amber Concerns, the bullets list attributes such as 'Two recovery regions' and 'Two overtime discrepancies' in no sequence. The preference between vendors is stated in the bottom lines 'Preferred for pilot' and 'Reserve finalist'."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: verdicts appear once each as white bold text at the card foot; the repeated mint plus and amber '!' symbols head the Strengths and Concerns sections rather than tagging status."
+      }
+    },
+    "neutral": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "The bulleted items are unordered attributes, for example 'Recovery in 18 minutes' and 'One recovery region' on Fenwick, and 'Recovery in 51 minutes' on Marsh. The vendor standing is given by the 4/4 and 2/4 scores, not by a list order."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars. Each of the two pale grey cards has a vendor title, a blue circle score and two-item bullet lists, with no bar marks."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: Fenwick ends 'Preferred for pilot' and Marsh 'Reserve finalist' as plain dark text with no chip fill; the score markers are a solid and a half-filled blue circle."
+      }
+    },
+    "technical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars. The score is a navy filled or half-filled circle next to '4 / 4' and '2 / 4', and the rest of each card is text bullets."
+      }
+    }
+  }
+}

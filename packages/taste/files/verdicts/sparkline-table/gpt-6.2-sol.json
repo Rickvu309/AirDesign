@@ -73,10 +73,6 @@
         "answer": "yes",
         "evidence": "Trend lines are directly identified by row, and the only key explains the exclamation status."
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "The table’s trend marks are unstacked lines."
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The exclamation and words sit free below the rows."
@@ -163,10 +159,6 @@
         "answer": "yes",
         "evidence": "The lines are directly paired with measure names. A separate key decodes only the status symbol."
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacked marks or segments appear."
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The status symbol and explanatory words have no enclosing box."
@@ -228,10 +220,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The status key’s word ‘target’ repeats the Target heading."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The table contains sparklines and no horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -343,10 +331,6 @@
         "answer": "yes",
         "evidence": "The lines have their row names. The small key does the separate job of identifying misses."
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No values are drawn as stacked segments."
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The gold-disc key sits directly on the navy field."
@@ -408,10 +392,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "‘Misses its target’ and ‘Target’ use the same wording for the comparison threshold."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bar marks next to the labels."
       },
       "label-contrast": {
         "answer": "yes",
@@ -499,10 +479,6 @@
         "answer": "yes",
         "evidence": "The alert wording ‘Misses its target’ matches the column term Target."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bar labels appear."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Navy names and slate headers contrast with the pale blue-grey background."
@@ -522,10 +498,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "No key repeats row names for the trend lines. The status glyph has its own explanatory entry."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No marks form a stack."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -600,5 +572,106 @@
       "percentOverDelta": 0,
       "maxChannelDelta": 0
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:214143dfe291d7ecef96d8e620073dd619ce126d58265969d7385aed2ac6bf0c",
+      "checklist": "sha256:cbee8802bc6bd92278b03dde5949af1bfc3502655601e3a4affdafcd1773446c",
+      "images": {
+        "clinical": "sha256:e79362088c3cdd41811c613ee514932b23797eb13832eaec228382c01174b754",
+        "consulting": "sha256:c7cfbee7fe29f848eb5f03e15657d0654958af321e04bf438edd6b563fe1276a",
+        "editorial": "sha256:4d4c3d0dd1111de23913039936ad5a164067ac843bf27a5b2f2cd075260c0258",
+        "midnight": "sha256:66d73b669b06eb1b4d00edcea856388f76ff8a71938960a7561b1ac73579fb79",
+        "neutral": "sha256:22971e15773e5c02bcf7d520b7b88eceb7b3b46f2b58a4fa356f542b5eb7dacb",
+        "technical": "sha256:5cb608389ac13ec85f2f5809000a8baccecdc97e2566f18d602400b36268912a"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The table contains sparklines and no horizontal bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bar marks next to the labels."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bar labels appear."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No marks form a stack."
+          }
+        },
+        "clinical": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "The table’s trend marks are unstacked lines."
+          }
+        },
+        "consulting": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked marks or segments appear."
+          }
+        },
+        "midnight": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No values are drawn as stacked segments."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    }
+  ]
 }

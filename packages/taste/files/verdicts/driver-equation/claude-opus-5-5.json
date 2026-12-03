@@ -1,0 +1,42 @@
+{
+  "block": "driver-equation",
+  "definition": "sha256:87cda10a886f46c294a8dc3d24d1d6ef7983c8edaca27942341cc268e547cdce",
+  "checklist": "sha256:05b6d1bc6125ceb6d3e29fb1863a32fd7ff4bb41151453ecd28c022d80b3d09d",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:adc63e364ad00b6fb4867d620f642adb7a3560026b8745579cca227160456697",
+    "midnight": "sha256:953fbbc393e90f16b1386a68d49d656760133178b3d2c3864c8bdb4e554005e2",
+    "technical": "sha256:10cf41ee69f405dd2e0ccd85cffcfa6da5ce422359b2ce72acf0eccd5747e2ed",
+    "consulting": "sha256:72bc317bfeec1ea8a746dc90d7cefded09650da50a2495445cf2623d9030ea25"
+  },
+  "answers": {
+    "clinical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a one-row equation of grey boxes Stores × Visits × Spend = Revenue, with Visits outlined in blue and values written as text."
+      }
+    },
+    "consulting": {
+      "de-rounding-stated": {
+        "answer": "n/a",
+        "evidence": "Inputs reproduce the result exactly: 120 stores × 40K visits × $20 = $96M as shown; growth also checks (120/111 × 1.06 ≈ 14.6%, shown as 15%)."
+      }
+    },
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bar chart: navy tiles with white headings and grey value lines ('120, nine opened this year', '$96M, up 15%') joined by × and = signs."
+      }
+    },
+    "technical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside bars: pale blue-grey input boxes and a free-standing Revenue result form a multiplication, with no bars drawn anywhere."
+      }
+    }
+  }
+}

@@ -25,10 +25,6 @@
         "answer": "yes",
         "evidence": "First, Second and Third class are sequential, followed by Crew."
       },
-      "bfly-even-bands": {
-        "answer": "n/a",
-        "evidence": "Ticket classes and crew status are categories."
-      },
       "bfly-shares-for-unequal-groups": {
         "answer": "yes",
         "evidence": "The subtitle says share of each sex and the bars show percentages."
@@ -237,10 +233,6 @@
         "answer": "yes",
         "evidence": "The class labels, sex headings and numbers are upright and horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The row names fit at full length, including Second class."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The four row label endings line up at the left of the chart."
@@ -385,10 +377,6 @@
         "answer": "yes",
         "evidence": "The three ticket classes are ordered before the separate Crew row."
       },
-      "bfly-even-bands": {
-        "answer": "n/a",
-        "evidence": "The rows are statuses, with no numeric intervals."
-      },
       "bfly-shares-for-unequal-groups": {
         "answer": "yes",
         "evidence": "Values are percentages and the subtitle says share of each sex."
@@ -416,10 +404,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "The row names, headings and values are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Even Second class fits with spare space."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
@@ -506,10 +490,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "The names and all percentages read horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Class and crew names use at most two short words."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
@@ -1004,6 +984,81 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:a2a7391cad150d9edeb5cf6a626ba613fda6ac89f2a9189d846c879c1e796b06",
+      "checklist": "sha256:61821906ebfa4d91139059fcf0fb00a7dc466fb4a216e64ea72a974a4a2f5b57",
+      "images": {
+        "clinical": "sha256:5069d2ef11917d8dfeae68cf1529150e5301936428be7ad8c7936134712f1b1e",
+        "consulting": "sha256:4a9b4ab54dd21fb535a28c51d6923c2e6e96e5f6622fb7b5b5ac3ba1f7a3a58c",
+        "editorial": "sha256:9a4ead90a10ba6b5afd1b330128e70797748a9dce04eb62aabef37f3d09e43a0",
+        "midnight": "sha256:241f088ae830ec3feae741005acfa76562795980629bd2734f34f9bf88b8a262",
+        "neutral": "sha256:82eee5b539e31b5c1a80d200ab5423c45a6b422b0547e809b476d7b5d9c0a91c",
+        "technical": "sha256:e6be131c3d2d1e6ed91cee1c4471676e60cbf7c343569415ec9e80400c1227b5"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "bfly-even-bands": {
+            "answer": "n/a",
+            "evidence": "Ticket classes and crew status are categories."
+          }
+        },
+        "neutral": {
+          "bfly-even-bands": {
+            "answer": "n/a",
+            "evidence": "The rows are statuses, with no numeric intervals."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Even Second class fits with spare space."
+          }
+        },
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The row names fit at full length, including Second class."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Class and crew names use at most two short words."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "bfly-even-bands",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "bfly-even-bands",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

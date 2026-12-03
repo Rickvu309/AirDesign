@@ -1,0 +1,43 @@
+{
+  "block": "cost-benefit",
+  "definition": "sha256:bc44ef65d14dd734d3565b14b41a62ad868b51afe0da45518c27b6741063879b",
+  "checklist": "sha256:78d945a483bfaea9bea7e665485246c74858a97f5b2246a68c963976bde6a949",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:57bc82761d815d6829e42eac1281e00a9061aa6507e87359975be66bccaee201",
+    "editorial": "sha256:44d9a09bd1bec2de599d03e73a8accd725483fc675e63ee99ef2ca4df3573301",
+    "midnight": "sha256:de2940eadc6418537137ea725caffed20b0147e2113886bb97639a53fdaf9d66"
+  },
+  "answers": {
+    "clinical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: vertical columns in deep green and bright red rise from a shared baseline toward a dark-grey Net benefit column, with the blue 'Net benefit' label and ranges like '£0.7m to £7.0m' centred under it."
+      }
+    },
+    "editorial": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the four labels are short, 'Benefits', 'Build and rollout', 'Running costs' and 'Net benefit' (in rust), each with a range line beneath it."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: four vertical columns (dark green £12.4m, crimson £5.9m and £2.4m, grey £4.1m) are joined by minus and equals signs, with labels centred below each column."
+      }
+    },
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: on dark navy, a mint Benefits column, coral cost columns and a light-grey net column stand vertically. White labels sit centred beneath each column, and the 'Net benefit' label is periwinkle."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the four bar labels are short ('Benefits', 'Build and rollout', 'Running costs', 'Net benefit') and each sits on one line with its range beneath, e.g. '£5.4m to £6.8m'."
+      }
+    }
+  }
+}

@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:b338963d10dc3a4a1d5843f60eb29c5afc272cd312bf0de4472653661bb41c09",
+    "consulting": "sha256:e9eedc34e86de0149c96c9897259b5c7b4d463fca8cf5fb94698167e7bd8ab30",
+    "editorial": "sha256:0fd516f5c67f6996d3106ca3260dbe654497937b0d7387f5c2b25747d96ecf82",
+    "midnight": "sha256:529657839d258862750b5724a9408cc5e4114681f894845855f3ceaa49253b11",
+    "neutral": "sha256:9927cbea6aa7746919ac823ec9fa5ee313eb3563406ac84c4ff5caf0c6f578dd",
+    "technical": "sha256:5250f0754b2499275b241492389468abbbe54a79680167191b09fedae314f1af"
+  },
   "answers": {
     "clinical": {
       "bubble-area": {
@@ -20,10 +28,6 @@
       "bubble-size-key": {
         "answer": "yes",
         "evidence": "Note above the plot: Bubble area shows revenue, $M; the largest, Cloud, is 420, giving measure, unit and a reference value."
-      },
-      "bubble-overlap-visible": {
-        "answer": "n/a",
-        "evidence": "No two bubbles touch or overlap anywhere in the plot."
       },
       "bubble-labels": {
         "answer": "yes",
@@ -44,10 +48,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "No separate series key; the highlighted bubbles are named directly and only a size note is given."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack or stacked key on the slide."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -72,14 +72,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All axis titles, ticks and point labels run horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Category names are short, Cloud and Devices."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars with category labels."
       },
       "label-contrast": {
         "answer": "yes",
@@ -108,6 +100,22 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate source text on white is about 6:1."
+      },
+      "bubble-overlap-visible": {
+        "answer": "n/a",
+        "evidence": "No overlapping bubbles: the nine grey bubbles and two blue ones (Cloud 420, Devices 380) are all separated with clear white space between them."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: a scatter of bubbles with a one-line size note 'Bubble area shows revenue' and no stacked segments or legend entries."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: only two short point labels, 'Cloud 420' and 'Devices 380', appear and the grey bubbles are unlabelled."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the chart plots bubbles on growth and margin axes, with no bars."
       }
     },
     "consulting": {
@@ -122,10 +130,6 @@
       "bubble-size-key": {
         "answer": "yes",
         "evidence": "Top-right note gives measure, $M unit and the reference value Cloud is 420."
-      },
-      "bubble-overlap-visible": {
-        "answer": "n/a",
-        "evidence": "All ten bubbles sit apart with no overlap."
       },
       "bubble-labels": {
         "answer": "yes",
@@ -146,10 +150,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "No colour key; direct labels name the highlighted bubbles."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -174,14 +174,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Only short names Cloud and Devices."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -210,6 +202,22 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey source text on white is about 5.7:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "Bubble scatter with direct labels; there is no stack and no separate key."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The only category labels are Devices 380 and Cloud 420, both short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the slide is a bubble scatter of grey and two blue circles, with only the direct labels 'Cloud 420' and 'Devices 380' above two bubbles."
+      },
+      "bubble-overlap-visible": {
+        "answer": "n/a",
+        "evidence": "No overlapping bubbles: ten grey and blue circles sit apart in the plot with clear gaps between every pair."
       }
     },
     "editorial": {
@@ -224,10 +232,6 @@
       "bubble-size-key": {
         "answer": "yes",
         "evidence": "Note: Bubble area shows revenue, $M; the largest, Cloud, is 420."
-      },
-      "bubble-overlap-visible": {
-        "answer": "n/a",
-        "evidence": "No bubbles overlap."
       },
       "bubble-labels": {
         "answer": "yes",
@@ -248,10 +252,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "No key; bubbles named directly."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -276,14 +276,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short names only."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -312,6 +304,22 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey source text on cream about 5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Bubble scatter with direct labels on two bubbles; no horizontal bars."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: warm grey bubbles with two rust-orange highlights on cream, explained by a size note rather than a key or stack."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the two rust bubbles carry short labels 'Cloud 420' and 'Devices 380' and the other bubbles have none."
+      },
+      "bubble-overlap-visible": {
+        "answer": "n/a",
+        "evidence": "No overlapping bubbles: nine round marks, two rust red and seven warm grey, each sit apart with clear cream space between them."
       }
     },
     "midnight": {
@@ -327,17 +335,9 @@
         "answer": "yes",
         "evidence": "Note gives measure, $M and the reference that Cloud is 420."
       },
-      "bubble-overlap-visible": {
-        "answer": "n/a",
-        "evidence": "No bubbles overlap on the dark plot."
-      },
       "bubble-labels": {
         "answer": "yes",
         "evidence": "White Cloud 420 and Devices 380 labels sit beside the light blue bubbles."
-      },
-      "bubble-colour-groups": {
-        "answer": "n/a",
-        "evidence": "Light blue versus dim grey is emphasis only."
       },
       "bubble-positive-size": {
         "answer": "yes",
@@ -350,10 +350,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "No key; direct labels."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -378,14 +374,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short names only."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -414,6 +402,26 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Light grey-blue source text on navy is above 7:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Bubble scatter; Cloud 420 and Devices 380 are labels above bubbles, no horizontal bars."
+      },
+      "bubble-overlap-visible": {
+        "answer": "n/a",
+        "evidence": "No overlapping bubbles: on the dark navy slide the slate grey bubbles and two bright blue ones sit apart, none touching."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: only a text note about bubble area and the largest value, Cloud 420; no stacked segments or key entries."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: just two short white labels, 'Cloud 420' and 'Devices 380', beside highlighted bubbles."
+      },
+      "bubble-colour-groups": {
+        "answer": "n/a",
+        "evidence": "No colour encoding a fourth measure and no colour key: light blue picks out Devices and Cloud on the dark background, and the rest are dim grey."
       }
     },
     "neutral": {
@@ -429,17 +437,9 @@
         "answer": "yes",
         "evidence": "Note states bubble area shows revenue, $M, with Cloud at 420 as reference."
       },
-      "bubble-overlap-visible": {
-        "answer": "n/a",
-        "evidence": "No overlapping bubbles."
-      },
       "bubble-labels": {
         "answer": "yes",
         "evidence": "Cloud 420 and Devices 380 labelled next to the blue bubbles."
-      },
-      "bubble-colour-groups": {
-        "answer": "n/a",
-        "evidence": "Blue versus grey is focus only."
       },
       "bubble-positive-size": {
         "answer": "yes",
@@ -452,10 +452,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "No key; direct labels."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -480,14 +476,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short names only."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -516,6 +504,26 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey source on white about 5.5:1."
+      },
+      "bubble-overlap-visible": {
+        "answer": "n/a",
+        "evidence": "No overlapping bubbles: grey and royal-blue bubbles on a white plot all keep their own space, with no two touching."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: bubble size is explained by an axis-top note, and there is no legend or segmented stack."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the only labels are 'Cloud 420' and 'Devices 380' next to the two blue bubbles."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: a bubble chart with numeric axes 0-15 and 0-40 and no bars."
+      },
+      "bubble-colour-groups": {
+        "answer": "n/a",
+        "evidence": "No colour encoding a fourth measure: the two royal blue bubbles are just the labelled highlights and eight bubbles are light grey, with no key."
       }
     },
     "technical": {
@@ -531,17 +539,9 @@
         "answer": "yes",
         "evidence": "Note: Bubble area shows revenue, $M; the largest, Cloud, is 420."
       },
-      "bubble-overlap-visible": {
-        "answer": "n/a",
-        "evidence": "No overlaps."
-      },
       "bubble-labels": {
         "answer": "yes",
         "evidence": "Cloud 420 and Devices 380 beside the navy bubbles."
-      },
-      "bubble-colour-groups": {
-        "answer": "n/a",
-        "evidence": "Navy versus grey is focus only."
       },
       "bubble-positive-size": {
         "answer": "yes",
@@ -554,10 +554,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "No key; direct labels."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -582,14 +578,6 @@
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short names only."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -618,59 +606,27 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate source on near-white about 8:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Bubble scatter with navy Cloud 420 and Devices 380 bubbles labelled directly; no horizontal bars."
+      },
+      "bubble-overlap-visible": {
+        "answer": "n/a",
+        "evidence": "No overlapping bubbles: pale blue-grey bubbles and two dark blue ones on a pale slide are each isolated from their neighbours."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: only the sentence 'Bubble area shows revenue, $M; the largest, Cloud, is 420' explains size; no stacked segments."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: only two short labels, Cloud 420 and Devices 380, mark the dark blue bubbles among grey unlabelled ones."
+      },
+      "bubble-colour-groups": {
+        "answer": "n/a",
+        "evidence": "No colour encoding a fourth measure: navy only marks the two labelled bubbles, Devices 380 and Cloud 420, while the other eight are plain grey."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:b338963d10dc3a4a1d5843f60eb29c5afc272cd312bf0de4472653661bb41c09",
-    "consulting": "sha256:e9eedc34e86de0149c96c9897259b5c7b4d463fca8cf5fb94698167e7bd8ab30",
-    "editorial": "sha256:0fd516f5c67f6996d3106ca3260dbe654497937b0d7387f5c2b25747d96ecf82",
-    "midnight": "sha256:529657839d258862750b5724a9408cc5e4114681f894845855f3ceaa49253b11",
-    "neutral": "sha256:9927cbea6aa7746919ac823ec9fa5ee313eb3563406ac84c4ff5caf0c6f578dd",
-    "technical": "sha256:5250f0754b2499275b241492389468abbbe54a79680167191b09fedae314f1af"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:fa1bdebe4f233dfc37ad0aee77251135b06b1e02040f04f5709077c28029a073",
-      "freshHash": "sha256:b338963d10dc3a4a1d5843f60eb29c5afc272cd312bf0de4472653661bb41c09",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00009645061728395061,
-      "maxChannelDelta": 9
-    },
-    "consulting": {
-      "judgedHash": "sha256:968e1da8c5fe3e8b5c7876440fea377701314841349bdc9062c4e13249851784",
-      "freshHash": "sha256:e9eedc34e86de0149c96c9897259b5c7b4d463fca8cf5fb94698167e7bd8ab30",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00009645061728395061,
-      "maxChannelDelta": 10
-    },
-    "editorial": {
-      "judgedHash": "sha256:b2aeddb688edadfde09766c7536bbe526a1287b4dac75c4fa09bf86a43ebbe64",
-      "freshHash": "sha256:0fd516f5c67f6996d3106ca3260dbe654497937b0d7387f5c2b25747d96ecf82",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 6
-    },
-    "midnight": {
-      "judgedHash": "sha256:6670435f85d869880a651b9e6f9a18863455f3d7519f48c7bdd108d935d3983b",
-      "freshHash": "sha256:529657839d258862750b5724a9408cc5e4114681f894845855f3ceaa49253b11",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 4
-    },
-    "neutral": {
-      "judgedHash": "sha256:9be7154d447da9f70910f2e822360bfa2bf991655c3d8fd82d239b49be4cb82c",
-      "freshHash": "sha256:9927cbea6aa7746919ac823ec9fa5ee313eb3563406ac84c4ff5caf0c6f578dd",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 5
-    },
-    "technical": {
-      "judgedHash": "sha256:5250f0754b2499275b241492389468abbbe54a79680167191b09fedae314f1af",
-      "freshHash": "sha256:5250f0754b2499275b241492389468abbbe54a79680167191b09fedae314f1af",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -1124,6 +1080,250 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:231cdaa9710c00374542cd4af092930fe258fc1c0dc5e8f7bc83c9cdccd836c6",
+      "checklist": "sha256:6ac385b5c5d9e3a48e6ec0b3de215ca85056e202c0c5870f6ea9af6a1f654196",
+      "images": {
+        "clinical": "sha256:b338963d10dc3a4a1d5843f60eb29c5afc272cd312bf0de4472653661bb41c09",
+        "consulting": "sha256:e9eedc34e86de0149c96c9897259b5c7b4d463fca8cf5fb94698167e7bd8ab30",
+        "editorial": "sha256:0fd516f5c67f6996d3106ca3260dbe654497937b0d7387f5c2b25747d96ecf82",
+        "midnight": "sha256:529657839d258862750b5724a9408cc5e4114681f894845855f3ceaa49253b11",
+        "neutral": "sha256:9927cbea6aa7746919ac823ec9fa5ee313eb3563406ac84c4ff5caf0c6f578dd",
+        "technical": "sha256:5250f0754b2499275b241492389468abbbe54a79680167191b09fedae314f1af"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "consulting": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Only short names Cloud and Devices."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:231cdaa9710c00374542cd4af092930fe258fc1c0dc5e8f7bc83c9cdccd836c6",
+      "checklist": "sha256:6ac385b5c5d9e3a48e6ec0b3de215ca85056e202c0c5870f6ea9af6a1f654196",
+      "images": {
+        "clinical": "sha256:b338963d10dc3a4a1d5843f60eb29c5afc272cd312bf0de4472653661bb41c09",
+        "consulting": "sha256:e9eedc34e86de0149c96c9897259b5c7b4d463fca8cf5fb94698167e7bd8ab30",
+        "editorial": "sha256:0fd516f5c67f6996d3106ca3260dbe654497937b0d7387f5c2b25747d96ecf82",
+        "midnight": "sha256:529657839d258862750b5724a9408cc5e4114681f894845855f3ceaa49253b11",
+        "neutral": "sha256:9927cbea6aa7746919ac823ec9fa5ee313eb3563406ac84c4ff5caf0c6f578dd",
+        "technical": "sha256:5250f0754b2499275b241492389468abbbe54a79680167191b09fedae314f1af"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "bubble-overlap-visible": {
+            "answer": "n/a",
+            "evidence": "No two bubbles touch or overlap anywhere in the plot."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack or stacked key on the slide."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Category names are short, Cloud and Devices."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "editorial": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short names only."
+          }
+        },
+        "midnight": {
+          "bubble-overlap-visible": {
+            "answer": "n/a",
+            "evidence": "No bubbles overlap on the dark plot."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short names only."
+          }
+        },
+        "neutral": {
+          "bubble-overlap-visible": {
+            "answer": "n/a",
+            "evidence": "No overlapping bubbles."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short names only."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "technical": {
+          "bubble-overlap-visible": {
+            "answer": "n/a",
+            "evidence": "No overlaps."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:231cdaa9710c00374542cd4af092930fe258fc1c0dc5e8f7bc83c9cdccd836c6",
+      "checklist": "sha256:6ac385b5c5d9e3a48e6ec0b3de215ca85056e202c0c5870f6ea9af6a1f654196",
+      "images": {
+        "clinical": "sha256:b338963d10dc3a4a1d5843f60eb29c5afc272cd312bf0de4472653661bb41c09",
+        "consulting": "sha256:e9eedc34e86de0149c96c9897259b5c7b4d463fca8cf5fb94698167e7bd8ab30",
+        "editorial": "sha256:0fd516f5c67f6996d3106ca3260dbe654497937b0d7387f5c2b25747d96ecf82",
+        "midnight": "sha256:529657839d258862750b5724a9408cc5e4114681f894845855f3ceaa49253b11",
+        "neutral": "sha256:9927cbea6aa7746919ac823ec9fa5ee313eb3563406ac84c4ff5caf0c6f578dd",
+        "technical": "sha256:5250f0754b2499275b241492389468abbbe54a79680167191b09fedae314f1af"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "bubble-overlap-visible": {
+            "answer": "n/a",
+            "evidence": "No bubbles overlap."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short names only."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:231cdaa9710c00374542cd4af092930fe258fc1c0dc5e8f7bc83c9cdccd836c6",
+      "checklist": "sha256:6ac385b5c5d9e3a48e6ec0b3de215ca85056e202c0c5870f6ea9af6a1f654196",
+      "images": {
+        "clinical": "sha256:b338963d10dc3a4a1d5843f60eb29c5afc272cd312bf0de4472653661bb41c09",
+        "consulting": "sha256:e9eedc34e86de0149c96c9897259b5c7b4d463fca8cf5fb94698167e7bd8ab30",
+        "editorial": "sha256:0fd516f5c67f6996d3106ca3260dbe654497937b0d7387f5c2b25747d96ecf82",
+        "midnight": "sha256:529657839d258862750b5724a9408cc5e4114681f894845855f3ceaa49253b11",
+        "neutral": "sha256:9927cbea6aa7746919ac823ec9fa5ee313eb3563406ac84c4ff5caf0c6f578dd",
+        "technical": "sha256:5250f0754b2499275b241492389468abbbe54a79680167191b09fedae314f1af"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "bubble-overlap-visible": {
+            "answer": "n/a",
+            "evidence": "All ten bubbles sit apart with no overlap."
+          }
+        },
+        "midnight": {
+          "bubble-colour-groups": {
+            "answer": "n/a",
+            "evidence": "Light blue versus dim grey is emphasis only."
+          }
+        },
+        "neutral": {
+          "bubble-colour-groups": {
+            "answer": "n/a",
+            "evidence": "Blue versus grey is focus only."
+          }
+        },
+        "technical": {
+          "bubble-colour-groups": {
+            "answer": "n/a",
+            "evidence": "Navy versus grey is focus only."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:fa1bdebe4f233dfc37ad0aee77251135b06b1e02040f04f5709077c28029a073",
+      "freshHash": "sha256:b338963d10dc3a4a1d5843f60eb29c5afc272cd312bf0de4472653661bb41c09",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 9
+    },
+    "consulting": {
+      "judgedHash": "sha256:968e1da8c5fe3e8b5c7876440fea377701314841349bdc9062c4e13249851784",
+      "freshHash": "sha256:e9eedc34e86de0149c96c9897259b5c7b4d463fca8cf5fb94698167e7bd8ab30",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 10
+    },
+    "editorial": {
+      "judgedHash": "sha256:b2aeddb688edadfde09766c7536bbe526a1287b4dac75c4fa09bf86a43ebbe64",
+      "freshHash": "sha256:0fd516f5c67f6996d3106ca3260dbe654497937b0d7387f5c2b25747d96ecf82",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    },
+    "midnight": {
+      "judgedHash": "sha256:6670435f85d869880a651b9e6f9a18863455f3d7519f48c7bdd108d935d3983b",
+      "freshHash": "sha256:529657839d258862750b5724a9408cc5e4114681f894845855f3ceaa49253b11",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 4
+    },
+    "neutral": {
+      "judgedHash": "sha256:9be7154d447da9f70910f2e822360bfa2bf991655c3d8fd82d239b49be4cb82c",
+      "freshHash": "sha256:9927cbea6aa7746919ac823ec9fa5ee313eb3563406ac84c4ff5caf0c6f578dd",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    },
+    "technical": {
+      "judgedHash": "sha256:5250f0754b2499275b241492389468abbbe54a79680167191b09fedae314f1af",
+      "freshHash": "sha256:5250f0754b2499275b241492389468abbbe54a79680167191b09fedae314f1af",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

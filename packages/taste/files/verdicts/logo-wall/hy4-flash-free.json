@@ -51,10 +51,6 @@
         "answer": "yes",
         "evidence": "Each logo is centred in the same repeating slot pattern, with even gaps across and between the three rows."
       },
-      "logo-wall-row-limit": {
-        "answer": "yes",
-        "evidence": "No row contains more than five logos."
-      },
       "logo-wall-legible": {
         "answer": "yes",
         "evidence": "All thirteen marks are crisp and dark or brightly coloured on the white ground."
@@ -169,10 +165,6 @@
         "answer": "yes",
         "evidence": "The header says these are the thirteen tools and standards used by AirDesign."
       },
-      "logo-wall-unaltered": {
-        "answer": "yes",
-        "evidence": "No mark is cropped, stretched or redrawn; each is shown in full."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy title on clean white has high contrast."
@@ -186,10 +178,6 @@
       "logo-wall-even-grid": {
         "answer": "yes",
         "evidence": "Slots and row bands are evenly spaced, with every mark centred in its slot."
-      },
-      "logo-wall-row-limit": {
-        "answer": "yes",
-        "evidence": "No row exceeds five logos."
       },
       "logo-wall-legible": {
         "answer": "yes",
@@ -452,6 +440,59 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:be7b11f23d38492bf720dad68c31ccafdc55315037462c74d4f7595ca9876d91",
+      "checklist": "sha256:2fd74c4bff94ae5ab13a8de199980e066ed69de84b4b83f83f26f315c9b22e7e",
+      "images": {
+        "clinical": "sha256:8cb38601bff38966e01fe29a84a26314e42f58ddeaeb19d9e90d815df1c0eb7d",
+        "consulting": "sha256:cd82e1d0e4b8312464167d155ceb6c420400e8f745c2d91da40d8356460a9981",
+        "editorial": "sha256:62404af2fe0b0f627311098d5764e377731dc26f49727fe7de1d653cf8c7327d",
+        "midnight": "sha256:434dd38424919e96acc3daed880541d78e6887a3666c4b322a85da667611848f",
+        "neutral": "sha256:3f3823d56dfc96c623c6ad3e13890f1610591f6a90fe10770d0ea770758050e8",
+        "technical": "sha256:29c7bd93f284c4994cc938d58ee51fb548b0c89d49e88f308f17eac46e8c956e"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "logo-wall-row-limit": {
+            "answer": "yes",
+            "evidence": "No row contains more than five logos."
+          }
+        },
+        "technical": {
+          "logo-wall-row-limit": {
+            "answer": "yes",
+            "evidence": "No row exceeds five logos."
+          }
+        },
+        "neutral": {
+          "logo-wall-unaltered": {
+            "answer": "yes",
+            "evidence": "No mark is cropped, stretched or redrawn; each is shown in full."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "logo-wall-row-limit",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "logo-wall-row-limit",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "logo-wall-unaltered",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

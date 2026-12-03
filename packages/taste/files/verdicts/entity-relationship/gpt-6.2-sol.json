@@ -6,7 +6,15 @@
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:915b35a92b0056aeee80d2a104a73262dc5fe4358612a84101f33f66d34f3fee",
+    "consulting": "sha256:cc928bf1e45e6c8791875f0343cbee8ca8a9d46c6a52af144f9a02c01cd8dbdb",
+    "editorial": "sha256:675a1cb6b12e5d4d3a177de3a66eefd9c51b5f94bb268d906b6604966b928840",
+    "midnight": "sha256:6481c6d486a90cd8e06673ddeef12fdef1406f697cb74e53feb186d6cdaa8239",
+    "neutral": "sha256:2c7ec41c39a258c7a256a849e449f666f8aeb3539c9cf4f15171ab8d9ab31215",
+    "technical": "sha256:b19c628c7d5060e9910a1cae455d2c9c3704e2a1dba724030575332cf9c885b0"
+  },
   "answers": {
     "clinical": {
       "entity-relationship-entity-scope": {
@@ -28,10 +36,6 @@
       "entity-relationship-key-roles": {
         "answer": "yes",
         "evidence": "PK, FK and UK appear beside the fields, including both PK and FK on Order line’s order_id."
-      },
-      "entity-relationship-subset": {
-        "answer": "n/a",
-        "evidence": "The fields include the foreign keys for both relationships, with no visible omission marked."
       },
       "entity-relationship-trace": {
         "answer": "yes",
@@ -60,6 +64,10 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark relationship and key text sit on white, with dark entity names on pale grey."
+      },
+      "entity-relationship-subset": {
+        "answer": "yes",
+        "evidence": "The three pale-header tables are joined by a dashed blue-gray “places” line from Customer to Order and a solid “contains” line from Order to Order line."
       }
     },
     "consulting": {
@@ -83,10 +91,6 @@
         "answer": "yes",
         "evidence": "Customer email is UK and Order line order_id visibly carries PK and FK."
       },
-      "entity-relationship-subset": {
-        "answer": "n/a",
-        "evidence": "Both visible relationships have the corresponding foreign key listed."
-      },
       "entity-relationship-trace": {
         "answer": "yes",
         "evidence": "The two horizontal links join box edges directly without crossing another box."
@@ -103,10 +107,6 @@
         "answer": "yes",
         "evidence": "The words customers, orders and order lines in the title match the table names."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal data bars are present."
-      },
       "label-new-abbreviations": {
         "answer": "yes",
         "evidence": "The bottom key defines the three bold key-role codes."
@@ -114,6 +114,10 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "Navy labels contrast with white and the pale grey header fills."
+      },
+      "entity-relationship-subset": {
+        "answer": "yes",
+        "evidence": "The gray line between Customer and Order reaches the Order table with a circle and fork, and a second gray line joins Order to Order line with a bar and fork."
       }
     },
     "editorial": {
@@ -136,10 +140,6 @@
       "entity-relationship-key-roles": {
         "answer": "yes",
         "evidence": "The right table marks order_id PK, FK and line_number PK, and the other boxes mark their keys."
-      },
-      "entity-relationship-subset": {
-        "answer": "n/a",
-        "evidence": "Order customer_id and Order line order_id are visible, covering both depicted foreign keys."
       },
       "entity-relationship-trace": {
         "answer": "yes",
@@ -168,6 +168,10 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text stands out against cream and tan."
+      },
+      "entity-relationship-subset": {
+        "answer": "yes",
+        "evidence": "Both relationships described in the headline appear across the beige tables as labeled brown connectors, “places” and “contains.”"
       }
     },
     "midnight": {
@@ -190,10 +194,6 @@
       "entity-relationship-key-roles": {
         "answer": "yes",
         "evidence": "Bold marks distinguish primary, unique and foreign keys, with PK and FK both on Order line order_id."
-      },
-      "entity-relationship-subset": {
-        "answer": "n/a",
-        "evidence": "The keys behind the two joins are shown, with no subset omission indicated."
       },
       "entity-relationship-trace": {
         "answer": "yes",
@@ -222,6 +222,10 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-white labels and key text contrast with their dark navy backgrounds."
+      },
+      "entity-relationship-subset": {
+        "answer": "yes",
+        "evidence": "The light connectors cross both gaps between the dark rounded tables, with “places” at left and “contains” at right."
       }
     },
     "neutral": {
@@ -244,10 +248,6 @@
       "entity-relationship-key-roles": {
         "answer": "yes",
         "evidence": "Customer email_address is UK and the key fields use PK, FK or both as applicable."
-      },
-      "entity-relationship-subset": {
-        "answer": "n/a",
-        "evidence": "The fields behind both connectors are included in the listed attributes."
       },
       "entity-relationship-trace": {
         "answer": "yes",
@@ -276,6 +276,10 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels remain distinct from the white and pale grey backgrounds."
+      },
+      "entity-relationship-subset": {
+        "answer": "yes",
+        "evidence": "The rounded center Order table has a dashed link to Customer and a solid link to Order line, covering the two associations named above."
       }
     },
     "technical": {
@@ -298,10 +302,6 @@
       "entity-relationship-key-roles": {
         "answer": "yes",
         "evidence": "The key fields show PK, FK or UK, with both role marks on Order line order_id."
-      },
-      "entity-relationship-subset": {
-        "answer": "n/a",
-        "evidence": "Both depicted associations have their foreign keys explicitly listed."
       },
       "entity-relationship-trace": {
         "answer": "yes",
@@ -330,59 +330,11 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "Navy entity names and captions contrast with the light blue-grey surfaces."
+      },
+      "entity-relationship-subset": {
+        "answer": "yes",
+        "evidence": "The pale blue diagram pairs Order's customer_id FK with the dashed “places” link and Order line's order_id FK with the solid “contains” link."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:915b35a92b0056aeee80d2a104a73262dc5fe4358612a84101f33f66d34f3fee",
-    "consulting": "sha256:cc928bf1e45e6c8791875f0343cbee8ca8a9d46c6a52af144f9a02c01cd8dbdb",
-    "editorial": "sha256:675a1cb6b12e5d4d3a177de3a66eefd9c51b5f94bb268d906b6604966b928840",
-    "midnight": "sha256:6481c6d486a90cd8e06673ddeef12fdef1406f697cb74e53feb186d6cdaa8239",
-    "neutral": "sha256:2c7ec41c39a258c7a256a849e449f666f8aeb3539c9cf4f15171ab8d9ab31215",
-    "technical": "sha256:b19c628c7d5060e9910a1cae455d2c9c3704e2a1dba724030575332cf9c885b0"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:915b35a92b0056aeee80d2a104a73262dc5fe4358612a84101f33f66d34f3fee",
-      "freshHash": "sha256:915b35a92b0056aeee80d2a104a73262dc5fe4358612a84101f33f66d34f3fee",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:cc928bf1e45e6c8791875f0343cbee8ca8a9d46c6a52af144f9a02c01cd8dbdb",
-      "freshHash": "sha256:cc928bf1e45e6c8791875f0343cbee8ca8a9d46c6a52af144f9a02c01cd8dbdb",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:675a1cb6b12e5d4d3a177de3a66eefd9c51b5f94bb268d906b6604966b928840",
-      "freshHash": "sha256:675a1cb6b12e5d4d3a177de3a66eefd9c51b5f94bb268d906b6604966b928840",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:6481c6d486a90cd8e06673ddeef12fdef1406f697cb74e53feb186d6cdaa8239",
-      "freshHash": "sha256:6481c6d486a90cd8e06673ddeef12fdef1406f697cb74e53feb186d6cdaa8239",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:2c7ec41c39a258c7a256a849e449f666f8aeb3539c9cf4f15171ab8d9ab31215",
-      "freshHash": "sha256:2c7ec41c39a258c7a256a849e449f666f8aeb3539c9cf4f15171ab8d9ab31215",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:b19c628c7d5060e9910a1cae455d2c9c3704e2a1dba724030575332cf9c885b0",
-      "freshHash": "sha256:b19c628c7d5060e9910a1cae455d2c9c3704e2a1dba724030575332cf9c885b0",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -644,6 +596,130 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:b74aa883b3acf1df52e81220a5a5c658a065b06d7813580017b69542b2480df5",
+      "checklist": "sha256:009190e8c97a42a31192f9478baece7d653cc5fd3537938f1ff4ebd053e109a6",
+      "images": {
+        "clinical": "sha256:915b35a92b0056aeee80d2a104a73262dc5fe4358612a84101f33f66d34f3fee",
+        "consulting": "sha256:cc928bf1e45e6c8791875f0343cbee8ca8a9d46c6a52af144f9a02c01cd8dbdb",
+        "editorial": "sha256:675a1cb6b12e5d4d3a177de3a66eefd9c51b5f94bb268d906b6604966b928840",
+        "midnight": "sha256:6481c6d486a90cd8e06673ddeef12fdef1406f697cb74e53feb186d6cdaa8239",
+        "neutral": "sha256:2c7ec41c39a258c7a256a849e449f666f8aeb3539c9cf4f15171ab8d9ab31215",
+        "technical": "sha256:b19c628c7d5060e9910a1cae455d2c9c3704e2a1dba724030575332cf9c885b0"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "entity-relationship-subset": {
+            "answer": "n/a",
+            "evidence": "The fields include the foreign keys for both relationships, with no visible omission marked."
+          }
+        },
+        "consulting": {
+          "entity-relationship-subset": {
+            "answer": "n/a",
+            "evidence": "Both visible relationships have the corresponding foreign key listed."
+          }
+        },
+        "editorial": {
+          "entity-relationship-subset": {
+            "answer": "n/a",
+            "evidence": "Order customer_id and Order line order_id are visible, covering both depicted foreign keys."
+          }
+        },
+        "midnight": {
+          "entity-relationship-subset": {
+            "answer": "n/a",
+            "evidence": "The keys behind the two joins are shown, with no subset omission indicated."
+          }
+        },
+        "neutral": {
+          "entity-relationship-subset": {
+            "answer": "n/a",
+            "evidence": "The fields behind both connectors are included in the listed attributes."
+          }
+        },
+        "technical": {
+          "entity-relationship-subset": {
+            "answer": "n/a",
+            "evidence": "Both depicted associations have their foreign keys explicitly listed."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:b74aa883b3acf1df52e81220a5a5c658a065b06d7813580017b69542b2480df5",
+      "checklist": "sha256:009190e8c97a42a31192f9478baece7d653cc5fd3537938f1ff4ebd053e109a6",
+      "images": {
+        "clinical": "sha256:915b35a92b0056aeee80d2a104a73262dc5fe4358612a84101f33f66d34f3fee",
+        "consulting": "sha256:cc928bf1e45e6c8791875f0343cbee8ca8a9d46c6a52af144f9a02c01cd8dbdb",
+        "editorial": "sha256:675a1cb6b12e5d4d3a177de3a66eefd9c51b5f94bb268d906b6604966b928840",
+        "midnight": "sha256:6481c6d486a90cd8e06673ddeef12fdef1406f697cb74e53feb186d6cdaa8239",
+        "neutral": "sha256:2c7ec41c39a258c7a256a849e449f666f8aeb3539c9cf4f15171ab8d9ab31215",
+        "technical": "sha256:b19c628c7d5060e9910a1cae455d2c9c3704e2a1dba724030575332cf9c885b0"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal data bars are present."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:915b35a92b0056aeee80d2a104a73262dc5fe4358612a84101f33f66d34f3fee",
+      "freshHash": "sha256:915b35a92b0056aeee80d2a104a73262dc5fe4358612a84101f33f66d34f3fee",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:cc928bf1e45e6c8791875f0343cbee8ca8a9d46c6a52af144f9a02c01cd8dbdb",
+      "freshHash": "sha256:cc928bf1e45e6c8791875f0343cbee8ca8a9d46c6a52af144f9a02c01cd8dbdb",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:675a1cb6b12e5d4d3a177de3a66eefd9c51b5f94bb268d906b6604966b928840",
+      "freshHash": "sha256:675a1cb6b12e5d4d3a177de3a66eefd9c51b5f94bb268d906b6604966b928840",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:6481c6d486a90cd8e06673ddeef12fdef1406f697cb74e53feb186d6cdaa8239",
+      "freshHash": "sha256:6481c6d486a90cd8e06673ddeef12fdef1406f697cb74e53feb186d6cdaa8239",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:2c7ec41c39a258c7a256a849e449f666f8aeb3539c9cf4f15171ab8d9ab31215",
+      "freshHash": "sha256:2c7ec41c39a258c7a256a849e449f666f8aeb3539c9cf4f15171ab8d9ab31215",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:b19c628c7d5060e9910a1cae455d2c9c3704e2a1dba724030575332cf9c885b0",
+      "freshHash": "sha256:b19c628c7d5060e9910a1cae455d2c9c3704e2a1dba724030575332cf9c885b0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

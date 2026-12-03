@@ -1,0 +1,35 @@
+{
+  "block": "icon-grid",
+  "definition": "sha256:210559a723ee709c12ed91ac6d2faa37740c98179808cb2d37c00d968699b28e",
+  "checklist": "sha256:aeb2019a7ef277f1a38e8e27a515364e43480a0134521d24d96523c71ea1f897",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "consulting": "sha256:f0e123c9b98f8c9d6e41292bee9a37c2e84f61a5adeb93dc17c0d71c6d36e505",
+    "editorial": "sha256:8bb68592c13f035b4b50c61653d39b5252d6ba9e249217ff2699f670553a4f3b",
+    "neutral": "sha256:599d527a282a5c4bb5d6ac36abd756855994a4ec178987b87ca58865d95d7809"
+  },
+  "answers": {
+    "consulting": {
+      "icon-grid-short": {
+        "answer": "yes",
+        "evidence": "Below the six grey icon discs, the longest heading is the five-word “Check the box is ready.” Each description is one sentence, including the note beneath the bell about a crane falling behind."
+      }
+    },
+    "editorial": {
+      "icon-grid-short": {
+        "answer": "yes",
+        "evidence": "The six headings under the beige discs range from three to five words. The customs copy spans four visual lines but is a single sentence, as are the other five captions."
+      }
+    },
+    "neutral": {
+      "icon-grid-short": {
+        "answer": "yes",
+        "evidence": "The wrapped “See the live queue” and “Find the pickup bay” labels each have four words, with the rest at five or fewer. The queue and road captions, like the other four, each end after one sentence."
+      }
+    }
+  }
+}

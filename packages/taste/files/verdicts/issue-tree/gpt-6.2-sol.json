@@ -49,10 +49,6 @@
         "answer": "yes",
         "evidence": "The leaves retain business terms such as prices, costs and customers used in their visible explanations."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The horizontal strokes are tree connectors and the slide shows no bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate Disproven and blue Proven are both clearly differentiated from the near-white background."
@@ -98,10 +94,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Branch and leaf text use ordinary terms such as Costs rose, Cost of goods and Operating costs."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The exhibit uses tree branches and no horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -149,10 +141,6 @@
         "answer": "yes",
         "evidence": "The text expands Volume fell into familiar phrases about customer counts and basket size."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "All thin lines belong to the hierarchy, with no horizontal bars or bar labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The rust Proven and dark taupe Disproven labels contrast with the surrounding cream."
@@ -198,10 +186,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The labels use direct business language such as Costs rose and Fewer customers ordered."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The slide contains tree edges and text, with no bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -249,10 +233,6 @@
         "answer": "yes",
         "evidence": "The branch and evidence wording uses familiar terms like customer, basket size and operating costs."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The visible horizontal marks are issue-tree connectors, with no bar series."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark gray Disproven and medium-blue Proven contrast with the near-white status column."
@@ -298,10 +278,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The text expresses costs, customer counts and order size in ordinary financial language."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars are present beside the cause labels."
       },
       "label-contrast": {
         "answer": "yes",
@@ -644,6 +620,95 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:f5c98d327e7b03dac1fd6b8ed1ee9275779ed04b078ca90aadff3febeccf07b2",
+      "checklist": "sha256:49f67d36e2e421628853bc52dee05e7a2cc8da7ebaab8423f9bc792d8ebc1cde",
+      "images": {
+        "clinical": "sha256:7da72150804fd5cc9ea8ee6edb692676a7971a9c0f4d4fc3b31a82d729b7225a",
+        "consulting": "sha256:0061223cf1d1d47b3787d3b4ab011a9e5ca99bf97f2693fa4f8104404a08e139",
+        "editorial": "sha256:aff8afd72a503c3bb7c4ac65abb6c7b94d720360ff838882c917215ba6729540",
+        "midnight": "sha256:4f58daa01c1531e8c0acfcf0af1bbc84d2da7535fd72ea053e6ba231d4a8bd59",
+        "neutral": "sha256:b5a108b4d33001d02e159d83941f68315a6cff24076b05f6c64230946e296a00",
+        "technical": "sha256:26080351cbd1d3d368a60ce0b18f3d72e5682f0866721a2d4f5a8cfc9dbac8e8"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The horizontal strokes are tree connectors and the slide shows no bars."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The exhibit uses tree branches and no horizontal bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "All thin lines belong to the hierarchy, with no horizontal bars or bar labels."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The slide contains tree edges and text, with no bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The visible horizontal marks are issue-tree connectors, with no bar series."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars are present beside the cause labels."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

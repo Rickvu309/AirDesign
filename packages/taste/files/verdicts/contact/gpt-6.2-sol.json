@@ -1,0 +1,28 @@
+{
+  "block": "contact",
+  "definition": "sha256:327492fc01b34127f10971be54b0fbf2d303ac782d005b700a21811384e06e6b",
+  "checklist": "sha256:29ef8706dadec379656bc5ce49883188240db349898b0ad53dee8ae10c293772",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:2a66d8ce75357e6e7c3e5780ec91fc8e68a60ef652dd85b072238d8cec00d572",
+    "neutral": "sha256:a9dda53fa8163d18448620c4024180b4e5a12366ef0d0810ee0d95dcbab65862"
+  },
+  "answers": {
+    "clinical": {
+      "label-plain-terms": {
+        "answer": "no",
+        "evidence": "The slide stacks roles such as Engagement partner above a bare phone number and email address. It has no field label and accompanying exhibit text that name the same item."
+      }
+    },
+    "neutral": {
+      "contact-real-portrait": {
+        "answer": "yes",
+        "evidence": "The cool-grey circle beside Maya Chen’s bold name shows MC. Sam and Lena also have lettered circles, so the row uses initials for every contact."
+      }
+    }
+  }
+}

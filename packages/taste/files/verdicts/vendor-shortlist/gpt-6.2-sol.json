@@ -97,10 +97,6 @@
         "answer": "yes",
         "evidence": "Each status is written out."
       },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "Each status appears once."
-      },
       "tag-contrast": {
         "answer": "yes",
         "evidence": "The dark status words contrast with pale blue-gray."
@@ -167,10 +163,6 @@
         "answer": "yes",
         "evidence": "A labelled header introduces each group."
       },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "The bullets end without trailing separators."
-      },
       "list-item-icon-consistency": {
         "answer": "yes",
         "evidence": "Green plus and orange exclamation distinguish the sections."
@@ -194,10 +186,6 @@
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The footer text communicates each status independently of hue."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "The two statuses differ and each appears once."
       },
       "tag-contrast": {
         "answer": "yes",
@@ -241,10 +229,6 @@
         "answer": "yes",
         "evidence": "The title's Fenwick matches the first card."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black labels contrast on cream."
@@ -253,10 +237,6 @@
         "answer": "yes",
         "evidence": "The bullets are parallel noun phrases such as One recovery region."
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "There is no rank among the bullet findings."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "Each individual finding begins with a dot."
@@ -264,10 +244,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Both cards introduce each list with Strengths or Concerns."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "All finding bullets end without trailing punctuation."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
@@ -292,10 +268,6 @@
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The words fully identify the status."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "Neither selection status repeats."
       },
       "tag-contrast": {
         "answer": "yes",
@@ -339,10 +311,6 @@
         "answer": "yes",
         "evidence": "Fenwick in the title matches the name of the left-hand vendor."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White labels are distinct on navy."
@@ -362,10 +330,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The white section headings introduce the lists."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "The bullet ends carry no separators or conjunctions."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
@@ -390,10 +354,6 @@
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Plain footer text gives the meaning directly."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "Preferred for pilot and Reserve finalist occur once each."
       },
       "tag-contrast": {
         "answer": "yes",
@@ -461,10 +421,6 @@
         "answer": "yes",
         "evidence": "Strengths and Concerns serve as lead-ins."
       },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "The bullets end without trailing separators."
-      },
       "list-item-icon-consistency": {
         "answer": "yes",
         "evidence": "Plus and exclamation icons signal strengths and concerns."
@@ -488,10 +444,6 @@
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Black wording supplies both statuses independently of color."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "The two statuses are distinct and each appears once."
       },
       "tag-contrast": {
         "answer": "yes",
@@ -1004,6 +956,235 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:9b127fc70d8cfdeffd49a901b49ac14292fd31537e4134eca59f6d703e6ef916",
+      "checklist": "sha256:c8667eeb684d990fcfd5dc5cfdcd53aaa5fa1e25cdb1f69927083529eab5d268",
+      "images": {
+        "clinical": "sha256:e6b7c124dcefa5b8f8443ac516ab9f450e9eb3b12f195400c6bb2c75f798f6fa",
+        "consulting": "sha256:8b18fe8e524e302be8e6c3280de60c83e02c46ac4463f3f05367325aa574abfc",
+        "editorial": "sha256:b6f0bc7083a1bbdfc2822ae7c8f8d7aea1b42dd8cd92a232c1c9d184e0c132f6",
+        "midnight": "sha256:3bf639db7720be5e75bdde9666be368603bc5fa07878d48b50273a90da69f778",
+        "neutral": "sha256:344ec5d13195801034e264af3f7ec1fc6519787bd0e07b1dd788fb445b05c162",
+        "technical": "sha256:0ad3f044580bb2cda01a608db244f855d9ba286d23cb178266df3f5e11c8d3a4"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no bars."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:9b127fc70d8cfdeffd49a901b49ac14292fd31537e4134eca59f6d703e6ef916",
+      "checklist": "sha256:c8667eeb684d990fcfd5dc5cfdcd53aaa5fa1e25cdb1f69927083529eab5d268",
+      "images": {
+        "clinical": "sha256:e6b7c124dcefa5b8f8443ac516ab9f450e9eb3b12f195400c6bb2c75f798f6fa",
+        "consulting": "sha256:8b18fe8e524e302be8e6c3280de60c83e02c46ac4463f3f05367325aa574abfc",
+        "editorial": "sha256:b6f0bc7083a1bbdfc2822ae7c8f8d7aea1b42dd8cd92a232c1c9d184e0c132f6",
+        "midnight": "sha256:3bf639db7720be5e75bdde9666be368603bc5fa07878d48b50273a90da69f778",
+        "neutral": "sha256:344ec5d13195801034e264af3f7ec1fc6519787bd0e07b1dd788fb445b05c162",
+        "technical": "sha256:0ad3f044580bb2cda01a608db244f855d9ba286d23cb178266df3f5e11c8d3a4"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "The bullets end without trailing separators."
+          }
+        },
+        "editorial": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "All finding bullets end without trailing punctuation."
+          }
+        },
+        "neutral": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "The bullets end without trailing separators."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "list-item-terminators",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-terminators",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-terminators",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:9b127fc70d8cfdeffd49a901b49ac14292fd31537e4134eca59f6d703e6ef916",
+      "checklist": "sha256:c8667eeb684d990fcfd5dc5cfdcd53aaa5fa1e25cdb1f69927083529eab5d268",
+      "images": {
+        "clinical": "sha256:e6b7c124dcefa5b8f8443ac516ab9f450e9eb3b12f195400c6bb2c75f798f6fa",
+        "consulting": "sha256:8b18fe8e524e302be8e6c3280de60c83e02c46ac4463f3f05367325aa574abfc",
+        "editorial": "sha256:b6f0bc7083a1bbdfc2822ae7c8f8d7aea1b42dd8cd92a232c1c9d184e0c132f6",
+        "midnight": "sha256:3bf639db7720be5e75bdde9666be368603bc5fa07878d48b50273a90da69f778",
+        "neutral": "sha256:344ec5d13195801034e264af3f7ec1fc6519787bd0e07b1dd788fb445b05c162",
+        "technical": "sha256:0ad3f044580bb2cda01a608db244f855d9ba286d23cb178266df3f5e11c8d3a4"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "The bullet ends carry no separators or conjunctions."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
+          "rule": "list-item-terminators",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:9b127fc70d8cfdeffd49a901b49ac14292fd31537e4134eca59f6d703e6ef916",
+      "checklist": "sha256:c8667eeb684d990fcfd5dc5cfdcd53aaa5fa1e25cdb1f69927083529eab5d268",
+      "images": {
+        "clinical": "sha256:e6b7c124dcefa5b8f8443ac516ab9f450e9eb3b12f195400c6bb2c75f798f6fa",
+        "consulting": "sha256:8b18fe8e524e302be8e6c3280de60c83e02c46ac4463f3f05367325aa574abfc",
+        "editorial": "sha256:b6f0bc7083a1bbdfc2822ae7c8f8d7aea1b42dd8cd92a232c1c9d184e0c132f6",
+        "midnight": "sha256:3bf639db7720be5e75bdde9666be368603bc5fa07878d48b50273a90da69f778",
+        "neutral": "sha256:344ec5d13195801034e264af3f7ec1fc6519787bd0e07b1dd788fb445b05c162",
+        "technical": "sha256:0ad3f044580bb2cda01a608db244f855d9ba286d23cb178266df3f5e11c8d3a4"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "There is no rank among the bullet findings."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:9b127fc70d8cfdeffd49a901b49ac14292fd31537e4134eca59f6d703e6ef916",
+      "checklist": "sha256:c8667eeb684d990fcfd5dc5cfdcd53aaa5fa1e25cdb1f69927083529eab5d268",
+      "images": {
+        "clinical": "sha256:e6b7c124dcefa5b8f8443ac516ab9f450e9eb3b12f195400c6bb2c75f798f6fa",
+        "consulting": "sha256:8b18fe8e524e302be8e6c3280de60c83e02c46ac4463f3f05367325aa574abfc",
+        "editorial": "sha256:b6f0bc7083a1bbdfc2822ae7c8f8d7aea1b42dd8cd92a232c1c9d184e0c132f6",
+        "midnight": "sha256:3bf639db7720be5e75bdde9666be368603bc5fa07878d48b50273a90da69f778",
+        "neutral": "sha256:344ec5d13195801034e264af3f7ec1fc6519787bd0e07b1dd788fb445b05c162",
+        "technical": "sha256:0ad3f044580bb2cda01a608db244f855d9ba286d23cb178266df3f5e11c8d3a4"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "Each status appears once."
+          }
+        },
+        "consulting": {
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "The two statuses differ and each appears once."
+          }
+        },
+        "editorial": {
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "Neither selection status repeats."
+          }
+        },
+        "midnight": {
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "Preferred for pilot and Reserve finalist occur once each."
+          }
+        },
+        "neutral": {
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "The two statuses are distinct and each appears once."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "tag-consistent-colour",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-consistent-colour",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-consistent-colour",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-consistent-colour",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-consistent-colour",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

@@ -53,10 +53,6 @@
         "answer": "yes",
         "evidence": "The names and values all read left to right, including those in tall California."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All state names are short enough to fit, including New Mexico."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The exhibit uses packed tiles with internal labels and contains no horizontal bars."
@@ -84,10 +80,6 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Against white, the title measures 14.42:1 and the subtitle 6.37:1."
-      },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The standalone headline, statistical subtitle and below-chart attribution provide no Urban Institute-specific context."
       },
       "source-line-specific": {
         "answer": "yes",
@@ -175,10 +167,6 @@
         "answer": "yes",
         "evidence": "The headline is 17.37:1 and the gray subtitle is 5.83:1 on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The chart has a generic statistical presentation without an Urban Institute identifier."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source text gives the publication name and names the state.x77 dataset in R."
@@ -265,10 +253,6 @@
         "answer": "yes",
         "evidence": "The title measures 15.44:1 and the subtitle 5.98:1 against the warm off-white background."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The finding-led chart and below-chart source give no specific indication of Urban Institute style."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The attribution cites the Statistical Abstract of the United States and names state.x77 in R."
@@ -323,10 +307,6 @@
         "answer": "yes",
         "evidence": "The light and dark labels all run horizontally within their tiles."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "None of the full state names, including New Mexico, needs shortening to fit."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The category labels appear in treemap boxes and no horizontal bar chart is present."
@@ -354,10 +334,6 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "On the dark navy background, the headline measures 16.71:1 and the subtitle 7.35:1."
-      },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The dark geographic treemap has no Urban Institute branding or editorial context."
       },
       "source-line-specific": {
         "answer": "yes",
@@ -413,14 +389,6 @@
         "answer": "yes",
         "evidence": "The text in each tile runs horizontally, regardless of the tile’s orientation."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All displayed state names fit without truncation or compression."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars with adjacent category labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The white Alaska label measures 5.90:1 against blue, and the dark category labels measure 16.00:1 against pale gray."
@@ -444,10 +412,6 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark headline on white measures 17.63:1, and the gray subtitle measures 5.96:1."
-      },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The figure is a standalone US land-area exhibit with no distinct Urban Institute presentation."
       },
       "source-line-specific": {
         "answer": "yes",
@@ -503,10 +467,6 @@
         "answer": "yes",
         "evidence": "The category names and the values below them are all on horizontal baselines."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No state name is long enough to require shortening in its rectangle."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The labels sit in area tiles with no horizontal bars beside them."
@@ -534,10 +494,6 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "The title measures 15.91:1 and the subtitle 7.22:1 on the light blue-white slide."
-      },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The geographic exhibit shows no Urban Institute-specific identity or context."
       },
       "source-line-specific": {
         "answer": "yes",
@@ -980,6 +936,164 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:4cc57a9ffaf8f0eab8e6f256fbf54e3caf78a52f6e3bbefe182c95cbfa29e868",
+      "checklist": "sha256:aa6375b42f7a6d5bdcc0eac847aebed06d9987448d7ef2be8f01f1cfaaabb5d0",
+      "images": {
+        "clinical": "sha256:e2b140742ce206fccf310bf82d2213b6b8e69028bfa34ddc21fd209ebcbbb72d",
+        "consulting": "sha256:6667db1725a2b97637dabcd990cf346b8f78007bfe4ea503805ba7a6e1f8a72b",
+        "editorial": "sha256:6207c4fdc2c257f72da397f79fbb7e1b87d5d9428df36af47b073a06de9210cf",
+        "midnight": "sha256:b587170af7d8d0a7583ca16cf41c219b2607c2802867106f103eb2d920d3faaa",
+        "neutral": "sha256:04576e9e255f4a4d47a624b8a70ebd49b21d3bf618811ab1c4aa8acc1639f948",
+        "technical": "sha256:6c02880cab3e877711aeab9a13e14c2dd871dece548ed49c264c2c2624f283cf"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All state names are short enough to fit, including New Mexico."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The standalone headline, statistical subtitle and below-chart attribution provide no Urban Institute-specific context."
+          }
+        },
+        "midnight": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "None of the full state names, including New Mexico, needs shortening to fit."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The dark geographic treemap has no Urban Institute branding or editorial context."
+          }
+        },
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All displayed state names fit without truncation or compression."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The figure is a standalone US land-area exhibit with no distinct Urban Institute presentation."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No state name is long enough to require shortening in its rectangle."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The geographic exhibit shows no Urban Institute-specific identity or context."
+          }
+        },
+        "consulting": {
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The chart has a generic statistical presentation without an Urban Institute identifier."
+          }
+        },
+        "editorial": {
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The finding-led chart and below-chart source give no specific indication of Urban Institute style."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-present",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-present",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-present",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-present",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-present",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-present",
+          "reasons": ["applicable-na"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:4cc57a9ffaf8f0eab8e6f256fbf54e3caf78a52f6e3bbefe182c95cbfa29e868",
+      "checklist": "sha256:aa6375b42f7a6d5bdcc0eac847aebed06d9987448d7ef2be8f01f1cfaaabb5d0",
+      "images": {
+        "clinical": "sha256:e2b140742ce206fccf310bf82d2213b6b8e69028bfa34ddc21fd209ebcbbb72d",
+        "consulting": "sha256:6667db1725a2b97637dabcd990cf346b8f78007bfe4ea503805ba7a6e1f8a72b",
+        "editorial": "sha256:6207c4fdc2c257f72da397f79fbb7e1b87d5d9428df36af47b073a06de9210cf",
+        "midnight": "sha256:b587170af7d8d0a7583ca16cf41c219b2607c2802867106f103eb2d920d3faaa",
+        "neutral": "sha256:04576e9e255f4a4d47a624b8a70ebd49b21d3bf618811ab1c4aa8acc1639f948",
+        "technical": "sha256:6c02880cab3e877711aeab9a13e14c2dd871dece548ed49c264c2c2624f283cf"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars with adjacent category labels."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

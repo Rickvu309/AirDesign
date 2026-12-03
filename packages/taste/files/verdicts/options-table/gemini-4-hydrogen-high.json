@@ -1,0 +1,56 @@
+{
+  "block": "options-table",
+  "definition": "sha256:a3782e4d350ece70f1014a80ee6de5dc22f74288c80d070bc0f5fb55f6bf65db",
+  "checklist": "sha256:946ad6b627885b9a56cee38e1c66280606051b7d0b39544327e5fb51e14bfda3",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:6b12efcad03c280a676e865c047fba3cfab4c43746798323dc63eff27e059b14",
+    "consulting": "sha256:95db73ef3dc3fd24973bc0da1efb2e54179148fa2086d47c9264e5b0fb09d087",
+    "editorial": "sha256:47e09a1fc2577e0458a2a3155197b7fa1fa4b7a845ecd04ad8ef4397f044aad4",
+    "midnight": "sha256:3e23228e691931fe40a94bc0251f954e8d5c5843c92f0fd2218d84b4aed42437",
+    "neutral": "sha256:300e303d9e00c31f2143d8ca374e3fda0fe9f3ae08be26382bad81fc8cae0f1f",
+    "technical": "sha256:abab68db043ca9a7e71344f48334ea2f9742a13b9dc0bc7541d57968869db4df"
+  },
+  "answers": {
+    "clinical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the clinical slide presents a five-row options comparison table with coloured +/-/! icons and text cells."
+      }
+    },
+    "consulting": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the consulting slide shows a three-option table ('Build in-house', 'Buy a platform', 'Partner') with status icons and no bars."
+      }
+    },
+    "editorial": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the editorial cream slide displays a three-option table ('Build in-house', 'Buy a platform', 'Partner') with terracotta 'Recommended' badge and no horizontal bars."
+      }
+    },
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the dark navy midnight slide presents a five-row options table with +/-/! circular icons and a highlighted 'Buy a platform' column."
+      }
+    },
+    "neutral": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the neutral white slide shows a five-row options comparison table with a cobalt 'Recommended' pill and no bar charts."
+      }
+    },
+    "technical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the technical slate slide shows a three-column options table with tabular figures and no horizontal bars."
+      }
+    }
+  }
+}

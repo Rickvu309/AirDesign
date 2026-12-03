@@ -6,7 +6,15 @@
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:4c2813f7826aa075a7257425505412bd06cab0fbc6988ba3420f798e4ef47866",
+    "consulting": "sha256:55a0130a81e8312a6088c9db96437d0c4efd727f4c701f1d5033b4c1c870f107",
+    "editorial": "sha256:2ce8b9783b29f10e55f53fec2c5634df20588343acc7ff799b29a94de228591a",
+    "midnight": "sha256:cb83a16a771198f270e8d364815ab38117bf257bceca8ab983b8fbdb87fa67df",
+    "neutral": "sha256:1cd187a1af9cdc0ba74b5a8a418c481fd76bb7fbfe3980b6e6f85443b928b321",
+    "technical": "sha256:6c28b6d91bdcbca7cf90fd9a0f7cffecc08fe4d59b32c1432a30b5cfd1963ada"
+  },
   "answers": {
     "clinical": {
       "30-60-90-windows": {
@@ -57,10 +65,6 @@
         "answer": "yes",
         "evidence": "Every bullet ends on the final word of its action, including managers, flow, priorities, and leads."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "The lists use plain bullet dots or numerals as markers and contain no item icons."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "The dark blue-gray action text and list markers on white measure 14.42:1."
@@ -80,6 +84,10 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "The smaller blue-gray Result labels on the white card bodies measure 6.37:1."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Inside the pale blue-gray cards, identical small dots mark Learn and Decide tasks, and Deliver uses 1–4 to show the sequence from crew training to the board report."
       }
     },
     "consulting": {
@@ -131,10 +139,6 @@
         "answer": "yes",
         "evidence": "The bullet lines end cleanly on words such as costs, runs, stores, and budget with no trailing punctuation or conjunctions."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Learn and Decide are bullet-led and Deliver is number-led, with no pictorial icons on the items."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark navy action text appears on white card bodies at 17.37:1."
@@ -154,6 +158,10 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "The gray Result text against the white card body measures 5.83:1."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Under the light gray headings, setting priorities and choosing pilot stores share the same dot. The Deliver card explicitly numbers training first and launch second."
       }
     },
     "editorial": {
@@ -205,10 +213,6 @@
         "answer": "yes",
         "evidence": "The bulleted lines end in complete action phrases, such as Join delivery runs and Name the store leads, with no dangling punctuation or conjunctions."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "The only list markers are round bullets and ordinary numerals."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "The dark action text on the warm-white card bodies measures 15.44:1."
@@ -221,13 +225,13 @@
         "answer": "yes",
         "evidence": "The result lines carry through plain terms already used in the exhibit, including pilot, priorities, and two-day delivery."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal data bars with labels beside them."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The muted brown Result labels on warm white measure 5.98:1."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "On the cream panels, store-cost review and delivery ride-alongs have the same round marker. The numbered right panel puts launch before weekly tracking."
       }
     },
     "midnight": {
@@ -279,10 +283,6 @@
         "answer": "yes",
         "evidence": "Bullets end with the action wording itself, such as store managers, order flow, and store leads, with no trailing comma, semicolon, or conjunction."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "The list markers are simple dots and step numbers, with no item icons."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-white body text and markers against the deep navy card fill measure 16.71:1."
@@ -302,6 +302,10 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "The lighter blue-gray Result text against the deep navy card fill measures 7.35:1."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The dark cards use identical white dots for the Learn and Decide items. The Deliver panel assigns 3 to weekly tracking and 4 to the board report, encoding their order."
       }
     },
     "neutral": {
@@ -353,10 +357,6 @@
         "answer": "yes",
         "evidence": "The bulleted actions end in their own words, including costs, flow, stores, and budget, without a comma, semicolon, or conjunction."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "There is no icon-led list among the two bulleted lists and the numbered list."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-black action text on the white card interiors measures 17.63:1."
@@ -376,6 +376,10 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "The gray Result labels against the white card interiors measure 5.96:1."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The rounded white cards use matching black dots for the pilot-budget and store-lead tasks. The markers in Deliver count from crew training through launch, tracking and reporting."
       }
     },
     "technical": {
@@ -427,10 +431,6 @@
         "answer": "yes",
         "evidence": "All bullet entries, including Map the order flow and Agree the pilot budget, end without a trailing comma, semicolon, or conjunction."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "The lists are marked with dots and numerals and have no icons carrying item meaning."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "The dark navy list text on the pale card surfaces measures 15.91:1."
@@ -450,17 +450,95 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "The muted blue-gray Result labels against the pale card surfaces measure 7.22:1."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "On the blue-gray slide, meeting managers and mapping the order flow take the same dot. Only Deliver uses indices, with launch as step 2 and the board report as step 4."
       }
     }
   },
-  "images": {
-    "clinical": "sha256:4c2813f7826aa075a7257425505412bd06cab0fbc6988ba3420f798e4ef47866",
-    "consulting": "sha256:55a0130a81e8312a6088c9db96437d0c4efd727f4c701f1d5033b4c1c870f107",
-    "editorial": "sha256:2ce8b9783b29f10e55f53fec2c5634df20588343acc7ff799b29a94de228591a",
-    "midnight": "sha256:cb83a16a771198f270e8d364815ab38117bf257bceca8ab983b8fbdb87fa67df",
-    "neutral": "sha256:1cd187a1af9cdc0ba74b5a8a418c481fd76bb7fbfe3980b6e6f85443b928b321",
-    "technical": "sha256:6c28b6d91bdcbca7cf90fd9a0f7cffecc08fe4d59b32c1432a30b5cfd1963ada"
-  },
+  "history": [
+    {
+      "definition": "sha256:29780f8298726b3b8687a02e114cd32efcd965f2d85f74a8ce014edf8095d351",
+      "checklist": "sha256:3d1c329323d0e5316147388c316f41deae89d8e77db397d9aefd25061325a8a0",
+      "images": {
+        "clinical": "sha256:4c2813f7826aa075a7257425505412bd06cab0fbc6988ba3420f798e4ef47866",
+        "consulting": "sha256:55a0130a81e8312a6088c9db96437d0c4efd727f4c701f1d5033b4c1c870f107",
+        "editorial": "sha256:2ce8b9783b29f10e55f53fec2c5634df20588343acc7ff799b29a94de228591a",
+        "midnight": "sha256:cb83a16a771198f270e8d364815ab38117bf257bceca8ab983b8fbdb87fa67df",
+        "neutral": "sha256:1cd187a1af9cdc0ba74b5a8a418c481fd76bb7fbfe3980b6e6f85443b928b321",
+        "technical": "sha256:6c28b6d91bdcbca7cf90fd9a0f7cffecc08fe4d59b32c1432a30b5cfd1963ada"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "The lists use plain bullet dots or numerals as markers and contain no item icons."
+          }
+        },
+        "consulting": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Learn and Decide are bullet-led and Deliver is number-led, with no pictorial icons on the items."
+          }
+        },
+        "editorial": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "The only list markers are round bullets and ordinary numerals."
+          }
+        },
+        "midnight": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "The list markers are simple dots and step numbers, with no item icons."
+          }
+        },
+        "neutral": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "There is no icon-led list among the two bulleted lists and the numbered list."
+          }
+        },
+        "technical": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "The lists are marked with dots and numerals and have no icons carrying item meaning."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:29780f8298726b3b8687a02e114cd32efcd965f2d85f74a8ce014edf8095d351",
+      "checklist": "sha256:3d1c329323d0e5316147388c316f41deae89d8e77db397d9aefd25061325a8a0",
+      "images": {
+        "clinical": "sha256:4c2813f7826aa075a7257425505412bd06cab0fbc6988ba3420f798e4ef47866",
+        "consulting": "sha256:55a0130a81e8312a6088c9db96437d0c4efd727f4c701f1d5033b4c1c870f107",
+        "editorial": "sha256:2ce8b9783b29f10e55f53fec2c5634df20588343acc7ff799b29a94de228591a",
+        "midnight": "sha256:cb83a16a771198f270e8d364815ab38117bf257bceca8ab983b8fbdb87fa67df",
+        "neutral": "sha256:1cd187a1af9cdc0ba74b5a8a418c481fd76bb7fbfe3980b6e6f85443b928b321",
+        "technical": "sha256:6c28b6d91bdcbca7cf90fd9a0f7cffecc08fe4d59b32c1432a30b5cfd1963ada"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal data bars with labels beside them."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    }
+  ],
   "imageDiffs": {
     "clinical": {
       "judgedHash": "sha256:4c2813f7826aa075a7257425505412bd06cab0fbc6988ba3420f798e4ef47866",

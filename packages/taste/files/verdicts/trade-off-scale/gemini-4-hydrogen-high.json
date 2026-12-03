@@ -1,0 +1,49 @@
+{
+  "block": "trade-off-scale",
+  "definition": "sha256:0c17253d79ea2774786dc0f4b51d0ac5cf02aff2dcc50f344ac10c6b21534f6e",
+  "checklist": "sha256:03496dfcecd373c4c09979e5cb6038c7b269685c5105563bdaa8744f4329f941",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:711e710f638625c6be97e49bd93714bd984520bc6ecb8e590c384e5e5204ef79",
+    "consulting": "sha256:f76cf48aefe3c658a1dd9a0f03435c5f1af62c69b703340c4d4e67e627bfc1a1",
+    "editorial": "sha256:4ef1736d9356dfff89d9e4d3aab700ae07d9080f068cde749ed25c17c0f4178d",
+    "midnight": "sha256:df9880ce0a664dac4c70de5dd28548cb131576b08e4c382bf85a5762259505b9",
+    "neutral": "sha256:2044c53e06831f4403a470ed61b1971b8d06491936679c6413a8a6180510a1d7"
+  },
+  "answers": {
+    "clinical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the clinical trade-off scale renders a horizontal 5-point line from 'Centralized' to 'Decentralized' with one enlarged blue dot."
+      }
+    },
+    "consulting": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the consulting trade-off scale shows a five-stop horizontal line from 'Centralized' to 'Decentralized' with a large cobalt dot."
+      }
+    },
+    "editorial": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the editorial cream trade-off scale renders a horizontal 5-point line with a terracotta marker dot."
+      }
+    },
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars; the dark navy midnight trade-off scale displays a horizontal five-stop line with an enlarged periwinkle dot."
+      }
+    },
+    "neutral": {
+      "trade-off-scale-04": {
+        "answer": "yes",
+        "evidence": "The five positions between qualitative poles 'Centralized' and 'Decentralized' are shown as unnumbered dots on a line with no numerical ticks or claimed numeric difference."
+      }
+    }
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "block": "use-of-funds",
+  "definition": "sha256:1de64b37559aa2a1b10487f1a47bf61d8a07bd56888d7bd9ff2f3b318cdb8f27",
+  "checklist": "sha256:2874855e2dc8a579965dfe4347c0a3db4fa31c9f1b01dcca3a6c0fa3cd9ceee3",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:c7fa83b284f997b01743449b1b99f03ef98a482b6d7f2a414d1a5ad8da742587",
+    "consulting": "sha256:0cab29644261af4a3321f164a21473e52e58c985d7d8a2f5cb9c2b4cc531b0ac",
+    "editorial": "sha256:91f773f6f7025a2083383acf17d05a7acc6dda87559216a56a6df6e7ce87c90f",
+    "midnight": "sha256:11ed43828b4f7cbd52033de47d7212eeb8ef419d90e24f4999a6ecd26da8a816",
+    "neutral": "sha256:cb9273655cb2bc94b942b19e06489d5920d4aca5eb0d00b2d8f3313b2d218318",
+    "technical": "sha256:9b0437cfaebf6f3ec02463e72105b29ed712e13215ac0451da0a1f8d7ecf3005"
+  },
+  "answers": {
+    "clinical": {
+      "list-item-unordered": {
+        "answer": "no",
+        "evidence": "The four allocations are budget shares with no sequence, yet each entry starts with a dark numbered badge 1-4 (used to key the donut segments) instead of a bullet."
+      },
+      "use-of-funds-scope": {
+        "answer": "n/a",
+        "evidence": "No minimum and maximum ask: one 'USD 1,200,000 Seed raise' in the donut centre, with entries summing to a single 100% total."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle: only the title 'Pilot plants and water testing take 75% of the raise' sits above the donut and list."
+      },
+      "legend-stack-order": {
+        "answer": "yes",
+        "evidence": "Key rows 1-4 match the ring segments read clockwise from 12 o'clock: blue 1 (right half), purple 2, maroon 3, teal 4."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Beside the blue/indigo/plum/teal donut, the four key items stop at 'plants', 'tests', 'operators' and 'filters' with no comma, semicolon or 'and'; the 'and' in 'pumps and filters' is inside the item, not trailing."
+      }
+    },
+    "consulting": {
+      "use-of-funds-scope": {
+        "answer": "n/a",
+        "evidence": "No minimum and maximum ask: a single seed raise of USD 1,200,000 in the centre of an electric-blue, steel-blue, charcoal and teal ring."
+      },
+      "list-item-unordered": {
+        "answer": "no",
+        "evidence": "The allocations are a share breakdown, not steps, but each row leads with a navy numbered badge 1-4 rather than a bullet."
+      },
+      "legend-stack-order": {
+        "answer": "yes",
+        "evidence": "The donut's segments are numbered 1-4 clockwise from twelve o'clock (bright blue 1 at 50%, slate 2, dark grey 3, teal 4), and the separate key lists rows 1-4 top to bottom in the same order, from 'Install two pilot plants' to 'Buy spare pumps and filters'."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Each navy-numbered key row is a bare imperative ('Install two pilot plants', 'Run independent water tests', 'Train field operators', 'Buy spare pumps and filters') with only its amount after it, no trailing punctuation or conjunction; the bold Total row closes the list."
+      }
+    },
+    "editorial": {
+      "list-item-unordered": {
+        "answer": "no",
+        "evidence": "Unordered allocations ('Train field operators', 'Buy spare pumps and filters') carry black numbered circles 1-4 rather than bullets, beside a rust/plum/teal/slate donut."
+      },
+      "use-of-funds-scope": {
+        "answer": "n/a",
+        "evidence": "No minimum and maximum ask: a single seed raise of USD 1,200,000, shown in the donut centre and the bold Total row."
+      },
+      "legend-stack-order": {
+        "answer": "yes",
+        "evidence": "Clockwise from top the segments run rust 1 (50%), plum 2, teal 3, slate 4, the same order as the four rows of the key."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The key next to the rust-orange segment 1 lists four items ending cleanly, e.g. 'Train field operators' then 'USD 180,000 · 15%', with no trailing punctuation before the rule line and the 'USD 1,200,000 · 100%' total."
+      }
+    },
+    "midnight": {
+      "use-of-funds-scope": {
+        "answer": "n/a",
+        "evidence": "No minimum and maximum ask: the centre reads 'USD 1,200,000 Seed raise' and the white Total row reads 'USD 1,200,000 · 100%'."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle: the white title 'Pilot plants and water testing take 75% of the raise' stands alone above the periwinkle/lilac/coral/sky ring."
+      },
+      "list-item-unordered": {
+        "answer": "no",
+        "evidence": "On the dark slide the four unordered allocations start with white numbered circles 1-4 instead of bullets."
+      },
+      "legend-stack-order": {
+        "answer": "yes",
+        "evidence": "The periwinkle segment 1 fills the right half, then lilac 2, coral 3 and cyan 4 run on round the ring; the key beside it lists white-circled 1-4 in that sequence with 50%, 25%, 15%, 10%."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The four key rows end on plain nouns ('plants', 'tests', 'operators', 'filters') followed only by right-aligned amounts like 'USD 300,000 · 25%'; there is no trailing comma, semicolon or 'and'."
+      }
+    },
+    "neutral": {
+      "list-item-unordered": {
+        "answer": "no",
+        "evidence": "Budget lines with no order of execution are numbered 1-4 in black circles instead of bulleted; the numbers mirror labels on the blue/violet/red/pink ring."
+      },
+      "use-of-funds-scope": {
+        "answer": "n/a",
+        "evidence": "No minimum and maximum ask: one figure, 'USD 1,200,000 Seed raise', with all four rows adding to 'USD 1,200,000 · 100%'."
+      },
+      "legend-stack-order": {
+        "answer": "yes",
+        "evidence": "Segments clockwise from the top are blue 1, violet 2, red 3, pink 4, matching the key's top-to-bottom rows."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The four rows keyed to the blue, violet, red and pink segments end without terminators: 'Run independent water tests' is followed only by 'USD 300,000 · 25%', and no row ends in a comma, semicolon or conjunction."
+      }
+    },
+    "technical": {
+      "use-of-funds-scope": {
+        "answer": "n/a",
+        "evidence": "No minimum and maximum ask: one raise, 'USD 1,200,000 Seed raise', with percentages 50/25/15/10 summing to 100%."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle: only the bold grotesque title sits above the chart; the donut centre label 'Seed raise' is the sole extra text."
+      },
+      "legend-stack-order": {
+        "answer": "yes",
+        "evidence": "Clockwise from 12 o'clock the ring shows navy 1, brown 2, maroon 3, green 4, the same order as key rows 1-4."
+      },
+      "list-item-unordered": {
+        "answer": "no",
+        "evidence": "Share-of-raise categories are marked with navy numbered badges 1-4 rather than bullets, beside a navy/brown/maroon/green donut."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "In the key beside the blue/brown/maroon/green donut, 'Install two pilot plants' through 'Buy spare pumps and filters' end on the noun with no punctuation, each followed by its amount such as 'USD 120,000 · 10%'."
+      }
+    }
+  }
+}

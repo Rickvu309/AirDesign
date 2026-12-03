@@ -1,0 +1,212 @@
+{
+  "block": "target-against-actual",
+  "definition": "sha256:95fb4900f430b950ccc877029cafa40de24822e053c752756a9949c253c92f79",
+  "checklist": "sha256:9148848fdf27ef59f0b4f0e62ef13f3e3b8d71c7da52dc9d9f344e2084f908bf",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:c354525375e4edda50dc3eebd51fa22f2523cf372c3e6c7ebbb722436e306de6",
+    "consulting": "sha256:c9e14887f2fd29d39929dfb909bd90b368a5b847ec212954290fe25eb38021ab",
+    "editorial": "sha256:6b2f0da82fc883b093fd7051dd14c152fe1f6d30934827560d2c7ae19f868c52",
+    "midnight": "sha256:f61117a0f27c09ca3469382da6a08d530ad9828e9f930625d035f6936da69e9c",
+    "neutral": "sha256:e94da8952d6d91e50159c4ea47b558b9c747e05f1f69c5a26c96bceea8fe1ccd",
+    "technical": "sha256:fd5b5456b5c87ab41a36948c0fa03a5249e7392675f60ee4c5aeb38d9865f4bc"
+  },
+  "answers": {
+    "clinical": {
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Clinical row labels Women, First Nations staff, and wrapped two-line 'First language other / than English' remain complete and legible."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Clinical image shows horizontal target-against-actual bars with Benchmark ticks and right-aligned column values 54.5, 3.6, and 3.8 rather than IBCS bar variance marks."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Clinical slide draws horizontal benchmark bars rather than vertical IBCS columns."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Clinical exhibit uses horizontal bars rather than a line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "Clinical right-hand shares (54.5, 3.6, 3.8) are all positive values."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Clinical displayed numbers 54.5, 3.6, and 3.8 have two to three digits."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Clinical subtitle specifies Central West Catchment Management Authority, share of staff (%), and year 2011."
+      }
+    },
+    "consulting": {
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Consulting y-axis displays Women, First Nations staff, and two-line 'First language other / than English' without obscure truncation."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Consulting image depicts a horizontal benchmark bar chart (electric-blue missed row, gray met rows) with right-column values 54.5, 3.6, and 3.8 instead of IBCS bar labels."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Consulting exhibit uses horizontal bars rather than vertical IBCS columns."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "Consulting chart omits IBCS variance bars, showing only absolute bars and Benchmark lines."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Consulting slide renders horizontal bars rather than an IBCS line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All consulting staff-share values (54.5, 3.6, 3.8) are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Consulting labels 54.5, 3.6, and 3.8 each contain at most three digits."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Consulting subtitle names Central West Catchment Management Authority, share of staff (%), and 2011."
+      }
+    },
+    "editorial": {
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Editorial chart keeps Women, First Nations staff, and wrapped 'First language other / than English' completely readable."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Editorial image shows horizontal target-against-actual bars (terracotta bottom bar, taupe upper bars) with right-aligned figures 54.5, 3.6, and 3.8 on cream rather than IBCS bar variance marks."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Editorial exhibit renders horizontal bars rather than vertical IBCS columns."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Editorial layout is a horizontal bar chart rather than a line plot."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All editorial shares (54.5, 3.6, 3.8) are positive numbers."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Editorial right-aligned percentages (54.5, 3.6, 3.8) use two to three digits."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Editorial subtitle identifies Central West Catchment Management Authority, share of staff (%), and 2011."
+      }
+    },
+    "midnight": {
+      "target-bands": {
+        "answer": "yes",
+        "evidence": "Midnight dark-navy benchmark chart omits shaded background bands, placing white vertical Benchmark lines across slate and periwinkle bars."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Midnight white labels Women, First Nations staff, and two-line 'First language other / than English' fit cleanly without shortening."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Midnight image is a horizontal target-against-actual bar chart on dark navy with white Benchmark lines and right-column figures 54.5, 3.6, and 3.8 rather than IBCS bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Midnight exhibit draws horizontal bars rather than vertical IBCS columns."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Midnight slide uses horizontal bars rather than a line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All midnight percentages (54.5, 3.6, 3.8) are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Midnight white figures 54.5, 3.6, and 3.8 are two to three digits each."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Midnight subtitle names Central West Catchment Management Authority, share of staff (%), and 2011."
+      }
+    },
+    "neutral": {
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Neutral y-axis displays Women, First Nations staff, and wrapped 'First language other / than English' clearly."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Neutral image presents horizontal benchmark bars with vertical target ticks and right-aligned column values 54.5, 3.6, and 3.8 rather than IBCS bar variance marks."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Neutral exhibit uses horizontal bars rather than vertical IBCS columns."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Neutral slide is a horizontal bar chart rather than a line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All neutral values (54.5, 3.6, 3.8) are positive percentages."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Neutral values 54.5, 3.6, and 3.8 each have at most three digits."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Neutral subtitle identifies Central West Catchment Management Authority, share of staff (%), and 2011."
+      }
+    },
+    "technical": {
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Technical labels Women, First Nations staff, and two-line 'First language other / than English' read cleanly left of the axis."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Technical image renders horizontal target-against-actual bars (deep navy missed bar, light-gray met bars) with right-column values 54.5, 3.6, and 3.8 instead of IBCS bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Technical exhibit uses horizontal bars rather than vertical IBCS columns."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Technical slide renders horizontal bars rather than a line plot."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All technical figures (54.5, 3.6, 3.8) are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Technical percentages 54.5, 3.6, and 3.8 use two to three digits."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Technical subtitle names Central West Catchment Management Authority, share of staff (%), and 2011."
+      },
+      "target-bands": {
+        "answer": "n/a",
+        "evidence": "Only with shaded bands: on cool grey, the three horizontal bars sit directly on the plain background with vertical Benchmark lines and no qualitative shaded bands."
+      }
+    }
+  }
+}

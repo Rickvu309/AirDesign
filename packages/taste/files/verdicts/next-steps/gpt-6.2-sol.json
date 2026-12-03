@@ -29,10 +29,6 @@
         "answer": "yes",
         "evidence": "Step 2 has one indented bullet about Nordic pilot data, with no deeper indentation."
       },
-      "next-steps-groups": {
-        "answer": "yes",
-        "evidence": "The right-hand labels give individuals and an open assignment, with no separate organizations owning groups of steps."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Jonas and 15 Jan 2027 align with the staffing-agency action on the first row."
@@ -40,10 +36,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The heading and actions use the same Benelux launch wording."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The slide uses numbered rows without bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -103,10 +95,6 @@
         "answer": "yes",
         "evidence": "Only the demand-sizing row has a child bullet, Use the Nordic pilot's basket data."
       },
-      "next-steps-groups": {
-        "answer": "yes",
-        "evidence": "Jonas, Ana and Lea appear as individual owners, and no organization-specific step sets are shown."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Lea and 12 Feb 2027 are horizontally aligned with Price the first ten store leases."
@@ -114,10 +102,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The headline's Benelux launch matches the Benelux and launch plan wording in the actions."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Rows are marked by navy circles, with no horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -189,10 +173,6 @@
         "answer": "yes",
         "evidence": "Benelux and launch remain recognizable in both the headline and the list."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The only row markers are numbered circles and a bullet, with no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black labels and brown-gray dates stand out against cream."
@@ -251,10 +231,6 @@
         "answer": "yes",
         "evidence": "Only the second action has a sub-point, and it stops after that one bullet."
       },
-      "next-steps-groups": {
-        "answer": "yes",
-        "evidence": "The list has individual names in the owner column and gives no organizational step groupings."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "Ana and 26 Feb 2027 align with Bring the launch plan to the board."
@@ -262,10 +238,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The heading refers to the Benelux launch, and the list names Benelux and the launch plan in the same terms."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The rows have white number discs and no bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -337,10 +309,6 @@
         "answer": "yes",
         "evidence": "Benelux and launch plan in the list correspond directly to the Benelux launch in the title."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The exhibit contains five numbered action rows and no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels and gray dates are legible on near-white."
@@ -399,10 +367,6 @@
         "answer": "yes",
         "evidence": "Use the Nordic pilot's basket data is the sole child bullet and has no children."
       },
-      "next-steps-groups": {
-        "answer": "yes",
-        "evidence": "Jonas, Ana and Lea are individual row owners, with no separate organizations shown owning groups."
-      },
       "label-identifies-target": {
         "answer": "yes",
         "evidence": "The owner and date share each action's line, as Lea and 12 Feb 2027 do on step 3."
@@ -410,10 +374,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The rows use the same Benelux and launch wording introduced by the heading."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The main row markers are circles, and there are no horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -812,6 +772,160 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:e5531d649964e21c54b56fb5658e2f86c8b0724cac7a13a48da26572d66bd9c7",
+      "checklist": "sha256:6d4f48483b1800a83a9f53a7f9f6cfd7122e2f3a720a7aae6c315cbd4b6756f7",
+      "images": {
+        "clinical": "sha256:6565a79edea7a74e53bc268bc70a318d9aa0534621f17f3bb5bb2fe8df7656b3",
+        "consulting": "sha256:bd33b4ca786f1fb56e9dc34d5e7414a9ab6b421da2a12b220a7719244dcea544",
+        "editorial": "sha256:f33a0320e697013e320adbb36c8741e25aa79aab0016c972622fc50a4e1970d8",
+        "midnight": "sha256:b652aa50c942bbbb0a7746d70f0e94535f3130a0bb6e89878642f7fe07f73987",
+        "neutral": "sha256:71228928f70a2c0a981e7ad528550b922ce0dadd73abe4dbf551bcaa77f0beac",
+        "technical": "sha256:72a95e9f9a67621063cb41818daa7e5df3ff36498094aa608843fc02b9a3d749"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The slide uses numbered rows without bars."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "Rows are marked by navy circles, with no horizontal bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The only row markers are numbered circles and a bullet, with no horizontal bars."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The rows have white number discs and no bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The exhibit contains five numbered action rows and no horizontal bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The main row markers are circles, and there are no horizontal bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:e5531d649964e21c54b56fb5658e2f86c8b0724cac7a13a48da26572d66bd9c7",
+      "checklist": "sha256:6d4f48483b1800a83a9f53a7f9f6cfd7122e2f3a720a7aae6c315cbd4b6756f7",
+      "images": {
+        "clinical": "sha256:6565a79edea7a74e53bc268bc70a318d9aa0534621f17f3bb5bb2fe8df7656b3",
+        "consulting": "sha256:bd33b4ca786f1fb56e9dc34d5e7414a9ab6b421da2a12b220a7719244dcea544",
+        "editorial": "sha256:f33a0320e697013e320adbb36c8741e25aa79aab0016c972622fc50a4e1970d8",
+        "midnight": "sha256:b652aa50c942bbbb0a7746d70f0e94535f3130a0bb6e89878642f7fe07f73987",
+        "neutral": "sha256:71228928f70a2c0a981e7ad528550b922ce0dadd73abe4dbf551bcaa77f0beac",
+        "technical": "sha256:72a95e9f9a67621063cb41818daa7e5df3ff36498094aa608843fc02b9a3d749"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "next-steps-groups": {
+            "answer": "yes",
+            "evidence": "The right-hand labels give individuals and an open assignment, with no separate organizations owning groups of steps."
+          }
+        },
+        "consulting": {
+          "next-steps-groups": {
+            "answer": "yes",
+            "evidence": "Jonas, Ana and Lea appear as individual owners, and no organization-specific step sets are shown."
+          }
+        },
+        "midnight": {
+          "next-steps-groups": {
+            "answer": "yes",
+            "evidence": "The list has individual names in the owner column and gives no organizational step groupings."
+          }
+        },
+        "technical": {
+          "next-steps-groups": {
+            "answer": "yes",
+            "evidence": "Jonas, Ana and Lea are individual row owners, with no separate organizations shown owning groups."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "next-steps-groups",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "next-steps-groups",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "next-steps-groups",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "next-steps-groups",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

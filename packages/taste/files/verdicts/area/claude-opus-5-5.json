@@ -1,0 +1,21 @@
+{
+  "block": "area",
+  "definition": "sha256:4ea471f3c4769f53b83381093d8c42a7bd29943bbf4ed73883479b1900d01194",
+  "checklist": "sha256:81feb858b1e85f9e029df7ca998812f1b226cd62d727ac34ee8005bce557c08a",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "consulting": "sha256:a8c7384593f082e48f9fde8dcc47fd6c3deb87a48dd13b24db92841489d46dbf"
+  },
+  "answers": {
+    "consulting": {
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Series labels Phone, Stores and bold Online sit in near-black type on white beside the 2025 edge, not on the grey or blue fills; axis years and 0-15 ticks are mid-grey on white and read clearly."
+      }
+    }
+  }
+}

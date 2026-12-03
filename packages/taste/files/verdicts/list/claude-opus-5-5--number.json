@@ -1,0 +1,355 @@
+{
+  "block": "list",
+  "variant": "number",
+  "definition": "sha256:c1f4da71f20c6a7016d266c5a4c96a201889a4ee6b06f26a51301f10cb27ce1f",
+  "checklist": "sha256:3e3410561c39d28c7f32ada91aad322a236d5f5fca2cdd0a1d39173949820836",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:0b5a36af90db0d67fae882e28ac71d9dff1ca5fc1083833b4ba1312603181423",
+    "consulting": "sha256:344fabe672aa23ab5d16df2ace9eeae26496950dd30764da4eb1e24367ffcce3",
+    "editorial": "sha256:544edf8515861dfa501b39f7921022732b2225f0bea141b6dabb9b4cdb46d22c",
+    "midnight": "sha256:5209791c4f30dbfc10b122d30dfa06b6df755c0316a15c537a9e5d5d17f49ab1",
+    "neutral": "sha256:12f47710674f75b1936941c36e0a09de7737541e0ade653d2c295ec3bbabeb33",
+    "technical": "sha256:bd514ae420d107491a77ab9198efb48f7300f9b28ac7eed78551b7e744feec83"
+  },
+  "answers": {
+    "clinical": {
+      "list-length": {
+        "answer": "yes",
+        "evidence": "Five numbered items, 1 to 5."
+      },
+      "list-flat": {
+        "answer": "yes",
+        "evidence": "One level only: five numbered rows with no sub-items."
+      },
+      "list-similar-lengths": {
+        "answer": "yes",
+        "evidence": "Shortest 'Slow postal returns · 35%' vs longest 'Different prices in the app · 28%'; well under twice the length."
+      },
+      "list-varied-starts": {
+        "answer": "yes",
+        "evidence": "Items start Unclear, Slow, Different, Hard-to-find, Late; no leading articles."
+      },
+      "list-no-argument": {
+        "answer": "yes",
+        "evidence": "Items are complaint names with shares; no because/so reasoning."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark charcoal sans heading 'Top complaints by share of customer interviews' on white."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each item is an adjective-led noun phrase plus a share: 'Unclear delivery dates', 'Slow postal returns', 'Late replies from live chat'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Ranked by share, 42% down to 14%, and numbered 1. to 5. in that order."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Not unordered: items are ranked by falling share (42%, 35%, 28%, 21%, 14%) and numbered."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Heading 'Top complaints by share of customer interviews' introduces the items."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "No bullet items: entries are numbered '1.'-'5.' and each ends in a percentage with no trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons: each item is led by a plain numeral and period in the same charcoal sans."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark grey item text in a humanist sans on a white background."
+      }
+    },
+    "consulting": {
+      "list-length": {
+        "answer": "yes",
+        "evidence": "Five items, numbered 1-5, ending with 'Late replies from live chat · 14%'."
+      },
+      "list-flat": {
+        "answer": "yes",
+        "evidence": "A single column of five numbered items, no nesting."
+      },
+      "list-similar-lengths": {
+        "answer": "yes",
+        "evidence": "Item lines range from 'Slow postal returns · 35%' (ends x≈540) to 'Hard-to-find loyalty points · 21%' (ends x≈648); none twice another."
+      },
+      "list-varied-starts": {
+        "answer": "yes",
+        "evidence": "Five different opening words (Unclear, Slow, Different, Hard-to-find, Late), no 'The'/'A'."
+      },
+      "list-no-argument": {
+        "answer": "yes",
+        "evidence": "Plain ranked complaint labels with percentages; no causal chain."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black serif heading on white, very high contrast."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All items share the form descriptor + noun + ' · NN%', e.g. 'Different prices in the app · 28%'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Numbers 1-5 follow the descending shares 42%, 35%, 28%, 21%, 14%."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Serif heading 'Top complaints by share of customer interviews' sits above the list."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on items: only numerals '1.' to '5.' in the same sans as the text."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Black sans item text at large size on white, generous spacing between rows."
+      }
+    },
+    "editorial": {
+      "list-length": {
+        "answer": "yes",
+        "evidence": "Five numbered entries on the cream page."
+      },
+      "list-flat": {
+        "answer": "yes",
+        "evidence": "One flat numbered list; no indented second level."
+      },
+      "list-similar-lengths": {
+        "answer": "yes",
+        "evidence": "Shortest 'Slow postal returns' and longest 'Different prices in the app' / 'Late replies from live chat' differ by well under 2x."
+      },
+      "list-varied-starts": {
+        "answer": "yes",
+        "evidence": "Openers are Unclear, Slow, Different, Hard-to-find, Late, all distinct, no articles."
+      },
+      "list-no-argument": {
+        "answer": "yes",
+        "evidence": "Each line is just a complaint and its interview share; no reasoning."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black serif heading on warm cream background."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Every item is a noun phrase with a modifier ('Hard-to-find loyalty points', 'Slow postal returns') followed by a percentage."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Ranked items 1-5 with shares stepping down from 42% to 14%."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Not unordered: numbered ranking with shares decreasing 42% to 14% on cream."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Serif heading 'Top complaints by share of customer interviews' leads in."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "No bullet items: numbered sans entries each ending on a share like '35%', no trailing conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons: items are prefixed by numerals 1.-5. in the same dark sans."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black sans item text on the cream ground reads clearly."
+      }
+    },
+    "midnight": {
+      "list-length": {
+        "answer": "yes",
+        "evidence": "Five white numbered items on navy."
+      },
+      "list-flat": {
+        "answer": "yes",
+        "evidence": "Single level of five numbered lines."
+      },
+      "list-similar-lengths": {
+        "answer": "yes",
+        "evidence": "Item widths run from 'Slow postal returns · 35%' (to x≈510) to 'Different prices in the app · 28%' (to x≈600); under 2x."
+      },
+      "list-varied-starts": {
+        "answer": "yes",
+        "evidence": "Each item begins differently: Unclear, Slow, Different, Hard-to-find, Late."
+      },
+      "list-no-argument": {
+        "answer": "yes",
+        "evidence": "Ranked complaint labels with percentages only, no cause-and-effect."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold white sans heading on near-black navy, strong contrast."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All five are modifier + noun phrases with a ' · NN%' share, same structure."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Numbers 1-5 show the ranking by share, 42% first through 14% last."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Not unordered: white numerals 1.-5. rank complaints by falling share."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "White heading 'Top complaints by share of customer interviews' sits above the items."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons: items carry only white numerals before the text."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "White/very light item text on dark navy background."
+      }
+    },
+    "neutral": {
+      "list-length": {
+        "answer": "yes",
+        "evidence": "Five numbered items under the heading."
+      },
+      "list-flat": {
+        "answer": "yes",
+        "evidence": "A flat list of five numbered rows."
+      },
+      "list-similar-lengths": {
+        "answer": "yes",
+        "evidence": "Longest lines ('Different prices in the app · 28%', 'Hard-to-find loyalty points · 21%') are only modestly longer than 'Slow postal returns · 35%'."
+      },
+      "list-varied-starts": {
+        "answer": "yes",
+        "evidence": "Starts: Unclear, Slow, Different, Hard-to-find, Late; no articles."
+      },
+      "list-no-argument": {
+        "answer": "yes",
+        "evidence": "Items name complaints with shares; no argument is made."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black sans heading, widest of the set at about x≈982, on pure white."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Every item: adjective-led noun phrase, middle dot, percentage."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Numbered 1-5 matching descending shares 42% to 14%."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Not unordered: black numerals rank items by share from 42% down to 14%."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Heading 'Top complaints by share of customer interviews' precedes the list."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "No bullets: numbered items ending on '42%', '35%' etc. with no trailing semicolons."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons: only plain numerals 1.-5. lead the items."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black item text on white."
+      }
+    },
+    "technical": {
+      "list-length": {
+        "answer": "yes",
+        "evidence": "Five numbered items in a tight column (y≈364 to 576)."
+      },
+      "list-flat": {
+        "answer": "yes",
+        "evidence": "One level of numbered items, no sub-bullets."
+      },
+      "list-similar-lengths": {
+        "answer": "yes",
+        "evidence": "Item lines end between x≈528 ('Slow postal returns · 35%') and x≈624 ('Hard-to-find loyalty points · 21%'); none twice another."
+      },
+      "list-varied-starts": {
+        "answer": "yes",
+        "evidence": "Unclear, Slow, Different, Hard-to-find, Late: all different first words, no articles."
+      },
+      "list-no-argument": {
+        "answer": "yes",
+        "evidence": "Only complaint names and shares; no cause-and-effect sentences."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark navy grotesk heading on a very pale blue-white background."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Items follow one pattern: descriptor + noun ('Unclear delivery dates', 'Late replies from live chat') then a share."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Items ranked 1-5 by share, 42% to 14%."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Not unordered: numerals 1.-5. rank complaints by decreasing share on the pale blue page."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Heading 'Top complaints by share of customer interviews' introduces the list."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "No bullet items: numbered grotesk lines end in percentages like '14%', no trailing commas."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons: items begin with navy numerals and periods."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy item text on near-white pale blue background."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:c1f4da71f20c6a7016d266c5a4c96a201889a4ee6b06f26a51301f10cb27ce1f",
+      "checklist": "sha256:3e3410561c39d28c7f32ada91aad322a236d5f5fca2cdd0a1d39173949820836",
+      "images": {
+        "editorial": "sha256:544edf8515861dfa501b39f7921022732b2225f0bea141b6dabb9b4cdb46d22c"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "Not unordered: the title 'Top complaints by share of customer interviews' ranks five items from 42% down to 14%, so order matters and they are numbered 1 to 5."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Five numbered items each end on a percentage, e.g. 'Unclear delivery dates · 42%' and 'Late replies from live chat · 14%', with no trailing semicolon, comma or 'and'."
+          }
+        }
+      }
+    }
+  ]
+}

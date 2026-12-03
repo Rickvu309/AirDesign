@@ -1,0 +1,21 @@
+{
+  "block": "forest-plot",
+  "definition": "sha256:13185e416f3a06e8509372e220127880186802f4057c8dbb79616f840188be13",
+  "checklist": "sha256:27a37521bd2f519e3d8d043b3d5e97d965a47017ba6fae5a9f759119a607390b",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "neutral": "sha256:a5f53ef74e6f52d6440c80455bc277cd9e19003719d015c2d3cfba2e9bc29fb9"
+  },
+  "answers": {
+    "neutral": {
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Labels spell terms out in full: column header reads Hazard ratio, the bottom row reads Pooled estimate, axis notes read Favours treatment/Favours control, and the footnote says 95% confidence intervals; no HR, CI or other coined abbreviation appears."
+      }
+    }
+  }
+}

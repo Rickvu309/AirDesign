@@ -1,0 +1,54 @@
+{
+  "block": "30-60-90",
+  "definition": "sha256:29780f8298726b3b8687a02e114cd32efcd965f2d85f74a8ce014edf8095d351",
+  "checklist": "sha256:3d1c329323d0e5316147388c316f41deae89d8e77db397d9aefd25061325a8a0",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:4c2813f7826aa075a7257425505412bd06cab0fbc6988ba3420f798e4ef47866",
+    "midnight": "sha256:cb83a16a771198f270e8d364815ab38117bf257bceca8ab983b8fbdb87fa67df",
+    "neutral": "sha256:1cd187a1af9cdc0ba74b5a8a418c481fd76bb7fbfe3980b6e6f85443b928b321",
+    "technical": "sha256:6c28b6d91bdcbca7cf90fd9a0f7cffecc08fe4d59b32c1432a30b5cfd1963ada"
+  },
+  "answers": {
+    "clinical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: three grey-headed cards (Learn, Decide, Deliver) hold short text lists and a bold Result line, nothing drawn as a bar."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: Learn and Decide use plain small round bullets, Deliver uses numerals 1.-4. for its sequential steps (train, launch, track, report)."
+      }
+    },
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars of any kind: on the dark navy ground the three outlined rounded cards carry white bullet text and a grey 'Result' label above a bold outcome."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icon-led list: white text dots mark 'Meet all store managers' to 'Name the store leads', and the Deliver card switches to numbered lines 1-4 rather than pictograms."
+      }
+    },
+    "neutral": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the exhibit is three equal-width cards with light grey header bands 'Days 1-30: Learn', 'Days 31-60: Decide', 'Days 61-90: Deliver' over text lists."
+      }
+    },
+    "technical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: three square-cornered cards on a pale blue-grey page; the Deliver result wraps to two lines ('Two-day delivery live / in three stores') with no chart marks."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on items: smaller bullet dots precede the Learn and Decide items and digits 1. to 4. precede the Deliver items; there are no symbols or pictograms."
+      }
+    }
+  }
+}

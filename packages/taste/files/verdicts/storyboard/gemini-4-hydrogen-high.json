@@ -1,0 +1,56 @@
+{
+  "block": "storyboard",
+  "definition": "sha256:b4091d68a0af2471c3bb1359d4193a7de466c4ec4997a1ef6594898007491eee",
+  "checklist": "sha256:c7f4417607c4e0f80d68075ef833e8b10ba3509ee477f7f990b2fa5a1e470ac6",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:90f9d778e1fa73bd26e2646645a2c4c7f871d005f1465ec674a769b82ff2ba7f",
+    "consulting": "sha256:79c4c881dcde2933cd0cf6cad7a55abc4334dbf048a85e2598a9f9e4f8d859a8",
+    "editorial": "sha256:50726efa26d6362a793bb531691cd3ffd22481c2b0a8668f91fdb3b733705c01",
+    "midnight": "sha256:3d6b44de205c4b9b449ccbb33b87c884b3c79796ed16adab03d8933ed25d52fd",
+    "neutral": "sha256:9c4f836c03818a4a2c338920afa8a4fd69b2473e1bf8cbb3806e1134872200ee",
+    "technical": "sha256:c585c801663cec4b95201ddc2d364f8ba2934939b5d1ca5939385c9c4a61888c"
+  },
+  "answers": {
+    "clinical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "On white, a 2×2 photo storyboard shows numbered steps 1–4 beneath container-port photos, with no horizontal bars."
+      }
+    },
+    "consulting": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "On white with a serif title, four numbered photo frames depict crane-to-tractor container steps, with no horizontal bars."
+      }
+    },
+    "editorial": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "On warm cream, four container-yard photographs sit above numbered circles 1–4 and captions, with no horizontal bars."
+      }
+    },
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "On dark navy, white numbered badges 1–4 caption a 2×2 grid of port photographs, with no horizontal bars."
+      }
+    },
+    "neutral": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "On white, black numbered discs 1–4 sit under four port-operations photographs, with no horizontal bars."
+      }
+    },
+    "technical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "On cool off-white, four captioned port photographs form a 2×2 sequence, with no horizontal bars."
+      }
+    }
+  }
+}

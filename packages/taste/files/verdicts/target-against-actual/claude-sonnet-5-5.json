@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:c354525375e4edda50dc3eebd51fa22f2523cf372c3e6c7ebbb722436e306de6",
+    "consulting": "sha256:c9e14887f2fd29d39929dfb909bd90b368a5b847ec212954290fe25eb38021ab",
+    "editorial": "sha256:6b2f0da82fc883b093fd7051dd14c152fe1f6d30934827560d2c7ae19f868c52",
+    "midnight": "sha256:f61117a0f27c09ca3469382da6a08d530ad9828e9f930625d035f6936da69e9c",
+    "neutral": "sha256:e94da8952d6d91e50159c4ea47b558b9c747e05f1f69c5a26c96bceea8fe1ccd",
+    "technical": "sha256:fd5b5456b5c87ab41a36948c0fa03a5249e7392675f60ee4c5aeb38d9865f4bc"
+  },
   "answers": {
     "clinical": {
       "target-marker-form": {
@@ -49,10 +57,6 @@
         "answer": "yes",
         "evidence": "All text horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "First language other than English wraps onto two lines but is not very long; no shortening needed."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Row labels share a right edge at about x=374."
@@ -60,30 +64,6 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black labels on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "All three positive values sit outside, to the right of the bars, in a right-hand column starting beyond the longest bar end."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Bars are horizontal, no columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance mark is drawn."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not a line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All values (54.5, 3.6, 3.8) are positive."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Values 54.5, 3.6, 3.8 are three digits or fewer."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -101,10 +81,6 @@
         "answer": "yes",
         "evidence": "Subtitle gives the Authority, share of staff, 2011, percent."
       },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Subtitle names reporting body Central West Catchment Management Authority, measure share of staff in percent, and period 2011."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title and slate subtitle on white."
@@ -116,6 +92,38 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate grey on white, above 4.5:1."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longest category 'First language other than English' wraps onto two lines at left and stays complete, so its meaning is intact; Women and First Nations staff are short."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Value labels 54.5, 3.6 and bold 3.8 sit in a fixed right-hand column beyond a bullet-style bar and benchmark tick, not at bar ends, so the bar-end placement rule does not apply."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The marks are horizontal bars rather than vertical columns, and the three labels 54.5, 3.6, 3.8 are outside the bars and positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Labels use one decimal and at most three digits (54.5, 3.6, 3.8), unscaled but short."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Central West Catchment Management Authority, share of staff, 2011 (%)' names the reporting unit, the measure with its % unit and the year, with Actual and Benchmark labelled in the chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "All labelled values are positive."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: the grey and blue bars carry actual values with black benchmark ticks and no deviation bars."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: three horizontal bars, with the third in clinical blue, and tick-mark benchmarks."
       }
     },
     "consulting": {
@@ -139,10 +147,6 @@
         "answer": "yes",
         "evidence": "Bright blue miss bar stops well short of its tick and carries a bold value."
       },
-      "target-bands": {
-        "answer": "n/a",
-        "evidence": "No bands drawn."
-      },
       "target-order": {
         "answer": "yes",
         "evidence": "Ordered by gap to benchmark from above to far below."
@@ -159,10 +163,6 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category; the longest wraps to two lines."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Row labels right-aligned at x=374."
@@ -170,30 +170,6 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy labels on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Positive values sit to the right of the bars, outside them."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Horizontal bars only."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance mark."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "54.5, 3.6, 3.8 within three digits."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -211,10 +187,6 @@
         "answer": "yes",
         "evidence": "Subtitle: Authority, share of staff, 2011, percent."
       },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Reporting body, measure with unit (share of staff, %), and year 2011 all present."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark title, grey subtitle on white."
@@ -226,6 +198,42 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey on white, about 5:1."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "'First language other than English' is wrapped on two lines in full, with no truncation, beside the bright-blue bar."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The values 54.5, 3.6 and 3.8 are aligned in a right-hand column away from the bar ends in this benchmark bar layout, so the bar-end rule is not in play."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "54.5, 3.6 and 3.8 are all positive numbers."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "One-decimal labels such as 54.5 stay within three digits."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The grey subtitle identifies the Central West Catchment Management Authority, share of staff in %, and 2011."
+      },
+      "target-bands": {
+        "answer": "n/a",
+        "evidence": "Gray and bright-blue actual bars with black benchmark ticks sit on a white field; no shaded poor/satisfactory/good bands."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "Bars are horizontal; values 54.5, 3.6 and 3.8 sit at the right, not above vertical columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "Labels are the actual shares only; no variance marks versus the benchmark are drawn."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Bars with benchmark ticks only; no line chart."
       }
     },
     "editorial": {
@@ -249,10 +257,6 @@
         "answer": "yes",
         "evidence": "Rust miss bar stops far short of its tick; value bold."
       },
-      "target-bands": {
-        "answer": "n/a",
-        "evidence": "No bands."
-      },
       "target-order": {
         "answer": "yes",
         "evidence": "Ordered by gap to benchmark, highest to lowest."
@@ -269,10 +273,6 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Row labels share a right edge at x=374."
@@ -280,30 +280,6 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels on cream."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Positive values to the right of the bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Horizontal bars."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance mark."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Values at most three digits."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -321,10 +297,6 @@
         "answer": "yes",
         "evidence": "Subtitle: Authority, share of staff, 2011, percent."
       },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Reporting body, measure with unit, and period shown."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title; warm grey subtitle on cream readable."
@@ -336,6 +308,42 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Warm grey on cream, about 4.7:1 or better."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The long label 'First language other than English' is wrapped fully across two lines and remains clear."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The numbers 54.5, 3.6 and bold 3.8 stand in a right-hand label column rather than at the bar ends, so the exterior bar-end rule does not apply."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All numerals are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Labels 54.5, 3.6, 3.8 have one decimal and three digits at most."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Warm grey subtitle gives the authority, 'share of staff', year 2011 and the % unit."
+      },
+      "target-bands": {
+        "answer": "n/a",
+        "evidence": "Warm gray bars and a rust highlight with black benchmark ticks; there are no shaded bands behind the bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: three horizontal bars in grey and rust with black benchmark ticks and values at the right."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: bars show actuals of 54.5, 3.6 and 3.8 against black benchmark ticks, with no difference bars."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: bars with vertical tick benchmarks on a cream slide."
       }
     },
     "midnight": {
@@ -359,10 +367,6 @@
         "answer": "yes",
         "evidence": "Light blue miss bar stops far short of its tick; bold value."
       },
-      "target-bands": {
-        "answer": "n/a",
-        "evidence": "No bands."
-      },
       "target-order": {
         "answer": "yes",
         "evidence": "Ordered by gap to benchmark."
@@ -379,10 +383,6 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Row labels right-aligned at x=374."
@@ -390,26 +390,6 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "White labels on navy."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Positive values right of the bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Horizontal bars."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance mark."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values."
       },
       "value-label-number-precision": {
         "answer": "yes",
@@ -431,10 +411,6 @@
         "answer": "yes",
         "evidence": "Subtitle gives Authority, share of staff, 2011, percent."
       },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Reporting body, measure with unit, and period shown."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White title and light grey subtitle on navy."
@@ -446,6 +422,38 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Light grey-blue on navy, well above 4.5:1."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "'First language other than English' wraps to two white lines in full next to the light-blue bar."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The white value labels are set in a right-hand column away from the bar ends, in a benchmark layout, so the bar-end rule is not applicable."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The pale subtitle names the Central West Catchment Management Authority, share of staff, 2011 and the % unit."
+      },
+      "target-bands": {
+        "answer": "n/a",
+        "evidence": "Dark slide with slate actual bars and white benchmark ticks; no shaded bands."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: slate and light blue horizontal bars with white benchmark ticks on a dark slide."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: three horizontal bars compared with white vertical benchmark ticks."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: the labels are 54.5, 3.6 and 3.8, all positive shares of staff."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: grey and blue actual bars are compared with white benchmark ticks, and values 54.5, 3.6 and 3.8 sit in a right-hand column."
       }
     },
     "neutral": {
@@ -469,10 +477,6 @@
         "answer": "yes",
         "evidence": "Blue miss bar stops far short of its tick; bold value."
       },
-      "target-bands": {
-        "answer": "n/a",
-        "evidence": "No bands."
-      },
       "target-order": {
         "answer": "yes",
         "evidence": "Ordered by gap to benchmark."
@@ -489,10 +493,6 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Row labels right-aligned at x=374."
@@ -500,30 +500,6 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black labels on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Positive values right of bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Horizontal bars."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance mark."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Values at most three digits."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -541,10 +517,6 @@
         "answer": "yes",
         "evidence": "Subtitle: Authority, share of staff, 2011, percent."
       },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Reporting body, measure with unit, period shown."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Black title, grey subtitle on white."
@@ -556,6 +528,42 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey on white, about 5:1."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "'First language other than English' is wrapped over two lines in full, so its meaning is preserved."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Values 54.5, 3.6 and 3.8 appear in an aligned column at the right edge rather than at the bar ends, so a bar-end label rule does not apply to this benchmark layout."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Bars are horizontal, not vertical columns, and the labels are outside and positive."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "Every number is positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "One-decimal labels (54.5, 3.6, 3.8) have at most three digits."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The grey subtitle gives the reporting authority, share of staff in %, and 2011."
+      },
+      "target-bands": {
+        "answer": "n/a",
+        "evidence": "Light-gray actual bars, a blue highlighted bar and black benchmark ticks on white; no shaded bands behind the bars."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: three bars with 54.5, 3.6 and 3.8 as actuals beside black benchmark ticks, and no delta labels."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: grey and bright blue horizontal bars with vertical benchmark ticks."
       }
     },
     "technical": {
@@ -579,10 +587,6 @@
         "answer": "yes",
         "evidence": "Blue miss bar stops far short of its tick; bold value."
       },
-      "target-bands": {
-        "answer": "n/a",
-        "evidence": "No bands."
-      },
       "target-order": {
         "answer": "yes",
         "evidence": "Ordered by gap to benchmark."
@@ -599,10 +603,6 @@
         "answer": "yes",
         "evidence": "All horizontal."
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Row labels right-aligned at x=374."
@@ -610,30 +610,6 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy labels on near-white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Positive values right of bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Horizontal bars."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance mark."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Values at most three digits."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -651,10 +627,6 @@
         "answer": "yes",
         "evidence": "Subtitle: Authority, share of staff, 2011, percent."
       },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Reporting body, measure with unit, period shown."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Navy title and slate subtitle on near-white."
@@ -666,17 +638,368 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate grey on near-white, above 4.5:1."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "'First language other than English' is wrapped into two complete lines at left; the other names are short."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The numbers 54.5, 3.6 and bold 3.8 sit in a right-hand column unrelated to the bar ends in this benchmark layout, so the rule is not relevant."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "54.5, 3.6 and 3.8 are positive; no negatives."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Labels have one decimal and three digits at most."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The slate subtitle states the authority, share of staff in %, and the year 2011."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "Horizontal bars with labels at the right edge; there are no vertical columns."
+      },
+      "target-bands": {
+        "answer": "n/a",
+        "evidence": "No shaded bands behind the bars: three horizontal grey/blue actual bars on a plain pale background, each with a dark vertical benchmark tick and no poor/satisfactory/good shading."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: pale grey and navy bars with dark benchmark ticks show actuals only, with no difference marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: three horizontal bars with the Actual and Benchmark labels, and values at the right edge."
       }
     }
   },
-  "images": {
-    "clinical": "sha256:c354525375e4edda50dc3eebd51fa22f2523cf372c3e6c7ebbb722436e306de6",
-    "consulting": "sha256:c9e14887f2fd29d39929dfb909bd90b368a5b847ec212954290fe25eb38021ab",
-    "editorial": "sha256:6b2f0da82fc883b093fd7051dd14c152fe1f6d30934827560d2c7ae19f868c52",
-    "midnight": "sha256:f61117a0f27c09ca3469382da6a08d530ad9828e9f930625d035f6936da69e9c",
-    "neutral": "sha256:e94da8952d6d91e50159c4ea47b558b9c747e05f1f69c5a26c96bceea8fe1ccd",
-    "technical": "sha256:fd5b5456b5c87ab41a36948c0fa03a5249e7392675f60ee4c5aeb38d9865f4bc"
-  },
+  "history": [
+    {
+      "definition": "sha256:95fb4900f430b950ccc877029cafa40de24822e053c752756a9949c253c92f79",
+      "checklist": "sha256:9148848fdf27ef59f0b4f0e62ef13f3e3b8d71c7da52dc9d9f344e2084f908bf",
+      "images": {
+        "clinical": "sha256:c354525375e4edda50dc3eebd51fa22f2523cf372c3e6c7ebbb722436e306de6",
+        "consulting": "sha256:c9e14887f2fd29d39929dfb909bd90b368a5b847ec212954290fe25eb38021ab",
+        "editorial": "sha256:6b2f0da82fc883b093fd7051dd14c152fe1f6d30934827560d2c7ae19f868c52",
+        "midnight": "sha256:f61117a0f27c09ca3469382da6a08d530ad9828e9f930625d035f6936da69e9c",
+        "neutral": "sha256:e94da8952d6d91e50159c4ea47b558b9c747e05f1f69c5a26c96bceea8fe1ccd",
+        "technical": "sha256:fd5b5456b5c87ab41a36948c0fa03a5249e7392675f60ee4c5aeb38d9865f4bc"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "First language other than English wraps onto two lines but is not very long; no shortening needed."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "All three positive values sit outside, to the right of the bars, in a right-hand column starting beyond the longest bar end."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Bars are horizontal, no columns."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Values 54.5, 3.6, 3.8 are three digits or fewer."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Subtitle names reporting body Central West Catchment Management Authority, measure share of staff in percent, and period 2011."
+          }
+        },
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category; the longest wraps to two lines."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Positive values sit to the right of the bars, outside them."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "54.5, 3.6, 3.8 within three digits."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Reporting body, measure with unit (share of staff, %), and year 2011 all present."
+          }
+        },
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Positive values to the right of the bars."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Values at most three digits."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Reporting body, measure with unit, and period shown."
+          }
+        },
+        "midnight": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Positive values right of the bars."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Reporting body, measure with unit, and period shown."
+          }
+        },
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Positive values right of bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Horizontal bars."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Values at most three digits."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Reporting body, measure with unit, period shown."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Positive values right of bars."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Values at most three digits."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Reporting body, measure with unit, period shown."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:95fb4900f430b950ccc877029cafa40de24822e053c752756a9949c253c92f79",
+      "checklist": "sha256:9148848fdf27ef59f0b4f0e62ef13f3e3b8d71c7da52dc9d9f344e2084f908bf",
+      "images": {
+        "clinical": "sha256:c354525375e4edda50dc3eebd51fa22f2523cf372c3e6c7ebbb722436e306de6",
+        "consulting": "sha256:c9e14887f2fd29d39929dfb909bd90b368a5b847ec212954290fe25eb38021ab",
+        "editorial": "sha256:6b2f0da82fc883b093fd7051dd14c152fe1f6d30934827560d2c7ae19f868c52",
+        "midnight": "sha256:f61117a0f27c09ca3469382da6a08d530ad9828e9f930625d035f6936da69e9c",
+        "neutral": "sha256:e94da8952d6d91e50159c4ea47b558b9c747e05f1f69c5a26c96bceea8fe1ccd",
+        "technical": "sha256:fd5b5456b5c87ab41a36948c0fa03a5249e7392675f60ee4c5aeb38d9865f4bc"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All values (54.5, 3.6, 3.8) are positive."
+          }
+        },
+        "consulting": {
+          "target-bands": {
+            "answer": "n/a",
+            "evidence": "No bands drawn."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Horizontal bars only."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance mark."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          }
+        },
+        "editorial": {
+          "target-bands": {
+            "answer": "n/a",
+            "evidence": "No bands."
+          }
+        },
+        "midnight": {
+          "target-bands": {
+            "answer": "n/a",
+            "evidence": "No bands."
+          }
+        },
+        "neutral": {
+          "target-bands": {
+            "answer": "n/a",
+            "evidence": "No bands."
+          }
+        },
+        "technical": {
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Horizontal bars."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:95fb4900f430b950ccc877029cafa40de24822e053c752756a9949c253c92f79",
+      "checklist": "sha256:9148848fdf27ef59f0b4f0e62ef13f3e3b8d71c7da52dc9d9f344e2084f908bf",
+      "images": {
+        "clinical": "sha256:c354525375e4edda50dc3eebd51fa22f2523cf372c3e6c7ebbb722436e306de6",
+        "consulting": "sha256:c9e14887f2fd29d39929dfb909bd90b368a5b847ec212954290fe25eb38021ab",
+        "editorial": "sha256:6b2f0da82fc883b093fd7051dd14c152fe1f6d30934827560d2c7ae19f868c52",
+        "midnight": "sha256:f61117a0f27c09ca3469382da6a08d530ad9828e9f930625d035f6936da69e9c",
+        "neutral": "sha256:e94da8952d6d91e50159c4ea47b558b9c747e05f1f69c5a26c96bceea8fe1ccd",
+        "technical": "sha256:fd5b5456b5c87ab41a36948c0fa03a5249e7392675f60ee4c5aeb38d9865f4bc"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "technical": {
+          "target-bands": {
+            "answer": "n/a",
+            "evidence": "No bands."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:95fb4900f430b950ccc877029cafa40de24822e053c752756a9949c253c92f79",
+      "checklist": "sha256:9148848fdf27ef59f0b4f0e62ef13f3e3b8d71c7da52dc9d9f344e2084f908bf",
+      "images": {
+        "clinical": "sha256:c354525375e4edda50dc3eebd51fa22f2523cf372c3e6c7ebbb722436e306de6",
+        "consulting": "sha256:c9e14887f2fd29d39929dfb909bd90b368a5b847ec212954290fe25eb38021ab",
+        "editorial": "sha256:6b2f0da82fc883b093fd7051dd14c152fe1f6d30934827560d2c7ae19f868c52",
+        "midnight": "sha256:f61117a0f27c09ca3469382da6a08d530ad9828e9f930625d035f6936da69e9c",
+        "neutral": "sha256:e94da8952d6d91e50159c4ea47b558b9c747e05f1f69c5a26c96bceea8fe1ccd",
+        "technical": "sha256:fd5b5456b5c87ab41a36948c0fa03a5249e7392675f60ee4c5aeb38d9865f4bc"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance mark is drawn."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not a line chart."
+          }
+        },
+        "editorial": {
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Horizontal bars."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance mark."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          }
+        },
+        "midnight": {
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Horizontal bars."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values."
+          }
+        },
+        "neutral": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance mark."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          }
+        },
+        "technical": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance mark."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:95fb4900f430b950ccc877029cafa40de24822e053c752756a9949c253c92f79",
+      "checklist": "sha256:9148848fdf27ef59f0b4f0e62ef13f3e3b8d71c7da52dc9d9f344e2084f908bf",
+      "images": {
+        "clinical": "sha256:c354525375e4edda50dc3eebd51fa22f2523cf372c3e6c7ebbb722436e306de6",
+        "consulting": "sha256:c9e14887f2fd29d39929dfb909bd90b368a5b847ec212954290fe25eb38021ab",
+        "editorial": "sha256:6b2f0da82fc883b093fd7051dd14c152fe1f6d30934827560d2c7ae19f868c52",
+        "midnight": "sha256:f61117a0f27c09ca3469382da6a08d530ad9828e9f930625d035f6936da69e9c",
+        "neutral": "sha256:e94da8952d6d91e50159c4ea47b558b9c747e05f1f69c5a26c96bceea8fe1ccd",
+        "technical": "sha256:fd5b5456b5c87ab41a36948c0fa03a5249e7392675f60ee4c5aeb38d9865f4bc"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance mark."
+          }
+        }
+      }
+    }
+  ],
   "imageDiffs": {
     "clinical": {
       "judgedHash": "sha256:c354525375e4edda50dc3eebd51fa22f2523cf372c3e6c7ebbb722436e306de6",

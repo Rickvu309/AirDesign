@@ -6,7 +6,15 @@
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:91aacb7b05c90d5b49d44fee8fcb515dd74ddd3f223b0068727cdf9059bf4311",
+    "consulting": "sha256:c8de3d4d6488cbf5cc5be522aa314e09d5504fbf9cef834f9806f6308528b1ee",
+    "editorial": "sha256:ddff90db541aea46a88541d501abafe95897d562352fb3472097a0340c49a89f",
+    "midnight": "sha256:6114d2451f4dfeebe883f8f0ada01190185994b06d222835c89e6372586bbdad",
+    "neutral": "sha256:39fde974d17a2c09ac234d43d8516030483fc36648c42822aa501d08c9a07ce6",
+    "technical": "sha256:e1ad6118763088dc581e0cbb4a8070469c9ddba66a331c4f84ddfb1e5fc1ffb8"
+  },
   "answers": {
     "clinical": {
       "stake-topic-named": {
@@ -29,10 +37,6 @@
         "answer": "yes",
         "evidence": "The four arrows read Objections, Jobs case, Road funding and Traffic plan."
       },
-      "stake-marks-keyed": {
-        "answer": "n/a",
-        "evidence": "All cards use the same pale fill and all four links use one solid style."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The bold very dark heading is set on white."
@@ -40,6 +44,10 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "The dark name and influence text stand out against the light grey cards."
+      },
+      "stake-marks-keyed": {
+        "answer": "yes",
+        "evidence": "The gray cards all share one fill and the blue-gray arrows all share one line treatment. “Objections” and “Jobs case” are written on their own arrows."
       }
     },
     "consulting": {
@@ -63,10 +71,6 @@
         "answer": "yes",
         "evidence": "Objections and Jobs case name both links from the left, and Road funding and Traffic plan name those from the right."
       },
-      "stake-marks-keyed": {
-        "answer": "n/a",
-        "evidence": "The nine rectangles have one grey fill and the arrows share one line style."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The large deep navy heading is on white."
@@ -74,6 +78,10 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Deep blue names and influence text contrast with light grey cards."
+      },
+      "stake-marks-keyed": {
+        "answer": "yes",
+        "evidence": "The gray Board and Union branch cards carry their different statuses in text. The gray road-funding and traffic-plan arrows also label their ties directly."
       }
     },
     "editorial": {
@@ -97,10 +105,6 @@
         "answer": "yes",
         "evidence": "Each brown connector carries a caption, including Road funding pointing into Council leader."
       },
-      "stake-marks-keyed": {
-        "answer": "n/a",
-        "evidence": "Every card uses a tan fill and every relationship the same solid arrow styling."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The heading is dark brown-black on a warm off-white field."
@@ -108,6 +112,10 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Names and stance lines are near-black on pale tan."
+      },
+      "stake-marks-keyed": {
+        "answer": "yes",
+        "evidence": "The beige cards and brown arrows maintain a uniform treatment across all three columns. “Road funding” and “Traffic plan” name the Company ties in place."
       }
     },
     "midnight": {
@@ -131,10 +139,6 @@
         "answer": "yes",
         "evidence": "Objections, Jobs case, Road funding and Traffic plan are visible across the four arrows."
       },
-      "stake-marks-keyed": {
-        "answer": "n/a",
-        "evidence": "All cards use the same dark blue fill and all links use the same solid stroke."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The title is near-white on a deep navy background."
@@ -142,6 +146,10 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "White names and near-white secondary lines contrast with dark blue cards."
+      },
+      "stake-marks-keyed": {
+        "answer": "yes",
+        "evidence": "All cards use dark navy and all ties use light slate arrows. The relation into Planning committee is named “Objections” on the line."
       }
     },
     "neutral": {
@@ -165,10 +173,6 @@
         "answer": "yes",
         "evidence": "All four links include inset text. Traffic plan labels the line from Logistics team."
       },
-      "stake-marks-keyed": {
-        "answer": "n/a",
-        "evidence": "The card styling and solid arrow style do not vary across the map."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The black heading stands against the white slide."
@@ -176,6 +180,10 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark stakeholder names and stance lines have a pale grey immediate background."
+      },
+      "stake-marks-keyed": {
+        "answer": "yes",
+        "evidence": "Board and Logistics team have the same light-gray fill. Each of their matching charcoal lines names its tie to the Council in text."
       }
     },
     "technical": {
@@ -199,10 +207,6 @@
         "answer": "yes",
         "evidence": "Objections, Jobs case, Road funding and Traffic plan label all four solid arrows."
       },
-      "stake-marks-keyed": {
-        "answer": "n/a",
-        "evidence": "All nine cards use the same pale blue-grey fill and the links share a single stroke treatment."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark navy headline sits on a nearly white blue-grey background."
@@ -210,59 +214,11 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "The names and stance lines use deep navy on light blue-grey cards."
+      },
+      "stake-marks-keyed": {
+        "answer": "yes",
+        "evidence": "All nine stakeholder cards use the same icy blue fill. The four slate links are distinguished by their written names, including “Jobs case” and “Objections.”"
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:91aacb7b05c90d5b49d44fee8fcb515dd74ddd3f223b0068727cdf9059bf4311",
-    "consulting": "sha256:c8de3d4d6488cbf5cc5be522aa314e09d5504fbf9cef834f9806f6308528b1ee",
-    "editorial": "sha256:ddff90db541aea46a88541d501abafe95897d562352fb3472097a0340c49a89f",
-    "midnight": "sha256:6114d2451f4dfeebe883f8f0ada01190185994b06d222835c89e6372586bbdad",
-    "neutral": "sha256:39fde974d17a2c09ac234d43d8516030483fc36648c42822aa501d08c9a07ce6",
-    "technical": "sha256:e1ad6118763088dc581e0cbb4a8070469c9ddba66a331c4f84ddfb1e5fc1ffb8"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:91aacb7b05c90d5b49d44fee8fcb515dd74ddd3f223b0068727cdf9059bf4311",
-      "freshHash": "sha256:91aacb7b05c90d5b49d44fee8fcb515dd74ddd3f223b0068727cdf9059bf4311",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:c8de3d4d6488cbf5cc5be522aa314e09d5504fbf9cef834f9806f6308528b1ee",
-      "freshHash": "sha256:c8de3d4d6488cbf5cc5be522aa314e09d5504fbf9cef834f9806f6308528b1ee",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:ddff90db541aea46a88541d501abafe95897d562352fb3472097a0340c49a89f",
-      "freshHash": "sha256:ddff90db541aea46a88541d501abafe95897d562352fb3472097a0340c49a89f",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:6114d2451f4dfeebe883f8f0ada01190185994b06d222835c89e6372586bbdad",
-      "freshHash": "sha256:6114d2451f4dfeebe883f8f0ada01190185994b06d222835c89e6372586bbdad",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:39fde974d17a2c09ac234d43d8516030483fc36648c42822aa501d08c9a07ce6",
-      "freshHash": "sha256:39fde974d17a2c09ac234d43d8516030483fc36648c42822aa501d08c9a07ce6",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:e1ad6118763088dc581e0cbb4a8070469c9ddba66a331c4f84ddfb1e5fc1ffb8",
-      "freshHash": "sha256:e1ad6118763088dc581e0cbb4a8070469c9ddba66a331c4f84ddfb1e5fc1ffb8",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -1004,6 +960,101 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:9fca5eaa3899a28afe1c331fd15128c9f9d7403517a079c60d459c6791fe42d8",
+      "checklist": "sha256:99da6e927d6b8a047faaa3f26edd5adc47ab7f666e0886e6cb5b5f3e6e16de16",
+      "images": {
+        "clinical": "sha256:91aacb7b05c90d5b49d44fee8fcb515dd74ddd3f223b0068727cdf9059bf4311",
+        "consulting": "sha256:c8de3d4d6488cbf5cc5be522aa314e09d5504fbf9cef834f9806f6308528b1ee",
+        "editorial": "sha256:ddff90db541aea46a88541d501abafe95897d562352fb3472097a0340c49a89f",
+        "midnight": "sha256:6114d2451f4dfeebe883f8f0ada01190185994b06d222835c89e6372586bbdad",
+        "neutral": "sha256:39fde974d17a2c09ac234d43d8516030483fc36648c42822aa501d08c9a07ce6",
+        "technical": "sha256:e1ad6118763088dc581e0cbb4a8070469c9ddba66a331c4f84ddfb1e5fc1ffb8"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "stake-marks-keyed": {
+            "answer": "n/a",
+            "evidence": "All cards use the same pale fill and all four links use one solid style."
+          }
+        },
+        "consulting": {
+          "stake-marks-keyed": {
+            "answer": "n/a",
+            "evidence": "The nine rectangles have one grey fill and the arrows share one line style."
+          }
+        },
+        "editorial": {
+          "stake-marks-keyed": {
+            "answer": "n/a",
+            "evidence": "Every card uses a tan fill and every relationship the same solid arrow styling."
+          }
+        },
+        "midnight": {
+          "stake-marks-keyed": {
+            "answer": "n/a",
+            "evidence": "All cards use the same dark blue fill and all links use the same solid stroke."
+          }
+        },
+        "neutral": {
+          "stake-marks-keyed": {
+            "answer": "n/a",
+            "evidence": "The card styling and solid arrow style do not vary across the map."
+          }
+        },
+        "technical": {
+          "stake-marks-keyed": {
+            "answer": "n/a",
+            "evidence": "All nine cards use the same pale blue-grey fill and the links share a single stroke treatment."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:91aacb7b05c90d5b49d44fee8fcb515dd74ddd3f223b0068727cdf9059bf4311",
+      "freshHash": "sha256:91aacb7b05c90d5b49d44fee8fcb515dd74ddd3f223b0068727cdf9059bf4311",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:c8de3d4d6488cbf5cc5be522aa314e09d5504fbf9cef834f9806f6308528b1ee",
+      "freshHash": "sha256:c8de3d4d6488cbf5cc5be522aa314e09d5504fbf9cef834f9806f6308528b1ee",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:ddff90db541aea46a88541d501abafe95897d562352fb3472097a0340c49a89f",
+      "freshHash": "sha256:ddff90db541aea46a88541d501abafe95897d562352fb3472097a0340c49a89f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:6114d2451f4dfeebe883f8f0ada01190185994b06d222835c89e6372586bbdad",
+      "freshHash": "sha256:6114d2451f4dfeebe883f8f0ada01190185994b06d222835c89e6372586bbdad",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:39fde974d17a2c09ac234d43d8516030483fc36648c42822aa501d08c9a07ce6",
+      "freshHash": "sha256:39fde974d17a2c09ac234d43d8516030483fc36648c42822aa501d08c9a07ce6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:e1ad6118763088dc581e0cbb4a8070469c9ddba66a331c4f84ddfb1e5fc1ffb8",
+      "freshHash": "sha256:e1ad6118763088dc581e0cbb4a8070469c9ddba66a331c4f84ddfb1e5fc1ffb8",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

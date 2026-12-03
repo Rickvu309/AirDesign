@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:d8e9863a9b201390ab106bfb2caf9620bf4acabde1700593dc14fff104c91369",
+    "consulting": "sha256:2bceb91009d636c5a6a2d7cc9effb50d1f0cec4d808290e936ece06ba8b946ec",
+    "editorial": "sha256:54214a216295202f5b3771cc3636e1b8a124473dbf69dbecf79a1a039c010c67",
+    "midnight": "sha256:d48a8dcb490d65f854068bbbedff41f77e397565da59bfa07987e2c7920e2051",
+    "neutral": "sha256:cf2b4eadd159f86d942a91fef568ea500ac1747ec543dffce120d44b33cedffa",
+    "technical": "sha256:71776f04b6f1d5f9cb889cd27941214e59d91d5f677a5d03bc28acae6f4371ed"
+  },
   "answers": {
     "clinical": {
       "architecture-key": {
@@ -53,10 +61,6 @@
         "answer": "yes",
         "evidence": "There is no data series to name; the key is needed because the highlighted border is not directly labelled, while bands and lines already carry direct text."
       },
-      "legend-stack-order": {
-        "answer": "yes",
-        "evidence": "No stacked chart is shown, so the rule does not apply."
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The key is a plain row of swatches and text under the diagram with no enclosing box or panel."
@@ -68,6 +72,10 @@
       "legend-contrast": {
         "answer": "yes",
         "evidence": "Key text is dark slate on a white background, well above 4.5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "Three dashed layer bands (Clients, Services, Data) are labelled in place at their left edge; the bottom key lists only arrow, highlighted box and dashed layer symbols, not stack segments."
       }
     },
     "consulting": {
@@ -115,10 +123,6 @@
         "answer": "yes",
         "evidence": "No series exists to label directly; the key is the only place the blue outline is explained, while lines and bands are labelled in place."
       },
-      "legend-stack-order": {
-        "answer": "yes",
-        "evidence": "No stack or segments are present, so the rule does not apply."
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The key is three swatch-and-text pairs in a row with no surrounding frame or fill."
@@ -130,6 +134,10 @@
       "legend-contrast": {
         "answer": "yes",
         "evidence": "Dark grey key text on white has ample contrast."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "Layers are labelled directly on the dashed bands in grey; the bottom key explains flow arrow, blue-outlined path part and layer, with no stack segments to order."
       }
     },
     "editorial": {
@@ -177,10 +185,6 @@
         "answer": "yes",
         "evidence": "No data series to label directly; the key exists to explain the highlighted outline that has no direct label, while bands and lines are named in place."
       },
-      "legend-stack-order": {
-        "answer": "yes",
-        "evidence": "No stacked bars or segments appear, so the rule does not apply."
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The key sits as an open row of swatches and words with no border or panel around it."
@@ -192,6 +196,10 @@
       "legend-contrast": {
         "answer": "yes",
         "evidence": "Dark brown key text on the cream background is high contrast."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "Cream slide with rust-outlined path boxes; the bottom key only explains the arrow, outlined box and dashed layer, and there is no stacked chart."
       }
     },
     "midnight": {
@@ -239,10 +247,6 @@
         "answer": "yes",
         "evidence": "There is no series to name directly; the key is needed for the highlight outline, and everything else is labelled in place."
       },
-      "legend-stack-order": {
-        "answer": "yes",
-        "evidence": "No stack is drawn, so the rule does not apply."
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The key is an open row of swatches and text on the page background with no enclosing box."
@@ -254,6 +258,10 @@
       "legend-contrast": {
         "answer": "yes",
         "evidence": "White key text on the dark navy slide is very high contrast."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "Dark slide with three dashed layer bands named at their left edge; the key row shows three symbol meanings, not category entries of a stack."
       }
     },
     "neutral": {
@@ -301,10 +309,6 @@
         "answer": "yes",
         "evidence": "No series exists to be labelled directly; the key covers the unlabelled highlight outline only alongside the in-place labels on lines and bands."
       },
-      "legend-stack-order": {
-        "answer": "yes",
-        "evidence": "There is no stack, so the rule does not apply."
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The key is an unframed row of swatches and words."
@@ -316,6 +320,10 @@
       "legend-contrast": {
         "answer": "yes",
         "evidence": "Dark grey key text on white is well above 4.5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "Layer names sit on the dashed bands themselves; the key row is a symbol legend (call flow, path part, layer), not a stack key."
       }
     },
     "technical": {
@@ -363,10 +371,6 @@
         "answer": "yes",
         "evidence": "No data series is present to label directly; the key serves the unlabelled highlight, with all lines and bands labelled in place."
       },
-      "legend-stack-order": {
-        "answer": "yes",
-        "evidence": "There is no stacked chart, so the rule does not apply."
-      },
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The key is an open line of swatches and labels with no box around it."
@@ -378,59 +382,11 @@
       "legend-contrast": {
         "answer": "yes",
         "evidence": "Dark slate key text on the near-white background has strong contrast."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "Dashed layer frames carry their own names; the key explains arrow, path box and layer symbol only, so no stack with a separate key exists."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:d8e9863a9b201390ab106bfb2caf9620bf4acabde1700593dc14fff104c91369",
-    "consulting": "sha256:2bceb91009d636c5a6a2d7cc9effb50d1f0cec4d808290e936ece06ba8b946ec",
-    "editorial": "sha256:54214a216295202f5b3771cc3636e1b8a124473dbf69dbecf79a1a039c010c67",
-    "midnight": "sha256:d48a8dcb490d65f854068bbbedff41f77e397565da59bfa07987e2c7920e2051",
-    "neutral": "sha256:cf2b4eadd159f86d942a91fef568ea500ac1747ec543dffce120d44b33cedffa",
-    "technical": "sha256:71776f04b6f1d5f9cb889cd27941214e59d91d5f677a5d03bc28acae6f4371ed"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:db5122cfd65cdee0967e7724bf5fac165dfd58f2854027020ab8ecc48f4d985d",
-      "freshHash": "sha256:d8e9863a9b201390ab106bfb2caf9620bf4acabde1700593dc14fff104c91369",
-      "channelDelta": 8,
-      "percentOverDelta": 0.021122685185185185,
-      "maxChannelDelta": 180
-    },
-    "consulting": {
-      "judgedHash": "sha256:feffd024f155ecf62deb6ea7d7b7aaed48200c396dd1b1505131c5832d064b31",
-      "freshHash": "sha256:2bceb91009d636c5a6a2d7cc9effb50d1f0cec4d808290e936ece06ba8b946ec",
-      "channelDelta": 8,
-      "percentOverDelta": 0.020640432098765434,
-      "maxChannelDelta": 155
-    },
-    "editorial": {
-      "judgedHash": "sha256:9416a421a5bdbc35ebc293c5c06ed2647752a032fca6f349dbd048c8172f5503",
-      "freshHash": "sha256:54214a216295202f5b3771cc3636e1b8a124473dbf69dbecf79a1a039c010c67",
-      "channelDelta": 8,
-      "percentOverDelta": 0.021026234567901234,
-      "maxChannelDelta": 162
-    },
-    "midnight": {
-      "judgedHash": "sha256:bd7228b542bfb6a112ba59a5da2295f687229a7d9112fca654e1bfad3f7b59d2",
-      "freshHash": "sha256:d48a8dcb490d65f854068bbbedff41f77e397565da59bfa07987e2c7920e2051",
-      "channelDelta": 8,
-      "percentOverDelta": 0.020881558641975308,
-      "maxChannelDelta": 148
-    },
-    "neutral": {
-      "judgedHash": "sha256:bd53df4d88464ce1055f37e93a197740a7f6b73587371b3d7eafe5197d577777",
-      "freshHash": "sha256:cf2b4eadd159f86d942a91fef568ea500ac1747ec543dffce120d44b33cedffa",
-      "channelDelta": 8,
-      "percentOverDelta": 0.020881558641975308,
-      "maxChannelDelta": 161
-    },
-    "technical": {
-      "judgedHash": "sha256:e032cd8eb4f49ec359d6ab435dbbe04f2978cd1675623b78d071b68b556a2901",
-      "freshHash": "sha256:71776f04b6f1d5f9cb889cd27941214e59d91d5f677a5d03bc28acae6f4371ed",
-      "channelDelta": 8,
-      "percentOverDelta": 0.021701388888888888,
-      "maxChannelDelta": 179
     }
   },
   "history": [
@@ -644,6 +600,101 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:bbfd5f562305dcc2d4e4a0c24cd96372380b91bd107fd4d4e59e091aaced4444",
+      "checklist": "sha256:daff839be70baa6f72b1891d0ab59d03c018ee43fb8bfeee3f5c8763937b7f09",
+      "images": {
+        "clinical": "sha256:d8e9863a9b201390ab106bfb2caf9620bf4acabde1700593dc14fff104c91369",
+        "consulting": "sha256:2bceb91009d636c5a6a2d7cc9effb50d1f0cec4d808290e936ece06ba8b946ec",
+        "editorial": "sha256:54214a216295202f5b3771cc3636e1b8a124473dbf69dbecf79a1a039c010c67",
+        "midnight": "sha256:d48a8dcb490d65f854068bbbedff41f77e397565da59bfa07987e2c7920e2051",
+        "neutral": "sha256:cf2b4eadd159f86d942a91fef568ea500ac1747ec543dffce120d44b33cedffa",
+        "technical": "sha256:71776f04b6f1d5f9cb889cd27941214e59d91d5f677a5d03bc28acae6f4371ed"
+      },
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "legend-stack-order": {
+            "answer": "yes",
+            "evidence": "No stacked chart is shown, so the rule does not apply."
+          }
+        },
+        "consulting": {
+          "legend-stack-order": {
+            "answer": "yes",
+            "evidence": "No stack or segments are present, so the rule does not apply."
+          }
+        },
+        "editorial": {
+          "legend-stack-order": {
+            "answer": "yes",
+            "evidence": "No stacked bars or segments appear, so the rule does not apply."
+          }
+        },
+        "midnight": {
+          "legend-stack-order": {
+            "answer": "yes",
+            "evidence": "No stack is drawn, so the rule does not apply."
+          }
+        },
+        "neutral": {
+          "legend-stack-order": {
+            "answer": "yes",
+            "evidence": "There is no stack, so the rule does not apply."
+          }
+        },
+        "technical": {
+          "legend-stack-order": {
+            "answer": "yes",
+            "evidence": "There is no stacked chart, so the rule does not apply."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:db5122cfd65cdee0967e7724bf5fac165dfd58f2854027020ab8ecc48f4d985d",
+      "freshHash": "sha256:d8e9863a9b201390ab106bfb2caf9620bf4acabde1700593dc14fff104c91369",
+      "channelDelta": 8,
+      "percentOverDelta": 0.021122685185185185,
+      "maxChannelDelta": 180
+    },
+    "consulting": {
+      "judgedHash": "sha256:feffd024f155ecf62deb6ea7d7b7aaed48200c396dd1b1505131c5832d064b31",
+      "freshHash": "sha256:2bceb91009d636c5a6a2d7cc9effb50d1f0cec4d808290e936ece06ba8b946ec",
+      "channelDelta": 8,
+      "percentOverDelta": 0.020640432098765434,
+      "maxChannelDelta": 155
+    },
+    "editorial": {
+      "judgedHash": "sha256:9416a421a5bdbc35ebc293c5c06ed2647752a032fca6f349dbd048c8172f5503",
+      "freshHash": "sha256:54214a216295202f5b3771cc3636e1b8a124473dbf69dbecf79a1a039c010c67",
+      "channelDelta": 8,
+      "percentOverDelta": 0.021026234567901234,
+      "maxChannelDelta": 162
+    },
+    "midnight": {
+      "judgedHash": "sha256:bd7228b542bfb6a112ba59a5da2295f687229a7d9112fca654e1bfad3f7b59d2",
+      "freshHash": "sha256:d48a8dcb490d65f854068bbbedff41f77e397565da59bfa07987e2c7920e2051",
+      "channelDelta": 8,
+      "percentOverDelta": 0.020881558641975308,
+      "maxChannelDelta": 148
+    },
+    "neutral": {
+      "judgedHash": "sha256:bd53df4d88464ce1055f37e93a197740a7f6b73587371b3d7eafe5197d577777",
+      "freshHash": "sha256:cf2b4eadd159f86d942a91fef568ea500ac1747ec543dffce120d44b33cedffa",
+      "channelDelta": 8,
+      "percentOverDelta": 0.020881558641975308,
+      "maxChannelDelta": 161
+    },
+    "technical": {
+      "judgedHash": "sha256:e032cd8eb4f49ec359d6ab435dbbe04f2978cd1675623b78d071b68b556a2901",
+      "freshHash": "sha256:71776f04b6f1d5f9cb889cd27941214e59d91d5f677a5d03bc28acae6f4371ed",
+      "channelDelta": 8,
+      "percentOverDelta": 0.021701388888888888,
+      "maxChannelDelta": 179
+    }
+  }
 }

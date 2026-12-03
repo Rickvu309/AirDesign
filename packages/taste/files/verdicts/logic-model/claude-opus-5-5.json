@@ -1,0 +1,42 @@
+{
+  "block": "logic-model",
+  "definition": "sha256:b2bd813b693da2f5fab0aa57d53a152cdd566d1767b7f7763323d5e1285a73d4",
+  "checklist": "sha256:a77f6f7d58ea392660b628e974b30183e9502df6bf0183f5fc2f527b6f614761",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "editorial": "sha256:d8476ffc9debd5147e6b92af60d3ed8cbfdcfcceeb9c797c05fb93a8a7eb3541",
+    "technical": "sha256:5633af35da65b92dfbdb4a799665b9d3a961249e6a2bb5ba0bfb4eed390bd5e6",
+    "consulting": "sha256:71cfb8251f99cace806e175746dc25f73717b2aa74c5f757f8c92a6a5799074b",
+    "midnight": "sha256:f4b277364b68ef3e87aaeb7f7ac0303d9d04fc2eb3e8567adc2b8abb004737c7"
+  },
+  "answers": {
+    "consulting": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: five column boxes (grey-headed Inputs and Activities, bright blue-headed Outputs, Outcomes, Impact) joined by arrows, above a full-width grey Assumptions band holding one sentence."
+      }
+    },
+    "editorial": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "The bulleted items are not ordered: each stage box lists unranked pairs such as 'Energy advisers / Retrofit grants'; the stage chain Inputs to Impact is carried by small grey arrows between boxes and rust headers on the result stages."
+      }
+    },
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside bars: rounded dark boxes with light blue headers for the result stages and navy headers for planned work, plus a rounded Assumptions panel; labels are headers on top of boxes."
+      }
+    },
+    "technical": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Bullet items inside stages are unordered, e.g. 'Less heat loss / Lower heating bills' under the navy Outcomes header; the left-to-right sequence of the five boxes is shown by slate arrows, and the list items themselves carry no order."
+      }
+    }
+  }
+}

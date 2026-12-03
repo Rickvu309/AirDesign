@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:f31e412781603e1821bff8ed5c1f0d8d3a6aa5be93e6bcc83110ab5eada0d766",
+    "consulting": "sha256:dfa3c6f581aa293141427a95ef892916ac63847d7d5c3e2798e382916881022e",
+    "editorial": "sha256:d6c21ed65836521a89404e43bda5495be72819557501d50fff84fc8fa43faec7",
+    "midnight": "sha256:57087af8c90d7f6ada15f61ca6ee736547acf812ffbe1b2d2e785f63c672c733",
+    "neutral": "sha256:e60bd5cea4c63d0c4bf81ef6a091359a79a8f854d6952796995402bec793e467",
+    "technical": "sha256:9c829d87185c612820a023af03071db7114c7b361dfe47de59c6dfcf46843646"
+  },
   "answers": {
     "clinical": {
       "pareto-rank": {
@@ -41,14 +49,6 @@
         "answer": "yes",
         "evidence": "All labels horizontal"
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Longest name 'Carrier handoff' is short"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Vertical columns, not horizontal bars"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark slate labels on white above 4.5:1"
@@ -80,6 +80,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate source text on white above 4.5:1"
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Two-word causes (Stock shortage, Label reprint, Carrier handoff, Late packing, Address check, Other) fit under their cobalt/grey columns in full on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Vertical Pareto columns with cause names (Stock shortage ... Other) centred below each; no horizontal bars."
       }
     },
     "consulting": {
@@ -115,14 +123,6 @@
         "answer": "yes",
         "evidence": "All labels horizontal"
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Vertical columns"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy labels on white"
@@ -154,6 +154,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey source text on white about 5:1"
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The six cause names sit on one line under the bright-blue and grey columns, each fully written with no ellipsis."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the Pareto has vertical blue and grey columns with Stock shortage to Other written beneath them, plus a cumulative line."
       }
     },
     "editorial": {
@@ -189,14 +197,6 @@
         "answer": "yes",
         "evidence": "All labels horizontal"
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Vertical columns"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels on cream"
@@ -228,6 +228,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Warm grey source text on cream about 5:1"
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "On cream with rust columns, Stock shortage through Other are short phrases shown whole and horizontal."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: rust and grey vertical columns with category names below and a black cumulative line reaching 100%."
       }
     },
     "midnight": {
@@ -263,14 +271,6 @@
         "answer": "yes",
         "evidence": "All labels horizontal"
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Vertical columns"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White labels on navy"
@@ -302,6 +302,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Light grey source on navy"
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "On navy with light-blue columns, the white cause names are fully displayed and none is clipped."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Dark Pareto chart with vertical bars and a cumulative line; categories sit under the columns."
       }
     },
     "neutral": {
@@ -337,14 +345,6 @@
         "answer": "yes",
         "evidence": "All labels horizontal"
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Vertical columns"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels on white"
@@ -376,6 +376,14 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Grey source text on white about 5:1"
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The six category names below the blue and grey columns are short two-word labels in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Blue and gray vertical bars with cause labels beneath; no horizontal bars."
       }
     },
     "technical": {
@@ -411,14 +419,6 @@
         "answer": "yes",
         "evidence": "All labels horizontal"
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Vertical columns"
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels on near-white"
@@ -450,59 +450,15 @@
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate source text on near-white above 4.5:1"
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "On the pale lavender slide the navy and grey columns carry whole labels such as Carrier handoff and Address check, none shortened."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Navy vertical bars and a cumulative line with causes along the x-axis; no horizontal bars."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:f31e412781603e1821bff8ed5c1f0d8d3a6aa5be93e6bcc83110ab5eada0d766",
-    "consulting": "sha256:dfa3c6f581aa293141427a95ef892916ac63847d7d5c3e2798e382916881022e",
-    "editorial": "sha256:d6c21ed65836521a89404e43bda5495be72819557501d50fff84fc8fa43faec7",
-    "midnight": "sha256:57087af8c90d7f6ada15f61ca6ee736547acf812ffbe1b2d2e785f63c672c733",
-    "neutral": "sha256:e60bd5cea4c63d0c4bf81ef6a091359a79a8f854d6952796995402bec793e467",
-    "technical": "sha256:9c829d87185c612820a023af03071db7114c7b361dfe47de59c6dfcf46843646"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:f31e412781603e1821bff8ed5c1f0d8d3a6aa5be93e6bcc83110ab5eada0d766",
-      "freshHash": "sha256:f31e412781603e1821bff8ed5c1f0d8d3a6aa5be93e6bcc83110ab5eada0d766",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:dfa3c6f581aa293141427a95ef892916ac63847d7d5c3e2798e382916881022e",
-      "freshHash": "sha256:dfa3c6f581aa293141427a95ef892916ac63847d7d5c3e2798e382916881022e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:d6c21ed65836521a89404e43bda5495be72819557501d50fff84fc8fa43faec7",
-      "freshHash": "sha256:d6c21ed65836521a89404e43bda5495be72819557501d50fff84fc8fa43faec7",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:57087af8c90d7f6ada15f61ca6ee736547acf812ffbe1b2d2e785f63c672c733",
-      "freshHash": "sha256:57087af8c90d7f6ada15f61ca6ee736547acf812ffbe1b2d2e785f63c672c733",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:e60bd5cea4c63d0c4bf81ef6a091359a79a8f854d6952796995402bec793e467",
-      "freshHash": "sha256:e60bd5cea4c63d0c4bf81ef6a091359a79a8f854d6952796995402bec793e467",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:9c829d87185c612820a023af03071db7114c7b361dfe47de59c6dfcf46843646",
-      "freshHash": "sha256:9c829d87185c612820a023af03071db7114c7b361dfe47de59c6dfcf46843646",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -908,6 +864,167 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:713b60f084626da6ea7beb742592d9c224ce7773f0470a83f28ed549278bffd8",
+      "checklist": "sha256:82542a1a1b7ab3b288ac0b6792d3660c0fda076f30da04bb820377b0aabc2d79",
+      "images": {
+        "clinical": "sha256:f31e412781603e1821bff8ed5c1f0d8d3a6aa5be93e6bcc83110ab5eada0d766",
+        "consulting": "sha256:dfa3c6f581aa293141427a95ef892916ac63847d7d5c3e2798e382916881022e",
+        "editorial": "sha256:d6c21ed65836521a89404e43bda5495be72819557501d50fff84fc8fa43faec7",
+        "midnight": "sha256:57087af8c90d7f6ada15f61ca6ee736547acf812ffbe1b2d2e785f63c672c733",
+        "neutral": "sha256:e60bd5cea4c63d0c4bf81ef6a091359a79a8f854d6952796995402bec793e467",
+        "technical": "sha256:9c829d87185c612820a023af03071db7114c7b361dfe47de59c6dfcf46843646"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Longest name 'Carrier handoff' is short"
+          }
+        },
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names"
+          }
+        },
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names"
+          }
+        },
+        "midnight": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names"
+          }
+        },
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names"
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names"
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:713b60f084626da6ea7beb742592d9c224ce7773f0470a83f28ed549278bffd8",
+      "checklist": "sha256:82542a1a1b7ab3b288ac0b6792d3660c0fda076f30da04bb820377b0aabc2d79",
+      "images": {
+        "clinical": "sha256:f31e412781603e1821bff8ed5c1f0d8d3a6aa5be93e6bcc83110ab5eada0d766",
+        "consulting": "sha256:dfa3c6f581aa293141427a95ef892916ac63847d7d5c3e2798e382916881022e",
+        "editorial": "sha256:d6c21ed65836521a89404e43bda5495be72819557501d50fff84fc8fa43faec7",
+        "midnight": "sha256:57087af8c90d7f6ada15f61ca6ee736547acf812ffbe1b2d2e785f63c672c733",
+        "neutral": "sha256:e60bd5cea4c63d0c4bf81ef6a091359a79a8f854d6952796995402bec793e467",
+        "technical": "sha256:9c829d87185c612820a023af03071db7114c7b361dfe47de59c6dfcf46843646"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Vertical columns, not horizontal bars"
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Vertical columns"
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Vertical columns"
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Vertical columns"
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:713b60f084626da6ea7beb742592d9c224ce7773f0470a83f28ed549278bffd8",
+      "checklist": "sha256:82542a1a1b7ab3b288ac0b6792d3660c0fda076f30da04bb820377b0aabc2d79",
+      "images": {
+        "clinical": "sha256:f31e412781603e1821bff8ed5c1f0d8d3a6aa5be93e6bcc83110ab5eada0d766",
+        "consulting": "sha256:dfa3c6f581aa293141427a95ef892916ac63847d7d5c3e2798e382916881022e",
+        "editorial": "sha256:d6c21ed65836521a89404e43bda5495be72819557501d50fff84fc8fa43faec7",
+        "midnight": "sha256:57087af8c90d7f6ada15f61ca6ee736547acf812ffbe1b2d2e785f63c672c733",
+        "neutral": "sha256:e60bd5cea4c63d0c4bf81ef6a091359a79a8f854d6952796995402bec793e467",
+        "technical": "sha256:9c829d87185c612820a023af03071db7114c7b361dfe47de59c6dfcf46843646"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Vertical columns"
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Vertical columns"
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:f31e412781603e1821bff8ed5c1f0d8d3a6aa5be93e6bcc83110ab5eada0d766",
+      "freshHash": "sha256:f31e412781603e1821bff8ed5c1f0d8d3a6aa5be93e6bcc83110ab5eada0d766",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:dfa3c6f581aa293141427a95ef892916ac63847d7d5c3e2798e382916881022e",
+      "freshHash": "sha256:dfa3c6f581aa293141427a95ef892916ac63847d7d5c3e2798e382916881022e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:d6c21ed65836521a89404e43bda5495be72819557501d50fff84fc8fa43faec7",
+      "freshHash": "sha256:d6c21ed65836521a89404e43bda5495be72819557501d50fff84fc8fa43faec7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:57087af8c90d7f6ada15f61ca6ee736547acf812ffbe1b2d2e785f63c672c733",
+      "freshHash": "sha256:57087af8c90d7f6ada15f61ca6ee736547acf812ffbe1b2d2e785f63c672c733",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:e60bd5cea4c63d0c4bf81ef6a091359a79a8f854d6952796995402bec793e467",
+      "freshHash": "sha256:e60bd5cea4c63d0c4bf81ef6a091359a79a8f854d6952796995402bec793e467",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:9c829d87185c612820a023af03071db7114c7b361dfe47de59c6dfcf46843646",
+      "freshHash": "sha256:9c829d87185c612820a023af03071db7114c7b361dfe47de59c6dfcf46843646",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

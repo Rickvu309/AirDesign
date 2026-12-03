@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:57bc82761d815d6829e42eac1281e00a9061aa6507e87359975be66bccaee201",
+    "consulting": "sha256:7a5d9d578348b0fbe292fe631b936838e553b2f8f5aa675ea5682d319e451a0b",
+    "editorial": "sha256:44d9a09bd1bec2de599d03e73a8accd725483fc675e63ee99ef2ca4df3573301",
+    "midnight": "sha256:de2940eadc6418537137ea725caffed20b0147e2113886bb97639a53fdaf9d66",
+    "neutral": "sha256:7d4771789ca431469fd0231fe90897e22e4366ac57959e57a1009dc972428d6e",
+    "technical": "sha256:b0dd62d92570f3a641af7ccbb542eb05d9b6d22e733584d7a68e3ca5791f1b5c"
+  },
   "answers": {
     "clinical": {
       "cb-one-basis": {
@@ -61,13 +69,13 @@
         "answer": "yes",
         "evidence": "Longest name Build and rollout fits on one line in full."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars; column names are centred under vertical columns."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Column names are near-black on white and the grey text is about 6.4:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Four vertical columns (Benefits, Build and rollout, Running costs, Net benefit) with centred captions underneath; no horizontal bars."
       }
     },
     "consulting": {
@@ -123,13 +131,13 @@
         "answer": "yes",
         "evidence": "Build and rollout is short enough to show in full."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars, so the rule does not apply."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Headings near-black on white and the grey labels about 5.8:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Four vertical columns (Benefits £12.4m, Build and rollout £5.9m, Running costs £2.4m, Net benefit £4.1m) with centred labels beneath; no horizontal bars."
       }
     },
     "editorial": {
@@ -181,17 +189,17 @@
         "answer": "yes",
         "evidence": "All text horizontal."
       },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names; Build and rollout shows in full."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars are drawn."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark headings on cream and warm-grey text at about 6.0:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Vertical green, crimson and grey columns on a cream page with labels centred below; no horizontal bars."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the four bar labels are Benefits, Build and rollout, Running costs and Net benefit, each short enough to sit on one line under its bar."
       }
     },
     "midnight": {
@@ -247,13 +255,13 @@
         "answer": "yes",
         "evidence": "Build and rollout fits in full."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars appear."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White headings and light-grey text on navy are well above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Mint, coral and grey vertical columns on a dark page with centred labels; no horizontal bars."
       }
     },
     "neutral": {
@@ -309,13 +317,13 @@
         "answer": "yes",
         "evidence": "Names fit in full."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark headings and grey text on white, all above 5.9:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Vertical columns with minus and equals signs between them and category labels centred below each column; no horizontal bars."
       }
     },
     "technical": {
@@ -371,66 +379,14 @@
         "answer": "yes",
         "evidence": "Build and rollout is complete on one line."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars are drawn."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark headings and slate text on near-white, 7:1 or better."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Vertical green, red and grey columns with labels centred under each; no horizontal bars with side labels."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:57bc82761d815d6829e42eac1281e00a9061aa6507e87359975be66bccaee201",
-    "consulting": "sha256:7a5d9d578348b0fbe292fe631b936838e553b2f8f5aa675ea5682d319e451a0b",
-    "editorial": "sha256:44d9a09bd1bec2de599d03e73a8accd725483fc675e63ee99ef2ca4df3573301",
-    "midnight": "sha256:de2940eadc6418537137ea725caffed20b0147e2113886bb97639a53fdaf9d66",
-    "neutral": "sha256:7d4771789ca431469fd0231fe90897e22e4366ac57959e57a1009dc972428d6e",
-    "technical": "sha256:b0dd62d92570f3a641af7ccbb542eb05d9b6d22e733584d7a68e3ca5791f1b5c"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:57bc82761d815d6829e42eac1281e00a9061aa6507e87359975be66bccaee201",
-      "freshHash": "sha256:57bc82761d815d6829e42eac1281e00a9061aa6507e87359975be66bccaee201",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:7a5d9d578348b0fbe292fe631b936838e553b2f8f5aa675ea5682d319e451a0b",
-      "freshHash": "sha256:7a5d9d578348b0fbe292fe631b936838e553b2f8f5aa675ea5682d319e451a0b",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:44d9a09bd1bec2de599d03e73a8accd725483fc675e63ee99ef2ca4df3573301",
-      "freshHash": "sha256:44d9a09bd1bec2de599d03e73a8accd725483fc675e63ee99ef2ca4df3573301",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:97b90e67f2dad9372743da02822ce5358aee0054930dd6bcb1dfbd76f8f55145",
-      "freshHash": "sha256:de2940eadc6418537137ea725caffed20b0147e2113886bb97639a53fdaf9d66",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 6
-    },
-    "neutral": {
-      "judgedHash": "sha256:7d4771789ca431469fd0231fe90897e22e4366ac57959e57a1009dc972428d6e",
-      "freshHash": "sha256:7d4771789ca431469fd0231fe90897e22e4366ac57959e57a1009dc972428d6e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:b0dd62d92570f3a641af7ccbb542eb05d9b6d22e733584d7a68e3ca5791f1b5c",
-      "freshHash": "sha256:b0dd62d92570f3a641af7ccbb542eb05d9b6d22e733584d7a68e3ca5791f1b5c",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -644,6 +600,137 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:bc44ef65d14dd734d3565b14b41a62ad868b51afe0da45518c27b6741063879b",
+      "checklist": "sha256:78d945a483bfaea9bea7e665485246c74858a97f5b2246a68c963976bde6a949",
+      "images": {
+        "clinical": "sha256:57bc82761d815d6829e42eac1281e00a9061aa6507e87359975be66bccaee201",
+        "consulting": "sha256:7a5d9d578348b0fbe292fe631b936838e553b2f8f5aa675ea5682d319e451a0b",
+        "editorial": "sha256:44d9a09bd1bec2de599d03e73a8accd725483fc675e63ee99ef2ca4df3573301",
+        "midnight": "sha256:de2940eadc6418537137ea725caffed20b0147e2113886bb97639a53fdaf9d66",
+        "neutral": "sha256:7d4771789ca431469fd0231fe90897e22e4366ac57959e57a1009dc972428d6e",
+        "technical": "sha256:b0dd62d92570f3a641af7ccbb542eb05d9b6d22e733584d7a68e3ca5791f1b5c"
+      },
+      "date": "2026-11-30",
+      "answers": {
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars, so the rule does not apply."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars are drawn."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:bc44ef65d14dd734d3565b14b41a62ad868b51afe0da45518c27b6741063879b",
+      "checklist": "sha256:78d945a483bfaea9bea7e665485246c74858a97f5b2246a68c963976bde6a949",
+      "images": {
+        "clinical": "sha256:57bc82761d815d6829e42eac1281e00a9061aa6507e87359975be66bccaee201",
+        "consulting": "sha256:7a5d9d578348b0fbe292fe631b936838e553b2f8f5aa675ea5682d319e451a0b",
+        "editorial": "sha256:44d9a09bd1bec2de599d03e73a8accd725483fc675e63ee99ef2ca4df3573301",
+        "midnight": "sha256:de2940eadc6418537137ea725caffed20b0147e2113886bb97639a53fdaf9d66",
+        "neutral": "sha256:7d4771789ca431469fd0231fe90897e22e4366ac57959e57a1009dc972428d6e",
+        "technical": "sha256:b0dd62d92570f3a641af7ccbb542eb05d9b6d22e733584d7a68e3ca5791f1b5c"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "There are no horizontal bars; column names are centred under vertical columns."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars are drawn."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No horizontal bars appear."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:bc44ef65d14dd734d3565b14b41a62ad868b51afe0da45518c27b6741063879b",
+      "checklist": "sha256:78d945a483bfaea9bea7e665485246c74858a97f5b2246a68c963976bde6a949",
+      "images": {
+        "clinical": "sha256:57bc82761d815d6829e42eac1281e00a9061aa6507e87359975be66bccaee201",
+        "consulting": "sha256:7a5d9d578348b0fbe292fe631b936838e553b2f8f5aa675ea5682d319e451a0b",
+        "editorial": "sha256:44d9a09bd1bec2de599d03e73a8accd725483fc675e63ee99ef2ca4df3573301",
+        "midnight": "sha256:de2940eadc6418537137ea725caffed20b0147e2113886bb97639a53fdaf9d66",
+        "neutral": "sha256:7d4771789ca431469fd0231fe90897e22e4366ac57959e57a1009dc972428d6e",
+        "technical": "sha256:b0dd62d92570f3a641af7ccbb542eb05d9b6d22e733584d7a68e3ca5791f1b5c"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long names; Build and rollout shows in full."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:57bc82761d815d6829e42eac1281e00a9061aa6507e87359975be66bccaee201",
+      "freshHash": "sha256:57bc82761d815d6829e42eac1281e00a9061aa6507e87359975be66bccaee201",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:7a5d9d578348b0fbe292fe631b936838e553b2f8f5aa675ea5682d319e451a0b",
+      "freshHash": "sha256:7a5d9d578348b0fbe292fe631b936838e553b2f8f5aa675ea5682d319e451a0b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:44d9a09bd1bec2de599d03e73a8accd725483fc675e63ee99ef2ca4df3573301",
+      "freshHash": "sha256:44d9a09bd1bec2de599d03e73a8accd725483fc675e63ee99ef2ca4df3573301",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:97b90e67f2dad9372743da02822ce5358aee0054930dd6bcb1dfbd76f8f55145",
+      "freshHash": "sha256:de2940eadc6418537137ea725caffed20b0147e2113886bb97639a53fdaf9d66",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    },
+    "neutral": {
+      "judgedHash": "sha256:7d4771789ca431469fd0231fe90897e22e4366ac57959e57a1009dc972428d6e",
+      "freshHash": "sha256:7d4771789ca431469fd0231fe90897e22e4366ac57959e57a1009dc972428d6e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:b0dd62d92570f3a641af7ccbb542eb05d9b6d22e733584d7a68e3ca5791f1b5c",
+      "freshHash": "sha256:b0dd62d92570f3a641af7ccbb542eb05d9b6d22e733584d7a68e3ca5791f1b5c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

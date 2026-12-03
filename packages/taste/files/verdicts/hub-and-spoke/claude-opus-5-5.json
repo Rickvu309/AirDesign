@@ -1,0 +1,56 @@
+{
+  "block": "hub-and-spoke",
+  "definition": "sha256:983f9cc2c748ac341ed6faced39112ab17f72da87eded3b7d7c120c6e26f6e30",
+  "checklist": "sha256:6ccddb992f6bddc080d26bd4e00643d2cd8dde6248865d157ab93fb3050ce384",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:b58a2635e386e3e2b2755620cdd39cf5c27e0ccc817b886f61a44f64cf386608",
+    "consulting": "sha256:a8ebe848d3fa4929e8a129e5107874eb49705202a34b25230a9afe8b668a2346",
+    "editorial": "sha256:6de49526c21efae00068077e9b89574fa8ed39592b25a0211f9f41c0aceb3d20",
+    "midnight": "sha256:832b3e30e8504cc68ef133c1c8018f0240b48b805a0f9c40762303b1f60ced08",
+    "neutral": "sha256:6de8fa60cc863d9097f47e6f58c0a4405d36ee5479b38a088963a2bc4e410426",
+    "technical": "sha256:e1c2404e3584739f15817c3513e932c2534ed96613323ed248e1abc56ed9b01a"
+  },
+  "answers": {
+    "clinical": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Hub label 'Customer data platform' matches its caption 'One record for every customer' on one line inside the light blue circle; the six spoke labels are plain department names (Marketing, Sales, Service, Finance, Stores, Logistics) that match their own descriptions."
+      }
+    },
+    "consulting": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The periwinkle hub reads 'Customer data platform' above 'One record for every customer', using the same word 'customer'; grey spoke boxes keep plain terms, e.g. 'Logistics' with 'Ships to checked addresses', 'Sales' with 'Sees every open quote'."
+      }
+    },
+    "editorial": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Inside the terracotta circle the bold 'Customer data platform' is followed by 'One record for / every customer' over two lines, the same plain term; cream spoke boxes such as 'Finance — Bills one account each' use everyday words."
+      }
+    },
+    "midnight": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The navy hub with light blue ring pairs 'Customer data platform' with 'One record for every customer'; spoke labels on dark boxes stay plain, e.g. 'Logistics' with 'Ships to checked / addresses' and 'Service' with 'Resolves cases faster'."
+      }
+    },
+    "neutral": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Light blue hub label 'Customer data platform' and its two-line caption 'One record for every customer' share the term 'customer'; light grey spokes read 'Marketing — Targets offers by past buys' and 'Stores — Spots members at the till' in plain words."
+      }
+    },
+    "technical": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Slate-blue hub label 'Customer data platform' sits over 'One record for every customer', the same term; spoke boxes on the pale ground use plain department names and short verbs, e.g. 'Logistics — Ships to checked addresses' wrapped after 'checked'."
+      }
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "block": "treemap",
+  "definition": "sha256:4cc57a9ffaf8f0eab8e6f256fbf54e3caf78a52f6e3bbefe182c95cbfa29e868",
+  "checklist": "sha256:aa6375b42f7a6d5bdcc0eac847aebed06d9987448d7ef2be8f01f1cfaaabb5d0",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-hydrogen-high"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:e2b140742ce206fccf310bf82d2213b6b8e69028bfa34ddc21fd209ebcbbb72d",
+    "consulting": "sha256:6667db1725a2b97637dabcd990cf346b8f78007bfe4ea503805ba7a6e1f8a72b",
+    "editorial": "sha256:6207c4fdc2c257f72da397f79fbb7e1b87d5d9428df36af47b073a06de9210cf",
+    "midnight": "sha256:b587170af7d8d0a7583ca16cf41c219b2607c2802867106f103eb2d920d3faaa",
+    "neutral": "sha256:04576e9e255f4a4d47a624b8a70ebd49b21d3bf618811ab1c4aa8acc1639f948",
+    "technical": "sha256:6c02880cab3e877711aeab9a13e14c2dd871dece548ed49c264c2c2624f283cf"
+  },
+  "answers": {
+    "clinical": {
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Clinical cobalt-and-light-gray treemap fits all seven US state names cleanly inside their area tiles without truncation."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "Clinical treemap includes a clear source line 'Source: U.S. Department of Commerce, Statistical Abstract of the United States (state.x77 in R)' below the tiles."
+      }
+    },
+    "consulting": {
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Consulting electric-blue treemap displays full state labels Alaska through Nevada inside every rectangle without clipping."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "Consulting treemap prints the full U.S. Department of Commerce source attribution directly beneath the bottom row of tiles."
+      }
+    },
+    "editorial": {
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Editorial terracotta-and-sand treemap on cream fits every state name cleanly inside its tile with crisp padding."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "Editorial treemap displays the visible U.S. Department of Commerce source line directly underneath the treemap."
+      }
+    },
+    "midnight": {
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Midnight periwinkle-and-slate treemap on dark navy shows legible white/dark state labels inside all seven tiles."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "Midnight treemap includes the muted-slate source line below the Nevada–Montana row."
+      }
+    },
+    "neutral": {
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Neutral cobalt-and-cool-gray treemap renders all seven state names in full inside their respective tiles."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "Neutral treemap provides the visible U.S. Department of Commerce source line right below the tiles."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Only with category labels beside horizontal bars: the neutral treemap arranges seven state rectangles (Alaska through Nevada) in a two-row mosaic with no bars."
+      }
+    },
+    "technical": {
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Technical deep-navy treemap on pale slate fits all seven state names inside their rectangles with no clipping."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "Technical treemap displays the visible source attribution directly underneath the treemap."
+      }
+    }
+  }
+}

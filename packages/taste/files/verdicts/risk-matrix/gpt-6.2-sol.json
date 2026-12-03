@@ -37,10 +37,6 @@
         "answer": "yes",
         "evidence": "Likelihood and impact recur unchanged in the priority key."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White IDs sit on dark navy cells and dark IDs on lighter blue."
@@ -52,10 +48,6 @@
       "axis-round-ticks": {
         "answer": "n/a",
         "evidence": "The 1–5 scores are ordinal levels."
-      },
-      "axis-time-direction": {
-        "answer": "n/a",
-        "evidence": "The axes are likelihood and impact rather than time."
       },
       "axis-horizontal": {
         "answer": "yes",
@@ -143,10 +135,6 @@
         "answer": "n/a",
         "evidence": "The scores represent ordinal categories."
       },
-      "axis-time-direction": {
-        "answer": "n/a",
-        "evidence": "There is no timeline axis."
-      },
       "axis-horizontal": {
         "answer": "yes",
         "evidence": "Ticks 1 through 5 and impact labels are horizontal."
@@ -166,10 +154,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "The key gives risk names and threshold ranges absent in the grid."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacked segments are shown."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -217,10 +201,6 @@
         "answer": "yes",
         "evidence": "The axis terms also appear in the key's priority formula."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars appear."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White IDs are on deep rust and dark IDs on lighter shades."
@@ -256,10 +236,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "The side key expands compact IDs and gives a single definition of the zones."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacked marks appear."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -322,10 +298,6 @@
       "axis-round-ticks": {
         "answer": "n/a",
         "evidence": "The axes show ordinal ratings."
-      },
-      "axis-time-direction": {
-        "answer": "n/a",
-        "evidence": "No time axis is shown."
       },
       "axis-horizontal": {
         "answer": "yes",
@@ -397,10 +369,6 @@
         "answer": "yes",
         "evidence": "Likelihood and impact are identical in axis and key phrasing."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark IDs sit on light or mid-blue and white on dark navy."
@@ -412,10 +380,6 @@
       "axis-round-ticks": {
         "answer": "n/a",
         "evidence": "The scale is an ordinal risk score."
-      },
-      "axis-time-direction": {
-        "answer": "n/a",
-        "evidence": "The two axes are risk criteria."
       },
       "axis-horizontal": {
         "answer": "yes",
@@ -436,10 +400,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "The open side key supplies the full names and cutoffs once."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "There are no stacks."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -487,10 +447,6 @@
         "answer": "yes",
         "evidence": "The key repeats the same likelihood and impact terms as the axes."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars are drawn."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White IDs are used on navy cells and dark IDs on lighter cells."
@@ -526,10 +482,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "The side keys expand compact identifiers and state the zone cutoffs once."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacked segments are present."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -1100,6 +1052,174 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:1b1b6df465f2a76fb1e078f2478aa83314b5e3a7d6f6c9ac02fc8e127331a7bc",
+      "checklist": "sha256:de90ddb1d1e0607e2451299b882f92b0a3ad04a625c771044da9165ff8ec0b87",
+      "images": {
+        "clinical": "sha256:85fefae13d06be9945bc5f72f287eaca3646cfdfe74b1fe38e7d929673625e5b",
+        "consulting": "sha256:c8ce09cbf9227b1841343f268c187630c448df364f4bb8dac269819b48bddd81",
+        "editorial": "sha256:ca6ad9fe1978fa1b9ea489988b6e66f2acf315c249a49be89653aa4d1f4e2cd1",
+        "midnight": "sha256:4c5745ed641679a5e27421857cec7ab278c3ad25239b1c62ce481b44c2b1cee9",
+        "neutral": "sha256:d35d533c24c4088c96e2bc75b5cc533407d2dfae4b69e8cf6b25239cba59004d",
+        "technical": "sha256:ba87cb2dbf30ab312edd568bf17fadd797938a18609adb2a08e29252bff038fc"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars appear."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked marks appear."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars."
+          },
+          "axis-time-direction": {
+            "answer": "n/a",
+            "evidence": "The two axes are risk criteria."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "There are no stacks."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars are drawn."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked segments are present."
+          }
+        },
+        "clinical": {
+          "axis-time-direction": {
+            "answer": "n/a",
+            "evidence": "The axes are likelihood and impact rather than time."
+          }
+        },
+        "consulting": {
+          "axis-time-direction": {
+            "answer": "n/a",
+            "evidence": "There is no timeline axis."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked segments are shown."
+          }
+        },
+        "midnight": {
+          "axis-time-direction": {
+            "answer": "n/a",
+            "evidence": "No time axis is shown."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "axis-time-direction",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "axis-time-direction",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "axis-time-direction",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "axis-time-direction",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "legend-stack-order",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:1b1b6df465f2a76fb1e078f2478aa83314b5e3a7d6f6c9ac02fc8e127331a7bc",
+      "checklist": "sha256:de90ddb1d1e0607e2451299b882f92b0a3ad04a625c771044da9165ff8ec0b87",
+      "images": {
+        "clinical": "sha256:85fefae13d06be9945bc5f72f287eaca3646cfdfe74b1fe38e7d929673625e5b",
+        "consulting": "sha256:c8ce09cbf9227b1841343f268c187630c448df364f4bb8dac269819b48bddd81",
+        "editorial": "sha256:ca6ad9fe1978fa1b9ea489988b6e66f2acf315c249a49be89653aa4d1f4e2cd1",
+        "midnight": "sha256:4c5745ed641679a5e27421857cec7ab278c3ad25239b1c62ce481b44c2b1cee9",
+        "neutral": "sha256:d35d533c24c4088c96e2bc75b5cc533407d2dfae4b69e8cf6b25239cba59004d",
+        "technical": "sha256:ba87cb2dbf30ab312edd568bf17fadd797938a18609adb2a08e29252bff038fc"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

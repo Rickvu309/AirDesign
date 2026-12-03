@@ -6,7 +6,15 @@
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:efba44adfe6a6f97fb3dc3a76c8c2518c0b8a9d963ecafcd89918dead28dec40",
+    "consulting": "sha256:e02c8926c1b839779a8cca3d682b95ff48ecb34834ba9a2309f6c76465c35d51",
+    "editorial": "sha256:f35801782c4d5cb07074ca1a20875a79a80183a90fe6d4d620d13dbd9a9c8eee",
+    "midnight": "sha256:64c67bd35b3414c02e4cdbb4fd31f5668baf98a09d0a831e280d9962959f95ac",
+    "neutral": "sha256:55507e5329c2a2bd4b3754aae014ad92b82914ef0fd0291c98502546138bcf43",
+    "technical": "sha256:e0694b537af3f4978c6237a537a487933900f39059d269a9d35383c31c3429ad"
+  },
   "answers": {
     "clinical": {
       "how-it-works-three-steps-minimum": {
@@ -83,10 +91,6 @@
         "answer": "yes",
         "evidence": "Each of the four moves gets one caption of similar length."
       },
-      "how-it-works-icon-inside-its-step": {
-        "answer": "n/a",
-        "evidence": "The dark circles carry only ordinal numbers."
-      },
       "how-it-works-nothing-extra": {
         "answer": "yes",
         "evidence": "The line ties the four numbers together, and each number anchors its own step."
@@ -99,13 +103,13 @@
         "answer": "yes",
         "evidence": "Earn cashback and 2% back use compatible plain rewards language."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars appear."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black headings and dark gray captions stand out on white."
+      },
+      "how-it-works-icon-inside-its-step": {
+        "answer": "yes",
+        "evidence": "The Earn cashback column begins directly under its navy 2 marker, with the 2% explanation below the heading. The circles contain only numerals."
       }
     },
     "editorial": {
@@ -133,10 +137,6 @@
         "answer": "yes",
         "evidence": "The captions give one detail each about eligibility, earning, viewing and payout."
       },
-      "how-it-works-icon-inside-its-step": {
-        "answer": "n/a",
-        "evidence": "No icons accompany the numbered circles."
-      },
       "how-it-works-nothing-extra": {
         "answer": "yes",
         "evidence": "The brown connector signals progression and the only shapes carry the numbers."
@@ -156,6 +156,10 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark heading and warm brown caption text contrast with the off-white canvas."
+      },
+      "how-it-works-icon-inside-its-step": {
+        "answer": "yes",
+        "evidence": "The brown guide runs through four numeral circles on cream, with Watch it add up directly below 3 and no separate pictograms."
       }
     },
     "midnight": {
@@ -183,10 +187,6 @@
         "answer": "yes",
         "evidence": "Each step explains just one event or action with one line beneath it."
       },
-      "how-it-works-icon-inside-its-step": {
-        "answer": "n/a",
-        "evidence": "Only numerals appear in the white circles."
-      },
       "how-it-works-nothing-extra": {
         "answer": "yes",
         "evidence": "The pale connector shows progression and each white disc carries a step number."
@@ -199,23 +199,19 @@
         "answer": "yes",
         "evidence": "The payout label and timing detail both describe the same bank payment in plain language."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars appear in the sequence."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White headings and slate details stand out on navy, with dark numerals on white badges."
+      },
+      "how-it-works-icon-inside-its-step": {
+        "answer": "yes",
+        "evidence": "The white circles use dark numerals only. The fourth is directly above Get paid monthly on the same left edge."
       }
     },
     "neutral": {
       "how-it-works-three-steps-minimum": {
         "answer": "yes",
         "evidence": "Four steps span the row."
-      },
-      "how-it-works-step-ceiling": {
-        "answer": "yes",
-        "evidence": "There is no step after the fourth marker."
       },
       "how-it-works-numbers-mean-order": {
         "answer": "yes",
@@ -256,6 +252,10 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black headings and gray captions read clearly against white."
+      },
+      "how-it-works-step-ceiling": {
+        "answer": "yes",
+        "evidence": "The row has four named positions from Pay by card at 1 through Get paid monthly at 4, where the line ends."
       }
     },
     "technical": {
@@ -283,10 +283,6 @@
         "answer": "yes",
         "evidence": "Every step has one action or event and one supporting detail."
       },
-      "how-it-works-icon-inside-its-step": {
-        "answer": "n/a",
-        "evidence": "There are numbered badges and no pictorial icons."
-      },
       "how-it-works-nothing-extra": {
         "answer": "yes",
         "evidence": "Each badge specifies order and the thin line connects consecutive steps."
@@ -306,59 +302,11 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "Navy headings and slate notes contrast with the pale blue ground."
+      },
+      "how-it-works-icon-inside-its-step": {
+        "answer": "yes",
+        "evidence": "The pale blue slide uses only navy numeral badges, with 3 aligned to Watch it add up and 4 aligned to the monthly payout step."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:efba44adfe6a6f97fb3dc3a76c8c2518c0b8a9d963ecafcd89918dead28dec40",
-    "consulting": "sha256:e02c8926c1b839779a8cca3d682b95ff48ecb34834ba9a2309f6c76465c35d51",
-    "editorial": "sha256:f35801782c4d5cb07074ca1a20875a79a80183a90fe6d4d620d13dbd9a9c8eee",
-    "midnight": "sha256:64c67bd35b3414c02e4cdbb4fd31f5668baf98a09d0a831e280d9962959f95ac",
-    "neutral": "sha256:55507e5329c2a2bd4b3754aae014ad92b82914ef0fd0291c98502546138bcf43",
-    "technical": "sha256:e0694b537af3f4978c6237a537a487933900f39059d269a9d35383c31c3429ad"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:efba44adfe6a6f97fb3dc3a76c8c2518c0b8a9d963ecafcd89918dead28dec40",
-      "freshHash": "sha256:efba44adfe6a6f97fb3dc3a76c8c2518c0b8a9d963ecafcd89918dead28dec40",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:e02c8926c1b839779a8cca3d682b95ff48ecb34834ba9a2309f6c76465c35d51",
-      "freshHash": "sha256:e02c8926c1b839779a8cca3d682b95ff48ecb34834ba9a2309f6c76465c35d51",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:f35801782c4d5cb07074ca1a20875a79a80183a90fe6d4d620d13dbd9a9c8eee",
-      "freshHash": "sha256:f35801782c4d5cb07074ca1a20875a79a80183a90fe6d4d620d13dbd9a9c8eee",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:64c67bd35b3414c02e4cdbb4fd31f5668baf98a09d0a831e280d9962959f95ac",
-      "freshHash": "sha256:64c67bd35b3414c02e4cdbb4fd31f5668baf98a09d0a831e280d9962959f95ac",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:55507e5329c2a2bd4b3754aae014ad92b82914ef0fd0291c98502546138bcf43",
-      "freshHash": "sha256:55507e5329c2a2bd4b3754aae014ad92b82914ef0fd0291c98502546138bcf43",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:e0694b537af3f4978c6237a537a487933900f39059d269a9d35383c31c3429ad",
-      "freshHash": "sha256:e0694b537af3f4978c6237a537a487933900f39059d269a9d35383c31c3429ad",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -476,6 +424,136 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:2751d1d1420d2a79c959da5fb33b9479bb099b922e0113b2c106f3f85e7b0073",
+      "checklist": "sha256:b12b5a6e9c728e71d563770d7db1834f0870f8dcdfe29ee118148fe8367dbb4e",
+      "images": {
+        "clinical": "sha256:efba44adfe6a6f97fb3dc3a76c8c2518c0b8a9d963ecafcd89918dead28dec40",
+        "consulting": "sha256:e02c8926c1b839779a8cca3d682b95ff48ecb34834ba9a2309f6c76465c35d51",
+        "editorial": "sha256:f35801782c4d5cb07074ca1a20875a79a80183a90fe6d4d620d13dbd9a9c8eee",
+        "midnight": "sha256:64c67bd35b3414c02e4cdbb4fd31f5668baf98a09d0a831e280d9962959f95ac",
+        "neutral": "sha256:55507e5329c2a2bd4b3754aae014ad92b82914ef0fd0291c98502546138bcf43",
+        "technical": "sha256:e0694b537af3f4978c6237a537a487933900f39059d269a9d35383c31c3429ad"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "consulting": {
+          "how-it-works-icon-inside-its-step": {
+            "answer": "n/a",
+            "evidence": "The dark circles carry only ordinal numbers."
+          }
+        },
+        "editorial": {
+          "how-it-works-icon-inside-its-step": {
+            "answer": "n/a",
+            "evidence": "No icons accompany the numbered circles."
+          }
+        },
+        "midnight": {
+          "how-it-works-icon-inside-its-step": {
+            "answer": "n/a",
+            "evidence": "Only numerals appear in the white circles."
+          }
+        },
+        "neutral": {
+          "how-it-works-step-ceiling": {
+            "answer": "yes",
+            "evidence": "There is no step after the fourth marker."
+          }
+        },
+        "technical": {
+          "how-it-works-icon-inside-its-step": {
+            "answer": "n/a",
+            "evidence": "There are numbered badges and no pictorial icons."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:2751d1d1420d2a79c959da5fb33b9479bb099b922e0113b2c106f3f85e7b0073",
+      "checklist": "sha256:b12b5a6e9c728e71d563770d7db1834f0870f8dcdfe29ee118148fe8367dbb4e",
+      "images": {
+        "clinical": "sha256:efba44adfe6a6f97fb3dc3a76c8c2518c0b8a9d963ecafcd89918dead28dec40",
+        "consulting": "sha256:e02c8926c1b839779a8cca3d682b95ff48ecb34834ba9a2309f6c76465c35d51",
+        "editorial": "sha256:f35801782c4d5cb07074ca1a20875a79a80183a90fe6d4d620d13dbd9a9c8eee",
+        "midnight": "sha256:64c67bd35b3414c02e4cdbb4fd31f5668baf98a09d0a831e280d9962959f95ac",
+        "neutral": "sha256:55507e5329c2a2bd4b3754aae014ad92b82914ef0fd0291c98502546138bcf43",
+        "technical": "sha256:e0694b537af3f4978c6237a537a487933900f39059d269a9d35383c31c3429ad"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars appear."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars appear in the sequence."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:efba44adfe6a6f97fb3dc3a76c8c2518c0b8a9d963ecafcd89918dead28dec40",
+      "freshHash": "sha256:efba44adfe6a6f97fb3dc3a76c8c2518c0b8a9d963ecafcd89918dead28dec40",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:e02c8926c1b839779a8cca3d682b95ff48ecb34834ba9a2309f6c76465c35d51",
+      "freshHash": "sha256:e02c8926c1b839779a8cca3d682b95ff48ecb34834ba9a2309f6c76465c35d51",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:f35801782c4d5cb07074ca1a20875a79a80183a90fe6d4d620d13dbd9a9c8eee",
+      "freshHash": "sha256:f35801782c4d5cb07074ca1a20875a79a80183a90fe6d4d620d13dbd9a9c8eee",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:64c67bd35b3414c02e4cdbb4fd31f5668baf98a09d0a831e280d9962959f95ac",
+      "freshHash": "sha256:64c67bd35b3414c02e4cdbb4fd31f5668baf98a09d0a831e280d9962959f95ac",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:55507e5329c2a2bd4b3754aae014ad92b82914ef0fd0291c98502546138bcf43",
+      "freshHash": "sha256:55507e5329c2a2bd4b3754aae014ad92b82914ef0fd0291c98502546138bcf43",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:e0694b537af3f4978c6237a537a487933900f39059d269a9d35383c31c3429ad",
+      "freshHash": "sha256:e0694b537af3f4978c6237a537a487933900f39059d269a9d35383c31c3429ad",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

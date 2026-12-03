@@ -6,7 +6,15 @@
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:085bdd8a995893a9c38fb18bba2b37784ea0109effb6386b85e928a80ca082fe",
+    "consulting": "sha256:901e2d5753e1f4c9097ee866d29a144762b065742cb45e78f8aa013b18a658ce",
+    "editorial": "sha256:0b7a8c08bc6d68dcb69dbdf62460115234d583f4854440bf99b68c95323cebbe",
+    "midnight": "sha256:77d13c7516875d15c8e92b242241d81322b29c3e8ee64ecea2dca35830e18612",
+    "neutral": "sha256:9c38f88778556531a487679ce73c18acca4a52146d330b73e7573d04bbaffa07",
+    "technical": "sha256:2bd62793a78d725198110e991984fd03111147d05cfdcad75ac9b356a0c2052a"
+  },
   "answers": {
     "clinical": {
       "dash-one-anatomy": {
@@ -53,10 +61,6 @@
         "answer": "yes",
         "evidence": "'vs target' in tiles, 'Misses its target' in key and 'target in grey' in note use the same word."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark tile titles on pale grey; slate 'vs target' text and large bold red figures clear thresholds."
@@ -64,10 +68,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "Lines are named by their tile titles; only a key for the alert icon is shown."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -80,6 +80,14 @@
       "legend-contrast": {
         "answer": "yes",
         "evidence": "Dark key text on white; white '!' on dark amber icon."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "2x3 grid of KPI cards each with a sparkline; titles sit atop the cards, no horizontal bars."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: six KPI cards with sparklines, and the only key is a single amber '!' icon reading 'Misses its target' under the grid."
       }
     },
     "consulting": {
@@ -127,10 +135,6 @@
         "answer": "yes",
         "evidence": "'target' used consistently in tiles, key and note."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark titles on light grey; grey and red change text readable."
@@ -138,10 +142,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "Only an icon key; lines named by tile titles."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -154,6 +154,14 @@
       "legend-contrast": {
         "answer": "yes",
         "evidence": "Dark key text on white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Six KPI tiles with serif values and blue sparklines; no horizontal bars with labels."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked series: six grey KPI cards in serif numerals with bright-blue sparklines, and the footer key is one amber '!' entry 'Misses its target'."
       }
     },
     "editorial": {
@@ -201,10 +209,6 @@
         "answer": "yes",
         "evidence": "'target' used consistently."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black titles on beige tiles; warm grey and crimson change text are large bold and pass."
@@ -212,10 +216,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "Only an icon key; lines named by tile titles."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -228,6 +228,14 @@
       "legend-contrast": {
         "answer": "yes",
         "evidence": "Dark key text on cream."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Cream KPI tiles with titles above serif values and sparklines; no horizontal bars."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The only key is a single orange 'Misses its target' icon beside the footnote; no stack and no segmented key."
       }
     },
     "midnight": {
@@ -275,10 +283,6 @@
         "answer": "yes",
         "evidence": "'target' used consistently."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White titles on dark navy tiles; light grey and salmon change text legible."
@@ -286,10 +290,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "Only an icon key; lines named by tile titles."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -302,6 +302,14 @@
       "legend-contrast": {
         "answer": "yes",
         "evidence": "White key text on dark navy."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: six dark navy tiles each show a metric, a delta and a blue sparkline with an end dot, and the titles sit at the top of each tile."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the tiles hold sparklines, and the only key is a single amber marker entry, Misses its target, in the footnote line."
       }
     },
     "neutral": {
@@ -349,10 +357,6 @@
         "answer": "yes",
         "evidence": "'target' used consistently."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark titles on pale grey tiles; grey and red change text readable."
@@ -360,10 +364,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "Only an icon key; lines named by tile titles."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -376,6 +376,14 @@
       "legend-contrast": {
         "answer": "yes",
         "evidence": "Dark key text on white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Six gray KPI tiles with sparklines and titles at the top of each; no horizontal bars."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a key: six light-grey KPI cards with blue sparklines; the only legend is the single amber '!' marker 'Misses its target' in the footer."
       }
     },
     "technical": {
@@ -423,10 +431,6 @@
         "answer": "yes",
         "evidence": "'target' used consistently."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark titles on pale tiles; slate and red change text readable."
@@ -434,10 +438,6 @@
       "legend-only-if-needed": {
         "answer": "yes",
         "evidence": "Only an icon key; lines named by tile titles."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack."
       },
       "legend-unboxed": {
         "answer": "yes",
@@ -450,17 +450,117 @@
       "legend-contrast": {
         "answer": "yes",
         "evidence": "Dark key text on near-white."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "Navy-sparkline tiles with a single 'Misses its target' marker key; no stack with a separate key."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels beside them: six KPI cards in a 3x2 grid, each with a title, big value, a vs-target delta and a navy sparkline with an end dot."
       }
     }
   },
-  "images": {
-    "clinical": "sha256:085bdd8a995893a9c38fb18bba2b37784ea0109effb6386b85e928a80ca082fe",
-    "consulting": "sha256:901e2d5753e1f4c9097ee866d29a144762b065742cb45e78f8aa013b18a658ce",
-    "editorial": "sha256:0b7a8c08bc6d68dcb69dbdf62460115234d583f4854440bf99b68c95323cebbe",
-    "midnight": "sha256:77d13c7516875d15c8e92b242241d81322b29c3e8ee64ecea2dca35830e18612",
-    "neutral": "sha256:9c38f88778556531a487679ce73c18acca4a52146d330b73e7573d04bbaffa07",
-    "technical": "sha256:2bd62793a78d725198110e991984fd03111147d05cfdcad75ac9b356a0c2052a"
-  },
+  "history": [
+    {
+      "definition": "sha256:ece0567d044da4336e930c519fd8e2215c0d5c060785b5a6ec72969166f3fbb3",
+      "checklist": "sha256:15bac3786ac60528b7a3f14e0e31c549c5cc697bdb032939e957fd49305c4e67",
+      "images": {
+        "clinical": "sha256:085bdd8a995893a9c38fb18bba2b37784ea0109effb6386b85e928a80ca082fe",
+        "consulting": "sha256:901e2d5753e1f4c9097ee866d29a144762b065742cb45e78f8aa013b18a658ce",
+        "editorial": "sha256:0b7a8c08bc6d68dcb69dbdf62460115234d583f4854440bf99b68c95323cebbe",
+        "midnight": "sha256:77d13c7516875d15c8e92b242241d81322b29c3e8ee64ecea2dca35830e18612",
+        "neutral": "sha256:9c38f88778556531a487679ce73c18acca4a52146d330b73e7573d04bbaffa07",
+        "technical": "sha256:2bd62793a78d725198110e991984fd03111147d05cfdcad75ac9b356a0c2052a"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        },
+        "technical": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:ece0567d044da4336e930c519fd8e2215c0d5c060785b5a6ec72969166f3fbb3",
+      "checklist": "sha256:15bac3786ac60528b7a3f14e0e31c549c5cc697bdb032939e957fd49305c4e67",
+      "images": {
+        "clinical": "sha256:085bdd8a995893a9c38fb18bba2b37784ea0109effb6386b85e928a80ca082fe",
+        "consulting": "sha256:901e2d5753e1f4c9097ee866d29a144762b065742cb45e78f8aa013b18a658ce",
+        "editorial": "sha256:0b7a8c08bc6d68dcb69dbdf62460115234d583f4854440bf99b68c95323cebbe",
+        "midnight": "sha256:77d13c7516875d15c8e92b242241d81322b29c3e8ee64ecea2dca35830e18612",
+        "neutral": "sha256:9c38f88778556531a487679ce73c18acca4a52146d330b73e7573d04bbaffa07",
+        "technical": "sha256:2bd62793a78d725198110e991984fd03111147d05cfdcad75ac9b356a0c2052a"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack."
+          }
+        },
+        "consulting": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack."
+          }
+        },
+        "neutral": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars."
+          }
+        }
+      }
+    }
+  ],
   "imageDiffs": {
     "clinical": {
       "judgedHash": "sha256:fb1f936f371d46a345044cb388ef064ff8968bca47a81da1fb18a035156d6bbb",

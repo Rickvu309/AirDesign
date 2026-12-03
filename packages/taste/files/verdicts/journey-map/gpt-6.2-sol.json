@@ -41,10 +41,6 @@
         "answer": "yes",
         "evidence": "The headline’s file list also appears in the Get files low-point explanation."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Feeling is drawn with dots and a line, with no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The blue-gray used for lane labels has 6.37:1 contrast on white and the phase labels are darker."
@@ -90,10 +86,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "File list in the headline matches File list is unclear in the Why lane."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The visual uses a line and dots for feeling and has no bar labels."
       },
       "label-contrast": {
         "answer": "yes",
@@ -141,10 +133,6 @@
         "answer": "yes",
         "evidence": "The same file list wording appears in the title and the low-point explanation."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The rust-colored marks are points and line segments, with no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The muted brown label color measures 5.98:1 on the warm background and the stage headings are darker."
@@ -190,10 +178,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The text below the lowest dot repeats the headline’s file list wording."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Feeling is a point-and-line display without bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -241,10 +225,6 @@
         "answer": "yes",
         "evidence": "The title says file list and the Get files explanation uses that same term."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The blue feeling trace is composed of points and segments, with no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The gray label color measures 5.96:1 on white and the phase headings use darker text."
@@ -290,10 +270,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "File list is the same plain phrase in the heading and in the explanation of the low point."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The only chart uses dots and segments for feeling, with no bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -596,6 +572,95 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:6fc94d90902df5a1ad692dc5a70c4296e9594364b9f29e2ca97230b35ffcb5da",
+      "checklist": "sha256:0d97723c7e49f6761b3df4c004b49ceef95a152a56e4fa95c391d6d0affefed5",
+      "images": {
+        "clinical": "sha256:74a825399f1e95f4ba5fb7f7860de5bbc336830bc1dc4c2ddd30dbfa7253d8b3",
+        "consulting": "sha256:369de6d6e6db95f3bd033101a744e9a8a99a51ddfb0c16a00bd5060708126a9a",
+        "editorial": "sha256:c200bafb4615eb4c5b123b502d37e32a3739dda3109da89daa852c7227d42c73",
+        "midnight": "sha256:d52426c7bcbf7c9bce11ada7901405603711da94d99b50d9957426807446c693",
+        "neutral": "sha256:643ecd3be80e364f410d317178dde5e445993e8b1e07abd2c506b7194544844a",
+        "technical": "sha256:3f17068d6392d7e16a13a40b2eb7d2bc9339a6503c56481d7700957e3e265aff"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "Feeling is drawn with dots and a line, with no horizontal bars."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The visual uses a line and dots for feeling and has no bar labels."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The rust-colored marks are points and line segments, with no horizontal bars."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "Feeling is a point-and-line display without bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The blue feeling trace is composed of points and segments, with no horizontal bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The only chart uses dots and segments for feeling, with no bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
   ]
 }

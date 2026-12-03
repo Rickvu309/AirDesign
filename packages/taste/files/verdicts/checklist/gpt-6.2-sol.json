@@ -6,7 +6,15 @@
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:821c97a7e1ba324628e5af287a10380c5482f653b47ce38d7f9e57de7ad718c3",
+    "consulting": "sha256:0cbf8ea87ffd37984a8362613bcdc1df9a92cdd64736079d1aa7b59d7c0aa9d5",
+    "editorial": "sha256:c67a8d8b52cb264e30209d1efac08de2eddb597953caf6053db5e0b8edbf29e3",
+    "midnight": "sha256:ea71522989114acfadf046b403a7ca0581baf4fb3c5be459aa0a08c30f868ddf",
+    "neutral": "sha256:2dccfd515c6f8ab60c9b7bc1dd422f67b721e591afbf39e309ce91b27476c1ac",
+    "technical": "sha256:a7936ad437bb0222ab54ddd405bab6b229fdff3eb3a315a4c74ebb02e4d8f980"
+  },
   "answers": {
     "clinical": {
       "checklist-mark-each": {
@@ -41,10 +49,6 @@
         "answer": "yes",
         "evidence": "The tasks are parallel imperative phrases."
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Timing is grouped and no within-group priority is indicated."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "Checkbox symbols act as list bullets within each group."
@@ -65,18 +69,6 @@
         "answer": "yes",
         "evidence": "Charcoal and slate task text contrast on white."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Not applicable sits directly below Book the regional TV spots."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No separate description repeats the status in other words."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The slate status wording contrasts with white."
@@ -84,6 +76,14 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Both headings are bold charcoal on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The smaller blue-gray status label is directly beneath and left-aligned with 'Book the regional TV spots', inside that item's row."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The blue-gray status under 'Book the regional TV spots' reads 'Not applicable' in full beside the dash-marked checkbox."
       }
     },
     "consulting": {
@@ -103,10 +103,6 @@
         "answer": "yes",
         "evidence": "Each row begins with an action, from Sign to Book."
       },
-      "checklist-few-states": {
-        "answer": "yes",
-        "evidence": "Checked, unchecked and explicitly inapplicable are shown by distinct shapes."
-      },
       "checklist-remaining-stand-out": {
         "answer": "yes",
         "evidence": "Dark open tasks such as Train the store managers stand out against gray completed tasks."
@@ -118,10 +114,6 @@
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "All seven rows use verb-first action phrases."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "No sequence within either timing group is specified."
       },
       "list-item-unordered": {
         "answer": "yes",
@@ -147,21 +139,21 @@
         "answer": "yes",
         "evidence": "The status wording is attached under the TV task."
       },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "The status is given once beside its task."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no bars."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Not applicable is dark gray on white."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Both headings are bold ink-dark sans serif on white."
+      },
+      "checklist-few-states": {
+        "answer": "yes",
+        "evidence": "Signing agencies has a check, training managers has an empty square, and booking TV spots has a dash and the words 'Not applicable'. No additional progress stage appears."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Under the 'During opening week' heading, the regional TV booking row names its state with the words 'Not applicable' immediately under the task text."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Pending tasks and headings are dark navy on white, while the completed task names and the smaller 'Not applicable' text use dark gray on white."
       }
     },
     "editorial": {
@@ -225,14 +217,6 @@
         "answer": "yes",
         "evidence": "The status label is immediately beneath its TV booking task."
       },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "The TV status wording has no separate text counterpart."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars appear."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The brown-gray Not applicable label contrasts with cream."
@@ -240,6 +224,10 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Bold black-brown headers stand out on cream."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "On the cream slide, the muted brown 'Not applicable' line spells out the meaning of the dash beside the regional TV task."
       }
     },
     "midnight": {
@@ -266,10 +254,6 @@
       "checklist-remaining-stand-out": {
         "answer": "yes",
         "evidence": "To-do text is white, while finished text is subdued light slate."
-      },
-      "checklist-not-applicable": {
-        "answer": "yes",
-        "evidence": "Not applicable is spelled out below Book the regional TV spots."
       },
       "list-item-parallel": {
         "answer": "yes",
@@ -303,14 +287,6 @@
         "answer": "yes",
         "evidence": "The inapplicable label sits below its associated last item."
       },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "The status appears in words only once."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars are present."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The status text is light slate on navy."
@@ -318,6 +294,14 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Both headings are high-contrast white on navy."
+      },
+      "checklist-not-applicable": {
+        "answer": "yes",
+        "evidence": "The TV spots row has a square containing a horizontal dash and a 'Not applicable' caption. The neighboring stock-check row uses an empty square."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The dark slide writes out 'Not applicable' in light blue-gray beneath the same-colored regional TV task."
       }
     },
     "neutral": {
@@ -377,18 +361,6 @@
         "answer": "yes",
         "evidence": "Dark primary and gray secondary text both contrast with white."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Not applicable lines up beneath the TV booking words."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No alternate written status describes that row."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark gray status text sits on white."
@@ -396,6 +368,14 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "The headers are bold nearly black on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Check stock every morning' is horizontally aligned with its own empty square, and the status caption beneath the next row aligns with the regional TV booking text."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The gray text under the regional TV booking row spells out 'Not applicable' as the status of that checklist item."
       }
     },
     "technical": {
@@ -431,10 +411,6 @@
         "answer": "yes",
         "evidence": "All tasks read as parallel commands."
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "No sequence is indicated among tasks within a section."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "The groups use square checkbox list markers."
@@ -459,14 +435,6 @@
         "answer": "yes",
         "evidence": "The inapplicable words attach to the TV spots task."
       },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "The inapplicable wording has no second written counterpart."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The inapplicable label uses dark slate on light gray."
@@ -474,59 +442,11 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "The navy headings contrast strongly on pale gray."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The navy-slate caption below 'Book the regional TV spots' calls the state 'Not applicable', with the task shown beside a dashed box."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:821c97a7e1ba324628e5af287a10380c5482f653b47ce38d7f9e57de7ad718c3",
-    "consulting": "sha256:0cbf8ea87ffd37984a8362613bcdc1df9a92cdd64736079d1aa7b59d7c0aa9d5",
-    "editorial": "sha256:c67a8d8b52cb264e30209d1efac08de2eddb597953caf6053db5e0b8edbf29e3",
-    "midnight": "sha256:ea71522989114acfadf046b403a7ca0581baf4fb3c5be459aa0a08c30f868ddf",
-    "neutral": "sha256:2dccfd515c6f8ab60c9b7bc1dd422f67b721e591afbf39e309ce91b27476c1ac",
-    "technical": "sha256:a7936ad437bb0222ab54ddd405bab6b229fdff3eb3a315a4c74ebb02e4d8f980"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:821c97a7e1ba324628e5af287a10380c5482f653b47ce38d7f9e57de7ad718c3",
-      "freshHash": "sha256:821c97a7e1ba324628e5af287a10380c5482f653b47ce38d7f9e57de7ad718c3",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:0cbf8ea87ffd37984a8362613bcdc1df9a92cdd64736079d1aa7b59d7c0aa9d5",
-      "freshHash": "sha256:0cbf8ea87ffd37984a8362613bcdc1df9a92cdd64736079d1aa7b59d7c0aa9d5",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:c67a8d8b52cb264e30209d1efac08de2eddb597953caf6053db5e0b8edbf29e3",
-      "freshHash": "sha256:c67a8d8b52cb264e30209d1efac08de2eddb597953caf6053db5e0b8edbf29e3",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:ea71522989114acfadf046b403a7ca0581baf4fb3c5be459aa0a08c30f868ddf",
-      "freshHash": "sha256:ea71522989114acfadf046b403a7ca0581baf4fb3c5be459aa0a08c30f868ddf",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:2dccfd515c6f8ab60c9b7bc1dd422f67b721e591afbf39e309ce91b27476c1ac",
-      "freshHash": "sha256:2dccfd515c6f8ab60c9b7bc1dd422f67b721e591afbf39e309ce91b27476c1ac",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:a7936ad437bb0222ab54ddd405bab6b229fdff3eb3a315a4c74ebb02e4d8f980",
-      "freshHash": "sha256:a7936ad437bb0222ab54ddd405bab6b229fdff3eb3a315a4c74ebb02e4d8f980",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -836,6 +756,278 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:1e485d256e0d094121c54ec218b3e3610a03ba1804b068ac9d068f958e13a582",
+      "checklist": "sha256:0554eb339ef08d8f0185423e96bb3074377305e357116aa9b416994f0db5fb86",
+      "images": {
+        "clinical": "sha256:821c97a7e1ba324628e5af287a10380c5482f653b47ce38d7f9e57de7ad718c3",
+        "consulting": "sha256:0cbf8ea87ffd37984a8362613bcdc1df9a92cdd64736079d1aa7b59d7c0aa9d5",
+        "editorial": "sha256:c67a8d8b52cb264e30209d1efac08de2eddb597953caf6053db5e0b8edbf29e3",
+        "midnight": "sha256:ea71522989114acfadf046b403a7ca0581baf4fb3c5be459aa0a08c30f868ddf",
+        "neutral": "sha256:2dccfd515c6f8ab60c9b7bc1dd422f67b721e591afbf39e309ce91b27476c1ac",
+        "technical": "sha256:a7936ad437bb0222ab54ddd405bab6b229fdff3eb3a315a4c74ebb02e4d8f980"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Not applicable sits directly below Book the regional TV spots."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No separate description repeats the status in other words."
+          }
+        },
+        "consulting": {
+          "checklist-few-states": {
+            "answer": "yes",
+            "evidence": "Checked, unchecked and explicitly inapplicable are shown by distinct shapes."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "The status is given once beside its task."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Not applicable is dark gray on white."
+          }
+        },
+        "editorial": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "The TV status wording has no separate text counterpart."
+          }
+        },
+        "midnight": {
+          "checklist-not-applicable": {
+            "answer": "yes",
+            "evidence": "Not applicable is spelled out below Book the regional TV spots."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "The status appears in words only once."
+          }
+        },
+        "neutral": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Not applicable lines up beneath the TV booking words."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No alternate written status describes that row."
+          }
+        },
+        "technical": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "The inapplicable wording has no second written counterpart."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:1e485d256e0d094121c54ec218b3e3610a03ba1804b068ac9d068f958e13a582",
+      "checklist": "sha256:0554eb339ef08d8f0185423e96bb3074377305e357116aa9b416994f0db5fb86",
+      "images": {
+        "clinical": "sha256:821c97a7e1ba324628e5af287a10380c5482f653b47ce38d7f9e57de7ad718c3",
+        "consulting": "sha256:0cbf8ea87ffd37984a8362613bcdc1df9a92cdd64736079d1aa7b59d7c0aa9d5",
+        "editorial": "sha256:c67a8d8b52cb264e30209d1efac08de2eddb597953caf6053db5e0b8edbf29e3",
+        "midnight": "sha256:ea71522989114acfadf046b403a7ca0581baf4fb3c5be459aa0a08c30f868ddf",
+        "neutral": "sha256:2dccfd515c6f8ab60c9b7bc1dd422f67b721e591afbf39e309ce91b27476c1ac",
+        "technical": "sha256:a7936ad437bb0222ab54ddd405bab6b229fdff3eb3a315a4c74ebb02e4d8f980"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "technical": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No sequence is indicated among tasks within a section."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars."
+          }
+        },
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars appear."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars are present."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "technical",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:1e485d256e0d094121c54ec218b3e3610a03ba1804b068ac9d068f958e13a582",
+      "checklist": "sha256:0554eb339ef08d8f0185423e96bb3074377305e357116aa9b416994f0db5fb86",
+      "images": {
+        "clinical": "sha256:821c97a7e1ba324628e5af287a10380c5482f653b47ce38d7f9e57de7ad718c3",
+        "consulting": "sha256:0cbf8ea87ffd37984a8362613bcdc1df9a92cdd64736079d1aa7b59d7c0aa9d5",
+        "editorial": "sha256:c67a8d8b52cb264e30209d1efac08de2eddb597953caf6053db5e0b8edbf29e3",
+        "midnight": "sha256:ea71522989114acfadf046b403a7ca0581baf4fb3c5be459aa0a08c30f868ddf",
+        "neutral": "sha256:2dccfd515c6f8ab60c9b7bc1dd422f67b721e591afbf39e309ce91b27476c1ac",
+        "technical": "sha256:a7936ad437bb0222ab54ddd405bab6b229fdff3eb3a315a4c74ebb02e4d8f980"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:1e485d256e0d094121c54ec218b3e3610a03ba1804b068ac9d068f958e13a582",
+      "checklist": "sha256:0554eb339ef08d8f0185423e96bb3074377305e357116aa9b416994f0db5fb86",
+      "images": {
+        "clinical": "sha256:821c97a7e1ba324628e5af287a10380c5482f653b47ce38d7f9e57de7ad718c3",
+        "consulting": "sha256:0cbf8ea87ffd37984a8362613bcdc1df9a92cdd64736079d1aa7b59d7c0aa9d5",
+        "editorial": "sha256:c67a8d8b52cb264e30209d1efac08de2eddb597953caf6053db5e0b8edbf29e3",
+        "midnight": "sha256:ea71522989114acfadf046b403a7ca0581baf4fb3c5be459aa0a08c30f868ddf",
+        "neutral": "sha256:2dccfd515c6f8ab60c9b7bc1dd422f67b721e591afbf39e309ce91b27476c1ac",
+        "technical": "sha256:a7936ad437bb0222ab54ddd405bab6b229fdff3eb3a315a4c74ebb02e4d8f980"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Timing is grouped and no within-group priority is indicated."
+          }
+        },
+        "consulting": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No sequence within either timing group is specified."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:821c97a7e1ba324628e5af287a10380c5482f653b47ce38d7f9e57de7ad718c3",
+      "freshHash": "sha256:821c97a7e1ba324628e5af287a10380c5482f653b47ce38d7f9e57de7ad718c3",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:0cbf8ea87ffd37984a8362613bcdc1df9a92cdd64736079d1aa7b59d7c0aa9d5",
+      "freshHash": "sha256:0cbf8ea87ffd37984a8362613bcdc1df9a92cdd64736079d1aa7b59d7c0aa9d5",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:c67a8d8b52cb264e30209d1efac08de2eddb597953caf6053db5e0b8edbf29e3",
+      "freshHash": "sha256:c67a8d8b52cb264e30209d1efac08de2eddb597953caf6053db5e0b8edbf29e3",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:ea71522989114acfadf046b403a7ca0581baf4fb3c5be459aa0a08c30f868ddf",
+      "freshHash": "sha256:ea71522989114acfadf046b403a7ca0581baf4fb3c5be459aa0a08c30f868ddf",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:2dccfd515c6f8ab60c9b7bc1dd422f67b721e591afbf39e309ce91b27476c1ac",
+      "freshHash": "sha256:2dccfd515c6f8ab60c9b7bc1dd422f67b721e591afbf39e309ce91b27476c1ac",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:a7936ad437bb0222ab54ddd405bab6b229fdff3eb3a315a4c74ebb02e4d8f980",
+      "freshHash": "sha256:a7936ad437bb0222ab54ddd405bab6b229fdff3eb3a315a4c74ebb02e4d8f980",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }
