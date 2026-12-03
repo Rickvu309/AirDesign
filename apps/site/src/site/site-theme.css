@@ -386,8 +386,12 @@
     font-weight: 600;
   }
 
-  [data-six-digit-code]:not(:has(> [aria-invalid="true"])) {
+  [data-six-digit-code] {
     --focus-ring-width: 0px;
+  }
+
+  [data-six-digit-code]:has(> [aria-invalid="true"]) .code-box {
+    box-shadow: inset 0 0 0 1.5px var(--danger-text);
   }
 
   [data-six-digit-code]:not(:has(> [aria-invalid="true"])) .code-box[data-active] {
@@ -500,6 +504,10 @@
 
 [data-sign-in-form] button:disabled {
   cursor: wait;
+}
+
+[data-six-digit-code][data-focus-ring]:has(> [aria-invalid="true"]) {
+  outline: none;
 }
 
 @keyframes hero-chart-draw {

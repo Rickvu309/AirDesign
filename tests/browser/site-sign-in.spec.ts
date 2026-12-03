@@ -43,7 +43,7 @@ function readCodeRings(page: Page) {
   })
 }
 
-test("the 6-digit code marks the active box with a dark edge on focus and rings the code in the error colour", async ({
+test("the 6-digit code marks the active box with a dark edge on focus and edges every box in the error colour", async ({
   page,
 }) => {
   await page.addInitScript(() => sessionStorage.setItem("airdesign.pending-sign-in-email", "ada@example.com"))
@@ -71,9 +71,10 @@ test("the 6-digit code marks the active box with a dark edge on focus and rings 
       await expect(page.locator("[data-code-error] [data-failure]")).toBeVisible()
 
       const invalid = await readCodeRings(page)
-      expect(invalid.outlineStyle, `${reducedMotion} ${size.width}px invalid outline`).toBe("solid")
-      expect(invalid.outlineWidth, `${reducedMotion} ${size.width}px invalid width`).toBe("2px")
-      expect(invalid.outlineColor, `${reducedMotion} ${size.width}px invalid colour`).toBe("rgb(185, 47, 47)")
+      expect(invalid.outlineStyle, `${reducedMotion} ${size.width}px no ring around the code on error`).toBe("none")
+      expect(invalid.restingShadow, `${reducedMotion} ${size.width}px every box edged in the error colour`).toBe(
+        "rgb(185, 47, 47) 0px 0px 0px 1.5px inset",
+      )
       expect(invalid.activeShadow, `${reducedMotion} ${size.width}px no second ring on error`).toBe(
         invalid.restingShadow,
       )
