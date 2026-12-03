@@ -1,6 +1,7 @@
 import { expect } from "@playwright/test"
 import { packageBuild } from "../../../../scripts/package-build.mjs"
 import { accountCopy, settingsCopy, shortcutCopy } from "../bin/product-copy.mjs"
+import { openAccount } from "../look/open-account.mjs"
 import { openFeedbackMenu } from "../look/open-feedback.mjs"
 
 const { feedbackCopy: copy } = await import("../../../../apps/web/src/copy/feedback-copy.ts")
@@ -95,13 +96,16 @@ async function verifyFeedback(kit, surface, cookie, colors) {
 }
 
 export default async function drive(kit) {
-  const home = await kit.signIn()
-  await openFeedbackMenu(kit, "home")
-  await kit.page.getByRole("menuitem", { name: settingsCopy.deleteAccount, exact: true }).click()
+  await openAccount(kit)
+  await kit.page
+    .locator("[data-settings-content]")
+    .getByRole("button", { name: settingsCopy.deleteAccount, exact: true })
+    .click()
   const reference = kit.page.getByRole("dialog", { name: accountCopy.deleteTitle })
   await expect(reference).toBeVisible()
   const colors = await surfaceColors(reference)
   await kit.capture("delete-account-reference")
+  const home = await kit.signIn()
   await verifyFeedback(kit, "home", home.cookie, colors)
   const editor = await kit.signIn()
   await verifyFeedback(kit, "editor", editor.cookie, colors)
