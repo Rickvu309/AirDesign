@@ -1,8 +1,9 @@
 import { expect, it } from "vitest"
-import { isRefusal, nodeId, onDeck } from "./index.js"
+import { isRefusal, land, measureWith, nodeId, onDeck, propOf, undo } from "./index.js"
 import { invert } from "./invert.js"
-import { create, ids, sampleDeck, textOf, tryLand } from "./sample-deck.js"
+import { create, ids, once, person, sampleDeck, textOf, tryLand } from "./sample-deck.js"
 import { step } from "./testing/invert-edit.js"
+import { starts } from "./testing/start-rules.js"
 import { valuesOf } from "./testing/values-of.js"
 
 it("discards an inserted block with one write and redoes it with every child intact", () => {
@@ -42,4 +43,42 @@ it("discards an inserted block with one write and redoes it with every child int
   expect(onDeck(restored.nodes, title)).toBe(false)
   const shown = step(restored, invert(removed.before, restored, removed.edit)).after
   expect(valuesOf(shown)).toEqual(valuesOf(inserted.after))
+})
+
+it("keeps a peer's edited and renamed child when undoing the detached block insert", () => {
+  const frame = nodeId("t:41")
+  const title = nodeId("t:42")
+  const sibling = nodeId("t:43")
+  const inserted = step(sampleDeck(), [
+    ...create(frame, "frame", ids.slide),
+    { node: frame, prop: "origin", value: { block: "card", props: {} } },
+    ...create(title, "shape", frame),
+    { node: title, prop: "text", value: textOf("Before") },
+    ...create(sibling, "shape", frame),
+  ])
+  const measure = measureWith({})
+  const changed = land(
+    inserted.after,
+    [
+      { node: title, prop: "text", value: textOf("Peer edit") },
+      { node: title, prop: "name", value: "Structural rename" },
+    ],
+    { author: { kind: "person", id: "peer" }, once: once(), measure, starts },
+  )
+  if (isRefusal(changed)) throw new Error(JSON.stringify(changed))
+  expect(propOf(changed.after.nodes.get(frame), "origin")).toBeUndefined()
+  const undone = undo(
+    changed.after,
+    { step: inserted.edit, before: inserted.before },
+    {
+      author: person,
+      once: once(),
+      measure,
+      owned: new Set(),
+    },
+  )
+  if (isRefusal(undone)) throw new Error(JSON.stringify(undone))
+  expect(onDeck(undone.after.nodes, title)).toBe(true)
+  expect(undone.after.nodes.get(title)).toMatchObject({ name: "Structural rename", text: { chars: "Peer edit" } })
+  expect(undone.edit.writes).toEqual([{ node: sibling, prop: "parent", value: null, base: inserted.edit.rev }])
 })

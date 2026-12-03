@@ -1,7 +1,7 @@
 import type { Doom, Landed, Node, Write } from "./doom.js"
 import { readLanded } from "./fold-json.js"
 import { type NodeId, type Rev, readNodeId, readRev } from "./ids.js"
-import { changedBlockLayers, keepInsertedRoots } from "./inserted-roots.js"
+import { changedBlockLayers, keepInsertedRoots, linkedInserts } from "./inserted-roots.js"
 import type { PropName, WriteKey } from "./props.js"
 import { readWriteKey } from "./read-write.js"
 import { lineEndsBack } from "./line-ends-back.js"
@@ -67,8 +67,8 @@ function keptOf(now: Doom, edits: readonly Landed[], mine: ReadonlySet<Rev>): Re
   const touchedSince = (node: NodeId) =>
     [...(now.revs.get(node)?.values() ?? [])].some((at) => at > since && !mine.has(at))
   const subtree = (node: NodeId): NodeId[] => [node, ...(now.children.get(node) ?? []).flatMap(subtree)]
-  const inserted = edits.flatMap(({ writes }) => writes.flatMap(({ node, prop }) => (prop === "type" ? [node] : [])))
-  const { members, kept } = changedBlockLayers(now, inserted, touchedSince)
+  const roots = new Set(edits.flatMap(({ writes }) => [...linkedInserts(writes)]))
+  const { members, kept } = changedBlockLayers(now, roots, since, mine)
   for (const edit of edits)
     for (const write of edit.writes) {
       if (write.prop !== "type" || members.has(write.node) || kept.has(write.node) || deleted(now, write.node)) continue
