@@ -1,0 +1,81 @@
+{
+  "block": "column",
+  "variant": "single",
+  "definition": "sha256:8d6557d87deb9ce54b9f6c8710809d7f42e19332f0565e111916e0d109e654d8",
+  "checklist": "sha256:289cf263a2a7c93f02e44178a61dddbaa7a67bd6ce096f07fcf248bb0f213949",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "editorial": "sha256:18f20f7b67ee50480f76f3f0e017f36c78954b79cb948eeb031a34ec846f6f31",
+    "clinical": "sha256:8cb59846fe7c23e7fddc52f5041ea19d22c7bd63f1c046fb0ecbccd680d8a3dd",
+    "consulting": "sha256:a6f4f3e1780f47f2ec78b9249133caa35be47e8bb3af5db786f3308d6eb5938f",
+    "midnight": "sha256:77649b9f16b2caf8034034ec731edb5b837b51c5c87797d740d28ecfecc36e48",
+    "neutral": "sha256:d33f3b239a0b38d26d9f12013ce44c6d30abc425e1da57bf53b0598b196286d0",
+    "technical": "sha256:703329e6388ce6138a3c4e558d002ef9343217047f323446ed962b620d1e2357"
+  },
+  "answers": {
+    "clinical": {
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Every upright column rises from the horizontal Jan–Aug axis and places its outside count directly overhead—417 for Jan, dipping to 391 in Feb, climbing through 419, 461, 472, and 535 to bold 622 in Jul and 606 in Aug."
+      }
+    },
+    "consulting": {
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Outside numerals float directly over the upper ends of all eight positive vertical bars across January through August 1960, from 417 on the leftmost Jan bar up to bold 622 above Jul and 606 above Aug."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: the visual shows eight single-series vertical passenger columns (Jan–Aug 1960, July accented) with no delta bars, pins, or plan-versus-actual indicators."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: all eight monthly AirPassengers figures are positive thousands standing above the baseline, spanning 391 in February to 622 in July."
+      }
+    },
+    "editorial": {
+      "column-context": {
+        "answer": "n/a",
+        "evidence": "No target or average matters to the message: the slide asserts only that international airline traffic peaked in July 1960, drawing focus to July's rust 622 column against the other seven monthly bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "All eight positive monthly passenger totals sit centered above the top edges of their vertical columns, with bold 622 crowning July's peak column and 417 through 606 resting neatly atop the surrounding months."
+      }
+    },
+    "midnight": {
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "On the dark navy slide, white exterior numbers are positioned centered above the top rim of each upward-standing column, highlighting July at bold 622 while placing 417, 391, 419, 461, 472, 535, and 606 above the muted monthly bars."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: the dark-theme chart depicts only raw monthly passenger volumes across eight vertical columns from January to August 1960, without any comparison series or variance stems."
+      }
+    },
+    "neutral": {
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Eight vertical monthly bars extend upward from a flat baseline with their positive passenger labels (417, 391, 419, 461, 472, 535, bold 622, 606) placed squarely outside the upper edge of every column."
+      }
+    },
+    "technical": {
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Each upright bar in the Jan–Aug 1960 airline series places its positive numeric callout directly above the top edge—391 atop the shortest Feb column, 417 through 535 above the cool-gray columns, bold 622 atop the navy Jul peak, and 606 over Aug."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: seven cool silver-gray columns and one deep navy July column display standalone monthly passenger counts from 391 (Feb) to 622 (Jul) across Jan–Aug 1960 on a pale ice-gray slide."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: every labeled column in the 1960 airline traffic chart represents a positive count in thousands ranging from 391 (Feb) through 622 (Jul) and 606 (Aug)."
+      }
+    }
+  }
+}

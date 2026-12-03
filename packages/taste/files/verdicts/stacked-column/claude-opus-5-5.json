@@ -20,11 +20,11 @@
     "clinical": {
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "No line chart: five stacked columns 1956-1960 with blue Jul-Sep bases and three grey quarter segments, each labelled, totals 3.94 to 5.71 above."
+        "evidence": "No line chart: five stacked columns for 1956 to 1960 with a blue Jul-Sep base segment and grey quarters above."
       },
       "value-label-negative-format": {
         "answer": "n/a",
-        "evidence": "No negative values: all labels are positive passenger millions, from 0.878 (1956 Jan-Mar) up to the 5.71 total for 1960."
+        "evidence": "No negative values: all segment labels are positive, from 0.878 up to 1.74, and the totals run 3.94 to 5.71."
       }
     },
     "consulting": {
@@ -38,11 +38,11 @@
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "No line series: the exhibit is a stacked column chart with bright-blue Jul-Sep segments (1.17 to 1.74) under grey Jan-Mar, Apr-Jun and Oct-Dec segments."
+        "evidence": "No line chart: stacked columns with a bright blue Jul-Sep segment at the bottom of each year and quarter names at the right."
       },
       "value-label-negative-format": {
         "answer": "n/a",
-        "evidence": "No negative values: smallest label is 0.878 and largest 5.71; nothing carries a minus sign or parentheses because every quarter count is above zero."
+        "evidence": "No negative values: every label is a positive decimal, for example 0.972 and 1.13 in the 1957 column under its 4.42 total."
       }
     },
     "editorial": {
@@ -52,7 +52,7 @@
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "No line chart: rust Jul-Sep column bases with warm-grey upper segments for 1956-1960, labelled direct legend Oct-Dec/Apr-Jun/Jan-Mar/Jul-Sep at right."
+        "evidence": "No line chart: cream slide with rust Jul-Sep segments under warm grey quarters in five stacked columns."
       }
     },
     "midnight": {
@@ -66,7 +66,7 @@
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "No line chart: on the dark slide, five stacked columns with light-blue Jul-Sep bases and slate-grey upper quarters, totals 3.94-5.71 printed in white above."
+        "evidence": "No line chart: on a dark background, five stacked columns with light blue Jul-Sep bases and slate segments topped by totals like 5.14."
       }
     },
     "neutral": {
@@ -76,11 +76,11 @@
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "No line chart: stacked columns per year 1956-1960, medium-blue Jul-Sep segments (1.17, 1.34, 1.4, 1.57, 1.74) under light-grey quarter segments."
+        "evidence": "No line chart: white slide with royal-blue Jul-Sep bottoms and grey upper segments, the 1960 column reaching 5.71."
       },
       "value-label-negative-format": {
         "answer": "n/a",
-        "evidence": "No negative values: all segment labels are positive decimals such as 0.883, 1.13, 1.02, and column totals rise from 3.94 to 5.71."
+        "evidence": "No negative values: the 1958 column reads 1.4, 1.02, 1.15 and 1.01, all positive, with none below the axis."
       }
     },
     "technical": {
@@ -90,8 +90,73 @@
       },
       "stack-negative": {
         "answer": "n/a",
-        "evidence": "No negative segments: every quarter segment is positive (0.878 to 1.74) and stacks upward from the baseline to totals 3.94, 4.42, 4.57, 5.14, 5.71."
+        "evidence": "No negative segments: every stack sits on the baseline with positive segments such as 1.17, 0.878, 1.01 and 0.883 summing to 3.94."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:5d5770130e1e6444e5f6d82d1c5b81470264e8d2753600b0cdad2810a347ae26",
+      "checklist": "sha256:458bfab0d5c6cd6e295697027a8500ae29e7b58d53a86d514acbfdbfb1a1da82",
+      "images": {
+        "consulting": "sha256:4052a91ca877ea9099409765a458a9198882c149c891fb2773b1d19993834f28",
+        "editorial": "sha256:8d13ae1fc5b55364cd0565df0764860a879c88ae754df8b5f3329095f651945a",
+        "midnight": "sha256:f74244ccf0a0f4a1dc5440740329d5f29ece8e90891f34fa5abad1b4851d0a94",
+        "neutral": "sha256:572570dbd3c494a9b505e4bd5ce7c34fc313f032b150770ff00672c16674586b",
+        "technical": "sha256:c7bdd5fcfb7e75bda05d927e319b14186b2539838da57b1b234e0641a34c6f3a",
+        "clinical": "sha256:56275248e20609a0affa3712e62238111348b655c2f76a18620d9a0cec358203"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: five stacked columns 1956-1960 with blue Jul-Sep bases and three grey quarter segments, each labelled, totals 3.94 to 5.71 above."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: all labels are positive passenger millions, from 0.878 (1956 Jan-Mar) up to the 5.71 total for 1960."
+          }
+        },
+        "consulting": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line series: the exhibit is a stacked column chart with bright-blue Jul-Sep segments (1.17 to 1.74) under grey Jan-Mar, Apr-Jun and Oct-Dec segments."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: smallest label is 0.878 and largest 5.71; nothing carries a minus sign or parentheses because every quarter count is above zero."
+          }
+        },
+        "editorial": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: rust Jul-Sep column bases with warm-grey upper segments for 1956-1960, labelled direct legend Oct-Dec/Apr-Jun/Jan-Mar/Jul-Sep at right."
+          }
+        },
+        "midnight": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: on the dark slide, five stacked columns with light-blue Jul-Sep bases and slate-grey upper quarters, totals 3.94-5.71 printed in white above."
+          }
+        },
+        "neutral": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: stacked columns per year 1956-1960, medium-blue Jul-Sep segments (1.17, 1.34, 1.4, 1.57, 1.74) under light-grey quarter segments."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: all segment labels are positive decimals such as 0.883, 1.13, 1.02, and column totals rise from 3.94 to 5.71."
+          }
+        },
+        "technical": {
+          "stack-negative": {
+            "answer": "n/a",
+            "evidence": "No negative segments: every quarter segment is positive (0.878 to 1.74) and stacks upward from the baseline to totals 3.94, 4.42, 4.57, 5.14, 5.71."
+          }
+        }
+      }
+    }
+  ]
 }

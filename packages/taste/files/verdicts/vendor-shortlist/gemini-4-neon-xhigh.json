@@ -8,13 +8,27 @@
   },
   "date": "2026-12-03",
   "images": {
-    "midnight": "sha256:3bf639db7720be5e75bdde9666be368603bc5fa07878d48b50273a90da69f778"
+    "midnight": "sha256:3bf639db7720be5e75bdde9666be368603bc5fa07878d48b50273a90da69f778",
+    "clinical": "sha256:e6b7c124dcefa5b8f8443ac516ab9f450e9eb3b12f195400c6bb2c75f798f6fa",
+    "technical": "sha256:0ad3f044580bb2cda01a608db244f855d9ba286d23cb178266df3f5e11c8d3a4"
   },
   "answers": {
+    "clinical": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: inside the two side-by-side cool-gray cards (Fenwick Payroll at 4 / 4 'Preferred for pilot' and Marsh Payroll at 2 / 4 'Reserve finalist'), the four two-bullet Strengths and Concerns sections list unordered audit attributes—payslip match counts, recovery minutes, recovery regions, manual backup verification, and overtime discrepancies—rather than sequential steps or ranked items."
+      }
+    },
     "midnight": {
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "In both dark-navy payroll finalist cards (Fenwick 4/4 and Marsh 2/4), all eight Strengths and Concerns bullet items ('500 matches in 500 payslips', 'Recovery in 18 minutes', 'One recovery region', 'Manual backup verification', '498 matches in 500 payslips', 'Two recovery regions', 'Two overtime discrepancies', 'Recovery in 51 minutes') avoid trailing semicolons, commas, and conjunctions."
+      }
+    },
+    "technical": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: each ice-gray technical vendor card pairs a deep-cobalt Harvey-ball score (4 / 4 for Fenwick Payroll, 2 / 4 for Marsh Payroll) with teal Strengths and ochre Concerns subsections whose two plain bullets capture parallel, non-sequential findings rather than a numbered sequence or ranked list."
       }
     }
   }

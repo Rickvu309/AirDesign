@@ -141,10 +141,6 @@
         "answer": "yes",
         "evidence": "Three full declarative sentences."
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Not sequential."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "Bullets."
@@ -676,6 +672,35 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:539882557f7fbf908e6910ffe3f6a6633e7d7d767009437814ce2e7e759ee443",
+      "checklist": "sha256:9030aeaab631dbff92b6f9aa230261782dc808283614cd2b24791a3961ff54d0",
+      "images": {
+        "clinical": "sha256:d28153f7396437be233da3edd8d0d3dd0b8aa714b1110848179df942b5f5c0f6",
+        "consulting": "sha256:338d377066de46a58e7825c11893ddcb858f975cf9f0813325ffb7b3c536756c",
+        "editorial": "sha256:34f87263542b6b6896f05c9b5dea0a363ef51e5512bc31479c39882e76cafdfe",
+        "midnight": "sha256:4ca27e0f624828f7e3bcce47830ba273545e6d4dfc4284fd6b74e9d7faf28809",
+        "neutral": "sha256:100aaad2453b2176607f65361413360229bbeffd75cca228a63038387237acf3",
+        "technical": "sha256:2ace39753132fe34f095f00d7a3141c5ae3e22d115ffb194c59861abcd2a4a61"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Not sequential."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
     }
   ],
   "imageDiffs": {

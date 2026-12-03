@@ -8,13 +8,76 @@
   },
   "date": "2026-12-03",
   "images": {
-    "midnight": "sha256:38ad0e5982e826206018957e918452129063edc2acf674c4917b6ef3e3e5f6b6"
+    "midnight": "sha256:38ad0e5982e826206018957e918452129063edc2acf674c4917b6ef3e3e5f6b6",
+    "consulting": "sha256:78b98c516a16c382e721982e3334d586433da28c46bdb6e91a65c45f7eaba40e",
+    "technical": "sha256:576bb12e9462bff90735960df129f7227bbafdd8afa4c9fe6e3b7dfe80f70c7f",
+    "clinical": "sha256:a9166a0fd3fe46bacf0202233188bb870402d4d70535abaa365f3644b7b72b87",
+    "editorial": "sha256:c4d3ecee5a8587c4a8d802b75235961285944808e2096378f33cb4831e459df3",
+    "neutral": "sha256:8e5b1c8105b26133d4d7938c6827c42600b3dcd574a312471b4cbb29dfa24ef5"
   },
   "answers": {
+    "clinical": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ranked or step-ordered lists: the six sharp-cornered white cards each hold two unsequenced single-line bullets, such as 'New homes must use low-carbon heat' and 'Most installs need no planning permission' in Legal."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons mark the list items: plain bullet characters precede every single-line driver across the 2×3 layout, including 'New units heat water to 70°C' and 'Most homes keep their radiators' inside Technological."
+      }
+    },
+    "consulting": {
+      "framework-cross-cutting-apart": {
+        "answer": "n/a",
+        "evidence": "No element spans the others as an enabler or foundation: the slide lays out six peer PESTLE dimensions—Political, Economic, Social, Technological, Legal, and Environmental—as an equal 2×3 grid of grey-headed cards under 'PESTLE: what drives UK heat pump demand to 2028'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered lists appear: every PESTLE card pairs two independent bulleted demand drivers, such as 'A £7,500 grant covers each install until 2028' and 'Sales of new gas boilers end in 2035' under Political, or 'New units heat water to 70°C' and 'Most homes keep their radiators' under Technological."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: all twelve entries across the six bordered cards—including the Economic bullets on £10k-£14k install costs and 2026 running-cost parity with gas—use plain round bullet dots."
+      }
+    },
+    "editorial": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered lists appear: the six sand-headed PESTLE panels under the rust-brown title group unordered two-point summaries with bullets, like 'Installs cost £10k-£14k before the grant' paired with 'Running costs match gas at 2026 prices' under Economic."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: the cream-bodied panels display uniform dark circular bullets with zero icons, seen next to 'Owners worry about noise and space' and 'Installers are booked eight weeks ahead' in Social."
+      }
+    },
     "midnight": {
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "Inside the six rounded dark-slate PESTLE cards beneath the periwinkle title on a dark-navy slide, all 12 white-text bullet items (including the two-line wrapped Political bullet ending in '2028') avoid trailing semicolons, commas, and conjunctions."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered items appear: the six rounded dark-outlined PESTLE cards present unordered pairs of white-bulleted facts, including the two-line wrapped £7,500 grant item above the 2035 gas boiler deadline in Political and the two carbon figures in Environmental."
+      }
+    },
+    "neutral": {
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons appear on list items: each noticeably rounded card uses ordinary round black bullet dots across its two single-line items, such as 'Grid carbon falls each year' and 'One install saves 2 tonnes of CO2 a year' under Environmental."
+      }
+    },
+    "technical": {
+      "framework-cross-cutting-apart": {
+        "answer": "n/a",
+        "evidence": "No element spanning the others appears: Political, Economic, and Social sit on the top row above Technological, Legal, and Environmental as six equal-width slightly rounded peer cards with cool blue-grey header strips."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered lists exist: each slightly rounded panel pairs two parallel facts with bullet dots instead of numbers, like 'Owners worry about noise and space' and 'Installers are booked eight weeks ahead' under Social, and the two emissions notes under Environmental."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No list icons are used: every point—including the two-line wrapped Political grant bullet and the two Legal rules on low-carbon heat and planning permission—starts with a plain small dark dot."
       }
     }
   }

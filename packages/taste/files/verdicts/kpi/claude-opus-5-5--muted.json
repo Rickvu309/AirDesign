@@ -12,7 +12,8 @@
     "clinical": "sha256:673722f499ad83b6fc544cc45cf9b541a3c2cfcd7e5e1a8c5c498311ee9f2dd2",
     "editorial": "sha256:3079ab03fb3aa15760c76cef5d3cba19a83370509b1cc417ba16103d5fd0390c",
     "midnight": "sha256:16170e47dbe497d7d65dddcdbb239669df26425b6ae79e7fddc246dd21ee89e6",
-    "neutral": "sha256:20da42aeee6b2719a859bf66946f9d69157066a20d99aad1995b2ca3eb89768c"
+    "neutral": "sha256:20da42aeee6b2719a859bf66946f9d69157066a20d99aad1995b2ca3eb89768c",
+    "technical": "sha256:453fb3f607470793e6d09c5fe665d87c36db97143a98f3ff06218496d3311a2e"
   },
   "answers": {
     "clinical": {
@@ -29,6 +30,10 @@
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars: a taupe serif 41% on a cream slide over Gross margin in the Nordics and a brown-grey comparison line; only text and one hairline rule."
+      },
+      "kpi-consistent": {
+        "answer": "n/a",
+        "evidence": "One figure only: a muted brown serif 41% above Gross margin in the Nordics; the +6 pts and +12 pts appear only inside the small grey sub-line."
       }
     },
     "midnight": {
@@ -41,6 +46,12 @@
       "kpi-consistent": {
         "answer": "n/a",
         "evidence": "One figure only: a mid-grey sans '41%' on white under a thin rule, followed by a near-black label and lighter grey '+12 pts vs FY25' text."
+      }
+    },
+    "technical": {
+      "kpi-consistent": {
+        "answer": "n/a",
+        "evidence": "Single figure: a slate-grey heavy 41% under a thin rule, labelled Gross margin in the Nordics, with no second headline number."
       }
     }
   }

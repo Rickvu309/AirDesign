@@ -1,0 +1,35 @@
+{
+  "block": "kpi-with-trend",
+  "definition": "sha256:5232d243d01646c3b1c57a46c530dce53982a5f60285a60aae0986a302805f5b",
+  "checklist": "sha256:adc8287b1826df89ded012f556ade3982a734ad1ac2eb51f1b333982b22ec305",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "consulting": "sha256:461fc6267e7b6fa5c3448304ee2b730d529b78baf6891844cdfad8f86a001542",
+    "midnight": "sha256:36c5f35f92c55b57eb0aea931d461188774bc4662dea61b1a4da17a9746b3657",
+    "technical": "sha256:66d7bd90332b5e57d5709a6a7ee3f7519a722475a7c2e4e1cff3aad800fc9649"
+  },
+  "answers": {
+    "consulting": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the three KPI panel headers use compact regional titles (North America, Europe, Asia-Pacific) above serif percentage readouts (96.1%, 90.2%, 91.0%) and short Q1 2023–Q2 2025 axis tags."
+      }
+    },
+    "midnight": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: across the three dark-mode metric cards, each region name (North America, Europe, Asia-Pacific) spans a brief fraction of its card width alongside short Q1 2023 and Q2 2025 quarter endpoints."
+      }
+    },
+    "technical": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the three side-by-side delivery cards carry brief geographic headings (North America, Europe, Asia-Pacific) paired with two-token quarter labels (Q1 2023, Q2 2025) under each sparkline."
+      }
+    }
+  }
+}

@@ -112,10 +112,6 @@
         "answer": "yes",
         "evidence": "White numerals 1–4 in navy circles show the top-to-bottom ranking."
       },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "The list explicitly puts faster paybacks ahead of slower ones."
-      },
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "‘Four Benelux markets beat the payback target, fastest first’ introduces the rows above the first divider."
@@ -169,10 +165,6 @@
       "list-item-numbering": {
         "answer": "yes",
         "evidence": "The four dark circles carry 1 beside Antwerp, 2 beside Rotterdam, 3 beside Brussels and 4 beside Utrecht."
-      },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "The month counts define a meaningful fastest-to-slowest rank."
       },
       "list-item-lead-in": {
         "answer": "yes",
@@ -294,10 +286,6 @@
         "answer": "yes",
         "evidence": "White digits in dark circles number the rows consecutively from 1 to 4."
       },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "The list is explicitly ranked by speed of payback."
-      },
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The top line announces the four markets’ performance against the target before the first numbered item."
@@ -355,10 +343,6 @@
       "list-item-numbering": {
         "answer": "yes",
         "evidence": "The dark circular markers show 1 for the shortest payback and increase to 4 for the longest."
-      },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "The month values are presented in a stated rank order."
       },
       "list-item-lead-in": {
         "answer": "yes",
@@ -457,6 +441,71 @@
           "rule": "list-item-icon-consistency",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high", "hy4-flash-free"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:35b3eaa757ba76606e2aa56505b9d8a672bf7f1dd47a994ed0fbc3a41364b5a8",
+      "checklist": "sha256:ff30bfefff71fb28a519f1ed0a105e8a49c7808575f408d67506629bbacb0901",
+      "images": {
+        "clinical": "sha256:adc6efaa4f1ae172122dbe9b1b35758d0742db903f67c299f948fc18575867f6",
+        "consulting": "sha256:68e136216bea75e25d43fce2c393ec814c2e9620aff12205cc8aa65cdd309aa9",
+        "editorial": "sha256:3447ba9bec499e05b812a2863f78aea98aa7d90fa63d7b28b852fdd48dfcc360",
+        "midnight": "sha256:613d9d3079db3917e734340aceff3b67190d7438e5d978585a75bfa2b2da3f25",
+        "neutral": "sha256:a370b6467cbf8a969e383fea23075d879f66e7d08de5f618394172ffbea9dd62",
+        "technical": "sha256:2944b0dd7639e27926a96dd76e645282c293b83567a55dc0e1f13a4b8d6e97ad"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "The list explicitly puts faster paybacks ahead of slower ones."
+          }
+        },
+        "editorial": {
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "The month counts define a meaningful fastest-to-slowest rank."
+          }
+        },
+        "neutral": {
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "The list is explicitly ranked by speed of payback."
+          }
+        },
+        "technical": {
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "The month values are presented in a stated rank order."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "list-item-unordered",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-unordered",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-unordered",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-unordered",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

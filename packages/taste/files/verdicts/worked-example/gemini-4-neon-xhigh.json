@@ -1,0 +1,60 @@
+{
+  "block": "worked-example",
+  "definition": "sha256:80020da85a4a76567abb369883adee65d60e78b9647b46816abc0ef819db6464",
+  "checklist": "sha256:cc8ce0bacb5522b4f86f5ddd713e74a4ce522661f27e0725cc78ab8a471d56ab",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:83af3f3b25f85f4c82e4883e1317d75c0b5ae36dc6b5089d4e09ad4f26eafc4b",
+    "consulting": "sha256:889bca928f19c4109e506e250beecba193e3e68de8d8028284ad315427f135f0",
+    "editorial": "sha256:b5b67eb961ac085cf75791326d48d58f4bb354acf5c6cf18513b124bfc337b3b",
+    "midnight": "sha256:a5c0bebe18e80c40dd46a2611b92d7402f3e3538581f353eeb71e7d62c7f4595",
+    "neutral": "sha256:fa86784851f4eb2ddb2c0791e6ec4b91ca29ffbeabb3c3a60a43be4adde78801",
+    "technical": "sha256:22504ed28e106773ce323ff530dd534097d284c467d498004fd7f245b53616f3"
+  },
+  "answers": {
+    "clinical": {
+      "worked-example-validity": {
+        "answer": "n/a",
+        "evidence": "No wrong step is presented: under the sans-serif title 'Solve for y by keeping both sides equal', steps 1–5 correctly expand 5(y + 2) = 3(y + 2) + 8 to 5y + 10 = 3y + 6 + 8 and isolate y = 2, followed by the substitution check 5(2 + 2) = 20 and 3(2 + 2) + 8 = 20."
+      }
+    },
+    "consulting": {
+      "worked-example-validity": {
+        "answer": "n/a",
+        "evidence": "No wrong step appears for discussion: this serif-headed worked solution pairs each valid algebraic line from 5(y + 2) = 3(y + 2) + 8 down to bold y = 2 with its matching operation note ('Add 6 and 8', 'Subtract 3y from both sides', 'Divide both sides by 2'), ending in a valid check where both expressions equal 20."
+      }
+    },
+    "editorial": {
+      "worked-example-validity": {
+        "answer": "n/a",
+        "evidence": "Absent wrong step: set on a cream paper canvas with a terracotta marker on row 5, the five-row derivation performs only accurate manipulations (5y + 10 = 3y + 14 to 2y + 10 = 14 to 2y = 4 and y = 2) with zero deliberate errors or critique prompts."
+      }
+    },
+    "midnight": {
+      "worked-example-validity": {
+        "answer": "n/a",
+        "evidence": "There is no wrong step shown: on this dark-mode slide with inverted circular step chips (1–4 muted, 5 highlighted), the entire sequence from 5(y + 2) = 3(y + 2) + 8 through 'Subtract 10 from both sides' (2y = 4) to y = 2 is mathematically sound and verified at the bottom."
+      }
+    },
+    "neutral": {
+      "worked-example-validity": {
+        "answer": "n/a",
+        "evidence": "No wrong step is included to examine: every numbered line in the neo-grotesque two-column layout preserves equality—expanding both sides, combining 6 and 8 into 14, removing 3y and 10, and halving 2y = 4 to reach y = 2—with a bottom line verifying 20 = 20."
+      }
+    },
+    "technical": {
+      "worked-example-validity": {
+        "answer": "n/a",
+        "evidence": "No wrong step exists in this worked example: rendered on a cool off-white surface with technical sans-serif numerals, all five numbered transformations correctly reduce 5(y + 2) = 3(y + 2) + 8 to y = 2 ('Expand both sides' through 'Divide both sides by 2') and verify both sides equal 20."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the slide contains no bar chart or horizontal bars at all, only a text-based five-step algebraic derivation (circular step badges 1–5, equations from 5y + 10 = 3y + 6 + 8 to y = 2, right-hand rationale phrases, and a Check line) on a cool light-gray surface."
+      }
+    }
+  }
+}

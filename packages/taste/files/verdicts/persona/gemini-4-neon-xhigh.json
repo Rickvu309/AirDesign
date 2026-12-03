@@ -1,0 +1,53 @@
+{
+  "block": "persona",
+  "definition": "sha256:8e2c2e975c25c09e4e5c1a1f5c94660e967c19d1d8be73b39dc2a44be434a40c",
+  "checklist": "sha256:f26fdfcd7b6217ab46aa0168df3e52ba8a02a34f21a26e54bea7e25240102959",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "consulting": "sha256:a6e8de144dece5110a5bc3160ddff417affa6901ac4ca28b54461ce6ff7cd8ca",
+    "midnight": "sha256:0a758b70b84be5bee094a67d413c657924e478217e0e8997563abe3087fa1e18",
+    "neutral": "sha256:3f98ebca00e27187163d0fea769f42153dfb0d057c8222ae6753fa8c7e676766",
+    "editorial": "sha256:f86b011b61b45d89edd9edc3bd2d814c4bc86a2fcf8e86c1850af958f1739551",
+    "clinical": "sha256:2d8dab0550e1d5dd966557a3b1b068c19f8040357e1658fd7b725c3da1b0c26d"
+  },
+  "answers": {
+    "clinical": {
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons appear on list items: the two Goals entries about bay availability and the two Frustrations entries about radio coordination each begin with a standard circular bullet rather than a glyph or icon."
+      }
+    },
+    "consulting": {
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "No tags appear on the card: 'Illustrative persona' is set as plain unboxed eyebrow text above the serif name Mara Ortiz, followed by her Warehouse dispatcher role, a short bio, and two bullet lists."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: both the Goals list and the Frustrations list on Mara Ortiz's card use plain round typographic bullet dots before all four lines."
+      }
+    },
+    "editorial": {
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag is shown (there are no status tags at all): the square-cornered card contains only Mara Ortiz's headshot, plain eyebrow text, serif title, bio, and two unordered bullet sections."
+      }
+    },
+    "midnight": {
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "No tags are present: the dark rounded persona panel displays Mara Ortiz's circular portrait alongside plain muted 'Illustrative persona' kicker text, a dock-scheduler bio, and unbadged Goals and Frustrations sections."
+      }
+    },
+    "neutral": {
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "No tags exist in this layout: the softly rounded card puts 'Illustrative persona' directly on the surface without a pill or fill, above bold sans text for Mara Ortiz, Warehouse dispatcher, and four bulleted points."
+      }
+    }
+  }
+}

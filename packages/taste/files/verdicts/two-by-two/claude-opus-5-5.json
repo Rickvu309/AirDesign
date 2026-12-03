@@ -85,7 +85,7 @@
       },
       "axis-time-direction": {
         "answer": "n/a",
-        "evidence": "No time axis: the vertical arrow is 'Market growth' and the horizontal arrow is 'Our share today', framing four quadrants Partner, Invest, Exit, Harvest."
+        "evidence": "No time axis: arrows run up for Market growth and right for Our share today, framing Partner, Invest, Exit and Harvest quadrants."
       }
     },
     "neutral": {
@@ -116,5 +116,28 @@
         "evidence": "No tick labels. Both slate arrows are plain lines with arrowheads. The only text on them is the axis titles 'Market growth' and 'Our share today'."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:a83b044d87c484cb1f4841d27f51c689fc3c5d35b02e1124e7051f3b6701d138",
+      "checklist": "sha256:ce475063078737906538079107f2c6d5949855e374f169ff506a264b02cfa497",
+      "images": {
+        "clinical": "sha256:9ee6c4221fc6db8d9882fc8104d5d001f9bf8a9da931ccde59f358341c81bc00",
+        "consulting": "sha256:c05c21ec0b1674e07d75517348428a522e3aa064a04e72cd03323a0345f349e1",
+        "editorial": "sha256:0ed5fc2429da03ebe109142e8832e5d7f2de77607189439656a80e2c571c5909",
+        "midnight": "sha256:08d2e771b071a468a4ff21625a49f09134bd8263629473d178122d25979ea5da",
+        "neutral": "sha256:8cb98d6ca642aad1908a1e17d74b187a22f18e5de3877f054153bd69aa054811",
+        "technical": "sha256:7d6d31a094796b7570243db5e2627b1db5ed135b2a89d0303a1923c440a21a37"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "axis-time-direction": {
+            "answer": "n/a",
+            "evidence": "No time axis: the vertical arrow is 'Market growth' and the horizontal arrow is 'Our share today', framing four quadrants Partner, Invest, Exit, Harvest."
+          }
+        }
+      }
+    }
+  ]
 }

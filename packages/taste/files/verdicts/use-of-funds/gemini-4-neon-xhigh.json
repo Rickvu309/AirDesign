@@ -1,0 +1,60 @@
+{
+  "block": "use-of-funds",
+  "definition": "sha256:1de64b37559aa2a1b10487f1a47bf61d8a07bd56888d7bd9ff2f3b318cdb8f27",
+  "checklist": "sha256:2874855e2dc8a579965dfe4347c0a3db4fa31c9f1b01dcca3a6c0fa3cd9ceee3",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:c7fa83b284f997b01743449b1b99f03ef98a482b6d7f2a414d1a5ad8da742587",
+    "consulting": "sha256:0cab29644261af4a3321f164a21473e52e58c985d7d8a2f5cb9c2b4cc531b0ac",
+    "editorial": "sha256:91f773f6f7025a2083383acf17d05a7acc6dda87559216a56a6df6e7ce87c90f",
+    "midnight": "sha256:11ed43828b4f7cbd52033de47d7212eeb8ef419d90e24f4999a6ecd26da8a816",
+    "neutral": "sha256:cb9273655cb2bc94b942b19e06489d5920d4aca5eb0d00b2d8f3313b2d218318",
+    "technical": "sha256:9b0437cfaebf6f3ec02463e72105b29ed712e13215ac0451da0a1f8d7ecf3005"
+  },
+  "answers": {
+    "clinical": {
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked chart with a separate key: the slide displays a four-segment donut chart (blue 1, indigo 2, maroon 3, teal 4 around 'USD 1,200,000 / Seed raise') paired with a right-hand allocation breakdown whose uniform dark numbered circles cross-reference the slice digits directly."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "No unordered list where sequence and priority are immaterial: the four white-background budget rows rank spend strictly from largest share to smallest ('Install two pilot plants' at USD 600,000 · 50% down to 'Buy spare pumps and filters' at USD 120,000 · 10%) and use dark numbered badges 1-4 to index the clockwise arcs of the donut above a ruled Total line."
+      }
+    },
+    "consulting": {
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Not an unordered list: under the serif title highlighting that the top two uses take 75% of the raise, four right-hand allocation entries follow descending funding priority (50%, 25%, 15%, 10% totaling USD 1,200,000 · 100%) and rely on uniform dark-navy circles numbered 1-4 to map each line item to the royal-blue, slate-blue, charcoal, and teal donut arcs."
+      }
+    },
+    "editorial": {
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Absent condition (no unordered list): on this warm cream slide, the four spending lines beneath the editorial serif heading form a ranked financial table ending in a horizontal divider and Total row, where solid dark discs labeled 1-4 serve as positional callouts tying each dollar allocation to the terracotta, plum, petrol-teal, and slate-indigo ring wedges clockwise."
+      }
+    },
+    "midnight": {
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "No unordered bullet group appears on this dark-navy canvas: inverted white circles carrying dark digits 1-4 act as chart-lookup keys matching the dark numerals printed inside the periwinkle, lavender, coral, and cyan donut segments, ordered strictly by share magnitude from USD 600,000 (50%) down to USD 120,000 (10%) above the bold white Total row."
+      }
+    },
+    "neutral": {
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "No unordered list is present: paired with a crisp neo-grotesque headline on pure white, the four capital-use entries function as an ordered summary table (USD 600,000 down to USD 120,000 above a hairline rule and 100% Total) whose solid black medallions 1-4 establish one-to-one numeric correspondence with the cobalt, violet, crimson, and berry arcs starting at 12 o'clock."
+      }
+    },
+    "technical": {
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Condition absent (entries are ordered rather than unordered): this cool off-white slide arranges four right-aligned funding schedule rows by descending budget weight (50% pilot plants, 25% water tests, 15% operator training, 10% spare pumps and filters, then a ruled Total), using dark circular index numerals 1-4 solely to link each row to the matching deep-blue, brown, burgundy, and forest-green donut slices."
+      }
+    }
+  }
+}

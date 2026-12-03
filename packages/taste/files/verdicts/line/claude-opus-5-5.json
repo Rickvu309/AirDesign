@@ -72,6 +72,10 @@
       "line-dashes": {
         "answer": "n/a",
         "evidence": "No dashed or dotted lines: the rust pilot line, grey control line, gridlines and the thin 'Pilot starts' rule at W4 are all solid."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No label exceeds three digits: the end labels read 4.5 Pilot stores, 3.3 Control stores and +1.2 pts."
       }
     },
     "midnight": {

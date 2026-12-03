@@ -1,0 +1,42 @@
+{
+  "block": "how-it-works",
+  "definition": "sha256:2751d1d1420d2a79c959da5fb33b9479bb099b922e0113b2c106f3f85e7b0073",
+  "checklist": "sha256:b12b5a6e9c728e71d563770d7db1834f0870f8dcdfe29ee118148fe8367dbb4e",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "consulting": "sha256:e02c8926c1b839779a8cca3d682b95ff48ecb34834ba9a2309f6c76465c35d51",
+    "editorial": "sha256:f35801782c4d5cb07074ca1a20875a79a80183a90fe6d4d620d13dbd9a9c8eee",
+    "midnight": "sha256:64c67bd35b3414c02e4cdbb4fd31f5668baf98a09d0a831e280d9962959f95ac",
+    "technical": "sha256:e0694b537af3f4978c6237a537a487933900f39059d269a9d35383c31c3429ad"
+  },
+  "answers": {
+    "consulting": {
+      "how-it-works-icon-inside-its-step": {
+        "answer": "n/a",
+        "evidence": "No icons on the steps: four solid dark circular numeral markers (1 through 4) sit on a thin horizontal track above 'Pay by card' through 'Get paid monthly' and their one-line subtitles."
+      }
+    },
+    "editorial": {
+      "how-it-works-icon-inside-its-step": {
+        "answer": "n/a",
+        "evidence": "No icons appear on the four steps: plain numbered dots (1-4) joined by a hairline introduce text-only columns such as 'Earn cashback' ('2% back on every purchase') and 'Watch it add up'."
+      }
+    },
+    "midnight": {
+      "how-it-works-icon-inside-its-step": {
+        "answer": "n/a",
+        "evidence": "No step icons are present: high-contrast light circles holding digits 1, 2, 3 and 4 anchor the four cashback stages from 'Anywhere that takes Visa' to 'Sent to your bank on the 1st'."
+      }
+    },
+    "technical": {
+      "how-it-works-icon-inside-its-step": {
+        "answer": "n/a",
+        "evidence": "No icons accompany the steps: left-aligned numeral circles 1 to 4 run along a connecting wire above geometric headings and captions like 'See it in the app the next day'."
+      }
+    }
+  }
+}

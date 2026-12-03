@@ -1,0 +1,35 @@
+{
+  "block": "takeaways",
+  "definition": "sha256:9e0e29ad0bf84701d30003232115408e946d32b65141bb13bba3fd20320a1df8",
+  "checklist": "sha256:ff30bfefff71fb28a519f1ed0a105e8a49c7808575f408d67506629bbacb0901",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:9ce1f27fd6c35da0f88d7e571faac0a25f87f42e0222c3c014cedeb8d60cb247",
+    "consulting": "sha256:c8bcedc27c848ad1baf23ec05126310d434e852e71ce92b6acaae6f29856f147",
+    "midnight": "sha256:56080839421b52f18aea360c9b8a7bf5fb0ae99e2659af0a798e1ffcb343dc78"
+  },
+  "answers": {
+    "clinical": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered sequence appears: beneath the humanist sans-serif heading 'Four findings support opening 40 stores in Benelux', hairline-divided rows use small circular bullets for separate demand, cost, competitor-channel, and 26-month payback evidence."
+      }
+    },
+    "consulting": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered steps or priority ranks; four full-width rows in heavy deep-navy sans-serif carry plain circular bullets to present unrelated supporting facts (40-store demand, 2-point cost gap, 61% leader share, $6.5M yearly store profit)."
+      }
+    },
+    "midnight": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not an ordered list: on the deep navy canvas, crisp white dot bullets introduce four independent expansion findings across slate-ruled bands, pairing bright white headlines with subdued slate subtitles."
+      }
+    }
+  }
+}

@@ -11,7 +11,8 @@
     "consulting": "sha256:a6cf49dbb37eaa8027b171a492b274220fd31d0e54fbfb457524913c91e3b181",
     "editorial": "sha256:1ba14be649031af045a6c37d2e58a8c017eecc6c283afe6359a205d2cc740c74",
     "neutral": "sha256:15a1c65c36ec815e242d104ef29f1d2fee09ba314a5594842629806a76a1a6c1",
-    "technical": "sha256:773c6e93984ccc243cb12a98f3243829e6e3f4318cb537affd1b0da20eb94209"
+    "technical": "sha256:773c6e93984ccc243cb12a98f3243829e6e3f4318cb537affd1b0da20eb94209",
+    "midnight": "sha256:f74031d1e7641df2489ab84815f81e9e15373212f45670c56500da8a66914337"
   },
   "answers": {
     "consulting": {
@@ -24,6 +25,12 @@
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "In the warm cream editorial four-bucket layout with the burnt-orange Must have header, all nine bullet items ('Online booking', 'Card payments', 'Email receipts', 'Text reminders', 'Staff calendar sync', 'Gift vouchers', 'Loyalty points', 'Mobile app', 'Pricing in euros') end cleanly without trailing semicolons, commas, or conjunctions."
+      }
+    },
+    "midnight": {
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "All nine bulleted phrases across the four MoSCoW cards ('Must have' through 'Won’t have', e.g., 'Online booking', 'Staff calendar sync', 'Pricing in euros') end cleanly on their final word without trailing commas, semicolons, or conjunctions."
       }
     },
     "neutral": {

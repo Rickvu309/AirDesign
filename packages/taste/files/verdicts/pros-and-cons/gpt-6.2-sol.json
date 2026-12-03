@@ -123,10 +123,6 @@
         "answer": "yes",
         "evidence": "Both sides use noun phrases, such as One security model to audit and Two legacy systems to rework first."
       },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Nine months and year two describe individual entries, with no ordered procedure across the bullets."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "The seven entries each have a simple bullet."
@@ -712,6 +708,35 @@
       "retired": [
         {
           "style": "technical",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:5a41ce1f8d04619885c69b2dbe4ba391e2180a7d87a1b3d49a858e4d2b0af067",
+      "checklist": "sha256:a2028b7c615f3905c24fc158c339ccd64603b502f56d5ff52c7b997e2487c575",
+      "images": {
+        "clinical": "sha256:3b57d9fc7739a7e056bd40fe4d82019cc60d163efcac9f3cffc01b407487aed7",
+        "consulting": "sha256:0507e75fc77adc3bc04329cdb928f5d21d65ad02119d1aa459c894e285629f97",
+        "editorial": "sha256:f1d3c9ea38f11f4c108223eb9f71a77e13da16f56f55007c570af33985955059",
+        "midnight": "sha256:6fcbe8762ae84ea09652da447088bc86e0eed6ffddb8240bec493fc398662d63",
+        "neutral": "sha256:588418750542ddc3b124ea266889a826bce7e1e8c99aa2813a58878a2814472b",
+        "technical": "sha256:499328ee5bedf721245ca5fe471b68894e2168e7c2850eabca895870d4da2729"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "Nine months and year two describe individual entries, with no ordered procedure across the bullets."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
           "rule": "list-item-numbering",
           "reasons": ["absence-evidence"],
           "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]

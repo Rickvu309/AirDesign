@@ -12,31 +12,65 @@
     "clinical": "sha256:9fef37b97cad9d3382767020139c48ea3626ad96acc9b1836b597a136f2f259a",
     "consulting": "sha256:acea7dce6739abccb4a36d84ac6d3d131cb6f48592079926bd44b30acaf13cb4",
     "midnight": "sha256:3d1ac2b8b6a6eb243cca971133b6f5b635b480ca1268770abe7df58afc8f6ab0",
-    "neutral": "sha256:16c47f565df01c6f4e0eb6c2d75324d0207b38119ba6544d9ec8eb5d8a89a418"
+    "neutral": "sha256:16c47f565df01c6f4e0eb6c2d75324d0207b38119ba6544d9ec8eb5d8a89a418",
+    "editorial": "sha256:78dedcbd41f94c973f0a4576a180d9a373d2675816bbf4bfd5732017755bb556",
+    "technical": "sha256:b4e184462c607dc19a7092a93717d639a9eab1920d4fc7e37bbd0f0a94c4a7bc"
   },
   "answers": {
     "clinical": {
       "value-label-variance": {
         "answer": "n/a",
         "evidence": "No variance marks: six horizontal bars on white show 1973 state assault arrest rates, with North Carolina in bright blue (337) and five light gray bars down to South Carolina (279)."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Every positive assault-rate label sits directly past the right edge of its horizontal bar, starting with bold 337 beside North Carolina's highlighted bar and continuing through 335, 300, 294, 285, and 279."
       }
     },
     "consulting": {
       "value-label-variance": {
         "answer": "n/a",
         "evidence": "No variance marks: consulting-style horizontal bar chart displays one vivid royal-blue bar for North Carolina (337) above five silver-gray bars for Florida (335) through South Carolina (279)."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Outside numbers appear flush to the right of all six horizontal state bars extending from the vertical axis, from North Carolina at 337 and Florida at 335 down to South Carolina at 279, with zero bars running leftward."
+      }
+    },
+    "editorial": {
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All six positive USArrests values are placed outside the right-hand ends of their horizontal bars—bold 337 clearing the top rust bar for North Carolina and regular-weight figures (335 through 279) trailing the five shorter bars beneath it."
       }
     },
     "midnight": {
       "value-label-variance": {
         "answer": "n/a",
         "evidence": "No variance marks: on a dark midnight-navy canvas, one light periwinkle bar for North Carolina (337) and five muted slate-gray bars plot absolute state arrest rates."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "High-contrast white numeric callouts stand immediately outside the right tip of each rightward bar on the dark canvas, pairing bold 337 with North Carolina and lighter 335, 300, 294, 285, and 279 with Florida through South Carolina."
       }
     },
     "neutral": {
       "value-label-variance": {
         "answer": "n/a",
         "evidence": "No variance marks: neutral sans-serif horizontal bars on white pair one medium-blue North Carolina bar (337) with five neutral light-gray state bars from 335 down to 279."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Six horizontal bars grow rightward from a thin category spine—a blue North Carolina bar above five light-gray state bars—displaying all six positive arrest rates (bold 337, 335, 300, 294, 285, 279) outside their right ends."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: all six state assault arrest rates from the 1973 USArrests dataset are positive whole numbers between 279 (South Carolina) and 337 (North Carolina)."
+      }
+    },
+    "technical": {
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Each of the six horizontal bars terminates just left of its outside numeric label—North Carolina marked 337 in bold, followed by Florida (335), Maryland (300), Arizona (294), New Mexico (285), and South Carolina (279) all aligned past their right tips."
       }
     }
   }

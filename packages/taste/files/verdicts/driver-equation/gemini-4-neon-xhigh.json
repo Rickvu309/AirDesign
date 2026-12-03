@@ -1,0 +1,21 @@
+{
+  "block": "driver-equation",
+  "definition": "sha256:87cda10a886f46c294a8dc3d24d1d6ef7983c8edaca27942341cc268e547cdce",
+  "checklist": "sha256:05b6d1bc6125ceb6d3e29fb1863a32fd7ff4bb41151453ecd28c022d80b3d09d",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "consulting": "sha256:72bc317bfeec1ea8a746dc90d7cefded09650da50a2495445cf2623d9030ea25"
+  },
+  "answers": {
+    "consulting": {
+      "de-rounding-stated": {
+        "answer": "n/a",
+        "evidence": "No rounded inputs miss the shown result: multiplying the displayed drivers gives 120 stores × 40K visits (blue-outlined middle box) × $20 spend = $96M Revenue exactly, and the growth notes (120/111 stores × flat visits × 1.06 spend ≈ +14.6%) round to the shown 'up 15%'."
+      }
+    }
+  }
+}

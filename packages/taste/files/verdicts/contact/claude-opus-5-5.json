@@ -8,13 +8,41 @@
   },
   "date": "2026-12-03",
   "images": {
-    "editorial": "sha256:3b3a7f0158ca388797a59578fe9d78002ca8f7238fe5bbf73c4d305aa5d9af58"
+    "editorial": "sha256:3b3a7f0158ca388797a59578fe9d78002ca8f7238fe5bbf73c4d305aa5d9af58",
+    "clinical": "sha256:2a66d8ce75357e6e7c3e5780ec91fc8e68a60ef652dd85b072238d8cec00d572",
+    "consulting": "sha256:fbd15d4e6cea3a03128c9028c179cc58df895c42419003bb5c312ab7e1310eac",
+    "neutral": "sha256:a9dda53fa8163d18448620c4024180b4e5a12366ef0d0810ee0d95dcbab65862",
+    "technical": "sha256:b1b73af3c0785fba298c440333c916ac01d81134b147374e28502cf074c3cd67"
   },
   "answers": {
+    "clinical": {
+      "contact-real-portrait": {
+        "answer": "n/a",
+        "evidence": "No photos: each of the three contacts has a pale grey-green circle holding initials MC, SO and LB beside name, role, +44 phone and email."
+      }
+    },
+    "consulting": {
+      "contact-real-portrait": {
+        "answer": "n/a",
+        "evidence": "No photos: Maya Chen, Sam Okafor and Lena Berg sit beside flat light-grey initial discs with grey MC/SO/LB letters, no portrait images anywhere."
+      }
+    },
     "editorial": {
       "contact-real-portrait": {
         "answer": "n/a",
         "evidence": "No photos: each of Maya Chen, Sam Okafor and Lena Berg has a beige circle with initials (MC, SO, LB) beside role, phone and email."
+      }
+    },
+    "neutral": {
+      "contact-real-portrait": {
+        "answer": "n/a",
+        "evidence": "No photos: three cool lavender-grey monogram circles stand in for faces, set left of bold names in a grotesque sans and the fathom.example addresses."
+      }
+    },
+    "technical": {
+      "contact-real-portrait": {
+        "answer": "n/a",
+        "evidence": "No photos: on the faint blue-white page each person gets a bluish initials badge (MC, SO, LB) with the role line in slate grey, no picture of anyone."
       }
     }
   }

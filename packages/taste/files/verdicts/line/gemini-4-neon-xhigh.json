@@ -9,33 +9,56 @@
   "date": "2026-12-03",
   "images": {
     "consulting": "sha256:30a4565a72717ae681efdd15c3af95896008092b76a7a1499e6e910f41a2e4de",
-    "midnight": "sha256:40a6b3a5d72eac1b150d55489c2147b87877a5f47eb5eb4c5925708416317123",
     "editorial": "sha256:ccaea888c9bba451439f0ffc3db3a79d333452efff77b5306de9b6eb475045ab",
-    "neutral": "sha256:2a72294e1305f07e7fa37b9f1a63e61e855da8dff6870f20ea6af08d1be1c631"
+    "midnight": "sha256:40a6b3a5d72eac1b150d55489c2147b87877a5f47eb5eb4c5925708416317123",
+    "neutral": "sha256:2a72294e1305f07e7fa37b9f1a63e61e855da8dff6870f20ea6af08d1be1c631",
+    "technical": "sha256:c01e4a6e2ad44f2e87d5b5e03c980c6315abeece7bc33e3615f75ffc4357eae5"
   },
   "answers": {
     "consulting": {
       "value-label-negative-format": {
         "answer": "n/a",
         "evidence": "No negative values: all labels on the white consulting line chart are non-negative—axis ticks 0 to 6, end values 4.5 and 3.3, and the +1.2 pts blue gap callout."
+      },
+      "line-dashes": {
+        "answer": "n/a",
+        "evidence": "No dashed or dotted lines: both conversion-rate series (Pilot stores ending at 4.5 and Control stores at 3.3), the vertical W4 'Pilot starts' divider, the W8 '+1.2 pts' span line, and all horizontal gridlines are rendered as continuous solid strokes."
       }
     },
     "editorial": {
       "value-label-exterior-bar": {
         "answer": "n/a",
         "evidence": "No horizontal bars with outside labels: this weekly line chart over W1–W8 plots a terracotta Pilot stores line against a grey Control stores line on a 0–6% y-axis, with a vertical 'Pilot starts' rule at W4 and endpoint annotations (4.5, +1.2 pts, 3.3) at W8."
+      },
+      "line-dashes": {
+        "answer": "n/a",
+        "evidence": "No dashed or dotted lines: the cream-background chart draws unbroken solid lines for the rust Pilot stores curve (4.5), the gray Control stores curve (3.3), the W4 vertical launch marker, the W8 gap stem, and the horizontal axis rules."
       }
     },
     "midnight": {
       "line-gaps": {
         "answer": "n/a",
         "evidence": "No missing value: both the periwinkle Pilot stores line (ending at 4.5) and gray Control stores line (ending at 3.3) plot complete weekly readings across W1 through W8."
+      },
+      "line-dashes": {
+        "answer": "n/a",
+        "evidence": "No dashed or dotted lines: every stroke on the dark-navy plot—the periwinkle Pilot stores trajectory, the slate Control stores trajectory, the vertical W4 'Pilot starts' rule, the W8 +1.2 pts bracket, and the 0–6 gridlines—is completely solid."
       }
     },
     "neutral": {
       "value-label-exterior-bar": {
         "answer": "n/a",
         "evidence": "No horizontal bars with outside labels: the graphic plots two continuous conversion-rate trend lines across weeks W1 to W8 against horizontal gridlines at 0, 2, 4 and 6, ending with a right-hand gap bracket marking +1.2 pts between 4.5 (Pilot stores) and 3.3 (Control stores)."
+      },
+      "line-dashes": {
+        "answer": "n/a",
+        "evidence": "No dashed or dotted lines: the W1–W8 conversion chart uses strictly solid lines throughout, including both store-group curves (4.5 vs 3.3), the vertical W4 intervention rule, the end-of-week-8 difference line, and horizontal gridlines."
+      }
+    },
+    "technical": {
+      "line-dashes": {
+        "answer": "n/a",
+        "evidence": "No dashed or dotted lines: all graphical rules across weeks 1 through 8—the navy Pilot stores path, muted gray Control stores path, W4 'Pilot starts' vertical bar, W8 '+1.2 pts' connector, and horizontal scale lines—are drawn solid."
       }
     }
   }

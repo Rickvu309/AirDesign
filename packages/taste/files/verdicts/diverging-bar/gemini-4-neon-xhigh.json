@@ -1,0 +1,21 @@
+{
+  "block": "diverging-bar",
+  "definition": "sha256:2185f574ae00308581c6807f0003f198f44ffd3af7329129877f3fee10f73718",
+  "checklist": "sha256:96ff23a71611a5480b5774045a0b03e3692095c758d2857f8fb5264766e50a1e",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:49b466c8c5ed364d830f1822eb6fdc9f2e3dc680e16dba9df85dbe5e3de44158"
+  },
+  "answers": {
+    "clinical": {
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the five row labels along the left (All adults, 16–29, 30–49, 50–69, 70 and over) and three attitude column headers (Disagree, Neither, Agree) are concise labels of 11 characters or fewer."
+      }
+    }
+  }
+}

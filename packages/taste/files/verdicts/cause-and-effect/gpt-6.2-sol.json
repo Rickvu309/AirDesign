@@ -33,10 +33,6 @@
         "answer": "yes",
         "evidence": "The five details cite HR records, the contract register, order logs, scanner logs and the highways agency."
       },
-      "cause-presumed-marked": {
-        "answer": "n/a",
-        "evidence": "Each of the five cards names a source and shows a supporting observation."
-      },
       "cause-grouped-above-five": {
         "answer": "n/a",
         "evidence": "The stack contains five cause cards, within the ungrouped limit."
@@ -75,10 +71,6 @@
         "answer": "yes",
         "evidence": "Each detail starts with a source, including the contract register for the carrier exits and scanner logs for downtime."
       },
-      "cause-presumed-marked": {
-        "answer": "n/a",
-        "evidence": "The five stated causes all have source lines with dates or measurements."
-      },
       "cause-grouped-above-five": {
         "answer": "n/a",
         "evidence": "There are five causes from driver turnover through storm closures."
@@ -116,10 +108,6 @@
       "cause-evidence": {
         "answer": "yes",
         "evidence": "HR records, contract register, order logs, scanner logs and highways agency are printed beside their respective claims."
-      },
-      "cause-presumed-marked": {
-        "answer": "n/a",
-        "evidence": "Even the two muted outer causes have named records or agency evidence in their cards."
       },
       "cause-grouped-above-five": {
         "answer": "n/a",
@@ -428,6 +416,59 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:48ddfd07bc887aa1144fced6f2f2e41acb8a586b536e8c9d8af22028c1c1c1d3",
+      "checklist": "sha256:e2930b7a7046c120bf313650a838fb1a431a74001b61b936ed60085c8179dd8d",
+      "images": {
+        "clinical": "sha256:28ad631dc5cea347bab8973083dff778a685266bcd5087bb064ec8523832febf",
+        "consulting": "sha256:4451789cda2b7b3aaf6e8fd93798e73cf08fb99e89f9ac9929d0c5cd0c560a12",
+        "editorial": "sha256:df8265097610dcb59fbc50b6f4e52eb84957151fc25584e96c6f8251f60db27e",
+        "midnight": "sha256:0aff059b06439c484f9fe3382ca8cf77c91b496ffcfd67f2aeff59914bc2f01b",
+        "neutral": "sha256:72ba668d83d252dc36a51ac273442031e916f6601dbd14c838905f85d0568a86",
+        "technical": "sha256:fdb09f9e71309a5bcf9cb8ad099d29c70acbc3f1293c6237da2a800571dc729b"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "cause-presumed-marked": {
+            "answer": "n/a",
+            "evidence": "Each of the five cards names a source and shows a supporting observation."
+          }
+        },
+        "consulting": {
+          "cause-presumed-marked": {
+            "answer": "n/a",
+            "evidence": "The five stated causes all have source lines with dates or measurements."
+          }
+        },
+        "editorial": {
+          "cause-presumed-marked": {
+            "answer": "n/a",
+            "evidence": "Even the two muted outer causes have named records or agency evidence in their cards."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "cause-presumed-marked",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "cause-presumed-marked",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "cause-presumed-marked",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
     }
   ]
 }

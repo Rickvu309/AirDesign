@@ -1,0 +1,21 @@
+{
+  "block": "bump-chart",
+  "definition": "sha256:f80483cc7671c9f0f487911767857f6304d9fd4c928b8d6829f7f6e3155c30de",
+  "checklist": "sha256:7af0eb098bc621a3106e4ad8225da6a8872a12d438bc90ba56822e8ed05f5997",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "editorial": "sha256:b863c6c130cc7058d8e492519c563f79139a089bd4d54c279f66fcda8db97654"
+  },
+  "answers": {
+    "editorial": {
+      "bump-entries-exits": {
+        "answer": "n/a",
+        "evidence": "No item enters or leaves the ranking: all seven customer contact channels (Phone, Website, Branch, App, Email, Chat, and Post) remain within ranks 1 to 7 across every year from 2021 through 2025."
+      }
+    }
+  }
+}

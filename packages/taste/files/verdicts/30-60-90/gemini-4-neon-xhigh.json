@@ -1,0 +1,35 @@
+{
+  "block": "30-60-90",
+  "definition": "sha256:29780f8298726b3b8687a02e114cd32efcd965f2d85f74a8ce014edf8095d351",
+  "checklist": "sha256:3d1c329323d0e5316147388c316f41deae89d8e77db397d9aefd25061325a8a0",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:4c2813f7826aa075a7257425505412bd06cab0fbc6988ba3420f798e4ef47866",
+    "midnight": "sha256:cb83a16a771198f270e8d364815ab38117bf257bceca8ab983b8fbdb87fa67df",
+    "technical": "sha256:6c28b6d91bdcbca7cf90fd9a0f7cffecc08fe4d59b32c1432a30b5cfd1963ada"
+  },
+  "answers": {
+    "clinical": {
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: inside the three sharp-cornered bordered cards, 'Days 1–30: Learn' and 'Days 31–60: Decide' use plain black bullet dots while 'Days 61–90: Deliver' lists steps 1 through 4 above a one-line Result footer."
+      }
+    },
+    "midnight": {
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons appear beside any entry: the three rounded cards on the dark slate-navy canvas lead Learn ('Meet all store managers' to 'Map the order flow') and Decide ('Set team priorities' to 'Name the store leads') with solid white dots and number Deliver 1. to 4."
+      }
+    },
+    "technical": {
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No list-item icons are drawn anywhere on the slide; plain bullets mark the eight rows across Learn and Decide, and numerals 1–4 prefix Deliver ('Train the store crews' to 'Report to the board'), whose 'Two-day delivery live in three stores' result wraps to two lines."
+      }
+    }
+  }
+}

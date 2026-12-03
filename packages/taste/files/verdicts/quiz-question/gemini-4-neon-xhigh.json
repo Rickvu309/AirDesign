@@ -9,19 +9,99 @@
   "date": "2026-12-03",
   "images": {
     "clinical": "sha256:cf8c6e7943da75e998887b72d8e8bdca8441bba4cb6765cd08f8a59ef22235f9",
-    "consulting": "sha256:ad91752479e05989d228653ecfa8892edebdecaa15bfe8df76f01d9719c75c58"
+    "consulting": "sha256:ad91752479e05989d228653ecfa8892edebdecaa15bfe8df76f01d9719c75c58",
+    "midnight": "sha256:f6440575cba4fc64322fd87cf4aea854bc2988dcf43f3071319fa31ae1d8ba14",
+    "technical": "sha256:8f96ddb8dd3f3dacfcd270d20246c06abb329a8a3a5b590e7f15736fa020930f",
+    "editorial": "sha256:1258083f5e54cabb66c85d31581006adb681e35a44a2ea71115300b07441d207",
+    "neutral": "sha256:6612d72cc3cf593212b0f240dcb1053a747981b95ce7666103e936c6dcae934c"
   },
   "answers": {
     "clinical": {
       "list-item-unordered": {
         "answer": "n/a",
         "evidence": "The list is not unordered; on a white clinical slide below the bold dark slate-navy sans-serif discount question, the four price options ($64, $96, $100, $120) use muted slate-blue keyed letter markers A. through D. so a reader can answer by letter."
+      },
+      "quiz-question-negative": {
+        "answer": "n/a",
+        "evidence": "No negative wording such as NOT or EXCEPT appears in the stem; the slide poses an affirmative math prompt ('After a 20% discount, a jacket costs $80. What was its original price?') in bold humanist sans-serif above options A through D."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons appear on the list items; plain muted uppercase letters A. through D. prefix the four dollar choices ($64, $96, $100, $120) directly on an unboxed white canvas."
       }
     },
     "consulting": {
       "list-item-unordered": {
         "answer": "n/a",
         "evidence": "The list is not unordered; on a white consulting slide below the bold navy serif discount prompt, the four sans-serif price choices ($64, $96, $100, $120) are keyed with muted warm-grey letters A. through D. to identify each answer option by letter."
+      },
+      "quiz-question-negative": {
+        "answer": "n/a",
+        "evidence": "No negative qualifier like NOT or EXCEPT is present; the two-line deep-navy serif question asks directly for the jacket's original price before a 20% discount left it at $80."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not an ordered sequence or ranking; the choices under the serif stem are keyed with letters A., B., C., and D. solely so a respondent can identify one of the four dollar amounts ($64, $96, $100, $120) by letter."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons lead the answer rows; beneath the bold serif prompt, sans-serif letter labels A. to D. sit to the left of the four price figures without any graphic symbols."
+      }
+    },
+    "editorial": {
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Not an unordered bulleted list; below the ink-black editorial serif prompt, four keyed letter markers A. to D. identify the candidate prices ($64, $96, $100, $120) for selection by letter."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons appear beside any option; on the warm cream background under a high-contrast serif question, sans-serif choices rely strictly on warm-grey letters A. through D."
+      }
+    },
+    "midnight": {
+      "quiz-question-negative": {
+        "answer": "n/a",
+        "evidence": "No negative word such as NOT or EXCEPT occurs in the question; white bold geometric sans-serif text on a dark navy field asks straightforwardly what the $80 discounted jacket originally cost."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list here: on the dark navy slide, muted slate letters A. through D. act as keyed choice identifiers for four white dollar amounts ($64, $96, $100, $120) rather than sequential steps or ranks."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Not an unordered bullet list; the dark-canvas quiz uses keyed letter markers A., B., C., and D. so a reader can answer by letter when selecting among $64, $96, $100, and $120."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons are attached to the options; subdued slate-grey letters A. through D. align vertically beside bright white dollar values ($64 to $120) against the dark navy background."
+      }
+    },
+    "neutral": {
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Not an unordered bullet list; the neo-grotesque quiz block assigns keyed letters A., B., C., and D. to its four dollar options so a reader can pick an answer by letter."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons mark the list items; heavy neo-grotesque pricing choices ($64, $96, $100, $120) are introduced purely by neutral grey uppercase letters A. through D. surrounded by ample white margin."
+      }
+    },
+    "technical": {
+      "quiz-question-negative": {
+        "answer": "n/a",
+        "evidence": "No negative term like NOT or EXCEPT is used; the tightly tracked dark-slate stem on an ice-tinted slide asks positively for the pre-discount price of an $80 jacket."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not an ordered or ranked list; the four candidate prices ($64, $96, $100, $120) on the pale cool-grey canvas are keyed with letters A. through D. for reference by choice label."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Not an unkeyed unordered list; each option on the cool off-white layout carries a distinct letter key (A. through D.) in front of its dollar amount so respondents can cite a choice."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons accompany the answer entries; compact vertical rows pair muted capital letters A. to D. flush with the stem's left margin alongside dark tabular price figures."
       }
     }
   }

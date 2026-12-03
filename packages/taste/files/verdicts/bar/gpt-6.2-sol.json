@@ -54,10 +54,6 @@
         "answer": "yes",
         "evidence": "State names appear in deep navy on white."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Although all positive values sit past the right tips, this is a crime statistics chart with no IBCS context."
-      },
       "value-label-exterior-column": {
         "answer": "n/a",
         "evidence": "The states' rates appear as horizontal bars."
@@ -151,10 +147,6 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy state names face the white plot margin."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Although all positive values sit past the right tips, this is a crime statistics chart with no IBCS context."
       },
       "value-label-negative-format": {
         "answer": "n/a",
@@ -250,10 +242,6 @@
         "answer": "yes",
         "evidence": "Near-black state labels sit on pale cream."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Although all positive values sit past the right tips, this is a crime statistics chart with no IBCS context."
-      },
       "value-label-exterior-column": {
         "answer": "n/a",
         "evidence": "The states' rates appear as horizontal bars."
@@ -343,10 +331,6 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "White state names show clearly against dark navy."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Although all positive values sit past the right tips, this is a crime statistics chart with no IBCS context."
       },
       "value-label-negative-format": {
         "answer": "n/a",
@@ -438,17 +422,9 @@
         "answer": "yes",
         "evidence": "The state names appear nearly black on white."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Although all positive values sit past the right tips, this is a crime statistics chart with no IBCS context."
-      },
       "value-label-selective-line": {
         "answer": "n/a",
         "evidence": "There are no line points in the assault-rate plot."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All the assault rates are positive."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -535,10 +511,6 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy state names sit on very light blue-grey."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Although all positive values sit past the right tips, this is a crime statistics chart with no IBCS context."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -1418,6 +1390,105 @@
           "rule": "value-label-negative-format",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:4c056ef4468c2ed4a77135e7dbac3fa5912ca5509b174f24aca279f540c85d1a",
+      "checklist": "sha256:ef6b7f32ae93a606de8290eacbe2d4f95c1a266f4553d08bf0af72cbf73b61a4",
+      "images": {
+        "clinical": "sha256:9fef37b97cad9d3382767020139c48ea3626ad96acc9b1836b597a136f2f259a",
+        "consulting": "sha256:acea7dce6739abccb4a36d84ac6d3d131cb6f48592079926bd44b30acaf13cb4",
+        "editorial": "sha256:78dedcbd41f94c973f0a4576a180d9a373d2675816bbf4bfd5732017755bb556",
+        "midnight": "sha256:3d1ac2b8b6a6eb243cca971133b6f5b635b480ca1268770abe7df58afc8f6ab0",
+        "neutral": "sha256:16c47f565df01c6f4e0eb6c2d75324d0207b38119ba6544d9ec8eb5d8a89a418",
+        "technical": "sha256:b4e184462c607dc19a7092a93717d639a9eab1920d4fc7e37bbd0f0a94c4a7bc"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Although all positive values sit past the right tips, this is a crime statistics chart with no IBCS context."
+          }
+        },
+        "consulting": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Although all positive values sit past the right tips, this is a crime statistics chart with no IBCS context."
+          }
+        },
+        "editorial": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Although all positive values sit past the right tips, this is a crime statistics chart with no IBCS context."
+          }
+        },
+        "midnight": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Although all positive values sit past the right tips, this is a crime statistics chart with no IBCS context."
+          }
+        },
+        "neutral": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Although all positive values sit past the right tips, this is a crime statistics chart with no IBCS context."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All the assault rates are positive."
+          }
+        },
+        "technical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Although all positive values sit past the right tips, this is a crime statistics chart with no IBCS context."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-negative-format",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
     }

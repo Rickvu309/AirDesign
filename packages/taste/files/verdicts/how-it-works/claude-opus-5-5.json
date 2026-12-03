@@ -23,7 +23,7 @@
       },
       "how-it-works-icon-inside-its-step": {
         "answer": "n/a",
-        "evidence": "No icons on the steps: each step has a dark numbered circle (1–4) on a thin connecting line, followed by a bold label such as 'Earn cashback' and a grey sub-line."
+        "evidence": "No icons on the steps: each of the four steps is marked by a dark numbered circle 1-4 on a connecting line, with a bold title and grey caption such as 'Pay by card / Anywhere that takes Visa'."
       }
     },
     "consulting": {
@@ -60,5 +60,28 @@
         "evidence": "No icons: dark navy numbered circles on a slate connector, each followed by a bold title ('Pay by card') and slate detail line; nothing pictorial appears in or near the steps."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:2751d1d1420d2a79c959da5fb33b9479bb099b922e0113b2c106f3f85e7b0073",
+      "checklist": "sha256:b12b5a6e9c728e71d563770d7db1834f0870f8dcdfe29ee118148fe8367dbb4e",
+      "images": {
+        "clinical": "sha256:efba44adfe6a6f97fb3dc3a76c8c2518c0b8a9d963ecafcd89918dead28dec40",
+        "consulting": "sha256:e02c8926c1b839779a8cca3d682b95ff48ecb34834ba9a2309f6c76465c35d51",
+        "editorial": "sha256:f35801782c4d5cb07074ca1a20875a79a80183a90fe6d4d620d13dbd9a9c8eee",
+        "midnight": "sha256:64c67bd35b3414c02e4cdbb4fd31f5668baf98a09d0a831e280d9962959f95ac",
+        "neutral": "sha256:55507e5329c2a2bd4b3754aae014ad92b82914ef0fd0291c98502546138bcf43",
+        "technical": "sha256:e0694b537af3f4978c6237a537a487933900f39059d269a9d35383c31c3429ad"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "how-it-works-icon-inside-its-step": {
+            "answer": "n/a",
+            "evidence": "No icons on the steps: each step has a dark numbered circle (1–4) on a thin connecting line, followed by a bold label such as 'Earn cashback' and a grey sub-line."
+          }
+        }
+      }
+    }
+  ]
 }

@@ -8,8 +8,9 @@
   },
   "date": "2026-12-03",
   "images": {
+    "consulting": "sha256:7bb48e8264a9805cc47dc734de671f663a801083c0eea28378bcc59aaa2db46b",
     "editorial": "sha256:4ba12b4a345a47b141425844d2f72c1e3ebb0f2bd99b88f3d06a7332229c49b7",
-    "consulting": "sha256:7bb48e8264a9805cc47dc734de671f663a801083c0eea28378bcc59aaa2db46b"
+    "midnight": "sha256:75f6f610448e9fda4a27a5a12acf2df094e2a05e246dc474a4bb24cdd252bce7"
   },
   "answers": {
     "consulting": {
@@ -22,6 +23,16 @@
       "list-item-icon-consistency": {
         "answer": "n/a",
         "evidence": "No icons on list items: the four fishbone cause branches (People, Process, Systems, Carriers) list two causes each with plain round bullet dots."
+      }
+    },
+    "midnight": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No sequential or ranked lists: the four fishbone ribs (People, Process, Systems, Carriers) attach unordered pairs of untested possible causes leading to 'Why did 18% of online orders ship late in Q3?', such as 'Too few night-shift pickers' and 'Untrained new starters' under People."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "All eight white-bulleted items across the four ribs—'Too few night-shift pickers', 'Untrained new starters', 'Next-day wait after 6 pm', 'Manual checks on large orders', 'Four-hour lag in stock counts', 'Label printer outages', 'Missed collection slots', and 'Full rural routes'—end cleanly without trailing semicolons, commas, or conjunctions."
       }
     }
   }

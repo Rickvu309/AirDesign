@@ -21,10 +21,6 @@
         "answer": "yes",
         "evidence": "Each step has a note in the right column on its own row, such as 'Subtract 3y from both sides'."
       },
-      "worked-example-validity": {
-        "answer": "yes",
-        "evidence": "No wrong step is presented, so no prompt is needed."
-      },
       "worked-example-focus": {
         "answer": "yes",
         "evidence": "One problem solved by one method of balancing both sides."
@@ -62,10 +58,6 @@
       "worked-example-reasoning": {
         "answer": "yes",
         "evidence": "Grey notes align on each step's row, so each operation matches its equation."
-      },
-      "worked-example-validity": {
-        "answer": "yes",
-        "evidence": "No wrong step is shown."
       },
       "worked-example-focus": {
         "answer": "yes",
@@ -105,10 +97,6 @@
         "answer": "yes",
         "evidence": "Each note shares a row with its equation."
       },
-      "worked-example-validity": {
-        "answer": "yes",
-        "evidence": "No incorrect step is presented."
-      },
       "worked-example-focus": {
         "answer": "yes",
         "evidence": "One problem, one method."
@@ -146,10 +134,6 @@
       "worked-example-reasoning": {
         "answer": "yes",
         "evidence": "Notes sit on the same row as each equation."
-      },
-      "worked-example-validity": {
-        "answer": "yes",
-        "evidence": "No wrong step is shown."
       },
       "worked-example-focus": {
         "answer": "yes",
@@ -189,10 +173,6 @@
         "answer": "yes",
         "evidence": "Each grey note shares a row with its step."
       },
-      "worked-example-validity": {
-        "answer": "yes",
-        "evidence": "No wrong step is presented."
-      },
       "worked-example-focus": {
         "answer": "yes",
         "evidence": "One problem, one method."
@@ -231,10 +211,6 @@
         "answer": "yes",
         "evidence": "Each note is on the same row as its equation."
       },
-      "worked-example-validity": {
-        "answer": "yes",
-        "evidence": "No wrong step is shown."
-      },
       "worked-example-focus": {
         "answer": "yes",
         "evidence": "One problem, one method."
@@ -250,10 +226,6 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "Plain words match the algebraic changes."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
       },
       "label-contrast": {
         "answer": "yes",
@@ -675,6 +647,105 @@
           "rule": "label-bar-category-alignment",
           "reasons": ["absence-evidence"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:80020da85a4a76567abb369883adee65d60e78b9647b46816abc0ef819db6464",
+      "checklist": "sha256:cc8ce0bacb5522b4f86f5ddd713e74a4ce522661f27e0725cc78ab8a471d56ab",
+      "images": {
+        "clinical": "sha256:83af3f3b25f85f4c82e4883e1317d75c0b5ae36dc6b5089d4e09ad4f26eafc4b",
+        "consulting": "sha256:889bca928f19c4109e506e250beecba193e3e68de8d8028284ad315427f135f0",
+        "editorial": "sha256:b5b67eb961ac085cf75791326d48d58f4bb354acf5c6cf18513b124bfc337b3b",
+        "midnight": "sha256:a5c0bebe18e80c40dd46a2611b92d7402f3e3538581f353eeb71e7d62c7f4595",
+        "neutral": "sha256:fa86784851f4eb2ddb2c0791e6ec4b91ca29ffbeabb3c3a60a43be4adde78801",
+        "technical": "sha256:22504ed28e106773ce323ff530dd534097d284c467d498004fd7f245b53616f3"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "worked-example-validity": {
+            "answer": "yes",
+            "evidence": "No wrong step is presented, so no prompt is needed."
+          }
+        },
+        "consulting": {
+          "worked-example-validity": {
+            "answer": "yes",
+            "evidence": "No wrong step is shown."
+          }
+        },
+        "editorial": {
+          "worked-example-validity": {
+            "answer": "yes",
+            "evidence": "No incorrect step is presented."
+          }
+        },
+        "midnight": {
+          "worked-example-validity": {
+            "answer": "yes",
+            "evidence": "No wrong step is shown."
+          }
+        },
+        "neutral": {
+          "worked-example-validity": {
+            "answer": "yes",
+            "evidence": "No wrong step is presented."
+          }
+        },
+        "technical": {
+          "worked-example-validity": {
+            "answer": "yes",
+            "evidence": "No wrong step is shown."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "No bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "worked-example-validity",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh", "gpt-6.2-sol"]
+        },
+        {
+          "style": "consulting",
+          "rule": "worked-example-validity",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh", "gpt-6.2-sol"]
+        },
+        {
+          "style": "editorial",
+          "rule": "worked-example-validity",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh", "gpt-6.2-sol"]
+        },
+        {
+          "style": "midnight",
+          "rule": "worked-example-validity",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh", "gpt-6.2-sol"]
+        },
+        {
+          "style": "neutral",
+          "rule": "worked-example-validity",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh", "gpt-6.2-sol"]
+        },
+        {
+          "style": "technical",
+          "rule": "worked-example-validity",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh", "gpt-6.2-sol"]
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh", "gpt-6.2-sol"]
         }
       ]
     }

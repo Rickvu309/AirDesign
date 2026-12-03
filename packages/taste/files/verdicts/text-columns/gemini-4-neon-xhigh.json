@@ -1,0 +1,28 @@
+{
+  "block": "text-columns",
+  "definition": "sha256:bf6b420557ea167bbb509078137268f0a4775c6bdf248278f0dcd4bccf2531c1",
+  "checklist": "sha256:b8aa31537c0b6d8c21051b360e33b0818f6adbea139bea95441a4aa791b169e6",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:eb650d6f820840be5e4354bede34d031e946120569e8e5117a3e5a866fc1a34f",
+    "consulting": "sha256:d148eb963cf3d9600d1273a01b2b6cf7512b1e8a55ca8d12932bc8680e2f42b0"
+  },
+  "answers": {
+    "clinical": {
+      "tc-icons-all-or-none": {
+        "answer": "n/a",
+        "evidence": "No icons are used anywhere in the columns; three unbordered text columns ('Online orders lead our growth', 'Delivery gets cheaper with volume', 'Stores still close the sale') display only bold humanist sans-serif titles directly over four-line paragraphs on white."
+      }
+    },
+    "consulting": {
+      "tc-icons-all-or-none": {
+        "answer": "n/a",
+        "evidence": "No icons accompany any column; three side-by-side prose blocks set in deep-navy sans-serif rely solely on bold headings and four-line body text covering 38% online growth, 4% lower drop costs per 1,000 orders, and 18% higher online ordering near stores."
+      }
+    }
+  }
+}

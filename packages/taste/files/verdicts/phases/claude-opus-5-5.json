@@ -40,6 +40,10 @@
       "list-item-icon-consistency": {
         "answer": "n/a",
         "evidence": "No icons on list items: numbered lines in a grotesque sans under rust 'Open in Benelux' chevron; captions 'Done · Q1–Q2 2027' etc. are text only."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Not unordered: each of the three chevron phases (Nordics, Benelux, Germany) lists steps numbered 1-3 in a sequence such as decide, hire, then open 30 stores."
       }
     },
     "midnight": {

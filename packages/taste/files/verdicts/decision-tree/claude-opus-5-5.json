@@ -8,13 +8,27 @@
   },
   "date": "2026-12-03",
   "images": {
-    "consulting": "sha256:836bd04920315c1cb30e7b449b8670f40aebc57d36db17b901b4311004cd631e"
+    "consulting": "sha256:836bd04920315c1cb30e7b449b8670f40aebc57d36db17b901b4311004cd631e",
+    "midnight": "sha256:e5313a2f058d94b50beb703eed8f4373005b5bfc271ffea10728a5da62ff9032",
+    "neutral": "sha256:df6a0d3710228036ca29906f4d748777dfc0cf1a4357877ebeeaf34376caef3e"
   },
   "answers": {
     "consulting": {
       "dtree-outcomes-explained": {
         "answer": "n/a",
         "evidence": "Outcomes do not differ: all nine end boxes, Board approval through Manager approval, share one periwinkle fill and rectangular shape, while questions sit in grey boxes."
+      }
+    },
+    "midnight": {
+      "dtree-outcomes-explained": {
+        "answer": "n/a",
+        "evidence": "No outcomes that differ in colour or shape: all nine leaves from Board approval to Manager approval are the same slate-blue rectangles with white bold text on the dark navy slide."
+      }
+    },
+    "neutral": {
+      "dtree-outcomes-explained": {
+        "answer": "n/a",
+        "evidence": "No outcomes that differ in colour or shape: every leaf, including Refusal and Self-install, is the same periwinkle box with dark bold text, while questions sit in pale grey boxes."
       }
     }
   }

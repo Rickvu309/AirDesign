@@ -1,0 +1,49 @@
+{
+  "block": "before-and-after",
+  "definition": "sha256:730d2b08765bbd3eb9ee419dc1f72a26a70bf7c1362ab1bf76f192b8c59a2f9b",
+  "checklist": "sha256:64e2e9e7e6d69c51ca481627cec4eb79ed964450a574c6178eb7e96be033ad3b",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:0012ba17c836ac39ca8f5f1dbf7d86bcd4b908153ac113b17fb94b1e66a93f56",
+    "consulting": "sha256:5d7db89e495a15c301ee0b086edc2af9dca78068f1346365a7819e6dc6cf1295",
+    "editorial": "sha256:2b07a186c0ddba831afad2156f7f5e10dd9bc0b52e2748c2876716ad835a1a71",
+    "midnight": "sha256:bdd178ced3b0e20446b858ddce0d2e42e56fa6e5f1f2f077f6190f12bf01b070",
+    "neutral": "sha256:57d178a213cd8516d8145d8973fd852ad1b89768b7aa3d5099150794e321e8e2"
+  },
+  "answers": {
+    "clinical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: four operational rows (Dispatch through Jobs a day) compare today and 2028 statements inside uniform-width light tint panels linked by arrows, ending in a right-aligned Change column (+24 pts, +1.5 jobs)."
+      }
+    },
+    "consulting": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars to align against: the slide arranges a two-state transition table under a dark rule ('Field service today' to 'Field service, target 2028'), pairing equal-length sentence boxes such as '61% of jobs close on the first visit' and '85% of jobs close on the first visit'."
+      }
+    },
+    "editorial": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Absent horizontal bar chart: left-aligned bold row titles sit beside fixed-width sand-filled prose cards connected by brown rightward arrows—for example, van stock shifting from $11k to $9k of parts—rather than value-scaled bars."
+      }
+    },
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars appear here: set on a dark navy canvas beneath a white divider line, eight identically sized slate text containers trace four workflow shifts ('Branch planners assign jobs overnight' to 'One system assigns jobs as calls arrive') with 'Same day' to '+1.5 jobs' at far right."
+      }
+    },
+    "neutral": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Lacks horizontal bars altogether: four tabular rows display paired prose descriptions inside constant-width pale gray boxes joined by mid-gray arrows—such as 4.1 versus 5.6 jobs a day—followed by a summary delta column on the right."
+      }
+    }
+  }
+}

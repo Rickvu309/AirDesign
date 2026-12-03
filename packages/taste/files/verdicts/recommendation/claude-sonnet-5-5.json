@@ -49,10 +49,6 @@
         "answer": "yes",
         "evidence": "Items all start with a present-tense verb: Saves, Pays back, Keeps."
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Reasons are not sequential or ranked."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "Reasons use bullets."
@@ -65,13 +61,13 @@
         "answer": "yes",
         "evidence": "No trailing commas, semicolons or conjunctions."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Plain bullets, no icons."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark text on white."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: the Rationale column has three plain round-bullet lines (Saves $4.2M a year, Pays back the $9.5M move, Keeps next-day delivery) on a white slide with a grey-headed Recommendation box."
       }
     },
     "consulting": {
@@ -107,10 +103,6 @@
         "answer": "yes",
         "evidence": "Saves, Pays back, Keeps: parallel verb-led items."
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "No sequence or ranking."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "Bullets used."
@@ -119,10 +111,6 @@
         "answer": "yes",
         "evidence": "Introduced by 'Rationale'."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No icons."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-black on white."
@@ -130,6 +118,14 @@
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "The three Rationale bullets end after 'logistics costs', '27 months' and 'customers' with no semicolon, comma or conjunction."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: three parallel rationale lines carry plain dot bullets, not numerals, beside a light grey Recommendation header box with dark bold text about the Midlands hub."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: the three Rationale lines start with simple dot bullets only, and the grey Recommendation card holds one bold sentence about consolidating the three warehouses."
       }
     },
     "editorial": {
@@ -165,10 +161,6 @@
         "answer": "yes",
         "evidence": "All items start with a verb in the third person: Saves, Pays back, Keeps."
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Not sequential."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "Bullets used."
@@ -181,13 +173,13 @@
         "answer": "yes",
         "evidence": "No trailing punctuation."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Bullets only."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark text on cream."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icon-led list: on the warm cream slide the Rationale lines use plain black dot bullets, and the Recommendation box has a beige header band over a thin-bordered body."
       }
     },
     "midnight": {
@@ -235,13 +227,13 @@
         "answer": "yes",
         "evidence": "No trailing punctuation."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No icons."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "White on dark navy."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: white text on the dark navy slide shows three dot-bulleted rationale lines, with the Recommendation card drawn as a rounded dark panel with a slightly lighter header."
       }
     },
     "neutral": {
@@ -289,10 +281,6 @@
         "answer": "yes",
         "evidence": "No trailing punctuation."
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Plain bullets."
-      },
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-black on white."
@@ -300,6 +288,10 @@
       "list-item-numbering": {
         "answer": "n/a",
         "evidence": "Three Rationale bullets beside a rounded Recommendation box; the reasons are parallel, not ordered."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icon-led list: the pure white neutral slide has three dot-bulleted rationale lines, and a rounded Recommendation card with a pale blue-grey header band on the left."
       }
     },
     "technical": {
@@ -335,10 +327,6 @@
         "answer": "yes",
         "evidence": "Saves, Pays back, Keeps are parallel."
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Reasons are not ordered."
-      },
       "list-item-unordered": {
         "answer": "yes",
         "evidence": "Bullets used."
@@ -350,10 +338,6 @@
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "No trailing punctuation."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No icons."
       },
       "list-item-contrast": {
         "answer": "yes",
@@ -430,6 +414,118 @@
           "rule": "list-item-numbering",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-opus-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:1b5d26094480f869965dc163123d0f3fde7add8f3c6ba01d788d34579ee726f6",
+      "checklist": "sha256:08b8041d05c256f04f5ee3b56797c8730a52018b99c9d2db2dc27ef160b82888",
+      "images": {
+        "clinical": "sha256:21de74bdc9509aa3109bbd4ce6e87b4960bc514495ecb428c7620152623ee478",
+        "consulting": "sha256:51198f2c16ef98508891589b734c3d5ecf7d0fab76e77bd6c4ebea6534380da1",
+        "editorial": "sha256:6f69ddf7e825b27199eb9179fa9e5596c644bf51af6c007b372932fe7ac761a7",
+        "midnight": "sha256:3ae7340cbf05628d8725270dad81a07270cbdc06f0022119d6187b8fae100399",
+        "neutral": "sha256:d5905f454479e8165e5350f037d0c4bbcb8539917bcfebaee6745abbb4ae9bbb",
+        "technical": "sha256:4ae23e1d668cb124f84a948536c93ef0ef351c1592d6915bbee9d781f1ea3b02"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Reasons are not sequential or ranked."
+          }
+        },
+        "consulting": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No sequence or ranking."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons."
+          }
+        },
+        "editorial": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Bullets only."
+          }
+        },
+        "midnight": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons."
+          }
+        },
+        "neutral": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Plain bullets."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:1b5d26094480f869965dc163123d0f3fde7add8f3c6ba01d788d34579ee726f6",
+      "checklist": "sha256:08b8041d05c256f04f5ee3b56797c8730a52018b99c9d2db2dc27ef160b82888",
+      "images": {
+        "clinical": "sha256:21de74bdc9509aa3109bbd4ce6e87b4960bc514495ecb428c7620152623ee478",
+        "consulting": "sha256:51198f2c16ef98508891589b734c3d5ecf7d0fab76e77bd6c4ebea6534380da1",
+        "editorial": "sha256:6f69ddf7e825b27199eb9179fa9e5596c644bf51af6c007b372932fe7ac761a7",
+        "midnight": "sha256:3ae7340cbf05628d8725270dad81a07270cbdc06f0022119d6187b8fae100399",
+        "neutral": "sha256:d5905f454479e8165e5350f037d0c4bbcb8539917bcfebaee6745abbb4ae9bbb",
+        "technical": "sha256:4ae23e1d668cb124f84a948536c93ef0ef351c1592d6915bbee9d781f1ea3b02"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Not sequential."
+          }
+        },
+        "technical": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Reasons are not ordered."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons."
+          }
+        },
+        "clinical": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Plain bullets, no icons."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-numbering",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "gemini-4-hydrogen-high"]
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "gpt-6.2-sol"]
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "gpt-6.2-sol"]
         }
       ]
     }
