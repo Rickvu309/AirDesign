@@ -113,7 +113,7 @@ export function AiraComposer({
               if (!event.currentTarget.disabled) onFocusChange(false)
             }}
           />
-          <span className="grid h-8 shrink-0 grid-cols-[repeat(3,var(--space-32))] items-center gap-1">
+          <span className="flex h-8 shrink-0 items-center gap-1">
             <input
               ref={picker}
               type="file"
@@ -126,23 +126,25 @@ export function AiraComposer({
                 event.currentTarget.value = ""
               }}
             />
-            <PromptInputButton
-              className="size-8 rounded-full text-quiet hover:bg-line hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40"
-              aria-label={airaCopy.attachFiles}
-              title={airaCopy.attachFiles}
-              disabled={waiting || working || reading}
-              onClick={(event) => {
-                event.stopPropagation()
-                picker.current?.click()
-              }}
-            >
-              <Paperclip size={16} aria-hidden="true" />
-            </PromptInputButton>
+            {working && answering ? null : (
+              <PromptInputButton
+                className="size-8 rounded-full text-quiet hover:bg-line hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40"
+                aria-label={airaCopy.attachFiles}
+                title={airaCopy.attachFiles}
+                disabled={waiting || working || reading}
+                onClick={(event) => {
+                  event.stopPropagation()
+                  picker.current?.click()
+                }}
+              >
+                <Paperclip size={16} aria-hidden="true" />
+              </PromptInputButton>
+            )}
             {!working || answering ? (
               <PromptInputButton
                 type="submit"
                 className={cn(
-                  "col-start-2 size-8 rounded-full bg-white text-foreground disabled:cursor-not-allowed disabled:opacity-40",
+                  "size-8 rounded-full bg-white text-foreground disabled:cursor-not-allowed disabled:opacity-40",
                   surfaceShadow,
                   buttonRing,
                 )}
@@ -153,11 +155,7 @@ export function AiraComposer({
               </PromptInputButton>
             ) : null}
             {working ? (
-              <PromptInputButton
-                className={cn("col-start-3 size-8 rounded-full", buttonRing)}
-                aria-label="Stop"
-                onClick={onStop}
-              >
+              <PromptInputButton className={cn("size-8 rounded-full", buttonRing)} aria-label="Stop" onClick={onStop}>
                 <span className="grid size-7 place-items-center rounded-full bg-ink">
                   <span className="size-2.5 rounded-xs bg-white" />
                 </span>

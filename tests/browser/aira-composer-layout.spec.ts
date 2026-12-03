@@ -30,10 +30,11 @@ test("Stop stays under the pointer when Aira asks a question", async ({ page, co
   const send = panel.getByRole("button", { name: airaCopy.send, exact: true })
   const answer = panel.getByRole("button", { name: airaCopy.answer, exact: true })
   const composer = panel.locator('[data-slot="prompt-input"]')
-  const controls = async () => [await field.boundingBox(), await attach.boundingBox(), await composer.boundingBox()]
+  const controls = async () => [await field.boundingBox(), await composer.boundingBox()]
   await field.fill("Draft the opening.")
   const idle = await controls()
   const sendSlot = await send.boundingBox()
+  const attachSlot = await attach.boundingBox()
   await field.press("Enter")
   await expect(stop).toBeVisible()
   await field.fill("Keep it concise.")
@@ -42,7 +43,8 @@ test("Stop stays under the pointer when Aira asks a question", async ({ page, co
   turn.release()
   await expect(answer).toBeEnabled()
   expect(await stop.boundingBox()).toEqual(stopSlot)
-  expect(await answer.boundingBox()).toEqual(sendSlot)
+  expect(await answer.boundingBox()).toEqual(attachSlot)
+  await expect(attach).toHaveCount(0)
   expect(await controls()).toEqual(working)
   expect(working).toEqual(idle)
   if (stopSlot === null) throw new Error("Stop must have a position")
@@ -51,6 +53,7 @@ test("Stop stays under the pointer when Aira asks a question", async ({ page, co
   await expect(field).toHaveValue("Keep it concise.")
   expect(await controls()).toEqual(idle)
   expect(await send.boundingBox()).toEqual(sendSlot)
+  expect(await attach.boundingBox()).toEqual(attachSlot)
 })
 
 test("Aira keeps the input controls still while a file read fails", async ({ page, context, stack }) => {
