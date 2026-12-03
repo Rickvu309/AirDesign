@@ -1,44 +1,19 @@
 import {
-  boundValue,
   deckOf,
   type Node,
   onDeck,
   type PlacementRules,
   propOf,
+  refitBox,
   type Props,
   sameValue,
   type TreeNode,
-  type Variables,
 } from "@airdesign/doom"
 
 import { BlockPropertyError } from "./block-props.js"
 import { kitFor } from "./parts/index.js"
 import { variablesOf } from "./variables.js"
 import { block, blockDefinitions, linkedTree } from "./blocks/index.js"
-
-function boxAfter(node: Node, variables: Variables, before: Props["size"], size: Props["size"]) {
-  const box = propOf(node, "box")
-  if (box === undefined) return undefined
-  const bound = propOf(node, "bound")
-  const valueOf = (side: "x" | "y" | "w" | "h") => {
-    const field = `box.${side}`
-    const name = bound?.[field]
-    const value = name === undefined ? undefined : boundValue(variables, name, field)
-    return typeof value === "number" ? value : undefined
-  }
-  const fit = (position: "x" | "y", length: "w" | "h") => {
-    const start = valueOf(position)
-    const extent = valueOf(length)
-    if (before[length] === size[length]) return [start ?? box[position], extent ?? box[length]] as const
-    const ratio = size[length] / before[length]
-    const available = size[length] - Math.max(0, start ?? 0)
-    const span = extent ?? Math.min(box[length] * ratio, Math.max(0, available))
-    return [start ?? Math.max(0, Math.min(box[position] * ratio, size[length] - span)), span] as const
-  }
-  const [x, w] = fit("x", "w")
-  const [y, h] = fit("y", "h")
-  return { ...box, x, y, w, h }
-}
 
 function withRefit(tree: TreeNode, node: Node, box: Props["box"]): TreeNode {
   const props = typeof tree.props === "function" ? undefined : tree.props
@@ -88,7 +63,7 @@ export const restyledBlocks: NonNullable<PlacementRules["restyle"]> = function* 
       if (error instanceof BlockPropertyError) continue
       throw error
     }
-    const room = boxAfter(node, variables, before.size, size)
+    const room = refitBox(node, variables, before.size, size)
     const held = propOf(node, "box")
     const refit =
       resized &&

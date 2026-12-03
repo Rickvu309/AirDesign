@@ -6,7 +6,8 @@ import { test } from "node:test"
 import { fileURLToPath } from "node:url"
 
 import { answerIssues, templatedEvidence } from "../packages/taste/src/testing/verdict-evidence.ts"
-import { assertJudgeVendor, pngHash, readJson, recordAnswers, renameModel, writeJson } from "./judge-record.mjs"
+import { assertJudgeVendor } from "./judge-models.mjs"
+import { pngHash, readJson, recordAnswers, renameModel, writeJson } from "./judge-record.mjs"
 import { imageOf, requested, sheetName } from "./judge-sheet.mjs"
 
 const root = mkdtempSync(path.join(os.tmpdir(), "judge-record-test-"))
@@ -191,6 +192,24 @@ const rename = (extra = {}) =>
     date: "2026-12-04",
     ...extra,
   })
+for (const [to, error] of [
+  ["claude-opus-5.5", /Unknown judge model/],
+  ["claude-sonnet", /Legacy judge.*exact model id/],
+  ["gpt-6.2-sol", /requires "openai", got "anthropic"/],
+]) {
+  await test(`rename refuses ${to} without moving the original verdict`, () => {
+    const verdictsDir = mkdtempSync(path.join(root, "rename-"))
+    const folder = path.join(verdictsDir, "column")
+    const from = "claude-opus-5-5"
+    const original = { ...executed, judge: { vendor: "anthropic", model: from } }
+    const source = path.join(folder, `${from}--grouped.json`)
+    mkdirSync(folder)
+    writeJson(source, original)
+    assert.throws(() => rename({ verdictsDir, from, to }), error)
+    assert.deepEqual(readJson(source), original)
+    assert.deepEqual(globSync("*.json", { cwd: folder }), [`${from}--grouped.json`])
+  })
+}
 assert.throws(() => rename({ reason: " " }), /reason/)
 assert.deepEqual(rename(), [
   { from: "column/gemini-4-hydrogen--grouped.json", to: "column/gemini-4-hydrogen-high--grouped.json" },
