@@ -216,11 +216,6 @@ function partSettingsOffenders(sources: readonly Source[]) {
     .sort()
 }
 
-const legacyAxisHelpers = new Map([
-  ["./chart.js", new Set(["valueTicks", "valueLabels", "acrossLabels"])],
-  ["./interval-plot.js", new Set(["intervalPlot"])],
-])
-
 const nonValueGridlines: Readonly<Record<string, string>> = {
   "blocks/box-plot.ts": "Median: ",
   "blocks/diverging-bar.ts": "Total rule",
@@ -244,29 +239,14 @@ function placedName(props: ts.Expression | undefined, file: ts.SourceFile): stri
 function axisOffenders({ file, source }: Source): string[] {
   if (file === "parts/value-axis.ts") return []
   const parsed = ts.createSourceFile(file, source, ts.ScriptTarget.Latest)
-  const helpers = new Map<string, string>()
   const found: string[] = []
   let guide = nonValueGridlines[file]
-  for (const node of parsed.statements) {
-    if (!ts.isImportDeclaration(node) || !ts.isStringLiteral(node.moduleSpecifier)) continue
-    const names = node.importClause?.namedBindings
-    const legacy = legacyAxisHelpers.get(node.moduleSpecifier.text)
-    if (legacy === undefined || names === undefined || !ts.isNamedImports(names)) continue
-    for (const { propertyName, name } of names.elements) {
-      const original = (propertyName ?? name).text
-      if (legacy.has(original)) helpers.set(name.text, original)
-    }
-  }
   function visit(node: ts.Node) {
     if (ts.isCallExpression(node)) {
       const {
         expression,
         arguments: [part, props],
       } = node
-      if (ts.isIdentifier(expression)) {
-        const helper = helpers.get(expression.text)
-        if (helper !== undefined) found.push(helper)
-      }
       if (
         ts.isPropertyAccessExpression(expression) &&
         expression.name.text === "part" &&
@@ -291,13 +271,6 @@ function axisOffenders({ file, source }: Source): string[] {
   visit(parsed)
   return found.map((offender) => `${file}: ${offender}`)
 }
-
-const valueAxisDebt = [
-  "blocks/chart.ts: gridline",
-  "blocks/chart.ts: tick",
-  "blocks/chart.ts: tick",
-  "blocks/interval-plot.ts: tick",
-]
 
 describe("only parts draw layers", () => {
   it("keeps variable data imports out of blocks and parts", () => {
@@ -338,8 +311,8 @@ describe("only parts draw layers", () => {
     expect(await blockDrawingOffenders({ file, source })).toContain(`${file} ${reason}`)
   })
 
-  it("assembles numeric ticks and gridlines through value-axis, up to the listed debt", () => {
-    expect([...sourcesIn("blocks"), ...sourcesIn("parts")].flatMap(axisOffenders).toSorted()).toEqual(valueAxisDebt)
+  it("assembles numeric ticks and gridlines through value-axis", () => {
+    expect([...sourcesIn("blocks"), ...sourcesIn("parts")].flatMap(axisOffenders).toSorted()).toEqual([])
   })
 
   it("rejects standalone gridlines and ticks on a positioning map", () => {

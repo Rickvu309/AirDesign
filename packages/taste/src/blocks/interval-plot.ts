@@ -14,7 +14,7 @@ const half = 1 / 2
 
 export const intervalRow = (index: number) => index * 2 + 1 + half
 
-export function intervalPlot(
+export function intervalValuePlot(
   {
     rows,
     pitch,
@@ -37,7 +37,6 @@ export function intervalPlot(
     readonly marks: readonly Child[]
   },
   kit: Kit,
-  scale: "labels" | "value-axis" = "labels",
 ): LayoutFrame {
   const last = rows.length
   const axis = intervalRow(last) - 1
@@ -124,57 +123,31 @@ export function intervalPlot(
             { name: "Reference label", text: words, size: "caption", emphasis: "emphasised", fit: "hug" },
             { plot: { x: reference, y: 0 } },
           ),
-          ...(scale === "labels"
-            ? ticks.at.map((x, at) =>
-                kit.part(
-                  "label",
-                  {
-                    name: `Tick: ${String(at + 1)}`,
-                    text: ticks.printed[at],
-                    size: "caption",
-                    emphasis: "muted",
-                    fit: "hug",
-                  },
-                  { plot: { x, y: last * 2 + 1 } },
-                ),
-              )
-            : [
-                kit.part("value-axis", {
-                  side: "bottom",
-                  at: last * 2 + 1,
-                  spacing: "centered",
-                  ticks: ticks.at.map((at, i) => ({ at, text: ticks.printed[i]!, name: `Tick: ${String(i + 1)}` })),
-                  emphasis: "muted",
-                }),
-              ]),
+          kit.part("value-axis", {
+            side: "bottom",
+            at: last * 2 + 1,
+            spacing: "centered",
+            ticks: ticks.at.map((at, i) => ({ at, text: ticks.printed[i]!, name: `Tick: ${String(i + 1)}` })),
+            emphasis: "muted",
+          }),
           ...marks,
           kit.part(
             "reference-line",
             { name: "Reference line", orientation: "vertical", emphasis: "emphasised" },
             { plot: { x: reference, y: [half, axis] } },
           ),
-          scale === "labels"
-            ? kit.part(
-                "reference-line",
-                { name: "Value axis", orientation: "horizontal", emphasis: "muted" },
-                { plot: { x: [ticks.low, ticks.high], y: axis } },
-              )
-            : kit.part("value-axis", {
-                side: "bottom",
-                ticks: [],
-                baseline: "muted",
-                baselineAt: axis,
-                baselineSpan: [ticks.low, ticks.high],
-                baselineName: "Value axis",
-              }),
+          kit.part("value-axis", {
+            side: "bottom",
+            ticks: [],
+            baseline: "muted",
+            baselineAt: axis,
+            baselineSpan: [ticks.low, ticks.high],
+            baselineName: "Value axis",
+          }),
         ],
       },
     ],
   }
-}
-
-export function intervalValuePlot(input: Parameters<typeof intervalPlot>[0], kit: Kit): LayoutFrame {
-  return intervalPlot(input, kit, "value-axis")
 }
 
 export function endpoint(
