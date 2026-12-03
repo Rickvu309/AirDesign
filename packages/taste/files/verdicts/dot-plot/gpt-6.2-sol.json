@@ -1,532 +1,1227 @@
 {
   "block": "dot-plot",
-  "definition": "sha256:cc552b652ebadf998825e88fd187b559eb58a1e8e3c55eb1f8fdab6ce16ba1a6",
+  "definition": "sha256:4b86dfbc3e9909c7987508e567464013ab8a9f19ffbbb348912c33b53a200d90",
   "checklist": "sha256:6ac14696067022a18b7e7efec8b8c636f56f140cc69aad3d9f6bb011ad1035d3",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
-  "answers": {
-    "clinical": {
-      "dot-two-per-row": {
-        "answer": "yes",
-        "evidence": "Each country has exactly two dots, hollow for 2019 and filled for 2024."
-      },
-      "dot-joined-change": {
-        "answer": "yes",
-        "evidence": "All seven pairs have an arrow pointing from the hollow earlier dot toward the filled later one."
-      },
-      "dot-order": {
-        "answer": "yes",
-        "evidence": "The increases descend from Brazil's 25 points to India 19, Kenya 15, Argentina 14, Mexico 13 and two 12-point rows."
-      },
-      "dot-named-dots": {
-        "answer": "yes",
-        "evidence": "The Brazil row labels the hollow dot 2019 and the filled dot 2024 beside their percentages."
-      },
-      "dot-no-bars-off-zero": {
-        "answer": "yes",
-        "evidence": "The cropped span uses endpoint dots and arrows only between the paired values, with no stems from an axis."
-      },
-      "dot-range-or-change": {
-        "answer": "yes",
-        "evidence": "The seven country rows compare changes in survey responses between two years."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "The percentages and endpoint years use dark slate text against white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The bold Brazil statement sits above the subtitle and dot rows."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Brazil's highlighted 26% to 51% arrow is the longest, supporting the headline."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle gives the share of adults reporting a great deal of influence in the seven listed countries in 2019 and 2024."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The dark bold title and blue-gray subtitle are distinct on white."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Country names align with their rows and each percentage sits beside its own dot."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Brazil is named the same way in the headline and first row, and the two year labels match the subtitle."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The names and percentages all read left to right."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Even Argentina, the longest country name shown, fits in full."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The country rows use dot-and-arrow pairs with no horizontal bars."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark slate country names and point labels sit directly on white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The citation gives Pew Research Center's Global Attitudes Survey, 2024 report, page 23."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The blue-gray source lettering is dark against white."
-      }
-    },
-    "consulting": {
-      "dot-two-per-row": {
-        "answer": "yes",
-        "evidence": "There is one open earlier dot and one solid later dot on every row."
-      },
-      "dot-joined-change": {
-        "answer": "yes",
-        "evidence": "The arrows run from each 2019 dot toward its corresponding 2024 point."
-      },
-      "dot-order": {
-        "answer": "yes",
-        "evidence": "Brazil through Turkey appear in descending change order, with Tunisia and Turkey tied at 12 points."
-      },
-      "dot-named-dots": {
-        "answer": "yes",
-        "evidence": "At the top row, 2019 is printed beside the open mark and 2024 beside the filled mark."
-      },
-      "dot-no-bars-off-zero": {
-        "answer": "yes",
-        "evidence": "All endpoints are dots and the intervening gray or blue arrows start beside the earlier point."
-      },
-      "dot-range-or-change": {
-        "answer": "yes",
-        "evidence": "The chart ranks per-country gaps between two shares of adults."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy values sit beside each point on the white field."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A large navy headline names the Brazil finding."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The top blue arrow shows a 25-point rise, larger than the gray arrows below it."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle supplies the response measured, adults in the seven charted countries and the 2019 and 2024 survey periods."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The navy title and medium-dark gray subtitle contrast with white."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each label is adjacent to the appropriate dot or on the same row as the country pair."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Brazil and the two years repeat the terms in the chart heading and subtitle."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The country names and both sets of values are set horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All seven country names are compact and shown in full."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The horizontal marks are arrows between dots, with no bars."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The country and endpoint labels are dark navy on white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The bottom citation identifies the Global Attitudes Survey and page 23 of Pew's 2024 report."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The gray source line is clearly visible against white."
-      }
-    },
-    "editorial": {
-      "dot-two-per-row": {
-        "answer": "yes",
-        "evidence": "Each row pairs one hollow starting dot with one filled ending dot."
-      },
-      "dot-joined-change": {
-        "answer": "yes",
-        "evidence": "Each start and end is connected by a right-pointing arrow, brown for Brazil and taupe on the other rows."
-      },
-      "dot-order": {
-        "answer": "yes",
-        "evidence": "The arrows decrease from Brazil's 25-point span to the 12-point spans for Tunisia and Turkey."
-      },
-      "dot-named-dots": {
-        "answer": "yes",
-        "evidence": "The first row writes 2019 by 26% beside the hollow mark and 2024 by 51% beside the filled mark."
-      },
-      "dot-no-bars-off-zero": {
-        "answer": "yes",
-        "evidence": "The abbreviated value span is encoded by dots with pairwise arrows and no baseline-to-value stems."
-      },
-      "dot-range-or-change": {
-        "answer": "yes",
-        "evidence": "Each country's 2019–2024 gap is shown on its own row for comparison."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "The endpoint numbers are near-black against the warm cream background."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The bold line about Brazil heads the exhibit."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The longest arrow is Brazil's, rising from 26% to 51% as the headline describes."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle defines the adult response, the seven-country scope and both years."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The near-black title and taupe subtitle stand against cream."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Percent labels flank their respective dots and the country names sit level with each pair."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The Brazil row uses the same country name as the headline and the same years as the subtitle."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All country, year and percentage text runs horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The country labels are all single words and fit in full."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are comparison arrows and dots, with no bar-category labels."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The country labels and values are dark on the light cream field."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The source names Pew Research Center, the Global Attitudes Survey, the 2024 report and page 23."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The dark taupe source text sits on cream."
-      }
-    },
-    "midnight": {
-      "dot-two-per-row": {
-        "answer": "yes",
-        "evidence": "Every row has a hollow 2019 marker and a filled 2024 marker, for two dots each."
-      },
-      "dot-joined-change": {
-        "answer": "yes",
-        "evidence": "The highlighted arrow and all six gray arrows point from the open mark toward the solid mark."
-      },
-      "dot-order": {
-        "answer": "yes",
-        "evidence": "The displayed differences are 25, 19, 15, 14, 13, 12 and 12 percentage points from top to bottom."
-      },
-      "dot-named-dots": {
-        "answer": "yes",
-        "evidence": "The top blue pair has the words 2019 and 2024 next to its respective values."
-      },
-      "dot-no-bars-off-zero": {
-        "answer": "yes",
-        "evidence": "Dots locate the values and arrows span only the changes, with no marks rising from an origin."
-      },
-      "dot-range-or-change": {
-        "answer": "yes",
-        "evidence": "The rows compare how much the share rose in each country across the two survey years."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Percentages and years appear nearly white against dark navy."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The white bold Brazil headline is distinct above the rows."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Brazil's blue arrow is visibly the longest, matching the claim of the biggest rise."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle defines the measure as the share of adults in the seven countries shown reporting a great deal of influence and gives both survey years."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The white title and pale slate subtitle contrast with the navy field."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Countries sit on their data rows and the white numerical labels sit beside the appropriate endpoints."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The first row uses Brazil from the headline and 2019 and 2024 from the subtitle."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Both the country column and the point annotations are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All country names are short enough for one line."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The rows have dot pairs and arrows with no horizontal bars."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The white country and value lettering is strong on navy."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The cited source is Pew's Global Attitudes Survey, 2024 report, page 23."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The source uses light slate lettering on dark navy."
-      }
-    },
-    "neutral": {
-      "dot-two-per-row": {
-        "answer": "yes",
-        "evidence": "The two dots on each row keep the same hollow-start and filled-end roles."
-      },
-      "dot-joined-change": {
-        "answer": "yes",
-        "evidence": "Each pair is connected with an arrow pointing to the later, filled endpoint."
-      },
-      "dot-order": {
-        "answer": "yes",
-        "evidence": "Comparisons descend in percentage-point change from Brazil's 25 through Mexico's 13 to Tunisia and Turkey's tied 12."
-      },
-      "dot-named-dots": {
-        "answer": "yes",
-        "evidence": "The first row labels the open dot 2019 and the solid dot 2024 in place."
-      },
-      "dot-no-bars-off-zero": {
-        "answer": "yes",
-        "evidence": "The plot shows values as dots without any bars or axis stems on the cropped scale."
-      },
-      "dot-range-or-change": {
-        "answer": "yes",
-        "evidence": "The exhibit compares gains across the seven country rows."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "The dark text for the percentages and years contrasts with white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold statement about Brazil heads the slide above the subtitle."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Brazil's 26% to 51% change is greater than the other six, as the title states."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle identifies the adult survey response and years within the seven countries listed in the figure."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black headline and dark gray subtitle appear on white."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each percentage is beside its dot and each country is level with its two values."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The Brazil row retains the headline's country name and the subtitle's year names."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All chart labels are printed left to right without rotation."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The seven country names fit without abbreviating any of them."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no bars beside the country column."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The near-black country names and values contrast with the white field."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The source specifies Pew Research Center's Global Attitudes Survey, the 2024 report and page 23."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Dark gray source text is legible on the white slide."
-      }
-    },
-    "technical": {
-      "dot-two-per-row": {
-        "answer": "yes",
-        "evidence": "There are two dots per country, with the open marker consistently earlier and the filled marker later."
-      },
-      "dot-joined-change": {
-        "answer": "yes",
-        "evidence": "Every arrow starts beside the earlier dot and points to the later one."
-      },
-      "dot-order": {
-        "answer": "yes",
-        "evidence": "The first five country gaps decline from 25 to 13 points and the last two are both 12 points."
-      },
-      "dot-named-dots": {
-        "answer": "yes",
-        "evidence": "Brazil's endpoints are labeled 2019 · 26% and 2024 · 51%, keyed to the two dot forms."
-      },
-      "dot-no-bars-off-zero": {
-        "answer": "yes",
-        "evidence": "Only dots locate the values and arrows link the paired endpoints without a baseline stem."
-      },
-      "dot-range-or-change": {
-        "answer": "yes",
-        "evidence": "Country rows compare the size of the change between the two survey years."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "The navy endpoint values stand out on pale blue-gray."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The large navy sentence above the subtitle is an identifiable title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The first row has the largest increase, 25 percentage points, and the headline names Brazil as the largest rise."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle gives the percentage measure, the seven countries shown as rows, and 2019 and 2024."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The navy and slate header text contrasts with the pale slide."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The label positions associate country names with rows and percentages with individual dots."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Brazil is spelled as in the headline and the first row repeats the subtitle's years."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Country names, years and values all sit level on their rows."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No country label in the chart is long enough to need shortening."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The visualization consists of points and change arrows with no bars."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The data and category labels use dark navy on pale blue-gray."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The source identifies Pew Research Center, the Global Attitudes Survey, the 2024 report and page 23."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The source text is dark slate against the pale background."
-      }
+  "date": "2026-12-03",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:cc552b652ebadf998825e88fd187b559eb58a1e8e3c55eb1f8fdab6ce16ba1a6",
+      "checklist": "sha256:6ac14696067022a18b7e7efec8b8c636f56f140cc69aad3d9f6bb011ad1035d3",
+      "images": {
+        "clinical": "sha256:b20581ed865733c71a8853d02cbfe3c0dacde17c6a75153a5925a791c0ed153c",
+        "consulting": "sha256:367a059117c3e5215f2e087f7f8afd3c2f099743563811b19fcc577b77343ea2",
+        "editorial": "sha256:31470f07034a18b682c115fa9dc37f13c6f5476ffb142cb5ff015e42a7a4fe7d",
+        "midnight": "sha256:34cdbadf1f3464a201b18bb927b6be118862407817c608beae231cbd9c3e00e5",
+        "neutral": "sha256:9a79d730f6cb9f73501f13b662f762f2a250191be9d2bfa4721e48b5db2b7178",
+        "technical": "sha256:0092d7fed556adb539362580441e22b15560f38979438b6a0deefb5e272c1c12"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:b20581ed865733c71a8853d02cbfe3c0dacde17c6a75153a5925a791c0ed153c",
+          "freshHash": "sha256:b20581ed865733c71a8853d02cbfe3c0dacde17c6a75153a5925a791c0ed153c",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:367a059117c3e5215f2e087f7f8afd3c2f099743563811b19fcc577b77343ea2",
+          "freshHash": "sha256:367a059117c3e5215f2e087f7f8afd3c2f099743563811b19fcc577b77343ea2",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:31470f07034a18b682c115fa9dc37f13c6f5476ffb142cb5ff015e42a7a4fe7d",
+          "freshHash": "sha256:31470f07034a18b682c115fa9dc37f13c6f5476ffb142cb5ff015e42a7a4fe7d",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "midnight": {
+          "judgedHash": "sha256:34cdbadf1f3464a201b18bb927b6be118862407817c608beae231cbd9c3e00e5",
+          "freshHash": "sha256:34cdbadf1f3464a201b18bb927b6be118862407817c608beae231cbd9c3e00e5",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "neutral": {
+          "judgedHash": "sha256:9a79d730f6cb9f73501f13b662f762f2a250191be9d2bfa4721e48b5db2b7178",
+          "freshHash": "sha256:9a79d730f6cb9f73501f13b662f762f2a250191be9d2bfa4721e48b5db2b7178",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "technical": {
+          "judgedHash": "sha256:0092d7fed556adb539362580441e22b15560f38979438b6a0deefb5e272c1c12",
+          "freshHash": "sha256:0092d7fed556adb539362580441e22b15560f38979438b6a0deefb5e272c1c12",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "dot-two-per-row": {
+            "answer": "yes",
+            "evidence": "Each country has exactly two dots, hollow for 2019 and filled for 2024."
+          },
+          "dot-joined-change": {
+            "answer": "yes",
+            "evidence": "All seven pairs have an arrow pointing from the hollow earlier dot toward the filled later one."
+          },
+          "dot-order": {
+            "answer": "yes",
+            "evidence": "The increases descend from Brazil's 25 points to India 19, Kenya 15, Argentina 14, Mexico 13 and two 12-point rows."
+          },
+          "dot-named-dots": {
+            "answer": "yes",
+            "evidence": "The Brazil row labels the hollow dot 2019 and the filled dot 2024 beside their percentages."
+          },
+          "dot-no-bars-off-zero": {
+            "answer": "yes",
+            "evidence": "The cropped span uses endpoint dots and arrows only between the paired values, with no stems from an axis."
+          },
+          "dot-range-or-change": {
+            "answer": "yes",
+            "evidence": "The seven country rows compare changes in survey responses between two years."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The percentages and endpoint years use dark slate text against white."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The bold Brazil statement sits above the subtitle and dot rows."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Brazil's highlighted 26% to 51% arrow is the longest, supporting the headline."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle gives the share of adults reporting a great deal of influence in the seven listed countries in 2019 and 2024."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The dark bold title and blue-gray subtitle are distinct on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Country names align with their rows and each percentage sits beside its own dot."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Brazil is named the same way in the headline and first row, and the two year labels match the subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The names and percentages all read left to right."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Even Argentina, the longest country name shown, fits in full."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The country rows use dot-and-arrow pairs with no horizontal bars."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate country names and point labels sit directly on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The citation gives Pew Research Center's Global Attitudes Survey, 2024 report, page 23."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The blue-gray source lettering is dark against white."
+          }
+        },
+        "consulting": {
+          "dot-two-per-row": {
+            "answer": "yes",
+            "evidence": "There is one open earlier dot and one solid later dot on every row."
+          },
+          "dot-joined-change": {
+            "answer": "yes",
+            "evidence": "The arrows run from each 2019 dot toward its corresponding 2024 point."
+          },
+          "dot-order": {
+            "answer": "yes",
+            "evidence": "Brazil through Turkey appear in descending change order, with Tunisia and Turkey tied at 12 points."
+          },
+          "dot-named-dots": {
+            "answer": "yes",
+            "evidence": "At the top row, 2019 is printed beside the open mark and 2024 beside the filled mark."
+          },
+          "dot-no-bars-off-zero": {
+            "answer": "yes",
+            "evidence": "All endpoints are dots and the intervening gray or blue arrows start beside the earlier point."
+          },
+          "dot-range-or-change": {
+            "answer": "yes",
+            "evidence": "The chart ranks per-country gaps between two shares of adults."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy values sit beside each point on the white field."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A large navy headline names the Brazil finding."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The top blue arrow shows a 25-point rise, larger than the gray arrows below it."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle supplies the response measured, adults in the seven charted countries and the 2019 and 2024 survey periods."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The navy title and medium-dark gray subtitle contrast with white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each label is adjacent to the appropriate dot or on the same row as the country pair."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Brazil and the two years repeat the terms in the chart heading and subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The country names and both sets of values are set horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All seven country names are compact and shown in full."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The horizontal marks are arrows between dots, with no bars."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The country and endpoint labels are dark navy on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The bottom citation identifies the Global Attitudes Survey and page 23 of Pew's 2024 report."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The gray source line is clearly visible against white."
+          }
+        },
+        "editorial": {
+          "dot-two-per-row": {
+            "answer": "yes",
+            "evidence": "Each row pairs one hollow starting dot with one filled ending dot."
+          },
+          "dot-joined-change": {
+            "answer": "yes",
+            "evidence": "Each start and end is connected by a right-pointing arrow, brown for Brazil and taupe on the other rows."
+          },
+          "dot-order": {
+            "answer": "yes",
+            "evidence": "The arrows decrease from Brazil's 25-point span to the 12-point spans for Tunisia and Turkey."
+          },
+          "dot-named-dots": {
+            "answer": "yes",
+            "evidence": "The first row writes 2019 by 26% beside the hollow mark and 2024 by 51% beside the filled mark."
+          },
+          "dot-no-bars-off-zero": {
+            "answer": "yes",
+            "evidence": "The abbreviated value span is encoded by dots with pairwise arrows and no baseline-to-value stems."
+          },
+          "dot-range-or-change": {
+            "answer": "yes",
+            "evidence": "Each country's 2019–2024 gap is shown on its own row for comparison."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The endpoint numbers are near-black against the warm cream background."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The bold line about Brazil heads the exhibit."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The longest arrow is Brazil's, rising from 26% to 51% as the headline describes."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle defines the adult response, the seven-country scope and both years."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black title and taupe subtitle stand against cream."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Percent labels flank their respective dots and the country names sit level with each pair."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The Brazil row uses the same country name as the headline and the same years as the subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All country, year and percentage text runs horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The country labels are all single words and fit in full."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are comparison arrows and dots, with no bar-category labels."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The country labels and values are dark on the light cream field."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The source names Pew Research Center, the Global Attitudes Survey, the 2024 report and page 23."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The dark taupe source text sits on cream."
+          }
+        },
+        "midnight": {
+          "dot-two-per-row": {
+            "answer": "yes",
+            "evidence": "Every row has a hollow 2019 marker and a filled 2024 marker, for two dots each."
+          },
+          "dot-joined-change": {
+            "answer": "yes",
+            "evidence": "The highlighted arrow and all six gray arrows point from the open mark toward the solid mark."
+          },
+          "dot-order": {
+            "answer": "yes",
+            "evidence": "The displayed differences are 25, 19, 15, 14, 13, 12 and 12 percentage points from top to bottom."
+          },
+          "dot-named-dots": {
+            "answer": "yes",
+            "evidence": "The top blue pair has the words 2019 and 2024 next to its respective values."
+          },
+          "dot-no-bars-off-zero": {
+            "answer": "yes",
+            "evidence": "Dots locate the values and arrows span only the changes, with no marks rising from an origin."
+          },
+          "dot-range-or-change": {
+            "answer": "yes",
+            "evidence": "The rows compare how much the share rose in each country across the two survey years."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Percentages and years appear nearly white against dark navy."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The white bold Brazil headline is distinct above the rows."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Brazil's blue arrow is visibly the longest, matching the claim of the biggest rise."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle defines the measure as the share of adults in the seven countries shown reporting a great deal of influence and gives both survey years."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The white title and pale slate subtitle contrast with the navy field."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Countries sit on their data rows and the white numerical labels sit beside the appropriate endpoints."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The first row uses Brazil from the headline and 2019 and 2024 from the subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Both the country column and the point annotations are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All country names are short enough for one line."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The rows have dot pairs and arrows with no horizontal bars."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The white country and value lettering is strong on navy."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The cited source is Pew's Global Attitudes Survey, 2024 report, page 23."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The source uses light slate lettering on dark navy."
+          }
+        },
+        "neutral": {
+          "dot-two-per-row": {
+            "answer": "yes",
+            "evidence": "The two dots on each row keep the same hollow-start and filled-end roles."
+          },
+          "dot-joined-change": {
+            "answer": "yes",
+            "evidence": "Each pair is connected with an arrow pointing to the later, filled endpoint."
+          },
+          "dot-order": {
+            "answer": "yes",
+            "evidence": "Comparisons descend in percentage-point change from Brazil's 25 through Mexico's 13 to Tunisia and Turkey's tied 12."
+          },
+          "dot-named-dots": {
+            "answer": "yes",
+            "evidence": "The first row labels the open dot 2019 and the solid dot 2024 in place."
+          },
+          "dot-no-bars-off-zero": {
+            "answer": "yes",
+            "evidence": "The plot shows values as dots without any bars or axis stems on the cropped scale."
+          },
+          "dot-range-or-change": {
+            "answer": "yes",
+            "evidence": "The exhibit compares gains across the seven country rows."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark text for the percentages and years contrasts with white."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold statement about Brazil heads the slide above the subtitle."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Brazil's 26% to 51% change is greater than the other six, as the title states."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle identifies the adult survey response and years within the seven countries listed in the figure."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black headline and dark gray subtitle appear on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each percentage is beside its dot and each country is level with its two values."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The Brazil row retains the headline's country name and the subtitle's year names."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All chart labels are printed left to right without rotation."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The seven country names fit without abbreviating any of them."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no bars beside the country column."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black country names and values contrast with the white field."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The source specifies Pew Research Center's Global Attitudes Survey, the 2024 report and page 23."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Dark gray source text is legible on the white slide."
+          }
+        },
+        "technical": {
+          "dot-two-per-row": {
+            "answer": "yes",
+            "evidence": "There are two dots per country, with the open marker consistently earlier and the filled marker later."
+          },
+          "dot-joined-change": {
+            "answer": "yes",
+            "evidence": "Every arrow starts beside the earlier dot and points to the later one."
+          },
+          "dot-order": {
+            "answer": "yes",
+            "evidence": "The first five country gaps decline from 25 to 13 points and the last two are both 12 points."
+          },
+          "dot-named-dots": {
+            "answer": "yes",
+            "evidence": "Brazil's endpoints are labeled 2019 · 26% and 2024 · 51%, keyed to the two dot forms."
+          },
+          "dot-no-bars-off-zero": {
+            "answer": "yes",
+            "evidence": "Only dots locate the values and arrows link the paired endpoints without a baseline stem."
+          },
+          "dot-range-or-change": {
+            "answer": "yes",
+            "evidence": "Country rows compare the size of the change between the two survey years."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The navy endpoint values stand out on pale blue-gray."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The large navy sentence above the subtitle is an identifiable title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The first row has the largest increase, 25 percentage points, and the headline names Brazil as the largest rise."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle gives the percentage measure, the seven countries shown as rows, and 2019 and 2024."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The navy and slate header text contrasts with the pale slide."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The label positions associate country names with rows and percentages with individual dots."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Brazil is spelled as in the headline and the first row repeats the subtitle's years."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Country names, years and values all sit level on their rows."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No country label in the chart is long enough to need shortening."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The visualization consists of points and change arrows with no bars."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The data and category labels use dark navy on pale blue-gray."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The source identifies Pew Research Center, the Global Attitudes Survey, the 2024 report and page 23."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The source text is dark slate against the pale background."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "dot-two-per-row",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "dot-joined-change",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "dot-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "dot-named-dots",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "dot-no-bars-off-zero",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "dot-range-or-change",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-present",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-finding",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-statistical-context",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-specific",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "dot-two-per-row",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "dot-joined-change",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "dot-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "dot-named-dots",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "dot-no-bars-off-zero",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "dot-range-or-change",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-present",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-finding",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-statistical-context",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-specific",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "dot-two-per-row",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "dot-joined-change",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "dot-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "dot-named-dots",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "dot-no-bars-off-zero",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "dot-range-or-change",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-present",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-finding",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-statistical-context",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-specific",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "dot-two-per-row",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "dot-joined-change",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "dot-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "dot-named-dots",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "dot-no-bars-off-zero",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "dot-range-or-change",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-present",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-finding",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-statistical-context",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-specific",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "dot-two-per-row",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "dot-joined-change",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "dot-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "dot-named-dots",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "dot-no-bars-off-zero",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "dot-range-or-change",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-present",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-finding",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-statistical-context",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-specific",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "dot-two-per-row",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "dot-joined-change",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "dot-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "dot-named-dots",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "dot-no-bars-off-zero",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "dot-range-or-change",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-present",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-finding",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-statistical-context",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-specific",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        }
+      ]
     }
-  },
-  "images": {
-    "clinical": "sha256:b20581ed865733c71a8853d02cbfe3c0dacde17c6a75153a5925a791c0ed153c",
-    "consulting": "sha256:367a059117c3e5215f2e087f7f8afd3c2f099743563811b19fcc577b77343ea2",
-    "editorial": "sha256:31470f07034a18b682c115fa9dc37f13c6f5476ffb142cb5ff015e42a7a4fe7d",
-    "midnight": "sha256:34cdbadf1f3464a201b18bb927b6be118862407817c608beae231cbd9c3e00e5",
-    "neutral": "sha256:9a79d730f6cb9f73501f13b662f762f2a250191be9d2bfa4721e48b5db2b7178",
-    "technical": "sha256:0092d7fed556adb539362580441e22b15560f38979438b6a0deefb5e272c1c12"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:b20581ed865733c71a8853d02cbfe3c0dacde17c6a75153a5925a791c0ed153c",
-      "freshHash": "sha256:b20581ed865733c71a8853d02cbfe3c0dacde17c6a75153a5925a791c0ed153c",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:367a059117c3e5215f2e087f7f8afd3c2f099743563811b19fcc577b77343ea2",
-      "freshHash": "sha256:367a059117c3e5215f2e087f7f8afd3c2f099743563811b19fcc577b77343ea2",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:31470f07034a18b682c115fa9dc37f13c6f5476ffb142cb5ff015e42a7a4fe7d",
-      "freshHash": "sha256:31470f07034a18b682c115fa9dc37f13c6f5476ffb142cb5ff015e42a7a4fe7d",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:34cdbadf1f3464a201b18bb927b6be118862407817c608beae231cbd9c3e00e5",
-      "freshHash": "sha256:34cdbadf1f3464a201b18bb927b6be118862407817c608beae231cbd9c3e00e5",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:9a79d730f6cb9f73501f13b662f762f2a250191be9d2bfa4721e48b5db2b7178",
-      "freshHash": "sha256:9a79d730f6cb9f73501f13b662f762f2a250191be9d2bfa4721e48b5db2b7178",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:0092d7fed556adb539362580441e22b15560f38979438b6a0deefb5e272c1c12",
-      "freshHash": "sha256:0092d7fed556adb539362580441e22b15560f38979438b6a0deefb5e272c1c12",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }
