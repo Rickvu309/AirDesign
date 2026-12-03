@@ -14,8 +14,26 @@
     "editorial": {
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The title says \"Seven outlets\", and the seven bold labels are the outlets' own plain names (NPR, Al Jazeera, Astronomy, Space.com, Scientific American, CBC News, CTV News), one beside each headline."
+        "evidence": "The title says 'Seven outlets' and the seven bold labels are the outlets' plain names (NPR, Al Jazeera, Astronomy, Space.com, Scientific American, CBC News, CTV News), each beside its quoted headline."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:06a0431a5a2e177879cd4d4b433b93c8069be36867522a9f16f28feebd785be9",
+      "checklist": "sha256:196f4b7266154ebf15c5a6e3a4c7df48ada09ee055e0d0b8da35738bdf648755",
+      "images": {
+        "editorial": "sha256:3e581946c04b6d74578f929afc87af7dcaad93a01af446b4b9c3e617f796f7ad"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title says \"Seven outlets\", and the seven bold labels are the outlets' own plain names (NPR, Al Jazeera, Astronomy, Space.com, Scientific American, CBC News, CTV News), one beside each headline."
+          }
+        }
+      }
+    }
+  ]
 }

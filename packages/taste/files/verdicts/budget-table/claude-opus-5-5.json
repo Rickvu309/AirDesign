@@ -21,10 +21,6 @@
         "answer": "n/a",
         "evidence": "No variance marks: a plain four-line cost table ($ thousand, 2027-2029 plus Total) with hairline row rules and a bold Total row; no deltas or variance bars."
       },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Values are scaled to '$ thousand' in the header, and four-digit figures like 1,210, 2,370 and 4,130e carry at most three significant digits ending in 0."
-      },
       "value-label-negative-format": {
         "answer": "n/a",
         "evidence": "No negative values: every figure is a positive cost (120 to 4,130e), and the empty 2029 store fit-out cell shows an em dash, not a minus value."
@@ -32,6 +28,10 @@
       "budget-table-group-subtotals": {
         "answer": "n/a",
         "evidence": "No grouped rows: four flat cost lines (Store fit-out to Software licences) run straight into one bold Total row of 2,370 / 1,020 / 740e / 4,130e."
+      },
+      "value-label-number-precision": {
+        "answer": "no",
+        "evidence": "Under the '$ thousand' unit the white sheet still prints four-digit cells such as Store fit-out 1,200 and the bold Total row 2,370 and 4,130e; showing $ million as 1.20 and 4.13 would keep three digits."
       }
     },
     "consulting": {
@@ -45,10 +45,6 @@
       }
     },
     "editorial": {
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Header states '$ thousand' on the cream page; the largest values 1,500, 1,020 and 4,130e round to three significant digits with a trailing zero."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars: row labels like 'Crew hiring and training' are left-aligned table text next to numeric columns, not beside bars."
@@ -60,6 +56,10 @@
       "value-label-negative-format": {
         "answer": "n/a",
         "evidence": "No negative values: all cells are positive spend amounts in warm dark grey, with an em dash for the missing 2029 Store fit-out entry."
+      },
+      "value-label-number-precision": {
+        "answer": "no",
+        "evidence": "On the cream sheet the Crew hiring and training total reads 1,210 and Delivery vans total 1,000, both four digits left unscaled though $ million (1.21, 1.00) would fit three digits."
       }
     },
     "midnight": {
@@ -102,7 +102,40 @@
       "value-label-negative-format": {
         "answer": "n/a",
         "evidence": "No negative values: the smallest entry is 120 for Software licences in 2027, and the absent value shows as a dash, not a negative."
+      },
+      "value-label-number-precision": {
+        "answer": "no",
+        "evidence": "The pale-blue sheet's 2028 Total cell shows 1,020 and the Store fit-out Total shows 1,500, so four-digit labels remain where a $ million scale (1.02, 1.50) would round them to three digits."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:b946e546b9d98d44c75f303086149c799309bedf87c5c174c755e5b624e69252",
+      "checklist": "sha256:337736175547d1ac3b9327f0fc890e46beb3405e83d989f97031f941aeabfc43",
+      "images": {
+        "clinical": "sha256:b0246a04d529ed55d81e5b9a9241257c78541279f8d64a77ab1cb52f23976269",
+        "consulting": "sha256:637f62675be64bd22a1ef1a0435d86eb1df2247d57fda28c44987dd8da4b8ab7",
+        "editorial": "sha256:ec3dfb7c823e6e816947d57fb8e4c3930a17f006bf7442309bfd2238ab94d2d9",
+        "midnight": "sha256:4632ae44a049c7a7c4cd8e2afc3991e6cef2edc9c990332f5b97224c60e54f5f",
+        "neutral": "sha256:b42a25ae0510b0c4129b1d62e6f7c41e9b4aaa8edeab9a57bc7c3425a13817ae",
+        "technical": "sha256:efb204d818dfe61422d5e85a4543583fcf7070568a60a4993cc06e901fea9758"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Values are scaled to '$ thousand' in the header, and four-digit figures like 1,210, 2,370 and 4,130e carry at most three significant digits ending in 0."
+          }
+        },
+        "editorial": {
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Header states '$ thousand' on the cream page; the largest values 1,500, 1,020 and 4,130e round to three significant digits with a trailing zero."
+          }
+        }
+      }
+    }
+  ]
 }

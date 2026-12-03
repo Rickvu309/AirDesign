@@ -44,10 +44,6 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark-navy question and muted-blue follow-up both stand out clearly against the white background."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "No chart labels appear on this slide."
       }
     },
     "consulting": {
@@ -86,14 +82,6 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy question and medium gray follow-up are both comfortably readable on white."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "No chart labels are present."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "There is no labelled chart, so no label term needs matching to exhibit text."
       }
     },
     "editorial": {
@@ -132,14 +120,6 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark brown question and lighter brown follow-up both read clearly on the cream background."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "No chart labels are present on this slide."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No chart label exists to compare with exhibit wording."
       }
     },
     "midnight": {
@@ -178,14 +158,6 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "White question and the blue-gray follow-up both stand out well against the navy background."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "There are no chart labels in this image."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No chart label or exhibit text is present to compare."
       }
     },
     "neutral": {
@@ -224,14 +196,6 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Black question and gray follow-up are both high contrast on white."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "No chart labels are visible."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "There is no chart label to match against exhibit text."
       }
     },
     "technical": {
@@ -270,14 +234,6 @@
       "header-contrast": {
         "answer": "yes",
         "evidence": "Navy question and blue follow-up are both strongly legible on the near-white background."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "No labels are attached to any chart."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No chart label exists to compare with wording elsewhere."
       }
     }
   },
@@ -838,6 +794,211 @@
           "rule": "label-bar-category-alignment",
           "reasons": ["absence-evidence"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:827e88d58e1b430c34f6cce46325013917d85453e03dee4b9c0acb5517feda2a",
+      "checklist": "sha256:0809c25bf0d2b80db10fd0bf86021b6632e86b5f93286161e51f136e877408b5",
+      "images": {
+        "clinical": "sha256:ca20838810a8230b2ee3f11e3e6e8052f54546655b62bf966c5986b828d04d2f",
+        "consulting": "sha256:f2565077face138f35934ff76253b8e4c5394f77dde1f2aabcb9606bdd589203",
+        "editorial": "sha256:036a6d8f0b29eaaf75a6e0bfaf280e7706194eec4fdd6252c4a7a2a2a863c527",
+        "midnight": "sha256:89440113e38bcd7dda8b29559e24c1cd8337a158857326d185c58c367e879021",
+        "neutral": "sha256:6fef002a4ff523bd02ad3bd45ecab4c934fe5a6be7116b1d184d87a7a7b0ac18",
+        "technical": "sha256:424930c158a93b165bbb79ae4ac9ffd483adb1eb78723ca6ffeabc47f66a8bd7"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "No chart labels appear on this slide."
+          }
+        },
+        "consulting": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "No chart labels are present."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "There is no labelled chart, so no label term needs matching to exhibit text."
+          }
+        },
+        "editorial": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "No chart labels are present on this slide."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "No chart label exists to compare with exhibit wording."
+          }
+        },
+        "midnight": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "There are no chart labels in this image."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "No chart label or exhibit text is present to compare."
+          }
+        },
+        "neutral": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "No chart labels are visible."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "There is no chart label to match against exhibit text."
+          }
+        },
+        "technical": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "No labels are attached to any chart."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "No chart label exists to compare with wording elsewhere."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["absence-evidence"],
+          "settledBy": [
+            "claude-opus-5-5",
+            "claude-sonnet-5-5",
+            "gemini-4-hydrogen-high",
+            "gemini-4-neon-xhigh",
+            "gpt-6.2-sol"
+          ]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["absence-evidence"],
+          "settledBy": [
+            "claude-opus-5-5",
+            "claude-sonnet-5-5",
+            "gemini-4-hydrogen-high",
+            "gemini-4-neon-xhigh",
+            "gpt-6.2-sol"
+          ]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["absence-evidence"],
+          "settledBy": [
+            "claude-opus-5-5",
+            "claude-sonnet-5-5",
+            "gemini-4-hydrogen-high",
+            "gemini-4-neon-xhigh",
+            "gpt-6.2-sol"
+          ]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["absence-evidence"],
+          "settledBy": [
+            "claude-opus-5-5",
+            "claude-sonnet-5-5",
+            "gemini-4-hydrogen-high",
+            "gemini-4-neon-xhigh",
+            "gpt-6.2-sol"
+          ]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["absence-evidence"],
+          "settledBy": [
+            "claude-opus-5-5",
+            "claude-sonnet-5-5",
+            "gemini-4-hydrogen-high",
+            "gemini-4-neon-xhigh",
+            "gpt-6.2-sol"
+          ]
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["absence-evidence"],
+          "settledBy": [
+            "claude-opus-5-5",
+            "claude-sonnet-5-5",
+            "gemini-4-hydrogen-high",
+            "gemini-4-neon-xhigh",
+            "gpt-6.2-sol"
+          ]
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence"],
+          "settledBy": [
+            "claude-opus-5-5",
+            "claude-sonnet-5-5",
+            "gemini-4-hydrogen-high",
+            "gemini-4-neon-xhigh",
+            "gpt-6.2-sol"
+          ]
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence"],
+          "settledBy": [
+            "claude-opus-5-5",
+            "claude-sonnet-5-5",
+            "gemini-4-hydrogen-high",
+            "gemini-4-neon-xhigh",
+            "gpt-6.2-sol"
+          ]
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence"],
+          "settledBy": [
+            "claude-opus-5-5",
+            "claude-sonnet-5-5",
+            "gemini-4-hydrogen-high",
+            "gemini-4-neon-xhigh",
+            "gpt-6.2-sol"
+          ]
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence"],
+          "settledBy": [
+            "claude-opus-5-5",
+            "claude-sonnet-5-5",
+            "gemini-4-hydrogen-high",
+            "gemini-4-neon-xhigh",
+            "gpt-6.2-sol"
+          ]
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["absence-evidence"],
+          "settledBy": [
+            "claude-opus-5-5",
+            "claude-sonnet-5-5",
+            "gemini-4-hydrogen-high",
+            "gemini-4-neon-xhigh",
+            "gpt-6.2-sol"
+          ]
         }
       ]
     }

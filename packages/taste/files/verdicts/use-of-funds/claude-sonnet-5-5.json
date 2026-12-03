@@ -261,10 +261,6 @@
         "answer": "yes",
         "evidence": "Numbered 1-4 by descending amount."
       },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "Ranked and numbered."
-      },
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Title and centre label lead in."
@@ -448,10 +444,6 @@
       "list-item-numbering": {
         "answer": "yes",
         "evidence": "Numbered 1-4 by amount."
-      },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "Ranked and numbered."
       },
       "list-item-lead-in": {
         "answer": "yes",
@@ -1298,6 +1290,47 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:1de64b37559aa2a1b10487f1a47bf61d8a07bd56888d7bd9ff2f3b318cdb8f27",
+      "checklist": "sha256:d9dbd101929f23f7eddd33b11eb51c468d394d7993f3bc52dcb66fe3ff1b8be5",
+      "images": {
+        "clinical": "sha256:c7fa83b284f997b01743449b1b99f03ef98a482b6d7f2a414d1a5ad8da742587",
+        "consulting": "sha256:0cab29644261af4a3321f164a21473e52e58c985d7d8a2f5cb9c2b4cc531b0ac",
+        "editorial": "sha256:91f773f6f7025a2083383acf17d05a7acc6dda87559216a56a6df6e7ce87c90f",
+        "midnight": "sha256:11ed43828b4f7cbd52033de47d7212eeb8ef419d90e24f4999a6ecd26da8a816",
+        "neutral": "sha256:cb9273655cb2bc94b942b19e06489d5920d4aca5eb0d00b2d8f3313b2d218318",
+        "technical": "sha256:9b0437cfaebf6f3ec02463e72105b29ed712e13215ac0451da0a1f8d7ecf3005"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "Ranked and numbered."
+          }
+        },
+        "neutral": {
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "Ranked and numbered."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "list-item-unordered",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "gemini-4-neon-xhigh", "gpt-6.2-sol"]
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-unordered",
+          "reasons": ["absence-evidence-required"],
+          "settledBy": ["claude-opus-5-5", "gemini-4-neon-xhigh", "gpt-6.2-sol"]
+        }
+      ]
     }
   ],
   "imageDiffs": {
