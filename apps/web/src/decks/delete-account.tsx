@@ -6,10 +6,12 @@ import { askDeletion, matchesEmail, type Deletion } from "@/decks/account-deleti
 import { DangerDialog } from "@/decks/danger-dialog"
 import { settingsCopy } from "@/copy/settings-copy"
 import { signInAddress } from "@/account/sign-in-address"
+import { stopMessenger } from "@/account/messenger"
 
 async function leave(deletion: Deletion, account: string | undefined): Promise<boolean> {
   if (deletion === "refused") return false
   if (deletion === "deleted") await dropAccount(account).catch(() => undefined)
+  stopMessenger()
   window.location.assign(signInAddress(window.location))
   return true
 }

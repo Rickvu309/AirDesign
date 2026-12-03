@@ -37,7 +37,7 @@ export {
 } from "./aira-turn.js"
 export { feedbackRoute, type Feedback, type FeedbackResult } from "./feedback.js"
 export { browserApiPaths } from "./browser-api-paths.js"
-export { intercomTokenRoute } from "./intercom.js"
+export { intercomTokenRoute, readIntercomToken } from "./intercom.js"
 export { crashRoute, crashStackLimit, type CrashReport } from "./crash.js"
 export { catalog, projectTools, toolInputSchema, type AgentOp } from "./catalog.js"
 export { readAccountName, accountNameLimit } from "./account-name.js"

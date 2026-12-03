@@ -1,5 +1,7 @@
 import { useAccountProfile } from "@/account/account-profile"
 import { FeedbackDialog } from "@/account/feedback-dialog"
+import { showMessenger } from "@/account/messenger"
+import { useMessengerState } from "@/account/use-messenger"
 import { useId, useRef, useState, type ReactNode } from "react"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { SparkIcon } from "@/components/ui/editor-icons"
@@ -14,6 +16,7 @@ import { account, starredFolders } from "@/decks/sample-decks"
 import { deckRoutes, type DeckSection } from "@/decks/deck-routes"
 import { settingsPaths, type SettingsPath } from "@/account/settings-paths"
 import { feedbackCopy } from "@/copy/feedback-copy"
+import { messengerCopy } from "@/copy/messenger-copy"
 import { settingsCopy } from "@/copy/settings-copy"
 import { productCopy } from "@/copy/product-copy"
 import { cn } from "@/lib/class-names"
@@ -66,7 +69,9 @@ function StarredRow({ name }: { name: string }) {
 
 const accountButton = "flex h-8 w-full items-center gap-2 rounded-md px-2 text-left hover:bg-black/4"
 
-function AccountFace({ account: realAccount }: { account?: { email: string } }) {
+const unreadDot = "size-1.5 shrink-0 rounded-full bg-primary"
+
+function AccountFace({ account: realAccount, unread = false }: { account?: { email: string }; unread?: boolean }) {
   const profile = useAccountProfile()
   const name =
     realAccount === undefined
@@ -76,9 +81,12 @@ function AccountFace({ account: realAccount }: { account?: { email: string } }) 
     <>
       <span
         data-sidebar-icon
-        className="flex size-5 shrink-0 items-center justify-center rounded-full bg-navy text-[length:var(--type-caption)] leading-none font-semibold text-white"
+        className="relative flex size-5 shrink-0 items-center justify-center rounded-full bg-navy text-[length:var(--type-caption)] leading-none font-semibold text-white"
       >
         {realAccount === undefined ? account.initials : [...name][0]?.toUpperCase()}
+        {unread && (
+          <span data-messenger-unread className={cn(unreadDot, "absolute -top-0.5 -right-0.5 ring-2 ring-canvas")} />
+        )}
       </span>
       <span
         data-account-name
@@ -117,6 +125,8 @@ export function DecksShell({
   starred?: readonly { readonly deck: string; readonly name: string; readonly doom?: object }[]
 }) {
   const profile = useAccountProfile()
+  const messenger = useMessengerState()
+  const unread = messenger.ready && messenger.unread > 0
   const accountTrigger = useRef<HTMLButtonElement>(null)
   const [feedbackOpen, setFeedbackOpen] = useState(false)
   const [deletingAccount, setDeletingAccount] = useState(false)
@@ -151,10 +161,12 @@ export function DecksShell({
                 aria-label={
                   realAccount.email === ""
                     ? undefined
-                    : `${profile?.name || accountName(realAccount.email)}, ${realAccount.email}`
+                    : [profile?.name || accountName(realAccount.email), realAccount.email]
+                        .concat(unread ? [messengerCopy.unread] : [])
+                        .join(", ")
                 }
               >
-                <AccountFace account={realAccount} />
+                <AccountFace account={realAccount} unread={unread} />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start" finalFocus={() => !feedbackOpen}>
                 {realAccount.email !== "" && (
@@ -176,6 +188,16 @@ export function DecksShell({
                     {item.label}
                   </DropdownMenuItem>
                 ))}
+                {messenger.ready && (
+                  <DropdownMenuItem
+                    data-messenger-action
+                    aria-label={unread ? `${messengerCopy.open}, ${messengerCopy.unread}` : undefined}
+                    onClick={showMessenger}
+                  >
+                    {messengerCopy.open}
+                    {unread && <span data-messenger-unread className={cn(unreadDot, "ml-auto")} />}
+                  </DropdownMenuItem>
+                )}
                 <DropdownMenuItem data-feedback-action onClick={() => setFeedbackOpen(true)}>
                   {feedbackCopy.title}
                 </DropdownMenuItem>

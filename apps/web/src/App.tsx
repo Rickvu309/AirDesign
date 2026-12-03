@@ -11,6 +11,8 @@ import { UsagePage } from "./settings/usage-page"
 
 import { AccountProfile } from "./account/account-profile"
 import { signInAddress } from "./account/sign-in-address"
+import { messengerRoute } from "./account/messenger-route"
+import { useMessenger } from "./account/use-messenger"
 
 const ScreenRoute = lazy(() => import("./screen-routes"))
 const MobileDeckView = lazy(() =>
@@ -46,6 +48,7 @@ function AppRoutes() {
     window.addEventListener("popstate", reload)
     return () => window.removeEventListener("popstate", reload)
   }, [])
+  useMessenger(path, messengerRoute(path, mobile) && !isOAuthConsentPath(window.location.pathname))
   function navigate(next: string) {
     window.history.pushState(null, "", next)
     setRoute(routeAt(next))
